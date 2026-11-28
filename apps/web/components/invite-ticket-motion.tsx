@@ -29,7 +29,7 @@ export function InviteTicketMotion({ face, children }: { face: ReactNode; childr
   function previewTear(event: MouseEvent<HTMLElement>) {
     if (!(event.target instanceof Element) || !event.target.closest("button[data-preview-tear]")) return;
     const stub = event.currentTarget;
-    if (!stub.hasAttribute("data-tearing") && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (!stub.hasAttribute("data-tearing") && !stub.hasAttribute("data-torn")) {
       void tear(stub);
     }
   }
@@ -37,10 +37,10 @@ export function InviteTicketMotion({ face, children }: { face: ReactNode; childr
   async function joinAfterTear(event: FormEvent<HTMLElement>) {
     const form = event.target;
     if (!(form instanceof HTMLFormElement) || !form.hasAttribute("data-ticket-join")) return;
-    if (submitting.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (submitting.current) return;
     const stub = event.currentTarget;
     event.preventDefault();
-    if (stub.hasAttribute("data-tearing")) return;
+    if (stub.hasAttribute("data-tearing") || stub.hasAttribute("data-torn")) return;
     try {
       await tear(stub);
     } finally {
@@ -53,6 +53,10 @@ export function InviteTicketMotion({ face, children }: { face: ReactNode; childr
   }
 
   async function tear(stub: HTMLElement) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !stub.animate) {
+      stub.setAttribute("data-torn", "");
+      return;
+    }
     // Continue from the actual hover pose, even if the user clicked mid-pull.
     const start = getComputedStyle(stub).getPropertyValue("--ani-tear").trim() || "0";
     const stacked = window.matchMedia("(max-width: 720px)").matches;
@@ -62,19 +66,19 @@ export function InviteTicketMotion({ face, children }: { face: ReactNode; childr
     const flat = "translate(0px, 0px) rotate(0deg)";
     const release = stacked ? "translate(-3px, 9px) rotate(-2deg)" : "translate(10px, -3px) rotate(2deg)";
     const drift = stacked ? "translate(8px, 62px) rotate(-8deg)" : "translate(80px, -23px) rotate(9deg)";
-    const returnPose = stacked ? "translate(0px, 5px) rotate(0deg)" : "translate(5px, 0px) rotate(0deg)";
     const animation = stub.animate([
       { offset: 0, "--ani-tear": start, transform: flat, opacity: 1, easing: "ease-out" },
       { offset: .15, "--ani-tear": .24, transform: flat, opacity: 1, easing: "cubic-bezier(.48,.08,.59,.92)" },
       { offset: .42, "--ani-tear": .92, transform: flat, opacity: 1, easing: "ease-in" },
       { offset: .49, "--ani-tear": 1, transform: flat, opacity: 1, easing: "ease-out" },
       { offset: .56, "--ani-tear": 1, transform: release, opacity: 1, easing: "cubic-bezier(.27,.03,.48,1)" },
-      { offset: .77, "--ani-tear": 1, transform: drift, opacity: 0 },
-      { offset: .84, "--ani-tear": 0, transform: returnPose, opacity: 0, easing: "ease-out" },
-      { offset: 1, transform: flat, opacity: 1 },
-    ], { duration: 1280 });
-    try { await animation.finished; }
-    finally {
+      { offset: 1, "--ani-tear": 1, transform: drift, opacity: 0 },
+    ], { duration: 960, fill: "forwards" });
+    try {
+      await animation.finished;
+      stub.setAttribute("data-torn", "");
+    } finally {
+      animation.cancel();
       stub.removeAttribute("data-tearing");
       stub.style.removeProperty("--ink-travel");
     }
@@ -149,6 +153,11 @@ export function InviteTicketMotion({ face, children }: { face: ReactNode; childr
     surface.addEventListener("pointerleave", reset);
     surface.addEventListener("pointercancel", reset);
     motion.addEventListener("change", reset);
+    // A fresh visit through browser Back should offer admission again.
+    const restore = (event: PageTransitionEvent) => {
+      if (event.persisted) surface.querySelector("[data-torn]")?.removeAttribute("data-torn");
+    };
+    window.addEventListener("pageshow", restore);
     window.addEventListener("blur", reset);
     return () => {
       reset();
@@ -156,6 +165,7 @@ export function InviteTicketMotion({ face, children }: { face: ReactNode; childr
       surface.removeEventListener("pointerleave", reset);
       surface.removeEventListener("pointercancel", reset);
       motion.removeEventListener("change", reset);
+      window.removeEventListener("pageshow", restore);
       window.removeEventListener("blur", reset);
     };
   }, []);

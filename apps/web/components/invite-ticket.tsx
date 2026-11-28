@@ -76,7 +76,7 @@ function GoldLeafPattern() {
   );
 }
 
-export function InviteTicket({ details, children, footer }: { details: InviteTicketDetails; children: ReactNode; footer?: ReactNode }) {
+export function InviteTicket({ details, children }: { details: InviteTicketDetails; children: ReactNode }) {
   const { title, host, episode, provider } = details;
   return (
     <InviteTicketScene>
@@ -96,8 +96,8 @@ export function InviteTicket({ details, children, footer }: { details: InviteTic
           </>}>
             <div className={styles.actions}>{children}</div>
           </InviteTicketMotion>
-          {footer}
         </div>
+        <footer className={styles.brandFooter}><a href="/">AniDachi</a></footer>
       </main>
     </InviteTicketScene>
   );

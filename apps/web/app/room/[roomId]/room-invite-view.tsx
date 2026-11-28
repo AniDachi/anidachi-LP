@@ -4,7 +4,6 @@ import { AnidachiLogo } from "@/components/anidachi-logo";
 import { InviteTicket } from "@/components/invite-ticket";
 import type { RoomSourceProvider } from "@anidachi/protocol";
 import { RoomInviteExtensionStep } from "@/components/room-invite-extension-step";
-import { RoomInviteHelp } from "./room-invite-help";
 import styles from "@/components/invite-ticket.module.css";
 import { RoomMobileHandoff } from "./room-mobile-handoff";
 
@@ -48,8 +47,7 @@ export function RoomInviteView({
 }: RoomInviteViewProps) {
   const ctaLabel = isParticipant && hasLaunchUrl ? "Open watchroom" : "Join room";
   return (
-    <InviteTicket details={{title: roomTitle, host: hostName, episode: roomSubtitle, provider: sourceProvider}}
-      footer={joinAction && <RoomInviteHelp showInstallLink={!extensionId || initialMobile} hasLaunchUrl={hasLaunchUrl} />}>
+    <InviteTicket details={{title: roomTitle, host: hostName, episode: roomSubtitle, provider: sourceProvider}}>
       <RoomInviteExtensionStep extensionId={extensionId} initialMobile={initialMobile}>
         <form data-ticket-join={joinAction ? "" : undefined} action={joinAction} method="POST">
           <button type={joinAction ? "submit" : "button"} data-preview-tear={joinAction ? undefined : ""} className={styles.primary}>
