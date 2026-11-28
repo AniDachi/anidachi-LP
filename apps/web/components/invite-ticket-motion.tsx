@@ -1,8 +1,15 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type FormEvent, type MouseEvent, type ReactNode } from "react";
 import { InviteTicketStamp } from "./invite-ticket-stamp";
 import styles from "./invite-ticket.module.css";
+
+function StubPaper() {
+  return <div className={styles.stubPaper}>
+    <span className={`noise-overlay ${styles.grain}`} />
+    <span className={styles.sheen} />
+  </div>;
+}
 
 export function InviteTicketMotion({ face, children }: { face: ReactNode; children: ReactNode }) {
   const stage = useRef<HTMLDivElement>(null);
@@ -17,9 +24,65 @@ export function InviteTicketMotion({ face, children }: { face: ReactNode; childr
     turner.current?.getAnimations().forEach(animation => animation.cancel());
   }
 
+  const submitting = useRef(false);
+
+  function previewTear(event: MouseEvent<HTMLElement>) {
+    if (!(event.target instanceof Element) || !event.target.closest("button[data-preview-tear]")) return;
+    const stub = event.currentTarget;
+    if (!stub.hasAttribute("data-tearing") && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      void tear(stub);
+    }
+  }
+
+  async function joinAfterTear(event: FormEvent<HTMLElement>) {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement) || !form.hasAttribute("data-ticket-join")) return;
+    if (submitting.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const stub = event.currentTarget;
+    event.preventDefault();
+    if (stub.hasAttribute("data-tearing")) return;
+    try {
+      await tear(stub);
+    } finally {
+      if (form.isConnected) {
+        submitting.current = true;
+        try { form.requestSubmit(); }
+        finally { submitting.current = false; }
+      }
+    }
+  }
+
+  async function tear(stub: HTMLElement) {
+    // Continue from the actual hover pose, even if the user clicked mid-pull.
+    const start = getComputedStyle(stub).getPropertyValue("--ani-tear").trim() || "0";
+    const stacked = window.matchMedia("(max-width: 720px)").matches;
+    const seam = stacked ? stub.offsetWidth : stub.offsetHeight;
+    stub.style.setProperty("--ink-travel", `${seam * Math.tan(5 * Math.PI / 180)}px`);
+    stub.setAttribute("data-tearing", "");
+    const flat = "translate(0px, 0px) rotate(0deg)";
+    const release = stacked ? "translate(-3px, 9px) rotate(-2deg)" : "translate(10px, -3px) rotate(2deg)";
+    const drift = stacked ? "translate(8px, 62px) rotate(-8deg)" : "translate(80px, -23px) rotate(9deg)";
+    const returnPose = stacked ? "translate(0px, 5px) rotate(0deg)" : "translate(5px, 0px) rotate(0deg)";
+    const animation = stub.animate([
+      { offset: 0, "--ani-tear": start, transform: flat, opacity: 1, easing: "ease-out" },
+      { offset: .15, "--ani-tear": .24, transform: flat, opacity: 1, easing: "cubic-bezier(.48,.08,.59,.92)" },
+      { offset: .42, "--ani-tear": .92, transform: flat, opacity: 1, easing: "ease-in" },
+      { offset: .49, "--ani-tear": 1, transform: flat, opacity: 1, easing: "ease-out" },
+      { offset: .56, "--ani-tear": 1, transform: release, opacity: 1, easing: "cubic-bezier(.27,.03,.48,1)" },
+      { offset: .77, "--ani-tear": 1, transform: drift, opacity: 0 },
+      { offset: .84, "--ani-tear": 0, transform: returnPose, opacity: 0, easing: "ease-out" },
+      { offset: 1, transform: flat, opacity: 1 },
+    ], { duration: 1280 });
+    try { await animation.finished; }
+    finally {
+      stub.removeAttribute("data-tearing");
+      stub.style.removeProperty("--ink-travel");
+    }
+  }
+
   function spin() {
     const card = turner.current;
-    if (!card || card.getAnimations().length) return;
+    if (!card || card.getAnimations().length || card.querySelector("[data-tearing]")) return;
     stage.current?.removeAttribute("data-controls");
     stage.current?.removeAttribute("data-tilted");
     const gold = "rotateY(-180deg)";
@@ -54,7 +117,7 @@ export function InviteTicketMotion({ face, children }: { face: ReactNode; childr
     };
 
     const move = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse" || event.buttons) return;
+      if (event.pointerType !== "mouse" || event.buttons || surface.querySelector("[data-tearing]")) return;
       pointerX = event.clientX;
       pointerY = event.clientY;
       if (frame) return;
@@ -65,14 +128,16 @@ export function InviteTicketMotion({ face, children }: { face: ReactNode; childr
         const left = pointerX - bounds.left;
         const top = pointerY - bounds.top;
         if (left < 0 || top < 0 || left > bounds.width || top > bounds.height) return;
-        if (left >= cover.offsetWidth || top >= cover.offsetHeight) {
+        const joinTicket = Boolean(surface.querySelector(`form > button.${styles.primary}`));
+        if (!joinTicket && (left >= cover.offsetWidth || top >= cover.offsetHeight)) {
           steadyControls();
           return;
         }
         surface.removeAttribute("data-controls");
         if (!motion.matches || turner.current?.getAnimations().length) return;
-        const x = left / cover.offsetWidth * 2 - 1;
-        const y = top / cover.offsetHeight * 2 - 1;
+        // Join follows one continuous pointer plane, including the perforation.
+        const x = left / (joinTicket ? bounds.width : cover.offsetWidth) * 2 - 1;
+        const y = top / (joinTicket ? bounds.height : cover.offsetHeight) * 2 - 1;
         surface.style.setProperty("--ticket-yaw", `${x * 3.2}deg`);
         surface.style.setProperty("--ticket-pitch", `${-y * 3.6}deg`);
         surface.style.setProperty("--foil-light", `${50 + 28 * x}%`);
@@ -105,8 +170,11 @@ export function InviteTicketMotion({ face, children }: { face: ReactNode; childr
               {face}
               <button className={styles.flip} type="button" aria-label="Spin ticket" onClick={spin} />
             </header>
-            <section className={styles.stub} aria-label="Room access" onFocusCapture={steadyControls}>
-              <span className={`noise-overlay ${styles.grain}`} aria-hidden="true" />
+            <section className={styles.stub} aria-label="Room access" onFocusCapture={event => { if (event.target.matches(":focus-visible")) steadyControls(); }} onClick={previewTear} onSubmit={joinAfterTear}>
+              <div className={styles.stubArt} aria-hidden="true">
+                <StubPaper />
+                <div className={styles.tearStart}><StubPaper /></div>
+              </div>
               {children}
             </section>
           </div>

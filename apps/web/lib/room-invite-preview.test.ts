@@ -77,7 +77,7 @@ for (const isParticipant of [false, true]) {
 		);
 		assert.match(html, isParticipant ? /Open watchroom/ : /Join room/);
 		assert.match(html, /YouTube/);
-		assert.match(html, /Host<\/strong> invited you/);
+		assert.match(html, /Invited by <strong>Host<\/strong>/);
 		assert.doesNotMatch(html, /Members:|<details[^>]*open/);
 	});
 }
