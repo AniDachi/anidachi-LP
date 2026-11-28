@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { InviteTicketDetails } from "@/lib/room-ticket";
 import { useId, type ReactNode } from "react";
 import { ANIDACHI_LOGO_SRC } from "@/lib/brand";
@@ -97,7 +98,7 @@ export function InviteTicket({ details, children }: { details: InviteTicketDetai
             <div className={styles.actions}>{children}</div>
           </InviteTicketMotion>
         </div>
-        <footer className={styles.brandFooter}><a href="/">AniDachi</a></footer>
+        <footer className={styles.brandFooter}><Link href="/">AniDachi</Link></footer>
       </main>
     </InviteTicketScene>
   );
