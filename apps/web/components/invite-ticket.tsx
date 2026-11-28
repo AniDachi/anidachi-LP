@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { InviteTicketDetails } from "@/lib/room-ticket";
 import { useId, type ReactNode } from "react";
 import { ANIDACHI_LOGO_SRC } from "@/lib/brand";
@@ -76,7 +77,7 @@ function GoldLeafPattern() {
   );
 }
 
-export function InviteTicket({ details, children, footer }: { details: InviteTicketDetails; children: ReactNode; footer?: ReactNode }) {
+export function InviteTicket({ details, children }: { details: InviteTicketDetails; children: ReactNode }) {
   const { title, host, episode, provider } = details;
   return (
     <InviteTicketScene>
@@ -96,8 +97,8 @@ export function InviteTicket({ details, children, footer }: { details: InviteTic
           </>}>
             <div className={styles.actions}>{children}</div>
           </InviteTicketMotion>
-          {footer}
         </div>
+        <footer className={styles.brandFooter}><Link href="/">AniDachi</Link></footer>
       </main>
     </InviteTicketScene>
   );
