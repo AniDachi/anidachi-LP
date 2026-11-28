@@ -39,10 +39,16 @@ export function InviteTicketMotion({ face, children }: { face: ReactNode; childr
     if (!(form instanceof HTMLFormElement) || !form.hasAttribute("data-ticket-join")) return;
     if (submitting.current) return;
     const stub = event.currentTarget;
+    if (stub.hasAttribute("data-tearing") || stub.hasAttribute("data-torn")) {
+      event.preventDefault();
+      return;
+    }
+    const animation = tear(stub);
+    // With reduced motion the original native submit can continue immediately.
+    if (!animation) return;
     event.preventDefault();
-    if (stub.hasAttribute("data-tearing") || stub.hasAttribute("data-torn")) return;
     try {
-      await tear(stub);
+      await animation;
     } finally {
       if (form.isConnected) {
         submitting.current = true;
@@ -52,7 +58,7 @@ export function InviteTicketMotion({ face, children }: { face: ReactNode; childr
     }
   }
 
-  async function tear(stub: HTMLElement) {
+  function tear(stub: HTMLElement) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !stub.animate) {
       stub.setAttribute("data-torn", "");
       return;
@@ -74,14 +80,13 @@ export function InviteTicketMotion({ face, children }: { face: ReactNode; childr
       { offset: .56, "--ani-tear": 1, transform: release, opacity: 1, easing: "cubic-bezier(.27,.03,.48,1)" },
       { offset: 1, "--ani-tear": 1, transform: drift, opacity: 0 },
     ], { duration: 960, fill: "forwards" });
-    try {
-      await animation.finished;
+    return animation.finished.then(() => {
       stub.setAttribute("data-torn", "");
-    } finally {
+    }).finally(() => {
       animation.cancel();
       stub.removeAttribute("data-tearing");
       stub.style.removeProperty("--ink-travel");
-    }
+    });
   }
 
   function spin() {
