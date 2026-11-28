@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { AuthPageCard, AuthPageShell } from "@/components/auth-page-shell";
 import { AnidachiLogo } from "@/components/anidachi-logo";
 import { InviteTicket } from "@/components/invite-ticket";
@@ -50,9 +51,10 @@ export function RoomInviteView({
     <InviteTicket details={{title: roomTitle, host: hostName, episode: roomSubtitle, provider: sourceProvider}}
       footer={joinAction && <RoomInviteHelp showInstallLink={!extensionId || initialMobile} hasLaunchUrl={hasLaunchUrl} />}>
       <RoomInviteExtensionStep extensionId={extensionId} initialMobile={initialMobile}>
-        <form action={joinAction} method="POST">
-          <button type={joinAction ? "submit" : "button"} disabled={!joinAction} className={styles.primary}>
+        <form data-ticket-join={joinAction ? "" : undefined} action={joinAction} method="POST">
+          <button type={joinAction ? "submit" : "button"} data-preview-tear={joinAction ? undefined : ""} className={styles.primary}>
             {ctaLabel}
+            <ArrowRight aria-hidden="true" />
           </button>
         </form>
         <RoomMobileHandoff variant={isParticipant && hasLaunchUrl ? "joined" : "ready"} initialMobile={initialMobile} />

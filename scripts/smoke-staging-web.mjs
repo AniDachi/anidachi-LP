@@ -158,11 +158,18 @@ async function main() {
     assertStatus(ticket, 200, `Invite ticket ${view}`);
     assertHeaderIncludes(ticket, "x-robots-tag", "noindex", `Invite ticket ${view}`);
     const html = await ticket.text();
-    for (const expected of ["Staging preview", "The Queen’s Gambit", action]) {
+    for (const expected of ["Staging preview", "The Queen’s Gambit", "Invited by", "Openings", action]) {
       if (!html.includes(expected)) throw new Error(`Invite ticket ${view}: missing ${expected}`);
     }
   }
-  const inviteLogin = await fetchManual("/login?next=%2Froom%2F00000000-0000-4000-8000-000000000000", {
+  const invitePath = "/room/00000000-0000-4000-8000-000000000000";
+  const loginPath = "/login?next=" + encodeURIComponent(invitePath);
+  const guestInvite = await fetchManual(invitePath, { headers: { cookie: stagingCookie } });
+  assertStatus(guestInvite, 307, "Guest invitation");
+  if (new URL(guestInvite.headers.get("location"), baseUrl).href !== url(loginPath)) {
+    throw new Error("Guest invitation lost its return path");
+  }
+  const inviteLogin = await fetchManual(loginPath, {
     headers: { cookie: stagingCookie },
   });
   assertStatus(inviteLogin, 200, "Guest invitation sign-in");

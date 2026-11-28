@@ -18,7 +18,7 @@ const buttonClass =
 const inputClass =
 	"min-h-12 w-full rounded-xl border border-foreground/20 bg-background px-4 py-3 text-foreground outline-none focus:border-ani-orange focus:ring-1 focus:ring-ani-orange";
 
-export function LoginEmailForm({ returnTo, preview = false }: { returnTo: string; preview?: boolean }) {
+export function LoginEmailForm({ returnTo, preview = false, compact = false }: { returnTo: string; preview?: boolean; compact?: boolean }) {
 	const [open, setOpen] = useState(false);
 	const [email, setEmail] = useState("");
 	const [code, setCode] = useState("");
@@ -29,6 +29,7 @@ export function LoginEmailForm({ returnTo, preview = false }: { returnTo: string
 	const [now, setNow] = useState(Date.now());
 	const inputRef = useRef<HTMLInputElement>(null);
 	const busy = useRef(false);
+	const opener = useRef<HTMLButtonElement>(null);
 	useEffect(() => {
 		if (open) inputRef.current?.focus();
 	}, [open, challenge]);
@@ -96,23 +97,42 @@ export function LoginEmailForm({ returnTo, preview = false }: { returnTo: string
 	}
 
 	return (
-		<div className="mt-5">
-			<div className="mb-5 flex items-center gap-3 text-xs text-foreground/40">
+		<div className={compact ? "mt-2" : "mt-5"}>
+			<div className={`flex items-center gap-3 text-xs text-foreground/40 ${compact ? "mb-2" : "mb-5"}`}>
 				<span className="h-px flex-1 bg-foreground/10" />
 				or
 				<span className="h-px flex-1 bg-foreground/10" />
 			</div>
-			{!open ? (
+			{(!open || compact) && (
 				<button
 					type="button"
+					ref={opener}
 					onClick={() => setOpen(true)}
 					className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-foreground/20 px-4 py-3 text-sm font-semibold text-foreground transition hover:bg-foreground/5"
 				>
 					<Mail className="h-4 w-4" aria-hidden />
 					Continue with email
 				</button>
-			) : (
+			)}
+			{open && (
 				<form onSubmit={onSubmit} className="space-y-3">
+					{compact && !challenge && (
+						<button
+							type="button"
+							disabled={!!pending}
+							onClick={() => {
+								setOpen(false);
+								setError(null);
+								requestAnimationFrame(() => opener.current?.focus());
+							}}
+							data-email-back=""
+							aria-label="Back to sign-in options"
+							className="flex items-center gap-1.5 text-sm font-medium"
+						>
+							<ArrowLeft className="h-4 w-4" aria-hidden />
+							Back
+						</button>
+					)}
 					{challenge ? (
 						<>
 							<button
@@ -159,7 +179,7 @@ export function LoginEmailForm({ returnTo, preview = false }: { returnTo: string
 						<>
 							<label
 								htmlFor="login-email"
-								className="block text-sm text-foreground/70"
+								className={compact ? "sr-only" : "block text-sm text-foreground/70"}
 							>
 								Email address
 							</label>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import { ArrowRight } from "lucide-react";
 import styles from "./invite-ticket.module.css";
 import { requestExtensionPresence } from "@/lib/extension-presence-client";
 import { CHROME_WEB_STORE_URL } from "@/lib/install-cta";
@@ -48,10 +49,12 @@ export function RoomInviteExtensionStep({ extensionId, initialMobile, children }
 
 export function InviteInstallPrompt() {
   return (
-    <>
-      <h2>Install the extension</h2>
-      <p className={styles.note}>AniDachi lets you watch together. After installing, return here to join.</p>
-      <a className={styles.primary} href={CHROME_WEB_STORE_URL} target="_blank" rel="noopener noreferrer">Install extension</a>
-    </>
+    <a className={styles.primary} href={CHROME_WEB_STORE_URL} target="_blank" rel="noopener noreferrer"
+      aria-labelledby="ticket-install-label" aria-describedby="ticket-install-note">
+      <span className={styles.installLabel} id="ticket-install-label">
+        <span>Install extension</span><ArrowRight aria-hidden="true" />
+      </span>
+      <span className={styles.installNote} id="ticket-install-note">Then return to this tab to watch together.</span>
+    </a>
   );
 }
