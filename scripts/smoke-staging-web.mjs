@@ -158,7 +158,7 @@ async function main() {
     assertStatus(ticket, 200, `Invite ticket ${view}`);
     assertHeaderIncludes(ticket, "x-robots-tag", "noindex", `Invite ticket ${view}`);
     const html = await ticket.text();
-    for (const expected of ["Staging preview", "The Queen’s Gambit", "Invited by", "Openings", action]) {
+    for (const expected of ["Staging preview", "The Queen’s Gambit", "Invited by", "Doubled Pawns", action]) {
       if (!html.includes(expected)) throw new Error(`Invite ticket ${view}: missing ${expected}`);
     }
   }
