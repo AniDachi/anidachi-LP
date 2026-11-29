@@ -85,6 +85,14 @@ async function verifyPlatformCopy(stagingCookie) {
       throw new Error(`${path}: missing supported service in the published FAQ`);
     }
   }
+  for (const [path, allowance] of [
+    ["/pricing", "Free includes 30 minutes a day"],
+    ["/de/preise", "Mit Free hast du 30 Minuten am Tag"],
+  ]) {
+    const page = await fetchManual(path, { headers });
+    assertStatus(page, 200, path);
+    await assertTextIncludes(page, allowance, path);
+  }
   const llms = await fetchManual("/llms.txt", { headers });
   assertStatus(llms, 404, "staging llms.txt indexing guard");
   console.log("Seven supported streaming services verified on staging in English and German");
