@@ -6,7 +6,11 @@ import { Pricing } from "./pricing";
 import { HomeSectionHeader } from "./home-section-header";
 import { OnboardingTokenSchema } from "@anidachi/protocol";
 
-type Props = { headingLevel?: 1 | 2; showPlanMatrix?: boolean };
+type Props = {
+	headingLevel?: 1 | 2;
+	showPlanMatrix?: boolean;
+	previewBlackFriday?: boolean;
+};
 
 function SelectedPricing(props: Props) {
 	const search = useSearchParams();
