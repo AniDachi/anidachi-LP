@@ -7,7 +7,7 @@ export const extensionInstallFaq = [
   {
     question: "How do I finish setup after installing?",
     answer:
-      "Pin AniDachi from Chrome’s Extensions menu. Open a video on Crunchyroll, YouTube, or Netflix, then click the AniDachi capsule and sign in. Create a room or open a friend’s invite link to join.",
+      "Open AniDachi from Chrome’s Extensions menu and sign in. If a friend invited you, return to their link to join the room.",
   },
   {
     question: "How do I confirm the installation in Chrome?",
@@ -17,16 +17,16 @@ export const extensionInstallFaq = [
   {
     question: "Which browsers work?",
     answer:
-      "Desktop Google Chrome 121 or newer, and Chromium Microsoft Edge. Safari, Firefox, Chrome on iOS/Android, and YouTube, Crunchyroll, or Netflix mobile apps cannot load this extension.",
+      "Desktop Google Chrome 121 or newer, and Chromium Microsoft Edge. The extension runs in a desktop browser.",
   },
   {
     question: "Will the extension update itself?",
     answer:
-      "Chrome Web Store installations receive updates automatically. Refresh any open YouTube, Crunchyroll, or Netflix video pages after an update if needed. Your AniDachi account stays the same.",
+      "Chrome Web Store installations receive updates automatically. Reload any open streaming tabs after an update if needed. Your AniDachi account stays the same.",
   },
   {
     question: "What permissions does AniDachi ask for?",
     answer:
-      "AniDachi runs on YouTube, Crunchyroll and Netflix and connects to its own services. It does not request access to every website. See the Security page for the full permission list.",
+      "AniDachi runs on supported streaming sites and connects to its own services. It does not request access to every website. See the Security page for the full permission list.",
   },
 ];

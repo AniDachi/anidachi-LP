@@ -1,0 +1,7 @@
+.logo { display: block; width: auto; height: var(--mark-height); object-fit: contain; }
+/* Allow room for the Disney arc, the Prime smile and the stacked HBO lettering. */
+.logo[alt="Disney+"] { height: calc(var(--mark-height) * 1.8); filter: brightness(0) invert(1); }
+.logo[alt="Prime Video"] { height: calc(var(--mark-height) * 1.32); }
+.logo[alt="HBO Max"] { height: calc(var(--mark-height) * 1.55); }
+.wordmark { display: inline-flex; align-items: center; gap: .22em; font-size: var(--mark-height); line-height: 1; letter-spacing: -.045em; font-weight: 650; }
+.wordmark svg { width: 1em; height: 1em; }

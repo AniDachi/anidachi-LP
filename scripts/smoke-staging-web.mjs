@@ -226,6 +226,33 @@ async function main() {
     console.warn(`Community count unavailable (HTTP ${community.status}); counter remains hidden`);
   }
 
+  // The guest return control and the Chrome popup example must ship alongside the capsule guide.
+  for (const [path, heading] of [
+    ["/extension", "From the Chrome extension"],
+    ["/de/erweiterung", "Über die Chrome-Erweiterung"],
+  ]) {
+    const page = await fetchManual(path, { headers: { cookie: stagingCookie } });
+    assertStatus(page, 200, path);
+    const html = await page.text();
+    // Both locales publish the walkthrough as HowTo data, including on prerendered pages.
+    const howTos = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+      .map((match) => JSON.parse(match[1])).filter((item) => item["@type"] === "HowTo");
+    if (!howTos.some((item) => item.step.some((step) => step.text.includes(heading))
+      && item.step.some((step) => step.text.includes("Back to video")))) {
+      throw new Error(path + ": missing localized room walkthrough");
+    }
+    if (path === "/extension") {
+      for (const marker of ['id="using-create-from-extension"', 'src="/demo/room-picker.webp"',
+        'id="using-open-the-capsule"', 'id="using-invite-a-friend"', 'id="return-to-video"']) {
+        if (!html.includes(marker)) throw new Error(path + ": missing " + marker);
+      }
+    }
+  }
+  const picker = await fetchManual("/demo/room-picker.webp", { headers: { cookie: stagingCookie } });
+  assertStatus(picker, 200, "Room tab screenshot");
+  assertHeaderIncludes(picker, "content-type", "image/webp", "Room tab screenshot");
+  console.log("English and German install walkthroughs and Chrome room picker passed");
+
   const apiRooms = await fetchManual("/api/rooms", { method: "POST" });
   assertStatus(apiRooms, 401, "POST /api/rooms without access");
   assertHeaderIncludes(apiRooms, "content-type", "application/json", "POST /api/rooms");
