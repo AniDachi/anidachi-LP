@@ -18,16 +18,13 @@ import { InstallLink } from "@/components/install-link";
 import { StoreRatingLine } from "@/components/store-rating-line";
 import { EXTENSION_BROWSER_LABEL } from "@/lib/extension-store";
 
-// Core positioning (ANI-36): the title and H1 stay fixed. Only the platform list
-// in the lead and meta description grows, and only once a platform is supported.
-// Hub links live in the platform tiles further down the page.
 const COPY = {
   en: {
     h1: "Watch movies, shows and anime together,",
     h1Accent: "in sync",
     lead: (
       <>
-        Watch Netflix, Crunchyroll and YouTube with friends, wherever they are.
+        Turn movie night into a room your friends can join from anywhere.
         <br className="hidden md:inline" /> Press play once and it plays for everyone. Friends join free.
       </>
     ),
@@ -46,7 +43,7 @@ const COPY = {
     h1Accent: "synchron",
     lead: (
       <>
-        Watch Together für Netflix, Crunchyroll und YouTube, egal wo ihr seid.
+        Lade deine Freunde zum gemeinsamen Filmabend ein, egal wo ihr seid.
         <br className="hidden md:inline" /> Einmal Play drücken, und alle schauen mit. Freunde sind gratis dabei.
       </>
     ),

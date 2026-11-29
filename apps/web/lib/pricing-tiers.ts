@@ -72,9 +72,9 @@ export const PRICING_PLAN_MATRIX_ROWS: CompareTableRow[] = [
   {
     feature: "Platforms",
     values: {
-      free: "Crunchyroll, YouTube, Netflix",
-      plus: "Crunchyroll, YouTube, Netflix",
-      pro: "Crunchyroll, YouTube, Netflix",
+      free: "All supported platforms",
+      plus: "All supported platforms",
+      pro: "All supported platforms",
     },
   },
   {
@@ -113,8 +113,8 @@ export const PRICING_PLAN_MATRIX_ROWS: CompareTableRow[] = [
     feature: "Record & edit progress",
     values: {
       free: "no",
-      plus: "Yes — all three platforms",
-      pro: "Yes — all three platforms",
+      plus: "Yes",
+      pro: "Yes",
     },
   },
   {
@@ -166,9 +166,9 @@ export const PRICING_TIERS: PricingTierMarketing[] = [
     priceDisplay: "$0",
     priceSuffix: "/month",
     audience: "Try AniDachi and join friends in their rooms",
-    summary: "Crunchyroll, YouTube, Netflix — join free, host with a daily limit",
+    summary: "All supported platforms — join free, host with a daily limit",
     features: [
-      "Crunchyroll, YouTube, Netflix",
+      "All supported platforms",
       `Host your own room: ${freeHostMins} min/day`,
       `Up to ${freePolicy.maxParticipants} people (incl. host)`,
       `Up to ${freePolicy.maxCameras} cameras & ${freePolicy.maxMicrophones} mics`,
@@ -185,13 +185,13 @@ export const PRICING_TIERS: PricingTierMarketing[] = [
     priceDisplay: PRICING_PLUS_LABEL,
     priceSuffix: "/month",
     audience: "Your room. Your favorite people.",
-    summary: "No daily host limit — record progress on all three platforms",
+    summary: "No daily host limit — save your watch progress",
     features: [
-      "Crunchyroll, YouTube, Netflix",
+      "All supported platforms",
       "Host your own room: no daily limit",
       `Up to ${plusPolicy.maxParticipants} people (incl. host)`,
       `Up to ${plusPolicy.maxCameras} cameras & ${plusPolicy.maxMicrophones} mics`,
-      "Record & edit progress on all three platforms",
+      "Record & edit your watch progress",
       "Resume from saved spot",
       "Join friends' rooms",
       "Sync, chat & reactions",
@@ -227,7 +227,7 @@ export function pricingFreeTier(
 	const base = PRICING_TIERS[0]!;
 	if (mode === "legacy") return base;
 	const common = [
-		"Crunchyroll, YouTube, Netflix",
+		"All supported platforms",
 		"Join friends’ rooms for free",
 		"Synced video, chat & reactions",
 		"View, resume & delete saved history",

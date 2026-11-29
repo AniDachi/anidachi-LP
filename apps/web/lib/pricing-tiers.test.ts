@@ -49,7 +49,7 @@ test("published room limits and platform access match the active plan policies",
 				? "No daily limit"
 				: `${policy.dailyHostSeconds / 60} min/day`,
 		);
-		assert.equal(platforms[tier], "Crunchyroll, YouTube, Netflix");
+		assert.equal(platforms[tier], "All supported platforms");
 	}
 
 	assert.deepEqual(

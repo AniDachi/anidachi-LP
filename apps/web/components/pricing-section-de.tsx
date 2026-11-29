@@ -10,6 +10,7 @@ import { InstallLink } from "@/components/install-link";
 import { ResponsiveCompareTable } from "@/components/responsive-compare-table";
 import { trackConversion } from "@/lib/conversion-events";
 import { DE_INSTALL_CTA_LABEL, DE_INSTALL_HUB_PATH } from "@/lib/install-cta";
+import { DE_HERO_FINE_PRINT } from "@/lib/locale/de-copy";
 import type { BillingPeriod } from "@/lib/billing-view";
 import { PUBLISHED_PRICING, type CheckoutTier } from "@/lib/pricing-tiers";
 import "./pricing.css";
@@ -45,7 +46,7 @@ const TIERS: {
       "Jeden Tag 30 Minuten kostenlos",
       `Bis zu ${free.maxParticipants} Personen, dich eingeschlossen`,
       `Bis zu ${free.maxCameras} Kameras und ${free.maxMicrophones} Mikrofone`,
-      "Crunchyroll, YouTube, Netflix",
+      "Alle unterstützten Dienste",
       "Räumen von Freunden kostenlos beitreten",
       "Synchrones Video, Chat und Reaktionen",
       "Gespeicherten Verlauf ansehen, fortsetzen und löschen",
@@ -58,7 +59,7 @@ const TIERS: {
     featureHeading: `Bis zu ${plus.maxParticipants - 1} Freunde treten kostenlos bei`,
     features: [
       "Kein tägliches Zeitlimit als Gastgeber",
-      "Crunchyroll, YouTube, Netflix",
+      "Alle unterstützten Dienste",
       "Synchrones Video, Chat und Reaktionen",
       `Bis zu ${plus.maxCameras} Kameras und ${plus.maxMicrophones} Mikrofone`,
       "Schaufortschritt speichern, bearbeiten und fortsetzen",
@@ -72,7 +73,7 @@ const TIERS: {
     featureHeading: `Bis zu ${pro.maxParticipants - 1} Freunde treten kostenlos bei`,
     features: [
       "Kein tägliches Zeitlimit als Gastgeber",
-      "Crunchyroll, YouTube, Netflix",
+      "Alle unterstützten Dienste",
       "Synchrones Video, Chat und Reaktionen",
       `Bis zu ${pro.maxCameras} Kameras und ${pro.maxMicrophones} Mikrofone`,
       "Schaufortschritt speichern, bearbeiten und fortsetzen",
@@ -90,12 +91,12 @@ function matrixRows(period: BillingPeriod) {
   };
   return [
     { feature: "Preis", values: { free: "Kostenlos", plus: priceText("plus"), pro: priceText("pro") } },
-    { feature: "Dienste", values: { free: "Crunchyroll, YouTube, Netflix", plus: "Crunchyroll, YouTube, Netflix", pro: "Crunchyroll, YouTube, Netflix" } },
-    { feature: "Eigenen Raum veranstalten", values: { free: "30 Min. pro Tag", plus: "Kein Tageslimit", pro: "Kein Tageslimit" } },
+    { feature: "Dienste", values: { free: "Alle unterstützten Dienste", plus: "Alle unterstützten Dienste", pro: "Alle unterstützten Dienste" } },
+    { feature: "Eigenen Raum veranstalten", values: { free: DE_HERO_FINE_PRINT, plus: "Kein Tageslimit", pro: "Kein Tageslimit" } },
     { feature: "Personen im Raum (inkl. Gastgeber)", values: { free: `Bis zu ${free.maxParticipants}`, plus: `Bis zu ${plus.maxParticipants}`, pro: `Bis zu ${pro.maxParticipants}` } },
     { feature: "Kameras gleichzeitig", values: { free: `Bis zu ${free.maxCameras}`, plus: `Bis zu ${plus.maxCameras}`, pro: `Bis zu ${pro.maxCameras}` } },
     { feature: "Mikrofone gleichzeitig", values: { free: `Bis zu ${free.maxMicrophones}`, plus: `Bis zu ${plus.maxMicrophones}`, pro: `Bis zu ${pro.maxMicrophones}` } },
-    { feature: "Fortschritt speichern und bearbeiten", values: { free: "no", plus: "Ja, auf allen drei Diensten", pro: "Ja, auf allen drei Diensten" } },
+    { feature: "Fortschritt speichern und bearbeiten", values: { free: "no", plus: "Ja", pro: "Ja" } },
     { feature: "Gespeicherten Verlauf ansehen und fortsetzen", values: { free: "yes", plus: "yes", pro: "yes" } },
     { feature: "Räumen von Freunden beitreten", values: { free: "yes", plus: "yes", pro: "yes" } },
     { feature: "Synchronisation, Chat und Reaktionen", values: { free: "yes", plus: "yes", pro: "yes" } },

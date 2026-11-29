@@ -1,5 +1,6 @@
 "use client";
 
+import { homePlatformList } from "@/lib/home-platforms";
 import { useState } from "react";
 import Link from "next/link";
 import {
@@ -54,7 +55,7 @@ const rows: {
 		feature: "Platforms",
 		icon: Monitor,
 		values: {
-			anidachi: "Crunchyroll, YouTube, Netflix",
+			anidachi: homePlatformList("en"),
 			teleparty: "YouTube, Netflix + more",
 			crunchyrollParty: "Crunchyroll",
 			discord: "Shared app or screen",
@@ -114,7 +115,7 @@ const rows: {
 
 /** German labels and values for /de, same rows and order as `rows` (checked 2026-09-30). */
 const ROWS_DE: { feature: string; values: Record<Product, string> }[] = [
-	{ feature: "Dienste", values: { anidachi: "Crunchyroll, YouTube, Netflix", teleparty: "YouTube, Netflix und mehr", crunchyrollParty: "Crunchyroll", discord: "Geteilte App oder geteilter Bildschirm" } },
+	{ feature: "Dienste", values: { anidachi: homePlatformList("de"), teleparty: "YouTube, Netflix und mehr", crunchyrollParty: "Crunchyroll", discord: "Geteilte App oder geteilter Bildschirm" } },
 	{ feature: "Zusammen schauen", values: { anidachi: "Synchrone Player", teleparty: "Synchrone Player", crunchyrollParty: "Synchrone Player", discord: "Bildschirm teilen" } },
 	{ feature: "Chat & Reaktionen", values: { anidachi: "Direkt auf dem Video", teleparty: "Chat-Seitenleiste · Eigene Reaktionen (Premium)", crunchyrollParty: "Live-Chat & Reaktionen", discord: "Kanal oder DM · Reaktionen auf Nachrichten" } },
 	{ feature: "Sprache & Video", values: { anidachi: "Eingebaut", teleparty: "Premium", crunchyrollParty: "Nicht angegeben", discord: "Eingebaut" } },

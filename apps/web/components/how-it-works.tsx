@@ -18,7 +18,7 @@ const steps = [
   {
     icon: Play,
     title: "Open a video",
-    description: "Choose something to watch on YouTube, Crunchyroll, or Netflix.",
+    description: "Open a movie, episode or video on a supported streaming service.",
   },
   {
     icon: Users,
@@ -37,7 +37,7 @@ const steps = [
 const stepsDe = [
   { icon: Chrome, title: "AniDachi installieren", description: "Hol dir die Erweiterung im Chrome Web Store." },
   { icon: LogIn, title: "Anmelden", description: "Öffne die Erweiterung und melde dich bei deinem AniDachi-Konto an." },
-  { icon: Play, title: "Video öffnen", description: "Such dir etwas auf YouTube, Crunchyroll oder Netflix aus." },
+  { icon: Play, title: "Video öffnen", description: "Öffne einen Film, eine Folge oder ein Video bei einem unterstützten Streamingdienst." },
   { icon: Users, title: "Raum erstellen oder beitreten", description: "Erstelle einen Raum und teile den Link, oder tritt dem Raum eines Freundes bei." },
   { icon: MessageSquare, title: "Zusammen schauen", description: "Schaut synchron, chattet und reagiert gemeinsam." },
 ];
