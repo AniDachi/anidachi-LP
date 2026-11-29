@@ -468,3 +468,97 @@ it("Google email proof is copied only from the provider boolean",async()=>{
   const p=await exchangeGoogleCode("fixture-code","https://staging.anidachi.app","V".repeat(43));assert.equal(p.emailVerified,verified===true);
  }
 });
+
+function firstTouchCallbackRequest(state: string, correlationSecret: string, firstTouch: string | null): NextRequest {
+  const cookies = [`${oauthCorrelationCookieName(state)}=${correlationSecret}`];
+  if (firstTouch !== null) cookies.push(`anidachi_first_touch=${firstTouch}`);
+  return new NextRequest(
+    `https://staging.anidachi.app/api/auth/callback/google?code=code&state=${state}`,
+    { headers: { cookie: cookies.join("; ") } },
+  );
+}
+
+const fixtureFirstTouch = encodeURIComponent(
+  JSON.stringify({ p: "/netflix-watch-party", r: "www.google.com", u: "utm_source=chatgpt.com" }),
+);
+
+it("a new account saves where it came from once, with provider and sign-in flow", async () => {
+  const saved: unknown[] = [];
+  let cookiesSet = 0;
+  const response = await handleOAuthCallback({
+    provider: "google",
+    request: firstTouchCallbackRequest(secret(31), secret(32), fixtureFirstTouch),
+    exchangeFn: async () => profile("google-user"),
+    dependencies: {
+      consumeTransaction: async () => ({ returnTo: "/friend/invite/opaque", codeVerifier: "V".repeat(43) }),
+      upsertUser: async () => ({ id: "new-user", created_at: new Date().toISOString() }) as never,
+      recordFirstTouch: async (row) => { saved.push(row); },
+      issueTokenPair: async () => ({ accessToken: "access", refreshToken: "refresh" }),
+      setAuthCookies: () => { cookiesSet++; },
+    },
+  });
+  assert.equal(response.headers.get("location"), "https://staging.anidachi.app/friend/invite/opaque");
+  assert.equal(cookiesSet, 1);
+  assert.deepEqual(saved, [{
+    userId: "new-user",
+    provider: "google",
+    flow: "friend_invite",
+    firstTouch: {
+      first_landing_path: "/netflix-watch-party",
+      first_referrer_host: "www.google.com",
+      first_utm: "utm_source=chatgpt.com",
+    },
+  }]);
+});
+
+it("a new account without a marketing visit still saves its flow with no landing page", async () => {
+  const saved: unknown[] = [];
+  await handleOAuthCallback({
+    provider: "google",
+    request: firstTouchCallbackRequest(secret(33), secret(34), null),
+    exchangeFn: async () => profile("google-user"),
+    dependencies: {
+      consumeTransaction: async () => ({ returnTo: "/extension/connect?handoff=opaque", codeVerifier: "V".repeat(43) }),
+      upsertUser: async () => ({ id: "new-user", created_at: new Date().toISOString() }) as never,
+      recordFirstTouch: async (row) => { saved.push(row); },
+      issueTokenPair: async () => ({ accessToken: "access", refreshToken: "refresh" }),
+      setAuthCookies: () => {},
+    },
+  });
+  assert.deepEqual(saved, [{ userId: "new-user", provider: "google", flow: "extension", firstTouch: {} }]);
+});
+
+it("an existing account sign-in never writes a first touch", async () => {
+  let calls = 0;
+  await handleOAuthCallback({
+    provider: "google",
+    request: firstTouchCallbackRequest(secret(35), secret(36), fixtureFirstTouch),
+    exchangeFn: async () => profile("google-user"),
+    dependencies: {
+      consumeTransaction: async () => ({ returnTo: "/account", codeVerifier: "V".repeat(43) }),
+      upsertUser: async () => ({ id: "old-user", created_at: "2026-01-01T00:00:00.000Z" }) as never,
+      recordFirstTouch: async () => { calls++; },
+      issueTokenPair: async () => ({ accessToken: "access", refreshToken: "refresh" }),
+      setAuthCookies: () => {},
+    },
+  });
+  assert.equal(calls, 0);
+});
+
+it("a first-touch outage cannot block a new account sign-in", async () => {
+  let cookiesSet = 0;
+  const response = await handleOAuthCallback({
+    provider: "google",
+    request: firstTouchCallbackRequest(secret(37), secret(38), fixtureFirstTouch),
+    exchangeFn: async () => profile("google-user"),
+    dependencies: {
+      consumeTransaction: async () => ({ returnTo: "/account", codeVerifier: "V".repeat(43) }),
+      upsertUser: async () => ({ id: "new-user", created_at: new Date().toISOString() }) as never,
+      recordFirstTouch: async () => { throw new Error("unavailable"); },
+      issueTokenPair: async () => ({ accessToken: "access", refreshToken: "refresh" }),
+      setAuthCookies: () => { cookiesSet++; },
+    },
+  });
+  assert.equal(response.headers.get("location"), "https://staging.anidachi.app/account");
+  assert.equal(cookiesSet, 1);
+});

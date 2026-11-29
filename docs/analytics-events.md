@@ -41,6 +41,14 @@ Added 2026-11-08 after the funnel audit. Code-only: no database, link or extensi
 `captureFirstLandingPath()` also writes a first-party cookie `anidachi_first_touch`
 (`{p: path, r: referrer host, u: utm}`, 90 days, written once). The server reads it at sign-up.
 
+New accounts also save it in Supabase, in `public.user_first_touch` (one row per user,
+service role only): `provider`, `flow`, `landing_path`, `referrer_host`, `utm`,
+`captured_at`. Both sign-in paths write it (`handle-oauth-callback.ts` and
+`email-login-routes.ts`). The write is best effort and never blocks a sign-in.
+Unlike the Amplitude events, it runs on staging too. A user with no marketing visit
+before signing up (for example a direct Chrome Web Store install) gets a row with a
+`flow` and no landing page. Accounts created before this shipped have no row.
+
 ## GA4 Admin (manual)
 
 Custom dimensions: `placement`, `page_template`, `cta_variant`, `seo_landing_path`, `cta_experiment`.

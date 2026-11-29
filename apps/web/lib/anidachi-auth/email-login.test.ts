@@ -67,6 +67,9 @@ function setup() {
 				refreshToken: "existing-contract-refresh",
 			};
 		},
+		recordFirstTouch: async (row: { userId: string; flow: string }) => {
+			calls.push(`first_touch:${row.userId}:${row.flow}`);
+		},
 	};
 	return { deps, calls, getCode: () => sentCode };
 }
@@ -311,4 +314,48 @@ test("Resend sends to one recipient with idempotency; provider failures expose n
 		if (key === undefined) delete process.env.RESEND_API_KEY;
 		else process.env.RESEND_API_KEY = key;
 	}
+});
+test("a new email account saves where it came from once; an existing one never does", async () => {
+	const firstTouch = encodeURIComponent(
+		JSON.stringify({ p: "/guides/is-teleparty-free", r: "www.bing.com" }),
+	);
+	const cookie = `${emailCookieName(id)}=${browser}; anidachi_first_touch=${firstTouch}`;
+	for (const isNew of [true, false]) {
+		const saved: unknown[] = [];
+		const f = setup();
+		const response = await createEmailLoginRoutes({
+			...f.deps,
+			consume: async () => ({ ...(await f.deps.consume()), user_id: "new-user", is_new: isNew }),
+			recordFirstTouch: async (row) => {
+				saved.push(row);
+			},
+		}).verify(verifyRequest("123456", { cookie }));
+		assert.equal(response.status, 200);
+		assert.deepEqual(
+			saved,
+			isNew
+				? [{
+					userId: "new-user",
+					provider: "email",
+					flow: "extension",
+					firstTouch: {
+						first_landing_path: "/guides/is-teleparty-free",
+						first_referrer_host: "www.bing.com",
+					},
+				}]
+				: [],
+		);
+	}
+});
+test("a first-touch outage cannot block a new email account sign-in", async () => {
+	const f = setup();
+	const response = await createEmailLoginRoutes({
+		...f.deps,
+		consume: async () => ({ ...(await f.deps.consume()), is_new: true }),
+		recordFirstTouch: async () => {
+			throw new Error("unavailable");
+		},
+	}).verify(verifyRequest());
+	assert.equal(response.status, 200);
+	assert.match(response.headers.get("set-cookie")!, /HttpOnly/);
 });

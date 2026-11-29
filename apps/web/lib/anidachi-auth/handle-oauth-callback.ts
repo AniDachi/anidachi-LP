@@ -1,7 +1,10 @@
 import { recordVerifiedAccountEmail } from "./verified-email";
 import { checkoutLoginErrorPath } from "../checkout-selection";
 import { NextRequest, NextResponse } from "next/server";
-import { upsertUser as defaultUpsertUser } from "./db";
+import {
+  recordUserFirstTouch as defaultRecordFirstTouch,
+  upsertUser as defaultUpsertUser,
+} from "./db";
 import {
   consumeOAuthLoginTransaction,
   oauthCorrelationCookieName,
@@ -29,6 +32,7 @@ type HandleOAuthCallbackDependencies = {
   recordVerifiedEmail?: typeof recordVerifiedAccountEmail;
   consumeTransaction?: typeof consumeOAuthLoginTransaction;
   upsertUser?: typeof defaultUpsertUser;
+  recordFirstTouch?: typeof defaultRecordFirstTouch;
   issueTokenPair?: typeof defaultIssueTokenPair;
   setAuthCookies?: typeof defaultSetAuthCookies;
 };
@@ -213,9 +217,22 @@ async function handleOAuthCallbackInner({
   const setAuthCookies = dependencies.setAuthCookies ?? defaultSetAuthCookies;
   setAuthCookies(response, tokens.accessToken, tokens.refreshToken);
 
+  const isNew = createdJustNow((user as { created_at?: unknown }).created_at);
+  const flow = signInFlow(transaction.returnTo);
+  if (isNew) {
+    try {
+      await (dependencies.recordFirstTouch ?? defaultRecordFirstTouch)({
+        userId: user.id,
+        provider,
+        flow,
+        firstTouch: readFirstTouch(request.headers.get("cookie")),
+      });
+    } catch {
+      // Attribution only; it must never block a sign-in.
+    }
+  }
+
   try {
-    const isNew = createdJustNow((user as { created_at?: unknown }).created_at);
-    const flow = signInFlow(transaction.returnTo);
     emitServerEvent({
       eventType: isNew ? "sign_up" : "login",
       userId: user.id,
