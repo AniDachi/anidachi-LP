@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { WEB_HTTP_BASE } from "./constants";
+import { PopupRoomWelcome } from "./popup-room-welcome";
 import welcomeChalkPath from "./assets/welcome-chalk-path.png";
 import welcomeChalkNumbers from "./assets/welcome-chalk-numbers.png";
 
@@ -8,11 +9,12 @@ import welcomeChalkNumbers from "./assets/welcome-chalk-numbers.png";
 const WELCOME_ACKNOWLEDGED_KEY = "anidachi.welcomeAcknowledged.v1";
 
 // Informational until acknowledged on this installation; never authorizes recording.
-export function PopupWelcome({ active, onDismiss }: {
+export function PopupWelcome({ active, fullscreen = false, onDismiss }: {
   active: boolean;
+  fullscreen?: boolean;
   onDismiss?: () => void;
 }) {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState<boolean | null>(null);
   useEffect(() => {
     let current = true;
     void (async () => {
@@ -38,7 +40,12 @@ export function PopupWelcome({ active, onDismiss }: {
     })();
   };
 
-  if (!active || !visible) return null;
+  if (!active) return null;
+  if (fullscreen && visible === null) {
+    return <div className="room-welcome" aria-busy="true" aria-label="Loading introduction" />;
+  }
+  if (!visible) return null;
+  if (fullscreen) return <PopupRoomWelcome onAcknowledge={acknowledge} />;
   return (
     <section className="popup-welcome" aria-label="Welcome to AniDachi">
       <style>{styles}</style>

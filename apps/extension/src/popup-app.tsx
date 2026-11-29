@@ -96,6 +96,8 @@ import {
 
 export { PopupNavigation, type PopupTab } from "./popup-navigation";
 
+const fullscreenRoomWelcome = import.meta.env.WXT_EXTENSION_CHANNEL === "staging";
+
 type SocialPanelData = SocialSnapshot;
 
 type PopupSocialActionKey =
@@ -875,6 +877,11 @@ export function PopupApp() {
   return (
     <main className="popup-shell" ref={shellRef} data-starting={authChecking}>
       <style>{popupStyles}</style>
+      {fullscreenRoomWelcome && (
+        <PopupWelcome active fullscreen onDismiss={() => requestAnimationFrame(() => {
+          shellRef.current?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus();
+        })} />
+      )}
       <header className="popup-topbar">
         <div className="popup-profile">
           <button
@@ -939,8 +946,10 @@ export function PopupApp() {
         inboxUnseenCount={accountUser?.id && inboxState.ownerUserId === accountUser.id ? popupInboxBadgeCount(inboxModel) : 0} />
 
       <PopupRetainedPanel key={`${accountUser?.id}:resources`} active={activeTab === "resources"} tab="resources">
-        <PopupWelcome active={activeTab === "resources" && !settingsOpen && !authChecking}
-          onDismiss={() => shellRef.current?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus()} />
+        {!fullscreenRoomWelcome && (
+          <PopupWelcome active={activeTab === "resources" && !settingsOpen && !authChecking}
+            onDismiss={() => shellRef.current?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus()} />
+        )}
         <div className="popup-watch-content">
         <PopupWatchHistoryPanel
           key={accountUser?.id ?? "signed-out"}
