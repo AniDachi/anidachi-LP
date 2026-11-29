@@ -10,6 +10,7 @@ import "../src/zod-csp";
 import {
   createIntroductionClaim,
   PLAYER_INTRODUCTION_MESSAGE,
+  POPUP_HOST_INTRODUCTION_MESSAGE,
 } from "../src/player-onboarding-storage";
 import { handleHostingAccessMessage, isHostingAccessMessage } from "../src/hosting-access-client";
 import { handleAccountHostingStatusMessage, isAccountHostingStatusMessage } from "../src/account-hosting-status-client";
@@ -287,8 +288,21 @@ export default defineBackground(() => {
   const hostingDependencies = { getSession: getStoredAuthTokens, refresh: refreshExtensionSession, request: free20.request };
   registerWebsitePresence();
   registerOnboardingCheckoutBridge();
-  const claimIntroduction = createIntroductionClaim(chrome.storage.local);
+  const claimIntroduction = createIntroductionClaim(chrome.storage.local, chrome.storage.session);
   chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    if (message?.type === POPUP_HOST_INTRODUCTION_MESSAGE) {
+      const tabId = sender.tab?.id;
+      if (sender.id !== chrome.runtime.id || tabId === undefined ||
+        (message.action !== "remember" && message.action !== "claim") ||
+        typeof message.roomId !== "string" || !message.roomId ||
+        typeof message.owner !== "string" || !message.owner) {
+        sendResponse({ allowed: false });
+      } else {
+        void claimIntroduction({ action: message.action, tabId, roomId: message.roomId, owner: message.owner })
+          .then(allowed => sendResponse({ allowed }));
+      }
+      return true;
+    }
     if (message?.type === PLAYER_INTRODUCTION_MESSAGE) {
       // Every release channel shares the same installation-local claim.
       if (

@@ -48,6 +48,7 @@ import { CapsuleFriendsPanel, createCapsuleFriendLinkCache } from "./capsule-fri
 import { subscribeToAccountInboxForUser, accountInboxSocialSignature } from "./account-inbox-cache";
 import { AnidachiLogoMark } from "./anidachi-logo-mark";
 import { PlayerOnboarding } from "./player-onboarding";
+import { POPUP_HOST_INTRODUCTION_MESSAGE } from "./player-onboarding-storage";
 import { AUTH_TOKENS_KEY, extensionAuthSessionKey as roomAuthSessionKey, normalizeExtensionAuthTokens, type AuthenticatedUser, type ExtensionAuthTokens } from "./auth-tokens";
 import { ANIDACHI_BUILD_ID, WEB_HTTP_BASE } from "./constants";
 import { CurrentResourcePanel } from "./current-resource-panel";
@@ -626,6 +627,7 @@ export function OverlayApp({ adapter, adapterActive = true }: OverlayAppProps) {
 	const [status, setStatus] = useState<RoomConnectionStatus>("idle");
 	const [panelOpen, setPanelOpen] = useState(false);
 	const [introductionActive, setIntroductionActive] = useState(false);
+	const [popupTourRoom, setPopupTourRoom] = useState<string | null>(null);
 	const [messageComposerOpen, setMessageComposerOpen] = useState(false);
 	const [roomCreatePending, setRoomCreatePending] = useState(false);
 	const [roomStartPending, setRoomStartPending] = useState(false);
@@ -4891,6 +4893,13 @@ export function OverlayApp({ adapter, adapterActive = true }: OverlayAppProps) {
 					participantRef.current?.id === activeParticipant.id,
 				adapter.provider,
 			);
+			if (connected && reason === "popup" && isCurrentCreate() && participantRef.current?.id === activeParticipant.id) {
+				void chrome.runtime.sendMessage({
+					type: POPUP_HOST_INTRODUCTION_MESSAGE, action: "remember", owner: activeParticipant.id, roomId: created.roomId,
+				}).then(result => {
+					if (result?.allowed) setPopupTourRoom(created.roomId);
+				}).catch(() => {});
+			}
 			return connected ? created : null;
 		},
 		[
@@ -6459,6 +6468,10 @@ export function OverlayApp({ adapter, adapterActive = true }: OverlayAppProps) {
 			<style>{overlayStyles}</style>
 			<PlayerOnboarding
 				adapter={adapter}
+				popupHostId={import.meta.env.WXT_EXTENSION_CHANNEL === "staging" && isHost && isConnected && roomSnapshotReady ? participant?.id : undefined}
+				popupTourRoom={popupTourRoom}
+				showCatalogTip={import.meta.env.WXT_EXTENSION_CHANNEL === "staging" &&
+					["netflix", "primevideo", "disneyplus", "hbomax", "crunchyroll", "youtube"].includes(adapter.provider)}
 				ready={adapterActive && identityLoaded && !extensionContextInvalidated}
 				canStart={() =>
 					roomSessionLoadedForUserId === (participant?.id ?? null) &&

@@ -44,14 +44,14 @@ import {
 	registerPlayerIntroductionRoot,
 } from "./player-onboarding-input";
 import { PracticePanel } from "./player-onboarding-panel";
-import { PLAYER_INTRODUCTION_MESSAGE } from "./player-onboarding-storage";
+import { PLAYER_INTRODUCTION_MESSAGE, POPUP_HOST_INTRODUCTION_MESSAGE } from "./player-onboarding-storage";
 import { playerOnboardingStyles } from "./player-onboarding-styles";
 import type { VideoAdapter } from "./source-adapters/core/types";
 import type { useAccountHostingStatus } from "./use-account-hosting-status";
 import type { HostingDisplayState } from "./use-hosting-access";
 
-type Step = "launcher" | "create" | "invite" | "chat" | "camera" | "settings";
-const STEP_COUNT = 6;
+const ALL_STEPS = ["launcher", "create", "invite", "return", "chat", "camera", "settings"] as const;
+type Step = typeof ALL_STEPS[number];
 const VIDEO_WARMUP_MS = 2_000;
 const FINISH_ROLL_MS = 1_200;
 const FINISH_FADE_MS = 160;
@@ -60,6 +60,9 @@ export interface PlayerOnboardingProps {
 	ready: boolean;
 	canStart: () => boolean;
 	roomId: string | null;
+	popupHostId?: string;
+	popupTourRoom?: string | null;
+	showCatalogTip?: boolean;
 	resource: CurrentResourceDisplay | null;
 	accountPlan?: AuthenticatedUserPlan | null;
 	hosting?: HostingDisplayState;
@@ -104,7 +107,6 @@ export function getPlayerIntroductionOffer(
 
 const copy = {
 	launcher: {
-		number: 1,
 		title: (
 			<>
 				Welcome to <br />
@@ -114,7 +116,6 @@ const copy = {
 		text: "Watch together with friends.\nClick the icon to get started.",
 	},
 	create: {
-		number: 2,
 		title: (
 			<>
 				Your <em>room</em>
@@ -125,7 +126,6 @@ const copy = {
 		text: "Create rooms with Plus or Pro.\nYour friends join free.",
 	},
 	invite: {
-		number: 3,
 		title: (
 			<>
 				Invite a <br />
@@ -134,8 +134,11 @@ const copy = {
 		),
 		text: "Share the link with your friends.\nWatch, chat and react together.",
 	},
+	return: {
+		title: <>Back to <em>video.</em></>,
+		text: "When you browse the catalog, your room stays in the AniDachi capsule. While the host has a video open, guests can click Back to video to return to it.",
+	},
 	chat: {
-		number: 4,
 		title: (
 			<>
 				Chat with <em>Enter.</em>
@@ -144,7 +147,6 @@ const copy = {
 		text: "Press Enter to open chat while watching.",
 	},
 	camera: {
-		number: 5,
 		title: (
 			<>
 				Camera <em>&amp; mic.</em>
@@ -153,7 +155,6 @@ const copy = {
 		text: "Talk with friends while you watch.",
 	},
 	settings: {
-		number: 6,
 		title: (
 			<>
 				Make it <em>yours.</em>
@@ -267,12 +268,14 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 	}, [exit]);
 
 	useEffect(() => {
-		if (!props.ready) return;
-		const { adapter } = props;
+		const { adapter, roomId, popupHostId } = props;
+		if (!props.ready || (roomId && !popupHostId)) return;
+		const hostTour = Boolean(roomId && popupHostId);
 		let disposed = false,
 			attempted = false,
 			shown = false,
 			wasPlaying = false;
+		let attemptedWithMarker = false;
 		let fingerprint: string | null = null;
 		let warmup: { fingerprint: string; startedAt: number } | null = null;
 		const safe = () =>
@@ -282,8 +285,7 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 			adapter.getPlaybackSnapshot().phase === "content";
 		const available = () =>
 			safe() &&
-			!latest.current.roomId &&
-			latest.current.canStart() &&
+			(hostTour ? latest.current.roomId === roomId && latest.current.popupHostId === popupHostId : !latest.current.roomId && latest.current.canStart()) &&
 			document.visibilityState === "visible" &&
 			adapter.video.readyState >= 2 &&
 			!!root.current &&
@@ -300,7 +302,7 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 			setStep(null);
 			latest.current.onActiveChange(false);
 			if (
-				resume &&
+				resume && !hostTour &&
 				wasPlaying &&
 				!latest.current.roomId &&
 				safe() &&
@@ -317,16 +319,19 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 				// backgrounded; only a changed player/source or real room ends the tour.
 				if (
 					!safe() ||
-					latest.current.roomId ||
+					latest.current.roomId !== roomId ||
+					latest.current.popupHostId !== popupHostId ||
 					adapter.getFingerprint() !== fingerprint
 				) {
 					stop(false);
 					return;
 				}
-				if (adapter.getPlaybackSnapshot().playing) adapter.pause();
+				if (!hostTour && adapter.getPlaybackSnapshot().playing) adapter.pause();
 				return;
 			}
-			if (attempted) return;
+			// A live snapshot can arrive before the popup creation receipt is saved.
+			const hasMarker = hostTour && latest.current.popupTourRoom === roomId;
+			if (attempted && (!hasMarker || attemptedWithMarker)) return;
 			if (!available() || !frameReady()) {
 				warmup = null;
 				return;
@@ -340,10 +345,11 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 			// after this wait so navigation/loading does not consume the one-time tour.
 			if (performance.now() - warmup.startedAt < VIDEO_WARMUP_MS) return;
 			attempted = true;
+			attemptedWithMarker = hasMarker;
 			try {
-				const result = await chrome.runtime.sendMessage({
-					type: PLAYER_INTRODUCTION_MESSAGE,
-				});
+				const result = await chrome.runtime.sendMessage(hostTour ? {
+					type: POPUP_HOST_INTRODUCTION_MESSAGE, action: "claim", roomId, owner: popupHostId,
+				} : { type: PLAYER_INTRODUCTION_MESSAGE });
 				if (
 					result?.allowed !== true ||
 					!available() ||
@@ -353,10 +359,10 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 				)
 					return;
 				fingerprint = source;
-				wasPlaying = adapter.getPlaybackSnapshot().playing;
+				wasPlaying = !hostTour && adapter.getPlaybackSnapshot().playing;
 				if (wasPlaying) adapter.pause();
 				shown = true;
-				setStep("launcher");
+				setStep(hostTour ? "invite" : "launcher");
 				latest.current.onActiveChange(true);
 			} catch {
 				/* A lost extension context must leave the player usable. */
@@ -394,10 +400,7 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 			document.removeEventListener("visibilitychange", update);
 			window.removeEventListener("pagehide", hide);
 		};
-	}, [props.adapter, props.ready]);
-	useEffect(() => {
-		if (props.roomId) close.current(false);
-	}, [props.roomId]);
+	}, [props.adapter, props.ready, props.roomId, props.popupHostId]);
 
 	useEffect(() => {
 		if (!active || !root.current) return;
@@ -540,7 +543,7 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 								? 38
 								: 64
 							: 96;
-			const cueEndY = step === "launcher" ? 22 : 38;
+			const cueEndY = step === "launcher" || step === "return" ? 22 : 38;
 			// Keep annotations outside the drawer. Compact players retain the
 			// short pointer; their left-column instructions stay readable.
 			const cue =
@@ -599,10 +602,17 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 
 	const created =
 		step === "invite" ||
+		step === "return" ||
 		step === "chat" ||
 		step === "camera" ||
 		step === "settings";
+	const steps = ALL_STEPS.filter(item =>
+		(props.showCatalogTip || item !== "return") &&
+		(!props.roomId || (item !== "launcher" && item !== "create"))
+	);
 	const details = step ? copy[step] : null;
+	const progress = step ? steps.indexOf(step) + 1 : 0;
+	const afterInvite = () => setStep(props.showCatalogTip ? "return" : "chat");
 	const offer = getPlayerIntroductionOffer(
 		props.accountPlan,
 		props.hosting,
@@ -668,6 +678,12 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 					>
 						<div className="tour-backdrop" aria-hidden />
 						<div className="top-bubble-reveal bubble-visible panel-open">
+							{step === "return" && (
+								<button type="button" className="tour-return-tab" data-tour-target="return"
+									onClick={() => setStep("chat")}>
+									<Play size={13} fill="currentColor" aria-hidden /> Back to video
+								</button>
+							)}
 							<button
 								className="top-bubble"
 								type="button"
@@ -707,10 +723,10 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 									if (step === "create") setStep("invite");
 								}}
 								onCopy={() => {
-									if (step === "invite") setStep("chat");
+									if (step === "invite") afterInvite();
 								}}
 								onInviteFriends={() => {
-									if (step === "invite") setStep("chat");
+									if (step === "invite") afterInvite();
 								}}
 							/>
 						)}
@@ -734,7 +750,7 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 								className={`tour-cue tour-cue-${step}`}
 								style={layout.cue}
 								direction={
-									step === "launcher"
+									step === "launcher" || step === "return"
 										? "up-right"
 										: step === "camera"
 											? "down-right"
@@ -751,7 +767,7 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 												? "Try either one"
 												: step === "camera"
 													? "Click either to continue"
-													: "Explore the settings"
+													: step === "return" ? "Try it here" : "Explore the settings"
 								}
 							/>
 						)}
@@ -1025,15 +1041,15 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 							{details && (
 								<ol
 									className="tour-progress"
-									aria-label={`Step ${details.number} of ${STEP_COUNT}`}
-									data-total={` / ${STEP_COUNT}`}
+									aria-label={`Step ${progress} of ${steps.length}`}
+									data-total={` / ${steps.length}`}
 								>
-									{Array.from({ length: STEP_COUNT }, (_, i) => i + 1).map(
+									{Array.from({ length: steps.length }, (_, i) => i + 1).map(
 										(number) => (
 											<li
 												key={number}
 												aria-current={
-													number === details.number ? "step" : undefined
+													number === progress ? "step" : undefined
 												}
 											>
 												{number}
