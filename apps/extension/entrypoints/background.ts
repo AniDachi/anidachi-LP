@@ -290,6 +290,18 @@ export default defineBackground(() => {
   registerOnboardingCheckoutBridge();
   const claimIntroduction = createIntroductionClaim(chrome.storage.local, chrome.storage.session);
   chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    if (message?.type === PLAYER_INTRODUCTION_MESSAGE) {
+      // Every release channel shares the same installation-local claim.
+      if (
+        sender.id !== chrome.runtime.id ||
+        !Number.isInteger(sender.tab?.id)
+      ) {
+        sendResponse({ allowed: false });
+      } else {
+        void claimIntroduction().then(allowed => sendResponse({ allowed }));
+      }
+      return true;
+    }
     if (message?.type === POPUP_HOST_INTRODUCTION_MESSAGE) {
       const tabId = sender.tab?.id;
       if (sender.id !== chrome.runtime.id || tabId === undefined ||
@@ -300,18 +312,6 @@ export default defineBackground(() => {
       } else {
         void claimIntroduction({ action: message.action, tabId, roomId: message.roomId, owner: message.owner })
           .then(allowed => sendResponse({ allowed }));
-      }
-      return true;
-    }
-    if (message?.type === PLAYER_INTRODUCTION_MESSAGE) {
-      // Every release channel shares the same installation-local claim.
-      if (
-        sender.id !== chrome.runtime.id ||
-        !Number.isInteger(sender.tab?.id)
-      ) {
-        sendResponse({ allowed: false });
-      } else {
-        void claimIntroduction().then(allowed => sendResponse({ allowed }));
       }
       return true;
     }
