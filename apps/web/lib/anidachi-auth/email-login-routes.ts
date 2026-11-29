@@ -21,11 +21,12 @@ import {
 import { sendEmailLoginCode } from "./email-login-mail";
 import { issueTokenPair } from "./tokens";
 import { setAuthCookies } from "./session";
-import { getUserIdentityById } from "./db";
+import { getUserIdentityById, recordUserFirstTouch } from "./db";
 import { needsProfileName } from "../profile-name";
 import {
 	emitServerEvent,
 	readFirstTouch,
+	runAfterResponse,
 	SIGNUP_FLAG_COOKIE,
 } from "../analytics-server-events";
 
@@ -37,6 +38,7 @@ type Dependencies = {
 	consume: typeof consumeEmailChallenge;
 	issueTokens: typeof issueTokenPair;
 	getUser: typeof getUserIdentityById;
+	recordFirstTouch: typeof recordUserFirstTouch;
 };
 const defaults: Dependencies = {
 	enabled: emailLoginEnabled,
@@ -46,6 +48,7 @@ const defaults: Dependencies = {
 	consume: consumeEmailChallenge,
 	issueTokens: issueTokenPair,
 	getUser: getUserIdentityById,
+	recordFirstTouch: recordUserFirstTouch,
 };
 function json(body: object, status = 200): NextResponse {
 	return NextResponse.json(body, {
@@ -174,6 +177,17 @@ export function createEmailLoginRoutes(overrides: Partial<Dependencies> = {}) {
 				const flow = returnTo.startsWith("/extension/connect")
 					? "extension"
 					: "website";
+				if (result.is_new) {
+					// Attribution only: saved after the response is sent, so it can
+					// never delay or block a sign-in.
+					const row = {
+						userId: result.user_id!,
+						provider: "email" as const,
+						flow,
+						firstTouch: readFirstTouch(request.headers.get("cookie")),
+					};
+					runAfterResponse(() => deps.recordFirstTouch(row));
+				}
 				emitServerEvent({
 					eventType: result.is_new ? "sign_up" : "login",
 					userId: result.user_id,

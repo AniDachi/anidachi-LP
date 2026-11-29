@@ -151,6 +151,40 @@ export type RoomMemberRow = {
 
 // ---------- User helpers ----------
 
+/**
+ * Saves where a new account came from, once. A later call for the same user is
+ * ignored, so a retry or a second sign-in cannot overwrite the first touch.
+ */
+export async function recordUserFirstTouch(params: {
+  userId: string;
+  provider: "google" | "discord" | "email";
+  flow: string;
+  // Same shape as FirstTouch in analytics-server-events.ts. Declared here so
+  // db.ts never imports that module: extension tests compile this file, and
+  // the extension cannot resolve the web-only "@/" imports it pulls in.
+  firstTouch: {
+    first_landing_path?: string;
+    first_referrer_host?: string;
+    first_utm?: string;
+  };
+}): Promise<void> {
+  const { error } = await db()
+    .from("user_first_touch")
+    .upsert(
+      {
+        user_id: params.userId,
+        provider: params.provider,
+        flow: params.flow,
+        landing_path: params.firstTouch.first_landing_path ?? null,
+        referrer_host: params.firstTouch.first_referrer_host ?? null,
+        utm: params.firstTouch.first_utm ?? null,
+      },
+      { onConflict: "user_id", ignoreDuplicates: true },
+    )
+    .abortSignal(AbortSignal.timeout(2000));
+  if (error) throw new Error(`Failed to record first touch: ${error.message}`);
+}
+
 export async function upsertUser(params: {
   email: string;
   display_name: string;
