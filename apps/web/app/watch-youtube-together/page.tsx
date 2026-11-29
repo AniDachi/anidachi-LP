@@ -188,7 +188,7 @@ export default function WatchYoutubeTogetherPage() {
         heroLead="Everyone watches on their own YouTube tab and account. AniDachi keeps play, pause and seeking in sync, with chat and calls on top."
         heroCtaLabel="Start a YouTube Watch Party"
         heroWorksOn={["YouTube", "Crunchyroll", "Netflix"]}
-        heroFinePrint="20 free minutes a day. Friends join free."
+        heroFinePrint="30 free minutes a day. Friends join free."
         answer={
           <>
             <strong>

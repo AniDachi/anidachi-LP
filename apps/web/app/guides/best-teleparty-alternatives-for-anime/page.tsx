@@ -241,7 +241,7 @@ export default function BestTelepartyAlternativesPage() {
               <>
                 A Chrome extension that syncs each person&apos;s own Crunchyroll,
                 Netflix or YouTube player, with chat, reactions and voice and
-                video calls included. Friends join free. A Free host gets 20
+                video calls included. Friends join free. A Free host gets 30
                 minutes a day for up to 4 people; Plus rooms hold {PLUS_ROOM} and
                 Pro rooms {PRO_ROOM}, with no daily limit. The limits: desktop
                 Chrome only, and three services today.

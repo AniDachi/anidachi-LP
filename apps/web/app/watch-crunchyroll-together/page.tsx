@@ -163,7 +163,7 @@ export default function WatchCrunchyrollTogetherPage() {
 				heroLead="Crunchyroll has no watch party button. AniDachi adds one."
 				heroCtaLabel="Start a Crunchyroll Watch Party"
 				heroWorksOn={["Crunchyroll", "YouTube", "Netflix"]}
-				heroFinePrint="20 free minutes a day. Friends join free."
+				heroFinePrint="30 free minutes a day. Friends join free."
 				answer={
 					<>
 							<strong>

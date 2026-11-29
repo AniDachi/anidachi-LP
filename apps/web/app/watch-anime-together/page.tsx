@@ -174,7 +174,7 @@ export default function WatchAnimeTogetherPage() {
         heroLead="Anime is better with friends. AniDachi keeps you in sync."
         heroCtaLabel="Start an Anime Watch Party"
         heroWorksOn={["Crunchyroll", "YouTube", "Netflix"]}
-        heroFinePrint="20 free minutes a day. Friends join free."
+        heroFinePrint="30 free minutes a day. Friends join free."
         answer={
           <>
             <strong>

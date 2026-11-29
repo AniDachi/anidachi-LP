@@ -222,7 +222,7 @@ export default function NetflixWatchPartyPage() {
         heroLead="Netflix has no watch party button. AniDachi adds one."
         heroCtaLabel="Start a Netflix Watch Party"
         heroWorksOn={["Netflix", "Crunchyroll", "YouTube"]}
-        heroFinePrint="20 free minutes a day. Friends join free."
+        heroFinePrint="30 free minutes a day. Friends join free."
         answer={
           <>
             <strong>

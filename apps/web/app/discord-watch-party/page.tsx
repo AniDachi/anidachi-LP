@@ -249,7 +249,7 @@ export default function DiscordWatchPartyPage() {
 			heroCtaLabel="Sync Your Discord Watch Party"
 			heroWorksOnLabel="Works with"
 			heroWorksOn={["your Discord call", "Crunchyroll", "YouTube", "Netflix"]}
-			heroFinePrint="20 free minutes a day. Friends join free."
+			heroFinePrint="30 free minutes a day. Friends join free."
 			answer={
 				<>
 					<strong>
@@ -405,7 +405,7 @@ export default function DiscordWatchPartyPage() {
 			/>
 			<p>
 				The honest limits of the third option: everyone needs desktop Chrome,
-				everyone needs their own access to the title, and Free hosts get 20 host minutes per UTC day for up to 4 people. If your group mixes phones and computers, or watches
+				everyone needs their own access to the title, and Free hosts get 30 host minutes per UTC day for up to 4 people. If your group mixes phones and computers, or watches
 				on Disney+, Hulu or HBO Max, AniDachi won&apos;t cover it. For the
 				feature-by-feature version, see{" "}
 				<Link href="/discord-watch-party">
