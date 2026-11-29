@@ -14,7 +14,7 @@ const PAGE_PATH = "/de";
 // "Watch Together" moves to the description and the hero subhead. The layout adds " | AniDachi".
 const PAGE_TITLE = "Watchparty: Filme, Serien, Anime zusammen schauen";
 const PAGE_DESCRIPTION =
-  "Watch Together und Watchparty: Filme, Serien und Anime auf Netflix, Crunchyroll und YouTube synchron mit Freunden schauen. Freunde machen kostenlos mit.";
+  "Watch Together und Watchparty: Filme, Serien und Anime synchron mit Freunden schauen. Freunde machen kostenlos mit.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -50,7 +50,7 @@ export default function GermanHomePage() {
       <FAQPageJsonLd questions={deHomeFAQ} />
       <HowToJsonLd
         name="So schaut ihr mit AniDachi zusammen"
-        description="AniDachi installieren, anmelden und einen Raum erstellen oder beitreten, um YouTube, Crunchyroll oder Netflix zusammen zu schauen."
+        description="AniDachi installieren, anmelden und einen Raum erstellen oder beitreten, um gemeinsam einen Film, eine Serie oder ein Video zu schauen."
         steps={howToStepsDe}
       />
     </>

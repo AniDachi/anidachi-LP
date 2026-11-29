@@ -1,128 +1,63 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
+import { homePlatforms } from "@/lib/home-platforms";
 import type { PageLocale } from "@/lib/locale/ui-strings";
+import { PLATFORM_GLYPHS } from "@/lib/platforms";
+import { SUPPORTED_PLATFORMS } from "@/lib/product-facts";
 import styles from "./upcoming-platforms.module.css";
-import { PLATFORM_GLYPHS, PLATFORM_LOGOS } from "@/lib/platforms";
-import { PLANNED_PLATFORMS, SUPPORTED_PLATFORMS } from "@/lib/product-facts";
 
-/** More German pages linked under the platform tiles on /de (the calendar had one inbound German link). */
-const DE_MORE_LINKS = [
-  { href: "/de/tools/crunchyroll-kalender", label: "Crunchyroll Kalender" },
-  { href: "/de/netflix-auf-discord-streamen", label: "Netflix auf Discord streamen" },
-  { href: "/de/watch2gether-alternative", label: "Watch2Gether Alternative" },
-];
-
-/** German hub links and labels for /de; keyed by platform name. */
-const DE_SUPPORTED: Record<string, { href: string; label: string }> = {
-  Crunchyroll: { href: "/de/crunchyroll-watchparty", label: "Crunchyroll Watchparty" },
-  Netflix: { href: "/de/netflix-watchparty", label: "Netflix Watchparty" },
-  YouTube: { href: "/de/youtube-watchparty", label: "YouTube Watchparty" },
+const marks: Record<string, [string, number, number]> = {
+  Netflix: ["netflix.svg", 142, 39],
+  YouTube: ["youtube-wordmark-dark.svg", 148, 33],
+  "Disney+": ["disneyplus.svg", 120, 68],
+  "Prime Video": ["primevideo-dark.svg", 150, 46],
+  "HBO Max": ["hbomax.png", 88, 64],
+  Hulu: ["hulu.svg", 251, 83],
 };
 
-const COPY = {
-  en: { title: "Works on Crunchyroll, Netflix and YouTube.", supported: "Supported platforms", more: "More platforms.", soon: "Coming soon.", soonList: "Platforms coming soon", soonSuffix: "watch party (coming soon)" },
-  de: { title: "Funktioniert mit Crunchyroll, Netflix und YouTube.", supported: "Unterstützte Dienste", more: "Weitere Dienste.", soon: "Bald verfügbar.", soonList: "Dienste, die bald kommen", soonSuffix: "Watchparty (bald verfügbar)" },
-} as const;
+const germanGuides: Record<string, string> = {
+  Crunchyroll: "/de/crunchyroll-watchparty",
+  Netflix: "/de/netflix-watchparty",
+  YouTube: "/de/youtube-watchparty",
+};
+const rows = homePlatforms.length > 3
+  ? [homePlatforms.filter((_, i) => i % 2 === 0), homePlatforms.filter((_, i) => i % 2 === 1)]
+  : [homePlatforms];
+
+function Wordmark({ name }: { name: string }) {
+  const mark = marks[name];
+  if (mark) return <Image src={`/platforms/${mark[0]}`} width={mark[1]} height={mark[2]} alt={name} className={styles.logo} />;
+  const glyph = PLATFORM_GLYPHS[name];
+  return <span className={styles.wordmark}>
+    {glyph && <svg viewBox={glyph.viewBox} aria-hidden="true" fill={glyph.color}>
+      {glyph.paths.map(path => <path key={path} d={path} />)}
+    </svg>}{name}
+  </span>;
+}
 
 export function UpcomingPlatforms({ locale = "en" }: { locale?: PageLocale } = {}) {
-  const copy = COPY[locale];
   const de = locale === "de";
-  return (
-    <aside className={styles.section} aria-labelledby="supported-platforms-title">
-      <div className={styles.container}>
-        <h2 id="supported-platforms-title" className={styles.title}>
-          {copy.title}
-        </h2>
-        <ul className={styles.supported} aria-label={copy.supported}>
-          {SUPPORTED_PLATFORMS.map((platform) => {
-            const glyph = PLATFORM_GLYPHS[platform.name];
-            return (
-              <li key={platform.name}>
-                <Link href={de ? DE_SUPPORTED[platform.name].href : platform.hubPath} className={styles.supportedLink}>
-                  {glyph ? (
-                    <svg
-                      viewBox={glyph.viewBox}
-                      className={styles.glyph}
-                      aria-hidden="true"
-                      style={{ color: glyph.color }}
-                    >
-                      {glyph.paths.map((d) => (
-                        <path key={d} d={d} fill="currentColor" />
-                      ))}
-                      {glyph.playTriangle ? <path d={glyph.playTriangle} fill="#fff" /> : null}
-                    </svg>
-                  ) : null}
-                  <span className={styles.supportedLabel}>
-                    {de ? DE_SUPPORTED[platform.name].label : platform.hubLabel}
-                    <span className={styles.arrow} aria-hidden="true">
-                      →
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            );
+  return <aside id="platforms" className={styles.section} aria-labelledby="supported-platforms-title">
+    <h2 id="supported-platforms-title">{de ? "Gemeinsam streamen auf" : "Watch together on"}</h2>
+    <div className={styles.window}>
+      {rows.map((row, i) => <div key={i} className={styles.track} style={{ "--row-size": row.length } as CSSProperties}>
+        {[0, 1, 2].map(copy => <ul key={copy} aria-hidden={copy > 0 || undefined} className={styles.group}>
+          {row.map(name => {
+            const hub = de ? germanGuides[name] : SUPPORTED_PLATFORMS.find(p => p.name === name)?.hubPath;
+            return <li key={name}>{hub
+              ? <Link href={hub} tabIndex={copy ? -1 : undefined}><Wordmark name={name} /></Link>
+              : <Wordmark name={name} />}</li>;
           })}
-        </ul>
-
-        <h3 id="upcoming-platforms-title" className={styles.subtitle}>
-          {copy.more} <span>{copy.soon}</span>
-        </h3>
-        <ul className={styles.logos} aria-label={copy.soonList}>
-          {PLANNED_PLATFORMS.map((name) => ({ name, ...PLATFORM_LOGOS[name] }))
-            .filter((platform) => platform.file)
-            .map((platform) => (
-              <li key={platform.file}>
-                {platform.href && !de ? (
-                  <Link
-                    href={platform.href}
-                    className={styles.logoLink}
-                    aria-label={`${platform.name} ${copy.soonSuffix}`}
-                  >
-                    <Image
-                      src={`/platforms/${platform.file}.svg`}
-                      alt=""
-                      width={platform.width}
-                      height={platform.height}
-                      className={styles.logo}
-                    />
-                  </Link>
-                ) : (
-                  <Image
-                    src={`/platforms/${platform.file}.svg`}
-                    alt={platform.name}
-                    width={platform.width}
-                    height={platform.height}
-                    className={styles.logo}
-                  />
-                )}
-              </li>
-            ))}
-        </ul>
-        {de ? (
-          <p className="mt-6 text-center text-sm text-ani-muted">
-            {DE_MORE_LINKS.map((link, i) => (
-              <span key={link.href}>
-                {i > 0 ? <span aria-hidden="true"> · </span> : null}
-                <Link
-                  href={link.href}
-                  className="underline decoration-ani-line underline-offset-4 transition-colors hover:text-ani-text"
-                >
-                  {link.label}
-                </Link>
-              </span>
-            ))}
-          </p>
-        ) : (
-          <p className="mt-6 text-center text-sm">
-            <Link
-              href="/watch-party-app"
-              className="text-ani-muted underline decoration-ani-line underline-offset-4 transition-colors hover:text-ani-text"
-            >
-              All supported streaming services
-            </Link>
-          </p>
-        )}
-      </div>
-    </aside>
-  );
+        </ul>)}
+      </div>)}
+    </div>
+    <div className={styles.links}>
+      {de ? <>
+        <Link href="/de/tools/crunchyroll-kalender">Crunchyroll Kalender</Link>
+        <Link href="/de/netflix-auf-discord-streamen">Netflix auf Discord streamen</Link>
+        <Link href="/de/watch2gether-alternative">Watch2Gether Alternative</Link>
+      </> : <Link href="/watch-party-app">Watch party guide <span aria-hidden="true">↗</span></Link>}
+    </div>
+  </aside>;
 }

@@ -35,10 +35,14 @@ export const PRODUCT_FACTS = [
   "It does not work on phones, tablets or TV apps.",
 ].join(" ");
 
-export const PRODUCT_FEATURE_LIST: readonly string[] = [
-  ...SUPPORTED_PLATFORMS.map((platform) => `Synced watch parties on ${platform.name}`),
+export const WATCH_PARTY_FEATURES: readonly string[] = [
   "Chat and reactions on the player",
   "Voice and video calls",
   "Invite links for friends",
   "Personal watch history",
+];
+
+export const PRODUCT_FEATURE_LIST: readonly string[] = [
+  ...SUPPORTED_PLATFORMS.map(platform => `Synced watch parties on ${platform.name}`),
+  ...WATCH_PARTY_FEATURES,
 ];
