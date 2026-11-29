@@ -10,6 +10,7 @@ import { InstallLink } from "@/components/install-link";
 import { ResponsiveCompareTable } from "@/components/responsive-compare-table";
 import { trackConversion } from "@/lib/conversion-events";
 import { DE_INSTALL_CTA_LABEL, DE_INSTALL_HUB_PATH } from "@/lib/install-cta";
+import { DE_HERO_FINE_PRINT } from "@/lib/locale/de-copy";
 import type { BillingPeriod } from "@/lib/billing-view";
 import { PUBLISHED_PRICING, type CheckoutTier } from "@/lib/pricing-tiers";
 import "./pricing.css";
@@ -91,7 +92,7 @@ function matrixRows(period: BillingPeriod) {
   return [
     { feature: "Preis", values: { free: "Kostenlos", plus: priceText("plus"), pro: priceText("pro") } },
     { feature: "Dienste", values: { free: "Alle unterstützten Dienste", plus: "Alle unterstützten Dienste", pro: "Alle unterstützten Dienste" } },
-    { feature: "Eigenen Raum veranstalten", values: { free: "20 Min. pro Tag", plus: "Kein Tageslimit", pro: "Kein Tageslimit" } },
+    { feature: "Eigenen Raum veranstalten", values: { free: DE_HERO_FINE_PRINT, plus: "Kein Tageslimit", pro: "Kein Tageslimit" } },
     { feature: "Personen im Raum (inkl. Gastgeber)", values: { free: `Bis zu ${free.maxParticipants}`, plus: `Bis zu ${plus.maxParticipants}`, pro: `Bis zu ${pro.maxParticipants}` } },
     { feature: "Kameras gleichzeitig", values: { free: `Bis zu ${free.maxCameras}`, plus: `Bis zu ${plus.maxCameras}`, pro: `Bis zu ${pro.maxCameras}` } },
     { feature: "Mikrofone gleichzeitig", values: { free: `Bis zu ${free.maxMicrophones}`, plus: `Bis zu ${plus.maxMicrophones}`, pro: `Bis zu ${pro.maxMicrophones}` } },

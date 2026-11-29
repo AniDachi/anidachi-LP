@@ -224,8 +224,8 @@ export default function WatchYoutubeTogetherPage() {
           person&apos;s own settings and YouTube Premium, so nobody sees ads they
           already pay to skip. Rooms don&apos;t work on Shorts, embedded players or
           the YouTube phone app. AniDachi is a{" "}
-          <Link href="/">watch party app</Link> that also runs Crunchyroll and
-          Netflix rooms, so a group can stay in one room format across services.
+          <Link href="/">watch party app</Link> that keeps the same room format when your group switches to another{" "}
+          <Link href="/watch-party-app">supported streaming service</Link>.
         </p>
 
         <h2 id="no-native" className="scroll-mt-24">
@@ -381,7 +381,7 @@ export default function WatchYoutubeTogetherPage() {
         </p>
         <p>
           With AniDachi, chat, reactions and calls sit on top of the player, and
-          the same extension works on Crunchyroll and Netflix. It needs desktop
+          the same extension works across the <Link href="/watch-party-app">supported streaming services</Link>. It needs desktop
           Chrome and a full youtube.com/watch page. If your friends won&apos;t
           install anything, a room site such as Watch2Gether is the better fit;
           see <a href="#watch2gether-or-anidachi">Watch2Gether or AniDachi</a>.

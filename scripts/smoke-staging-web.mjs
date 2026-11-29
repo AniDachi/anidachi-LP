@@ -91,7 +91,10 @@ async function verifyPlatformCopy(stagingCookie) {
   ]) {
     const page = await fetchManual(path, { headers });
     assertStatus(page, 200, path);
-    await assertTextIncludes(page, allowance, path);
+    const html = await assertTextIncludes(page, allowance, path);
+    if (path === "/de/preise" && /20 Min(?:uten|\.) (?:pro|am) Tag/i.test(html)) {
+      throw new Error(path + ": outdated daily allowance in the German pricing table");
+    }
   }
   const llms = await fetchManual("/llms.txt", { headers });
   assertStatus(llms, 404, "staging llms.txt indexing guard");

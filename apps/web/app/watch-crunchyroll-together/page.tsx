@@ -100,7 +100,7 @@ const faq = [
 	{
 		question: "What is a good Crunchyroll Party alternative?",
 		answer:
-			"The best-known Crunchyroll Party extension was removed from the Chrome Web Store in March 2025. AniDachi does the same job on Crunchyroll, synced playback and chat, and adds voice and video calls, YouTube and Netflix rooms, and a personal watch history. Each friend still needs their own Crunchyroll plan.",
+			"The best-known Crunchyroll Party extension was removed from the Chrome Web Store in March 2025. AniDachi does the same job on Crunchyroll, synced playback and chat, and adds voice and video calls. You can also use AniDachi on other supported streaming services and keep a personal watch history. Each friend still needs their own Crunchyroll plan.",
 	},
 ];
 
