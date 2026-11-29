@@ -95,7 +95,10 @@ test("invite without a video does not promise to launch one", () => {
 		}),
 	);
 	assert.match(html, /Join room/);
-	assert.match(html, /<footer[^>]*><a href="\/">AniDachi<\/a><\/footer>/);
+	const link = html.match(/<footer[^>]*><a ([^>]+)>AniDachi<\/a><\/footer>/)?.[1] ?? "";
+	assert.match(link, /\bhref="\/"/);
+	assert.match(link, /\btarget="_blank"/);
+	assert.match(link, /\brel="noopener"/);
 	assert.doesNotMatch(html, /Need help\?/);
 	assert.doesNotMatch(html, /Opens the video|Crunchyroll|YouTube/);
 });
