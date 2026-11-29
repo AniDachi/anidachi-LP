@@ -1,3 +1,4 @@
+import { homePlatformList } from "@/lib/home-platforms";
 import { getPlanPolicy } from "@anidachi/protocol";
 import { DE_PRICING_FREE20_SUMMARY } from "@/lib/locale/de-copy";
 
@@ -18,7 +19,7 @@ export const deHomeFAQ = [
   {
     question: "Welche Streamingdienste unterstützt AniDachi?",
     answer:
-      "Crunchyroll, YouTube und Netflix in Chrome auf dem Computer. AniDachi synchronisiert den Player jeder Person und ergänzt Chat, Reaktionen, Sprach- und Videoanruf. YouTube Shorts, eingebettete Videos und die YouTube-Startseite werden nicht unterstützt.",
+      `${homePlatformList("de")} in Chrome auf dem Computer. AniDachi synchronisiert den Player jeder Person und ergänzt Chat, Reaktionen, Sprach- und Videoanruf. YouTube Shorts und eingebettete Videos werden nicht unterstützt.`,
   },
   {
     question: "Wie schaue ich mit AniDachi Crunchyroll mit Freunden?",
@@ -57,7 +58,7 @@ export const deHomeFAQ = [
   {
     question: "Was unterscheidet AniDachi von Teleparty?",
     answer:
-      "AniDachi synchronisiert den Player jeder Person auf Crunchyroll, YouTube und Netflix. Chat, Reaktionen, Sprach- und Videoanruf liegen direkt auf dem Video. Plus und Pro speichern außerdem deinen persönlichen Schaufortschritt.",
+      "AniDachi synchronisiert den Player jeder Person beim gemeinsamen Schauen. Chat, Reaktionen, Sprach- und Videoanruf liegen direkt auf dem Video. Plus und Pro speichern außerdem deinen persönlichen Schaufortschritt.",
   },
   {
     question: "Funktioniert AniDachi auf dem Handy?",

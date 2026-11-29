@@ -699,7 +699,7 @@ function TierCardBody({
 	const features = paidTier
 		? [
 				"No daily hosting limit",
-				"Crunchyroll, YouTube, Netflix",
+				"All supported platforms",
 				"Synced video, chat & reactions",
 				`Up to ${policy.maxCameras} cameras & ${policy.maxMicrophones} mics`,
 				"Save, edit & resume watch progress",
