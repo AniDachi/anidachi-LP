@@ -264,8 +264,8 @@ describe("watch history v2 client", () => {
     expect(stored.partitions[key]!.accessLease?.access.state).toBe("allowed");
   });
 
-  it("negotiates v5 for staging list, capacity, browse and social options requests", async () => {
-    vi.stubEnv("WXT_EXTENSION_CHANNEL", "staging");
+  it.each(["staging", "production"])("negotiates v5 for %s list, capacity, browse and social options requests", async channel => {
+    vi.stubEnv("WXT_EXTENSION_CHANNEL", channel);
     try {
       const owner = session.user.id;
       const key = watchHistoryPartitionKey(owner, 1);

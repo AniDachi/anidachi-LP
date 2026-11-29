@@ -100,7 +100,6 @@ import {
 
 export { PopupNavigation, type PopupTab } from "./popup-navigation";
 
-const fullscreenRoomWelcome = import.meta.env.WXT_EXTENSION_CHANNEL === "staging";
 
 type SocialPanelData = SocialSnapshot;
 
@@ -881,7 +880,7 @@ export function PopupApp() {
   return (
     <main className="popup-shell" ref={shellRef} data-starting={authChecking}>
       <style>{popupStyles}</style>
-      {fullscreenRoomWelcome && (
+      {ROOMS_PILOT && (
         <PopupWelcome active fullscreen onDismiss={() => requestAnimationFrame(() => {
           shellRef.current?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus();
         })} />
@@ -953,7 +952,7 @@ export function PopupApp() {
         inboxUnseenCount={accountUser?.id && inboxState.ownerUserId === accountUser.id ? popupInboxBadgeCount(inboxModel) : 0} />
 
       <PopupRetainedPanel key={`${accountUser?.id}:resources`} active={activeTab === "resources"} tab="resources">
-        {!fullscreenRoomWelcome && (
+        {!ROOMS_PILOT && (
           <PopupWelcome active={activeTab === "resources" && !settingsOpen && !authChecking}
             onDismiss={() => shellRef.current?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus()} />
         )}

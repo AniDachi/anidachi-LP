@@ -19,9 +19,9 @@ const LOCAL_HOST_PERMISSIONS = [
 // WAR requires /* paths; host permissions are also origin-level in Chrome.
 // Route-scoped content-script matches are declared separately by each entrypoint.
 const extensionChannel = resolveExtensionChannel(process.env.WXT_EXTENSION_CHANNEL);
-const stagingVideoOrigins = extensionChannel === "production" ? [] : ["https://www.disneyplus.com/*", ...HBO_MAX_BROWSER_HOSTS.map(host => `https://${host}/*`)];
+const disneyAndHboOrigins = ["https://www.disneyplus.com/*", ...HBO_MAX_BROWSER_HOSTS.map(host => `https://${host}/*`)];
 const STORE_VIDEO_ORIGINS = [
-  ...stagingVideoOrigins,
+  ...disneyAndHboOrigins,
   "https://youtube.com/*",
   "https://*.youtube.com/*",
   "https://youtu.be/*",
@@ -59,7 +59,7 @@ function unique(values: Array<string | null>): string[] {
 const extensionManifestKey = getExtensionManifestKey(extensionChannel);
 const extensionName =
   extensionChannel === "production"
-    ? "AniDachi: Watch Together, Synced Watch Party"
+    ? "AniDachi: Watch Party & Watch Together for Movies, Shows & Anime"
     : extensionChannel === "staging"
       ? "AniDachi Staging"
       : "AniDachi Local MVP";
@@ -71,7 +71,7 @@ const extensionShortName =
       : "AD Local";
 const extensionDescription =
   extensionChannel === "production"
-    ? "Ambient watch-party overlay for watching online video together."
+    ? "Watch party for Netflix, Prime Video, Disney+, Hulu, HBO Max, YouTube & Crunchyroll: synced playback, chat, voice and video calls."
     : extensionChannel === "staging"
       ? "Internal Anidachi staging build for testing watch rooms before production."
       : "Ambient watch-party overlay for local Anidachi MVP testing.";
@@ -105,12 +105,6 @@ const extensionIcons = {
 };
 
 export default defineConfig({
-  hooks: {
-    "entrypoints:found": (_, entries) => {
-      const hbo = entries.findIndex(entry => entry.name === "hbomax");
-      if (extensionChannel === "production" && hbo >= 0) entries.splice(hbo, 1);
-    },
-  },
   vite: () => ({
     // WXT production artifacts resolve React's production JSX runtime, so the
     // transform must never emit jsxDEV calls that runtime cannot provide.
@@ -157,7 +151,7 @@ export default defineConfig({
       },
       {
         resources: ["prime-media-tile.html", "prime-media-permission.html"],
-        matches: [...YOUTUBE_CATALOG_ORIGINS.map(origin => origin + "/*"), "https://crunchyroll.com/*", "https://www.crunchyroll.com/*", "https://www.netflix.com/*", ...stagingVideoOrigins, ...PRIME_VIDEO_DOMAIN_ROOTS.map(host => `https://*.${host}/*`)],
+        matches: [...YOUTUBE_CATALOG_ORIGINS.map(origin => origin + "/*"), "https://crunchyroll.com/*", "https://www.crunchyroll.com/*", "https://www.netflix.com/*", ...disneyAndHboOrigins, ...PRIME_VIDEO_DOMAIN_ROOTS.map(host => `https://*.${host}/*`)],
       },
     ],
     action: {

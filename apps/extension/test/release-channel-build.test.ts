@@ -49,6 +49,7 @@ const amazonVideoMatches = [
 ]);
 
 const videoHosts = [
+  "https://www.disneyplus.com/*", ...hboOrigins,
   "https://youtube.com/*",
   "https://*.youtube.com/*",
   "https://youtu.be/*",
@@ -61,6 +62,7 @@ const videoHosts = [
   "https://*.crunchyroll.com/*",
 ];
 const videoOrigins = [
+  "https://www.disneyplus.com/*", ...hboOrigins,
   "https://youtube.com/*",
   "https://*.youtube.com/*",
   "https://youtu.be/*",
@@ -149,10 +151,8 @@ function expectExact(actual: string[] | undefined, expected: string[]) {
 function contentMatches(manifest: Manifest): string[] {
   const scripts = manifest.content_scripts ?? [];
   const bridge = scripts.filter(script => script.js?.includes("content-scripts/disney-portrait.js"));
-  if (manifest.name === "AniDachi Staging") {
-    expect(bridge).toHaveLength(1);
-    expectExact(bridge[0]?.matches, ["https://www.disneyplus.com/*"]);
-  } else expect(bridge).toHaveLength(0);
+  expect(bridge).toHaveLength(1);
+  expectExact(bridge[0]?.matches, ["https://www.disneyplus.com/*"]);
   return [...new Set(scripts.filter(script => !bridge.includes(script)).flatMap(script => script.matches ?? []))];
 }
 
@@ -246,7 +246,8 @@ describe.sequential("extension release channel builds", () => {
     expectSuccessfulBuild(result);
 
     const manifest = manifestAt("anidachi-extension-public/manifest.json");
-    expect(manifest.name).toBe("AniDachi: Watch Together, Synced Watch Party");
+    expect(manifest.name).toBe("AniDachi: Watch Party & Watch Together for Movies, Shows & Anime");
+    expect(manifest.description).toBe("Watch party for Netflix, Prime Video, Disney+, Hulu, HBO Max, YouTube & Crunchyroll: synced playback, chat, voice and video calls.");
     expect(manifest.short_name).toBe("AniDachi");
     expect(manifest.version).toBe("0.1.2");
     expect(manifest.version_name).toBeUndefined();
@@ -280,12 +281,11 @@ describe.sequential("extension release channel builds", () => {
     expect(deriveId(manifest.key ?? "")).toBe(stagingId);
     expectExact(manifest.host_permissions, [
       ...videoOrigins,
-      "https://www.disneyplus.com/*", ...hboOrigins,
       "https://staging.anidachi.app/*",
       "https://anidachi-api-staging.vladislav-gul7.workers.dev/*",
     ]);
-    expectExact(contentMatches(manifest), [...videoHosts, "https://www.disneyplus.com/*", ...hboOrigins]);
-    expectExact(manifest.web_accessible_resources?.[0]?.matches, [...videoOrigins, "https://www.disneyplus.com/*", ...hboOrigins]);
+    expectExact(contentMatches(manifest), videoHosts);
+    expectExact(manifest.web_accessible_resources?.[0]?.matches, videoOrigins);
     expectNarrow(manifest);
     expectCanonicalRuntime("anidachi-extension-staging", {
       web: "https://staging.anidachi.app",

@@ -123,7 +123,7 @@ const copy = {
 				starts here.
 			</>
 		),
-		text: "Create rooms with Plus or Pro.\nYour friends join free.",
+		text: "Start a room and invite your friends.\nYour friends join free.",
 	},
 	invite: {
 		title: (
