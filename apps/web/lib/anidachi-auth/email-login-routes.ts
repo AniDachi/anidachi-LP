@@ -26,6 +26,7 @@ import { needsProfileName } from "../profile-name";
 import {
 	emitServerEvent,
 	readFirstTouch,
+	runAfterResponse,
 	SIGNUP_FLAG_COOKIE,
 } from "../analytics-server-events";
 
@@ -177,16 +178,15 @@ export function createEmailLoginRoutes(overrides: Partial<Dependencies> = {}) {
 					? "extension"
 					: "website";
 				if (result.is_new) {
-					try {
-						await deps.recordFirstTouch({
-							userId: result.user_id!,
-							provider: "email",
-							flow,
-							firstTouch: readFirstTouch(request.headers.get("cookie")),
-						});
-					} catch {
-						// Attribution only; it must never block a sign-in.
-					}
+					// Attribution only: saved after the response is sent, so it can
+					// never delay or block a sign-in.
+					const row = {
+						userId: result.user_id!,
+						provider: "email" as const,
+						flow,
+						firstTouch: readFirstTouch(request.headers.get("cookie")),
+					};
+					runAfterResponse(() => deps.recordFirstTouch(row));
 				}
 				emitServerEvent({
 					eventType: result.is_new ? "sign_up" : "login",

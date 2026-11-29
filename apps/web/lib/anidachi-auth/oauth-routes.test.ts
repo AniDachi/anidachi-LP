@@ -562,3 +562,37 @@ it("a first-touch outage cannot block a new account sign-in", async () => {
   assert.equal(response.headers.get("location"), "https://staging.anidachi.app/account");
   assert.equal(cookiesSet, 1);
 });
+
+it("a first-touch save that never finishes or throws at once cannot delay a new sign-in, for Google and Discord", async () => {
+  const stalls = [
+    async () => new Promise<void>(() => {}),
+    (() => { throw new Error("sync failure"); }) as never,
+  ];
+  for (const provider of ["google", "discord"] as const) {
+    for (const recordFirstTouch of stalls) {
+      let cookiesSet = 0;
+      const state = secret(provider === "google" ? 41 : 42);
+      const response = await Promise.race([
+        handleOAuthCallback({
+          provider,
+          request: new NextRequest(
+            `https://staging.anidachi.app/api/auth/callback/${provider}?code=code&state=${state}`,
+            { headers: { cookie: `${oauthCorrelationCookieName(state)}=${secret(43)}; anidachi_first_touch=${fixtureFirstTouch}` } },
+          ),
+          exchangeFn: async () => profile(`${provider}-user`),
+          dependencies: {
+            consumeTransaction: async () => ({ returnTo: "/extension/connect?handoff=opaque", codeVerifier: "V".repeat(43) }),
+            upsertUser: async () => ({ id: "new-user", created_at: new Date().toISOString() }) as never,
+            recordFirstTouch,
+            issueTokenPair: async () => ({ accessToken: "access", refreshToken: "refresh" }),
+            setAuthCookies: () => { cookiesSet++; },
+          },
+        }),
+        new Promise<"timeout">((resolve) => setTimeout(() => resolve("timeout"), 500)),
+      ]);
+      assert.notEqual(response, "timeout");
+      assert.equal((response as Response).headers.get("location"), "https://staging.anidachi.app/extension/connect?handoff=opaque");
+      assert.equal(cookiesSet, 1);
+    }
+  }
+});

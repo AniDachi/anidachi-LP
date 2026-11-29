@@ -17,6 +17,7 @@ import { issueTokenPair as defaultIssueTokenPair } from "./tokens";
 import {
   emitServerEvent,
   readFirstTouch,
+  runAfterResponse,
   SIGNUP_FLAG_COOKIE,
 } from "../analytics-server-events";
 
@@ -220,16 +221,16 @@ async function handleOAuthCallbackInner({
   const isNew = createdJustNow((user as { created_at?: unknown }).created_at);
   const flow = signInFlow(transaction.returnTo);
   if (isNew) {
-    try {
-      await (dependencies.recordFirstTouch ?? defaultRecordFirstTouch)({
-        userId: user.id,
-        provider,
-        flow,
-        firstTouch: readFirstTouch(request.headers.get("cookie")),
-      });
-    } catch {
-      // Attribution only; it must never block a sign-in.
-    }
+    // Attribution only: saved after the redirect is sent, so it can never
+    // delay or block a sign-in.
+    const recordFirstTouch = dependencies.recordFirstTouch ?? defaultRecordFirstTouch;
+    const row = {
+      userId: user.id,
+      provider,
+      flow,
+      firstTouch: readFirstTouch(request.headers.get("cookie")),
+    };
+    runAfterResponse(() => recordFirstTouch(row));
   }
 
   try {

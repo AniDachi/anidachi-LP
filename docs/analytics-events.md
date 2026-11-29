@@ -44,7 +44,8 @@ Added 2026-11-08 after the funnel audit. Code-only: no database, link or extensi
 New accounts also save it in Supabase, in `public.user_first_touch` (one row per user,
 service role only): `provider`, `flow`, `landing_path`, `referrer_host`, `utm`,
 `captured_at`. Both sign-in paths write it (`handle-oauth-callback.ts` and
-`email-login-routes.ts`). The write is best effort and never blocks a sign-in.
+`email-login-routes.ts`). The write runs after the response is sent
+(`runAfterResponse`), so it never delays or blocks a sign-in.
 Unlike the Amplitude events, it runs on staging too. A user with no marketing visit
 before signing up (for example a direct Chrome Web Store install) gets a row with a
 `flow` and no landing page. Accounts created before this shipped have no row.

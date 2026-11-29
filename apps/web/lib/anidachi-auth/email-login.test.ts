@@ -359,3 +359,25 @@ test("a first-touch outage cannot block a new email account sign-in", async () =
 	assert.equal(response.status, 200);
 	assert.match(response.headers.get("set-cookie")!, /HttpOnly/);
 });
+test("a first-touch save that never finishes or throws at once cannot delay a new email sign-in", async () => {
+	const stalls = [
+		async () => new Promise<void>(() => {}),
+		(() => {
+			throw new Error("sync failure");
+		}) as never,
+	];
+	for (const recordFirstTouch of stalls) {
+		const f = setup();
+		const response = await Promise.race([
+			createEmailLoginRoutes({
+				...f.deps,
+				consume: async () => ({ ...(await f.deps.consume()), is_new: true }),
+				recordFirstTouch,
+			}).verify(verifyRequest()),
+			new Promise<"timeout">((resolve) => setTimeout(() => resolve("timeout"), 500)),
+		]);
+		assert.notEqual(response, "timeout");
+		assert.equal((response as Response).status, 200);
+		assert.match((response as Response).headers.get("set-cookie")!, /HttpOnly/);
+	}
+});
