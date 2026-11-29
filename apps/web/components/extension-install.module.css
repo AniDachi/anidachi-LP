@@ -116,3 +116,34 @@
 @media (max-width: 359px) {
   .platforms.compactPlatforms { gap: 12px; }
 }
+
+.installServices {
+  --mark-height: clamp(15px, 1.58vw, 20px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .9rem clamp(1rem, 2.5vw, 2.3rem);
+  margin: 2.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.installServices li { display: grid; place-items: center; }
+.guideLink { display: inline-flex; align-items: center; gap: .35em; margin-top: 1rem; padding: .25rem .125rem; font-size: .92rem; color: var(--ani-muted); }
+.guideLink span { color: var(--ani-progress); }
+.guideLink:hover { color: var(--ani-text); text-decoration: underline; text-underline-offset: .25em; }
+.guideLink:focus-visible { outline: 2px solid var(--ani-progress); outline-offset: 3px; }
+
+.installIntro { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2rem; align-items: center; max-width: 1000px; margin-inline: auto; padding: clamp(2rem, 5vw, 3.5rem) 0 1.8rem; text-align: start; }
+.installIntro .title { grid-column: 1; margin: 0; font-size: clamp(2rem, 3.8vw, 3.1rem); }
+.installIntro .action { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+.installIntro .installButton { min-width: 0; min-height: 48px; padding: .8rem 1.45rem; font-size: 1rem; }
+.setupNote, .installIntro .mobileNote { grid-column: 1; max-width: 55ch; margin: .6rem 0 0; color: var(--ani-muted); font-size: .97rem; line-height: 1.5; }
+.installIntro .browserNote { grid-column: 1 / -1; }
+.installIntro .installServices { grid-column: 1 / -1; justify-content: flex-start; gap: .7rem clamp(.9rem, 2.5vw, 1.8rem); margin-top: 1.65rem; --mark-height: clamp(14px, 1.3vw, 18px); }
+.controlsTitle + ol .guideDescription { margin-inline-start: 0; }
+.controlsTitle { margin: 0 0 .9rem; color: var(--ani-text); font-size: clamp(1.4rem, 2.4vw, 1.8rem); font-weight: 600; letter-spacing: -.035em; }
+@media (max-width: 620px) {
+  .installIntro { grid-template-columns: minmax(0, 1fr); }
+  .installIntro .action { grid-column: 1; grid-row: auto; margin-top: 1.15rem; }
+}
