@@ -196,9 +196,9 @@ async function main() {
   }
 
   // The guest return control and the Chrome popup example must ship alongside the capsule guide.
-  for (const [path, heading] of [
-    ["/extension", "From the Chrome extension"],
-    ["/de/erweiterung", "Über die Chrome-Erweiterung"],
+  for (const [path, heading, inviteAction] of [
+    ["/extension", "From the Chrome extension", "Invite friends and groups"],
+    ["/de/erweiterung", "Über die Chrome-Erweiterung", "Freunde und Gruppen einladen"],
   ]) {
     const page = await fetchManual(path, { headers: { cookie: stagingCookie } });
     assertStatus(page, 200, path);
@@ -207,6 +207,7 @@ async function main() {
     const howTos = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
       .map((match) => JSON.parse(match[1])).filter((item) => item["@type"] === "HowTo");
     if (!howTos.some((item) => item.step.some((step) => step.text.includes(heading))
+      && item.step.some((step) => step.text.includes(inviteAction))
       && item.step.some((step) => step.text.includes("Back to video")))) {
       throw new Error(path + ": missing localized room walkthrough");
     }
