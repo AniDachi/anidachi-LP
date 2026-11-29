@@ -56,12 +56,16 @@ function FeatureList({ features }: { features: string[] }) {
 	);
 }
 
+const BLACK_FRIDAY_MONTHLY_PRICES = { plus: "$4.99", pro: "$7.99" } as const;
+
 export function Pricing({
+	previewBlackFriday = false,
 	headingLevel = 2,
 	showPlanMatrix = false,
 	initialPeriod = "monthly",
 	onboarding,
 }: {
+	previewBlackFriday?: boolean;
 	/** Use 1 on the dedicated /pricing page so the page has a single H1. */
 	headingLevel?: 1 | 2;
 	/** Full plan-limits table — keep on `/pricing`, omit from homepage `#pricing`. */
@@ -94,6 +98,7 @@ export function Pricing({
 	const departures = useRef(0);
 	const lifetime = useRef<AbortController | null>(null);
 	const lastAttemptedTier = useRef<CheckoutTier | null>(null);
+	const previewMonthly = previewBlackFriday && period === "monthly";
 	const displayPrices = PUBLISHED_PRICING[period];
 	const showTrialTerms = hasConfirmedTrialOffer(offer);
 	// The legacy allowance can end at the activation boundary carried by the
@@ -288,6 +293,10 @@ export function Pricing({
 
 	const handleSubscribe = async (tier: CheckoutTier) => {
 		if (checkoutLock.current) return;
+		if (previewMonthly && offer?.action !== "manage") {
+			window.alert("This Black Friday offer is a staging preview. Checkout is unavailable.");
+			return;
+		}
 		checkoutLock.current = true;
 		let checkedDeparture = departures.current;
 		const guard = async (owner: string) => {
@@ -559,7 +568,11 @@ export function Pricing({
 					))}
 				</div>
 				<p className="pricing-plans__yearly-benefit">
-					<strong>2+ months free</strong> with yearly billing
+					{previewMonthly ? (
+						<span className="pricing-plans__sale">BLACK FRIDAY</span>
+					) : (
+						<><strong>2+ months free</strong> {previewBlackFriday ? "vs. standard monthly pricing" : "with yearly billing"}</>
+					)}
 				</p>
 
 				{checkoutError ? (
@@ -598,6 +611,7 @@ export function Pricing({
 								className={`pricing-plans__card ${highlighted ? "pricing-plans__card--featured" : ""}`}
 							>
 								<TierCardBody
+									previewBlackFriday={previewBlackFriday}
 									tier={tier}
 									highlighted={highlighted}
 									isSubmitting={isSubmitting}
@@ -668,6 +682,7 @@ export function Pricing({
 }
 
 function TierCardBody({
+	previewBlackFriday,
 	tier,
 	highlighted,
 	isSubmitting,
@@ -681,6 +696,7 @@ function TierCardBody({
 	period,
 	headingLevel,
 }: {
+	previewBlackFriday: boolean;
 	tier: (typeof PRICING_TIERS)[number];
 	highlighted: boolean;
 	isSubmitting: boolean;
@@ -708,6 +724,9 @@ function TierCardBody({
 			]
 		: tier.features;
 	const yearly = period === "yearly" && !!paidTier;
+	const salePrice = previewBlackFriday && !yearly && paidTier
+		? BLACK_FRIDAY_MONTHLY_PRICES[paidTier]
+		: null;
 	const selectedPrice = paidTier && prices ? prices[paidTier] : null;
 	const annualPrice = yearly ? selectedPrice : null;
 	const yearlySavings =
@@ -781,7 +800,14 @@ function TierCardBody({
 					aria-atomic="true"
 				>
 					<div className="pricing-plans__price-line">
-						<span className="pricing-plans__amount">{price}</span>
+						{salePrice ? (
+							<div className="pricing-plans__sale-price">
+								<del aria-label={`Regular price ${price}`}>{price}</del>
+								<span className="pricing-plans__amount">{salePrice}</span>
+							</div>
+						) : (
+							<span className="pricing-plans__amount">{price}</span>
+						)}
 						{paidTier ? (
 							<span className="pricing-plans__suffix">
 								{yearly ? "per month, approx." : "per month"}
@@ -801,7 +827,7 @@ function TierCardBody({
 					) : null}
 					{yearlySavings ? (
 						<p className="pricing-plans__savings">
-							Save <strong>{yearlySavings} / year</strong> vs monthly
+							Save <strong>{yearlySavings} / year</strong> vs {previewBlackFriday ? "standard monthly pricing" : "monthly"}
 						</p>
 					) : null}
 				</div>
@@ -852,7 +878,9 @@ function TierCardBody({
 					className="pricing-plans__button-note"
 					id={`pricing-${tier.id}-terms`}
 				>
-					{paidTier ? (
+					{salePrice && offer?.action !== "manage" ? (
+						"Staging preview only."
+					) : paidTier ? (
 						<>
 							{termsSummary ? <strong>{termsSummary}</strong> : null}
 							{termsDetail ? <span>{termsDetail}</span> : null}
