@@ -10,36 +10,41 @@
 .steps p { margin: 0; color: var(--ani-muted); font-size: .99rem; line-height: 1.5; text-wrap: pretty; }
 .steps p + p { margin-block-start: .4rem; }
 .steps > .createStep { display: block; }
-.createPath { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5vw, 3.5rem); padding-block-start: 1.25rem; }
-.createPath + .createPath { border-top: 1px solid #ffffff12; margin-block-start: 2rem; padding-block-start: 2rem; }
-.createPath > div:first-child { padding-inline-start: 2rem; }
+.createPaths {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2rem);
+  margin-block-start: 1.25rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid #ffffff15;
+  border-radius: 1.25rem;
+  background: #ffffff03;
+}
+.createPath {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
 .createPath h4 { margin: 0 0 .45rem; color: var(--ani-text); font-weight: 600; font-size: 1.1rem; }
-.createPath p + [data-extension-example] { margin-top: 1rem; }
-.popupCapture { display: block; width: 100%; max-width: 392px; height: auto; justify-self: center; border: 1px solid #ffffff20; border-radius: .9rem; }
+.popupCapture { display: block; justify-self: center; width: 100%; max-width: 324px; height: auto; border: 1px solid #ffffff20; border-radius: .9rem; }
+
+.inviteActions { display: grid; gap: 1rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.inviteActions li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .75rem; align-items: start; }
+.inviteActions strong { display: block; margin-bottom: .15rem; color: var(--ani-text); font-weight: 600; }
+.inviteIcon { display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid #ffffff24; border-radius: 50%; background: #ffffff08; color: var(--ani-text); }
 
 .preview { min-width: 0; margin: 0; }
 .screen { position: relative; isolation: isolate; overflow: hidden; width: 100%; aspect-ratio: 1.36; border-radius: 1rem; background: #201d22; }
 .screen video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 61% center; }
-.guestPill { position: absolute; top: 1rem; right: 1rem; display: flex; align-items: center; transform: scale(1.16); transform-origin: top right; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
-.capsule, .returnTab { box-sizing: border-box; height: 32px; display: inline-flex; align-items: center; border-radius: 999px; color: #eeedeb; }
-.capsule { z-index: 1; gap: 7px; padding: 0 10px; border: 1px solid #ffffff32; background: #101012; font-size: 12px; font-weight: 650; }
-.capsule img { border-radius: 50%; }
-.capsule i { width: 6px; height: 6px; background: #7dd3a7; border-radius: 50%; }
-.returnTab { margin-right: -1rem; padding: 0 calc(1rem + 7px) 0 10px; gap: 5px; border: 1px solid #ffffff24; background: #222224; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-.returnTab svg { color: #7dd3a7; }
-.returnTab:hover { background: #303034; }
+.guestPill { position: absolute; inset: 0 0 auto; }
+.guestPill [data-extension-example] { margin-inline-start: auto; }
 .preview figcaption { display: flex; min-height: 2.5rem; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .25rem .75rem; margin-top: .55rem; color: var(--ani-muted); font-size: .83rem; }
 .returnHint { margin: .25rem 0 0; max-width: 49ch; color: var(--ani-text); font-size: .92rem; line-height: 1.45; text-wrap: pretty; }
 .preview figcaption button { display: inline-flex; gap: .35rem; align-items: center; color: var(--ani-text); padding: .2rem 0; cursor: pointer; }
-.preview button:focus-visible { outline: 2px solid var(--ani-progress); outline-offset: 3px; }
-@media (prefers-reduced-motion: no-preference) {
-  .returnTab { animation: unfold 560ms cubic-bezier(.22,1,.36,1) both; }
-  @keyframes unfold { from { clip-path: inset(0 0 0 100% round 999px); } to { clip-path: inset(0 round 999px); } }
-}
+.preview figcaption button:focus-visible { outline: 2px solid var(--ani-progress); outline-offset: 3px; }
 @media (max-width: 740px) {
   .steps > li { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-block: 1.5rem; }
   .createPath { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-  .createPath > div:first-child { padding-inline-start: 0; }
+  .createPath + .createPath { padding-block-start: 1.5rem; border-block-start: 1px solid #ffffff15; }
   .screen { aspect-ratio: 2.05; }
-  .guestPill { transform: none; }
 }

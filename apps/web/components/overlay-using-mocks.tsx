@@ -74,33 +74,34 @@ function RoomActions({
 	);
 }
 
+function ExampleCapsule() {
+	return (
+		<div className="top-bubble-reveal bubble-visible">
+			<button type="button" className="top-bubble example-highlight">
+				<img src="/Anidachi_logo.webp" alt="" width={24} height={24} className="top-bubble-logo" />
+				<span className="sync-dot connected" />
+				<span className="bubble-count">1</span>
+			</button>
+		</div>
+	);
+}
+
 export function OverlayBubbleMock() {
 	return (
 		<ExtensionExampleFrame label="Player capsule example">
 			<div className="example-stage example-static" inert aria-hidden="true">
-				<div className="top-bubble-reveal bubble-visible">
-					<button type="button" className="top-bubble example-highlight">
-						<img
-							src="/Anidachi_logo.webp"
-							alt=""
-							width={24}
-							height={24}
-							className="top-bubble-logo"
-						/>
-						<span className="sync-dot connected" />
-						<span className="bubble-count">1</span>
-					</button>
-				</div>
+				<ExampleCapsule />
 				<span className="example-player-label">Video player</span>
 			</div>
 		</ExtensionExampleFrame>
 	);
 }
 
-export function OverlayCreateRoomMock() {
+export function OverlayCreateRoomMock({ fromCapsule = false }: { fromCapsule?: boolean }) {
 	return (
-		<ExtensionExampleFrame label="Create room and copy invite example">
+		<ExtensionExampleFrame label={fromCapsule ? "AniDachi capsule with Create room" : "Create room and copy invite example"}>
 			<div className="example-stack example-static" inert aria-hidden="true">
+				{fromCapsule && <ExampleCapsule />}
 				<div className="mini-panel">
 					<div className="panel-header">
 						<div className="panel-account">
@@ -122,9 +123,9 @@ export function OverlayCreateRoomMock() {
 						</button>
 					</div>
 				</div>
-				<div className="mini-panel">
+				{!fromCapsule && <div className="mini-panel">
 					<RoomActions highlight="copy" />
-				</div>
+				</div>}
 			</div>
 		</ExtensionExampleFrame>
 	);

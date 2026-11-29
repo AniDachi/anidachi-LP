@@ -1,29 +1,45 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Play, RotateCcw } from "lucide-react";
+import { Copy, RotateCcw, UserPlus } from "lucide-react";
+import { WatchTogetherTab } from "../../extension/src/watch-together-tab";
+import { ExtensionExampleFrame } from "./extension-example-frame";
 import { AnidachiLogo } from "./anidachi-logo";
-import { OverlayBubbleMock, OverlayCreateRoomMock, OverlayInviteMock } from "./overlay-using-mocks";
+import { OverlayCreateRoomMock, OverlayInviteMock } from "./overlay-using-mocks";
 import { extensionUsingStepAnchor } from "@/lib/extension-using-guide";
 import { installRoomGuide } from "@/lib/install-room-guide";
 import type { PageLocale } from "@/lib/locale/ui-strings";
 import styles from "./install-room-guide.module.css";
 
 const poster = "/demo/anidachi-demo-background-poster.jpg";
+const inviteIcons = { copy: Copy, friends: UserPlus };
 
 function GuestPreview({ locale }: { locale: PageLocale }) {
   const c = installRoomGuide[locale];
   const [joined, setJoined] = useState(false);
+  const [seen, setSeen] = useState(false);
   const video = useRef<HTMLVideoElement>(null);
-  const returnButton = useRef<HTMLButtonElement>(null);
+  const controls = useRef<HTMLDivElement>(null);
   const replayButton = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!video.current) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setSeen(true);
+        observer.disconnect();
+      }
+    }, { threshold: .25 });
+    observer.observe(video.current);
+    return () => observer.disconnect();
+  }, []);
 
   function restart(focusReturn: boolean) {
     video.current?.pause();
     if (video.current) video.current.currentTime = 0;
     setJoined(false);
-    if (focusReturn) requestAnimationFrame(() => returnButton.current?.focus({ preventScroll: true }));
+    if (focusReturn) requestAnimationFrame(() => controls.current?.querySelector("button")?.focus({ preventScroll: true }));
   }
 
   function join() {
@@ -42,16 +58,16 @@ function GuestPreview({ locale }: { locale: PageLocale }) {
         <video ref={video} src="/demo/anidachi-demo-background.mp4" poster={poster}
           muted playsInline preload="none" aria-hidden="true" />
         <div className={styles.guestPill}>
-          {!joined && (
-            <button type="button" ref={returnButton} onClick={join} className={styles.returnTab}>
-              <Play size={12} fill="currentColor" aria-hidden="true" />
-              Back to video
-            </button>
-          )}
-          <span className={styles.capsule} aria-hidden="true">
-            <AnidachiLogo size={24} aria-hidden />
-            <i />2
-          </span>
+          <ExtensionExampleFrame label={c.guestView}>
+            <div ref={controls} className="top-bubble-reveal bubble-visible example-return-pill">
+              {seen && !joined && <WatchTogetherTab returning onJoin={join} />}
+              <span className="top-bubble" aria-hidden="true">
+                <AnidachiLogo size={24} className="top-bubble-logo" aria-hidden />
+                <span className="sync-dot connected" />
+                <span className="bubble-count">2</span>
+              </span>
+            </div>
+          </ExtensionExampleFrame>
         </div>
       </div>
       <figcaption>
@@ -75,26 +91,41 @@ export function InstallRoomGuide({ locale }: { locale: PageLocale }) {
       <ol className={styles.steps}>
         <li id={extensionUsingStepAnchor("Create a room")} className={styles.createStep}>
           <div><h3>{c.create}</h3></div>
-          <section id="using-create-from-extension" className={styles.createPath} aria-labelledby="toolbar-path">
-            <div>
-              <h4 id="toolbar-path">{c.toolbar.title}</h4>
-              <p>{c.toolbar.text}</p>
-            </div>
-            <Image className={styles.popupCapture} src="/demo/room-picker.webp" width={1176} height={498} alt={c.toolbar.alt} unoptimized />
-          </section>
-          <section id={extensionUsingStepAnchor("Open the capsule")} className={styles.createPath} aria-labelledby="using-open-the-bubble">
-            <div>
-              <h4 id="using-open-the-bubble">{c.site.title}</h4>
-              <p>{c.site.text}</p>
-              <OverlayBubbleMock />
-            </div>
-            <OverlayCreateRoomMock />
-          </section>
+          <div className={styles.createPaths}>
+            <section id="using-create-from-extension" className={styles.createPath} aria-labelledby="toolbar-path">
+              <div>
+                <h4 id="toolbar-path">{c.toolbar.title}</h4>
+                <p>{c.toolbar.text}</p>
+              </div>
+              <Image className={styles.popupCapture} src="/demo/room-picker.webp" width={1176} height={498} alt={c.toolbar.alt} unoptimized />
+            </section>
+            <section id={extensionUsingStepAnchor("Open the capsule")} className={styles.createPath} aria-labelledby="using-open-the-bubble">
+              <div>
+                <h4 id="using-open-the-bubble">{c.site.title}</h4>
+                <p>{c.site.text}</p>
+              </div>
+              <OverlayCreateRoomMock fromCapsule />
+            </section>
+          </div>
         </li>
         <li id={extensionUsingStepAnchor("Invite a friend")}>
           <div>
             <h3>{c.invite.title}</h3>
-            <p>{c.invite.text}</p>
+            <p>{c.invite.intro}</p>
+            <ul className={styles.inviteActions}>
+              {c.invite.actions.map(({ id, label, text }) => {
+                const Icon = inviteIcons[id];
+                return (
+                  <li key={id}>
+                    <span className={styles.inviteIcon} aria-hidden="true"><Icon size={16} /></span>
+                    <div>
+                      <strong>{label}</strong>
+                      <p>{text}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
           <OverlayInviteMock />
         </li>

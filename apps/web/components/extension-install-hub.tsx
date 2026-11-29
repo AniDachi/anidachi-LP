@@ -145,7 +145,6 @@ const COPY = {
     returnLabel: "Return to your invitation",
     returnText: "Already installed? Your invitation is ready.",
     returnLink: "Open the watchroom",
-    afterInstall: "Once installed, open AniDachi from Chrome’s Extensions menu and sign in. Pin it to keep it handy.",
     setupLabel: "Install AniDachi",
     setup: [
       ["Install", "Add AniDachi to Chrome."],
@@ -167,7 +166,6 @@ const COPY = {
     returnLabel: "Zurück zu deiner Einladung",
     returnText: "Schon installiert? Deine Einladung wartet.",
     returnLink: "Raum öffnen",
-    afterInstall: "Öffne AniDachi nach der Installation im Erweiterungsmenü von Chrome und melde dich an. Mit der Stecknadel bleibt es griffbereit.",
     setupLabel: "AniDachi installieren",
     setup: [
       ["Installieren", "Füge AniDachi zu Chrome hinzu."],
@@ -314,7 +312,7 @@ export function ExtensionInstallHub({
   return (
     <div className={styles.hub}>
       {welcome ? <ExtensionWelcomeHero welcome={welcome} extensionId={extensionId} /> : <section className={roomLauncherPreview ? styles.installIntro : styles.hero} aria-labelledby="install-title">
-        {!roomLauncherPreview && <div className={styles.brand}>
+        {roomLauncherPreview ? <AnidachiLogo size={52} priority aria-hidden className={styles.introMark} /> : <div className={styles.brand}>
           <AnidachiLogo size={44} priority aria-hidden />
           <span>AniDachi</span>
         </div>}
@@ -325,8 +323,6 @@ export function ExtensionInstallHub({
           <p className={styles.mobileNote}>
             {copy.mobileNote}
           </p>
-        ) : roomLauncherPreview && EXTENSION_INSTALL_MODE === "cws" ? (
-          <p className={styles.setupNote}>{copy.afterInstall}</p>
         ) : null}
         <div className={styles.action}>
           {EXTENSION_INSTALL_MODE === "cws" ? (
@@ -360,7 +356,7 @@ export function ExtensionInstallHub({
         {!isMobile && browser === "other" ? (
           <p className={styles.browserNote}>{copy.browserNote}</p>
         ) : null}
-        <InstallPlatformMarks label={copy.platformsLabel} />
+        {!roomLauncherPreview && <InstallPlatformMarks label={copy.platformsLabel} />}
         <span className="sr-only" role="status" aria-live="polite">
           {linkStatus === "shared" ? copy.linkShared : linkStatus === "copied" ? copy.linkCopied : ""}
         </span>
