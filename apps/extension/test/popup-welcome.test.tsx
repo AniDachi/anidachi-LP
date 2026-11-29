@@ -138,3 +138,22 @@ it("does not block the popup if acknowledgement cannot be saved", async () => {
   await remount();
   expect(button("Got it")).toBeTruthy();
 });
+
+it("shows both room launch paths in the fullscreen introduction and respects the existing acknowledgement", async () => {
+  const welcome = <PopupWelcome active fullscreen onDismiss={dismiss} />;
+  await act(async () => root.render(welcome));
+  expect(host.querySelector("h1")?.textContent).toBe("Create your first room");
+  expect([...host.querySelectorAll("h2")].map(node => node.textContent)).toEqual([
+    "From the extension", "On a streaming site",
+  ]);
+  expect(host.querySelector("a")?.href).toBe("https://staging.anidachi.app/extension#using");
+  expect(data).toEqual({});
+
+  await act(async () => button("Got it").click());
+  expect(host.querySelector(".room-welcome")).toBeNull();
+  expect(dismiss).toHaveBeenCalledOnce();
+  await act(async () => root.unmount());
+  root = createRoot(host);
+  await act(async () => root.render(welcome));
+  expect(host.querySelector(".room-welcome")).toBeNull();
+});
