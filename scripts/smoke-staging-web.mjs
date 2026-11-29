@@ -158,7 +158,11 @@ async function main() {
     assertStatus(ticket, 200, `Invite ticket ${view}`);
     assertHeaderIncludes(ticket, "x-robots-tag", "noindex", `Invite ticket ${view}`);
     const html = await ticket.text();
-    for (const expected of ["Staging preview", "The Queen’s Gambit", "Invited by", "Doubled Pawns", 'href="/">AniDachi</a></footer>', action]) {
+    const homeLink = html.match(/<footer[^>]*><a ([^>]+)>AniDachi<\/a><\/footer>/)?.[1] ?? "";
+    if (!homeLink.includes('href="/"') || !homeLink.includes('target="_blank"')) {
+      throw new Error(`Invite ticket ${view}: expected homepage link in a new tab`);
+    }
+    for (const expected of ["Staging preview", "The Queen’s Gambit", "Invited by", "Doubled Pawns", action]) {
       if (!html.includes(expected)) throw new Error(`Invite ticket ${view}: missing ${expected}`);
     }
   }

@@ -98,7 +98,7 @@ export function InviteTicket({ details, children }: { details: InviteTicketDetai
             <div className={styles.actions}>{children}</div>
           </InviteTicketMotion>
         </div>
-        <footer className={styles.brandFooter}><Link href="/">AniDachi</Link></footer>
+        <footer className={styles.brandFooter}><Link href="/" target="_blank" rel="noopener">AniDachi</Link></footer>
       </main>
     </InviteTicketScene>
   );
