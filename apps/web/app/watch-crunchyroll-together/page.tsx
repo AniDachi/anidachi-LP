@@ -1,3 +1,4 @@
+import { SUPPORTED_PLATFORMS } from "@/lib/product-facts";
 import { PRICING_FREE20_SUMMARY } from "@/lib/pricing-copy";
 import type { Metadata } from "next";
 import { languageAlternates } from "@/lib/hreflang";
@@ -99,7 +100,7 @@ const faq = [
 	{
 		question: "What is a good Crunchyroll Party alternative?",
 		answer:
-			"The best-known Crunchyroll Party extension was removed from the Chrome Web Store in March 2025. AniDachi does the same job on Crunchyroll, synced playback and chat, and adds voice and video calls, YouTube and Netflix rooms, and a personal watch history. Each friend still needs their own Crunchyroll plan.",
+			"The best-known Crunchyroll Party extension was removed from the Chrome Web Store in March 2025. AniDachi does the same job on Crunchyroll, synced playback and chat, and adds voice and video calls. You can also use AniDachi on other supported streaming services and keep a personal watch history. Each friend still needs their own Crunchyroll plan.",
 	},
 ];
 
@@ -162,8 +163,8 @@ export default function WatchCrunchyrollTogetherPage() {
 				h1="Crunchyroll Watch Party"
 				heroLead="Crunchyroll has no watch party button. AniDachi adds one."
 				heroCtaLabel="Start a Crunchyroll Watch Party"
-				heroWorksOn={["Crunchyroll", "YouTube", "Netflix"]}
-				heroFinePrint="30 free minutes a day. Friends join free."
+				heroWorksOn={SUPPORTED_PLATFORMS.map((platform) => platform.name)}
+				heroFinePrint={`${PRICING_FREE20_SUMMARY} Friends join free.`}
 				answer={
 					<>
 							<strong>
@@ -249,9 +250,8 @@ export default function WatchCrunchyrollTogetherPage() {
 					<Link href="/guides/how-to-watch-crunchyroll-with-friends">
 						how to watch Crunchyroll with friends
 					</Link>
-					. AniDachi is a <Link href="/">watch party app</Link> that also works on
-					Netflix and YouTube, so the same group can switch services on another
-					night.
+					. AniDachi is a <Link href="/">watch party app</Link> for several streaming services, so the same group can switch to a movie
+					on Netflix, Prime Video or Disney+ another night.
 				</p>
 
 				<h2 id="compare-methods" className="scroll-mt-24">
@@ -432,14 +432,14 @@ export default function WatchCrunchyrollTogetherPage() {
 				<HubFeatureGrid
 					items={[
 						{
-							title: "One extension, three platforms",
+							title: "Use the same extension on other services",
 							body: (
 								<>
 									The same watchroom works on Crunchyroll, on{" "}
 									<Link href="/watch-youtube-together">YouTube</Link> and for a{" "}
 									<Link href="/netflix-watch-party">Netflix watch party</Link>.
-									Friends install it once. Prime Video isn&apos;t supported
-									yet; what works today is in{" "}
+									Friends can also use it on Disney+, HBO Max, Hulu via Disney+ or Amazon.
+									For the Amazon setup, see{" "}
 									<Link href="/prime-video-watch-party">
 										Prime Video watch party
 									</Link>

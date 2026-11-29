@@ -65,7 +65,7 @@ const faq = [
   {
     question: "Is AniDachi a watch together app / watch party app?",
     answer:
-      "Yes. AniDachi is a Chrome Web Store watch-party extension for YouTube and Crunchyroll — not a new streaming catalog. Add to Chrome from /extension, then open a full YouTube video or a Crunchyroll episode.",
+      "Yes. AniDachi is a watch-party extension for desktop Chrome. Each person plays the video on their own account. Add to Chrome from /extension, then open a full YouTube video or a Crunchyroll episode.",
   },
   {
     question: "What is the best app to watch videos together?",
@@ -206,7 +206,7 @@ export default function BestAppsToWatchYoutubeTogetherPage() {
       </h2>
       <ol className="list-decimal pl-6 space-y-3 text-foreground/80 mb-8">
         <li>
-          <strong>#1 AniDachi</strong> — YouTube + Crunchyroll live watchrooms.
+          <strong>#1 AniDachi</strong> — synced YouTube playback on each viewer&apos;s own player.
           <InstallLink href={INSTALL_HUB_PATH} className="text-brand-orange hover:underline ml-1">
             {INSTALL_CTA_LABEL}
           </InstallLink>

@@ -1,3 +1,4 @@
+import { SUPPORTED_PLATFORM_LIST } from "@/lib/product-facts";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -299,7 +300,7 @@ export default async function AnimeWithFriendsPage({ params }: Props) {
       <p className="text-xl text-foreground/80 leading-relaxed mb-8">
         <strong>
           {anime.notOnCrunchyroll
-            ? `${anime.title} is not on Crunchyroll. AniDachi supports Crunchyroll, YouTube, and Netflix; check whether everyone can access this title on Netflix or YouTube in their region before planning a room.`
+            ? `${anime.title} is not on Crunchyroll. AniDachi supports ${SUPPORTED_PLATFORM_LIST}. Before you create a room, check that each viewer can open the same version on the same service in their region.`
             : isMovie
             ? `Yes — watch ${anime.title} with friends as a live movie night using AniDachi on Crunchyroll. Everyone streams on their own account with synced playback, chat, reactions, and voice/video. Works for ${PRICING_ROOM_SIZE_RANGE}.`
             : (() => {
@@ -399,10 +400,10 @@ export default async function AnimeWithFriendsPage({ params }: Props) {
         <section id="setup" className="mt-10 mb-8 scroll-mt-24">
           <h2 className="text-2xl font-bold text-foreground mb-4">Plan a {anime.title} Movie Night</h2>
           <p className="text-foreground/80 leading-relaxed">
-            Check legal availability in each viewer&apos;s region. If everyone can access
-            the same version on Netflix or YouTube, you can use an AniDachi room.
-            Otherwise, arrange a call with a manual countdown on another legal service.
-            This catalog does not confirm Netflix or YouTube availability for this title.
+            Check which service offers the film in each viewer&apos;s region. If everyone can
+            open the same version on a <Link href="/watch-party-app">supported streaming service</Link>,
+            share an AniDachi room link and watch in sync. For other services, join a call
+            and count down together.
           </p>
         </section>
       ) : <>

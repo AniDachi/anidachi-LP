@@ -289,9 +289,7 @@ export default function CrunchyrollWatchPartyNotWorkingPage() {
           error: press play on Crunchyroll and the capsule appears when the
           video starts. If it still does not show, refresh the tab. After an
           extension install or update, tabs opened earlier need that refresh.
-          The extension only runs on crunchyroll.com, YouTube and Netflix
-          pages, so a Crunchyroll video opened through another site will not
-          work.
+          For a Crunchyroll room, open the episode on crunchyroll.com. An embedded Crunchyroll player on another site cannot start that room.
         </p>
 
         <h2

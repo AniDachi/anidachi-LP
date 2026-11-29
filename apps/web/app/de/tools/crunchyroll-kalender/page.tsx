@@ -239,7 +239,7 @@ export default function GermanCrunchyrollCalendarPage() {
           className="mb-8"
           links={[
             { href: "/de/crunchyroll-watchparty", label: "Crunchyroll Watchparty" },
-            { href: "/de", label: "Watchparty: Netflix, YouTube und Crunchyroll" },
+            { href: "/de", label: "Watchparty mit AniDachi" },
             { href: "/de/netflix-watchparty", label: "Netflix Watchparty" },
           ]}
         />

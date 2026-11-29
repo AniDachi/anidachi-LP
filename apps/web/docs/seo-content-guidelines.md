@@ -30,7 +30,7 @@ Plus and Pro offer monthly/yearly billing, with monthly selected by default. Do 
 
 Use `lib/pricing-copy.ts` for shared commercial copy. The Free20 contract defines the release offer; older protocol fields do not define its limits. Update visible text, FAQ/HowTo JSON-LD and search/social metadata together.
 
-**Not supported:** Disney+, Hulu, Amazon Prime Video sync.
+**Staging release copy:** list Prime Video, Disney+, HBO Max and Hulu alongside Netflix, Crunchyroll and YouTube. Hulu titles play through the Hulu hub in Disney+. Paramount+ is planned. Use the service list in `lib/product-facts.ts` when updating the website, and coordinate public claims with the Store release.
 **Not affiliated** with Crunchyroll, Sony, YouTube, Google, or Netflix.
 
 Primary conversion path: the official Chrome Web Store listing linked from

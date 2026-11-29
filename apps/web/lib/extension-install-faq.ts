@@ -1,4 +1,10 @@
+import { SUPPORTED_PLATFORM_LIST } from "@/lib/product-facts";
+
 export const extensionInstallFaq = [
+  {
+    question: "Which streaming services can I watch with friends?",
+    answer: `AniDachi supports ${SUPPORTED_PLATFORM_LIST}. Everyone needs access to the same title on the same service.`,
+  },
   {
     question: "Where can I install AniDachi?",
     answer:

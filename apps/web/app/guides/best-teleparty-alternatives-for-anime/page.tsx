@@ -1,3 +1,4 @@
+import { SUPPORTED_PLATFORM_LIST } from "@/lib/product-facts";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -9,7 +10,7 @@ import {
 import { SeoPageLayout, type TocHeading } from "@/components/seo-page-layout";
 import { ResponsiveCompareTable } from "@/components/responsive-compare-table";
 import { getPlanPolicy } from "@anidachi/protocol";
-import { PRICING_COMPARE_OVERVIEW, PRICING_FREE_TIER_TABLE } from "@/lib/pricing-copy";
+import { PRICING_COMPARE_OVERVIEW, PRICING_FREE20_SUMMARY, PRICING_FREE_TIER_TABLE } from "@/lib/pricing-copy";
 import { getSeoSiteOrigin } from "@/lib/site-url";
 
 /**
@@ -239,12 +240,8 @@ export default function BestTelepartyAlternativesPage() {
             title: "AniDachi: anime nights and calls on the player",
             body: (
               <>
-                A Chrome extension that syncs each person&apos;s own Crunchyroll,
-                Netflix or YouTube player, with chat, reactions and voice and
-                video calls included. Friends join free. A Free host gets 30
-                minutes a day for up to 4 people; Plus rooms hold {PLUS_ROOM} and
-                Pro rooms {PRO_ROOM}, with no daily limit. The limits: desktop
-                Chrome only, and three services today.
+                A desktop Chrome extension for {SUPPORTED_PLATFORM_LIST}. Each
+                person watches on their own player with chat, reactions and voice and video calls. Friends join free. {PRICING_FREE20_SUMMARY} Plus rooms hold {PLUS_ROOM} people and Pro rooms {PRO_ROOM}.
               </>
             ),
             highlight: true,

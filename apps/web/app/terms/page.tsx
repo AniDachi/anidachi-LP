@@ -50,7 +50,7 @@ export default function TermsPage() {
               </h2>
               <p>
                 AniDachi provides watchrooms for synchronized viewing on
-                supported platforms (Crunchyroll, YouTube, and Netflix), with chat,
+                the <a href="/watch-party-app" className="underline">supported streaming services</a>, with chat,
                 reactions, and related social features through a Chrome
                 extension and website. {PRICING_FREE20_SUMMARY}{" "}
                 {PRICING_FREE20_METERING_NOTE} Friends join for free.

@@ -1,3 +1,4 @@
+import { SUPPORTED_PLATFORM_LIST } from "@/lib/product-facts";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -12,6 +13,7 @@ import { InstallLink } from "@/components/install-link";
 import { ResponsiveCompareTable } from "@/components/responsive-compare-table";
 import { SeoPageLayout, type TocHeading } from "@/components/seo-page-layout";
 import {
+  PRICING_FREE20_SUMMARY,
   PRICING_PLUS_SHORT,
   PRICING_PRO_SHORT,
   PRICING_ROOM_SIZE_RANGE,
@@ -462,7 +464,7 @@ export default function IsTelepartyFreePage() {
             feature: "Sites it can run on",
             values: {
               teleparty: "No site access requested beyond the active tab (per Chrome-Stats)",
-              anidachi: "YouTube, Netflix, Crunchyroll and anidachi.app (and connects to AniDachi's servers)",
+              anidachi: "Its supported streaming sites and anidachi.app. Hulu titles play on Disney+. AniDachi also connects to its own servers.",
             },
           },
           {
@@ -510,9 +512,8 @@ export default function IsTelepartyFreePage() {
           {
             body: (
               <>
-                Your group watches Disney+, Hulu, HBO Max, Prime Video or
-                Paramount+. AniDachi does not support those. For Prime Video,
-                what works today is in{" "}
+                Your group watches Paramount+. Teleparty supports it on Premium.
+                Paramount+ support is planned for AniDachi. For a service both already sync, see{" "}
                 <Link href="/prime-video-watch-party" className="text-brand-orange hover:underline">
                   Prime Video watch party
                 </Link>
@@ -527,14 +528,12 @@ export default function IsTelepartyFreePage() {
         ]}
       />
       <p className="mb-4 leading-relaxed text-ani-muted">
-        AniDachi fits a narrower job: Crunchyroll, YouTube and Netflix nights in
-        desktop Chrome where you want to talk. Rooms include voice and video
-        calls with push-to-talk, on-player chat and reactions. One host creates the room on Free (30 host minutes per UTC day for up to 4 people),
-        Plus ({PRICING_PLUS_SHORT}), or Pro ({PRICING_PRO_SHORT}). Rooms hold {PRICING_ROOM_SIZE_RANGE}.
+        AniDachi works on {SUPPORTED_PLATFORM_LIST} in desktop Chrome. Rooms include voice and video
+        calls with push-to-talk, on-player chat and reactions. {PRICING_FREE20_SUMMARY} For larger groups, choose Plus ({PRICING_PLUS_SHORT}) or Pro ({PRICING_PRO_SHORT}).
         Everyone still uses their own streaming account.
       </p>
       <p className="mb-8 leading-relaxed text-ani-muted">
-        For Crunchyroll, YouTube and Netflix with voice,{" "}
+        For voice and video calls beside the player,{" "}
         <InstallLink href="/extension">try AniDachi; friends join free</InstallLink>
         . Other options, side by side, are in{" "}
         <Link href="/guides/best-teleparty-alternatives-for-anime">

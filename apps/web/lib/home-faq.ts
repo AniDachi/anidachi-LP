@@ -18,7 +18,7 @@ export const homeFAQ = [
   {
     question: "What streaming services does AniDachi support?",
     answer:
-      `${homePlatformList("en")} in desktop Chrome. AniDachi syncs each person’s own player and adds chat, reactions, voice and video. YouTube Shorts and embedded players are not supported.`,
+      `${homePlatformList("en")} in desktop Chrome. For Hulu, open the title on Disney+. AniDachi syncs each person’s own player and adds chat, reactions, voice and video. YouTube Shorts and embedded players are not supported.`,
   },
   {
     question: "How do I watch Crunchyroll with friends using AniDachi?",

@@ -70,6 +70,37 @@ async function fetchManual(pathname, init = {}) {
   return fetch(url(pathname), { redirect: "manual", ...init });
 }
 
+async function verifyPlatformCopy(stagingCookie) {
+  const platforms = ["Crunchyroll", "Netflix", "YouTube", "Disney+", "HBO Max", "Prime Video", "Hulu"];
+  const headers = { cookie: stagingCookie };
+  for (const path of ["/watch-party-app", "/extension", "/de/erweiterung"]) {
+    const page = await fetchManual(path, { headers });
+    assertStatus(page, 200, path);
+    const body = await page.text();
+    const schemas = [...body.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+      .map(match => JSON.parse(match[1]));
+    const answers = schemas.filter(schema => schema["@type"] === "FAQPage")
+      .flatMap(schema => schema.mainEntity.map(question => question.acceptedAnswer.text));
+    if (!answers.some(answer => platforms.every(name => answer.includes(name)))) {
+      throw new Error(`${path}: missing supported service in the published FAQ`);
+    }
+  }
+  for (const [path, allowance] of [
+    ["/pricing", "Free includes 30 minutes a day"],
+    ["/de/preise", "Mit Free hast du 30 Minuten am Tag"],
+  ]) {
+    const page = await fetchManual(path, { headers });
+    assertStatus(page, 200, path);
+    const html = await assertTextIncludes(page, allowance, path);
+    if (path === "/de/preise" && /20 Min(?:uten|\.) (?:pro|am) Tag/i.test(html)) {
+      throw new Error(path + ": outdated daily allowance in the German pricing table");
+    }
+  }
+  const llms = await fetchManual("/llms.txt", { headers });
+  assertStatus(llms, 404, "staging llms.txt indexing guard");
+  console.log("Seven supported streaming services verified on staging in English and German");
+}
+
 async function main() {
   const stagingExtensionId = "ndkfphbchhfephdodcpehdcoclojagje";
   const extensionNext = `/extension/connect?${new URLSearchParams({
@@ -116,6 +147,8 @@ async function main() {
       `POST staging access with correct password: expected redirect to /extension/connect, got ${acceptedLocation}`,
     );
   }
+
+  await verifyPlatformCopy(stagingCookie);
 
   const connect = await fetchManual(extensionNext, {
     headers: { cookie: stagingCookie },

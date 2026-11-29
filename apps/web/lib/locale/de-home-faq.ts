@@ -19,7 +19,7 @@ export const deHomeFAQ = [
   {
     question: "Welche Streamingdienste unterstützt AniDachi?",
     answer:
-      `${homePlatformList("de")} in Chrome auf dem Computer. AniDachi synchronisiert den Player jeder Person und ergänzt Chat, Reaktionen, Sprach- und Videoanruf. YouTube Shorts und eingebettete Videos werden nicht unterstützt.`,
+      `${homePlatformList("de")} in Chrome auf dem Computer. Hulu-Titel öffnet ihr auf Disney+. AniDachi synchronisiert den Player jeder Person und ergänzt Chat, Reaktionen, Sprach- und Videoanruf. YouTube Shorts und eingebettete Videos werden nicht unterstützt.`,
   },
   {
     question: "Wie schaue ich mit AniDachi Crunchyroll mit Freunden?",

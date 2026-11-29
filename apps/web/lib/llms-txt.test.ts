@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
 import { buildLlmsTxt } from "./llms-txt";
-import { PLANNED_PLATFORMS, PRODUCT_FACTS, PRODUCT_FEATURE_LIST, SUPPORTED_PLATFORMS } from "./product-facts";
+import { PLANNED_PLATFORMS, PRODUCT_FACTS, PRODUCT_FEATURE_LIST, SUPPORTED_PLATFORMS, platformGuidePath } from "./product-facts";
 
 const ORIGIN = "https://www.anidachi.app";
 const appDir = path.join(__dirname, "..", "app");
@@ -30,7 +30,22 @@ describe("product facts and llms.txt", () => {
     const links = [...body.matchAll(/\]\((https:\/\/www\.anidachi\.app[^)]*)\)/g)].map((m) => new URL(m[1]).pathname);
     assert.ok(links.length >= 10);
     for (const link of links) assert.ok(routeExists(link), `llms.txt links to a missing route: ${link}`);
-    for (const platform of SUPPORTED_PLATFORMS) assert.ok(links.includes(platform.hubPath));
+    for (const platform of SUPPORTED_PLATFORMS) {
+      assert.ok(body.includes(`(${ORIGIN}${platformGuidePath(platform)})`));
+    }
+  });
+
+  it("lists seven supported services, qualifies Hulu and reserves the roadmap for Paramount+", () => {
+    const body = buildLlmsTxt(ORIGIN);
+    const [supported, planned] = body.split("## Not supported yet");
+    assert.deepEqual(SUPPORTED_PLATFORMS.map(platform => platform.name), [
+      "Netflix", "Crunchyroll", "YouTube", "Disney+", "Prime Video", "HBO Max", "Hulu",
+    ]);
+    assert.deepEqual(PLANNED_PLATFORMS, ["Paramount+"]);
+    assert.match(supported, /Hulu via Disney\+/);
+    assert.doesNotMatch(supported, /hulu\.com|Paramount\+/i);
+    assert.match(planned, /Paramount\+/);
+    assert.doesNotMatch(planned, /Disney\+|Prime Video|HBO Max|Hulu/);
   });
 
   it("starts with the title and the facts summary", () => {

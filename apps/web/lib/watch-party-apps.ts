@@ -1,4 +1,5 @@
-import { PRICING_FREE_TIER_TABLE } from "@/lib/pricing-copy";
+import { SUPPORTED_PLATFORM_LIST } from "@/lib/product-facts";
+import { PRICING_FREE20_SUMMARY, PRICING_FREE_TIER_TABLE } from "@/lib/pricing-copy";
 
 /**
  * One source of competitor facts for the comparison pages (/compare and the
@@ -57,7 +58,7 @@ export const WATCH_PARTY_APPS: Record<WatchPartyAppId, WatchPartyApp> = {
     calls: "Voice and video, on the player",
     price: PRICING_FREE_TIER_TABLE,
     summary:
-      "Our Chrome extension syncs each person's own Netflix, YouTube or Crunchyroll player, with chat, reactions and voice and video calls on the video, so nobody needs Discord open beside it. Friends join free. A Free host gets 30 minutes a day for up to 4 people; Plus and Pro remove the daily limit. The limits: desktop Chrome only, and three services today.",
+      `AniDachi syncs each person's own player on ${SUPPORTED_PLATFORM_LIST} in desktop Chrome. Friends join free, with chat, reactions and voice and video calls on the player. ${PRICING_FREE20_SUMMARY}`,
     sources: [],
   },
   teleparty: {

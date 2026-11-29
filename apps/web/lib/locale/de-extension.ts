@@ -1,3 +1,4 @@
+import { homePlatformList } from "@/lib/home-platforms";
 import { DE_PRICING_FREE20_SUMMARY } from "@/lib/locale/de-copy";
 
 /**
@@ -49,6 +50,10 @@ export const deExtensionUsingSteps = [
 ] as const;
 
 export const deExtensionInstallFaq = [
+  {
+    question: "Auf welchen Streamingdiensten können wir gemeinsam schauen?",
+    answer: `AniDachi unterstützt ${homePlatformList("de")}. Hulu-Titel öffnet ihr in Disney+. Alle brauchen Zugriff auf denselben Titel beim selben Dienst.`,
+  },
   {
     question: "Wo kann ich AniDachi installieren?",
     answer:

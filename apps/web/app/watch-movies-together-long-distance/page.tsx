@@ -1,3 +1,4 @@
+import { SUPPORTED_PLATFORM_LIST } from "@/lib/product-facts";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SeoPageLayout, type TocHeading } from "@/components/seo-page-layout";
@@ -30,17 +31,17 @@ const faq = [
   {
     question: "How do I watch movies together long distance?",
     answer:
-      "Use a sync extension so each person plays the film on their own account. AniDachi syncs Netflix, Crunchyroll and YouTube in desktop Chrome, with chat and voice. Disney+ removed its GroupWatch feature in 2023 and Prime Video removed Watch Party in 2024, so for those services groups use a third-party extension instead. Discord screen sharing often shows a black screen on paid streaming services.",
+      "Use a sync extension so each person plays the film on their own account. In desktop Chrome, AniDachi syncs each viewer’s own player, with chat and voice. Disney+ removed its GroupWatch feature in 2023 and Prime Video removed Watch Party in 2024, so for those services groups use a third-party extension instead. Discord screen sharing often shows a black screen on paid streaming services.",
   },
   {
     question: "What is the best app to watch movies together long distance?",
     answer:
-      "Teleparty is the most widely supported option across Netflix, Disney+, Hulu, and Crunchyroll. Rave is a strong free alternative that adds built-in voice and video calling. AniDachi supports Crunchyroll, YouTube, and Netflix live rooms with chat, reactions, and voice/video. Async catch-up is coming soon.",
+      "Teleparty is the most widely supported option across Netflix, Disney+, Hulu, and Crunchyroll. Rave is a strong free alternative that adds built-in voice and video calling. AniDachi offers live rooms in desktop Chrome with chat, reactions and voice and video calls. Async catch-up is coming soon.",
   },
   {
     question: "Is there a way to watch movies together long distance for free?",
     answer:
-      `Yes — Rave is free, with ads. Watch2Gether is free for YouTube. Discord screen share is free for any platform. Teleparty has a free tier. AniDachi supports Crunchyroll, YouTube, and Netflix watchrooms with a Free tier to join rooms. ${PRICING_COMPARE_OVERVIEW}`,
+      `Yes — Rave is free, with ads. Watch2Gether is free for YouTube. Discord screen share is free for any platform. Teleparty has a free tier. Friends can join an AniDachi room for free. ${PRICING_COMPARE_OVERVIEW}`,
   },
   {
     question: "Does Netflix have a built-in watch party?",
@@ -96,7 +97,7 @@ export default function WatchMoviesTogetherLongDistancePage() {
         <strong>
           The best way to watch movies long distance depends on your platform:
           Teleparty for Netflix, Rave for multi-platform with voice chat,
-          AniDachi for Crunchyroll anime and YouTube live rooms,
+          AniDachi for synced streaming with calls on the player,
           and Discord screen share as a free fallback for anything.
         </strong>{" "}
         AniDachi&apos;s built-in async catch-up is coming soon. Current live
@@ -123,7 +124,7 @@ export default function WatchMoviesTogetherLongDistancePage() {
           },
           {
             feature: "Disney+",
-            values: { teleparty: "yes", rave: "partial", anidachi: "no", discord: "partial" },
+            values: { teleparty: "yes", rave: "partial", anidachi: "yes", discord: "partial" },
           },
           {
             feature: "Crunchyroll",
@@ -204,7 +205,7 @@ export default function WatchMoviesTogetherLongDistancePage() {
         id="anidachi"
         className="text-2xl font-bold text-foreground mt-10 mb-4 scroll-mt-24"
       >
-        AniDachi — Live Crunchyroll, YouTube, and Netflix Rooms
+        AniDachi — Sync the Film and Talk on the Player
       </h2>
       <p className="text-foreground/80 leading-relaxed mb-4">
         If your movie nights include anime on Crunchyroll, AniDachi is the
@@ -213,8 +214,7 @@ export default function WatchMoviesTogetherLongDistancePage() {
         Personal history needs each viewer’s own Plus/Pro access and recording permission.
       </p>
       <p className="text-foreground/80 leading-relaxed mb-8">
-        AniDachi supports Crunchyroll, YouTube, and Netflix watchrooms.
-        Disney+ and other streaming platforms are not supported.
+        AniDachi supports {SUPPORTED_PLATFORM_LIST}.
         Each person needs their own access to the same title.{" "}
         <Link href="/timezone-friendly-anime-watch-parties" className="text-brand-orange hover:underline">
           Learn how async anime watching works across time zones.

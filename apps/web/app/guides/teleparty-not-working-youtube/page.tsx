@@ -227,8 +227,8 @@ export default function TelepartyNotWorkingYoutubePage() {
         </h2>
         <p className="mb-8 leading-relaxed text-ani-muted">
           If Teleparty works for your group, stay on it. We make AniDachi, a
-          Chrome extension that syncs each person&apos;s own YouTube, Netflix or
-          Crunchyroll player and puts voice and video calls on the player, so
+          Chrome extension that syncs each person&apos;s own YouTube player and puts
+          voice and video calls beside the video, so
           you don&apos;t need Discord open next to the video. It runs in desktop
           Chrome only, and friends join free.{" "}
           <InstallLink href="/extension">Try AniDachi on YouTube</InstallLink>, or

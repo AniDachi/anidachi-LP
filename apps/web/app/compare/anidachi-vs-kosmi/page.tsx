@@ -1,3 +1,4 @@
+import { SUPPORTED_PLATFORM_LIST } from "@/lib/product-facts";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AlternativesGuide } from "@/components/alternatives-guide";
@@ -36,12 +37,12 @@ const faq = [
   {
     question: "What is the best Kosmi alternative?",
     answer:
-      "For Netflix, YouTube or Crunchyroll on each person's own account, with calls on the player, AniDachi in desktop Chrome. For free web rooms plus a streaming extension, SyncUp. For free YouTube rooms with no account, Watch2Gether. For the most streaming services with text chat, Teleparty.",
+      "For synced playback with calls on the player, AniDachi in desktop Chrome. For free web rooms plus a streaming extension, SyncUp. For free YouTube rooms with no account, Watch2Gether. For the most streaming services with text chat, Teleparty.",
   },
   {
     question: "What's the difference between Kosmi and AniDachi?",
     answer:
-      "Kosmi plays streaming sites in a shared browser that everyone watches. AniDachi syncs each person's own Netflix, YouTube or Crunchyroll player, so everyone watches on their own account at their own quality, with voice and video calls on the player. Kosmi works on phones; AniDachi is desktop Chrome only.",
+      "Kosmi plays streaming sites in a shared browser that everyone watches. AniDachi syncs each person's own player on supported services, so everyone watches on their own account at their own quality, with voice and video calls on the player. Kosmi works on phones; AniDachi is desktop Chrome only.",
   },
   {
     question: "Is there a site like Kosmi for phones?",
@@ -71,8 +72,8 @@ export default function KosmiAlternativesPage() {
         <p>
           <strong>
             Kosmi is a free room with a shared browser and video chat. Switch to
-            AniDachi when you want Netflix, YouTube or Crunchyroll on each
-            person&apos;s own account with calls on the player, to SyncUp for free
+            AniDachi when you want each person to watch on their own streaming account
+            with calls on the player, to SyncUp for free
             web rooms plus a streaming extension, or to Watch2Gether for YouTube
             with no account.
           </strong>{" "}
@@ -89,8 +90,8 @@ export default function KosmiAlternativesPage() {
               The core difference is where the video plays. Kosmi streams one
               shared browser to the room, so the quality everyone sees depends on
               that stream, and Kosmi&apos;s pages don&apos;t name Crunchyroll.
-              AniDachi plays the video on each person&apos;s own Netflix, YouTube or
-              Crunchyroll account and only syncs play, pause and seek, so everyone
+              AniDachi supports {SUPPORTED_PLATFORM_LIST}. It syncs play, pause and
+              seek in each person&apos;s own player, so everyone
               gets full quality, with voice and video calls on the player. Kosmi
               wins on phones and no install; AniDachi needs desktop Chrome. Setup:{" "}
               <Link href="/watch-crunchyroll-together">Crunchyroll watch party</Link>{" "}
