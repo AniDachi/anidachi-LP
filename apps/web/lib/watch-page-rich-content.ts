@@ -1,3 +1,4 @@
+import { SUPPORTED_PLATFORM_LIST } from "@/lib/product-facts";
 import type { AnimeEntry } from "@/lib/anime-data";
 import { isMovieEntry } from "@/lib/anime-data";
 import { pricingWatchPageFaqAnswer } from "@/lib/pricing-copy";
@@ -133,7 +134,7 @@ export function pacingLeadParagraph(
  */
 export function buildWatchPageMetaDescription(anime: AnimeEntry): string {
   if (anime.notOnCrunchyroll) {
-    return `${anime.title} is not on Crunchyroll. Check Netflix or YouTube availability in your region before planning an AniDachi room.`;
+    return `${anime.title} is not on Crunchyroll. Check which supported streaming service carries it in your region before planning a watch party.`;
   }
   const gs = genreSet(anime.genres);
   const movie = isMovieEntry(anime);
@@ -291,11 +292,11 @@ export function buildWatchPageFaq(
     return [
       {
         question: `Can AniDachi sync ${anime.title}?`,
-        answer: `${anime.title} is not on Crunchyroll. AniDachi supports Crunchyroll, YouTube, and Netflix, but this catalog does not confirm the title’s availability on Netflix or YouTube in your region. If everyone can access it on a supported service, you can use an AniDachi room. AniDachi cannot sync it on an unsupported service.`,
+        answer: `${anime.title} is not on Crunchyroll. AniDachi syncs ${SUPPORTED_PLATFORM_LIST}. Check where the film is streaming in each viewer’s region. Everyone needs the same version on the same supported service. AniDachi cannot sync playback across different services.`,
       },
       {
         question: `How can we plan a ${anime.title} movie night?`,
-        answer: `Check which legal service offers ${anime.title} in each viewer's region and choose the same version. Use AniDachi if everyone has access on Netflix or YouTube. Otherwise, arrange a call and count down to start manually, outside an AniDachi room.`,
+        answer: `Check which legal service offers ${anime.title} in each viewer's region and choose the same version. If it is on a supported service for everyone, open the film in desktop Chrome and share your AniDachi room link. For other services, arrange a call and count down together.`,
       },
       {
         question: `How do we avoid ${anime.title} spoilers?`,

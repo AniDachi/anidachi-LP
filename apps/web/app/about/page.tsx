@@ -6,7 +6,7 @@ import { PUBLIC_SOCIAL_LINKS } from "@/lib/public-social-links";
 export const metadata: Metadata = {
   title: { absolute: "About AniDachi" },
   description:
-    "Who operates AniDachi, what the product does on Crunchyroll, YouTube, and Netflix, and how we stay independent of streaming platforms.",
+    "Who operates AniDachi, how its watch parties work, and how we stay independent of streaming platforms.",
   alternates: { canonical: "/about" },
   openGraph: {
     images: [
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
     title: "About AniDachi",
     description:
-      "AniDachi helps friends watch together on Crunchyroll, YouTube, and Netflix with synced watchrooms — built by an independent team.",
+      "AniDachi helps friends watch together on their own streaming accounts with synced watchrooms — built by an independent team.",
     url: "/about",
   },
 };
@@ -35,8 +35,7 @@ export default function AboutPage() {
             </h2>
             <p>
               AniDachi (アニ友) is a Chrome extension and web product for watching
-              together with friends. You create a watchroom, sync playback on{" "}
-              <strong>Crunchyroll</strong> or <strong>YouTube</strong>, chat in
+              together with friends. You create a watchroom, sync playback on your streaming service, chat in
               real time, and share live reactions, voice, and video.
             </p>
             <p className="mt-4">
@@ -80,7 +79,7 @@ export default function AboutPage() {
 
           <section>
             <h2 className="text-2xl font-semibold text-foreground mt-10 mb-4">
-              Product limits (honest)
+              Supported services and playback
             </h2>
             <ul className="list-disc pl-6 space-y-2">
               <li>
@@ -92,14 +91,14 @@ export default function AboutPage() {
                 mobile apps.
               </li>
               <li>
-                Rooms stay on one provider per session (Crunchyroll, YouTube, or Netflix).
+                Everyone in a room needs access to the same title on the same service.
               </li>
               <li>
                 Netflix movie and episode watch pages in desktop Chrome.
               </li>
               <li>
-                Disney+, Hulu, and Amazon Prime Video sync are not
-                supported.
+                Watch on Prime Video, HBO Max, Disney+ and Hulu through Disney+. See the{" "}
+                <Link href="/watch-party-app" className="underline">supported streaming services</Link> for details.
               </li>
             </ul>
           </section>

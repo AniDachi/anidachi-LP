@@ -44,7 +44,7 @@ const faq = [
   {
     question: "Can AniDachi be the virtual date night?",
     answer:
-      "Yes for Crunchyroll, full YouTube watch pages, and Netflix movie or episode pages in desktop Chrome. Stay on your usual call for voice. Disney+, Hulu and Prime are not supported.",
+      "Yes. Pick a film you can both stream on the same supported service. Each person opens it on their own account in desktop Chrome, then joins the room. Stay on your usual call for voice.",
   },
 ];
 

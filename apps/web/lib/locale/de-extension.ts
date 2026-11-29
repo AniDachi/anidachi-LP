@@ -1,3 +1,4 @@
+import { homePlatformList } from "@/lib/home-platforms";
 import { DE_PRICING_FREE20_SUMMARY } from "@/lib/locale/de-copy";
 
 /**
@@ -50,6 +51,10 @@ export const deExtensionUsingSteps = [
 
 export const deExtensionInstallFaq = [
   {
+    question: "Auf welchen Streamingdiensten können wir gemeinsam schauen?",
+    answer: `AniDachi unterstützt ${homePlatformList("de")}. Hulu-Titel öffnet ihr in Disney+. Alle brauchen Zugriff auf denselben Titel beim selben Dienst.`,
+  },
+  {
     question: "Wo kann ich AniDachi installieren?",
     answer:
       "Installiere AniDachi über den offiziellen Eintrag im Chrome Web Store, der auf dieser Seite verlinkt ist. Installiere AniDachi nicht von anderen Seiten.",
@@ -57,7 +62,7 @@ export const deExtensionInstallFaq = [
   {
     question: "Wie schließe ich die Einrichtung nach der Installation ab?",
     answer:
-      "Hefte AniDachi über das Erweiterungsmenü in Chrome an. Öffne ein Video auf Crunchyroll, YouTube oder Netflix, klicke auf die AniDachi-Kapsel und melde dich an. Erstelle einen Raum oder öffne den Einladungslink eines Freundes, um beizutreten.",
+      "Öffne AniDachi über das Erweiterungsmenü in Chrome und melde dich an. Wenn dich jemand eingeladen hat, öffne den Einladungslink erneut, um beizutreten.",
   },
   {
     question: "Wie bestätige ich die Installation in Chrome?",
@@ -67,17 +72,17 @@ export const deExtensionInstallFaq = [
   {
     question: "Welche Browser funktionieren?",
     answer:
-      "Google Chrome ab Version 121 auf dem Computer und Microsoft Edge (Chromium). Safari, Firefox, Chrome auf iOS und Android sowie die Apps von YouTube, Crunchyroll und Netflix können die Erweiterung nicht laden.",
+      "Google Chrome ab Version 121 auf dem Computer und Microsoft Edge (Chromium). Die Erweiterung läuft in einem Desktop-Browser.",
   },
   {
     question: "Aktualisiert sich die Erweiterung selbst?",
     answer:
-      "Installationen aus dem Chrome Web Store werden automatisch aktualisiert. Lade nach einem Update geöffnete Videos auf YouTube, Crunchyroll oder Netflix bei Bedarf neu. Dein AniDachi-Konto bleibt dasselbe.",
+      "Installationen aus dem Chrome Web Store werden automatisch aktualisiert. Lade nach einem Update offene Streamingseiten bei Bedarf neu. Dein AniDachi-Konto bleibt dasselbe.",
   },
   {
     question: "Welche Berechtigungen fragt AniDachi an?",
     answer:
-      "AniDachi läuft auf YouTube, Crunchyroll und Netflix und verbindet sich mit den eigenen Diensten. Es fragt keinen Zugriff auf alle Webseiten an. Die vollständige Liste der Berechtigungen steht auf der Security-Seite.",
+      "AniDachi läuft auf unterstützten Streamingseiten und verbindet sich mit den eigenen Diensten. Es fragt keinen Zugriff auf alle Webseiten an. Die vollständige Liste der Berechtigungen steht auf der Security-Seite.",
   },
 ];
 
@@ -91,7 +96,7 @@ export const deExtensionHowToSteps = [
     text: "Öffne das Puzzle-Symbol in der Chrome-Symbolleiste, such AniDachi und klicke auf die Stecknadel.",
   },
   {
-    name: "Video öffnen und anmelden",
-    text: "Öffne ein unterstütztes Video, klicke im Player auf die AniDachi-Kapsel und melde dich an.",
+    name: "Bei AniDachi anmelden",
+    text: "Öffne AniDachi in Chrome und melde dich an.",
   },
 ];

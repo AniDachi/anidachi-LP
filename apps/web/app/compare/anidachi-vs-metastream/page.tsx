@@ -35,7 +35,7 @@ const faq = [
   {
     question: "What is the best Metastream alternative?",
     answer:
-      "For a shared queue of web videos, Watch2Gether or SyncUp, both free with no account. For a free room with video chat on any device, Kosmi. For Netflix, YouTube or Crunchyroll on each person's own account with calls on the player, AniDachi in desktop Chrome.",
+      "For a shared queue of web videos, Watch2Gether or SyncUp, both free with no account. For a free room with video chat on any device, Kosmi. For streaming on each person's own account with calls on the player, AniDachi in desktop Chrome.",
   },
   {
     question: "Is Metastream still working?",
@@ -66,8 +66,7 @@ export default function MetastreamAlternativesPage() {
           <strong>
             For a shared queue of web videos like Metastream&apos;s, use
             Watch2Gether or SyncUp, both free with no account. For free video chat
-            on any device, use Kosmi. For Netflix, YouTube or Crunchyroll on
-            everyone&apos;s own account with calls on the player, use AniDachi.
+            on any device, use Kosmi. For synced playback on everyone&apos;s own streaming account with calls on the player, use AniDachi.
           </strong>{" "}
           Every competitor detail here comes from that company&apos;s own site,
           checked on 23 Nov 2026.

@@ -52,7 +52,7 @@ const faq = [
   {
     question: "What is the best Rave alternative on a computer?",
     answer:
-      "For Netflix, YouTube or Crunchyroll with voice and video calls on the player, AniDachi in desktop Chrome. For the most streaming services with text chat, Teleparty. For a free room with video chat and no install, Kosmi.",
+      "For syncing your own streaming players with voice and video calls, AniDachi in desktop Chrome. For the most streaming services with text chat, Teleparty. For a free room with video chat and no install, Kosmi.",
   },
 ];
 
@@ -73,8 +73,7 @@ export default function RaveAlternativesPage() {
           <strong>
             Apple removed Rave from the App Store, according to a notice on
             rave.io. On iPhone, use Kosmi or SyncUp, which both run in a phone
-            browser. On a computer, use AniDachi for Netflix, YouTube or
-            Crunchyroll with calls on the player, or Teleparty for the most
+            browser. On a computer, use AniDachi for streaming with calls on each person&apos;s own player, or Teleparty for the most
             streaming services.
           </strong>{" "}
           Rave itself still runs on Android, Windows, Mac, Linux and Chromebook.

@@ -79,7 +79,7 @@ export default async function LoginPage({ searchParams }: Props) {
           {emailLoginEnabled() ? <LoginEmailForm returnTo={sanitizedNext} /> : null}
 
           <p className="mt-5 text-center text-xs text-foreground/45">
-            Crunchyroll · YouTube · Netflix
+            Watch with friends on <a href="/watch-party-app" className="underline">supported streaming services</a>.
           </p>
 
           <p className="mt-6 text-center text-xs text-foreground/45">

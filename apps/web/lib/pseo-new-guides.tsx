@@ -651,7 +651,7 @@ export const guidePages: Record<string, GuidePage> = {
 				id: "why-anidachi",
 				title: "Why AniDachi fits anime groups",
 				body: [
-					"AniDachi adds live watchrooms to Crunchyroll and YouTube. The host creates a room, friends join from the invite, and the group watches and reacts together in real time.",
+					"AniDachi lets friends watch an episode in sync on Crunchyroll or another supported streaming service. The host creates a room, friends join from the invite, and the group watches and reacts together in real time.",
 					"That makes it a stronger fit for long-running shows, seasonal simulcasts, long-distance couples, and friend groups that use Crunchyroll as their main anime source.",
 				],
 			},

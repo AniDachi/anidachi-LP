@@ -264,9 +264,9 @@ export default function CompareIndexPage() {
             title: "Disney+, Hulu, HBO Max and Prime Video",
             body: (
               <>
-                Teleparty covers all four on its free tier, and SyncUp&apos;s
-                extension lists them too. AniDachi doesn&apos;t support them yet.
-                Prime Video options:{" "}
+                AniDachi syncs all four in desktop Chrome, including Hulu titles available through Disney+.
+                Teleparty covers these services on its free tier, and SyncUp&apos;s extension lists them too.
+                For Prime Video setup, see{" "}
                 <Link href="/prime-video-watch-party">Prime Video watch party</Link>.
               </>
             ),

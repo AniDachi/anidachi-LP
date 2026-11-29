@@ -1,34 +1,37 @@
 import { PRICING_FREE20_SUMMARY } from "@/lib/pricing-copy";
 
-/**
- * One source for what AniDachi is and supports (ANI-41). Used by `/llms.txt` and the
- * SoftwareApplication JSON-LD; the directory page (ANI-40) and hub template (ANI-43)
- * should reuse it. Keep it in line with "Product truth" in docs/seo-content-guidelines.md,
- * and add a platform here only once the store build supports it.
- */
-
+/** Shared platform directory, llms.txt and SoftwareApplication facts. */
 export type SupportedPlatform = {
+  id: string;
   name: string;
-  hubPath: string;
-  /** Link text for the hub, matching how people search for it. */
-  hubLabel: string;
-  /** What works on this platform, in one sentence (directory page). */
+  /** Qualifies support when the title must be opened through another service. */
+  displayName?: string;
+  hubPath?: string;
+  hubLabel?: string;
   scope: string;
 };
 
 export const SUPPORTED_PLATFORMS: readonly SupportedPlatform[] = [
-  { name: "Crunchyroll", hubPath: "/watch-crunchyroll-together", hubLabel: "Crunchyroll watch party", scope: "Episode pages on crunchyroll.com. Each viewer signs in to their own Crunchyroll account." },
-  { name: "Netflix", hubPath: "/netflix-watch-party", hubLabel: "Netflix watch party", scope: "Movie and episode pages on netflix.com. Each viewer needs their own Netflix access to the same title." },
-  { name: "YouTube", hubPath: "/watch-youtube-together", hubLabel: "Watch YouTube together", scope: "Full youtube.com/watch pages. Not Shorts, embedded players or the phone app." },
+  { id: "netflix", name: "Netflix", hubPath: "/netflix-watch-party", hubLabel: "Netflix watch party", scope: "Movie and episode pages on netflix.com. Each viewer needs their own Netflix access to the same title." },
+  { id: "crunchyroll", name: "Crunchyroll", hubPath: "/watch-crunchyroll-together", hubLabel: "Crunchyroll watch party", scope: "Episode pages on crunchyroll.com. Each viewer signs in to their own Crunchyroll account." },
+  { id: "youtube", name: "YouTube", hubPath: "/watch-youtube-together", hubLabel: "Watch YouTube together", scope: "Full youtube.com/watch pages. Not Shorts, embedded players or the phone app." },
+  { id: "disney-plus", name: "Disney+", scope: "On-demand movies and episodes in the Disney+ web player." },
+  { id: "prime-video", name: "Prime Video", hubPath: "/prime-video-watch-party", hubLabel: "Prime Video watch party", scope: "Movies and episodes in the Prime Video web player. Everyone needs access to the same title in their region." },
+  { id: "hbo-max", name: "HBO Max", scope: "On-demand movies and episodes in the HBO Max web player." },
+  { id: "hulu", name: "Hulu", displayName: "Hulu via Disney+", scope: "Open the Hulu hub inside Disney+ and choose a movie or episode everyone can play there." },
 ];
 
-/** Planned, not supported: listed in llms.txt as not available. Never describe them as working. Move a platform to SUPPORTED_PLATFORMS only once the store build supports it. */
-export const PLANNED_PLATFORMS: readonly string[] = ["Prime Video", "Hulu", "Disney+", "Paramount+"];
+export function platformGuidePath(platform: SupportedPlatform): string {
+  return platform.hubPath ?? `/watch-party-app#${platform.id}`;
+}
 
-const supportedList = "Crunchyroll, Netflix and YouTube";
+export const SUPPORTED_PLATFORM_LIST = new Intl.ListFormat("en", { type: "conjunction" })
+  .format(SUPPORTED_PLATFORMS.map(platform => platform.displayName ?? platform.name));
+
+export const PLANNED_PLATFORMS: readonly string[] = ["Paramount+"];
 
 export const PRODUCT_FACTS = [
-  `AniDachi is a Chrome extension for desktop that lets friends watch ${supportedList} together, in sync.`,
+  `AniDachi is a Chrome extension for desktop that lets friends watch ${SUPPORTED_PLATFORM_LIST} together, in sync.`,
   "Each person plays the video on their own account; AniDachi keeps everyone's player at the same moment and adds chat, reactions, and voice and video calls.",
   "Friends join from an invite link.",
   `${PRICING_FREE20_SUMMARY} Plus rooms hold up to 6 people and Pro rooms up to 15.`,
@@ -43,6 +46,6 @@ export const WATCH_PARTY_FEATURES: readonly string[] = [
 ];
 
 export const PRODUCT_FEATURE_LIST: readonly string[] = [
-  ...SUPPORTED_PLATFORMS.map(platform => `Synced watch parties on ${platform.name}`),
+  ...SUPPORTED_PLATFORMS.map(platform => `Synced watch parties on ${platform.displayName ?? platform.name}`),
   ...WATCH_PARTY_FEATURES,
 ];

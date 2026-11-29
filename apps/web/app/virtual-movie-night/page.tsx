@@ -1,3 +1,4 @@
+import { SUPPORTED_PLATFORM_LIST } from "@/lib/product-facts";
 import { PRICING_FREE20_SUMMARY } from "@/lib/pricing-copy";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -13,14 +14,14 @@ const PAGE_PATH = "/virtual-movie-night";
 const articleImage = `${getSeoSiteOrigin()}/opengraph-image.png`;
 
 export const metadata: Metadata = {
-	title: "Virtual Movie Night on Netflix or Crunchyroll",
+	title: "Virtual Movie Night With Friends",
 	description:
-		"Host a virtual movie night on a Netflix movie, a Crunchyroll film, or a full YouTube watch page. Each person uses their own account.",
+		"Host a virtual movie night in desktop Chrome and sync the film for everyone. Each person uses their own account.",
 	alternates: { canonical: PAGE_PATH },
 	openGraph: {
 		title: "Virtual Movie Night",
 		description:
-			"One film, each person on their own Crunchyroll, YouTube, or Netflix tab.",
+			"Watch one film together, each person on their own streaming account.",
 		url: PAGE_PATH,
 		images: [{ url: "/opengraph-image.png", alt: "AniDachi" }],
 	},
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
 		card: "summary_large_image",
 		title: "Virtual Movie Night",
 		description:
-			"Crunchyroll, YouTube, or Netflix. One sitting. Each person presses play locally.",
+			"Pick a film you can all stream, share the invite link and watch in sync.",
 		images: ["/opengraph-image.png"],
 	},
 };
@@ -37,12 +38,12 @@ const faq = [
 	{
 		question: "How do you do a virtual movie night?",
 		answer:
-			"Pick a film on Crunchyroll or a full YouTube watch page, have each person open it in desktop Chrome, and join one AniDachi room so play stays aligned.",
+			"Pick a film everyone can stream on the same supported service, have each person open it in desktop Chrome, and join one AniDachi room so play stays aligned.",
 	},
 	{
 		question: "Can this sync Netflix?",
 		answer:
-			"Netflix is supported in desktop Chrome. Disney+, Hulu, and Prime Video are not supported. The film has to be on Crunchyroll, YouTube, or Netflix.",
+			"Yes. Each friend opens the same Netflix film on their own account in desktop Chrome, then joins the room from the invite link.",
 	},
 	{
 		question: "How long should the film be?",
@@ -85,7 +86,7 @@ export default function VirtualMovieNightPage() {
 				{ name: "Virtual movie night", url: PAGE_PATH },
 			]}
 			title="Virtual movie night"
-			description="A Crunchyroll, YouTube, or Netflix film, synced for one sitting."
+			description="Watch the same film on your own streaming accounts, with synced playback."
 			url={PAGE_PATH}
 			datePublished="2026-10-08"
 			dateModified="2026-11-10"
@@ -100,9 +101,8 @@ export default function VirtualMovieNightPage() {
 			</h2>
 			<SeoGuideAnswer>
 				<p>
-					A virtual movie night on AniDachi is one film on Netflix or Crunchyroll, or a full YouTube watch page. Each person opens it in desktop Chrome. The room
-					keeps play aligned.
-					Disney+, Hulu, and Prime Video are not synced.
+					Pick a film everyone can play on the same service. AniDachi syncs {SUPPORTED_PLATFORM_LIST}.
+					Each person opens the film in desktop Chrome and joins the room from the invite link.
 				</p>
 			</SeoGuideAnswer>
 			<h2

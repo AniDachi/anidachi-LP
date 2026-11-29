@@ -313,7 +313,7 @@ export function CheckoutSessionStatus({
 
 			{isSynced ? (
 				<p className={styles.nextStep}>
-					Ready to watch? Open Crunchyroll, YouTube, or Netflix and create a room from the
+					Ready to watch? Open a title on your streaming service and create a room from the
 					AniDachi extension.
 				</p>
 			) : null}

@@ -1,3 +1,4 @@
+import { SUPPORTED_PLATFORM_LIST } from "@/lib/product-facts";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SeoPageLayout, type TocHeading } from "@/components/seo-page-layout";
@@ -95,7 +96,7 @@ export default function WatchNetflixTogetherLongDistancePage() {
           option that includes voice and video calling.
         </strong>{" "}
         Neither supports async watching — both require you online at the
-        same time. AniDachi also offers live Netflix rooms, alongside Crunchyroll and YouTube, with chat, reactions, and calls. Async catch-up is coming soon.
+        same time. AniDachi also offers live Netflix rooms, and rooms on other supported services, with chat, reactions, and calls. Async catch-up is coming soon.
       </p>
 
       <h2
@@ -163,8 +164,7 @@ export default function WatchNetflixTogetherLongDistancePage() {
         AniDachi and Netflix
       </h2>
       <p className="text-foreground/80 leading-relaxed mb-4">
-        AniDachi syncs Netflix, Crunchyroll, and YouTube, with
-        live sync, chat, reactions, and voice/video beside each person’s player.
+        AniDachi syncs {SUPPORTED_PLATFORM_LIST}, with chat, reactions and voice and video calls beside each person’s player.
         A Free, Plus, or Pro host creates the room and Free friends can join.
         Personal history needs your own Plus/Pro access and recording permission.
         Choose a shared live time; async catch-up is coming soon. The full setup is

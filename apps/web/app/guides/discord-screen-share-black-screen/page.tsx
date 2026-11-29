@@ -89,7 +89,7 @@ export default function DiscordScreenShareBlackScreenPage() {
     <>
       <HowToJsonLd
         name="Fix a Discord screen share black screen"
-        description="Check the shared window, then move a Crunchyroll, YouTube, or Netflix episode off the share."
+        description="Check the shared window, then move the protected video off the share."
         steps={howToSteps}
       />
       <SeoPageLayout
@@ -123,7 +123,7 @@ export default function DiscordScreenShareBlackScreenPage() {
             shared, or the video player blocks capture. Share the Chrome window
             that has the video. For a whole episode, stop the share and use a{" "}
             <Link href="/discord-watch-party">Discord watch party</Link> so each
-            person plays Crunchyroll, YouTube, or Netflix on their own account.
+            person opens the same title on their own streaming account.
           </p>
         </SeoGuideAnswer>
         <h2 id="why" className="mt-10 scroll-mt-24 text-2xl font-bold text-ani-text">

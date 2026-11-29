@@ -1,3 +1,4 @@
+import { SUPPORTED_PLATFORM_LIST } from "@/lib/product-facts";
 import { PRICING_FREE20_SUMMARY } from "@/lib/pricing-copy";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -57,12 +58,12 @@ const faq = [
 	{
 		question: "How do I watch movies together online with friends?",
 		answer:
-			"Pick a film everyone can play on their own account, then use a sync tool so the players stay together. With AniDachi in desktop Chrome, the host opens the Netflix, YouTube or Crunchyroll movie, creates a room and shares the link; friends join free and the host's play and pause apply to everyone.",
+			"Pick a film everyone can play on their own account, then use a sync tool so the players stay together. With AniDachi in desktop Chrome, the host opens the movie on a supported service, creates a room and shares the link; friends join free and the host's play and pause apply to everyone.",
 	},
 	{
 		question: "What is the best way to watch movies together online?",
 		answer:
-			"For one film with friends in different homes, a sync extension: everyone plays the film on their own account and the players stay together, so the picture stays sharp. Which one depends on where the movie is. AniDachi covers Netflix, full YouTube watch pages and Crunchyroll in desktop Chrome, with voice and video in the room. Teleparty lists more services, including Disney+, Hulu and HBO Max; its support FAQ says voice and video chat need Teleparty Premium. For any service, a voice call plus a countdown works with no extra app.",
+			`For one film with friends in different homes, a sync extension: everyone plays the film on their own account and the players stay together, so the picture stays sharp. Which one depends on where the movie is. AniDachi syncs ${SUPPORTED_PLATFORM_LIST} in desktop Chrome, with voice and video in the room. Teleparty also syncs streaming services with text chat; its support FAQ says voice and video chat need Teleparty Premium. For any service, a voice call plus a countdown works with no extra app.`,
 	},
 	{
 		question: "Can we watch a movie together on FaceTime?",
@@ -72,7 +73,7 @@ const faq = [
 	{
 		question: "Is there a watch party website for movies?",
 		answer:
-			"Most work as a browser extension plus a website for invites, because each person must play the film on their own streaming account. AniDachi's room link opens on anidachi.app and the movie plays in each person's own Netflix, YouTube or Crunchyroll tab.",
+			"Most work as a browser extension plus a website for invites, because each person must play the film on their own streaming account. AniDachi's room link opens on anidachi.app and the movie plays in each person's own streaming tab.",
 	},
 	{
 		question: "Can we watch a Netflix movie together online?",
@@ -111,7 +112,7 @@ const flowSteps = [
 	},
 	{
 		name: "Everyone checks the film plays",
-		text: "Each person opens the movie on their own Netflix, YouTube or Crunchyroll account the day before. Regions and plans differ.",
+		text: "Each person checks that they can play the movie on the same service the day before. Regions and plans differ.",
 	},
 	{
 		name: "Install AniDachi in desktop Chrome",
@@ -130,7 +131,7 @@ const flowSteps = [
 const optionRows = [
 	{
 		option: "Sync extension: AniDachi",
-		services: "Netflix, full YouTube watch pages, Crunchyroll",
+		services: SUPPORTED_PLATFORM_LIST,
 		devices: "Desktop Chrome or Chromium Edge",
 		talk: "On-player chat, voice and video",
 		cost: "Free: 20 host minutes per UTC day for up to 4 people; Plus / Pro: no daily hosting time limit",
@@ -203,8 +204,7 @@ export default function WatchMoviesTogetherOnlinePage() {
 						sync extension, Discord screen share, FaceTime with SharePlay, or a
 						call with a countdown. The smoothest is a sync extension: everyone
 						opens the same film on their own account and the extension keeps
-						the players together. AniDachi does this in desktop Chrome for
-						Netflix films, full YouTube movies and anime films on Crunchyroll,
+						the players together. AniDachi does this in desktop Chrome on {SUPPORTED_PLATFORM_LIST},
 						with chat, voice and video in the room. Friends join free;{" "}
 						{PRICING_FREE20_SUMMARY}
 					</strong>
@@ -250,9 +250,8 @@ export default function WatchMoviesTogetherOnlinePage() {
 					Best way for your group
 				</h3>
 				<p className="mb-8 leading-relaxed text-ani-muted">
-					Use AniDachi when your film is on Netflix, YouTube or Crunchyroll and
-					you want faces and voices on the player. Use Teleparty when the film
-					is on Disney+, Hulu or another service AniDachi does not support. Use
+					Use AniDachi when everyone has desktop Chrome and you want faces and voices
+					on the player. Teleparty also offers text chat on its free services. Use
 					FaceTime with SharePlay when everyone has an Apple device and the
 					streaming app supports it. Use a countdown when someone only has a
 					phone.{" "}
@@ -378,13 +377,12 @@ export default function WatchMoviesTogetherOnlinePage() {
 				</h2>
 				<p className="mb-4 leading-relaxed text-ani-muted">
 					AniDachi syncs players; it does not stream the film to anyone. Every
-					viewer needs their own access on Netflix, YouTube or Crunchyroll.
-					Disney+, Hulu and Prime Video are not supported yet (for Prime Video
-					nights, see{" "}
+					viewer needs their own access to the film on the same supported service.
+					For the steps on Amazon, see{" "}
 					<Link href="/prime-video-watch-party" className="text-brand-orange hover:underline">
 						Prime Video watch party
 					</Link>
-					), and there is no mobile app. Everyone needs desktop Chrome 121 or newer, or Chromium
+					. Everyone needs desktop Chrome 121 or newer, or Chromium
 					Edge.
 				</p>
 				<p className="mb-8 leading-relaxed text-ani-muted">

@@ -1,3 +1,4 @@
+import { SUPPORTED_PLATFORM_LIST, SUPPORTED_PLATFORMS } from "@/lib/product-facts";
 import { PRICING_FREE20_SUMMARY } from "@/lib/pricing-copy";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -35,7 +36,7 @@ const howToSteps = [
 	},
 	{
 		name: "Open the same title",
-		text: "Everyone opens the same episode or video on their own Crunchyroll, YouTube or Netflix account in desktop Chrome.",
+		text: "Everyone opens the same episode or video on the same supported service in desktop Chrome, each on their own account.",
 	},
 	{
 		name: "Create the room and paste the invite",
@@ -97,7 +98,7 @@ const PAGE_TITLE = "Discord Watch Party: Watch Together & Stream Movies";
 export const metadata: Metadata = {
 	title: { absolute: PAGE_TITLE },
 	description:
-		"Host a Discord watch party: Watch Together for YouTube, Go Live screen share, or Discord voice plus synced Netflix, Crunchyroll and YouTube movies and episodes.",
+		"Host a Discord watch party: Watch Together for YouTube, Go Live screen share, or Discord voice with each person watching in sync on their own streaming account.",
 	alternates: { canonical: PAGE_PATH },
 	openGraph: {
 		title: PAGE_TITLE,
@@ -119,12 +120,12 @@ const faq = [
 	{
 		question: "How do you have a watch party on Discord?",
 		answer:
-			"Pick one of three methods. For YouTube, start Discord's Watch Together activity in a voice call. For anything on your screen, use Go Live. For Crunchyroll or Netflix, stay in the Discord call for voice and sync each person's own player with AniDachi in desktop Chrome.",
+			"Pick one of three methods. For YouTube, start Discord's Watch Together activity in a voice call. For anything on your screen, use Go Live. For movies on a supported streaming service, stay in the Discord call for voice and sync each person's own player with AniDachi in desktop Chrome.",
 	},
 	{
 		question: "How do you watch movies together on Discord?",
 		answer:
-			"Stay in a Discord voice call and have everyone play the same movie on their own streaming account in desktop Chrome, with AniDachi keeping the players in sync. That works for Netflix, Crunchyroll and YouTube. Go Live of a Netflix or Crunchyroll movie usually shows a black screen, and Watch Together only plays YouTube.",
+			"Stay in a Discord voice call and have everyone play the same movie on their own streaming account in desktop Chrome, with AniDachi keeping the players in sync. Go Live of a Netflix or Crunchyroll movie usually shows a black screen, and Watch Together only plays YouTube.",
 	},
 	{
 		question: "What is Discord Watch Together?",
@@ -201,7 +202,7 @@ export default function DiscordWatchPartyPage() {
 		<>
 		<HowToJsonLd
 			name="How to run a Discord watch party with synced video"
-			description="Keep Discord for voice and sync Crunchyroll, YouTube or Netflix in desktop Chrome with AniDachi."
+			description="Keep Discord for voice and sync your streaming players in desktop Chrome with AniDachi."
 			steps={howToSteps}
 		/>
 		<HubLandingLayout
@@ -210,7 +211,7 @@ export default function DiscordWatchPartyPage() {
 				{ name: "Discord Watch Party", url: PAGE_PATH },
 			]}
 			title="Discord watch party"
-			description="Discord's Watch Together activity, Go Live screen share, and Discord voice with synced Crunchyroll, YouTube or Netflix."
+			description="Discord's Watch Together activity, Go Live screen share, and Discord voice with synced streaming players."
 			url={PAGE_PATH}
 			datePublished="2026-09-26"
 			dateModified="2026-11-22"
@@ -248,8 +249,8 @@ export default function DiscordWatchPartyPage() {
 			heroLead="Keep Discord for voice. AniDachi syncs the video."
 			heroCtaLabel="Sync Your Discord Watch Party"
 			heroWorksOnLabel="Works with"
-			heroWorksOn={["your Discord call", "Crunchyroll", "YouTube", "Netflix"]}
-			heroFinePrint="30 free minutes a day. Friends join free."
+			heroWorksOn={["your Discord call", ...SUPPORTED_PLATFORMS.map((platform) => platform.name)]}
+			heroFinePrint={`${PRICING_FREE20_SUMMARY} Friends join free.`}
 			answer={
 				<>
 					<strong>
@@ -294,7 +295,7 @@ export default function DiscordWatchPartyPage() {
 						values: {
 							activity: "YouTube only",
 							golive: "Any window or screen",
-							anidachi: "Crunchyroll, YouTube watch pages, Netflix movies and episodes",
+							anidachi: SUPPORTED_PLATFORM_LIST,
 						},
 					},
 					{
@@ -404,9 +405,8 @@ export default function DiscordWatchPartyPage() {
 				]}
 			/>
 			<p>
-				The honest limits of the third option: everyone needs desktop Chrome,
-				everyone needs their own access to the title, and Free hosts get 30 host minutes per UTC day for up to 4 people. If your group mixes phones and computers, or watches
-				on Disney+, Hulu or HBO Max, AniDachi won&apos;t cover it. For the
+				Everyone in the synced room needs desktop Chrome and their own access to the title.
+				{PRICING_FREE20_SUMMARY} Friends on phones can join the Discord call and watch separately. For the
 				feature-by-feature version, see{" "}
 				<Link href="/discord-watch-party">
 					Discord watch party
@@ -483,8 +483,7 @@ export default function DiscordWatchPartyPage() {
 				To stream movies on Discord from a streaming service, use the same
 				split as for episodes: everyone stays in the Discord call for voice,
 				each person plays the same movie on their own account in desktop
-				Chrome, and AniDachi keeps the players in sync. It works on Netflix,
-				Crunchyroll and full youtube.com watch pages. Everyone needs
+				Chrome, and AniDachi keeps the players in sync. AniDachi supports {SUPPORTED_PLATFORM_LIST}. Everyone needs
 				their own access to the movie, and it has to be available in their
 				country. Black screen problems and fixes:{" "}
 				<Link href="/guides/discord-screen-share-black-screen">

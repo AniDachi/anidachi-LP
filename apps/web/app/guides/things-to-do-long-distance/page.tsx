@@ -34,7 +34,7 @@ const faq = [
   {
     question: "What are things to do long distance?",
     answer:
-      "Pick one shared activity with a start and an end: a meal, a game, or one episode. Stay on a call for voice. Watch Crunchyroll, YouTube, or Netflix on your own accounts if the activity is a show.",
+      "Pick one shared activity with a start and an end: a meal, a game, or one episode. Stay on a call for voice. If you pick a show, choose an episode you both have access to on the same service.",
   },
   {
     question: "What are long distance relationship activities?",
@@ -44,7 +44,7 @@ const faq = [
   {
     question: "What are long distance activities for couples?",
     answer:
-      "Couples can use the same ideas. A synced episode is one activity, not the only one. AniDachi covers Crunchyroll, YouTube, and Netflix in desktop Chrome.",
+      "Couples can use the same ideas. A synced episode is one activity, not the only one. AniDachi syncs each person’s own streaming player in desktop Chrome.",
   },
 ];
 
@@ -131,8 +131,7 @@ export default function ThingsToDoLongDistancePage() {
       </h2>
       <p className="mb-6 leading-relaxed text-ani-muted">
         Couples apart need the same constraint: one activity, both time zones,
-        a time to stop. Voice stays on FaceTime or Discord. The video, when
-        you choose a video, stays on Crunchyroll, YouTube, or Netflix. Install from{" "}
+        a time to stop. Voice stays on FaceTime or Discord. If you choose a video, each person watches on their own streaming account. Install from{" "}
         <Link href="/extension" className="text-brand-orange hover:underline">
           /extension
         </Link>

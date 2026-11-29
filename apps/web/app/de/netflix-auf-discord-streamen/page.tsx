@@ -381,7 +381,7 @@ locale="de"
         <SeoGuideRelated
           links={[
             { href: "/de/netflix-watchparty", label: "Netflix Watchparty" },
-            { href: "/de", label: "Watchparty: Netflix, YouTube und Crunchyroll" },
+            { href: "/de", label: "Watchparty mit AniDachi" },
             { href: "/de/crunchyroll-watchparty", label: "Crunchyroll Watchparty" },
             { href: "/de/watch2gether-alternative", label: "Watch2Gether Alternative" },
           ]}

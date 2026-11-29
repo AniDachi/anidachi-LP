@@ -6,7 +6,7 @@ import { ResponsiveDataTable } from "@/components/responsive-data-table";
 export const metadata: Metadata = {
   title: "How to Watch K-Dramas Together Long Distance",
   description:
-    "K-dramas have no native watch party feature. Long-distance couples use Teleparty, Rave, or other sync methods, and AniDachi for anime on Crunchyroll.",
+    "Watch K-dramas together long distance with AniDachi, Teleparty or Rave. Choose a tool for the service carrying your show.",
   alternates: { canonical: "/watch-kdrama-together-long-distance" },
   openGraph: {
     images: [
@@ -29,7 +29,7 @@ const faq = [
   {
     question: "How do I watch K-dramas together long distance?",
     answer:
-      "The method depends on your platform. For Netflix K-dramas, use Teleparty or Rave. For Viki, check current Viki watch party support or use a general sync method (press play simultaneously on a video call). For YouTube K-drama clips and trailers, Watch2Gether works. For Crunchyroll anime in your queue, use AniDachi.",
+      "The method depends on your platform. For Netflix K-dramas, use AniDachi, Teleparty or Rave. For Viki, check current Viki watch party support or use a general sync method (press play simultaneously on a video call). For YouTube K-drama clips and trailers, Watch2Gether works. For Crunchyroll anime in your queue, use AniDachi.",
   },
   {
     question: "Does Viki have a watch party feature?",
@@ -44,7 +44,7 @@ const faq = [
   {
     question: "What app do long-distance couples use for K-drama night?",
     answer:
-      "Teleparty (for Netflix K-dramas), Rave (multi-platform with voice chat), or just a video call with both pressing play at the same count. For anime content on Crunchyroll, AniDachi offers live sync, chat, reactions, and voice/video.",
+      "For a Netflix K-drama, AniDachi offers live sync and calls in desktop Chrome. Teleparty also syncs Netflix, and Rave offers multi-platform voice chat. On other services, you can count down together on a call.",
   },
   {
     question: "Can long-distance couples watch the same K-drama at different times?",
@@ -96,8 +96,7 @@ export default function WatchKdramaTogetherLongDistancePage() {
           There is no single best K-drama watch party tool — the right
           option depends on which platform your K-dramas are on.
         </strong>{" "}
-        For Netflix K-dramas: Teleparty. For multi-platform with voice
-        chat: Rave. For Viki: check current Viki watch party support, or
+        For Netflix K-dramas, AniDachi or Teleparty can sync your players. Rave also offers multi-platform voice chat. For Viki: check current Viki watch party support, or
         use the press-play-together method on a video call. For anime on
         Crunchyroll in your queue: AniDachi offers live rooms with sync,
         chat, reactions, and voice/video.
@@ -117,7 +116,7 @@ export default function WatchKdramaTogetherLongDistancePage() {
           { key: "async", label: "Async option" },
         ]}
         rows={[
-          { platform: "Netflix", tool: "Teleparty or Rave", async: "None (watch separately, discuss later)" },
+          { platform: "Netflix", tool: "AniDachi, Teleparty or Rave", async: "None (watch separately, discuss later)" },
           { platform: "Viki", tool: "Check Viki's current support or Rave", async: "None" },
           { platform: "YouTube", tool: "Watch2Gether", async: "None" },
           { platform: "Crunchyroll (anime)", tool: "AniDachi", async: "Coming soon; live rooms today" },
@@ -129,7 +128,7 @@ export default function WatchKdramaTogetherLongDistancePage() {
         id="netflix"
         className="text-2xl font-bold text-foreground mt-10 mb-4 scroll-mt-24"
       >
-        Netflix K-Dramas: Use Teleparty or Rave
+        Watch Netflix K-Dramas in Sync
       </h2>
       <p className="text-foreground/80 leading-relaxed mb-4">
         Netflix has the largest English-subtitle K-drama catalog — Crash
@@ -223,9 +222,7 @@ export default function WatchKdramaTogetherLongDistancePage() {
         If your LDR watch list includes anime alongside K-dramas, AniDachi
         handles the Crunchyroll side with live sync, chat, reactions, and
         voice/video. Personal history needs your own Plus/Pro access and
-        recording permission. Many couples
-        run both in parallel: K-dramas via Teleparty on Netflix, anime via
-        AniDachi on Crunchyroll.
+        recording permission. You can use the same AniDachi extension for your K-drama nights on Netflix.
       </p>
 
       <h2

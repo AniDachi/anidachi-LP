@@ -41,7 +41,7 @@ const faq = [
   {
     question: "What is the best Hyperbeam alternative?",
     answer:
-      "Kosmi is the closest match: a free room with a shared browser and voice and video chat, on any device. For Netflix, YouTube or Crunchyroll on each person's own account with calls on the player, AniDachi in desktop Chrome.",
+      "Kosmi is the closest match: a free room with a shared browser and voice and video chat, on any device. For streaming on each person's own account with calls on the player, AniDachi in desktop Chrome.",
   },
   {
     question: "Does Hyperbeam work with Netflix?",
@@ -72,8 +72,7 @@ export default function HyperbeamAlternativesPage() {
           <strong>
             Hyperbeam&apos;s home page now sells a developer API, and its watch
             party app moved to watch.hyperbeam.com. The closest alternative is
-            Kosmi, a free shared-browser room with video chat. For Netflix,
-            YouTube or Crunchyroll on everyone&apos;s own account with calls on the
+            Kosmi, a free shared-browser room with video chat. For synced playback on everyone&apos;s own streaming account with calls on the
             player, use AniDachi.
           </strong>{" "}
           Every competitor detail here comes from that company&apos;s own site,

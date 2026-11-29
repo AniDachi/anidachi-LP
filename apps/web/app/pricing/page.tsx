@@ -74,7 +74,7 @@ const faq = [
 			"Open Account → Subscription and choose Cancel renewal. You keep access until the end of your current access period, and the subscription won’t renew.",
 	},
 	{
-		question: "Do I still need Crunchyroll, YouTube, or Netflix?",
+		question: "Does everyone need their own access to the video?",
 		answer:
 			"Yes. Everyone needs their own access to the same video. A streaming subscription is required if the service charges for that title. AniDachi syncs your players; it doesn’t provide the video.",
 	},
@@ -118,12 +118,12 @@ export default function PricingPage() {
 				<FAQSection title="Pricing FAQ" questions={faq} />
 				<section className="container mx-auto max-w-3xl px-4 pb-16 text-center text-sm text-ani-muted">
 					<p>
-						Plus and Pro both cover Crunchyroll, YouTube and{" "}
+						Plus and Pro both cover all{" "}
 						<Link
-							href="/netflix-watch-party"
+							href="/watch-party-app"
 							className="font-medium text-ani-text underline decoration-ani-line underline-offset-2 hover:text-ani-primary"
 						>
-							Netflix watch parties
+							supported streaming services
 						</Link>
 						, and friends join free. Looking for how watch parties work? See{" "}
 						<Link

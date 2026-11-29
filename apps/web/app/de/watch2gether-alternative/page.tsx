@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ResponsiveCompareTable } from "@/components/responsive-compare-table";
 import { SeoPageLayout, type TocHeading } from "@/components/seo-page-layout";
+import { homePlatformList } from "@/lib/home-platforms";
 import { languageAlternates } from "@/lib/hreflang";
 import { DE_FREE_ROOM, DE_OG_LOCALE, DE_PLUS_ROOM, DE_PRICING_FREE20_SUMMARY, DE_PRO_ROOM } from "@/lib/locale/de-copy";
 import { getSeoSiteOrigin } from "@/lib/site-url";
@@ -9,7 +10,7 @@ import { getSeoSiteOrigin } from "@/lib/site-url";
 const PAGE_PATH = "/de/watch2gether-alternative";
 const PAGE_TITLE = "Watch2Gether Alternative für Netflix";
 const PAGE_DESCRIPTION =
-  "Watch2Gether ist super für YouTube, aber Netflix klappt nur über eine Zusatzerweiterung. Die Alternative für Netflix, Crunchyroll und YouTube im Vergleich.";
+  "Mit Watch2Gether braucht ihr für Netflix eine zusätzliche Erweiterung. So funktionieren gemeinsame Filmabende mit AniDachi und Watch2Gether im Vergleich.";
 const h2Class = "text-2xl font-bold text-foreground mt-10 mb-4 scroll-mt-24";
 
 export const metadata: Metadata = {
@@ -113,8 +114,8 @@ export default function GermanWatch2GetherAlternativePage() {
       </h2>
       <p className="text-xl text-foreground/80 leading-relaxed mb-6">
         <strong>
-          Nimm AniDachi für Netflix, Crunchyroll und YouTube mit Chat, Reaktionen sowie Sprach- und
-          Videoanruf, direkt im Player des Dienstes. Nimm Watch2Gether für einen kostenlosen
+          Mit AniDachi schaut ihr auf {homePlatformList("de")} zusammen. Chat, Reaktionen sowie Sprach- und
+          Videoanruf findet ihr direkt im Player. Nutzt Watch2Gether für einen kostenlosen
           YouTube-Raum ohne Installation, wenn alle gleichzeitig schauen.
         </strong>
       </p>
@@ -125,8 +126,8 @@ export default function GermanWatch2GetherAlternativePage() {
       <p className="text-foreground/80 mb-8">
         <strong>Watch2Gether:</strong> schnelle Räume im Browser, ideal für YouTube mit Freunden;
         Netflix nur über die Zusatzerweiterung W2gSync. <strong>AniDachi:</strong> Chrome-Erweiterung
-        mit Räumen direkt auf Netflix, Crunchyroll und YouTube, mit Synchronisation, Chat, Reaktionen
-        sowie Sprach- und Videoanruf.
+        für synchrone Watchpartys direkt im Player. Dort könnt ihr chatten, Reaktionen senden und
+        per Sprach- oder Videoanruf miteinander sprechen.
       </p>
 
       <h2 id="netflix" className={h2Class}>
@@ -198,7 +199,7 @@ locale="de"
       <ul className="list-disc pl-6 text-foreground/80 space-y-2 mb-8">
         <li>Ihr macht regelmäßig Filmabende auf Netflix oder schaut Anime auf Crunchyroll.</li>
         <li>Ihr wollt euch beim Schauen hören oder sehen, ohne zusätzliches Tool.</li>
-        <li>Ihr wollt eine Erweiterung für Netflix, Crunchyroll und YouTube.</li>
+        <li>Ihr wollt bei verschiedenen Streamingdiensten dieselbe Erweiterung nutzen.</li>
       </ul>
 
       <h2 id="related" className={h2Class}>
@@ -227,7 +228,7 @@ locale="de"
         </li>
         <li>
           <Link href="/de" className="hover:underline">
-            Watchparty: Netflix, YouTube und Crunchyroll
+            Watchparty mit AniDachi
           </Link>
         </li>
         <li>

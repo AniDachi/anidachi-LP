@@ -33,7 +33,7 @@ const faq = [
   {
     question: "Which tools support asynchronous anime watching?",
     answer:
-      "You can watch independently and discuss episodes later in a separate group chat. AniDachi currently provides live synchronized rooms on Crunchyroll and YouTube. Async catch-up with replayed reactions is coming soon; personal history is individual and does not track the group's progress.",
+      "You can watch independently and discuss episodes later in a separate group chat. AniDachi syncs your streaming players when you watch live. Async catch-up with replayed reactions is coming soon; personal history is individual and does not track the group's progress.",
   },
   {
     question: "Is live or async better for anime?",
