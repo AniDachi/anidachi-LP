@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { WEB_HTTP_BASE } from "./constants";
-import { PopupRoomWelcome } from "./popup-room-welcome";
+import { PopupFullscreenWelcome } from "./popup-fullscreen-welcome";
 import welcomeChalkPath from "./assets/welcome-chalk-path.png";
 import welcomeChalkNumbers from "./assets/welcome-chalk-numbers.png";
 
@@ -45,7 +45,7 @@ export function PopupWelcome({ active, fullscreen = false, onDismiss }: {
     return <div className="room-welcome" aria-busy="true" aria-label="Loading introduction" />;
   }
   if (!visible) return null;
-  if (fullscreen) return <PopupRoomWelcome onAcknowledge={acknowledge} />;
+  if (fullscreen) return <PopupFullscreenWelcome onAcknowledge={acknowledge} />;
   return (
     <section className="popup-welcome" aria-label="Welcome to AniDachi">
       <style>{styles}</style>

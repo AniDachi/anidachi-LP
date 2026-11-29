@@ -3,9 +3,9 @@ import { useEffect, useRef } from "react";
 import extensionArt from "./assets/welcome-extension.webp";
 import playerArt from "./assets/welcome-capsule.webp";
 import { WEB_HTTP_BASE } from "./constants";
-import "./popup-room-welcome.css";
+import "./popup-fullscreen-welcome.css";
 
-export function PopupRoomWelcome({ onAcknowledge }: { onAcknowledge: () => void }) {
+export function PopupFullscreenWelcome({ onAcknowledge }: { onAcknowledge: () => void }) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { heading.current?.focus({ preventScroll: true }); }, []);
 
