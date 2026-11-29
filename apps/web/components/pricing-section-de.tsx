@@ -91,7 +91,7 @@ function matrixRows(period: BillingPeriod) {
   return [
     { feature: "Preis", values: { free: "Kostenlos", plus: priceText("plus"), pro: priceText("pro") } },
     { feature: "Dienste", values: { free: "Crunchyroll, YouTube, Netflix", plus: "Crunchyroll, YouTube, Netflix", pro: "Crunchyroll, YouTube, Netflix" } },
-    { feature: "Eigenen Raum veranstalten", values: { free: "20 Min. pro Tag", plus: "Kein Tageslimit", pro: "Kein Tageslimit" } },
+    { feature: "Eigenen Raum veranstalten", values: { free: "30 Min. pro Tag", plus: "Kein Tageslimit", pro: "Kein Tageslimit" } },
     { feature: "Personen im Raum (inkl. Gastgeber)", values: { free: `Bis zu ${free.maxParticipants}`, plus: `Bis zu ${plus.maxParticipants}`, pro: `Bis zu ${pro.maxParticipants}` } },
     { feature: "Kameras gleichzeitig", values: { free: `Bis zu ${free.maxCameras}`, plus: `Bis zu ${plus.maxCameras}`, pro: `Bis zu ${pro.maxCameras}` } },
     { feature: "Mikrofone gleichzeitig", values: { free: `Bis zu ${free.maxMicrophones}`, plus: `Bis zu ${plus.maxMicrophones}`, pro: `Bis zu ${pro.maxMicrophones}` } },
