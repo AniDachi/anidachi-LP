@@ -55,6 +55,25 @@ export function readFirstTouch(cookieHeader: string | null | undefined): FirstTo
   return {};
 }
 
+/**
+ * Runs best-effort work after the response is sent, so it can never delay or
+ * fail the request. Outside a request scope (tests, scripts) it starts at once.
+ */
+export function runAfterResponse(task: () => Promise<unknown>): void {
+  const safe = async () => {
+    try {
+      await task();
+    } catch {
+      // Best effort only.
+    }
+  };
+  try {
+    after(safe);
+  } catch {
+    void safe();
+  }
+}
+
 export type ServerEventInput = {
   eventType: string;
   userId?: string | null;
