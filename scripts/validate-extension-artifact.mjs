@@ -235,7 +235,7 @@ if (manifest.name !== expected.name) {
   throw new Error(`Expected manifest.name ${expected.name}, got ${manifest.name}`);
 }
 
-if (channel === "production" && manifest.description !== "Watch party for Netflix, Prime Video, Disney+, Hulu, HBO Max, YouTube & Crunchyroll: synced playback, chat, voice and video calls.") {
+if (channel === "production" && manifest.description !== "Ambient watch-party overlay for watching online video together.") {
   throw new Error("Unexpected Chrome Web Store summary");
 }
 

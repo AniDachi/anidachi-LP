@@ -71,7 +71,7 @@ const extensionShortName =
       : "AD Local";
 const extensionDescription =
   extensionChannel === "production"
-    ? "Watch party for Netflix, Prime Video, Disney+, Hulu, HBO Max, YouTube & Crunchyroll: synced playback, chat, voice and video calls."
+    ? "Ambient watch-party overlay for watching online video together."
     : extensionChannel === "staging"
       ? "Internal Anidachi staging build for testing watch rooms before production."
       : "Ambient watch-party overlay for local Anidachi MVP testing.";

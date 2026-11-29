@@ -247,7 +247,7 @@ describe.sequential("extension release channel builds", () => {
 
     const manifest = manifestAt("anidachi-extension-public/manifest.json");
     expect(manifest.name).toBe("AniDachi: Watch Party & Watch Together for Movies, Shows & Anime");
-    expect(manifest.description).toBe("Watch party for Netflix, Prime Video, Disney+, Hulu, HBO Max, YouTube & Crunchyroll: synced playback, chat, voice and video calls.");
+    expect(manifest.description).toBe("Ambient watch-party overlay for watching online video together.");
     expect(manifest.short_name).toBe("AniDachi");
     expect(manifest.version).toBe("0.1.2");
     expect(manifest.version_name).toBeUndefined();
