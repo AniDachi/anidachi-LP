@@ -1,7 +1,5 @@
 "use client";
 
-import { roomLauncherPreview } from "@/lib/install-room-guide";
-
 import { useEffect, useMemo, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -11,8 +9,6 @@ import {
   Download,
   EllipsisVertical,
   Pin,
-  Puzzle,
-  LogIn,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FAQSection } from "@/components/faq-section";
@@ -42,7 +38,6 @@ import { isMobileInstallDevice } from "@/lib/mobile-install";
 import { InstallLink } from "@/components/install-link";
 import { shareOrCopyUrl } from "@/lib/use-mobile-device";
 import { AnidachiLogo } from "@/components/anidachi-logo";
-import { InstallPlatformMarks } from "./install-platform-marks";
 import styles from "./extension-install.module.css";
 import { ExtensionWelcomeHero } from "./extension-welcome-hero";
 import type { ExtensionWelcome } from "@/lib/extension-welcome";
@@ -139,18 +134,11 @@ const COPY = {
     buttonMobile: "Install AniDachi",
     button: "Add to Chrome",
     browserNote: "Use desktop Chrome or Edge to install the extension.",
-    platformsLabel: "Watch together on these platforms",
     linkShared: "Install link shared",
     linkCopied: "Install link copied",
     returnLabel: "Return to your invitation",
     returnText: "Already installed? Your invitation is ready.",
     returnLink: "Open the watchroom",
-    setupLabel: "Install AniDachi",
-    setup: [
-      ["Install", "Add AniDachi to Chrome."],
-      ["Pin", "Find AniDachi in Chrome’s Extensions menu and pin it."],
-      ["Sign in", "Click AniDachi in Chrome and sign in to your account."],
-    ],
     faqTitle: "Questions",
   },
   de: {
@@ -160,18 +148,11 @@ const COPY = {
     buttonMobile: "AniDachi installieren",
     button: "Zu Chrome hinzufügen",
     browserNote: "Nutze Chrome oder Edge auf dem Computer, um die Erweiterung zu installieren.",
-    platformsLabel: "Auf diesen Diensten zusammen schauen",
     linkShared: "Installationslink geteilt",
     linkCopied: "Installationslink kopiert",
     returnLabel: "Zurück zu deiner Einladung",
     returnText: "Schon installiert? Deine Einladung wartet.",
     returnLink: "Raum öffnen",
-    setupLabel: "AniDachi installieren",
-    setup: [
-      ["Installieren", "Füge AniDachi zu Chrome hinzu."],
-      ["Anheften", "Hefte es über das Erweiterungsmenü an."],
-      ["Anmelden", "Öffne AniDachi in Chrome und melde dich an."],
-    ],
     faqTitle: "Fragen",
   },
 } as const;
@@ -311,11 +292,8 @@ export function ExtensionInstallHub({
 
   return (
     <div className={styles.hub}>
-      {welcome ? <ExtensionWelcomeHero welcome={welcome} extensionId={extensionId} /> : <section className={roomLauncherPreview ? styles.installIntro : styles.hero} aria-labelledby="install-title">
-        {roomLauncherPreview ? <AnidachiLogo size={52} priority aria-hidden className={styles.introMark} /> : <div className={styles.brand}>
-          <AnidachiLogo size={44} priority aria-hidden />
-          <span>AniDachi</span>
-        </div>}
+      {welcome ? <ExtensionWelcomeHero welcome={welcome} extensionId={extensionId} /> : <section className={styles.installIntro} aria-labelledby="install-title">
+        <AnidachiLogo size={52} priority aria-hidden className={styles.introMark} />
         <h1 id="install-title" className={styles.title}>
           {isMobile ? copy.titleMobile : copy.title}
         </h1>
@@ -356,7 +334,6 @@ export function ExtensionInstallHub({
         {!isMobile && browser === "other" ? (
           <p className={styles.browserNote}>{copy.browserNote}</p>
         ) : null}
-        {!roomLauncherPreview && <InstallPlatformMarks label={copy.platformsLabel} />}
         <span className="sr-only" role="status" aria-live="polite">
           {linkStatus === "shared" ? copy.linkShared : linkStatus === "copied" ? copy.linkCopied : ""}
         </span>
@@ -370,22 +347,7 @@ export function ExtensionInstallHub({
       ) : null}
 
       {EXTENSION_INSTALL_MODE === "cws" ? (
-        <OverlayUsingGuide
-          locale={locale}
-          setup={welcome || roomLauncherPreview ? undefined : <>
-            <ol className={styles.setupSteps} aria-label={copy.setupLabel}>
-              {[Puzzle, Pin, LogIn].map((Icon, i) => (
-                <li key={copy.setup[i][0]}>
-                  <Icon className={styles.setupIcon} strokeWidth={1.5} aria-hidden="true" />
-                  <div>
-                    <h3>{copy.setup[i][0]}</h3>
-                    <p>{copy.setup[i][1]}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </>}
-        />
+        <OverlayUsingGuide locale={locale} />
       ) : (
       <ol className="mt-10 space-y-6">
         <InstallStep n={1} title="Download the zip">

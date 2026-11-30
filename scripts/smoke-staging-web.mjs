@@ -84,6 +84,16 @@ async function verifyPlatformCopy(stagingCookie) {
     if (!answers.some(answer => platforms.every(name => answer.includes(name)))) {
       throw new Error(`${path}: missing supported service in the published FAQ`);
     }
+    if (path === "/extension" || path === "/de/erweiterung") {
+      const entryPoints = path === "/extension"
+        ? ["From the Chrome extension", "From the AniDachi capsule"]
+        : ["Über die Chrome-Erweiterung", "Über die AniDachi-Kapsel"];
+      const guides = schemas.filter(schema => schema["@type"] === "HowTo");
+      const published = guides.some(({ step }) =>
+        Array.isArray(step) && entryPoints.every(label => step[0]?.text?.includes(label)) &&
+        step.some(item => item.text?.includes("Back to video")));
+      if (!published) throw new Error(`${path}: the room creation and return guide is missing`);
+    }
   }
   for (const [path, allowance] of [
     ["/pricing", "Free includes 30 minutes a day"],

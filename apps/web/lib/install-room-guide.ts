@@ -1,9 +1,5 @@
 import type { PageLocale } from "./locale/ui-strings";
 
-// The Room tab walkthrough follows the staging extension until its Store release.
-export const roomLauncherPreview = process.env.NODE_ENV === "development" ||
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") === "https://staging.anidachi.app";
-
 export const installRoomGuide = {
   en: {
     title: "How to watch together",

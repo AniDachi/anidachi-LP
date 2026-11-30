@@ -56,11 +56,11 @@ afterEach(async () => {
   else process.env.NEXT_PUBLIC_AMPLITUDE_API_KEY = originalAmplitudeKey;
 });
 
-async function renderHub(value = artifact, next = "/room/test-room") {
+async function renderHub(value = artifact, next = "/room/test-room", locale: "en" | "de" = "en") {
   await act(async () => root!.render(React.createElement(
     SearchParamsContext.Provider,
     { value: new URLSearchParams({ next }) },
-    React.createElement(MobileInstallProvider, null, React.createElement(ExtensionInstallHub, { artifact: value })),
+    React.createElement(MobileInstallProvider, null, React.createElement(ExtensionInstallHub, { artifact: value, locale })),
   )));
 }
 
@@ -73,6 +73,20 @@ async function sendPresenceReply() {
 function storeLink() {
   return container.querySelector<HTMLAnchorElement>(`a[href="${CHROME_WEB_STORE_URL}"]`);
 }
+
+test("the public install guide shows both room entry points, invitation and return in each language", async () => {
+  for (const [locale, toolbar, capsule, invite] of [
+    ["en", "From the Chrome extension", "From the AniDachi capsule", "Invite a friend"],
+    ["de", "Über die Chrome-Erweiterung", "Über die AniDachi-Kapsel", "Freunde einladen"],
+  ] as const) {
+    await renderHub(artifact, "", locale);
+    const guide = container.querySelector("#start-room");
+    assert.equal(guide?.querySelector("#toolbar-path")?.textContent, toolbar);
+    assert.equal(guide?.querySelector("#using-open-the-bubble")?.textContent, capsule);
+    assert.equal(guide?.querySelector("#using-invite-a-friend h3")?.textContent, invite);
+    assert.match(guide?.querySelector("#return-to-video")?.textContent ?? "", /Back to video/);
+  }
+});
 
 test("mobile installation offers email, Store and optional sharing of the room return link", async () => {
   Object.defineProperty(navigator, "userAgent", {
