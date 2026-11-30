@@ -13,8 +13,7 @@ import {
   toPublicExtensionArtifact,
 } from "@/lib/extension-artifact";
 import { extensionInstallFaq } from "@/lib/extension-install-faq";
-import { installRoomHowToSteps, roomLauncherPreview } from "@/lib/install-room-guide";
-import { extensionUsingSteps } from "@/lib/extension-using-guide";
+import { installRoomHowToSteps } from "@/lib/install-room-guide";
 import { INSTALL_HUB_PATH } from "@/lib/install-cta";
 import { cookies } from "next/headers";
 import { getSession } from "@/lib/anidachi-auth/session";
@@ -121,19 +120,11 @@ export default async function ExtensionInstallPage({
         description="Install the official AniDachi Chrome extension from the Chrome Web Store and sign in."
         steps={howToSteps}
       />
-      {roomLauncherPreview ? (
-        <HowToJsonLd
-          name="How to Watch Together"
-          description="Create a room, invite a friend and watch together."
-          steps={installRoomHowToSteps("en")}
-        />
-      ) : (
       <HowToJsonLd
         name="How to Watch Together"
-        description="Host a live Crunchyroll, YouTube, or Netflix room on Free (30 host minutes per UTC day for up to 4 people), Plus, or Pro. Friends join for free. Use the overlay for invites, calls, reactions, and room settings."
-        steps={extensionUsingSteps.map(({ name, text }) => ({ name, text }))}
+        description="Create a room, invite a friend and watch together."
+        steps={installRoomHowToSteps("en")}
       />
-      )}
       <main id="main-content" className="min-h-screen bg-ani-canvas">
         <nav
           aria-label="Breadcrumb"

@@ -70,7 +70,7 @@ afterEach(async () => {
 		configurable: true,
 	});
 });
-test("verified trial waits for installation detection, then shows all three platform links", async () => {
+test("verified trial waits for installation detection, then links to the room guide", async () => {
 	let reply!: (value: unknown) => void;
 	(globalThis as { chrome?: unknown }).chrome = {
 		runtime: {
@@ -87,15 +87,14 @@ test("verified trial waits for installation detection, then shows all three plat
 		reply({ type: "anidachi:website-presence:v1", installed: true }),
 	);
 	assert.match(el.textContent!, /Extension ready/);
-	for (const provider of ["youtube", "crunchyroll", "netflix"])
-		assert.ok(el.querySelector(`a[href="https://www.${provider}.com"]`));
+	assert.ok(el.querySelector('a[href="#start-room"]'));
 	assert.equal(el.querySelector('a[href*="chromewebstore"]'), null);
 	assert.ok(el.querySelector('a[href="/account/billing"]'));
 });
-test("unavailable or older extension keeps install and manual platform choices usable", async () => {
+test("unavailable or older extension keeps the Store and room guide links usable", async () => {
 	await mount(trial);
 	assert.ok(el.querySelector('a[href*="chromewebstore"]'));
-	assert.ok(el.querySelector('a[href="https://www.youtube.com"]'));
+	assert.ok(el.querySelector('a[href="#start-room"]'));
 	assert.doesNotMatch(el.textContent!, /Extension ready/);
 });
 test("inactive and failed verification never show a successful trial or paid plan", async () => {
@@ -105,7 +104,7 @@ test("inactive and failed verification never show a successful trial or paid pla
 			el.textContent!,
 			/access is active|plan is active|No automatic charge/,
 		);
-		assert.equal(el.querySelector('a[href="https://www.youtube.com"]'), null);
+		assert.equal(el.querySelector('a[href="#start-room"]'), null);
 		await act(async () => root!.unmount());
 		root = undefined;
 		el.remove();
@@ -162,7 +161,7 @@ test("focus and visibility events coalesce and keep the last installation presen
 	assert.equal(refreshes, 1);
 });
 
-test("mobile opens the install panel without starting another trial or exposing player links", async () => {
+test("mobile opens the install panel without starting another trial or exposing the desktop guide shortcut", async () => {
 	Object.defineProperty(navigator, "userAgent", {
 		value: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0) Mobile",
 		configurable: true,
@@ -174,7 +173,7 @@ test("mobile opens the install panel without starting another trial or exposing 
 		el.querySelector<HTMLAnchorElement>('a[href*="chromewebstore"]')!.click(),
 	);
 	assert.ok(el.querySelector("dialog[open]"));
-	assert.equal(el.querySelector('a[href="https://www.netflix.com"]'), null);
+	assert.equal(el.querySelector('a[href="#start-room"]'), null);
 	assert.match(el.textContent!, /access is active/);
 	const originalShare = navigator.share;
 	const originalClipboard = navigator.clipboard;
@@ -280,7 +279,7 @@ test("Free20 exhausted and manual welcome keep install and platform next steps",
 	] as ExtensionWelcome[]) {
 		await mount(welcome);
 		assert.ok(el.querySelector('a[href*="chromewebstore"]'));
-		assert.ok(el.querySelector('a[href="https://www.youtube.com"]'));
+		assert.ok(el.querySelector('a[href="#start-room"]'));
 		assert.doesNotMatch(el.textContent!, /access is active|plan is active/);
 		if (welcome.kind === "free20") assert.match(el.textContent!, /00:00 UTC/);
 		await act(async () => root!.unmount());
@@ -324,7 +323,7 @@ test("Free20 retires on departure and new snapshots do not create expiry polling
 	await act(async () => t.mock.timers.tick(500));
 	assert.equal(refreshes, 1, "one expiry recovery per visible activation");
 	await act(async () => window.dispatchEvent(new Event("blur")));
-	assert.equal(el.querySelector('a[href="https://www.youtube.com"]'), null);
+	assert.equal(el.querySelector('a[href="#start-room"]'), null);
 });
 
 const shortHostingWelcome: ExtensionWelcome = {
@@ -387,7 +386,7 @@ for (const departure of [
 				0,
 				"retired activation cannot reopen server reads",
 			);
-			assert.equal(el.querySelector('a[href="https://www.youtube.com"]'), null);
+			assert.equal(el.querySelector('a[href="#start-room"]'), null);
 			assert.doesNotMatch(el.textContent!, /Checking your access/);
 		} finally {
 			if (descriptor)
@@ -508,7 +507,7 @@ for (const outcome of ["error", "success"] as const) {
 			/This access check has expired|Checking your access/,
 		);
 		if (outcome === "success")
-			assert.ok(el.querySelector('a[href="https://www.youtube.com"]'));
+			assert.ok(el.querySelector('a[href="#start-room"]'));
 		else assert.equal(retryButton().disabled, false);
 	});
 }
