@@ -1,14 +1,11 @@
 "use client";
 
-import { roomLauncherPreview } from "@/lib/install-room-guide";
-
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Check, Chrome, Loader2, ArrowUpRight } from "lucide-react";
+import { Check, Chrome, Loader2 } from "lucide-react";
 import { AnidachiLogo } from "./anidachi-logo";
 import { Button } from "./ui/button";
-import { ProviderLogo } from "../../extension/src/provider-logo";
 import { CHROME_WEB_STORE_URL } from "@/lib/install-cta";
 import {
 	EXTENSION_WELCOME_PATH,
@@ -371,47 +368,10 @@ export function ExtensionWelcomeHero({
 							</>
 						)}
 					</div>
-					{mobile === false && present !== null && roomLauncherPreview ? (
-            <a href="#start-room" className={styles.guideLink}>How to start a room <span aria-hidden="true">↓</span></a>
-          ) : mobile === false && present !== null ? (
-						<>
-							<h2 className={styles.welcomePrompt}>Where are we watching?</h2>
-							<div className={styles.welcomePlatforms}>
-								{(["youtube", "crunchyroll", "netflix"] as const).map(
-									(provider) => (
-										<a
-											key={provider}
-											href={`https://www.${provider}.com`}
-											target="_blank"
-											rel="noopener noreferrer"
-										>
-											<ProviderLogo
-												provider={provider}
-												label={
-													provider === "youtube"
-														? "YouTube"
-														: provider === "netflix"
-															? "Netflix"
-															: "Crunchyroll"
-												}
-											/>
-											<span>
-												{provider === "youtube"
-													? "YouTube"
-													: provider === "netflix"
-														? "Netflix"
-														: "Crunchyroll"}
-											</span>
-											<ArrowUpRight size={17} aria-hidden="true" />
-											<span className="sr-only">, opens in a new tab</span>
-										</a>
-									),
-								)}
-							</div>
-							<p className={styles.welcomeHint}>
-								Choose a video, then open the AniDachi capsule in the player.
-							</p>
-						</>
+					{mobile === false && present !== null ? (
+						<a href="#start-room" className={styles.guideLink}>
+							How to start a room <span aria-hidden="true">↓</span>
+						</a>
 					) : null}
 					<Link className={styles.welcomeSecondary} href="/account/billing">
 						{boundedHosting ? "View account" : "Manage subscription"}

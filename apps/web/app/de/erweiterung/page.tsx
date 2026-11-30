@@ -4,11 +4,11 @@ import Link from "next/link";
 import { ExtensionInstallHub } from "@/components/extension-install-hub";
 import { BreadcrumbJsonLd, FAQPageJsonLd, HowToJsonLd } from "@/components/json-ld";
 import { getExtensionArtifact, toPublicExtensionArtifact } from "@/lib/extension-artifact";
-import { installRoomHowToSteps, roomLauncherPreview } from "@/lib/install-room-guide";
+import { installRoomHowToSteps } from "@/lib/install-room-guide";
 import { languageAlternates } from "@/lib/hreflang";
 import { DE_INSTALL_HUB_PATH } from "@/lib/install-cta";
 import { DE_OG_LOCALE } from "@/lib/locale/de-copy";
-import { deExtensionHowToSteps, deExtensionInstallFaq, deExtensionUsingSteps } from "@/lib/locale/de-extension";
+import { deExtensionHowToSteps, deExtensionInstallFaq } from "@/lib/locale/de-extension";
 import { UI_STRINGS } from "@/lib/locale/ui-strings";
 
 const TITLE = "AniDachi installieren: Chrome-Erweiterung für Watchpartys";
@@ -54,19 +54,11 @@ export default function GermanExtensionInstallPage() {
         description="Installiere die offizielle AniDachi-Erweiterung aus dem Chrome Web Store und melde dich an."
         steps={deExtensionHowToSteps}
       />
-      {roomLauncherPreview ? (
-        <HowToJsonLd
-          name="So schaut ihr zusammen"
-          description="Erstelle einen Raum, lade Freunde ein und schaut gemeinsam."
-          steps={installRoomHowToSteps("de")}
-        />
-      ) : (
       <HowToJsonLd
         name="So schaut ihr zusammen"
-        description="Erstelle einen Raum auf einem unterstützten Streamingdienst. Deine Freunde treten kostenlos bei und schauen im eigenen Player mit."
-        steps={deExtensionUsingSteps.map(({ name, text }) => ({ name, text }))}
+        description="Erstelle einen Raum, lade Freunde ein und schaut gemeinsam."
+        steps={installRoomHowToSteps("de")}
       />
-      )}
       <main id="main-content" className="min-h-screen bg-ani-canvas">
         <nav aria-label={UI_STRINGS.de.breadcrumb} className="border-b border-ani-line bg-ani-canvas">
           <div className="container mx-auto px-4 py-3.5 text-sm text-ani-muted">

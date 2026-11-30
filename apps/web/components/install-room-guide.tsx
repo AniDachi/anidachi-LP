@@ -25,6 +25,10 @@ function GuestPreview({ locale }: { locale: PageLocale }) {
 
   useEffect(() => {
     if (!video.current) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setSeen(true);
+      return;
+    }
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
         setSeen(true);
