@@ -220,8 +220,10 @@ export default function HowToStreamPrimeVideoOnDiscordPage() {
         <SeoGuideSteps steps={howToSteps} />
         <p className="mb-8 leading-relaxed text-ani-muted">
           Teleparty&apos;s FAQ lists Prime Video among the services its free
-          version can host, with video sync and text chat. Like every sync
-          tool, it needs each viewer to have their own access to Prime Video.
+          version can host, with video sync and text chat; see{" "}
+          <Link href="/guides/teleparty-prime-video">Teleparty Prime Video</Link>.
+          Like every sync tool, it needs each viewer to have their own access to
+          Prime Video.
         </p>
 
         <h2 id="compare" className="mt-10 scroll-mt-24 text-2xl font-bold text-ani-text">
