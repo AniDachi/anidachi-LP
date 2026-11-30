@@ -16,14 +16,13 @@ import {
   PRICING_FREE20_SUMMARY,
   PRICING_PLUS_SHORT,
   PRICING_PRO_SHORT,
-  PRICING_ROOM_SIZE_RANGE,
 } from "@/lib/pricing-copy";
 import { getSeoSiteOrigin } from "@/lib/site-url";
 
 const PAGE_PATH = "/guides/is-teleparty-free";
 const PAGE_TITLE = "Is Teleparty Free and Safe? Premium Price & Privacy";
 const PAGE_DESCRIPTION =
-  "Teleparty is free on Netflix, YouTube and Disney+; Crunchyroll and video chat need Premium. Is it safe? Prices, permissions and data, checked Nov 2026.";
+  "Is Teleparty free? Yes on Netflix, YouTube and Disney+; Crunchyroll and video chat need Teleparty Premium. Is it safe? Prices and data, checked Nov 2026.";
 const articleImage = `${getSeoSiteOrigin()}/opengraph-image.png`;
 
 /**
@@ -125,7 +124,7 @@ const faq = [
   {
     question: "How much is Teleparty Premium?",
     answer:
-      "On 19 Nov 2026 Teleparty's support FAQ listed $6.59 a month, or $47.88 a year ($3.99 a month billed annually), with a 7-day free trial on the annual plan only. Its iPhone App Store listing showed $6.95 a month or $49.95 a year on 20 Oct 2026, so check the price where you subscribe.",
+      "On 19 Nov 2026 Teleparty's support FAQ listed $6.59 a month, or $47.88 a year ($3.99 a month billed annually), with a 7-day free trial on the annual plan only. On 30 Nov 2026 its iPhone App Store listing showed $6.59 a month or $49.99 a year, and the Mac App Store $7.99 or $59.99, so check the price where you subscribe.",
   },
   {
     question: "Does Teleparty work with Crunchyroll for free?",
@@ -189,7 +188,7 @@ export default function IsTelepartyFreePage() {
       description={PAGE_DESCRIPTION}
       url={PAGE_PATH}
       datePublished="2026-10-20"
-      dateModified="2026-11-23"
+      dateModified="2026-11-30"
       faq={faq}
       headings={tocHeadings}
       articleImage={articleImage}
@@ -208,9 +207,10 @@ export default function IsTelepartyFreePage() {
             text chat. Crunchyroll, Paramount+, ESPN+ and other premium
             services, plus voice and video chat, need Teleparty Premium:
             $6.59 a month or $47.88 a year on its website when we checked on
-            19 Nov 2026.
+            30 Nov 2026.
           </strong>{" "}
-          Guests can join a Premium host&apos;s party for free.
+          Does Teleparty cost money for guests? No: they can join a Premium
+          host&apos;s party for free.
         </p>
         <p>
           <strong>
@@ -300,8 +300,9 @@ export default function IsTelepartyFreePage() {
         does not refund unused time.
       </p>
       <p className="mb-8 leading-relaxed text-ani-muted">
-        Prices are not identical everywhere. The iPhone and iPad App Store
-        listing showed $6.95 a month or $49.95 a year on the same day. Teleparty
+        Prices are not identical everywhere. On 30 Nov 2026 the iPhone and iPad
+        App Store listing showed $6.59 a month or $49.99 a year, and the Mac App
+        Store $7.99 a month or $59.99 a year. Teleparty
         also needs a Google account to sign in and upgrade, according to its
         FAQ. Check the price on the screen where you pay rather than relying on
         any third-party page, including this one.
@@ -555,7 +556,7 @@ export default function IsTelepartyFreePage() {
         what its policy, support page and Chrome-Stats say. The extension&apos;s version and permission list (via
         Chrome-Stats) were updated the same day: version 5.8.9 lists no
         optional access to all websites, so we removed that line. The App Store
-        listings were last checked on 20 Oct 2026:{" "}
+        listings were re-checked on 30 Nov 2026:{" "}
         {SOURCES.map((source, index) => (
           <span key={source.href}>
             {index > 0 ? ", " : null}

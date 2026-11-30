@@ -69,6 +69,9 @@ export function inferPageTemplateFromPath(path: string): PageTemplateId {
     path === "/sub-vs-dub" ||
     path === "/watch-party-app" ||
     path === "/netflix-watch-party" ||
+    path === "/disney-plus-watch-party" ||
+    path === "/hbo-max-watch-party" ||
+    path === "/hulu-watch-party" ||
     path === "/prime-video-watch-party"
   ) {
     return "pillar";

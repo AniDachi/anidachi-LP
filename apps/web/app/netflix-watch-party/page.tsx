@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   },
 };
 
-/** Competitor and Netflix facts on this page, checked 20 Oct 2026. */
+/** Competitor and Netflix facts on this page, re-checked 30 Nov 2026. */
 const SOURCES = [
   { href: "https://www.teleparty.com/support", label: "Teleparty support FAQ" },
   {
@@ -64,6 +64,7 @@ const SOURCES = [
   },
   { href: "https://help.netflix.com/en/node/123277", label: "Netflix Help: sharing your account" },
   { href: "https://help.netflix.com/en/node/24853", label: "Netflix Help: watching in another country" },
+  { href: "https://help.netflix.com/en/node/24926", label: "Netflix Help: plans and pricing" },
 ];
 
 /** Netflix's own holiday list (Tudum, dated 17 Dec 2025); every December pick below appears on it. */
@@ -93,7 +94,7 @@ const faq = [
   {
     question: "Does Netflix have a watch party feature?",
     answer:
-      "No. When we checked Netflix's Help Center on October 20, 2026, it described no watch party, group watch or synced viewing feature. To watch Netflix together you add a tool on top, such as AniDachi or Teleparty, or share your screen on a call.",
+      "No. When we checked Netflix's Help Center on November 30, 2026, it described no watch party, group watch or synced viewing feature. To watch Netflix together you add a tool on top, such as AniDachi or Teleparty, or share your screen on a call.",
   },
   {
     question: "How do I start a Netflix watch party?",
@@ -158,7 +159,7 @@ const faq = [
   {
     question: "Does Netflix Party still exist?",
     answer:
-      "Yes, under the name Teleparty. Its Chrome Web Store listing is still titled \"Netflix Party is now Teleparty\", and the extension is maintained: Chrome-Stats showed version 5.8.9, released November 13, 2026, when we checked on November 19, 2026.",
+      "Yes, under the name Teleparty. Its Chrome Web Store listing is still titled \"Netflix Party is now Teleparty\", and the extension is maintained: Chrome-Stats showed version 5.9.0, released November 19, 2026, when we checked on November 30, 2026.",
   },
   {
     question: "Was Netflix Party made by Netflix?",
@@ -196,13 +197,14 @@ export default function NetflixWatchPartyPage() {
       <HubLandingLayout
         breadcrumbs={[
           { name: "Home", url: "/" },
+          { name: "Supported streaming services", url: "/watch-party-app" },
           { name: "Netflix Watch Party", url: "/netflix-watch-party" },
         ]}
         title={PAGE_TITLE}
         description={PAGE_DESCRIPTION}
         url={PAGE_PATH}
         datePublished="2026-10-08"
-        dateModified="2026-11-24"
+        dateModified="2026-11-30"
         faq={faq}
         headings={tocHeadings}
         articleImage={articleImage}
@@ -223,7 +225,6 @@ export default function NetflixWatchPartyPage() {
         heroLead="Netflix has no watch party button. AniDachi adds one."
         heroCtaLabel="Start a Netflix Watch Party"
         heroWorksOn={SUPPORTED_PLATFORMS.map((platform) => platform.name)}
-        heroFinePrint={`${PRICING_FREE20_SUMMARY} Friends join free.`}
         answer={
           <>
             <strong>
@@ -261,7 +262,7 @@ export default function NetflixWatchPartyPage() {
           <Link href="/" className="text-brand-orange hover:underline">
             watch party app
           </Link>{" "}
-          that also runs Crunchyroll and YouTube rooms.
+          that also runs rooms on Prime Video, Disney+, HBO Max, Hulu, YouTube and Crunchyroll.
         </p>
 
         <h2 id="what-works" className="scroll-mt-24">
@@ -392,6 +393,10 @@ export default function NetflixWatchPartyPage() {
           >
             how to stream Netflix on Discord
           </Link>
+          , and the setup for every service is in{" "}
+          <Link href="/discord-watch-party" className="text-brand-orange hover:underline">
+            Discord watch party
+          </Link>
           .
         </p>
 
@@ -425,7 +430,7 @@ export default function NetflixWatchPartyPage() {
           screen share is the free option many groups try first. Here is how they
           compare for a Netflix night. Teleparty details come from its support FAQ and
           Chrome Web Store listing, and Discord details from its help center, checked
-          October 20, 2026.
+          November 30, 2026.
         </p>
         <ResponsiveCompareTable
           columns={[
@@ -622,10 +627,13 @@ export default function NetflixWatchPartyPage() {
             { href: "/watch-crunchyroll-together", label: "Crunchyroll watch party" },
             { href: "/watch-youtube-together", label: "YouTube watch party" },
             { href: "/prime-video-watch-party", label: "Prime Video watch party" },
+            { href: "/disney-plus-watch-party", label: "Disney Plus watch party" },
+            { href: "/hbo-max-watch-party", label: "HBO Max watch party" },
+            { href: "/hulu-watch-party", label: "Hulu watch party" },
           ]}
         />
         <p className="mt-6 text-sm leading-relaxed text-ani-muted">
-          Sources, checked October 20, 2026:{" "}
+          Sources, checked November 30, 2026:{" "}
           {SOURCES.map((source, index) => (
             <span key={source.href}>
               {index > 0 ? ", " : null}

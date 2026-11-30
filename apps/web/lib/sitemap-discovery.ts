@@ -108,6 +108,9 @@ function inferSitemapMeta(urlPath: string): {
     urlPath === "/sub-vs-dub" ||
     urlPath === "/watch-party-app" ||
     urlPath === "/netflix-watch-party" ||
+    urlPath === "/disney-plus-watch-party" ||
+    urlPath === "/hbo-max-watch-party" ||
+    urlPath === "/hulu-watch-party" ||
     urlPath === "/prime-video-watch-party" ||
     urlPath === "/pricing"
   ) {

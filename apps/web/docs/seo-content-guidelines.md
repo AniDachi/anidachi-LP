@@ -16,9 +16,16 @@ AniDachi is a Chrome extension + web product for **watchrooms** on:
 - **Crunchyroll** (catalog pages, desktop Chrome)
 - **YouTube** (full `youtube.com/watch` pages, desktop Chrome — not Shorts, embeds, feeds, or native mobile apps)
 - **Netflix** (movie and episode watch pages in desktop Chrome; each viewer needs their own access to the same title)
+- **Prime Video** (primevideo.com and amazon.com, every region Prime Video is available; Prime titles, rentals, purchases, Channels and live events; rooms stay in sync through ads; for a rental, each viewer rents it)
+- **Disney+** (movies and episodes in the Disney+ web player; rooms stay in sync through ads)
+- **Hulu** (titles play inside Disney+; there is no standalone hulu.com, so never send people there; Hulu's own Watch Party is gone, checked 25 Nov 2026)
+- **HBO Max** (hbomax.com only, never max.com; every region, any plan including ads)
 
 Netflix launched in production on 2026-10-19 (Web/Worker `b48de0e9`, Chrome Web Store
-0.1.4). Do not promise Netflix ad-plan compatibility without acceptance evidence.
+0.1.4). Prime Video, Disney+, Hulu and HBO Max launched with Chrome Web Store 0.1.7 on
+2026-11-30 (owner facts, 28 Nov 2026; ANI-52, ANI-72, ANI-73, ANI-74). Do not promise
+Netflix ad-plan compatibility without acceptance evidence. `lib/product-facts.ts` is the
+source for the platform list in code.
 
 Current features: live synchronized players, on-player chat and reactions, voice/video calls, and personal watch history. Each person uses their own access to the video.
 

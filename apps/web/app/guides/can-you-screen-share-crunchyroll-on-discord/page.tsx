@@ -148,7 +148,7 @@ export default function CanYouScreenShareCrunchyrollOnDiscordPage() {
       description="How to stream Crunchyroll on Discord, why Go Live shows a black screen, and what works instead."
       url="/guides/can-you-screen-share-crunchyroll-on-discord"
       datePublished="2026-07-19"
-      dateModified="2026-10-29"
+      dateModified="2026-11-30"
       faq={faq}
       headings={tocHeadings}
       articleImage={articleImageAbsolute}
@@ -195,7 +195,7 @@ export default function CanYouScreenShareCrunchyrollOnDiscordPage() {
           troubleshooting guide
         </a>{" "}
         gives the same hardware acceleration step for video problems (checked
-        October 29, 2026).
+        November 30, 2026).
       </p>
       <SeoGuideSteps steps={goLiveSteps} />
       <p className="text-foreground/80 leading-relaxed mb-8">

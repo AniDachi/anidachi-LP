@@ -10,7 +10,7 @@ import {
 } from "@/components/hub-landing-layout";
 import { HowToJsonLd } from "@/components/json-ld";
 import { ResponsiveCompareTable } from "@/components/responsive-compare-table";
-import { SeoGuideOptions, SeoGuideRelated } from "@/components/seo-guide-blocks";
+import { SeoGuideBulletList, SeoGuideOptions, SeoGuideRelated } from "@/components/seo-guide-blocks";
 import type { TocHeading } from "@/components/table-of-contents";
 import { animeList } from "@/lib/anime-data";
 import { GENRE_HUB_LINKS, genreHubItemList } from "@/lib/genre-hub-links";
@@ -25,7 +25,7 @@ const PRO_ROOM = getPlanPolicy("pro").maxParticipants;
 export const metadata: Metadata = {
   title: "Watch Anime Together Online: Sync with Friends",
   description:
-    "Watch anime together online with friends. Sync the episode in desktop Chrome with AniDachi. Each friend watches on their own streaming account. Friends join free.",
+    "Watch anime together online with friends. AniDachi syncs the episode in desktop Chrome while each friend watches on their own account. Friends join free.",
   alternates: { canonical: PAGE_PATH },
   openGraph: {
     images: [
@@ -115,6 +115,7 @@ const howToSteps = [
 const tocHeadings: TocHeading[] = [
   { id: "step-by-step", label: "How it works", level: 2 },
   { id: "platform-hubs", label: "Pick your platform", level: 2 },
+  { id: "picks", label: "What to watch first", level: 2 },
   { id: "watch-party", label: "Watch party options", level: 2 },
   { id: "websites", label: "Websites to watch anime together", level: 2 },
   { id: "methods-heading", label: "Methods", level: 2 },
@@ -167,7 +168,7 @@ export default function WatchAnimeTogetherPage() {
         description="Compare every way to watch anime together online — AniDachi watchrooms, free options, long-distance tips, and genre hubs."
         url={PAGE_PATH}
         datePublished="2026-04-23"
-        dateModified="2026-11-24"
+        dateModified="2026-11-30"
         faq={faq}
         headings={tocHeadings}
         itemList={genreHubItemList(1)}
@@ -175,7 +176,6 @@ export default function WatchAnimeTogetherPage() {
         heroLead="Anime is better with friends. AniDachi keeps you in sync."
         heroCtaLabel="Start an Anime Watch Party"
         heroWorksOn={SUPPORTED_PLATFORMS.map((platform) => platform.name)}
-        heroFinePrint={`${PRICING_FREE20_SUMMARY} Friends join free.`}
         answer={
           <>
             <strong>
@@ -184,8 +184,10 @@ export default function WatchAnimeTogetherPage() {
               own account, and playback stays in sync with live chat.
             </strong>{" "}
             Platform guides:{" "}
-            <Link href="/watch-crunchyroll-together">Crunchyroll watch party</Link>{" "}
-            and <Link href="/watch-youtube-together">YouTube watch party</Link>.
+            <Link href="/watch-crunchyroll-together">Crunchyroll watch party</Link>,{" "}
+            <Link href="/netflix-watch-party">Netflix watch party</Link> and{" "}
+            <Link href="/watch-youtube-together">YouTube watch party</Link>, plus
+            Prime Video, Disney+ and Hulu.
           </>
         }
         steps={{
@@ -233,12 +235,75 @@ export default function WatchAnimeTogetherPage() {
                 </>
               ),
             },
+            {
+              title: "Prime Video watch party",
+              body: (
+                <>
+                  Some anime, such as Vinland Saga season 2, depending on your country.{" "}
+                  <Link href="/prime-video-watch-party">Prime Video watch party</Link>.
+                </>
+              ),
+            },
+            {
+              title: "Disney Plus watch party",
+              body: (
+                <>
+                  Disney+ originals such as Twisted-Wonderland: The Animation.{" "}
+                  <Link href="/disney-plus-watch-party">Disney Plus watch party</Link>.
+                </>
+              ),
+            },
+            {
+              title: "Hulu watch party",
+              body: (
+                <>
+                  Hulu anime such as Tokyo Revengers, now inside Disney+.{" "}
+                  <Link href="/hulu-watch-party">Hulu watch party</Link>.
+                </>
+              ),
+            },
           ]}
         />
         <p>
-          For a film or series on Amazon, see{" "}
-          <Link href="/prime-video-watch-party">Prime Video watch party</Link>.
+          AniDachi also syncs HBO Max; see{" "}
+          <Link href="/hbo-max-watch-party">HBO Max watch party</Link>.
         </p>
+
+        <h2 id="picks" className="scroll-mt-24">
+          What Anime Should Your Watch Party Start With?
+        </h2>
+        <p>
+          New this December, from each service&apos;s own list (checked 30 November
+          2026): Tokyo Revengers: War of the Three Titans Arc on Hulu, weekly from 4
+          December, and Disney Twisted-Wonderland: The Animation, Episode of
+          Savanaclaw on Disney+, from 23 December. For a first night, start with
+          something short or easy to follow:
+        </p>
+        <SeoGuideBulletList
+          items={[
+            {
+              title: "Curated picks",
+              body: (
+                <Link href="/guides/best-anime-to-watch-in-a-watch-party">Best anime for a watch party</Link>
+              ),
+            },
+            {
+              title: "Shonen and action",
+              body: (
+                <>
+                  <Link href="/guides/best-shonen-anime-to-watch-with-friends">Shonen anime with friends</Link>{" "}
+                  and <Link href="/guides/best-action-anime-to-watch-with-friends">action anime with friends</Link>
+                </>
+              ),
+            },
+            {
+              title: "Different schedules",
+              body: (
+                <Link href="/guides/best-anime-to-watch-asynchronously">Best anime to watch asynchronously</Link>
+              ),
+            },
+          ]}
+        />
 
         <h2 id="watch-party" className="scroll-mt-24">
           Host an Anime Watch Party Online: Free and Paid Options
@@ -347,7 +412,7 @@ export default function WatchAnimeTogetherPage() {
         </h2>
         <p>
           No website can stream licensed anime to a whole group from one account.
-          Crunchyroll, Netflix and YouTube play on each viewer&apos;s own account,
+          Crunchyroll, Netflix, Disney+ and the rest play on each viewer&apos;s own account,
           so a watch party works in one of two ways. A browser extension like
           AniDachi sits on top of each person&apos;s own streaming tab and keeps
           everyone in sync. A room site like Watch2Gether plays public links,

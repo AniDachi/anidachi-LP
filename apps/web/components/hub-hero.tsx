@@ -16,6 +16,11 @@ const PLATFORM_HUBS: Record<string, string> = {
   Crunchyroll: "/watch-crunchyroll-together",
   YouTube: "/watch-youtube-together",
   Netflix: "/netflix-watch-party",
+  "Prime Video": "/prime-video-watch-party",
+  "Disney+": "/disney-plus-watch-party",
+  "HBO Max": "/hbo-max-watch-party",
+  Hulu: "/hulu-watch-party",
+  "Hulu via Disney+": "/hulu-watch-party",
 };
 
 /**
@@ -41,7 +46,7 @@ export function HubHero({
 }: {
   pagePath: string;
   lead: string;
-  finePrint: string;
+  finePrint?: string;
   /** Anchor for the "See it in action" button; pass null on pages without a demo. */
   demoHref?: string | null;
   align?: "left" | "center";
@@ -137,15 +142,15 @@ export function HubHero({
           })}
         </p>
       ) : null}
-      {centered ? (
-        <div className="mt-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-ani-muted">
-          <span>{finePrint}</span>
-        </div>
-      ) : (
-        <>
+      {finePrint ? (
+        centered ? (
+          <div className="mt-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-ani-muted">
+            <span>{finePrint}</span>
+          </div>
+        ) : (
           <p className="max-w-2xl text-sm leading-relaxed text-ani-muted">{finePrint}</p>
-        </>
-      )}
+        )
+      ) : null}
       <p className="mt-2 max-w-md text-sm text-ani-muted md:hidden">
         {t.mobileInstallNote}
       </p>

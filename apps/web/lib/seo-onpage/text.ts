@@ -26,7 +26,8 @@ const IE_PLURALS = new Set(["movies", "cookies", "zombies", "selfies", "rookies"
 
 /** Light stemming so "apps"/"app" and "parties"/"party" match; nothing smarter on purpose. */
 export function stem(token: string): string {
-  if (token === "series" || token === "species") return token;
+  // Small words keep their form, so "does" stays a stopword instead of becoming "doe".
+  if (token === "series" || token === "species" || STOPWORDS.has(token)) return token;
   if (IE_PLURALS.has(token)) return token.slice(0, -1);
   if (token.length > 4 && token.endsWith("ies")) return `${token.slice(0, -3)}y`;
   if (token.length > 3 && token.endsWith("s") && !token.endsWith("ss")) return token.slice(0, -1);

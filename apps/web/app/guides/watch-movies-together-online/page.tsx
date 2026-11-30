@@ -403,7 +403,7 @@ export default function WatchMoviesTogetherOnlinePage() {
 					Sources
 				</h2>
 				<p className="mb-8 leading-relaxed text-ani-muted">
-					Teleparty details checked 20 Oct 2026; Apple SharePlay details
+					Teleparty details checked 30 Nov 2026; Apple SharePlay details
 					checked 20 Nov 2026:{" "}
 					{SOURCES.map((source, index) => (
 						<span key={source.href}>

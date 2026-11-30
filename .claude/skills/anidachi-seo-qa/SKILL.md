@@ -30,8 +30,9 @@ entry. Check every factual claim, not a sample.
 - Anime facts (episode counts, seasons, studios, dates, MAL ids, posters) match
   the cited source. Open the MAL entry for each `malId` touched and confirm title
   and poster belong to that anime.
-- Product claims match "Product truth" in the guidelines: Crunchyroll, YouTube
-  and Netflix in desktop Chrome only; plan limits (Plus 6, Pro 15); trial wording
+- Product claims match "Product truth" in the guidelines: the seven platforms in
+  `lib/product-facts.ts` (Netflix, Crunchyroll, YouTube, Prime Video, Disney+, Hulu
+  inside Disney+, HBO Max), in desktop Chrome only; plan limits (Plus 6, Pro 15); trial wording
   from `lib/pricing-copy.ts`; nothing from "Planned only" sold as current.
 - Competitor claims cite the competitor's own page with a check date.
 - No invented numbers, quotes, reviews or user counts.
@@ -76,7 +77,10 @@ pnpm --filter @anidachi/web seo:onpage --base http://localhost:3003 --pages <cha
 
 The check covers title width, meta, H1, the first 100 words, heading structure and
 question coverage, search coverage and repetition, structured data, phone heading
-length and incoming links. The manual points below still apply:
+length and incoming links. It also warns when a "checked <date>" is more than 30 days
+old, when "what to watch" picks are for a month that has passed, and when a hub,
+the directory or the homepage lists some live platforms but leaves others out
+(the list comes from `lib/product-facts.ts`). The manual points below still apply:
 
 - Title 60 characters or less, brand at most once (the guard test covers this).
 - Meta description 160 characters or less, different from sibling pages.

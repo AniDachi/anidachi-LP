@@ -53,42 +53,66 @@ async function fetchNavUser(): Promise<NavUser | null> {
   };
 }
 
-type NavMenuLink = { href: string; label: string; description: string };
+type NavMenuLink = { href: string; label: string; description?: string };
+type NavMenuGroup = { title?: string; links: readonly NavMenuLink[] };
 
-/** Sibling hubs under Watch — platforms are peers of the anime vertical (not nested under anime). */
-const watchHubLinks: readonly NavMenuLink[] = [
-  { href: "/watch-anime-together", label: "Watch Anime Together", description: "Anime vertical hub" },
-  { href: "/watch-crunchyroll-together", label: "Crunchyroll Watch Party", description: "Crunchyroll platform" },
-  { href: "/watch-youtube-together", label: "YouTube Watch Party", description: "YouTube platform" },
-  { href: "/netflix-watch-party", label: "Netflix Watch Party", description: "Netflix platform" },
-  { href: "/prime-video-watch-party", label: "Prime Video Watch Party", description: "Prime Video platform" },
-  { href: "/discord-watch-party", label: "Discord Watch Party", description: "Voice on Discord, video in sync" },
+/**
+ * Platforms menu (ANI-75): streaming hubs, video and anime hubs, and ways to watch, with the
+ * directory as the "all services" link. Labels match each hub's H1.
+ */
+const platformGroups: readonly NavMenuGroup[] = [
+  {
+    title: "Streaming",
+    links: [
+      { href: "/netflix-watch-party", label: "Netflix Watch Party" },
+      { href: "/prime-video-watch-party", label: "Prime Video Watch Party" },
+      { href: "/disney-plus-watch-party", label: "Disney Plus Watch Party" },
+      { href: "/hulu-watch-party", label: "Hulu Watch Party" },
+      { href: "/hbo-max-watch-party", label: "HBO Max Watch Party" },
+    ],
+  },
+  {
+    title: "Video and anime",
+    links: [
+      { href: "/watch-youtube-together", label: "Watch YouTube Together" },
+      { href: "/watch-crunchyroll-together", label: "Crunchyroll Watch Party" },
+      { href: "/watch-anime-together", label: "Watch Anime Together" },
+    ],
+  },
+  {
+    title: "Ways to watch",
+    links: [
+      { href: "/discord-watch-party", label: "Discord Watch Party" },
+      { href: "/guides/watch-movies-together-online", label: "Watch Movies Together Online" },
+      { href: "/watch-movies-together-long-distance", label: "Long Distance" },
+    ],
+  },
 ];
+const platformsFooterLink: NavMenuLink = { href: "/watch-party-app", label: "All supported streaming services" };
 
 /** Section index pages: every guide, comparison, watch page, term and tool. */
-const exploreLinks: readonly NavMenuLink[] = [
-  { href: "/guides", label: "Guides", description: "Every watch party how-to" },
-  { href: "/compare", label: "Compare", description: "AniDachi vs other watch party apps" },
-  { href: "/watch", label: "Anime A–Z", description: "Watch a series or film with friends" },
-  { href: "/tools", label: "Free Anime Tools", description: "Schedules, filler lists, watch orders" },
-  { href: "/glossary", label: "Glossary", description: "Anime and watch party terms" },
+const guideGroups: readonly NavMenuGroup[] = [
+  {
+    links: [
+      { href: "/guides", label: "Guides", description: "Every watch party how-to" },
+      { href: "/compare", label: "Compare", description: "AniDachi vs other watch party apps" },
+      { href: "/watch", label: "Anime A–Z", description: "Watch a series or film with friends" },
+      { href: "/tools", label: "Free Anime Tools", description: "Schedules, filler lists, watch orders" },
+      { href: "/glossary", label: "Glossary", description: "Anime and watch party terms" },
+    ],
+  },
 ];
 
-const contactLinks: readonly NavMenuLink[] = [
-  { href: "/contact", label: "Contact", description: "Support, privacy, security, press" },
-  { href: "/feature-requests", label: "Feature Requests", description: "Suggest watchroom product ideas" },
-];
+const PLATFORM_PATHS = new Set([
+  ...platformGroups.flatMap((group) => group.links.map((link) => link.href)),
+  platformsFooterLink.href,
+  "/anime-watch-party-toolkit",
+]);
 
-function isWatchClusterPath(pathname: string | null): boolean {
+function isPlatformsPath(pathname: string | null): boolean {
   if (!pathname) return false;
   if (
-    pathname === "/watch-anime-together" ||
-    pathname === "/watch-crunchyroll-together" ||
-    pathname === "/watch-youtube-together" ||
-    pathname === "/netflix-watch-party" ||
-    pathname === "/prime-video-watch-party" ||
-    pathname === "/discord-watch-party" ||
-    pathname === "/anime-watch-party-toolkit" ||
+    PLATFORM_PATHS.has(pathname) ||
     pathname.startsWith("/watch-crunchyroll-") ||
     pathname.startsWith("/watch-youtube-") ||
     pathname.startsWith("/watch/")
@@ -99,40 +123,37 @@ function isWatchClusterPath(pathname: string | null): boolean {
   if (/^\/watch-[a-z0-9-]+-anime-with-friends$/.test(pathname)) {
     return true;
   }
-  // Platform-tagged guide/compare URLs only (avoid lighting Watch on every SEO page)
+  // Platform-tagged guide/compare URLs only (avoid lighting the menu on every SEO page)
   return (
     pathname.startsWith("/guides/") || pathname.startsWith("/compare/")
   ) &&
-    (pathname.includes("youtube") ||
-      pathname.includes("crunchyroll") ||
-      pathname.includes("watch2gether") ||
-      pathname.includes("teleparty") ||
-      pathname.includes("watch-party") ||
-      pathname.includes("anime"));
+    /youtube|crunchyroll|netflix|prime-video|disney|hulu|hbo|watch2gether|teleparty|watch-party|anime/.test(pathname);
 }
 
-function isExplorePath(pathname: string | null): boolean {
+function isGuidesPath(pathname: string | null): boolean {
   if (!pathname) return false;
-  return exploreLinks.some((link) => pathname === link.href) ||
+  return guideGroups.some((group) => group.links.some((link) => pathname === link.href)) ||
     pathname.startsWith("/glossary/") || pathname.startsWith("/tools/");
 }
 
 /**
- * Dropdown for the desktop bar and a labelled group in the mobile drawer. The desktop
- * panel stays in the HTML while closed (`hidden`), so crawlers can follow its links;
- * `hidden` also keeps closed links out of the tab order and the accessibility tree.
+ * Dropdown for the desktop bar and an accordion in the mobile drawer. The desktop panel
+ * stays in the HTML while closed (`hidden`), so crawlers can follow its links; `hidden`
+ * also keeps closed links out of the tab order and the accessibility tree.
  */
 function NavMenu({
   id,
   label,
-  links,
+  groups,
+  footerLink,
   active,
   variant,
   onNavigate,
 }: {
   id: string;
   label: string;
-  links: readonly NavMenuLink[];
+  groups: readonly NavMenuGroup[];
+  footerLink?: NavMenuLink;
   active: boolean;
   variant: "desktop" | "mobile";
   onNavigate?: () => void;
@@ -140,7 +161,8 @@ function NavMenu({
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLLIElement>(null);
-  const menuId = `${id}-menu`;
+  const menuId = `${variant === "mobile" ? "mobile-" : ""}${id}-menu`;
+  const wide = groups.length > 1;
 
   useEffect(() => {
     if (variant === "mobile") return;
@@ -163,31 +185,57 @@ function NavMenu({
   }, [open, variant]);
 
   if (variant === "mobile") {
-    const labelId = `mobile-${id}-nav-label`;
     return (
       <li>
-        <p
-          id={labelId}
-          className="px-3 pt-2 pb-1 text-xs font-semibold uppercase tracking-wide text-ani-muted"
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={menuId}
+          className={cn(
+            "flex min-h-11 w-full items-center justify-between rounded-lg px-3 text-base transition-colors hover:bg-ani-hover hover:text-ani-text",
+            active || open ? "text-ani-text" : "text-ani-muted",
+          )}
+          onClick={() => setOpen((o) => !o)}
         >
           {label}
-        </p>
-        <ul className="flex flex-col gap-1" aria-labelledby={labelId}>
-          {links.map((link) => (
-            <li key={link.href}>
-              <Link
-                href={link.href}
-                className={cn(
-                  "flex min-h-11 items-center rounded-lg px-3 text-base transition-colors hover:bg-ani-hover hover:text-ani-text",
-                  pathname === link.href ? "text-ani-text" : "text-ani-muted",
-                )}
-                onClick={onNavigate}
-              >
-                {link.label}
-              </Link>
-            </li>
+          <ChevronDown className={cn("h-4 w-4 transition-transform", open && "rotate-180")} aria-hidden />
+        </button>
+        <div id={menuId} hidden={!open} className="pb-2 pl-3">
+          {groups.map((group, i) => (
+            <div key={group.title ?? i}>
+              {group.title ? (
+                <p className="px-3 pt-2 pb-1 text-xs font-semibold uppercase tracking-wide text-ani-muted">
+                  {group.title}
+                </p>
+              ) : null}
+              <ul className="flex flex-col gap-1">
+                {group.links.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className={cn(
+                        "flex min-h-11 items-center rounded-lg px-3 text-base transition-colors hover:bg-ani-hover hover:text-ani-text",
+                        pathname === link.href ? "text-ani-text" : "text-ani-muted",
+                      )}
+                      onClick={onNavigate}
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+          {footerLink ? (
+            <Link
+              href={footerLink.href}
+              className="mt-1 flex min-h-11 items-center rounded-lg px-3 text-base font-semibold text-ani-text transition-colors hover:bg-ani-hover"
+              onClick={onNavigate}
+            >
+              {footerLink.label} <span aria-hidden="true" className="ml-1">→</span>
+            </Link>
+          ) : null}
+        </div>
       </li>
     );
   }
@@ -222,27 +270,49 @@ function NavMenu({
         role="menu"
         aria-label={`${label} links`}
         hidden={!open}
-        className="absolute left-0 top-full z-[100] w-72 pt-2"
+        className={cn("absolute top-full z-[100] pt-2", wide ? "left-1/2 w-[46rem] -translate-x-1/2" : "left-0 w-72")}
       >
         <div className="rounded-[20px] border border-ani-line bg-ani-panel p-2 shadow-[0_18px_60px_#0008]">
-          {links.map((link) => (
+          <div className={cn(wide && "grid grid-cols-3 gap-2")}>
+            {groups.map((group, i) => (
+              <div key={group.title ?? i}>
+                {group.title ? (
+                  <p className="px-3 pt-2 pb-1 text-xs font-semibold uppercase tracking-wide text-ani-muted">
+                    {group.title}
+                  </p>
+                ) : null}
+                {group.links.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    role="menuitem"
+                    className={cn(
+                      "flex flex-col rounded-lg px-3 py-2.5 transition-colors hover:bg-ani-hover hover:text-ani-text",
+                      pathname === link.href && "bg-ani-selected-quiet text-ani-text",
+                    )}
+                    onClick={() => {
+                      setOpen(false);
+                      onNavigate?.();
+                    }}
+                  >
+                    <span className="text-sm font-semibold">{link.label}</span>
+                    {link.description ? <span className="text-xs opacity-70">{link.description}</span> : null}
+                  </Link>
+                ))}
+              </div>
+            ))}
+          </div>
+          {footerLink ? (
             <Link
-              key={link.href}
-              href={link.href}
+              href={footerLink.href}
               role="menuitem"
-              className={cn(
-                "flex flex-col rounded-lg px-3 py-2.5 transition-colors hover:bg-ani-hover hover:text-ani-text",
-                pathname === link.href && "bg-ani-selected-quiet text-ani-text",
-              )}
-              onClick={() => {
-                setOpen(false);
-                onNavigate?.();
-              }}
+              className="mt-1 flex items-center justify-between rounded-lg border-t border-ani-line px-3 py-3 text-sm font-semibold text-ani-text transition-colors hover:bg-ani-hover"
+              onClick={() => setOpen(false)}
             >
-              <span className="text-sm font-semibold">{link.label}</span>
-              <span className="text-xs opacity-70">{link.description}</span>
+              {footerLink.label}
+              <span aria-hidden="true">→</span>
             </Link>
-          ))}
+          ) : null}
         </div>
       </div>
     </li>
@@ -320,14 +390,13 @@ export function NavBarClient({ user: initialUser }: { user?: NavUser | null }) {
         }}>
           {/* Keep the complete inline navigation at widths where it fits. */}
           <ul className="hidden items-center gap-4 text-sm xl:flex">
+            <NavMenu id="platforms" label="Platforms" groups={platformGroups} footerLink={platformsFooterLink} active={isPlatformsPath(pathname)} variant="desktop" />
+            <NavMenu id="guides" label="Guides" groups={guideGroups} active={isGuidesPath(pathname)} variant="desktop" />
             <li>
-              <Link href="/pricing" className="inline-flex min-h-11 items-center text-ani-muted transition-colors hover:text-ani-text">
+              <Link href="/pricing" className={cn("inline-flex min-h-11 items-center transition-colors hover:text-ani-text", pathname === "/pricing" ? "text-ani-text" : "text-ani-muted")}>
                 Pricing
               </Link>
             </li>
-            <NavMenu id="watch" label="Watch" links={watchHubLinks} active={isWatchClusterPath(pathname)} variant="desktop" />
-            <NavMenu id="explore" label="Explore" links={exploreLinks} active={isExplorePath(pathname)} variant="desktop" />
-            <NavMenu id="contact" label="Contact" links={contactLinks} active={contactLinks.some((link) => link.href === pathname)} variant="desktop" />
             <li><JoinDiscordButton variant="nav" placement="nav" /></li>
             <li><NavPricingButton /></li>
             {!user && (
@@ -386,14 +455,13 @@ export function NavBarClient({ user: initialUser }: { user?: NavUser | null }) {
             aria-label="Mobile navigation menu"
           >
             <ul className="flex flex-col gap-1">
+              <NavMenu id="platforms" label="Platforms" groups={platformGroups} footerLink={platformsFooterLink} active={isPlatformsPath(pathname)} variant="mobile" onNavigate={() => setMenuOpen(false)} />
+              <NavMenu id="guides" label="Guides" groups={guideGroups} active={isGuidesPath(pathname)} variant="mobile" onNavigate={() => setMenuOpen(false)} />
               <li>
                 <Link href="/pricing" className="flex min-h-11 items-center rounded-lg px-3 text-base text-ani-muted transition-colors hover:bg-ani-hover hover:text-ani-text" onClick={() => setMenuOpen(false)}>
                   Pricing
                 </Link>
               </li>
-              <NavMenu id="watch" label="Watch" links={watchHubLinks} active={isWatchClusterPath(pathname)} variant="mobile" onNavigate={() => setMenuOpen(false)} />
-              <NavMenu id="explore" label="Explore" links={exploreLinks} active={isExplorePath(pathname)} variant="mobile" onNavigate={() => setMenuOpen(false)} />
-              <NavMenu id="contact" label="Contact" links={contactLinks} active={contactLinks.some((link) => link.href === pathname)} variant="mobile" onNavigate={() => setMenuOpen(false)} />
               <li>
                 <JoinDiscordButton variant="nav" placement="nav_mobile" touchTarget className="w-full" onClick={() => setMenuOpen(false)} />
               </li>

@@ -226,15 +226,33 @@ for (const control of ["Account menu", "Close menu"]) {
 
 test("closed desktop menus keep their hub links in the page but hidden until opened", async () => {
   await mount(1280, false);
-  const hubs = ["/guides", "/compare", "/watch", "/tools", "/glossary", "/netflix-watch-party", "/discord-watch-party"];
+  const hubs = [
+    "/guides", "/compare", "/watch", "/tools", "/glossary",
+    "/netflix-watch-party", "/prime-video-watch-party", "/disney-plus-watch-party", "/hulu-watch-party",
+    "/hbo-max-watch-party", "/watch-youtube-together", "/watch-crunchyroll-together", "/discord-watch-party",
+    "/watch-party-app",
+  ];
   for (const href of hubs) {
     const link = container.querySelector<HTMLAnchorElement>(`a[href="${href}"]`);
     assert.ok(link, `${href} is in the page for crawlers`);
     assert.ok(link.closest("[hidden]"), `${href} stays hidden while its menu is closed`);
   }
-  const explore = [...container.querySelectorAll<HTMLButtonElement>("button[aria-haspopup=menu]")].find((b) => b.textContent?.includes("Explore"));
-  assert.ok(explore);
-  await act(async () => explore.click());
-  assert.equal(explore.getAttribute("aria-expanded"), "true");
+  const menuButton = (label: string) =>
+    [...container.querySelectorAll<HTMLButtonElement>("button[aria-haspopup=menu]")].find((b) => b.textContent?.includes(label));
+  const guides = menuButton("Guides");
+  assert.ok(guides);
+  await act(async () => guides.click());
+  assert.equal(guides.getAttribute("aria-expanded"), "true");
   assert.equal(container.querySelector('a[href="/guides"]')!.closest("[hidden]"), null);
+  const platforms = menuButton("Platforms");
+  assert.ok(platforms);
+  await act(async () => platforms.click());
+  assert.equal(container.querySelector('a[href="/disney-plus-watch-party"]')!.closest("[hidden]"), null);
+});
+
+test("the top bar no longer carries Contact; it moves to the footer", async () => {
+  await mount(1280, false);
+  const labels = [...container.querySelectorAll<HTMLButtonElement>("button[aria-haspopup=menu]")].map((b) => b.textContent?.trim());
+  assert.deepEqual(labels, ["Platforms", "Guides"]);
+  assert.equal(container.querySelector('a[href="/contact"]'), null);
 });

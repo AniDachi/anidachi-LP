@@ -32,6 +32,7 @@ import {
   isSafeInstallNextPath,
 } from "@/lib/install-cta";
 import { InstallStep, OverlayUsingGuide } from "@/components/overlay-using-guide";
+import { UpcomingPlatforms } from "@/components/upcoming-platforms";
 import { WatchPlatformLinks } from "@/components/watch-platform-links";
 import { EXTENSION_USING_HASH } from "@/lib/extension-using-guide";
 import { isMobileInstallDevice } from "@/lib/mobile-install";
@@ -345,6 +346,9 @@ export function ExtensionInstallHub({
           <Link href={nextPath}>{copy.returnLink} <span aria-hidden="true">→</span></Link>
         </aside>
       ) : null}
+
+      {/* Supported platforms as clickable logos; each links its watch party hub (owner, 30 Nov 2026). */}
+      <UpcomingPlatforms locale={locale} compact />
 
       {EXTENSION_INSTALL_MODE === "cws" ? (
         <OverlayUsingGuide locale={locale} />

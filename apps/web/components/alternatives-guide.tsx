@@ -39,6 +39,7 @@ export function AlternativesGuide({
   stay,
   extraSources = [],
   related,
+  comparedHeading,
 }: {
   path: string;
   subject: WatchPartyAppId;
@@ -54,6 +55,8 @@ export function AlternativesGuide({
   stay: ReactNode;
   extraSources?: { href: string; label: string }[];
   related: { href: string; label: string }[];
+  /** H2 over the comparison table; defaults to "<App> alternatives compared". */
+  comparedHeading?: string;
 }) {
   const subjectApp = WATCH_PARTY_APPS[subject];
   const options = watchPartyApps(alternatives);
@@ -96,7 +99,7 @@ export function AlternativesGuide({
       <SeoGuideAnswer>{answer}</SeoGuideAnswer>
 
       <h2 id="compared" className="mt-10 scroll-mt-24 text-2xl font-bold text-ani-text">
-        {subjectApp.name} alternatives compared
+        {comparedHeading ?? `${subjectApp.name} alternatives compared`}
       </h2>
       <p className="mb-4 leading-relaxed text-ani-muted">
         With every tool here, each viewer still needs their own access to the

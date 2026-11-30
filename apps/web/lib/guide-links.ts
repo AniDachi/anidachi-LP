@@ -661,6 +661,21 @@ export const guideLinks: GuideLinkItem[] = [
 		label: "How to Stream Prime Video on Discord",
 		tags: ["template-c", "discord", "pillar-prime-video"],
 	},
+	{
+		href: "/guides/how-to-stream-disney-plus-on-discord",
+		label: "How to Stream Disney Plus on Discord",
+		tags: ["template-c", "discord", "pillar-disney-plus"],
+	},
+	{
+		href: "/guides/how-to-stream-hulu-on-discord",
+		label: "How to Stream Hulu on Discord",
+		tags: ["template-c", "discord", "pillar-hulu"],
+	},
+	{
+		href: "/guides/how-to-stream-hbo-max-on-discord",
+		label: "How to Stream HBO Max on Discord",
+		tags: ["template-c", "discord", "pillar-hbo-max"],
+	},
 ];
 
 export function getGuideLinks({

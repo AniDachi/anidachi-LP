@@ -41,7 +41,7 @@ describe("product facts and llms.txt", () => {
     assert.deepEqual(SUPPORTED_PLATFORMS.map(platform => platform.name), [
       "Netflix", "Crunchyroll", "YouTube", "Disney+", "Prime Video", "HBO Max", "Hulu",
     ]);
-    assert.deepEqual(PLANNED_PLATFORMS, ["Paramount+"]);
+    assert.deepEqual(PLANNED_PLATFORMS, ["Paramount+", "Peacock"]);
     assert.match(supported, /Hulu via Disney\+/);
     assert.doesNotMatch(supported, /hulu\.com|Paramount\+/i);
     assert.match(planned, /Paramount\+/);

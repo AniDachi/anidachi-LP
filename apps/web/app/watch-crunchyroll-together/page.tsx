@@ -22,7 +22,7 @@ import {
 export const metadata: Metadata = {
 	title: "Crunchyroll Watch Party: Sync & Chat with Friends",
 	description:
-		"Crunchyroll has no built-in watch party. Add AniDachi from the Chrome Web Store, open your own tab, and watch Crunchyroll together in sync with friends.",
+		"Host a Crunchyroll watch party: Crunchyroll has no built-in one, so add AniDachi in Chrome and watch Crunchyroll together in sync with friends.",
 	alternates: languageAlternates({ en: "/watch-crunchyroll-together", de: "/de/crunchyroll-watchparty" }, "en"),
 	openGraph: {
 		images: [
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 
 		title: "Crunchyroll Watch Party with AniDachi — Sync & Chat (2026)",
 		description:
-			"Does Crunchyroll have watch party? No — use AniDachi watchrooms for live sync and chat on each person's account.",
+			"Crunchyroll has no built-in watch party. Use AniDachi for live sync and chat, with everyone on their own account.",
 		url: "/watch-crunchyroll-together",
 	},
 };
@@ -55,7 +55,7 @@ const faq = [
 	{
 		question: "Do all my friends need Crunchyroll accounts?",
 		answer:
-			"Yes. Each person streams from their own Crunchyroll account. Crunchyroll's plans page (checked 20 Oct 2026) lists only paid plans, with a free trial for new and eligible subscribers. AniDachi adds the sync, the room and the chat on top.",
+			"Yes. Each person streams from their own Crunchyroll account. Crunchyroll's plans page (checked 30 Nov 2026) lists only paid plans, with a free trial for new and eligible subscribers. AniDachi adds the sync, the room and the chat on top.",
 	},
 	{
 		question:
@@ -113,6 +113,7 @@ const tocHeadings: TocHeading[] = [
 	{ id: "crunchyroll-party", label: "What happened to Crunchyroll Party?", level: 2 },
 	{ id: "group-watch", label: "Crunchyroll group watch tips", level: 2 },
 	{ id: "anidachi-difference", label: "What makes AniDachi different", level: 2 },
+	{ id: "discord", label: "Crunchyroll on Discord", level: 2 },
 	{ id: "continue-watching", label: "Continue Watching and watch history", level: 2 },
 	{ id: "faq", label: "FAQ", level: 2 },
 ];
@@ -148,6 +149,7 @@ export default function WatchCrunchyrollTogetherPage() {
 			<HubLandingLayout
 				breadcrumbs={[
 					{ name: "Home", url: "/" },
+					{ name: "Supported streaming services", url: "/watch-party-app" },
 					{
 						name: "Crunchyroll Watch Party",
 						url: "/watch-crunchyroll-together",
@@ -157,14 +159,13 @@ export default function WatchCrunchyrollTogetherPage() {
 				description="Host a Crunchyroll watch party with AniDachi — synced playback and live chat on each person's account."
 				url="/watch-crunchyroll-together"
 				datePublished="2026-04-23"
-				dateModified="2026-11-24"
+				dateModified="2026-11-30"
 				faq={faq}
 				headings={tocHeadings}
 				h1="Crunchyroll Watch Party"
 				heroLead="Crunchyroll has no watch party button. AniDachi adds one."
 				heroCtaLabel="Start a Crunchyroll Watch Party"
 				heroWorksOn={SUPPORTED_PLATFORMS.map((platform) => platform.name)}
-				heroFinePrint={`${PRICING_FREE20_SUMMARY} Friends join free.`}
 				answer={
 					<>
 							<strong>
@@ -402,7 +403,7 @@ export default function WatchCrunchyrollTogetherPage() {
 							body: (
 								<>
 									Crunchyroll&apos;s terms limit an account to one household, and
-									the plans page (checked 20 Oct 2026) lists only paid plans, with
+									the plans page (checked 30 Nov 2026) lists only paid plans, with
 									a free trial for new and eligible subscribers. Fan, the cheapest
 									plan, is enough to join. Details:{" "}
 									<Link href="/guides/how-to-watch-crunchyroll-with-friends-without-account-sharing">
@@ -464,6 +465,20 @@ export default function WatchCrunchyrollTogetherPage() {
 				<p className="text-sm">
 					Not here yet: async catch-up, for friends who watch at different
 					times, is planned and not available today.
+				</p>
+
+				<h2 id="discord" className="scroll-mt-24">
+					Crunchyroll on Discord
+				</h2>
+				<p className="mb-6 leading-relaxed text-ani-muted">
+					Sharing Crunchyroll in a Discord call usually shows friends a black
+					screen, because the video is DRM-protected. Keep Discord for voice and let
+					each person play the episode on their own account in sync. The fix is in{" "}
+					<Link href="/guides/can-you-screen-share-crunchyroll-on-discord">
+						how to stream Crunchyroll on Discord
+					</Link>
+					, and the full setup for any service is in{" "}
+					<Link href="/discord-watch-party">Discord watch party</Link>.
 				</p>
 
 				<h2 id="continue-watching" className="scroll-mt-24">
