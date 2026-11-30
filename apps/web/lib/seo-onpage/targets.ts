@@ -202,7 +202,6 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
       g(3600, "amazon prime video watch party"),
       g(2400, "amazon watch party"),
       g(1900, "amazon prime watch party", "watch party amazon prime"),
-      g(480, "teleparty amazon prime", "teleparty prime video"),
     ],
     questions: [
       { id: "howto", label: "How to watch Prime Video together", headingPhrases: ["how to watch prime video together"] },
@@ -212,8 +211,33 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
       { id: "teleparty", label: "Teleparty on Prime Video", headingPhrases: ["teleparty"] },
       { id: "discord", label: "Prime Video on Discord", headingPhrases: ["discord"] },
     ],
-    ownedElsewhere: [{ phrases: ["how to stream prime video on discord"], owner: "/guides/how-to-stream-prime-video-on-discord" }],
+    ownedElsewhere: [
+      { phrases: ["how to stream prime video on discord"], owner: "/guides/how-to-stream-prime-video-on-discord" },
+      { phrases: ["teleparty amazon prime", "teleparty prime video"], owner: "/guides/teleparty-prime-video" },
+    ],
     parentLinks: ["/"],
+  },
+  // Teleparty on Prime Video (ANI-52 wave 3). Keyword Planner exact, worldwide, 30 Nov 2026.
+  {
+    path: "/guides/teleparty-prime-video",
+    kind: "guide",
+    ticket: "ANI-52",
+    primary: g(590, "teleparty amazon prime", "amazon prime teleparty", "teleparty for amazon prime"),
+    secondary: [
+      g(390, "teleparty prime video"),
+      g(140, "does teleparty work with amazon prime"),
+      g(70, "teleparty amazon prime not working", "teleparty prime video not working"),
+    ],
+    questions: [
+      { id: "howto", label: "How to use Teleparty on Amazon Prime", headingPhrases: ["how to use teleparty on amazon prime"] },
+      { id: "free", label: "Is Teleparty free on Prime Video", headingPhrases: ["teleparty free"] },
+      { id: "fix", label: "Teleparty not working on Prime Video", headingPhrases: ["not working"] },
+    ],
+    ownedElsewhere: [
+      { phrases: ["prime video watch party", "amazon watch party"], owner: "/prime-video-watch-party" },
+      { phrases: ["is teleparty free"], owner: "/guides/is-teleparty-free" },
+    ],
+    parentLinks: ["/prime-video-watch-party"],
   },
   // Launch hubs, 30 Nov 2026. Volumes: Keyword Planner exact, worldwide, pulled 30 Nov 2026.
   {
