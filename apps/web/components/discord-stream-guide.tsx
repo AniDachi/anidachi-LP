@@ -11,6 +11,7 @@ import {
 } from "@/components/seo-guide-blocks";
 import { SeoPageLayout, type TocHeading } from "@/components/seo-page-layout";
 import { getSeoSiteOrigin } from "@/lib/site-url";
+import type { Watchroom } from "@/lib/watchroom-cta";
 
 /**
  * Shared frame for the per-platform "How to stream <P> on Discord" guides (ANI-71 wave 2,
@@ -34,6 +35,7 @@ export const DISCORD_SOURCES: readonly DiscordGuideSource[] = [
 export function DiscordStreamGuide({
   path,
   platform,
+  watchroom,
   hubPath,
   hubLabel,
   h1,
@@ -57,6 +59,8 @@ export function DiscordStreamGuide({
   path: string;
   /** Short brand name, e.g. "Disney+". */
   platform: string;
+  /** The platform's watchroom: names it in the hub-style install block (ANI-64). */
+  watchroom: Watchroom;
   hubPath: string;
   hubLabel: string;
   h1: string;
@@ -111,6 +115,8 @@ export function DiscordStreamGuide({
         articleImage={articleImage}
         ctaCopy="guide"
         aboveFoldCta
+        aboveFoldStyle="hero"
+        watchroom={watchroom}
       >
         <SeoGuideTitle>{h1}</SeoGuideTitle>
         <h2 id="answer" className="scroll-mt-24">
