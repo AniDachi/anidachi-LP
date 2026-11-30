@@ -36,8 +36,26 @@ function Wordmark({ name }: { name: string }) {
   </span>;
 }
 
-export function UpcomingPlatforms({ locale = "en" }: { locale?: PageLocale } = {}) {
+/**
+ * Small static row of supported platforms for pages where the strip is supporting detail, not the
+ * focus (the install page, owner 30 Nov 2026): one line of small logos, each linking its hub.
+ */
+function CompactPlatforms({ de }: { de: boolean }) {
+  return <aside className={styles.compact} aria-labelledby="supported-platforms-title">
+    <h2 id="supported-platforms-title">{de ? "Funktioniert auf" : "Works on"}</h2>
+    <ul>
+      {homePlatforms.map(name => {
+        const hub = de ? germanGuides[name] : SUPPORTED_PLATFORMS.find(p => p.name === name)?.hubPath;
+        return <li key={name}>{hub ? <Link href={hub}><Wordmark name={name} /></Link> : <Wordmark name={name} />}</li>;
+      })}
+    </ul>
+    {de ? null : <Link href="/watch-party-app" className={styles.compactLink}>All supported services <span aria-hidden="true">→</span></Link>}
+  </aside>;
+}
+
+export function UpcomingPlatforms({ locale = "en", compact = false }: { locale?: PageLocale; compact?: boolean } = {}) {
   const de = locale === "de";
+  if (compact) return <CompactPlatforms de={de} />;
   return <aside id="platforms" className={styles.section} aria-labelledby="supported-platforms-title">
     <h2 id="supported-platforms-title">{de ? "Gemeinsam streamen auf" : "Watch together on"}</h2>
     <div className={styles.window}>
@@ -57,7 +75,7 @@ export function UpcomingPlatforms({ locale = "en" }: { locale?: PageLocale } = {
         <Link href="/de/tools/crunchyroll-kalender">Crunchyroll Kalender</Link>
         <Link href="/de/netflix-auf-discord-streamen">Netflix auf Discord streamen</Link>
         <Link href="/de/watch2gether-alternative">Watch2Gether Alternative</Link>
-      </> : <Link href="/watch-party-app">Watch party guide <span aria-hidden="true">↗</span></Link>}
+      </> : <Link href="/watch-party-app">Watch party extension guide <span aria-hidden="true">↗</span></Link>}
     </div>
   </aside>;
 }

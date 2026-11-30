@@ -13,7 +13,7 @@ import { AlternativesGuide } from "@/components/alternatives-guide";
 const PAGE_PATH = "/guides/rave-alternatives-for-youtube";
 const PAGE_TITLE = "Best Rave Alternatives: Apps Like Rave (iPhone & PC)";
 const PAGE_DESCRIPTION =
-  "Rave is off Apple's App Store. Apps like Rave for iPhone, Android and PC, compared for Netflix, YouTube, Crunchyroll and free voice and video chat.";
+  "Rave is off Apple's App Store. The best Rave alternative and apps like Rave for iPhone, Android and PC, compared for Netflix, YouTube and free video chat.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -60,6 +60,7 @@ export default function RaveAlternativesPage() {
   return (
     <AlternativesGuide
       path={PAGE_PATH}
+      comparedHeading="Rave alternatives and apps like Rave compared"
       subject="rave"
       alternatives={["kosmi", "syncup", "anidachi", "teleparty", "watch2gether", "discord"]}
       breadcrumbName="Rave alternatives"
@@ -72,8 +73,8 @@ export default function RaveAlternativesPage() {
         <p>
           <strong>
             Apple removed Rave from the App Store, according to a notice on
-            rave.io. On iPhone, use Kosmi or SyncUp, which both run in a phone
-            browser. On a computer, use AniDachi for streaming with calls on each person&apos;s own player, or Teleparty for the most
+            rave.io. Among apps like Rave, the best Rave alternative on iPhone is Kosmi or SyncUp, which
+            both run in a phone browser. On a computer, use AniDachi for streaming with calls on each person&apos;s own player, or Teleparty for the most
             streaming services.
           </strong>{" "}
           Rave itself still runs on Android, Windows, Mac, Linux and Chromebook.

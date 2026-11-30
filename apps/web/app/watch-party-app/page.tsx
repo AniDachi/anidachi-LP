@@ -19,16 +19,17 @@ import {
 import { getSeoSiteOrigin } from "@/lib/site-url";
 
 /**
- * Platform directory (ANI-40). Platforms come from lib/product-facts.ts. The homepage owns "watch party app" since ANI-36,
- * so this page lists where AniDachi works and links each hub. The URL stays
- * /watch-party-app; the title must not start with "Watch Party App".
+ * Platform directory (ANI-40, launch copy ANI-75). Platforms come from lib/product-facts.ts. The homepage owns
+ * "watch party app" since ANI-36, so this page targets "watch party extension" and the "which services"
+ * questions, and links each hub. The URL stays /watch-party-app; the title must not start with "Watch Party App".
  */
 const PAGE_PATH = "/watch-party-app";
-const PAGE_TITLE = "Streaming Services That Work with AniDachi";
+const PAGE_TITLE = "Watch Party Extension: Supported Streaming Services";
 const articleImage = `${getSeoSiteOrigin()}/opengraph-image.png`;
 
-const PAGE_DESCRIPTION = `Watch together on ${SUPPORTED_PLATFORM_LIST} in ${EXTENSION_BROWSER_LABEL}. See where to open each title.`;
-const plannedList = PLANNED_PLATFORMS.join(", ");
+const PAGE_DESCRIPTION =
+	"The AniDachi watch party extension works on Netflix, Prime Video, Disney+, HBO Max, Hulu, YouTube and Crunchyroll. See where to open each title.";
+const plannedList = `${PLANNED_PLATFORMS.join(", ")} and more`;
 
 export const metadata: Metadata = {
 	title: { absolute: PAGE_TITLE },
@@ -54,9 +55,22 @@ const faq = [
 		answer: `AniDachi supports ${SUPPORTED_PLATFORM_LIST} in ${EXTENSION_BROWSER_LABEL}. Support for ${plannedList} is planned.`,
 	},
 	{
-		question: "Does AniDachi work with Prime Video?",
+		question: "Is there a watch party extension for all streaming services?",
+		answer: `Not for every service, but AniDachi covers most of them in one extension: ${SUPPORTED_PLATFORM_LIST}. Each card on this page links to that service's setup.`,
+	},
+	{
+		question: "Does the Netflix watch party extension work on other services?",
 		answer:
-			"Yes. Each viewer opens the same movie or episode in the Prime Video web player. AniDachi syncs playback and adds room chat and calls.",
+			"AniDachi does. The same extension and the same room work on Netflix, Prime Video, Disney+, HBO Max, Hulu, YouTube and Crunchyroll, so you don't need a different extension for each service.",
+	},
+	{
+		question: "Does AniDachi work on plans with ads?",
+		answer:
+			"Yes. Rooms stay in sync through ad breaks on Prime Video, Disney+, HBO Max and Hulu in Disney+, so friends with and without ads can watch together.",
+	},
+	{
+		question: "Can I ask for a streaming service AniDachi doesn't support yet?",
+		answer: `Yes. ${plannedList} are planned. Tell us which service you want on the feature request form at anidachi.app/feature-requests.`,
 	},
 	{
 		question: "Does AniDachi work on a phone or a TV?",
@@ -75,7 +89,7 @@ const faq = [
 const tocHeadings: TocHeading[] = [
 	{ id: "answer", label: "Short answer", level: 2 },
 	{ id: "supported", label: "Supported today", level: 2 },
-	{ id: "coming-soon", label: "Planned support", level: 2 },
+	{ id: "coming-soon", label: "Coming soon", level: 2 },
 	{ id: "every-platform", label: "The same on every platform", level: 2 },
 	{ id: "occasions", label: "Pick by occasion", level: 2 },
 	{ id: "faq", label: "FAQ", level: 2 },
@@ -88,11 +102,11 @@ export default function WatchPartyAppPage() {
 				{ name: "Home", url: "/" },
 				{ name: "Supported streaming services", url: PAGE_PATH },
 			]}
-			title="Streaming services that work with AniDachi"
+			title={PAGE_TITLE}
 			description={PAGE_DESCRIPTION}
 			url={PAGE_PATH}
 			datePublished="2026-05-08"
-			dateModified="2026-11-29"
+			dateModified="2026-11-30"
 			faq={faq}
 			headings={tocHeadings}
 			articleImage={articleImage}
@@ -105,14 +119,14 @@ export default function WatchPartyAppPage() {
 				position: i + 1,
 			}))}
 		>
-			<SeoGuideTitle>Streaming services that work with AniDachi</SeoGuideTitle>
+			<SeoGuideTitle>Watch party extension: supported streaming services</SeoGuideTitle>
 			<h2 id="answer" className="scroll-mt-24">
 				Short answer
 			</h2>
 			<SeoGuideAnswer>
 				<p>
-					AniDachi works on {SUPPORTED_PLATFORM_LIST} in{" "}
-					{EXTENSION_BROWSER_LABEL}. Everyone watches on their own player with
+					The AniDachi watch party extension works on {SUPPORTED_PLATFORM_LIST}{" "}
+					in {EXTENSION_BROWSER_LABEL}. Everyone watches on their own player with
 					their own access, and AniDachi keeps play, pause and seeking in sync.{" "}
 					New to it? Start with the{" "}
 					<Link href="/">watch party app</Link>.
@@ -152,10 +166,12 @@ export default function WatchPartyAppPage() {
 			</ul>
 
 			<h2 id="coming-soon" className="mt-10 scroll-mt-24 text-2xl font-bold text-ani-text">
-				Planned support
+				Coming soon: Paramount+, Peacock and more
 			</h2>
 			<p className="mb-8 leading-relaxed text-ani-muted">
-				We plan to add {plannedList}.
+				We plan to add {plannedList}. Missing the service your group watches on?{" "}
+				<Link href="/feature-requests">Request a streaming service</Link> and tell
+				us which one. We read every request, and they shape what we add next.
 			</p>
 
 			<h2 id="every-platform" className="mt-10 scroll-mt-24 text-2xl font-bold text-ani-text">
@@ -181,7 +197,7 @@ export default function WatchPartyAppPage() {
 					},
 					{
 						title: "Desktop only",
-						body: `AniDachi runs in ${EXTENSION_BROWSER_LABEL}. It does not work in phone or TV apps.`,
+						body: `AniDachi is a watch party Chrome extension, so it runs in ${EXTENSION_BROWSER_LABEL}. It does not work in phone or TV apps.`,
 					},
 				]}
 			/>
@@ -225,7 +241,7 @@ export default function WatchPartyAppPage() {
 						title: "Anime",
 						body: (
 							<>
-								Crunchyroll or YouTube anime with friends:{" "}
+								Crunchyroll, Netflix or Prime Video anime with friends:{" "}
 								<Link href="/watch-anime-together">watch anime together</Link>.
 							</>
 						),

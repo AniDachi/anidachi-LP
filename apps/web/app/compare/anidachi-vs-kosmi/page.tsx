@@ -13,7 +13,7 @@ import { AlternativesGuide } from "@/components/alternatives-guide";
 const PAGE_PATH = "/compare/anidachi-vs-kosmi";
 const PAGE_TITLE = "Best Kosmi Alternatives: 6 Sites Like Kosmi (2026)";
 const PAGE_DESCRIPTION =
-  "Kosmi alternatives compared: which sync Netflix and Crunchyroll on everyone's own account, which run on phones, and which have free voice and video chat.";
+  "Kosmi alternatives and sites like Kosmi compared: which sync Netflix and Crunchyroll on your own account, which run on phones, which have free video chat.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -60,6 +60,7 @@ export default function KosmiAlternativesPage() {
   return (
     <AlternativesGuide
       path={PAGE_PATH}
+      comparedHeading="Kosmi alternatives and sites like Kosmi compared"
       subject="kosmi"
       alternatives={["anidachi", "syncup", "watch2gether", "teleparty", "hyperbeam", "discord"]}
       breadcrumbName="Kosmi alternatives"
@@ -71,7 +72,8 @@ export default function KosmiAlternativesPage() {
       answer={
         <p>
           <strong>
-            Kosmi is a free room with a shared browser and video chat. Switch to
+            Kosmi is a free room with a shared browser and video chat. As a Kosmi
+            alternative, switch to
             AniDachi when you want each person to watch on their own streaming account
             with calls on the player, to SyncUp for free
             web rooms plus a streaming extension, or to Watch2Gether for YouTube

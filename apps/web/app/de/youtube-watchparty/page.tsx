@@ -11,7 +11,6 @@ import { languageAlternates } from "@/lib/hreflang";
 import { DE_INSTALL_HUB_PATH } from "@/lib/install-cta";
 import {
   DE_DESKTOP_ONLY,
-  DE_HERO_FINE_PRINT,
   DE_OG_LOCALE,
   DE_PRICING_FREE20_SUMMARY,
   DE_ROOM_SIZES,
@@ -129,7 +128,6 @@ export default function GermanYouTubeWatchPartyPage() {
         heroLead="Videos gemeinsam schauen und darüber reden, als würdet ihr nebeneinander sitzen."
         heroCtaLabel={CTA_LABEL}
         heroWorksOn={["YouTube", ...homePlatforms.filter(name => name !== "YouTube")]}
-        heroFinePrint={DE_HERO_FINE_PRINT}
         answer={
           <>
             <strong>

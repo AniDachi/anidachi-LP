@@ -6,6 +6,7 @@
  */
 import { jsonLdNodes, type ExtractedPage } from "./html";
 import type { PageTargets, SearchGroup } from "./targets";
+import { SUPPORTED_PLATFORMS } from "../product-facts";
 import { exactOccurrences, firstWords, matchGroup, normalize, queryMatches, readingGrade, similarity, wordCount } from "./text";
 import { META_MAX_CHARS, META_SOFT_CHARS, TITLE_MAX_PX, phoneLines, titlePx } from "./width";
 
@@ -51,7 +52,61 @@ function pathOf(href: string, base: string): string | null {
   }
 }
 
-export function auditPage(page: ExtractedPage, t: PageTargets, fetched: FetchInfo, base: string): Finding[] {
+
+/** Facts older than this need a fresh check (ANI-43 v2, dated fact checks). */
+export const FACT_CHECK_MAX_DAYS = 30;
+
+/** Every platform the extension supports today; product-facts.ts is the source. */
+const LIVE_PLATFORMS: readonly string[] = SUPPORTED_PLATFORMS.map((p) => p.name);
+
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+const MONTH_RX = MONTHS.join("|");
+
+/**
+ * "checked 20 Oct 2026", "checked on October 20, 2026", "re-checked 30 November 2026": each date
+ * older than FACT_CHECK_MAX_DAYS. Only check dates count; release dates and list dates don't.
+ */
+export function staleCheckDates(text: string, now: Date): { text: string; days: number }[] {
+  const out = new Map<string, number>();
+  const month = `(${MONTH_RX}|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\\.?`;
+  const rx = new RegExp(`checked(?:\\s+(?:on|again on|in))?\\s+(?:(\\d{1,2})\\s+${month}\\s+(\\d{4})|${month}\\s+(\\d{1,2}),?\\s+(\\d{4}))`, "gi");
+  for (const m of text.matchAll(rx)) {
+    const [day, mon, year] = m[1] ? [m[1], m[2], m[3]] : [m[5], m[4], m[6]];
+    const idx = MONTHS.findIndex((name) => name.startsWith(mon.toLowerCase().slice(0, 3)));
+    if (idx < 0) continue;
+    const when = Date.UTC(Number(year), idx, Number(day));
+    const days = Math.floor((now.getTime() - when) / 86_400_000);
+    if (days > FACT_CHECK_MAX_DAYS) out.set(m[0].replace(/^checked(\s+(on|again on|in))?\s+/i, ""), days);
+  }
+  return [...out].map(([date, days]) => ({ text: date, days }));
+}
+
+/**
+ * Dated picks blocks: "Picks for December 2026" in the text, or a "What to watch … in <Month>"
+ * heading. Returns the month label when it is before the current month.
+ */
+export function stalePicksMonth(page: Pick<ExtractedPage, "headings" | "mainText">, now: Date): string | null {
+  const current = now.getUTCFullYear() * 12 + now.getUTCMonth();
+  const dated = new RegExp(`picks for (${MONTH_RX}) (\\d{4})`, "i").exec(page.mainText);
+  if (dated) {
+    const value = Number(dated[2]) * 12 + MONTHS.indexOf(dated[1].toLowerCase());
+    return value < current ? `${dated[1]} ${dated[2]}` : null;
+  }
+  const heading = page.headings.find((h) => /what to watch/i.test(h.text) && new RegExp(`\\b(${MONTH_RX})\\b`, "i").test(h.text));
+  if (!heading) return null;
+  const idx = MONTHS.indexOf(new RegExp(`\\b(${MONTH_RX})\\b`, "i").exec(heading.text)![1].toLowerCase());
+  // No year in the heading: this month and next month are current; anything else has passed.
+  const ahead = (idx - now.getUTCMonth() + 12) % 12;
+  return ahead <= 1 ? null : MONTHS[idx][0].toUpperCase() + MONTHS[idx].slice(1);
+}
+
+export function auditPage(
+  page: ExtractedPage,
+  t: PageTargets,
+  fetched: FetchInfo,
+  base: string,
+  now: Date = new Date(),
+): Finding[] {
   const out: Finding[] = [];
   const add = (group: Group, rule: string, severity: Severity, message: string, fix: string, detail = "") => {
     const key = `${t.path}|${rule}${detail ? `|${detail}` : ""}`;
@@ -131,6 +186,16 @@ export function auditPage(page: ExtractedPage, t: PageTargets, fetched: FetchInf
   const grade = readingGrade(page.mainText);
   if (grade > 9) add("content", "readability", "info", `Reading level is about grade ${grade.toFixed(0)}.`, "Shorter sentences and plainer words; the target is about grade 7.");
   if (t.kind !== "home" && !/\bchecked\b|\b20\d\d\b/i.test(page.mainText)) add("content", "sources-dates", "info", "No visible check date or year for facts.", "Show when platform or competitor facts were checked.");
+  for (const date of staleCheckDates(fullText, now)) {
+    add("content", "fact-check-stale", "warn", `Facts say "checked ${date.text}", ${date.days} days ago.`, `Re-check those facts and update the date (ANI-43 v2: re-check after ${FACT_CHECK_MAX_DAYS} days).`, date.text);
+  }
+  const picks = stalePicksMonth(page, now);
+  if (picks) add("content", "picks-stale", "warn", `The "what to watch" picks are for ${picks}, which has passed.`, "Replace the picks with this month's, from the platform's own list, and date them.", picks);
+  if (t.kind === "hub" || t.kind === "home" || t.kind === "directory") {
+    const named = LIVE_PLATFORMS.filter((name) => matchGroup(fullText, [name]) === "exact");
+    const missing = LIVE_PLATFORMS.filter((name) => !named.includes(name));
+    if (named.length >= 3 && missing.length > 0) add("content", "platforms-missing", "warn", `The page names ${named.length} supported platforms but not ${missing.join(", ")}.`, "Where the page lists where AniDachi works, name every live platform (ANI-75).", missing.join(","));
+  }
 
   // Structured data
   const nodes = jsonLdNodes(page.jsonLd);

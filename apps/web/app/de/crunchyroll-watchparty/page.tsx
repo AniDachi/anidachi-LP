@@ -11,7 +11,6 @@ import { languageAlternates } from "@/lib/hreflang";
 import { DE_INSTALL_HUB_PATH } from "@/lib/install-cta";
 import {
   DE_DESKTOP_ONLY,
-  DE_HERO_FINE_PRINT,
   DE_OG_LOCALE,
   DE_PRICING_FREE20_SUMMARY,
   DE_ROOM_SIZES,
@@ -134,7 +133,6 @@ export default function GermanCrunchyrollWatchPartyPage() {
         heroLead="Die neue Folge zusammen schauen, auch wenn ihr in verschiedenen Städten wohnt."
         heroCtaLabel={CTA_LABEL}
         heroWorksOn={["Crunchyroll", ...homePlatforms.filter(name => name !== "Crunchyroll")]}
-        heroFinePrint={DE_HERO_FINE_PRINT}
         answer={
           <>
             <strong>

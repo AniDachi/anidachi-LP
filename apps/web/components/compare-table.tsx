@@ -24,14 +24,15 @@ const alternatives = [
 		id: "teleparty",
 		label: "Teleparty",
 		shortLabel: "Teleparty",
-		source: "https://dev.teleparty.com/support",
+		source: "https://www.teleparty.com/support",
 	},
 	{
-		id: "crunchyrollParty",
-		label: "Crunchyroll Party",
-		shortLabel: "CR Party",
-		source:
-			"https://chromewebstore.google.com/detail/crunchyroll-party-watch-t/migkmndeenhgfopajdcipneifcdkjjpm",
+		// Replaced Crunchyroll Party on 30 Nov 2026 (ANI-36): its best-known extension was removed
+		// from the Chrome Web Store on 29 Mar 2025. Facts from lib/watch-party-apps.ts (checked 23 Nov 2026).
+		id: "watch2gether",
+		label: "Watch2Gether",
+		shortLabel: "W2G",
+		source: "https://w2g.tv/en/",
 	},
 	{
 		id: "discord",
@@ -44,7 +45,7 @@ const alternatives = [
 type Alternative = (typeof alternatives)[number]["id"];
 type Product = "anidachi" | Alternative;
 
-// Public information checked 2026-09-30; the section notes link the sources.
+// Teleparty and Discord re-checked 2026-11-30, Watch2Gether 2026-11-23; the section notes link the sources.
 // "Not listed" means undocumented there, never a claim of feature absence.
 const rows: {
 	feature: string;
@@ -56,8 +57,8 @@ const rows: {
 		icon: Monitor,
 		values: {
 			anidachi: homePlatformList("en"),
-			teleparty: "YouTube, Netflix + more",
-			crunchyrollParty: "Crunchyroll",
+			teleparty: "Netflix, Disney+, Hulu, HBO Max, Amazon, YouTube + more",
+			watch2gether: "YouTube, Vimeo + more; Netflix, Amazon & Disney+ via its extension",
 			discord: "Shared app or screen",
 		},
 	},
@@ -67,7 +68,7 @@ const rows: {
 		values: {
 			anidachi: "Synced players",
 			teleparty: "Synced players",
-			crunchyrollParty: "Synced players",
+			watch2gether: "Shared room player",
 			discord: "Screen sharing",
 		},
 	},
@@ -76,8 +77,8 @@ const rows: {
 		icon: MessageCircle,
 		values: {
 			anidachi: "On your video",
-			teleparty: "Chat sidebar · Custom reactions (Premium)",
-			crunchyrollParty: "Live chat & reactions",
+			teleparty: "Chat sidebar · Custom chat (Premium)",
+			watch2gether: "Text chat in the room",
 			discord: "Channel or DM · Message reactions",
 		},
 	},
@@ -87,7 +88,7 @@ const rows: {
 		values: {
 			anidachi: "Built in",
 			teleparty: "Premium",
-			crunchyrollParty: "Not listed",
+			watch2gether: "Webcams",
 			discord: "Built in",
 		},
 	},
@@ -97,7 +98,7 @@ const rows: {
 		values: {
 			anidachi: "Friends, groups & links",
 			teleparty: "Party link",
-			crunchyrollParty: "Party link",
+			watch2gether: "Room link, no account",
 			discord: "Server or call",
 		},
 	},
@@ -107,7 +108,7 @@ const rows: {
 		values: {
 			anidachi: "Save on Plus / Pro",
 			teleparty: "Not listed",
-			crunchyrollParty: "Not listed",
+			watch2gether: "Not listed",
 			discord: "Not listed",
 		},
 	},
@@ -115,23 +116,23 @@ const rows: {
 
 /** German labels and values for /de, same rows and order as `rows` (checked 2026-09-30). */
 const ROWS_DE: { feature: string; values: Record<Product, string> }[] = [
-	{ feature: "Dienste", values: { anidachi: homePlatformList("de"), teleparty: "YouTube, Netflix und mehr", crunchyrollParty: "Crunchyroll", discord: "Geteilte App oder geteilter Bildschirm" } },
-	{ feature: "Zusammen schauen", values: { anidachi: "Synchrone Player", teleparty: "Synchrone Player", crunchyrollParty: "Synchrone Player", discord: "Bildschirm teilen" } },
-	{ feature: "Chat & Reaktionen", values: { anidachi: "Direkt auf dem Video", teleparty: "Chat-Seitenleiste · Eigene Reaktionen (Premium)", crunchyrollParty: "Live-Chat & Reaktionen", discord: "Kanal oder DM · Reaktionen auf Nachrichten" } },
-	{ feature: "Sprache & Video", values: { anidachi: "Eingebaut", teleparty: "Premium", crunchyrollParty: "Nicht angegeben", discord: "Eingebaut" } },
-	{ feature: "Einladungen", values: { anidachi: "Freunde, Gruppen & Links", teleparty: "Party-Link", crunchyrollParty: "Party-Link", discord: "Server oder Anruf" } },
-	{ feature: "Schaufortschritt", values: { anidachi: "Speichern mit Plus / Pro", teleparty: "Nicht angegeben", crunchyrollParty: "Nicht angegeben", discord: "Nicht angegeben" } },
+	{ feature: "Dienste", values: { anidachi: homePlatformList("de"), teleparty: "Netflix, Disney+, Hulu, HBO Max, Amazon, YouTube und mehr", watch2gether: "YouTube, Vimeo und mehr; Netflix, Amazon & Disney+ über die Erweiterung", discord: "Geteilte App oder geteilter Bildschirm" } },
+	{ feature: "Zusammen schauen", values: { anidachi: "Synchrone Player", teleparty: "Synchrone Player", watch2gether: "Gemeinsamer Raum-Player", discord: "Bildschirm teilen" } },
+	{ feature: "Chat & Reaktionen", values: { anidachi: "Direkt auf dem Video", teleparty: "Chat-Seitenleiste · Eigener Chat (Premium)", watch2gether: "Text-Chat im Raum", discord: "Kanal oder DM · Reaktionen auf Nachrichten" } },
+	{ feature: "Sprache & Video", values: { anidachi: "Eingebaut", teleparty: "Premium", watch2gether: "Webcams", discord: "Eingebaut" } },
+	{ feature: "Einladungen", values: { anidachi: "Freunde, Gruppen & Links", teleparty: "Party-Link", watch2gether: "Raum-Link, ohne Konto", discord: "Server oder Anruf" } },
+	{ feature: "Schaufortschritt", values: { anidachi: "Speichern mit Plus / Pro", teleparty: "Nicht angegeben", watch2gether: "Nicht angegeben", discord: "Nicht angegeben" } },
 ];
 
 const COPY = {
 	en: {
-		title: "How AniDachi compares",
+		title: "How AniDachi compares on Netflix, Crunchyroll and more",
 		compareWith: "Compare AniDachi with",
 		comparing: (name: string) => `Comparing AniDachi with ${name}.`,
-		caption: "Browser watch party features compared with Discord screen sharing.",
+		caption: "Watch party features compared with Teleparty, Watch2Gether and Discord screen sharing.",
 		feature: "Feature",
 		sources: "Sources & details",
-		note1: "Compared on September 30, 2026. “Not listed” means the linked product information does not document the feature. Discord is compared using screen sharing.",
+		note1: "Teleparty and Discord checked on November 30, 2026; Watch2Gether on November 23, 2026. “Not listed” means the linked product information does not document the feature. Discord is compared using screen sharing.",
 		note2: "AniDachi saves progress on Plus and Pro. Your saved history and resume remain available on Free. Everyone needs their own access to the video when using synchronized players.",
 		sourcesList: "Comparison sources",
 		plans: "Explore plans",
@@ -144,7 +145,7 @@ const COPY = {
 		caption: "Watchparty-Funktionen im Browser im Vergleich mit Bildschirmteilen auf Discord.",
 		feature: "Funktion",
 		sources: "Quellen & Details",
-		note1: "Verglichen am 30. September 2026. „Nicht angegeben“ heißt, dass die verlinkten Produktinfos die Funktion nicht beschreiben. Discord wird mit Bildschirmteilen verglichen.",
+		note1: "Teleparty und Discord geprüft am 30. November 2026, Watch2Gether am 23. November 2026. „Nicht angegeben“ heißt, dass die verlinkten Produktinfos die Funktion nicht beschreiben. Discord wird mit Bildschirmteilen verglichen.",
 		note2: "AniDachi speichert den Fortschritt mit Plus und Pro. Gespeicherter Verlauf und Fortsetzen bleiben mit Free verfügbar. Bei synchronen Playern braucht jeder eigenen Zugriff auf das Video.",
 		sourcesList: "Quellen des Vergleichs",
 		plans: "Pläne ansehen",

@@ -5,7 +5,7 @@ import { SeoPageLayout, type TocHeading } from "@/components/seo-page-layout";
 import { ResponsiveDataTable } from "@/components/responsive-data-table";
 
 export const metadata: Metadata = {
-  title: "Best Anime to Watch with Friends (2026) — 115+ Group Watch Picks",
+  title: "Best Anime to Watch with Friends: 115+ Group Picks",
   description:
     "115+ best anime to watch with friends, sorted by vibe — then host a synced Crunchyroll or YouTube watchroom with AniDachi. Start from /extension.",
   alternates: { canonical: "/guides/best-anime-to-watch-with-friends" },
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
       },
     ],
 
-    title: "Best Anime to Watch with Friends (2026) — 115+ Group Watch Picks",
+    title: "Best Anime to Watch with Friends: 115+ Group Picks",
     description:
       "Pick the right show for your group, then host an AniDachi Crunchyroll watchroom — synced live.",
     url: "/guides/best-anime-to-watch-with-friends",
@@ -53,7 +53,7 @@ const faq = [
       "Attack on Titan, Demon Slayer, and Spy x Family are widely loved first-watch picks. They have broad appeal, strong hooks in the first episode, and plenty to discuss after.",
   },
   {
-    question: "What is the best short anime to watch with friends in one sitting?",
+    question: "What is the best short anime for one sitting with friends?",
     answer:
       "For a one-night watch: A Silent Voice (film, ~2 hours), Your Name. (film, ~1h 50m), Cyberpunk: Edgerunners (10 episodes, ~25 min each), or Mob Psycho 100 Season 1 (13 episodes). Each is self-contained and lands well in a single session.",
   },
@@ -138,7 +138,7 @@ export default function BestAnimeWithFriendsPage() {
         Whether that&apos;s a jaw-dropping cliffhanger, a joke that lands harder
         with four people watching, or a twist that sends your chat into chaos —
         the right show turns a viewing session into a shared memory. Here are
-        115+ good anime to watch with friends, sorted by vibe — then host them in
+        115+ picks, sorted by vibe. Then host them in
         an AniDachi Crunchyroll watchroom from{" "}
         <Link href="/extension" className="text-brand-orange hover:underline">
           the AniDachi install page
@@ -213,7 +213,7 @@ export default function BestAnimeWithFriendsPage() {
         id="quick-picks"
         className="text-2xl font-bold text-foreground mt-12 mb-4 scroll-mt-24"
       >
-        Quick Picks — Best Anime to Watch with Friends by Mood
+        Quick Picks: Best Anime to Watch with Friends by Mood
       </h2>
       <ResponsiveDataTable
         titleKey="mood"

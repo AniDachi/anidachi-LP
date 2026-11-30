@@ -12,7 +12,7 @@ import { AlternativesGuide } from "@/components/alternatives-guide";
 const PAGE_PATH = "/guides/kast-alternatives-for-youtube";
 const PAGE_TITLE = "Best Kast Alternatives (2026): Apps Like Kast";
 const PAGE_DESCRIPTION =
-  "Kast's site now says it's joining Amaze. Apps like Kast for watching Netflix, YouTube and anime together, with free voice and video chat. Checked Nov 2026.";
+  "Kast's site now says it's joining Amaze. The best Kast alternative and apps like Kast for watching Netflix, YouTube and anime together. Checked Nov 2026.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -54,6 +54,7 @@ export default function KastAlternativesPage() {
   return (
     <AlternativesGuide
       path={PAGE_PATH}
+      comparedHeading="Kast alternatives and apps like Kast compared"
       subject="kast"
       alternatives={["kosmi", "hyperbeam", "anidachi", "syncup", "watch2gether", "discord"]}
       breadcrumbName="Kast alternatives"
@@ -66,7 +67,7 @@ export default function KastAlternativesPage() {
         <p>
           <strong>
             kast.gg now says Kast is joining the Amaze family and no longer
-            describes a watch party app. The closest match is Kosmi, a free shared
+            describes a watch party app. Of the apps like Kast, the closest Kast alternative is Kosmi, a free shared
             room with video chat on any device. Hyperbeam offers a shared cloud
             browser, and AniDachi syncs supported streaming services on each
             person&apos;s own account with calls on the player.

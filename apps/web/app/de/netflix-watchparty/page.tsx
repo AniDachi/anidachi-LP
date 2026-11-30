@@ -12,7 +12,6 @@ import { DE_INSTALL_HUB_PATH } from "@/lib/install-cta";
 import {
   DE_DESKTOP_ONLY,
   DE_FREE_ROOM,
-  DE_HERO_FINE_PRINT,
   DE_OG_LOCALE,
   DE_PLUS_ROOM,
   DE_PRICING_FREE20_SUMMARY,
@@ -155,7 +154,6 @@ export default function GermanNetflixWatchPartyPage() {
         heroLead="Netflix hat keinen Watchparty-Knopf. AniDachi bringt ihn mit."
         heroCtaLabel={CTA_LABEL}
         heroWorksOn={["Netflix", ...otherPlatforms]}
-        heroFinePrint={DE_HERO_FINE_PRINT}
         answer={
           <>
             <strong>

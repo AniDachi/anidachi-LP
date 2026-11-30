@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { auditPage, auditLinks, staleExceptions, syncWithKeywordMap } from "./checks";
+import { auditPage, auditLinks, staleCheckDates, staleExceptions, stalePicksMonth, syncWithKeywordMap } from "./checks";
 import { extractPage, isPasswordGate } from "./html";
 import { PAGE_TARGETS, type PageTargets } from "./targets";
 import { countExact, exactOccurrences, matchGroup, matchPhrase, normalize, queryMatches, similarity } from "./text";
@@ -20,6 +20,10 @@ describe("on-page matcher (ANI-81)", () => {
   it("matches simple plurals", () => {
     assert.equal(matchPhrase("Best watch party apps", "watch party app"), "exact");
     assert.equal(matchPhrase("Host watch parties", "watch party"), "exact");
+  });
+
+  it("treats \"does\" as a small word, not the plural of \"doe\"", () => {
+    assert.equal(matchPhrase("Teleparty doesn't cost money", "does teleparty cost money"), "near");
   });
 
   it("keeps the \"ie\" in plurals like movies, and leaves series alone", () => {
@@ -236,5 +240,36 @@ describe("repetition counting and bare-text blocks (ANI-81)", () => {
   it("reads text sitting directly in a div", () => {
     const page = extractPage(`<html><body><main><h1>T</h1><div><strong>Bare answer text</strong> and more.</div></main></body></html>`);
     assert.match(page.mainText, /Bare answer text and more/);
+  });
+});
+
+describe("dated facts, picks and platform lists (30 Nov 2026)", () => {
+  const now = new Date(Date.UTC(2026, 10, 30));
+
+  it("flags check dates older than 30 days in both date styles", () => {
+    const stale = staleCheckDates("Sources, checked October 20, 2026. Plans page (checked 20 Oct 2026). Teleparty re-checked 30 November 2026.", now);
+    assert.deepEqual(stale.map((d) => d.days), [41, 41]);
+  });
+
+  it("ignores release dates and list dates that aren't check dates", () => {
+    assert.deepEqual(staleCheckDates("Netflix's holiday list (dated December 17, 2025), released 13 November 2026.", now), []);
+  });
+
+  it("flags picks for a month that has passed", () => {
+    const page = (mainText: string, heading = "What to watch together in December") => ({ mainText, headings: [{ level: 2, text: heading }] });
+    assert.equal(stalePicksMonth(page("Picks for December 2026, from the list."), now), null);
+    assert.equal(stalePicksMonth(page("Picks for October 2026, from the list."), now), "October 2026");
+    assert.equal(stalePicksMonth(page("No dated line.", "What to watch together in September"), now), "September");
+    assert.equal(stalePicksMonth(page("No dated line.", "What to watch together in December"), now), null);
+  });
+
+  it("flags a hub that lists some live platforms but not all", () => {
+    const t: PageTargets = { path: "/x", kind: "hub", ticket: "T", primary: { phrases: ["x party"], volume: 1 }, secondary: [], questions: [], ownedElsewhere: [], parentLinks: [] };
+    const html = (body: string) => `<html lang="en"><head><title>X party</title><meta name="description" content="x party"></head><body><main><h1>X party</h1><p>x party. ${body}</p></main></body></html>`;
+    const rule = (body: string) => auditPage(extractPage(html(body)), t, { status: 200, finalPath: "/x", allowNoindex: false }, "https://www.anidachi.app", now)
+      .filter((f) => f.rule === "platforms-missing");
+    assert.equal(rule("AniDachi syncs Netflix, Crunchyroll and YouTube.").length, 1);
+    assert.equal(rule("AniDachi syncs Netflix, Prime Video, Disney Plus, HBO Max, Hulu, YouTube and Crunchyroll.").length, 0);
+    assert.equal(rule("Only Netflix here.").length, 0);
   });
 });
