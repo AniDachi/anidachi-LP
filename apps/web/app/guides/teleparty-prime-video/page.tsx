@@ -137,6 +137,8 @@ export default function TelepartyPrimeVideoPage() {
         articleImage={articleImage}
         ctaCopy="guide"
         aboveFoldCta
+        aboveFoldStyle="hero"
+        watchroom="prime_video"
       >
         <SeoGuideTitle>Teleparty on Amazon Prime Video: How It Works</SeoGuideTitle>
         <h2 id="answer" className="scroll-mt-24">

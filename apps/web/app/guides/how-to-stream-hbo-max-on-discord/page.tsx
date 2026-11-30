@@ -72,6 +72,7 @@ export default function HowToStreamHboMaxOnDiscordPage() {
     <DiscordStreamGuide
       path={PAGE_PATH}
       platform="HBO Max"
+      watchroom="hbo_max"
       hubPath="/hbo-max-watch-party"
       hubLabel="HBO Max Watch Party"
       h1="How to Stream HBO Max on Discord"

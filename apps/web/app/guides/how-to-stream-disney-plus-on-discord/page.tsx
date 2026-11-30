@@ -75,6 +75,7 @@ export default function HowToStreamDisneyPlusOnDiscordPage() {
     <DiscordStreamGuide
       path={PAGE_PATH}
       platform="Disney+"
+      watchroom="disney_plus"
       hubPath="/disney-plus-watch-party"
       hubLabel="Disney Plus Watch Party"
       h1="How to Stream Disney Plus on Discord"
