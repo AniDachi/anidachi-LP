@@ -1,344 +1,118 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { AnidachiLogoLink } from "@/components/anidachi-logo";
 import { FooterPricingCta } from "@/components/footer-pricing-cta";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { PUBLIC_SOCIAL_LINKS } from "@/lib/public-social-links";
 
-/** Section index pages: the paths to every guide, comparison, watch page, tool and term. */
-const EXPLORE_LINKS = [
+type FooterLink = { href: string; label: string };
+
+/**
+ * Five footer columns (ANI-75): Platforms, Ways to watch, Anime, Compare, Company. Platform
+ * hubs lead; anime keeps its own column so the anime pages stay one click from every page.
+ */
+const PLATFORM_LINKS: readonly FooterLink[] = [
+  { href: "/netflix-watch-party", label: "Netflix Watch Party" },
+  { href: "/prime-video-watch-party", label: "Prime Video Watch Party" },
+  { href: "/disney-plus-watch-party", label: "Disney Plus Watch Party" },
+  { href: "/hulu-watch-party", label: "Hulu Watch Party" },
+  { href: "/hbo-max-watch-party", label: "HBO Max Watch Party" },
+  { href: "/watch-youtube-together", label: "Watch YouTube Together" },
+  { href: "/watch-crunchyroll-together", label: "Crunchyroll Watch Party" },
+  { href: "/watch-party-app", label: "Watch Party Extension" },
+];
+
+const WAYS_TO_WATCH_LINKS: readonly FooterLink[] = [
+  { href: "/discord-watch-party", label: "Discord Watch Party" },
+  { href: "/guides/watch-movies-together-online", label: "Watch Movies Together Online" },
+  { href: "/watch-movies-together-long-distance", label: "Long Distance" },
+  { href: "/virtual-movie-night", label: "Virtual Movie Night" },
+  { href: "/guides/chrome-watch-party", label: "Chrome Watch Party" },
   { href: "/guides", label: "All Guides" },
-  { href: "/compare", label: "Compare Watch Party Apps" },
+];
+
+const ANIME_LINKS: readonly FooterLink[] = [
+  { href: "/watch-anime-together", label: "Watch Anime Together" },
   { href: "/watch", label: "Anime A–Z" },
+  { href: "/watch-anime-together#genre-hubs", label: "Anime by Genre" },
+  { href: "/guides/best-anime-to-watch-with-friends", label: "Best Anime with Friends" },
+  { href: "/anime-watch-party-toolkit", label: "Watch Party Toolkit" },
+  { href: "/anime-tracker", label: "Anime Tracker" },
+  { href: "/sub-vs-dub", label: "Sub vs Dub" },
   { href: "/tools", label: "Free Anime Tools" },
   { href: "/glossary", label: "Glossary" },
-] as const;
+];
+
+const COMPARE_LINKS: readonly FooterLink[] = [
+  { href: "/compare", label: "Best Watch Party Apps" },
+  { href: "/guides/best-teleparty-alternatives-for-anime", label: "Teleparty Alternatives" },
+  { href: "/guides/is-teleparty-free", label: "Is Teleparty Free?" },
+  { href: "/guides/watch2gether-alternatives-for-anime", label: "Watch2Gether Alternatives" },
+  { href: "/compare/anidachi-vs-kosmi", label: "Kosmi Alternatives" },
+];
+
+const COMPANY_LINKS: readonly FooterLink[] = [
+  { href: "/about", label: "About" },
+  { href: "/extension", label: "Chrome Extension" },
+  { href: "/#faq", label: "FAQ" },
+  { href: "/contact", label: "Contact" },
+  { href: "/feature-requests", label: "Feature Requests" },
+  { href: "/editorial-policy", label: "Editorial Policy" },
+  { href: "/security", label: "Security" },
+  { href: "/privacy", label: "Privacy Policy" },
+  { href: "/terms", label: "Terms of Service" },
+];
+
+const linkClass = "hover:text-ani-text transition-colors";
+
+function FooterColumn({ title, links, children }: { title: string; links: readonly FooterLink[]; children?: ReactNode }) {
+  return (
+    <div>
+      <h4 className="font-semibold mb-4 text-sm">{title}</h4>
+      <ul className="space-y-2 text-ani-muted text-sm">
+        {links.map((link) => (
+          <li key={link.href}>
+            <Link href={link.href} className={linkClass}>
+              {link.label}
+            </Link>
+          </li>
+        ))}
+        {children}
+      </ul>
+    </div>
+  );
+}
 
 export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-ani-line bg-ani-canvas py-12 text-ani-text">
       <div className="container mx-auto px-4 relative">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8">
-          <div className="col-span-2 lg:col-span-2 relative">
-            <AnidachiLogoLink
-              size={40}
-              wordmarkClassName="text-2xl font-semibold text-ani-text"
-              className="mb-4"
-            />
-            <p className="mb-4 max-w-md text-sm leading-relaxed text-ani-muted">
-              AniDachi (アニ友) — watch movies, shows and videos together with friends, with synced playback and chat.
-            </p>
-            <p className="text-xs text-ani-muted">
-              Not affiliated with Crunchyroll, Sony, YouTube, Google, Netflix, or any
-              streaming platform.
-            </p>
-          </div>
+        <div className="mb-10 max-w-md">
+          <AnidachiLogoLink
+            size={40}
+            wordmarkClassName="text-2xl font-semibold text-ani-text"
+            className="mb-4"
+          />
+          <p className="mb-4 text-sm leading-relaxed text-ani-muted">
+            AniDachi (アニ友) — watch movies, shows and videos together with friends, with synced playback and chat.
+          </p>
+          <p className="text-xs text-ani-muted">
+            Not affiliated with Netflix, Amazon, Disney, Hulu, Warner Bros. Discovery, Crunchyroll,
+            Sony, YouTube, Google or any streaming platform.
+          </p>
+        </div>
 
+        <div className="grid grid-cols-2 gap-8 md:grid-cols-3 lg:grid-cols-5">
+          <FooterColumn title="Platforms" links={PLATFORM_LINKS} />
+          <FooterColumn title="Ways to watch" links={WAYS_TO_WATCH_LINKS} />
+          <FooterColumn title="Anime" links={ANIME_LINKS} />
+          <FooterColumn title="Compare" links={COMPARE_LINKS} />
           <div>
-            <h4 className="font-semibold mb-4 text-sm">Product</h4>
-            <ul className="space-y-2 text-ani-muted text-sm">
+            <FooterColumn title="Company" links={COMPANY_LINKS}>
               <li>
-                <Link
-                  href="/#how-it-works"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  How It Works
-                </Link>
+                <FooterPricingCta className={linkClass} />
               </li>
-              <li>
-                <Link
-                  href="/#features"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  Features
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#compare"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  Compare
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/extension"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  Chrome extension
-                </Link>
-              </li>
-              <li>
-                <FooterPricingCta className="hover:text-ani-text transition-colors" />
-              </li>
-              <li>
-                <Link
-                  href="/#faq"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  FAQ
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-semibold mb-4 text-sm">Explore</h4>
-            <ul className="space-y-2 text-ani-muted text-sm">
-              {EXPLORE_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className="hover:text-ani-text transition-colors">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-semibold mb-4 text-sm">Guides</h4>
-            <ul className="space-y-2 text-ani-muted text-sm">
-              <li>
-                <Link
-                  href="/watch-anime-together"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  Watch Anime Together
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/watch-crunchyroll-together"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  Crunchyroll Watch Party
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/watch-youtube-together"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  YouTube Watch Party
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/guides/how-to-watch-crunchyroll-with-friends"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  How to Watch with Friends
-                </Link>
-              </li>
-            </ul>
-            <details className="group mt-2 text-sm">
-              <summary className="flex min-h-11 w-fit cursor-pointer list-none items-center gap-2 text-ani-text hover:text-ani-progress focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ani-focus [&::-webkit-details-marker]:hidden">
-                <span className="group-open:hidden">More guides</span>
-                <span className="hidden group-open:inline">Fewer guides</span>
-                <span className="text-ani-progress group-open:hidden" aria-hidden="true">+</span>
-                <span className="hidden text-ani-progress group-open:inline" aria-hidden="true">−</span>
-              </summary>
-              <ul className="mt-2 space-y-2 text-ani-muted text-sm">
-              <li>
-                <Link
-                  href="/guides/how-to-watch-anime-with-friends-on-discord"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  Anime Watch Party on Discord
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/guides/first-anime-watch-party-checklist"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  First Watch Party Checklist
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/guides/how-to-watch-anime-with-a-group"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  Watch Anime With a Group
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/watch-party-app"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  Supported Platforms
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/anime-tracker"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  Anime Tracker
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/discord-watch-party"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  Discord Watch Party
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/sub-vs-dub"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  Sub vs Dub
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/netflix-watch-party"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  Netflix Watch Party
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/prime-video-watch-party"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  Prime Video Watch Party
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/anime-watch-party-toolkit"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  Watch Party Toolkit
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/guides/watch2gether-alternatives-for-anime"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  Watch2Gether Alternatives
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/guides/best-anime-to-watch-as-a-couple"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  Anime for Couples
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/guides/best-teleparty-alternatives-for-anime"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  Best Teleparty alternatives
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/guides/best-anime-to-watch-with-friends"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  Best Anime with Friends
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/guides/best-isekai-anime-to-watch-with-friends"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  Best Isekai with Friends
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/watch-anime-together#genre-hubs"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  Browse Anime by Genre
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/guides/best-anime-to-watch-for-beginners"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  Best Anime for Beginners
-                </Link>
-              </li>
-              </ul>
-            </details>
-          </div>
-
-          <div>
-            <h4 className="font-semibold mb-4 text-sm">Company</h4>
-            <ul className="space-y-2 text-ani-muted text-sm">
-              <li>
-                <Link
-                  href="/about"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/contact"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  Contact
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/feature-requests"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  Feature Requests
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/editorial-policy"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  Editorial Policy
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/security"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  Security
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/privacy"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/terms"
-                  className="hover:text-ani-text transition-colors"
-                >
-                  Terms of Service
-                </Link>
-              </li>
-            </ul>
+            </FooterColumn>
             <h4 className="font-semibold mt-8 mb-4 text-sm">Social</h4>
             <ul className="space-y-2 text-ani-muted text-sm">
               {PUBLIC_SOCIAL_LINKS.map((link) => (
@@ -347,7 +121,7 @@ export function Footer() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-ani-text transition-colors"
+                    className={linkClass}
                   >
                     {link.label}
                   </a>

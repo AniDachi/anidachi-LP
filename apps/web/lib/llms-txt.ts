@@ -40,7 +40,7 @@ export function buildLlmsTxt(origin: string): string {
     "",
     "## Not supported yet",
     "",
-    `- ${PLANNED_PLATFORMS.join(", ")}: planned for a future release.`,
+    `- ${PLANNED_PLATFORMS.join(", ")} and more: planned for a future release.`,
     "",
   ];
   return lines.join("\n");

@@ -24,8 +24,8 @@ const COPY = {
     h1Accent: "in sync",
     lead: (
       <>
-        Turn movie night into a room your friends can join from anywhere.
-        <br className="hidden md:inline" /> Press play once and it plays for everyone. Friends join free.
+        Watch Netflix, Prime Video, Disney+, Crunchyroll and more with friends, wherever they are.
+        <br className="hidden md:inline" /> One watch party app for all of them. Friends join free.
       </>
     ),
     howItWorks: "See How It Works",
@@ -81,7 +81,7 @@ export function Hero({ locale = "en" }: { locale?: PageLocale } = {}) {
             <span className="text-ani-progress">{copy.h1Accent}</span>
           </h1>
 
-          <p className="mb-8 max-w-xl text-balance text-lg md:max-w-2xl leading-relaxed text-ani-muted md:text-xl">
+          <p className="mb-8 max-w-xl text-balance text-lg md:max-w-2xl lg:w-[52rem] lg:max-w-none leading-relaxed text-ani-muted md:text-xl">
             {copy.lead}
           </p>
 

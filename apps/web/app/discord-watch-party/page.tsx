@@ -214,7 +214,7 @@ export default function DiscordWatchPartyPage() {
 			description="Discord's Watch Together activity, Go Live screen share, and Discord voice with synced streaming players."
 			url={PAGE_PATH}
 			datePublished="2026-09-26"
-			dateModified="2026-11-22"
+			dateModified="2026-11-30"
 			faq={faq}
 			headings={tocHeadings}
 			articleImage={articleImage}
@@ -250,7 +250,6 @@ export default function DiscordWatchPartyPage() {
 			heroCtaLabel="Sync Your Discord Watch Party"
 			heroWorksOnLabel="Works with"
 			heroWorksOn={["your Discord call", ...SUPPORTED_PLATFORMS.map((platform) => platform.name)]}
-			heroFinePrint={`${PRICING_FREE20_SUMMARY} Friends join free.`}
 			answer={
 				<>
 					<strong>
@@ -609,6 +608,56 @@ export default function DiscordWatchPartyPage() {
 							</>
 						),
 					},
+					{
+						id: "prime-video",
+						title: "Prime Video on Discord",
+						body: (
+							<>
+								Prime Video is DRM-protected, so a share usually shows black.
+								Each person opens the title on their own Amazon account, with
+								rentals rented by each viewer. Walkthrough:{" "}
+								<Link href="/guides/how-to-stream-prime-video-on-discord">
+									how to stream Prime Video on Discord
+								</Link>
+								; Prime Video side:{" "}
+								<Link href="/prime-video-watch-party">Prime Video watch party</Link>.
+							</>
+						),
+					},
+					{
+						id: "disney-plus",
+						title: "Disney+ on Discord",
+						body: (
+							<>
+								Disney+ ended GroupWatch in 2023 and goes black in a share.
+								Everyone plays the title on their own Disney+, plans with ads
+								included. Walkthrough:{" "}
+								<Link href="/guides/how-to-stream-disney-plus-on-discord">
+									how to stream Disney Plus on Discord
+								</Link>
+								; Disney+ side:{" "}
+								<Link href="/disney-plus-watch-party">Disney Plus watch party</Link>.
+							</>
+						),
+					},
+					{
+						id: "hbo-max",
+						title: "HBO Max and Hulu on Discord",
+						body: (
+							<>
+								Both go black in a share. HBO Max plays on hbomax.com, and Hulu
+								titles now open inside Disney+. Walkthroughs:{" "}
+								<Link href="/guides/how-to-stream-hbo-max-on-discord">
+									how to stream HBO Max on Discord
+								</Link>{" "}
+								and{" "}
+								<Link href="/guides/how-to-stream-hulu-on-discord">
+									how to stream Hulu on Discord
+								</Link>
+								.
+							</>
+						),
+					},
 				]}
 			/>
 
@@ -673,8 +722,7 @@ export default function DiscordWatchPartyPage() {
 				Sources
 			</h2>
 			<p>
-				Discord details checked 7 Nov 2026, and the Watch Together FAQ again on
-				22 Nov 2026:{" "}
+				Discord details checked again on 30 Nov 2026:{" "}
 				{SOURCES.map((source, index) => (
 					<span key={source.href}>
 						{index > 0 ? ", " : null}

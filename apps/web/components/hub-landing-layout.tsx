@@ -81,7 +81,8 @@ export interface HubLandingLayoutProps {
   /** The page's only H1. */
   h1: string;
   heroLead: string;
-  heroFinePrint: string;
+  /** Optional line under the hero buttons; hubs leave it out (owner, 30 Nov 2026). */
+  heroFinePrint?: string;
   /** Platform-specific hero button text; defaults to the site-wide install label. */
   heroCtaLabel?: string;
   /** Supported platforms, this page's first. */

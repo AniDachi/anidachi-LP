@@ -28,7 +28,7 @@ import { getSeoSiteOrigin } from "@/lib/site-url";
 const PAGE_PATH = "/compare";
 const PAGE_TITLE = "Best Watch Party Apps & Websites (2026): 10 Compared";
 const PAGE_DESCRIPTION =
-  "10 watch party apps and websites compared: which work on phones, Netflix and Crunchyroll, which are free, and which have video chat. Checked Nov 2026.";
+  "The best watch party apps and watch party sites compared: which work on phones, Netflix and Crunchyroll, which are free and which have video chat. Nov 2026.";
 const articleImage = `${getSeoSiteOrigin()}/opengraph-image.png`;
 
 const RANKED: WatchPartyAppId[] = [
@@ -145,7 +145,7 @@ export default function CompareIndexPage() {
       <SeoGuideAnswer>
         <p>
           <strong>
-            Pick by where your friends watch. On computers with Netflix,
+            The best watch party apps and watch party sites depend on where your friends watch. On computers with Netflix,
             Disney+, Hulu or Prime Video and text chat, Teleparty&apos;s free
             tier is enough. For voice and video calls on the player, and for
             Crunchyroll, use AniDachi. With friends on phones, use Kosmi or
@@ -159,7 +159,7 @@ export default function CompareIndexPage() {
       </SeoGuideAnswer>
 
       <h2 id="compared" className="mt-10 scroll-mt-24 text-2xl font-bold text-ani-text">
-        10 watch party apps compared
+        10 watch party apps and sites compared
       </h2>
       <div className="mb-8 overflow-x-auto">
         <table className="w-full min-w-[720px] border-collapse text-left text-sm text-ani-muted">

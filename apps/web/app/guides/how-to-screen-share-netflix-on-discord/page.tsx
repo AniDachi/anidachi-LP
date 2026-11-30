@@ -151,7 +151,7 @@ export default function HowToScreenShareNetflixOnDiscordPage() {
         description="Why Netflix shows a black screen on Discord, what people try, and how to watch in sync with Discord for voice."
         url={PAGE_PATH}
         datePublished="2026-10-08"
-        dateModified="2026-11-11"
+        dateModified="2026-11-30"
         faq={faq}
         headings={tocHeadings}
         articleImage={articleImage}
@@ -398,7 +398,7 @@ export default function HowToScreenShareNetflixOnDiscordPage() {
           Sources
         </h2>
         <p className="mb-8 leading-relaxed text-ani-muted">
-          Discord and Netflix details checked 20 Oct 2026:{" "}
+          Discord and Netflix details checked 30 Nov 2026:{" "}
           {SOURCES.map((source, index) => (
             <span key={source.href}>
               {index > 0 ? ", " : null}

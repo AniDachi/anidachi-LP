@@ -4,18 +4,22 @@ import { HowToJsonLd } from "@/components/json-ld";
 import { HubCtaBand } from "@/components/hub-cta-band";
 import { HubFeatureGrid, HubLandingLayout } from "@/components/hub-landing-layout";
 import { ResponsiveCompareTable } from "@/components/responsive-compare-table";
-import { SeoGuideRelated } from "@/components/seo-guide-blocks";
+import { SeoGuideOptions, SeoGuideRelated } from "@/components/seo-guide-blocks";
 import type { TocHeading } from "@/components/table-of-contents";
-import { SUPPORTED_PLATFORM_LIST, SUPPORTED_PLATFORMS } from "@/lib/product-facts";
+import { getPlanPolicy } from "@anidachi/protocol";
+import { SUPPORTED_PLATFORMS } from "@/lib/product-facts";
 import { PRICING_FREE20_SUMMARY, PRICING_FREE_TIER_TABLE } from "@/lib/pricing-copy";
 import { getSeoSiteOrigin } from "@/lib/site-url";
 
 const PAGE_PATH = "/prime-video-watch-party";
+const FREE_ROOM = getPlanPolicy("free").maxParticipants;
+const PLUS_ROOM = getPlanPolicy("plus").maxParticipants;
+const PRO_ROOM = getPlanPolicy("pro").maxParticipants;
 const articleImage = `${getSeoSiteOrigin()}/opengraph-image.png`;
 
 const PAGE_TITLE = "Prime Video Watch Party (Amazon Watch Party)";
 const PAGE_DESCRIPTION =
-  "Watch Prime Video together with AniDachi in desktop Chrome. Sync movies and episodes, invite friends, and chat or call. Amazon retired its own Watch Party in 2024.";
+  "Host a Prime Video watch party in desktop Chrome: sync movies and episodes, ads included, with chat and calls. Amazon retired its own Watch Party in 2024.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -96,6 +100,16 @@ const faq = [
       "Not for one title. Prime Video's Usage Rules allow up to three streams at once on one Amazon account, but the same video on no more than two devices at a time. A third friend needs their own access.",
   },
   {
+    question: "Can you watch a Prime Video rental together?",
+    answer:
+      "Yes. AniDachi syncs rentals and purchases as well as Prime titles. A rental belongs to one account, so each person rents the title on their own Amazon account before the party.",
+  },
+  {
+    question: "Does a Prime Video watch party work with ads?",
+    answer:
+      "Yes. AniDachi keeps the room in sync through Prime Video ad breaks, so friends with and without ads can watch together.",
+  },
+  {
     question: "Can you stream Prime Video on Discord?",
     answer:
       "Usually not with a picture. Prime Video protects its video with DRM, so a Discord Go Live share often shows friends a black screen. Keep Discord for voice and have each person play the title on their own account.",
@@ -113,13 +127,15 @@ const faq = [
 ];
 
 const tocHeadings: TocHeading[] = [
-  { id: "how-to-watch", label: "How to watch Prime Video together", level: 2 },
+  { id: "how-to-watch", label: "How to watch Prime Video together with friends", level: 2 },
   { id: "what-happened", label: "What happened to Amazon Watch Party", level: 2 },
-  { id: "then-vs-now", label: "Amazon Watch Party then vs now", level: 2 },
+  { id: "then-vs-now", label: "AniDachi vs Teleparty vs Discord on Prime Video", level: 2 },
+  { id: "teleparty", label: "Teleparty on Prime Video", level: 2 },
   { id: "options", label: "Your options today", level: 2 },
   { id: "everyone-needs-prime", label: "Does everyone need Prime Video?", level: 2 },
   { id: "anidachi", label: "AniDachi and Prime Video", level: 2 },
   { id: "anime", label: "Anime on Prime Video vs Crunchyroll", level: 2 },
+  { id: "what-to-watch", label: "What to watch together in December", level: 2 },
   { id: "discord", label: "Prime Video on Discord", level: 2 },
   { id: "faq", label: "FAQ", level: 2 },
 ];
@@ -129,13 +145,14 @@ export default function PrimeVideoWatchPartyPage() {
     <HubLandingLayout
       breadcrumbs={[
         { name: "Home", url: "/" },
+        { name: "Supported streaming services", url: "/watch-party-app" },
         { name: "Prime Video Watch Party", url: PAGE_PATH },
       ]}
       title={PAGE_TITLE}
       description={PAGE_DESCRIPTION}
       url={PAGE_PATH}
       datePublished="2026-11-11"
-      dateModified="2026-11-29"
+      dateModified="2026-11-30"
       faq={faq}
       headings={tocHeadings}
       articleImage={articleImage}
@@ -149,22 +166,21 @@ export default function PrimeVideoWatchPartyPage() {
         { name: "Virtual movie night", url: "/virtual-movie-night", position: 3 },
       ]}
       h1="Prime Video Watch Party"
-      heroLead="Watch Prime Video together in desktop Chrome. AniDachi syncs your players and keeps the conversation in the room."
+      heroLead="Host a Prime Video watch party in desktop Chrome. AniDachi syncs your players and keeps the conversation in the room."
       heroCtaLabel="Start a Prime Video Watch Party"
       heroWorksOn={["Prime Video", ...SUPPORTED_PLATFORMS.filter(p => p.name !== "Prime Video").map(p => p.displayName ?? p.name)]}
       heroWorksOnLabel="Works today on"
-      heroFinePrint="30 free minutes a day. Friends join free."
       answer={
         <>
-          <strong>Amazon retired its built-in Watch Party in 2024. With AniDachi,
-          you can still watch a Prime Video movie or episode together.</strong>{" "}
+          <strong>Amazon retired its built-in Watch Party in 2024. You can still
+          host a Prime Video watch party with AniDachi, on any movie or episode.</strong>{" "}
           Everyone uses their own Prime Video player. Open a room, send the link,
           and play, pause or seek for the group.
         </>
       }
       steps={{
         id: "how-to-watch",
-        heading: "How to Watch Prime Video Together",
+        heading: "How to Watch Prime Video Together with Friends",
         items: howToSteps,
       }}
     >
@@ -184,26 +200,66 @@ export default function PrimeVideoWatchPartyPage() {
       </p>
 
       <h2 id="then-vs-now" className="scroll-mt-24">
-        Amazon Watch Party then vs now
+        AniDachi vs Teleparty vs Discord on Prime Video
       </h2>
       <ResponsiveCompareTable
         columns={[
-          { id: "amazon", label: "Amazon Watch Party" },
           { id: "anidachi", label: "AniDachi", highlight: true },
+          { id: "teleparty", label: "Teleparty" },
+          { id: "amazon", label: "Amazon Watch Party" },
+          { id: "discord", label: "Discord screen share" },
         ]}
         rows={[
-          { feature: "Available today", values: { amazon: "No (removed in 2024)", anidachi: "yes" } },
           {
-            feature: "Platforms",
-            values: { amazon: "Prime Video only, before removal", anidachi: SUPPORTED_PLATFORM_LIST },
+            feature: "Available today",
+            values: { anidachi: "yes", teleparty: "yes", amazon: "No (removed in 2024)", discord: "yes" },
           },
-          { feature: "Synced playback", values: { amazon: "Before removal", anidachi: "yes" } },
-          { feature: "Chat", values: { amazon: "Before removal", anidachi: "yes" } },
-          { feature: "Voice and video calls", values: { amazon: "no", anidachi: "yes" } },
-          { feature: "Prime Video", values: { amazon: "Before removal", anidachi: "yes" } },
-          { feature: "Cost", values: { amazon: "Was included with Prime", anidachi: PRICING_FREE_TIER_TABLE } },
+          {
+            feature: "Picture on Prime Video",
+            values: {
+              anidachi: "Each person's own player",
+              teleparty: "Each person's own player",
+              amazon: "Each person's own player, before removal",
+              discord: "Usually black (DRM-protected video)",
+            },
+          },
+          {
+            feature: "Voice and video calls",
+            values: { anidachi: "Included in rooms", teleparty: "Premium only", amazon: "no", discord: "Yes, in the call" },
+          },
+          {
+            feature: "People per party",
+            values: {
+              anidachi: `Up to ${FREE_ROOM} (Free), ${PLUS_ROOM} (Plus) or ${PRO_ROOM} (Pro)`,
+              teleparty: "Up to 1,000+",
+              amazon: "Up to 100, before removal",
+              discord: "Up to 50 viewers per Go Live stream",
+            },
+          },
+          {
+            feature: "Cost to host",
+            values: {
+              anidachi: PRICING_FREE_TIER_TABLE,
+              teleparty: "Free tier; Premium $6.59/mo",
+              amazon: "Was included with Prime",
+              discord: "Free; Nitro for higher quality",
+            },
+          },
         ]}
       />
+
+      <h2 id="teleparty" className="scroll-mt-24">
+        Teleparty on Prime Video
+      </h2>
+      <p className="mb-6 leading-relaxed text-ani-muted">
+        Teleparty, which started as Netflix Party, hosts Amazon Prime Video parties on
+        its free version with synced playback and text chat. Voice and video chat need
+        Teleparty Premium: $6.59 a month, or $47.88 a year, according to its support
+        FAQ on 30 November 2026. Pick Teleparty if your group needs phones or a very
+        large party. Pick AniDachi if you want calls included and rooms that stay in
+        sync through ads. For Teleparty&apos;s tiers and privacy, read{" "}
+        <Link href="/guides/is-teleparty-free">is Teleparty free and safe</Link>.
+      </p>
 
       <h2 id="options" className="scroll-mt-24">
         Your options today
@@ -254,6 +310,12 @@ export default function PrimeVideoWatchPartyPage() {
         everyone&apos;s Prime Video player to the same moment. You can send a
         reaction, type in chat, or turn on your microphone and camera in the room.
       </p>
+      <p className="mb-4 leading-relaxed text-ani-muted">
+        It works on both primevideo.com and amazon.com, in every country Prime Video
+        is available, and keeps the room in sync through ads. Rentals, purchases,
+        Prime Video Channels and live events work too; for a rental, each person
+        rents the title on their own account.
+      </p>
       <p className="mb-6 leading-relaxed text-ani-muted">
         {PRICING_FREE20_SUMMARY} Friends join free. See how the{" "}
         <Link href="/">watch party app</Link> works on other services.
@@ -274,6 +336,39 @@ export default function PrimeVideoWatchPartyPage() {
         <Link href="/watch-crunchyroll-together">Crunchyroll watch party</Link>.
       </p>
 
+      <h2 id="what-to-watch" className="scroll-mt-24">
+        What to watch together on Prime Video in December
+      </h2>
+      <p className="mb-4 leading-relaxed text-ani-muted">
+        Picks for December 2026 from Amazon&apos;s own Prime Video announcements.
+        Availability differs by country, so have everyone check the title the day
+        before.
+      </p>
+      <SeoGuideOptions
+        options={[
+          {
+            title: "Holiday comedy",
+            body: "The Man With the Bag, a Prime Video Christmas movie, from 2 December (US).",
+            highlight: true,
+          },
+          {
+            title: "A series to finish together",
+            body: "Maxton Hall season 3, the final season, from 9 December in more than 240 countries and regions.",
+          },
+        ]}
+      />
+      <p className="mb-6 leading-relaxed text-ani-muted">
+        Picks from Amazon&apos;s{" "}
+        <a href="https://www.aboutamazon.com/news/entertainment/christmas-movies-amazon-prime-holidays-watch" target="_blank" rel="noopener noreferrer">
+          holiday movies list
+        </a>{" "}
+        (updated 24 November 2026) and its{" "}
+        <a href="https://www.aboutamazon.com/news/entertainment/maxton-hall-prime-video" target="_blank" rel="noopener noreferrer">
+          Maxton Hall announcement
+        </a>
+        , checked 30 November 2026.
+      </p>
+
       <HubCtaBand
         pagePath={PAGE_PATH}
         heading="Watch your next Prime Video title together"
@@ -292,7 +387,8 @@ export default function PrimeVideoWatchPartyPage() {
         <Link href="/guides/how-to-stream-prime-video-on-discord">
           how to stream Prime Video on Discord
         </Link>
-        .
+        , and the full setup for any service is in{" "}
+        <Link href="/discord-watch-party">Discord watch party</Link>.
       </p>
 
       <h2 id="more" className="scroll-mt-24">
@@ -306,12 +402,14 @@ export default function PrimeVideoWatchPartyPage() {
           },
           { href: "/guides/best-teleparty-alternatives-for-anime", label: "Best Teleparty alternatives" },
           { href: "/netflix-watch-party", label: "Netflix watch party" },
+          { href: "/disney-plus-watch-party", label: "Disney Plus watch party" },
+          { href: "/hbo-max-watch-party", label: "HBO Max watch party" },
           { href: "/virtual-movie-night", label: "Virtual movie night" },
           { href: "/guides/is-teleparty-free", label: "Is Teleparty free?" },
         ]}
       />
       <p className="mt-6 text-sm leading-relaxed text-ani-muted">
-        Sources, checked 11 November 2026:{" "}
+        Sources, checked 11 November 2026 (Teleparty re-checked 30 November 2026):{" "}
         {SOURCES.map((source, index) => (
           <span key={source.href}>
             {index > 0 ? ", " : null}

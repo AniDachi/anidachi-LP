@@ -18,12 +18,12 @@ export const homeFAQ = [
   {
     question: "What streaming services does AniDachi support?",
     answer:
-      `${homePlatformList("en")} in desktop Chrome. For Hulu, open the title on Disney+. AniDachi syncs each person’s own player and adds chat, reactions, voice and video. YouTube Shorts and embedded players are not supported.`,
+      `${homePlatformList("en")} in desktop Chrome. For Hulu, open the title on Disney+. AniDachi syncs each person’s own player, stays in sync through ads, and adds chat, reactions, voice and video. YouTube Shorts and embedded players are not supported.`,
   },
   {
     question: "How do I watch Crunchyroll with friends using AniDachi?",
     answer:
-      "Install AniDachi in desktop Chrome and open an episode on Crunchyroll. Open the AniDachi panel, click Create room and share the invite link. Friends need the extension and their own access to the episode.",
+      "To host an anime watch party, install AniDachi in desktop Chrome and open an episode on Crunchyroll. Open the AniDachi panel, click Create room and share the invite link. Friends need the extension and their own access to the episode.",
   },
   {
     question: "Do all my friends need an AniDachi subscription?",
@@ -37,12 +37,17 @@ export const homeFAQ = [
   {
     question: "What is a watch party app?",
     answer:
-      "A watch party app lets people in different places watch the same show or movie at the same time. Each person plays it on their own screen and account, the app keeps play, pause and seeking in sync, and you chat or talk while you watch. AniDachi works in desktop Chrome.",
+      "A watch party app is an app to watch movies together when you're apart. Each person plays the same show or movie on their own screen and account, the app keeps play, pause and seeking in sync, and you chat or talk while you watch. It's the easiest way to watch movies with friends online. AniDachi works in desktop Chrome.",
   },
   {
     question: "Can you watch together online on any streaming service?",
     answer:
       "Not on every service yet. Use one of the supported services listed above in desktop Chrome. Everyone uses their own account on the service, so nobody shares a login or a screen, and each person sees the video at full quality.",
+  },
+  {
+    question: "Do Netflix, Prime Video or Disney+ have their own watch party?",
+    answer:
+      "Not anymore. Netflix never had one. Prime Video removed Watch Party in 2024, and Disney+ ended GroupWatch in September 2023. Hulu no longer has a watch party (checked 25 Nov 2026). HBO Max offers SharePlay, but only on Apple devices with an ad-free plan. AniDachi works on all five in desktop Chrome.",
   },
   {
     question: "Is AniDachi a watch party website or an extension?",
@@ -62,12 +67,12 @@ export const homeFAQ = [
   {
     question: "Do all my friends need a Crunchyroll account?",
     answer:
-      "For Crunchyroll anime nights, each person needs their own Crunchyroll account to stream. For YouTube watchrooms, each person uses their own YouTube session. For Netflix, each person needs their own access to the same title. AniDachi handles the sync, watchrooms, and chat layer on top of the services that are available today.",
+      "Each person needs their own access to the title on the service you watch. For Crunchyroll anime nights that means their own Crunchyroll account; Fan, the cheapest plan, is enough. The same goes for Netflix, Prime Video, Disney+ and HBO Max, and for Hulu titles in Disney+. On YouTube, each person uses their own YouTube session. AniDachi adds the sync, the room and the chat on top.",
   },
   {
     question: "Does Crunchyroll have a built-in watch party feature?",
     answer:
-      "No. Crunchyroll does not offer a native watch-together feature. AniDachi fills this gap with a Chrome extension that syncs playback, detects anime automatically, and adds real-time chat on top of your existing Crunchyroll account.",
+      "No. Crunchyroll has no watch-together feature of its own. AniDachi's Chrome extension syncs playback on each person's Crunchyroll account and adds chat, reactions, and voice and video calls.",
   },
   {
     question: "How is AniDachi different from Teleparty?",

@@ -50,7 +50,7 @@ const howToSteps = [
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
   description:
-    "Prime Video goes black on Discord because it is DRM-protected. Why it happens, what people try, mobile limits, and how to watch together with Discord voice.",
+    "How to stream Prime Video on Discord, and how to stream Amazon Prime on Discord without a black screen: why it goes black and what works with Discord voice.",
   alternates: { canonical: PAGE_PATH },
   openGraph: {
     title: PAGE_TITLE,
@@ -102,9 +102,9 @@ const faq = [
 
 const tocHeadings: TocHeading[] = [
   { id: "answer", label: "Short answer", level: 2 },
-  { id: "why-black", label: "Why Prime Video goes black", level: 2 },
+  { id: "why-black", label: "Why Prime Video shows a black screen", level: 2 },
   { id: "what-people-try", label: "What people try", level: 2 },
-  { id: "watch-together", label: "Watch together instead", level: 2 },
+  { id: "watch-together", label: "Stream Amazon Prime on Discord", level: 2 },
   { id: "compare", label: "Screen share vs own accounts", level: 2 },
   { id: "mobile", label: "Prime Video on Discord mobile", level: 2 },
   { id: "anidachi", label: "AniDachi and Prime Video", level: 2 },
@@ -130,22 +130,23 @@ export default function HowToStreamPrimeVideoOnDiscordPage() {
         description="Why Prime Video shows a black screen on Discord, what people try, and how to watch together with Discord for voice."
         url={PAGE_PATH}
         datePublished="2026-11-11"
-        dateModified="2026-11-11"
+        dateModified="2026-11-30"
         faq={faq}
         headings={tocHeadings}
         articleImage={articleImage}
         ctaCopy="guide"
         aboveFoldCta
       >
-        <SeoGuideTitle>How to Stream Prime Video on Discord (and Fix the Black Screen)</SeoGuideTitle>
+        <SeoGuideTitle>How to Stream Prime Video on Discord</SeoGuideTitle>
         <h2 id="answer" className="scroll-mt-24">
           Short answer
         </h2>
         <SeoGuideAnswer>
           <p>
             <strong>
-              You usually can&apos;t. Prime Video is DRM-protected, so when you
-              share it with Discord Go Live, friends see a black screen and
+              How to stream Prime Video on Discord: you usually can&apos;t with a
+              picture. Prime Video is DRM-protected, so when you share it with
+              Discord Go Live, friends see a black screen and
               sometimes hear only the audio. The setup that works: stay in the
               Discord call for voice, and have each person play the same title
               on their own Amazon account, kept in sync by a watch-party
@@ -158,7 +159,7 @@ export default function HowToStreamPrimeVideoOnDiscordPage() {
         </SeoGuideAnswer>
 
         <h2 id="why-black" className="mt-10 scroll-mt-24 text-2xl font-bold text-ani-text">
-          Why Prime Video goes black on Discord
+          Why Prime Video shows a black screen on Discord
         </h2>
         <p className="mb-4 leading-relaxed text-ani-muted">
           Discord&apos;s Go Live and Screen Share record the pixels of an app
@@ -208,7 +209,7 @@ export default function HowToStreamPrimeVideoOnDiscordPage() {
         </SeoGuideNote>
 
         <h2 id="watch-together" className="mt-10 scroll-mt-24 text-2xl font-bold text-ani-text">
-          Watch together instead: voice in Discord, video on your own account
+          How to stream Amazon Prime on Discord the way that works
         </h2>
         <p className="mb-4 leading-relaxed text-ani-muted">
           Stop sending the video through Discord. Discord keeps doing what
@@ -301,7 +302,7 @@ export default function HowToStreamPrimeVideoOnDiscordPage() {
         </h2>
         <p className="mb-8 leading-relaxed text-ani-muted">
           Prime Video and Teleparty details checked 11 Nov 2026; Discord details
-          checked 20 Oct 2026:{" "}
+          checked 30 Nov 2026:{" "}
           {SOURCES.map((source, index) => (
             <span key={source.href}>
               {index > 0 ? ", " : null}

@@ -1,4 +1,3 @@
-import { PRICING_FREE20_SUMMARY } from "@/lib/pricing-copy";
 import { SUPPORTED_PLATFORMS } from "@/lib/product-facts";
 import type { Metadata } from "next";
 import { languageAlternates } from "@/lib/hreflang";
@@ -83,7 +82,7 @@ const faq = [
   {
     question: "Does Teleparty work with YouTube?",
     answer:
-      "Yes. Teleparty is free on YouTube with synced playback and text chat; its voice and video chat need Premium ($6.59 a month when we checked on November 23, 2026). AniDachi includes calls in every room.",
+      "Yes. Teleparty is free on YouTube with synced playback and text chat; its voice and video chat need Premium ($6.59 a month when we checked on November 30, 2026). AniDachi includes calls in every room.",
   },
   {
     question: "Does a YouTube watch party work on Shorts?",
@@ -114,6 +113,7 @@ const tocHeadings: TocHeading[] = [
   { id: "watch2gether-or-anidachi", label: "Watch2Gether or AniDachi?", level: 2 },
   { id: "compare-methods", label: "Compare methods", level: 2 },
   { id: "extension", label: "YouTube watch party extension", level: 2 },
+  { id: "teleparty", label: "Teleparty on YouTube", level: 2 },
   { id: "start-here", label: "Start here", level: 2 },
   { id: "anidachi-difference", label: "What makes AniDachi different", level: 2 },
   { id: "faq", label: "FAQ", level: 2 },
@@ -175,13 +175,14 @@ export default function WatchYoutubeTogetherPage() {
       <HubLandingLayout
         breadcrumbs={[
           { name: "Home", url: "/" },
+          { name: "Supported streaming services", url: "/watch-party-app" },
           { name: "YouTube Watch Party", url: PAGE_PATH },
         ]}
         title="Watch YouTube Together: YouTube Watch Party"
         description="The complete guide to YouTube watch parties: live sync, chat, and every alternative compared."
         url={PAGE_PATH}
         datePublished="2026-07-25"
-        dateModified="2026-11-24"
+        dateModified="2026-11-30"
         faq={faq}
         headings={tocHeadings}
         itemList={startHereItemList}
@@ -190,7 +191,6 @@ export default function WatchYoutubeTogetherPage() {
         heroLead="Everyone watches on their own YouTube tab and account. AniDachi keeps play, pause and seeking in sync, with chat and calls on top."
         heroCtaLabel="Start a YouTube Watch Party"
         heroWorksOn={SUPPORTED_PLATFORMS.map((platform) => platform.name)}
-        heroFinePrint={`${PRICING_FREE20_SUMMARY} Friends join free.`}
         answer={
           <>
             <strong>
@@ -393,6 +393,20 @@ export default function WatchYoutubeTogetherPage() {
           heading="Start your YouTube watch party"
           body="Install AniDachi, open a video and send the invite. 30 free minutes a day, and friends join free."
         />
+
+        <h2 id="teleparty" className="scroll-mt-24">
+          Teleparty on YouTube
+        </h2>
+        <p className="mb-6 leading-relaxed text-ani-muted">
+          Teleparty, which started as Netflix Party, hosts YouTube parties on its
+          free version with synced playback and text chat. Voice and video chat need
+          Teleparty Premium: $6.59 a month, or $47.88 a year, according to its support
+          FAQ on 30 November 2026. Its phone apps list Netflix, Disney+, Hulu and HBO
+          Max, so a YouTube party with Teleparty runs on a computer, as AniDachi does.
+          Pick AniDachi if you want calls included in the room; for Teleparty&apos;s
+          tiers and privacy, read{" "}
+          <Link href="/guides/is-teleparty-free">is Teleparty free and safe</Link>.
+        </p>
 
         <h2 id="start-here" className="scroll-mt-24">
           Start Here

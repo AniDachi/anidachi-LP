@@ -29,7 +29,7 @@ export function HomeClient({
 			className={`${styles.page} min-h-screen bg-ani-canvas`}
 		>
 			<Hero locale={locale} />
-			<ChromeExtensionDemo title={de ? "So sieht es aus" : undefined} />
+			<ChromeExtensionDemo title={de ? "So sieht es aus" : "Watch movies and shows together online"} />
 			<HowItWorks locale={locale} />
 			<UpcomingPlatforms locale={locale} />
 			<CompareTable locale={locale} />

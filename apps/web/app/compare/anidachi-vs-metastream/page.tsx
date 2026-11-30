@@ -64,7 +64,7 @@ export default function MetastreamAlternativesPage() {
       answer={
         <p>
           <strong>
-            For a shared queue of web videos like Metastream&apos;s, use
+            For a Metastream alternative with a shared queue of web videos, use
             Watch2Gether or SyncUp, both free with no account. For free video chat
             on any device, use Kosmi. For synced playback on everyone&apos;s own streaming account with calls on the player, use AniDachi.
           </strong>{" "}
