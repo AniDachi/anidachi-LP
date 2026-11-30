@@ -13,6 +13,7 @@ import {
   toPublicExtensionArtifact,
 } from "@/lib/extension-artifact";
 import { extensionInstallFaq } from "@/lib/extension-install-faq";
+import { installRoomHowToSteps, roomLauncherPreview } from "@/lib/install-room-guide";
 import { extensionUsingSteps } from "@/lib/extension-using-guide";
 import { INSTALL_HUB_PATH } from "@/lib/install-cta";
 import { cookies } from "next/headers";
@@ -26,10 +27,11 @@ import { type ExtensionWelcome } from "@/lib/extension-welcome";
 
 export const dynamic = "force-dynamic";
 
+const description = "Install AniDachi in Chrome to host a watch party or join a friend’s room. Learn how to invite friends and watch in sync.";
+
 const metadata: Metadata = {
   title: { absolute: "Install AniDachi — Chrome Extension for Watch Parties" },
-  description:
-    "Install the official AniDachi Chrome extension from the Chrome Web Store for Crunchyroll, YouTube, and Netflix watchrooms.",
+  description,
   alternates: languageAlternates({ en: INSTALL_HUB_PATH, de: "/de/erweiterung" }, "en"),
   openGraph: {
     images: [
@@ -42,8 +44,7 @@ const metadata: Metadata = {
     ],
 
     title: "Install AniDachi on Chrome",
-    description:
-      "Install the official AniDachi Chrome extension from the Chrome Web Store for Crunchyroll, YouTube, and Netflix watchrooms.",
+    description,
     url: INSTALL_HUB_PATH,
   },
   twitter: {
@@ -51,8 +52,7 @@ const metadata: Metadata = {
 
     card: "summary_large_image",
     title: "Install AniDachi on Chrome",
-    description:
-      "Install the official AniDachi Chrome extension from the Chrome Web Store for Crunchyroll, YouTube, and Netflix watchrooms.",
+    description,
   },
 };
 
@@ -66,8 +66,8 @@ const howToSteps = [
     text: "Open the puzzle-piece menu in Chrome’s toolbar. Find AniDachi and click the pin.",
   },
   {
-    name: "Open a video & sign in",
-    text: "Open a supported video page, click the AniDachi capsule in the player, and sign in.",
+    name: "Sign in to AniDachi",
+    text: "Open AniDachi in Chrome and sign in.",
   },
 ];
 
@@ -118,14 +118,22 @@ export default async function ExtensionInstallPage({
       <FAQPageJsonLd questions={extensionInstallFaq} />
       <HowToJsonLd
         name="How to install the AniDachi Chrome extension"
-        description="Install the official AniDachi Chrome extension from the Chrome Web Store, then open a Crunchyroll, YouTube, or Netflix watch page."
+        description="Install the official AniDachi Chrome extension from the Chrome Web Store and sign in."
         steps={howToSteps}
       />
+      {roomLauncherPreview ? (
+        <HowToJsonLd
+          name="How to Watch Together"
+          description="Create a room, invite a friend and watch together."
+          steps={installRoomHowToSteps("en")}
+        />
+      ) : (
       <HowToJsonLd
         name="How to Watch Together"
-        description="Host a live Crunchyroll, YouTube, or Netflix room on Free (20 host minutes per UTC day for up to 4 people), Plus, or Pro. Friends join for free. Use the overlay for invites, calls, reactions, and room settings."
+        description="Host a live Crunchyroll, YouTube, or Netflix room on Free (30 host minutes per UTC day for up to 4 people), Plus, or Pro. Friends join for free. Use the overlay for invites, calls, reactions, and room settings."
         steps={extensionUsingSteps.map(({ name, text }) => ({ name, text }))}
       />
+      )}
       <main id="main-content" className="min-h-screen bg-ani-canvas">
         <nav
           aria-label="Breadcrumb"

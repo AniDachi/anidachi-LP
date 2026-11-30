@@ -110,8 +110,7 @@ export default function NetflixPartyForYoutubePage() {
           Party brand) syncing a YouTube video — or a purpose-built YouTube
           watchroom like AniDachi.
         </strong>{" "}
-        AniDachi hosts full YouTube and Crunchyroll
-        watchrooms. Start at{" "}
+        AniDachi syncs full YouTube watch pages and other supported streaming players. Start at{" "}
         <Link href="/extension" className="text-brand-orange hover:underline">
           the AniDachi install page
         </Link>

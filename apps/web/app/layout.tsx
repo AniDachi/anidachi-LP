@@ -44,14 +44,14 @@ export const metadata: Metadata = {
     template: "%s | AniDachi",
   },
   description:
-    `Watch movies, shows and anime together online. AniDachi is a watch party extension for Netflix, Crunchyroll and YouTube in ${EXTENSION_BROWSER_LABEL}. Friends join free.`,
+    `Watch movies, shows and anime together online. AniDachi is a watch party extension with synced playback and voice chat in ${EXTENSION_BROWSER_LABEL}. Friends join free.`,
   metadataBase: new URL(getSeoSiteOrigin()),
   // No root canonical: a page without its own `alternates.canonical` must not inherit the homepage URL.
   openGraph: {
     title:
       "Watch Party App: Watch Movies, Shows & Anime Together Online",
     description:
-      `Watch movies, shows and anime together online. A watch party extension for Netflix, Crunchyroll and YouTube in ${EXTENSION_BROWSER_LABEL}.`,
+      `Watch movies, shows and anime together online. A watch party extension with synced playback and voice chat in ${EXTENSION_BROWSER_LABEL}.`,
     type: "website",
     siteName: "AniDachi",
     images: [

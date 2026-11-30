@@ -187,3 +187,28 @@
 @media (prefers-reduced-motion: reduce) {
   .pricing-plans__period button, .pricing-plans__button svg { transition: none; }
 }
+
+.pricing-plans__sale {
+  display: inline-block;
+  position: relative;
+  box-sizing: border-box;
+  padding: 9px 30px;
+  border-radius: 4px;
+  background: var(--pricing-accent);
+  color: #211408;
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: .085em;
+  mask: radial-gradient(circle at left center, transparent 5px, #000 5.6px) left / 51% 100% no-repeat,
+        radial-gradient(circle at right center, transparent 5px, #000 5.6px) right / 51% 100% no-repeat;
+}
+.pricing-plans__sale::after {
+  content: "";
+  position: absolute;
+  inset: 3px 13px 3px auto;
+  width: 1px;
+  background: repeating-linear-gradient(to bottom, #72431c 0 2px, transparent 2px 5px);
+}
+.pricing-plans__sale-price { display: inline-flex; align-items: baseline; justify-content: center; gap: 10px; }
+.pricing-plans__sale-price del { color: var(--ani-muted); font-size: clamp(16px, 1.6vw, 22px); font-weight: 450; text-decoration-thickness: 1px; }

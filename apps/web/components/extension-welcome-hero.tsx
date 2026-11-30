@@ -1,5 +1,7 @@
 "use client";
 
+import { roomLauncherPreview } from "@/lib/install-room-guide";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -364,13 +366,14 @@ export function ExtensionWelcomeHero({
 									</InstallLink>
 								</Button>
 								<p>
-									Install the extension, then open a video. Already installed?
-									Choose a platform below.
+									Install AniDachi, then sign in.
 								</p>
 							</>
 						)}
 					</div>
-					{mobile === false && present !== null ? (
+					{mobile === false && present !== null && roomLauncherPreview ? (
+            <a href="#start-room" className={styles.guideLink}>How to start a room <span aria-hidden="true">↓</span></a>
+          ) : mobile === false && present !== null ? (
 						<>
 							<h2 className={styles.welcomePrompt}>Where are we watching?</h2>
 							<div className={styles.welcomePlatforms}>

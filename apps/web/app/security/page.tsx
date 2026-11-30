@@ -34,7 +34,7 @@ export default function SecurityPage() {
             </h2>
             <p>
               AniDachi separates your streaming logins from our account system.
-              You keep your own Crunchyroll, YouTube, or Netflix session in Chrome. We do
+              You keep your own streaming account session in Chrome. We do
               not ask for those platform passwords.
             </p>
           </section>
@@ -77,8 +77,8 @@ export default function SecurityPage() {
             <p className="mt-4">
               The extension overlays watchroom controls on supported pages and
               detects playback so friends can stay in sync. Store builds use
-              narrow host permissions for YouTube, Crunchyroll, Netflix, AniDachi web,
-              and our Worker hosts — not blanket access to every site.
+              site-specific permissions for our <a href="/watch-party-app" className="underline">supported streaming services</a>,
+              the AniDachi website and our Worker hosts.
             </p>
             <p className="mt-4">
               The extension reads title, episode and playback information on

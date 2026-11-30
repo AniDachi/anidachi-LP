@@ -1,3 +1,6 @@
+import { ROOMS_PILOT } from "./popup-room-launch";
+import { PopupRoomHistory } from "./popup-room-history";
+import { PopupRooms } from "./popup-rooms";
 import { PopupNavigation } from "./popup-navigation";
 import { PopupRetainedPanel, usePopupNavigation } from "./use-popup-navigation";
 import { forgetPopupView } from "./popup-view-state";
@@ -48,6 +51,7 @@ import {
 import { WEB_HTTP_BASE } from "./constants";
 import { logDebug } from "./debug-log";
 import { PanelAccountTitle } from "./panel-account-title";
+import { ProfilePlansLink } from "./profile-plans-link";
 import { useHostingAccess } from "./use-hosting-access";
 import {
   buildPopupInboxModel,
@@ -95,6 +99,8 @@ import {
 } from "./social-snapshot-cache";
 
 export { PopupNavigation, type PopupTab } from "./popup-navigation";
+
+const fullscreenRoomWelcome = import.meta.env.WXT_EXTENSION_CHANNEL === "staging";
 
 type SocialPanelData = SocialSnapshot;
 
@@ -875,6 +881,11 @@ export function PopupApp() {
   return (
     <main className="popup-shell" ref={shellRef} data-starting={authChecking}>
       <style>{popupStyles}</style>
+      {fullscreenRoomWelcome && (
+        <PopupWelcome active fullscreen onDismiss={() => requestAnimationFrame(() => {
+          shellRef.current?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus();
+        })} />
+      )}
       <header className="popup-topbar">
         <div className="popup-profile">
           <button
@@ -901,7 +912,10 @@ export function PopupApp() {
           </button>
           <span className="popup-profile-copy">
             {accountUser ? (
-              <PanelAccountTitle displayName={accountUser.displayName} plan={currentPlan} />
+              <>
+                <PanelAccountTitle displayName={accountUser.displayName} plan={currentPlan} />
+                {currentPlan === "free" && <ProfilePlansLink />}
+              </>
             ) : (
               <>
                 <span className="popup-profile-state-title">
@@ -939,8 +953,10 @@ export function PopupApp() {
         inboxUnseenCount={accountUser?.id && inboxState.ownerUserId === accountUser.id ? popupInboxBadgeCount(inboxModel) : 0} />
 
       <PopupRetainedPanel key={`${accountUser?.id}:resources`} active={activeTab === "resources"} tab="resources">
-        <PopupWelcome active={activeTab === "resources" && !settingsOpen && !authChecking}
-          onDismiss={() => shellRef.current?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus()} />
+        {!fullscreenRoomWelcome && (
+          <PopupWelcome active={activeTab === "resources" && !settingsOpen && !authChecking}
+            onDismiss={() => shellRef.current?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus()} />
+        )}
         <div className="popup-watch-content">
         <PopupWatchHistoryPanel
           key={accountUser?.id ?? "signed-out"}
@@ -949,6 +965,9 @@ export function PopupApp() {
         />
         </div>
       </PopupRetainedPanel>
+      {ROOMS_PILOT && activeTab === "rooms" && <div data-popup-tab="rooms"><PopupRooms key={accountUser?.id ?? "signed-out"} owner={accountUser?.id ?? null} onSignIn={() => void syncPopupData({interactive:true})} />
+        {authSession.status === "ready" && <PopupRoomHistory key={extensionAuthSessionKey(authSession.tokens)} tokens={authSession.tokens} />}
+      </div>}
       <PopupRetainedPanel key={`${accountUser?.id}:friends`} active={activeTab === "friends"} tab="friends">
         <PopupPeoplePanel
           actionNotice={peopleActionNotice}

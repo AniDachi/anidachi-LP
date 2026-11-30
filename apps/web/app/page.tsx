@@ -16,14 +16,17 @@ export const metadata: Metadata = {
 export const revalidate = 300;
 
 export default function Home() {
+	const previewBlackFriday =
+		process.env.VERCEL_ENV === "preview" &&
+		process.env.VERCEL_GIT_COMMIT_REF === "staging";
 	return (
 		<>
-			<HomeClient />
+			<HomeClient previewBlackFriday={previewBlackFriday} />
 			<SoftwareApplicationJsonLd />
 			<FAQPageJsonLd questions={homeFAQ} />
 			<HowToJsonLd
 				name="How to Watch Together with AniDachi"
-				description="Install AniDachi, sign in, and create or join a room to watch YouTube, Crunchyroll, or Netflix together."
+				description="Install AniDachi, sign in, and create or join a room to watch a movie, show or video together."
 				steps={howToSteps}
 			/>
 		</>

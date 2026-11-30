@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
 	SeoGuideAnswer,
@@ -9,7 +10,7 @@ import {
 import { SeoPageLayout, type TocHeading } from "@/components/seo-page-layout";
 import { EXTENSION_BROWSER_LABEL } from "@/lib/extension-store";
 import { PLATFORM_GLYPHS, PLATFORM_LOGOS } from "@/lib/platforms";
-import { PLANNED_PLATFORMS, SUPPORTED_PLATFORMS } from "@/lib/product-facts";
+import { PLANNED_PLATFORMS, SUPPORTED_PLATFORM_LIST, SUPPORTED_PLATFORMS, platformGuidePath } from "@/lib/product-facts";
 import {
 	PRICING_FREE20_SUMMARY,
 	PRICING_FRIENDS_NEED_SUBSCRIPTION_ANSWER,
@@ -26,16 +27,8 @@ const PAGE_PATH = "/watch-party-app";
 const PAGE_TITLE = "Streaming Services That Work with AniDachi";
 const articleImage = `${getSeoSiteOrigin()}/opengraph-image.png`;
 
-const supportedNames = SUPPORTED_PLATFORMS.map((p) => p.name);
-const upcomingNames = [...PLANNED_PLATFORMS];
-
-function listNames(names: string[]): string {
-	if (names.length <= 1) return names.join("");
-	return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
-}
-
-// Built from lib/product-facts.ts so a platform launch updates the snippet too.
-const PAGE_DESCRIPTION = `AniDachi works on ${listNames(supportedNames)} in ${EXTENSION_BROWSER_LABEL}. ${listNames(upcomingNames)} are coming soon. See what works on each.`;
+const PAGE_DESCRIPTION = `Watch together on ${SUPPORTED_PLATFORM_LIST} in ${EXTENSION_BROWSER_LABEL}. See where to open each title.`;
+const plannedList = PLANNED_PLATFORMS.join(", ");
 
 export const metadata: Metadata = {
 	title: { absolute: PAGE_TITLE },
@@ -58,12 +51,12 @@ export const metadata: Metadata = {
 const faq = [
 	{
 		question: "Which streaming services does AniDachi work with?",
-		answer: `${listNames(supportedNames)}, in ${EXTENSION_BROWSER_LABEL}. ${listNames(upcomingNames)} are coming soon.`,
+		answer: `AniDachi supports ${SUPPORTED_PLATFORM_LIST} in ${EXTENSION_BROWSER_LABEL}. Support for ${plannedList} is planned.`,
 	},
 	{
 		question: "Does AniDachi work with Prime Video?",
 		answer:
-			"Not yet. Prime Video is the next platform on the list. The Prime Video watch party page covers what works today and will be updated when support arrives.",
+			"Yes. Each viewer opens the same movie or episode in the Prime Video web player. AniDachi syncs playback and adds room chat and calls.",
 	},
 	{
 		question: "Does AniDachi work on a phone or a TV?",
@@ -82,7 +75,7 @@ const faq = [
 const tocHeadings: TocHeading[] = [
 	{ id: "answer", label: "Short answer", level: 2 },
 	{ id: "supported", label: "Supported today", level: 2 },
-	{ id: "coming-soon", label: "Coming soon", level: 2 },
+	{ id: "coming-soon", label: "Planned support", level: 2 },
 	{ id: "every-platform", label: "The same on every platform", level: 2 },
 	{ id: "occasions", label: "Pick by occasion", level: 2 },
 	{ id: "faq", label: "FAQ", level: 2 },
@@ -99,7 +92,7 @@ export default function WatchPartyAppPage() {
 			description={PAGE_DESCRIPTION}
 			url={PAGE_PATH}
 			datePublished="2026-05-08"
-			dateModified="2026-11-19"
+			dateModified="2026-11-29"
 			faq={faq}
 			headings={tocHeadings}
 			articleImage={articleImage}
@@ -107,8 +100,8 @@ export default function WatchPartyAppPage() {
 			aboveFoldStyle="hero"
 			conversionTemplate="pillar"
 			itemList={SUPPORTED_PLATFORMS.map((p, i) => ({
-				name: p.hubLabel,
-				url: p.hubPath,
+				name: p.displayName ?? p.name,
+				url: platformGuidePath(p),
 				position: i + 1,
 			}))}
 		>
@@ -118,10 +111,10 @@ export default function WatchPartyAppPage() {
 			</h2>
 			<SeoGuideAnswer>
 				<p>
-					AniDachi works on {listNames(supportedNames)} today, in{" "}
+					AniDachi works on {SUPPORTED_PLATFORM_LIST} in{" "}
 					{EXTENSION_BROWSER_LABEL}. Everyone watches on their own player with
 					their own access, and AniDachi keeps play, pause and seeking in sync.{" "}
-					{listNames(upcomingNames)} are coming soon. New to it? Start with the{" "}
+					New to it? Start with the{" "}
 					<Link href="/">watch party app</Link>.
 				</p>
 			</SeoGuideAnswer>
@@ -132,66 +125,38 @@ export default function WatchPartyAppPage() {
 			<ul className="not-prose mb-8 grid gap-3 sm:grid-cols-3">
 				{SUPPORTED_PLATFORMS.map((platform) => {
 					const glyph = PLATFORM_GLYPHS[platform.name];
+					const logo = PLATFORM_LOGOS[platform.name];
 					return (
-					<li key={platform.name}>
-						<Link
-							href={platform.hubPath}
-							className="flex h-full flex-col gap-3 rounded-[20px] border border-ani-line bg-ani-panel p-5 transition-colors hover:border-ani-control-border-hover"
-						>
+						<li key={platform.id} id={platform.id} className="flex scroll-mt-24 flex-col gap-3 rounded-[20px] border border-ani-line bg-ani-panel p-5">
 							<span className="flex items-center gap-3">
 								{glyph ? (
-									<svg
-										viewBox={glyph.viewBox}
-										className="h-6 w-6 shrink-0"
-										aria-hidden="true"
-										style={{ color: glyph.color }}
-									>
-										{glyph.paths.map((d) => (
-											<path key={d} d={d} fill="currentColor" />
-										))}
+									<svg viewBox={glyph.viewBox} className="h-6 w-6 shrink-0" aria-hidden="true" fill={glyph.color}>
+										{glyph.paths.map((d) => <path key={d} d={d} />)}
 										{glyph.playTriangle ? <path d={glyph.playTriangle} fill="#fff" /> : null}
 									</svg>
+								) : logo ? (
+									<Image src={`/platforms/${logo.file}`} alt="" width={logo.width} height={logo.height}
+										className="h-6 w-auto shrink-0 object-contain brightness-0 invert" />
 								) : null}
-								<span className="text-base font-semibold text-ani-text">{platform.name}</span>
+								<span className="text-base font-semibold text-ani-text">{platform.displayName ?? platform.name}</span>
 							</span>
 							<span className="text-sm leading-relaxed text-ani-muted">{platform.scope}</span>
-							<span className="mt-auto text-sm font-medium text-ani-text">
-								{platform.hubLabel} <span aria-hidden="true">→</span>
-							</span>
-						</Link>
-					</li>
+							{platform.hubPath && (
+								<Link href={platform.hubPath} className="mt-auto text-sm font-medium text-ani-text hover:underline">
+									{platform.hubLabel} <span aria-hidden="true">→</span>
+								</Link>
+							)}
+						</li>
 					);
 				})}
 			</ul>
 
 			<h2 id="coming-soon" className="mt-10 scroll-mt-24 text-2xl font-bold text-ani-text">
-				Coming soon
+				Planned support
 			</h2>
-			<p className="mb-4 leading-relaxed text-ani-muted">
-				These platforms are planned. Each one is listed as supported only once
-				the Chrome Web Store version of AniDachi works with it.
+			<p className="mb-8 leading-relaxed text-ani-muted">
+				We plan to add {plannedList}.
 			</p>
-			<ul className="not-prose mb-8 flex flex-wrap gap-2">
-				{PLANNED_PLATFORMS.map((name) => {
-					const href = PLATFORM_LOGOS[name]?.href;
-					return (
-					<li key={name}>
-						{href ? (
-							<Link
-								href={href}
-								className="inline-flex rounded-full border border-ani-control-border px-4 py-2 text-sm text-ani-text transition-colors hover:border-ani-control-border-hover"
-							>
-								{name} watch party (coming soon)
-							</Link>
-						) : (
-							<span className="inline-flex rounded-full border border-ani-line px-4 py-2 text-sm text-ani-muted">
-								{name}
-							</span>
-						)}
-					</li>
-					);
-				})}
-			</ul>
 
 			<h2 id="every-platform" className="mt-10 scroll-mt-24 text-2xl font-bold text-ani-text">
 				The same on every platform
@@ -279,8 +244,7 @@ export default function WatchPartyAppPage() {
 
 			<SeoGuideRelated
 				links={[
-					...SUPPORTED_PLATFORMS.map((p) => ({ href: p.hubPath, label: p.hubLabel })),
-					{ href: "/prime-video-watch-party", label: "Prime Video watch party" },
+					...SUPPORTED_PLATFORMS.flatMap(p => p.hubPath ? [{ href: p.hubPath, label: p.hubLabel ?? p.name }] : []),
 					{ href: "/guides/chrome-watch-party", label: "Chrome watch party" },
 					{ href: "/guides/best-teleparty-alternatives-for-anime", label: "Best Teleparty alternatives" },
 					{ href: "/compare/anidachi-vs-kosmi", label: "Kosmi alternatives" },

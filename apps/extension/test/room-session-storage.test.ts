@@ -8,6 +8,7 @@ import {
   handleRoomSessionStorageRuntimeMessage,
   handleRoomSessionStorageMessage,
   loadRoomSessionForTab,
+  parseRoomSessionRecord,
   prepareRoomSessionForTab,
   roomSessionIdentityMatches,
   ROOM_SESSION_INSTALL_ID_STORAGE_KEY as INSTALL_ID_STORAGE_KEY,
@@ -123,6 +124,22 @@ function expectRecord(response: RoomSessionResponse): RoomSessionRecord {
 }
 
 describe("background-owned room session storage", () => {
+  it("retains the YouTube choice across reload and ignores writes from a different membership", async () => {
+    const deps = backgroundDependencies();
+    const tab = sender(17);
+    const send = (value: MessageWithoutType<RoomSessionMessage>) => handleRoomSessionStorageMessage(message(value), tab, deps);
+    const persist = () => send({ command: "persist", ownerUserId: "guest", roomId: "room" });
+    const record = expectRecord(await persist());
+    const legacy = { ...record, youtubeFollowing: "youtube|abcdefghijk" };
+    expect(parseRoomSessionRecord(legacy)?.followingFingerprint).toBe(legacy.youtubeFollowing);
+    expect(parseRoomSessionRecord({ ...legacy, followingFingerprint: null })?.followingFingerprint).toBeNull();
+    expectRecord(await send({ command: "set-room-following", record, fingerprint: null }));
+    const loaded = expectRecord(await persist());
+    expect(loaded.followingFingerprint).toBe(null);
+    await send({ command: "set-room-following", record: { ...loaded, participantSessionId: "retired" }, fingerprint: "youtube|abcdefghijk" });
+    expect(expectRecord(await send({ command: "load", currentUserId: "guest" })).followingFingerprint).toBe(null);
+  });
+
   it("matches the exact room, account, and participant session identity", () => {
     const record: RoomSessionRecord = {
       version: 1,

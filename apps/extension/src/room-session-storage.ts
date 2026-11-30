@@ -1,5 +1,6 @@
 import {
   MAX_PARTICIPANT_ID_CHARS,
+  MAX_VIDEO_FINGERPRINT_CHARS,
   MAX_ROOM_ID_CHARS,
   MAX_SESSION_ID_CHARS,
 } from "@anidachi/protocol";
@@ -33,6 +34,7 @@ const LEGACY_ROOM_SESSION_OWNER_STORAGE_KEY = "anidachi:room-owner-id";
 const LEGACY_PARTICIPANT_SESSION_STORAGE_KEY = "anidachi:participant-session-id";
 
 export interface RoomSessionRecord {
+  followingFingerprint?: string | null;
   version: typeof ROOM_SESSION_RECORD_VERSION;
   revision: number;
   roomId: string;
@@ -154,6 +156,12 @@ export type RoomSessionStorageMessage =
       record: RoomSessionRecord;
       rememberPreference?: boolean;
     }
+  | {
+      type: typeof ROOM_SESSION_STORAGE_MESSAGE_TYPE;
+      command: "set-room-following";
+      record: RoomSessionRecord;
+      fingerprint: string | null;
+    }
   | { type: typeof ROOM_SESSION_STORAGE_MESSAGE_TYPE; command: "clear" };
 
 export type RoomSessionStorageResponse =
@@ -228,6 +236,8 @@ export function isRoomSessionStorageMessage(value: unknown): value is RoomSessio
     case "clear-if-match":
     case "clear-departure-if-match":
       return parseRoomSessionRecord(value.record) !== null;
+    case "set-room-following":
+      return isRoomFollowing(value.fingerprint) && parseRoomSessionRecord(value.record) !== null;
     case "set-voice-mode":
       return isVoiceMode(value.mode) &&
         parseRoomSessionRecord(value.record) !== null &&
@@ -379,6 +389,16 @@ export async function handleRoomSessionStorageMessage(
               message.record,
             ),
           };
+        case "set-room-following": {
+          const key = roomSessionStorageKey(resolvedTabId);
+          const current = parseRoomSessionRecord((await sessionStorage.get(key))[key]);
+          if (!current || !roomSessionIdentityMatches(current, message.record)) return { ok: true, record: null };
+          if (current.followingFingerprint === message.fingerprint) return { ok: true, record: current };
+          // This preference is independent of revision-fenced camera/voice operations.
+          const record = { ...current, followingFingerprint: message.fingerprint };
+          await sessionStorage.set({ [key]: record });
+          return { ok: true, record };
+        }
         case "set-voice-mode": {
           const record = await setRoomSessionVoiceModeForTab(
             sessionStorage,
@@ -498,6 +518,29 @@ export async function loadRoomSessionForExactDeparture(
       tabId,
       requested,
     );
+  });
+}
+
+/** Serialize a player's exit with tab recovery. Retain the record if durable
+ * cleanup cannot be claimed, and release the tab before any network attempt. */
+export async function retireRoomSessionForPlayerExit<T>(
+  tabId: number,
+  expected: RoomSessionIdentity,
+  claim: (record: RoomSessionRecord) => Promise<T | null>,
+  dependencies: RoomSessionBackgroundDependencies = {},
+): Promise<T | null> {
+  assertTabId(tabId);
+  return enqueueRoomSessionOperation(tabId, async () => {
+    const session = dependencies.sessionStorage ?? chrome.storage.session;
+    const local = dependencies.localStorage ?? chrome.storage.local;
+    const record = await loadRoomSessionForExactDepartureNow(session, tabId, expected);
+    if (!record || !roomSessionIdentityMatches(record, expected)) return null;
+    const operation = await claim(record);
+    if (operation === null) return null;
+    // A newer admission can already be prepared alongside this confirmed room.
+    await removeDurableRoomSession(local, tabId);
+    await session.remove(roomSessionStorageKey(tabId));
+    return operation;
   });
 }
 
@@ -696,6 +739,12 @@ async function loadRoomSessionWithDurableFallback(
   if (!durable) return null;
   await sessionStorage.set({ [key]: durable });
   return durable;
+}
+
+export function listDurableRoomSessions(): Promise<Record<string, RoomSessionRecord>> {
+  return enqueueDurableRoomSessionOperation(() =>
+    readDurableRoomSessionState(chrome.storage.local as StorageAreaLike),
+  );
 }
 
 function loadDurableRoomSession(
@@ -931,6 +980,18 @@ export async function clearRoomSessionDepartureIfMatch(
   );
 }
 
+export async function setRoomFollowing(record: RoomSessionRecord, fingerprint: string | null): Promise<boolean> {
+  const response = await sendRoomSessionMessage({
+    type: ROOM_SESSION_STORAGE_MESSAGE_TYPE, command: "set-room-following", record, fingerprint,
+  });
+  return response.record?.followingFingerprint === fingerprint && roomSessionIdentityMatches(response.record, record);
+}
+
+function isRoomFollowing(value: unknown): value is string | null {
+  return value === null || (typeof value === "string" && value.length <= MAX_VIDEO_FINGERPRINT_CHARS &&
+    /^(?:youtube\|[A-Za-z0-9_-]{6,}|(?:netflix\|watch|crunchyroll\|watch|primevideo\|detail|hbomax\|video\/watch|disneyplus\|play)\/[A-Za-z0-9_-]+)$/.test(value));
+}
+
 export async function updateRoomSessionVoiceMode(
   record: RoomSessionRecord,
   mode: VoiceMode,
@@ -1053,7 +1114,7 @@ export async function migrateLegacyRoomSession(
 export async function rememberRoomSessionRecoveryHint(
   roomId: string,
   currentUserId: string,
-  dependencies: RoomSessionClientDependencies = {},
+  dependencies: RoomSessionClientDependencies & { canWrite?: () => boolean } = {},
 ): Promise<boolean> {
   if (
     !isBoundedString(roomId, MAX_ROOM_ID_CHARS) ||
@@ -1076,6 +1137,7 @@ export async function rememberRoomSessionRecoveryHint(
     if (!isBoundedString(accountScope, MAX_SESSION_ID_CHARS)) {
       return false;
     }
+    if (dependencies.canWrite && !dependencies.canWrite()) return false;
     pageStorage.setItem(
       ROOM_SESSION_RECOVERY_HINT_STORAGE_KEY,
       JSON.stringify({
@@ -1158,6 +1220,7 @@ async function persistRecord(
       sameRoom
         ? existing.participantSessionId
         : createParticipantSessionId(randomUUID),
+    ...(sameRoom && existing.followingFingerprint !== undefined ? { followingFingerprint: existing.followingFingerprint } : {}),
     cameraEnabled: preferredMedia.cameraEnabled,
     voiceMode: preferredMedia.voiceMode,
   };
@@ -1262,6 +1325,8 @@ async function confirmRoomSessionForTabNow(
     roomId,
     ownerUserId: parsedPrepared.ownerUserId,
     participantSessionId: parsedPrepared.participantSessionId,
+    ...(sameRoom && confirmed.participantSessionId === parsedPrepared.participantSessionId && confirmed.followingFingerprint !== undefined
+      ? { followingFingerprint: confirmed.followingFingerprint } : {}),
     cameraEnabled: preferredMedia.cameraEnabled,
     voiceMode: preferredMedia.voiceMode,
   };
@@ -1569,7 +1634,7 @@ async function setRoomSessionCameraEnabledForTab(
   return next;
 }
 
-function parseRoomSessionRecord(value: unknown): RoomSessionRecord | null {
+export function parseRoomSessionRecord(value: unknown): RoomSessionRecord | null {
   const revision =
     isObject(value) && value.revision === undefined
       ? 0
@@ -1590,12 +1655,14 @@ function parseRoomSessionRecord(value: unknown): RoomSessionRecord | null {
     return null;
   }
 
+  const following = value.followingFingerprint === undefined ? value.youtubeFollowing : value.followingFingerprint;
   return {
     version: ROOM_SESSION_RECORD_VERSION,
     revision,
     roomId: value.roomId,
     ownerUserId: value.ownerUserId,
     participantSessionId: value.participantSessionId,
+    ...(isRoomFollowing(following) ? { followingFingerprint: following } : {}),
     cameraEnabled: value.cameraEnabled === true,
     voiceMode: isVoiceMode(value.voiceMode) ? value.voiceMode : "push-to-talk",
   };

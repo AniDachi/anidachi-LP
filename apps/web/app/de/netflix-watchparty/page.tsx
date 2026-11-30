@@ -6,6 +6,7 @@ import { HowToJsonLd } from "@/components/json-ld";
 import { ResponsiveCompareTable } from "@/components/responsive-compare-table";
 import { SeoGuideBulletList, SeoGuideNote, SeoGuideRelated } from "@/components/seo-guide-blocks";
 import type { TocHeading } from "@/components/table-of-contents";
+import { homePlatforms } from "@/lib/home-platforms";
 import { languageAlternates } from "@/lib/hreflang";
 import { DE_INSTALL_HUB_PATH } from "@/lib/install-cta";
 import {
@@ -24,6 +25,7 @@ const PAGE_TITLE = "Netflix Party & Watchparty: zusammen schauen";
 const PAGE_DESCRIPTION =
   "Netflix Party heißt heute Teleparty, und Netflix selbst hat keine Watchparty. Mit AniDachi schaut ihr Netflix synchron zusammen, jeder im eigenen Konto.";
 const CTA_LABEL = "Netflix Watchparty starten";
+const otherPlatforms = homePlatforms.filter(name => name !== "Netflix");
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -152,7 +154,7 @@ export default function GermanNetflixWatchPartyPage() {
         h1="Netflix Party & Watchparty: Netflix zusammen schauen"
         heroLead="Netflix hat keinen Watchparty-Knopf. AniDachi bringt ihn mit."
         heroCtaLabel={CTA_LABEL}
-        heroWorksOn={["Netflix", "YouTube", "Crunchyroll"]}
+        heroWorksOn={["Netflix", ...otherPlatforms]}
         heroFinePrint={DE_HERO_FINE_PRINT}
         answer={
           <>
@@ -311,7 +313,7 @@ locale="de"
           rows={[
             {
               feature: "Netflix-Party veranstalten",
-              values: { anidachi: "20 Minuten am Tag mit Free, ohne Limit mit Plus oder Pro", teleparty: "Kostenlose Stufe" },
+              values: { anidachi: "30 Minuten am Tag mit Free, ohne Limit mit Plus oder Pro", teleparty: "Kostenlose Stufe" },
             },
             {
               feature: "Sprach- und Videochat",
@@ -330,13 +332,13 @@ locale="de"
             },
             {
               feature: "Andere Dienste",
-              values: { anidachi: "YouTube, Crunchyroll", teleparty: "Disney+, Prime Video, HBO Max und mehr" },
+              values: { anidachi: new Intl.ListFormat("de").format(otherPlatforms), teleparty: "Disney+, Prime Video, HBO Max und mehr" },
             },
           ]}
         />
         <p className="mb-6 leading-relaxed text-ani-muted">
-          Teleparty passt besser, wenn eure Gruppe Handys, einen anderen Browser als Chrome, eine
-          sehr große Party oder Dienste wie Disney+ braucht. AniDachi passt besser, wenn ihr euch
+          Teleparty passt besser, wenn ihr am Handy, in einem anderen Browser als Chrome oder in
+          einer sehr großen Gruppe schauen wollt. AniDachi passt besser, wenn ihr euch
           beim Schauen sehen und hören wollt, ohne dass alle für Sprachchat bezahlen, und wenn ihr
           auch YouTube oder Anime auf Crunchyroll schaut. Ihr nutzt bisher Watch2Gether? Dann lies{" "}
           <Link href="/de/watch2gether-alternative">Watch2Gether Alternative für Netflix</Link>.
@@ -347,7 +349,7 @@ locale="de"
           href={DE_INSTALL_HUB_PATH}
           ctaLabel={CTA_LABEL}
           heading="Starte deine Netflix Watchparty"
-          body="AniDachi installieren, Film oder Folge öffnen, Link schicken. 20 Minuten am Tag kostenlos, Freunde treten kostenlos bei."
+          body="AniDachi installieren, Film oder Folge öffnen, Link schicken. 30 Minuten am Tag kostenlos, Freunde treten kostenlos bei."
         />
 
         <h2 id="more" className="scroll-mt-24">
@@ -355,7 +357,7 @@ locale="de"
         </h2>
         <SeoGuideRelated
           links={[
-            { href: "/de", label: "Watchparty: Netflix, YouTube und Crunchyroll" },
+            { href: "/de", label: "Watchparty mit AniDachi" },
             { href: "/de/netflix-auf-discord-streamen", label: "Netflix auf Discord streamen" },
             { href: "/de/youtube-watchparty", label: "YouTube Watchparty" },
             { href: "/de/crunchyroll-watchparty", label: "Crunchyroll Watchparty" },

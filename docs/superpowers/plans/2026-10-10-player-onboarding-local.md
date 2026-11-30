@@ -406,3 +406,17 @@ The owner asked to iterate locally without rebuilding the installed extension
 on each design change: this checkpoint refreshes only the component preview on
 port 3017. Staging artifact build/validation and loaded-extension acceptance are
 deferred until the separately requested packaging step.
+
+## First room created from the staging extension popup
+
+Opening a supported player as host of a room created through the popup starts
+the practice tour at **Invite a friend**. A room created in the catalog waits
+for its player. This route has its own one-time installation claim and requires
+the same tab, room and signed-in host that completed creation. Invitations,
+reopening an existing room and manual capsule creation do not arm it. The
+practice controls leave shared playback, invitations and live media alone.
+
+The **Back to video** practice step illustrates the floating room capsule on
+supported staging catalogs. A guest can use it to return to the host's current
+video. Both the solo and popup-host tours teach this after the invitation
+step. The original solo tour still starts at the launcher and pauses solo video.

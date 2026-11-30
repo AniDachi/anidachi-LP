@@ -1,7 +1,14 @@
+import { handleHboMaxSavedMetadata } from "../src/source-adapters/hbomax/history-metadata";
+import { ROOMS_PILOT } from "../src/popup-room-launch";
+import { registerPopupRoomLaunch } from "../src/popup-room-launch-background";
+import { registerPrimeRoomTransport } from "../src/prime-room-background";
+import { installPrimeMediaBackground } from "../src/prime-media-background";
+import { registerPrimeLaunchBridge } from "../src/prime-launch-background";
 import { storage } from "wxt/utils/storage";
 import { createFree20AbuseClient } from "../src/free20-abuse-client";
 import { createInstallationSigners, TRIAL_INSTALLATION_STORAGE_KEY } from "../src/trial-installation";
 import { WEB_HTTP_BASE } from "../src/constants";
+import { discardUnrelatedDisneyLaunch, handleDisneyPlusCatalogHandoff, forgetDisneyPlusCatalogTab, isDisneyPlusProfileBoundary } from "../src/source-adapters/disneyplus/catalog-handoff";
 import { registerUninstallUrl, UNINSTALL_URL_REFRESH_ALARM } from "../src/uninstall-url";
 import { registerTrialInstallationBridge } from "../src/trial-installation-bridge";
 import { registerWebsitePresence } from "../src/website-presence";
@@ -10,6 +17,7 @@ import "../src/zod-csp";
 import {
   createIntroductionClaim,
   PLAYER_INTRODUCTION_MESSAGE,
+  POPUP_HOST_INTRODUCTION_MESSAGE,
 } from "../src/player-onboarding-storage";
 import { handleHostingAccessMessage, isHostingAccessMessage } from "../src/hosting-access-client";
 import { handleAccountHostingStatusMessage, isAccountHostingStatusMessage } from "../src/account-hosting-status-client";
@@ -33,6 +41,8 @@ import {
   normalizeExtensionAuthTokens,
 } from "../src/auth-tokens";
 import { handleDiagnosticMessage, isDiagnosticMessage } from "../src/diagnostic-log";
+import { observeDisneyPortraits } from "../src/disney-portrait-sync";
+import { DISNEY_PORTRAIT_MESSAGE } from "../src/disney-portrait-cards";
 import {
   handlePrivilegedOverlayIntentMessage,
   isPrivilegedOverlayIntentMessage,
@@ -55,6 +65,7 @@ import {
 import {
   handleRoomDepartureRuntimeMessage,
   handleRoomTabDeparture,
+  recoverClosedRoomTabs,
   isRoomDepartureRuntimeMessage,
   roomDepartureRuntimeResponse,
   type RoomTabDepartureDependencies,
@@ -83,16 +94,19 @@ import {
 import {
   clearRoomSessionForDepartureIfMatch,
   handleRoomSessionStorageRuntimeMessage,
+  type RoomSessionRecord,
 } from "../src/room-session-storage";
 import { handleSocialHttpMessage, isSocialHttpMessage } from "../src/social-client";
 import {
   flushWatchHistoryInBackground,
   cancelWatchHistoryCatalogForTab,
+  forgetWatchHistoryTab,
   handleWatchHistoryAuthSessionChange,
   handleWatchHistoryHttpMessage,
   isWatchHistoryMessage,
   reconcileWatchHistoryThenDrain,
 } from "../src/watch-history-client";
+import { handlePlayerRoomDeparture, isPlayerRoomDeparture } from "../src/player-room-departure";
 
 export interface PrivilegedRoomRuntimeDependencies {
   admissionDepartureTimeoutMs?: number;
@@ -114,9 +128,26 @@ export interface RemovedRoomTabDependencies {
   removePrivilegedAuthority?: (tabId: number) => Promise<void>;
 }
 
-export async function handleRemovedRoomTab(
+const closingTabs = new Map<number, Promise<void>>();
+
+export function handleRemovedRoomTab(
   tabId: number,
   dependencies: RemovedRoomTabDependencies = {},
+  expected?: RoomSessionRecord,
+): Promise<void> {
+  // A removal can wake this worker and race startup recovery for the same tab.
+  const pending = closingTabs.get(tabId);
+  if (pending) return pending;
+  const closing = cleanupRemovedRoomTab(tabId, dependencies, expected)
+    .finally(() => closingTabs.delete(tabId));
+  closingTabs.set(tabId, closing);
+  return closing;
+}
+
+async function cleanupRemovedRoomTab(
+  tabId: number,
+  dependencies: RemovedRoomTabDependencies = {},
+  expected?: RoomSessionRecord,
 ): Promise<void> {
   const persistedAdmissionIntent = (
     dependencies.cancelRoomAdmission ?? cancelRoomAdmissionForTab
@@ -135,7 +166,7 @@ export async function handleRemovedRoomTab(
           settlePersistedDeparture:
             dependencies.departureDependencies?.settlePersistedDeparture ??
             departPersistedRoomSession,
-        }))
+        }, expected))
     )(tabId);
   } finally {
     await (
@@ -150,6 +181,7 @@ export function dispatchPrivilegedRoomRuntimeMessage(
   sender: { tab?: { id?: number } },
   dependencies: PrivilegedRoomRuntimeDependencies = {},
 ): Promise<unknown> | null {
+  if (isPlayerRoomDeparture(message)) return handlePlayerRoomDeparture(message, sender);
   if (isRoomAdmissionHandoffMessage(message)) {
     return handleRoomAdmissionHandoffMessage(
       message,
@@ -277,18 +309,30 @@ async function waitForAdmissionCompletion(
 }
 
 export default defineBackground(() => {
+  if (ROOMS_PILOT) registerPopupRoomLaunch();
   void registerUninstallUrl();
   const installation = createInstallationSigners({
     get: () => storage.getItem(TRIAL_INSTALLATION_STORAGE_KEY),
     set: value => storage.setItem(TRIAL_INSTALLATION_STORAGE_KEY, value),
   });
   registerTrialInstallationBridge(installation.trial);
+  registerPrimeLaunchBridge();
+  registerPrimeRoomTransport();
+  installPrimeMediaBackground();
   const free20 = createFree20AbuseClient({ baseUrl: WEB_HTTP_BASE, getSession: getStoredAuthTokens, refresh: refreshExtensionSession, sign: installation.free20 });
   const hostingDependencies = { getSession: getStoredAuthTokens, refresh: refreshExtensionSession, request: free20.request };
   registerWebsitePresence();
   registerOnboardingCheckoutBridge();
-  const claimIntroduction = createIntroductionClaim(chrome.storage.local);
+  const claimIntroduction = createIntroductionClaim(chrome.storage.local, chrome.storage.session);
   chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    if (message?.type === "ANIDACHI_HBOMAX_SAVED_METADATA") {
+      void handleHboMaxSavedMetadata(sender).then(sendResponse, () => sendResponse(null));
+      return true;
+    }
+    if (message?.type === "ANIDACHI_DISNEYPLUS_CATALOG_HANDOFF") {
+      void handleDisneyPlusCatalogHandoff(message, sender).then(sendResponse, () => sendResponse(null));
+      return true;
+    }
     if (message?.type === PLAYER_INTRODUCTION_MESSAGE) {
       // Every release channel shares the same installation-local claim.
       if (
@@ -298,6 +342,19 @@ export default defineBackground(() => {
         sendResponse({ allowed: false });
       } else {
         void claimIntroduction().then(allowed => sendResponse({ allowed }));
+      }
+      return true;
+    }
+    if (message?.type === POPUP_HOST_INTRODUCTION_MESSAGE) {
+      const tabId = sender.tab?.id;
+      if (sender.id !== chrome.runtime.id || tabId === undefined ||
+        (message.action !== "remember" && message.action !== "claim") ||
+        typeof message.roomId !== "string" || !message.roomId ||
+        typeof message.owner !== "string" || !message.owner) {
+        sendResponse({ allowed: false });
+      } else {
+        void claimIntroduction({ action: message.action, tabId, roomId: message.roomId, owner: message.owner })
+          .then(allowed => sendResponse({ allowed }));
       }
       return true;
     }
@@ -318,6 +375,10 @@ export default defineBackground(() => {
       return true;
     }
 
+    if (message?.type === DISNEY_PORTRAIT_MESSAGE) {
+      void observeDisneyPortraits(message.cards, sender, message.selected === true).then(() => sendResponse(null), () => sendResponse(null));
+      return true;
+    }
     if (isAuthMessage(message)) {
       void handleAuthMessage(message).then(sendResponse);
       return true;
@@ -442,6 +503,9 @@ export default defineBackground(() => {
     )
       .catch(() => undefined);
   };
+  void recoverClosedRoomTabs({
+    depart: (tabId, expected) => handleRemovedRoomTab(tabId, {}, expected),
+  }).catch(() => undefined);
   chrome.runtime.onStartup?.addListener(() => {
     void registerUninstallUrl({ force: true });
     reconcileStoredWebsiteSession(true);
@@ -455,10 +519,16 @@ export default defineBackground(() => {
   void drainRoomDepartureRetries().catch(() => undefined);
 
   chrome.tabs.onRemoved.addListener((tabId) => {
-    cancelWatchHistoryCatalogForTab(tabId);
+    void forgetDisneyPlusCatalogTab(tabId).catch(() => undefined);
+    forgetWatchHistoryTab(tabId);
     void handleRemovedRoomTab(tabId).catch(() => undefined);
   });
   chrome.tabs.onUpdated?.addListener((tabId, changeInfo) => {
+    if (changeInfo.url && isDisneyPlusProfileBoundary(changeInfo.url)) {
+      void forgetDisneyPlusCatalogTab(tabId).catch(() => undefined);
+    } else if (changeInfo.url) {
+      void discardUnrelatedDisneyLaunch(tabId, changeInfo.url);
+    }
     if (changeInfo.status === "loading") cancelWatchHistoryCatalogForTab(tabId);
   });
 });

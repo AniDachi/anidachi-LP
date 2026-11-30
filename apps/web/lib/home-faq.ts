@@ -1,3 +1,4 @@
+import { homePlatformList } from "@/lib/home-platforms";
 import { getPlanPolicy } from "@anidachi/protocol";
 import {
   PRICING_FREE20_METERING_NOTE,
@@ -17,7 +18,7 @@ export const homeFAQ = [
   {
     question: "What streaming services does AniDachi support?",
     answer:
-      "Crunchyroll, YouTube and Netflix in desktop Chrome. AniDachi syncs each person’s own player and adds chat, reactions, voice and video. YouTube Shorts, embeds and homepage feeds are not supported.",
+      `${homePlatformList("en")} in desktop Chrome. For Hulu, open the title on Disney+. AniDachi syncs each person’s own player and adds chat, reactions, voice and video. YouTube Shorts and embedded players are not supported.`,
   },
   {
     question: "How do I watch Crunchyroll with friends using AniDachi?",
@@ -36,12 +37,12 @@ export const homeFAQ = [
   {
     question: "What is a watch party app?",
     answer:
-      "A watch party app lets people in different places watch the same show or movie at the same time. Each person plays it on their own screen and account, the app keeps play, pause and seeking in sync, and you chat or talk while you watch. AniDachi is a watch party app for Crunchyroll, Netflix and YouTube in desktop Chrome.",
+      "A watch party app lets people in different places watch the same show or movie at the same time. Each person plays it on their own screen and account, the app keeps play, pause and seeking in sync, and you chat or talk while you watch. AniDachi works in desktop Chrome.",
   },
   {
     question: "Can you watch together online on any streaming service?",
     answer:
-      "Not on every service yet. AniDachi works on Crunchyroll, Netflix and YouTube today, in desktop Chrome. Everyone uses their own account on the service, so nobody shares a login or a screen, and each person sees the video at full quality.",
+      "Not on every service yet. Use one of the supported services listed above in desktop Chrome. Everyone uses their own account on the service, so nobody shares a login or a screen, and each person sees the video at full quality.",
   },
   {
     question: "Is AniDachi a watch party website or an extension?",
@@ -71,7 +72,7 @@ export const homeFAQ = [
   {
     question: "How is AniDachi different from Teleparty?",
     answer:
-      "Teleparty is free on Netflix, YouTube and most services with text chat; Crunchyroll and voice or video chat need Teleparty Premium. AniDachi includes chat, reactions, voice and video in every room on Crunchyroll, YouTube and Netflix, and Plus and Pro also save your personal watch progress.",
+      "Teleparty is free on Netflix, YouTube and most services with text chat; Crunchyroll and voice or video chat need Teleparty Premium. AniDachi includes chat, reactions, voice and video in every room, and Plus and Pro also save your personal watch progress.",
   },
   {
     question: "Does AniDachi work on mobile?",

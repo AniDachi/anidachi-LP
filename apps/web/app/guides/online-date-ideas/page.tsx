@@ -139,7 +139,7 @@ export default function OnlineDateIdeasPage() {
             },
             {
               title: "One episode",
-              body: "Same title and same audio. Each person uses their own Crunchyroll, YouTube, or Netflix account. AniDachi keeps the moment together.",
+              body: "Same title and same audio. Each person uses their own account on the same streaming service. AniDachi keeps the moment together.",
             },
             {
               title: "A ten-minute tour",

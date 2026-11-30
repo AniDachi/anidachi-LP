@@ -22,7 +22,7 @@ export const ASYNC_COMING_SOON =
 
 /** Public Free20 offer; the deployed legacy runtime policy remains separate. */
 export const PRICING_FREE20_SUMMARY =
-  "Free includes 20 minutes a day for rooms of up to 4 people, including you. Plus and Pro have no daily time limit.";
+  "Free includes 30 minutes a day for rooms of up to 4 people, including you. Plus and Pro have no daily time limit.";
 
 export const PRICING_FREE20_METERING_NOTE =
   "Your minutes count while you and at least one guest are in your room, even when the video is paused. Waiting alone uses no time. You share one allowance across your rooms and devices. It resets at 00:00 UTC every day; unused minutes don’t carry over. Joining someone else’s room doesn’t use your minutes.";
@@ -34,7 +34,7 @@ export const PRICING_FREE20_MEDIA_NOTE =
   "All four people in a Free room can use a camera and microphone. The host manages access, and each person chooses when to turn their devices on.";
 
 export const PRICING_HOST_MODEL =
-  `${PRICING_FREE20_SUMMARY} Friends join on Free accounts, and the host's plan sets the room limits. ${PRICING_HISTORY_NOTE} Crunchyroll, YouTube, and Netflix are supported.`;
+  `${PRICING_FREE20_SUMMARY} Friends join on Free accounts, and the host's plan sets the room limits. ${PRICING_HISTORY_NOTE} All plans work across our supported streaming services.`;
 
 export const PRICING_CANCELLATION_NOTE =
   "Cancel renewal from Account → Subscription. Access continues until your current access period ends.";
@@ -46,20 +46,20 @@ export const PRICING_FRIENDS_NEED_SUBSCRIPTION_ANSWER =
   "No. Friends can join your room for free. Your plan sets the room size. Everyone needs the extension and their own access to the video. Saving personal watch progress requires each viewer’s own Plus or Pro plan.";
 
 export const PRICING_PLUS_VS_PRO_ANSWER =
-  `Plus supports one host and up to ${plusPolicy.maxParticipants - 1} friends, with ${plusPolicy.maxCameras} cameras and ${plusPolicy.maxMicrophones} microphones. Pro supports one host and up to ${proPolicy.maxParticipants - 1} friends, with ${proPolicy.maxCameras} cameras, ${proPolicy.maxMicrophones} microphones and priority support. Friends join for free. Both plans include hosting without a daily time limit and personal watch history on Crunchyroll, YouTube, and Netflix. Monthly and yearly billing are available.`;
+  `Plus supports one host and up to ${plusPolicy.maxParticipants - 1} friends, with ${plusPolicy.maxCameras} cameras and ${plusPolicy.maxMicrophones} microphones. Pro supports one host and up to ${proPolicy.maxParticipants - 1} friends, with ${proPolicy.maxCameras} cameras, ${proPolicy.maxMicrophones} microphones and priority support. Friends join for free. Both plans include hosting without a daily time limit and personal watch history across supported services. Monthly and yearly billing are available.`;
 
 export function pricingWatchPageFaqAnswer(animeTitle: string): string {
   return `${PRICING_FREE20_SUMMARY} Friends join for free. Each person still needs their own Crunchyroll access to ${animeTitle}; AniDachi adds sync and chat to each person's stream.`;
 }
 
 export const PRICING_COMPARE_OVERVIEW =
-  `${PRICING_FREE20_SUMMARY} Friends join for free. ${PRICING_HISTORY_NOTE} All three plans support Crunchyroll, YouTube, and Netflix. Plus and Pro offer monthly and yearly billing. ${ASYNC_COMING_SOON}.`;
+  `${PRICING_FREE20_SUMMARY} Friends join for free. ${PRICING_HISTORY_NOTE} You can watch on the same supported services with any plan. Plus and Pro offer monthly and yearly billing. ${ASYNC_COMING_SOON}.`;
 
 export const PRICING_ASYNC_HOST_SNIPPET =
   `${ASYNC_COMING_SOON}. ${PRICING_FREE20_SUMMARY} Invite friends for free. Each viewer needs their own Plus or Pro access to record personal watch progress.`;
 
 export const PRICING_TELEPARTY_COMPARE_FAQ =
-  `Teleparty's free version covers services such as Netflix and YouTube; its support FAQ (checked 20 Oct 2026) says Crunchyroll parties and voice or video chat need Teleparty Premium. With AniDachi, ${PRICING_FREE20_SUMMARY} Friends join for free. All three plans support Crunchyroll, YouTube, and Netflix. Personal history recording requires each viewer's own Plus or Pro access. ${ASYNC_COMING_SOON}.`;
+  `Teleparty's free version covers services such as Netflix and YouTube; its support FAQ (checked 20 Oct 2026) says Crunchyroll parties and voice or video chat need Teleparty Premium. With AniDachi, ${PRICING_FREE20_SUMMARY} Friends join for free. You can watch on the same supported services with any plan. Personal history recording requires each viewer's own Plus or Pro access. ${ASYNC_COMING_SOON}.`;
 
 export const PRICING_RAVE_COMPARE_FAQ =
   `Rave offers a free tier with basic sync and chat. AniDachi friends join for free. ${PRICING_FREE20_SUMMARY} Plus and Pro include hosting and personal history recording, with monthly and yearly billing. ${ASYNC_COMING_SOON}.`;
@@ -78,7 +78,7 @@ export const PRICING_DISCORD_COMPARE_YOUTUBE_FAQ =
   `Discord Go Live shares the host's video. AniDachi syncs each person's own full youtube.com/watch player, so everyone uses their own access to the video. ${PRICING_FREE20_SUMMARY} Friends join for free. You can keep Discord open for voice.`;
 
 export const PRICING_TELEPARTY_COMPARE_YOUTUBE_FAQ =
-  `Teleparty has a free tier for basic live YouTube sync, plus a premium tier. With AniDachi, ${PRICING_FREE20_SUMMARY} Friends join for free. AniDachi supports live rooms on full YouTube watch pages and Crunchyroll, with personal history recording for each viewer with Plus or Pro. ${ASYNC_COMING_SOON}.`;
+  `Teleparty has a free tier for basic live YouTube sync, plus a premium tier. With AniDachi, ${PRICING_FREE20_SUMMARY} Friends join for free. AniDachi supports live rooms on full YouTube watch pages, with personal history recording for each viewer with Plus or Pro. ${ASYNC_COMING_SOON}.`;
 
 export const PRICING_RAVE_COMPARE_YOUTUBE_FAQ =
   `Rave offers a free tier with basic sync and chat. AniDachi friends join YouTube rooms for free. ${PRICING_FREE20_SUMMARY} Plus and Pro include hosting and personal history recording on full watch pages. Monthly and yearly billing are available. ${ASYNC_COMING_SOON}.`;
@@ -93,9 +93,9 @@ export const PRICING_YT_PRICING_SNIPPET =
 export const PRICING_CR_PRICING_SNIPPET =
   PRICING_YT_PRICING_SNIPPET;
 
-export const PRICING_FREE_TIER_TABLE = "Free: 20 minutes a day, up to 4 people; Plus / Pro: no daily time limit";
+export const PRICING_FREE_TIER_TABLE = "Free: 30 minutes a day, up to 4 people; Plus / Pro: no daily time limit";
 export const PRICING_HOST_PRICING_TABLE = PRICING_FREE_TIER_TABLE;
-export const PRICING_PRICE_TABLE = `Free: 20 minutes a day for up to 4 people; Plus ${PRICING_PLUS_SHORT} or Pro ${PRICING_PRO_SHORT}. Yearly options available`;
+export const PRICING_PRICE_TABLE = `Free: 30 minutes a day for up to 4 people; Plus ${PRICING_PLUS_SHORT} or Pro ${PRICING_PRO_SHORT}. Yearly options available`;
 /** Compare-table Pricing cell — Free + Plus + Pro. */
 export const PRICING_PLUS_PRICE_LINE = PRICING_PRICE_TABLE;
 export const PRICING_AMAZON_SUBSCRIPTION_ROW = PRICING_PRICE_TABLE;

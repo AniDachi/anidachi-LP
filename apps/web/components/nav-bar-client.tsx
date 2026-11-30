@@ -61,7 +61,7 @@ const watchHubLinks: readonly NavMenuLink[] = [
   { href: "/watch-crunchyroll-together", label: "Crunchyroll Watch Party", description: "Crunchyroll platform" },
   { href: "/watch-youtube-together", label: "YouTube Watch Party", description: "YouTube platform" },
   { href: "/netflix-watch-party", label: "Netflix Watch Party", description: "Netflix platform" },
-  { href: "/prime-video-watch-party", label: "Prime Video Watch Party", description: "Coming soon" },
+  { href: "/prime-video-watch-party", label: "Prime Video Watch Party", description: "Prime Video platform" },
   { href: "/discord-watch-party", label: "Discord Watch Party", description: "Voice on Discord, video in sync" },
 ];
 

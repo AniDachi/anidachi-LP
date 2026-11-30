@@ -35,6 +35,11 @@ function sequence(value: unknown, max = 10000): number | null {
 		? value
 		: null;
 }
+function episodeAvailability(episode: RecordValue, episodeId: string, playingId: string): boolean | null {
+	if (typeof episode.autoplayable === "boolean") return episode.autoplayable;
+	// The bridge has already matched the ready, non-ad player to this episode.
+	return episode.autoplayable === undefined && episodeId === playingId ? true : null;
+}
 function artwork(video: RecordValue): string | null {
 	const candidates = [video.boxart, video.artwork, video.storyart]
 		.flatMap((a) => (Array.isArray(a) ? a.slice(0, 30) : []))
@@ -106,6 +111,7 @@ export function readNetflixMetadata(
 		video.seasons.length > 100
 	)
 		return null;
+	let checkedSuccessor = false;
 	let found: NetflixMetadata | null = null,
 		count = 0;
 	const episodeIds = new Set<string>(),
@@ -133,10 +139,20 @@ export function readNetflixMetadata(
 			)
 				return null;
 			episodeIds.add(episodeId);
+			// The next catalog entry is a local autoplay candidate, never a navigation command.
+			if (found && !checkedSuccessor) {
+				checkedSuccessor = true;
+				const seasonNumber = sequence(season.seq, 1000);
+				const number = sequence(episode?.seq);
+				if (found.identity.kind === "episode" && episode?.autoplayable !== false && (
+					(seasonId === found.identity.providerSeasonIdentifier && found.episodeNumber !== null && number === found.episodeNumber + 1) ||
+					(found.seasonNumber !== null && seasonNumber === found.seasonNumber + 1 && number === 1)
+				)) found.nextEpisodeId = episodeId;
+			}
 			if (episodeId !== movieId) continue;
 			if (
 				!episode ||
-				episode.autoplayable !== true ||
+				episodeAvailability(episode, episodeId, movieId) !== true ||
 				typeof episode.runtime !== "number" ||
 				!Number.isFinite(episode.runtime) ||
 				episode.runtime <= 0 ||
@@ -152,6 +168,8 @@ export function readNetflixMetadata(
 					providerEpisodeIdentifier: episodeId,
 				},
 				episodeTitle: label(episode.title)!,
+				...(typeof episode.creditsOffset === "number" && episode.creditsOffset > 0 &&
+					episode.creditsOffset <= Math.min(episode.runtime, 604800) && { creditsStart: episode.creditsOffset }),
 				seasonTitle: label(season.title),
 				seasonNumber: sequence(season.seq, 1000),
 				episodeNumber: sequence(episode.seq),
@@ -164,6 +182,7 @@ export function readNetflixCatalog(
 	raw: unknown,
 	movieId: string,
 	context: WatchCatalogLocaleContext | null,
+	selector?: ReadonlyMap<string, ReadonlySet<string>>,
 ): WatchCatalogSnapshotInput | null {
 	const metadata = readNetflixMetadata(raw, movieId, context);
 	if (!metadata || metadata.identity.kind !== "episode" || !context)
@@ -189,8 +208,10 @@ export function readNetflixCatalog(
 				(rawEpisode, episodeOrder) => {
 					const episode = record(rawEpisode)!;
 					const eid = netflixId(episode.id)!;
+					const available = episodeAvailability(episode, eid, movieId) ??
+						(episode.autoplayable === undefined ? selector?.get(sid)?.has(eid) ?? null : null);
 					if (
-						typeof episode.autoplayable !== "boolean" ||
+						available === null ||
 						!label(episode.title) ||
 						typeof episode.runtime !== "number" ||
 						!Number.isFinite(episode.runtime) ||
@@ -207,7 +228,7 @@ export function readNetflixCatalog(
 							episodeNumber: sequence(episode.seq),
 							order: episodeOrder,
 							releasedAt: null,
-							available: episode.autoplayable,
+							available,
 							watchVariants: [
 								{
 									providerContentId: eid,

@@ -1,3 +1,4 @@
+import { SUPPORTED_PLATFORMS } from "@/lib/product-facts";
 import { PRICING_FREE20_SUMMARY } from "@/lib/pricing-copy";
 import type { Metadata } from "next";
 import { languageAlternates } from "@/lib/hreflang";
@@ -221,8 +222,8 @@ export default function NetflixWatchPartyPage() {
         h1="Netflix Watch Party"
         heroLead="Netflix has no watch party button. AniDachi adds one."
         heroCtaLabel="Start a Netflix Watch Party"
-        heroWorksOn={["Netflix", "Crunchyroll", "YouTube"]}
-        heroFinePrint="20 free minutes a day. Friends join free."
+        heroWorksOn={SUPPORTED_PLATFORMS.map((platform) => platform.name)}
+        heroFinePrint={`${PRICING_FREE20_SUMMARY} Friends join free.`}
         answer={
           <>
             <strong>
@@ -482,7 +483,7 @@ export default function NetflixWatchPartyPage() {
             {
               feature: "Other services",
               values: {
-                anidachi: "Crunchyroll, YouTube",
+                anidachi: "Crunchyroll, YouTube, Prime Video, Disney+, HBO Max and Hulu via Disney+",
                 teleparty: "Disney+, Hulu, HBO Max, Prime Video and more",
                 netflix: "No feature",
                 discord: "Any app, but protected video often shows black",
@@ -491,16 +492,13 @@ export default function NetflixWatchPartyPage() {
           ]}
         />
         <p className="mb-6 leading-relaxed text-ani-muted">
-          Pick Teleparty if your group needs phones, a browser other than Chrome, a
-          very large party, or services like Disney+ and Hulu. AniDachi doesn&apos;t
-          support Prime Video yet; what works there today is in{" "}
+          Pick Teleparty if your group needs phones, a browser other than Chrome, a very large party, or a service such as Paramount+. AniDachi also works
+          on Prime Video. See{" "}
           <Link href="/prime-video-watch-party" className="text-brand-orange hover:underline">
             Prime Video watch party
           </Link>
           . Pick AniDachi if you
-          want to see and hear each other while you watch without everyone paying for
-          voice, and if your group also watches anime on Crunchyroll or videos on
-          YouTube. Full breakdown:{" "}
+          want voice and video calls included in the watchroom. Full breakdown:{" "}
           <Link href="/guides/best-teleparty-alternatives-for-anime" className="text-brand-orange hover:underline">
             Best Teleparty alternatives
           </Link>
@@ -553,7 +551,7 @@ export default function NetflixWatchPartyPage() {
           pagePath={PAGE_PATH}
           ctaLabel="Start a Netflix Watch Party"
           heading="Start your Netflix watch party"
-          body="Install AniDachi, open a movie or episode and send the invite. 20 free minutes a day, and friends join free."
+          body="Install AniDachi, open a movie or episode and send the invite. 30 free minutes a day, and friends join free."
         />
 
         <h2 id="plan" className="scroll-mt-24">

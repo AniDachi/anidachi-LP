@@ -13,11 +13,6 @@ import {
 import { SeoPageLayout, type TocHeading } from "@/components/seo-page-layout";
 import { getSeoSiteOrigin } from "@/lib/site-url";
 
-/**
- * Prime Video on Discord (ANI-52 step 1, owner-approved 2026-11-11). Prime Video is NOT a supported
- * AniDachi platform yet: the steps below work without AniDachi. On launch day, add the AniDachi
- * route to the steps and the comparison table.
- */
 const PAGE_PATH = "/guides/how-to-stream-prime-video-on-discord";
 const articleImage = `${getSeoSiteOrigin()}/opengraph-image.png`;
 
@@ -48,7 +43,7 @@ const howToSteps = [
   },
   {
     name: "Sync the players",
-    text: "Use a browser extension that lists Prime Video support, such as Teleparty, so play, pause and seek stay together. Without one, count down in the call and press play at the same moment.",
+    text: "In desktop Chrome, create an AniDachi room on the Prime Video player and share the invite in Discord. Teleparty also supports Prime Video. Without one, count down in the call and press play at the same moment.",
   },
 ];
 
@@ -101,7 +96,7 @@ const faq = [
   {
     question: "Does AniDachi work for Prime Video on Discord?",
     answer:
-      "Not yet. AniDachi's Prime Video support is coming in an update. Today it syncs Crunchyroll, Netflix and YouTube in desktop Chrome, with its own voice and video calls, so groups can use it alongside Discord for those.",
+      "Yes. Each person opens the same Prime Video title in desktop Chrome on their own account. Create an AniDachi room and share the invite in Discord. You can stay on Discord for voice or use the room’s own calls.",
   },
 ];
 
@@ -255,7 +250,7 @@ export default function HowToStreamPrimeVideoOnDiscordPage() {
               feature: "Staying in sync",
               values: {
                 share: "Viewers watch an encoded copy behind the streamer",
-                own: "With a sync extension; a countdown drifts after pauses",
+                own: "AniDachi or Teleparty syncs play, pause and seek. A manual countdown can drift after pauses.",
               },
             },
             {
@@ -291,9 +286,8 @@ export default function HowToStreamPrimeVideoOnDiscordPage() {
           AniDachi and Prime Video
         </h2>
         <p className="mb-8 leading-relaxed text-ani-muted">
-          AniDachi&apos;s Prime Video support is coming in an update. Today it
-          syncs Crunchyroll, Netflix and YouTube in desktop Chrome, with its own
-          voice and video calls, so a Discord call is optional for those. If
+          AniDachi syncs Prime Video playback in desktop Chrome. Share the room invite
+          in Discord and keep talking there, or use AniDachi&apos;s voice and video calls. If
           your group watches anime on Discord, start with{" "}
           <Link href="/guides/can-you-screen-share-crunchyroll-on-discord">
             Crunchyroll on Discord

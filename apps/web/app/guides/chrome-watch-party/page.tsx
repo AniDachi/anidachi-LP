@@ -1,3 +1,4 @@
+import { SUPPORTED_PLATFORM_LIST } from "@/lib/product-facts";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -14,7 +15,7 @@ const articleImage = `${getSeoSiteOrigin()}/opengraph-image.png`;
 export const metadata: Metadata = {
 	title: "Chrome Watch Party for Crunchyroll and YouTube",
 	description:
-		"A Chrome watch party with AniDachi runs in desktop Chrome. Add the extension, open Crunchyroll or a full YouTube watch page, and share the room link.",
+		"A Chrome watch party with AniDachi runs in desktop Chrome. Add the extension, open a title on a supported service, and share the room link.",
 	alternates: { canonical: PAGE_PATH },
 	openGraph: {
 		title: "Chrome Watch Party",
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
 	twitter: {
 		card: "summary_large_image",
 		title: "Chrome Watch Party",
-		description: "Desktop Chrome. Crunchyroll or a full YouTube watch page.",
+		description: "Sync your streaming players in desktop Chrome and share a room link.",
 		images: ["/opengraph-image.png"],
 	},
 };
@@ -50,7 +51,7 @@ const faq = [
 	{
 		question: "Which sites can the room sync?",
 		answer:
-			"Crunchyroll catalog pages, full youtube.com/watch pages, and Netflix movie or episode pages. Shorts and embeds are not supported.",
+			`AniDachi syncs ${SUPPORTED_PLATFORM_LIST}. On YouTube use a full youtube.com/watch page. Shorts and embeds are not supported.`,
 	},
 ];
 
@@ -70,7 +71,7 @@ export default function ChromeWatchPartyPage() {
 				{ name: "Chrome watch party", url: PAGE_PATH },
 			]}
 			title="Chrome watch party"
-			description="Desktop Chrome extension for Crunchyroll, YouTube, and Netflix watchrooms."
+			description="A desktop Chrome extension for synced streaming and calls on the player."
 			url={PAGE_PATH}
 			datePublished="2026-10-08"
 			dateModified="2026-10-17"
@@ -87,7 +88,7 @@ export default function ChromeWatchPartyPage() {
 			<SeoGuideAnswer>
 				<p>
 					A Chrome watch party with AniDachi is a room in desktop Chrome. Add
-					the extension, open Crunchyroll or a full YouTube watch page, and send
+					the extension, open a title on a supported service, and send
 					one link. Each person uses their own account. Mobile Chrome and Safari
 					do not host the room.
 				</p>
@@ -135,7 +136,7 @@ export default function ChromeWatchPartyPage() {
 				<Link href="/extension" className="text-brand-orange hover:underline">
 					the install page
 				</Link>
-				, then choose Add to Chrome on the official listing. Free includes 20 host minutes per UTC day for up to 4 people. Plus and Pro include hosting without a daily time limit. Friends join on Free. Prices are
+				, then choose Add to Chrome on the official listing. Free includes 30 host minutes per UTC day for up to 4 people. Plus and Pro include hosting without a daily time limit. Friends join on Free. Prices are
 				on{" "}
 				<Link href="/pricing" className="text-brand-orange hover:underline">
 					pricing

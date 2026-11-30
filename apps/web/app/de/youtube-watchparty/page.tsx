@@ -6,6 +6,7 @@ import { HowToJsonLd } from "@/components/json-ld";
 import { ResponsiveCompareTable } from "@/components/responsive-compare-table";
 import { SeoGuideRelated } from "@/components/seo-guide-blocks";
 import type { TocHeading } from "@/components/table-of-contents";
+import { homePlatforms } from "@/lib/home-platforms";
 import { languageAlternates } from "@/lib/hreflang";
 import { DE_INSTALL_HUB_PATH } from "@/lib/install-cta";
 import {
@@ -90,7 +91,7 @@ const faq = [
   {
     question: "Was ist der Unterschied zu Watch2Gether?",
     answer:
-      "Watch2Gether ist eine kostenlose Webseite, auf der man YouTube-Links in einen gemeinsamen Raum einfügt. AniDachi ist eine Chrome-Erweiterung, die das Video bei jedem auf youtube.com synchronisiert und zusätzlich Netflix und Crunchyroll kann.",
+      "Watch2Gether ist eine kostenlose Webseite, auf der man YouTube-Links in einen gemeinsamen Raum einfügt. AniDachi ist eine Chrome-Erweiterung, die das Video bei jedem auf youtube.com synchronisiert und auch mit anderen Streamingdiensten funktioniert.",
   },
 ];
 
@@ -127,7 +128,7 @@ export default function GermanYouTubeWatchPartyPage() {
         h1="YouTube Watch Together: YouTube zusammen schauen"
         heroLead="Videos gemeinsam schauen und darüber reden, als würdet ihr nebeneinander sitzen."
         heroCtaLabel={CTA_LABEL}
-        heroWorksOn={["YouTube", "Netflix", "Crunchyroll"]}
+        heroWorksOn={["YouTube", ...homePlatforms.filter(name => name !== "YouTube")]}
         heroFinePrint={DE_HERO_FINE_PRINT}
         answer={
           <>
@@ -212,14 +213,14 @@ locale="de"
           href={DE_INSTALL_HUB_PATH}
           ctaLabel={CTA_LABEL}
           heading="Starte deine YouTube Watchparty"
-          body="AniDachi installieren, Video öffnen, Link schicken. 20 Minuten am Tag kostenlos, Freunde treten kostenlos bei."
+          body="AniDachi installieren, Video öffnen, Link schicken. 30 Minuten am Tag kostenlos, Freunde treten kostenlos bei."
         />
 
         <h2 id="more" className="scroll-mt-24">
           Mehr Watchpartys
         </h2>
         <SeoGuideRelated links={[
-            { href: "/de", label: "Watchparty: Netflix, YouTube und Crunchyroll" },
+            { href: "/de", label: "Watchparty mit AniDachi" },
             { href: "/de/netflix-watchparty", label: "Netflix Watchparty" },
             { href: "/de/crunchyroll-watchparty", label: "Crunchyroll Watchparty" },
             { href: "/de/watch2gether-alternative", label: "Watch2Gether Alternative" },

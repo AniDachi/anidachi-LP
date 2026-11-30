@@ -310,7 +310,7 @@ locale="de"
             },
             {
               feature: "Kosten",
-              values: { share: "Kostenlos; Nitro für höhere Qualität", anidachi: "Freunde treten kostenlos bei; Free-Gastgeber: 20 Minuten pro UTC-Tag, bis zu 4 Personen; Plus und Pro ohne Tageslimit" },
+              values: { share: "Kostenlos; Nitro für höhere Qualität", anidachi: "Freunde treten kostenlos bei; Free-Gastgeber: 30 Minuten pro UTC-Tag, bis zu 4 Personen; Plus und Pro ohne Tageslimit" },
             },
             {
               feature: "Geräte",
@@ -381,7 +381,7 @@ locale="de"
         <SeoGuideRelated
           links={[
             { href: "/de/netflix-watchparty", label: "Netflix Watchparty" },
-            { href: "/de", label: "Watchparty: Netflix, YouTube und Crunchyroll" },
+            { href: "/de", label: "Watchparty mit AniDachi" },
             { href: "/de/crunchyroll-watchparty", label: "Crunchyroll Watchparty" },
             { href: "/de/watch2gether-alternative", label: "Watch2Gether Alternative" },
           ]}

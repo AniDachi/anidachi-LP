@@ -1,4 +1,6 @@
+import { PRICING_FREE20_SUMMARY } from "@/lib/pricing-copy";
 import { Children, isValidElement, type ReactNode } from "react";
+import { homePlatforms } from "@/lib/home-platforms";
 import { HubHero } from "@/components/hub-hero";
 import { PrimaryCheckoutCta, type CtaCopyKey } from "@/components/primary-checkout-cta";
 import { WATCHROOM_CTA, type Watchroom } from "@/lib/watchroom-cta";
@@ -24,8 +26,8 @@ function isDateMetaParagraph(child: ReactNode): boolean {
 
 /** Guide copy for the hub-style install block when a guide promotes no single watchroom (ANI-64). */
 export const GUIDE_HERO_LEAD =
-  "Watch Crunchyroll, YouTube or Netflix together in sync, each on your own player.";
-export const GUIDE_HERO_FINE_PRINT = "20 free minutes a day. Friends join free.";
+  "Watch together in sync, each on your own streaming account.";
+export const GUIDE_HERO_FINE_PRINT = `${PRICING_FREE20_SUMMARY} Friends join free.`;
 
 /**
  * Keep the introduction or short-answer block together before the install CTA.
@@ -80,7 +82,7 @@ export function SeoBelowTitleCta({
           demoHref={null}
           align="center"
           ctaLabel={watchroom ? WATCHROOM_CTA[watchroom].label : undefined}
-          worksOn={["Crunchyroll", "YouTube", "Netflix"]}
+          worksOn={homePlatforms}
           placement="guide_hero"
           ctaVariant={watchroom ? `${watchroom}_guide_hero_install` : "guide_hero_install"}
           locale={locale}

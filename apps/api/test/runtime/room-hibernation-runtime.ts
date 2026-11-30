@@ -12,6 +12,7 @@ import {
 	type ServerEvent,
 	ServerEventSchema,
  RoomMediaCapabilityLeaseSchema,
+	canonicalizeRoomSourceUrl,
 	createEmptyRoomEndEventId,
 } from "@anidachi/protocol";
 import { jwtVerify } from "jose";
@@ -82,6 +83,40 @@ afterEach(async () => {
 	vi.restoreAllMocks();
 	vi.unstubAllGlobals();
 	await reset();
+});
+
+describe("first host admission", () => {
+  const owner = "b0897822-7da2-41ec-9126-8b61272826ed";
+  for (const outcome of ["confirmed", "stale", "unavailable"] as const) {
+    it(`confirms a real host JOIN before sending its first snapshot: ${outcome}`, async () => {
+      const roomId = `host-admission-${outcome}`;
+      const ns = (env as unknown as { ROOMS: DurableObjectNamespace }).ROOMS;
+      const stub = ns.get(ns.idFromName(roomId));
+      const confirmations: unknown[] = [];
+      vi.stubGlobal("fetch", async (input: RequestInfo | URL, init?: RequestInit) => {
+        const path = new URL(String(input)).pathname;
+        if (path.endsWith("/admission")) return Response.json({ roomId, roomGeneration: 1, allowed: true, confirmHostJoin: true });
+        if (path.endsWith("/host-joined")) {
+          confirmations.push(JSON.parse(String(init?.body)));
+          if (outcome === "unavailable") return new Response(null, { status: 503 });
+          return Response.json({ confirmed: outcome === "confirmed" });
+        }
+        return runtimeFetch(input, init);
+      });
+      const session = { roomId, role: "host" as const, userId: owner, sessionId: "first-host" };
+      const opened = await openRoomSocket(stub, session);
+      opened.close();
+      expect(confirmations).toEqual([]);
+      const client = await connectRoomClient(stub, session);
+      if (outcome === "confirmed") {
+        await client.waitFor(e => e.type === "ROOM_SNAPSHOT", "confirmed host");
+      } else {
+        await client.waitForClose(outcome === "stale" ? 4002 : 1011, "host admission failed");
+        expect(client.hasEvent(e => e.type === "ROOM_SNAPSHOT")).toBe(false);
+      }
+      expect(confirmations).toEqual([{ userId: owner, participantSessionId: "first-host" }]);
+    });
+  }
 });
 
 describe("RoomDurableObject independent presence", () => {
@@ -512,6 +547,40 @@ describe("RoomDurableObject WebSocket hibernation", () => {
 		guest.close();
 	});
 
+	it.each([
+		"https://www.netflix.com/watch/81234567",
+		"https://www.crunchyroll.com/de/watch/G8WUNM123/pilot",
+		"https://www.disneyplus.com/pt-br/play/120ae1e6-2240-4924-a4ce-f8de6e28b0b1",
+		"https://play.max.com/br/pt-br/video/watch/4d269596-6871-4419-892a-ca2b801d447d",
+		"https://www.primevideo.com/detail/0AAAAAAAAAAAAAAAAAAAAAAAAA",
+		"https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+	])("sends an explicit gather only to current guests for %s", async url => {
+		const parsed = canonicalizeRoomSourceUrl(url);
+		if (!parsed.ok) throw new Error(parsed.code);
+		const source = { ...parsed.source, title: "Episode" };
+		const roomId = crypto.randomUUID();
+		const rooms = (env as unknown as { ROOMS: DurableObjectNamespace }).ROOMS;
+		const stub = rooms.get(rooms.idFromName(roomId));
+		stubWebFetch(async () => Response.json({ ok: true, outcome: "persisted", sourceGeneration: 2 }));
+		const connect = (role: "host" | "member", id: string) => connectRoomClient(stub, { roomId, role, userId: id, sessionId: id + "-session" });
+		const host = await connect("host", "host");
+		const guest = await connect("member", "guest");
+		const state = { ...playbackState(source.videoFingerprint, source.sourceUrl), hostSurface: "player" as const, playing: false };
+		host.send({ type: "HOST_STATE", roomId, source, state });
+		const ordinary = await guest.waitFor(e => e.type === "HOST_STATE" && e.state.hostTime === 42, "ordinary playback");
+		expect(ordinary).not.toHaveProperty("syncGuests");
+		host.send({ type: "HOST_STATE", roomId, source, state: { ...state, hostTime: 47 }, syncGuests: true });
+		const gather = await guest.waitFor(e => e.type === "HOST_STATE" && e.state.hostTime === 47, "live gather");
+		expect(gather).toMatchObject({ syncGuests: true, state: { playing: false, videoFingerprint: source.videoFingerprint } });
+		const lateGuest = await connect("member", "late");
+		const snapshot = await lateGuest.waitFor(e => e.type === "ROOM_SNAPSHOT" && e.hostState?.hostTime === 47, "ordinary late join");
+		expect(snapshot).not.toHaveProperty("syncGuests");
+		expect(snapshot).not.toHaveProperty("hostState.syncGuests");
+		lateGuest.close();
+		guest.close();
+		host.close();
+	});
+
 	it("broadcasts canonical source state without waiting for serialized Web delivery", async () => {
 		const roomId = `runtime-source-queue-${crypto.randomUUID()}`;
 		const roomNamespace = (env as unknown as { ROOMS: DurableObjectNamespace })
@@ -585,6 +654,7 @@ describe("RoomDurableObject WebSocket hibernation", () => {
 		host.send({
 			type: "HOST_STATE",
 			roomId,
+			syncGuests: true,
 			state: {
 				...playbackState("youtube|/dQw4w9WgXcQ", firstUrl),
 				hostTime: 84,
@@ -595,10 +665,10 @@ describe("RoomDurableObject WebSocket hibernation", () => {
 				firstUrl,
 			),
 		});
-		await guest.waitFor(
-			(event) => event.type === "HOST_STATE" && event.state.hostTime === 84,
-			"same-source playback during slow callback",
-		);
+		expect(await guest.waitFor(
+      event => event.type === "HOST_STATE" && event.state.hostTime === 84,
+      "live host sync during slow callback",
+    )).toMatchObject({ syncGuests: true });
 		expect(sourceBodies).toHaveLength(1);
 
 		const nextUrl = "https://youtu.be/M7lc1UVf-VE";
@@ -3292,6 +3362,7 @@ describe("RoomDurableObject media v2", () => {
 		const calls: Array<{ operation?: string; checkpointSequence?: number; settleOnly?: boolean; usage?: {day:string;seconds:number}[]; reason?: string }> = [];
 		let lostBudget = false;
 		let priorAccountSeconds = 0;
+		let issuedDailyBudget: 1200 | 1800 = 1200;
     let attachFloor = 1140;
     let loseAttach = false;
     let loseSettlement = false;
@@ -3324,7 +3395,7 @@ describe("RoomDurableObject media v2", () => {
 						checkpointSequence: body.checkpointSequence, utcDay: day, serverTime: now,
 						resetAt: (Math.floor(now / 86400000) + 1) * 86400000,
 						refreshBy: Math.min(now + 300000, (Math.floor(now / 86400000) + 1) * 86400000),
-						...(!unlimitedTime ? { budgetSeconds: 1200, committedSeconds: priorAccountSeconds + (ledger.get(day) ?? 0) } : {}), acknowledged: body.usage,
+						...(!unlimitedTime ? { budgetSeconds: issuedDailyBudget, committedSeconds: priorAccountSeconds + (ledger.get(day) ?? 0) } : {}), acknowledged: body.usage,
 					}, ...(unlimitedTime ? { displayTime: {
        access: { kind: "confirmed_unlimited", source: "paid", validUntil: now + 3600000 },
        validUntil: Math.min(now + 300000, (Math.floor(now / 86400000) + 1) * 86400000),
@@ -3417,6 +3488,7 @@ describe("RoomDurableObject media v2", () => {
       stallAttach: () => { attachGate = new Promise<void>(resolve => { releaseAttach = resolve; }); },
       releaseAttach: () => { releaseAttach?.(); attachGate = null; },
       token,
+      setDailyBudget: (value: 1200 | 1800) => { issuedDailyBudget = value; },
       setPriorUsage: (seconds: number) => { priorAccountSeconds = seconds; },
 			setUnlimited: (value = true) => { unlimitedTime = value; },
 			loseBudgetReply: () => { lostBudget = true; },
@@ -4207,6 +4279,33 @@ describe("RoomDurableObject media v2", () => {
    expect(host.countEvents(e=>e.type==="HOSTING_TIME")).toBe(before);
    host.close();
  });
+ it("continues a running room at the old deadline and closes at the new exact deadline", async () => {
+  const start = (Math.floor(Date.now() / 86400000) + 1) * 86400000 + 43200000;
+  const clock = vi.spyOn(Date, "now").mockReturnValue(start);
+  const f = await fixture("free", 3, 1200, true);
+  f.setPriorUsage(1080);
+  const host = await f.join(0);
+  await host.waitFor(e => e.type === "ROOM_MEDIA_SNAPSHOT", "host at minute 18");
+  const guest = await f.join(1);
+  await guest.waitFor(e => e.type === "ROOM_MEDIA_SNAPSHOT" && e.participants.length === 2, "guest joined");
+  f.setDailyBudget(1800);
+  for (const seconds of [120, 300, 600, 719]) {
+    clock.mockReturnValue(start + seconds * 1000);
+    await runInDurableObject(f.stub, async instance => {
+      const room = free20Room(instance);
+      await room.serviceRoomPolicy(Date.now());
+      expect(room.endedTombstone).toBeFalsy();
+      expect(room.currentRoomSnapshot().quota?.remainingSeconds).toBe(720 - seconds);
+    });
+  }
+  clock.mockReturnValue(start + 720000);
+  await runInDurableObject(f.stub, async instance => {
+    const room = free20Room(instance);
+    await room.serviceRoomPolicy(Date.now());
+    expect(room.endedTombstone).toMatchObject({ reason: "quota_exhausted", endedAt: start + 720000 });
+  });
+  expect(f.ledger.get(new Date(start).toISOString().slice(0, 10))).toBe(720);
+ });
  it("Free20 alarm ends exactly at twenty minutes without selecting a five-minute warning",async()=>{
   const start=(Math.floor(Date.now()/86400000)+1)*86400000+43200000;const clock=vi.spyOn(Date,"now").mockReturnValue(start);
   const f=await fixture("free",3,1200,true);const host=await f.join(0);await host.waitFor(e=>e.type==="ROOM_MEDIA_SNAPSHOT","host");
@@ -4287,6 +4386,29 @@ describe("RoomDurableObject media v2", () => {
 		expect(await readRoomRuntime(f.stub)).toMatchObject({ pendingSource: { attempts: 3 }, tombstone: null });
 		host.close(); guest.close();
 	});
+
+  it("delivers late Disney+ series identity to an already joined guest on the same generation", async () => {
+    const f = await fixture("plus", 3);
+    const host = await f.join(0);
+    const guest = await f.join(1);
+    await guest.waitFor(event => event.type === "ROOM_MEDIA_SNAPSHOT" && event.participants.length === 2, "joined");
+    const id = "2e6c6ae8-47b0-4382-a7ae-df89950eece3";
+    const url = `https://www.disneyplus.com/play/${id}`;
+    const state = playbackState(`disneyplus|play/${id}`, url);
+    const source = { provider: "disneyplus" as const, sourceUrl: url, canonicalUrl: url, videoFingerprint: state.videoFingerprint, title: "Episode" };
+    const identity = { kind: "episode" as const, providerSeriesId: "ba195597-9083-40d9-b9ac-71eaa632b69d", providerEpisodeIdentifier: id };
+    try {
+      host.send({ type: "HOST_STATE", roomId: f.roomId, state, source });
+      const initial = await guest.waitFor(event => event.type === "SOURCE_CHANGED", "initial playback");
+      host.send({ type: "HOST_STATE", roomId: f.roomId, state, source: { ...source, disneyplusIdentity: identity } });
+      const enriched = await guest.waitFor(event => event.type === "ROOM_SNAPSHOT" && !!event.source?.disneyplusIdentity, "late series metadata");
+      expect(initial.type === "SOURCE_CHANGED" && enriched.type === "ROOM_SNAPSHOT" && enriched.sourceGeneration === initial.sourceGeneration).toBe(true);
+      expect(enriched.type === "ROOM_SNAPSHOT" && enriched.source?.disneyplusIdentity).toEqual(identity);
+    } finally {
+      host.close();
+      guest.close();
+    }
+  });
 
   it.each([
     ["free", 1, false, false], ["free", 2, false, false], ["plus", 2, false, false], ["pro", 2, false, false],

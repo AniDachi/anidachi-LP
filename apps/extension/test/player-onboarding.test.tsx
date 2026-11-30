@@ -1234,3 +1234,54 @@ it("Free20 onboarding uses current status ahead of cached legacy/trial offers", 
 		}),
 	).toBe("active-room");
 });
+
+it("starts the popup host at invite, rehearses the return capsule and leaves live playback alone", async () => {
+	await render({ roomId: "popup-room", popupHostId: "host", showCatalogTip: true });
+	expect(send).toHaveBeenCalledWith({ type: "ANIDACHI_POPUP_HOST_INTRODUCTION", action: "claim", roomId: "popup-room", owner: "host" });
+	expect(host.querySelector(".tour-step-invite")).not.toBeNull();
+	expect(host.querySelector(".tour-progress")?.getAttribute("aria-label")).toBe("Step 1 of 5");
+	await advance(1_000);
+	expect(playing).toBe(true);
+	await click("Copy invite");
+	expect(host.querySelector(".tour-step-return")?.textContent).toContain("guests");
+	await click("Back to video");
+	expect(host.querySelector(".tour-step-chat")).not.toBeNull();
+	playing = false;
+	await click("Skip tour");
+	expect(playing).toBe(false);
+});
+
+it("retries host admission after a late creation receipt and closes on room change", async () => {
+	send.mockResolvedValueOnce({ allowed: false });
+	await render({ roomId: "first", popupHostId: "host" });
+	expect(host.querySelector("[role=dialog]")).toBeNull();
+	await render({ popupTourRoom: "first" });
+	expect(host.querySelector(".tour-step-invite")).not.toBeNull();
+	await render({ roomId: "other", popupHostId: undefined });
+	expect(host.querySelector("[role=dialog]")).toBeNull();
+	expect(playing).toBe(true);
+});
+
+it("claims only the popup creator's tab and room, once across worker restarts and independently of solo history", async () => {
+	const makeArea = () => {
+		const values: Record<string, unknown> = {};
+		return {
+			get: async (key: string) => ({ [key]: values[key] }),
+			set: async (patch: Record<string, unknown>) => { Object.assign(values, patch); },
+		};
+	};
+	const local = makeArea(), session = makeArea();
+	const claim = createIntroductionClaim(local, session);
+	const room = { owner: "host-a", tabId: 4, roomId: "first" };
+	const request = { ...room, action: "claim" as const };
+	expect(await claim()).toBe(true);
+	expect(await claim(request)).toBe(false);
+	expect(await claim({ ...room, action: "remember" })).toBe(true);
+	const restart = createIntroductionClaim(local, session);
+	for (const mismatch of [{ tabId: 5 }, { owner: "guest" }, { roomId: "other" }]) {
+		expect(await restart({ ...request, ...mismatch })).toBe(false);
+	}
+	expect(await Promise.all([restart(request), restart(request)])).toEqual([true, false]);
+	expect(await restart({ ...room, action: "remember" })).toBe(false);
+	expect(await restart()).toBe(false);
+});

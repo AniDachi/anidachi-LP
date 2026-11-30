@@ -5,6 +5,7 @@ import { FAQSection } from "@/components/faq-section";
 import { BreadcrumbJsonLd, FAQPageJsonLd } from "@/components/json-ld";
 import { PricingSectionDe } from "@/components/pricing-section-de";
 import { StoreReviews } from "@/components/store-reviews";
+import { homePlatformList } from "@/lib/home-platforms";
 import { languageAlternates } from "@/lib/hreflang";
 import { DE_OG_LOCALE, DE_PRICING_FREE20_SUMMARY } from "@/lib/locale/de-copy";
 import { UI_STRINGS } from "@/lib/locale/ui-strings";
@@ -65,7 +66,7 @@ const faq = [
       "Öffne Account → Subscription und wähle „Cancel renewal“. Du behältst den Zugang bis zum Ende des aktuellen Zeitraums, danach verlängert sich das Abo nicht.",
   },
   {
-    question: "Brauche ich trotzdem Crunchyroll, YouTube oder Netflix?",
+    question: "Braucht jeder eigenen Zugriff auf den Streamingdienst?",
     answer:
       "Ja. Jeder braucht eigenen Zugriff auf dasselbe Video. Ein Streaming-Abo ist nötig, wenn der Dienst für diesen Titel Geld verlangt. AniDachi synchronisiert eure Player, das Video selbst liefert es nicht.",
   },
@@ -108,21 +109,22 @@ export default function GermanPricingPage() {
         <FAQSection title="Häufige Fragen zu den Preisen" questions={faq} moreLabel={t.faqMore} fewerLabel={t.faqFewer} />
         <section className="container mx-auto max-w-3xl px-4 pb-16 text-center text-sm text-ani-muted">
           <p>
-            Plus und Pro gelten für Crunchyroll, YouTube und eine{" "}
+            Mit jedem Plan könnt ihr auf {homePlatformList("de")} zusammen schauen. Freunde treten kostenlos bei.
+            Anleitungen gibt es für eure{" "}
             <Link href="/de/netflix-watchparty" className={linkClass}>
               Netflix Watchparty
             </Link>
-            , und Freunde treten kostenlos bei. Die Installation dauert etwa zwei Minuten:{" "}
-            <Link href="/de/erweiterung" className={linkClass}>
-              AniDachi zu Chrome hinzufügen
-            </Link>
-            . Wie eine Watchparty funktioniert, steht unter{" "}
+            ,{" "}
             <Link href="/de/crunchyroll-watchparty" className={linkClass}>
               Crunchyroll Watchparty
             </Link>{" "}
             und{" "}
             <Link href="/de/youtube-watchparty" className={linkClass}>
               YouTube Watchparty
+            </Link>
+            . Hier könnt ihr{" "}
+            <Link href="/de/erweiterung" className={linkClass}>
+              AniDachi zu Chrome hinzufügen
             </Link>
             .
           </p>

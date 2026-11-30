@@ -27,19 +27,19 @@ const howToSteps = [
     text: "Ask if the picture is sharp and in sync with your voice. A black window usually means the player blocked the capture.",
   },
   {
-    name: "Switch Crunchyroll, YouTube, or Netflix to a watchroom",
-    text: "For a full episode, stop the share. Each person opens the same Crunchyroll episode or YouTube video and joins an AniDachi watchroom. Leave Discord on for voice.",
+    name: "Switch the movie or episode to a watchroom",
+    text: "For a full episode, stop the share. Each person opens the same title on a supported streaming service and joins an AniDachi watchroom. Leave Discord on for voice.",
   },
 ];
 
 export const metadata: Metadata = {
   title: "How to Screen Share on Discord (and When to Stop)",
   description:
-    "How to screen share on Discord: join a voice call and share the window. When it gets blurry, move Crunchyroll, YouTube, or Netflix to an AniDachi room.",
+    "How to screen share on Discord: join a voice call and share the window. When it gets blurry, move the movie to an AniDachi room and sync your own players.",
   alternates: { canonical: "/guides/how-to-screen-share-on-discord" },
   openGraph: {
     title: "How to Screen Share on Discord",
-    description: "The share steps, plus a clearer way to watch Crunchyroll, YouTube, or Netflix.",
+    description: "Share a window with Discord or sync streaming players for a movie night.",
     url: "/guides/how-to-screen-share-on-discord",
     images: [{ url: "/opengraph-image.png", alt: "AniDachi" }],
   },
@@ -60,12 +60,12 @@ const faq = [
   {
     question: "Why does the shared video look bad?",
     answer:
-      "Discord compresses the capture and can lag behind your voice. Some players also go black when captured. For Crunchyroll, YouTube, and Netflix, a synced watchroom keeps full quality on each person’s own tab.",
+      "Discord compresses the capture and can lag behind your voice. Some players also go black when captured. On supported services, a synced watchroom keeps full quality on each person’s own tab.",
   },
   {
     question: "Can AniDachi replace a Netflix screen share?",
     answer:
-      "Netflix is supported in desktop Chrome. AniDachi syncs Crunchyroll catalog pages, full YouTube watch pages, and Netflix movie or episode pages in desktop Chrome.",
+      "Yes. Open the same Netflix movie or episode on your own accounts in desktop Chrome and join an AniDachi room. Keep the Discord call open for voice.",
   },
 ];
 
@@ -81,7 +81,7 @@ export default function HowToScreenShareOnDiscordPage() {
     <>
       <HowToJsonLd
         name="How to screen share on Discord"
-        description="Share a Discord window, then move Crunchyroll, YouTube, or Netflix to a synced watchroom."
+        description="Share a Discord window, then move the movie to a synced watchroom."
         steps={howToSteps}
       />
       <SeoPageLayout

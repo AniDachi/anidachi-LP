@@ -1,3 +1,4 @@
+import { SUPPORTED_PLATFORM_LIST, SUPPORTED_PLATFORMS } from "@/lib/product-facts";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getPlanPolicy } from "@anidachi/protocol";
@@ -24,7 +25,7 @@ const PRO_ROOM = getPlanPolicy("pro").maxParticipants;
 export const metadata: Metadata = {
   title: "Watch Anime Together Online: Sync with Friends",
   description:
-    "Watch anime together online with friends. AniDachi syncs Crunchyroll, Netflix and YouTube in desktop Chrome, each on their own account. Friends join free.",
+    "Watch anime together online with friends. Sync the episode in desktop Chrome with AniDachi. Each friend watches on their own streaming account. Friends join free.",
   alternates: { canonical: PAGE_PATH },
   openGraph: {
     images: [
@@ -47,7 +48,7 @@ const faq = [
   {
     question: "What is the best way to watch anime together online?",
     answer:
-      "It depends on your group. For Crunchyroll anime, AniDachi gives you a watchroom with live sync and chat, and it also works on YouTube and Netflix. Teleparty covers mixed-platform groups. For a free option, Discord screen sharing works in a pinch.",
+      "It depends on your group. For Crunchyroll anime, AniDachi gives you a watchroom with live sync and chat, and also works across other streaming services. Teleparty is another option for mixed-platform groups. For a free option, Discord screen sharing works in a pinch.",
   },
   {
     question: "How do you watch anime with friends online?",
@@ -90,7 +91,7 @@ const faq = [
   {
     question: "Do I need a Crunchyroll account to use AniDachi?",
     answer:
-      "For anime on Crunchyroll, yes: each person needs their own Crunchyroll account to stream. For YouTube or Netflix rooms, each person uses their own YouTube session or Netflix account instead. AniDachi adds the watchroom, sync and chat on top.",
+      "For anime on Crunchyroll, yes: each person needs their own Crunchyroll account to stream. On other services, each person needs their own access to the same episode. AniDachi adds the watchroom, sync and chat on top.",
   },
 ];
 
@@ -99,7 +100,7 @@ const howToSteps = [
   HUB_INSTALL_STEP,
   {
     name: "Open an episode",
-    text: "Open the episode on Crunchyroll, YouTube or Netflix in desktop Chrome. AniDachi detects the player automatically.",
+    text: "Open the episode on a supported service in desktop Chrome. AniDachi detects the player automatically.",
   },
   {
     name: "Create a room and invite friends",
@@ -173,8 +174,8 @@ export default function WatchAnimeTogetherPage() {
         h1="Watch Anime Together Online"
         heroLead="Anime is better with friends. AniDachi keeps you in sync."
         heroCtaLabel="Start an Anime Watch Party"
-        heroWorksOn={["Crunchyroll", "YouTube", "Netflix"]}
-        heroFinePrint="20 free minutes a day. Friends join free."
+        heroWorksOn={SUPPORTED_PLATFORMS.map((platform) => platform.name)}
+        heroFinePrint={`${PRICING_FREE20_SUMMARY} Friends join free.`}
         answer={
           <>
             <strong>
@@ -197,8 +198,7 @@ export default function WatchAnimeTogetherPage() {
           Pick Your Platform
         </h2>
         <p>
-          Most anime series nights happen on Crunchyroll. The same extension
-          also runs YouTube and Netflix rooms.
+          AniDachi syncs {SUPPORTED_PLATFORM_LIST}. Pick a service where everyone can open the same episode.
         </p>
         <SeoGuideOptions
           options={[
@@ -236,7 +236,7 @@ export default function WatchAnimeTogetherPage() {
           ]}
         />
         <p>
-          Prime Video isn&apos;t supported yet. What works today is in{" "}
+          For a film or series on Amazon, see{" "}
           <Link href="/prime-video-watch-party">Prime Video watch party</Link>.
         </p>
 
@@ -258,7 +258,7 @@ export default function WatchAnimeTogetherPage() {
             {
               feature: "Price",
               values: {
-                anidachi: `Free 20 min a day; Plus from ${PRICING_STARTING_AT}`,
+                anidachi: `Free 30 min a day; Plus from ${PRICING_STARTING_AT}`,
                 teleparty: "Free tier; Crunchyroll needs Premium",
                 discord: "Free",
               },
@@ -290,7 +290,7 @@ export default function WatchAnimeTogetherPage() {
             {
               feature: "Platforms",
               values: {
-                anidachi: "Crunchyroll, YouTube, Netflix",
+                anidachi: SUPPORTED_PLATFORM_LIST,
                 teleparty: "Netflix, Disney+ and more; Crunchyroll on Premium",
                 discord: "Anything you can screen share",
               },
@@ -339,7 +339,7 @@ export default function WatchAnimeTogetherPage() {
           pagePath={PAGE_PATH}
           ctaLabel="Start an Anime Watch Party"
           heading="Start your anime watch party"
-          body="Install AniDachi, open an episode and send the invite. 20 free minutes a day, and friends join free."
+          body="Install AniDachi, open an episode and send the invite. 30 free minutes a day, and friends join free."
         />
 
         <h2 id="websites" className="scroll-mt-24">
@@ -455,8 +455,8 @@ export default function WatchAnimeTogetherPage() {
         <HubFeatureGrid
           items={[
             {
-              title: "One extension, three platforms",
-              body: "The same watchroom works on Crunchyroll, YouTube and Netflix. Friends install it once.",
+              title: "One extension for your streaming services",
+              body: "Friends install AniDachi once, then open the episode on whichever supported service the group uses.",
             },
             {
               title: "Chat, reactions, camera and mic",

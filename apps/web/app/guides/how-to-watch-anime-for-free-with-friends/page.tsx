@@ -70,7 +70,7 @@ const faq = [
   {
     question: "Is AniDachi free?",
     answer:
-      `Joining is free: a free AniDachi account can join a friend's room. ${PRICING_FREE20_SUMMARY} AniDachi does not provide any anime itself; each person plays the episode on YouTube, Crunchyroll or Netflix.`,
+      `Joining is free: a free AniDachi account can join a friend's room. ${PRICING_FREE20_SUMMARY} AniDachi does not provide any anime itself; each person needs access to the episode on the same supported service.`,
   },
   {
     question: "Are anime streaming sites without a licence safe to use with friends?",
@@ -103,7 +103,7 @@ const howToSteps = [
   },
   {
     name: "Choose a host on Free, Plus, or Pro",
-    text: "One person hosts. Free includes 20 host minutes per UTC day for up to 4 people; friends never need a plan to join.",
+    text: "One person hosts. Free includes 30 host minutes per UTC day for up to 4 people; friends never need a plan to join.",
   },
   {
     name: "Create the room on the episode",
@@ -336,7 +336,7 @@ export default function HowToWatchAnimeForFreeWithFriendsPage() {
           items={[
             {
               title: "AniDachi has no catalog",
-              body: "It syncs players on YouTube, Crunchyroll and Netflix. It never streams video to friends and cannot unlock an episode.",
+              body: "It syncs the streaming players on each person’s own account. It never streams video to friends and cannot unlock an episode.",
             },
             {
               title: "Free hosting has a daily allowance",

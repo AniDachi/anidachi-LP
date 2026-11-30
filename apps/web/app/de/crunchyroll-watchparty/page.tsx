@@ -6,6 +6,7 @@ import { HowToJsonLd } from "@/components/json-ld";
 import { ResponsiveCompareTable } from "@/components/responsive-compare-table";
 import { SeoGuideBulletList, SeoGuideRelated } from "@/components/seo-guide-blocks";
 import type { TocHeading } from "@/components/table-of-contents";
+import { homePlatforms } from "@/lib/home-platforms";
 import { languageAlternates } from "@/lib/hreflang";
 import { DE_INSTALL_HUB_PATH } from "@/lib/install-cta";
 import {
@@ -91,7 +92,7 @@ const faq = [
   {
     question: "Funktioniert Teleparty mit Crunchyroll?",
     answer:
-      "Teleparty nennt Crunchyroll als unterstützten Dienst, aber nach Player-Updates kann die Synchronisation schwanken. AniDachi ist für Anime-Gruppen auf Crunchyroll gebaut und funktioniert zusätzlich mit YouTube und Netflix.",
+      "Teleparty nennt Crunchyroll als unterstützten Dienst, aber nach Player-Updates kann die Synchronisation schwanken. AniDachi ist für Anime-Gruppen auf Crunchyroll gebaut und unterstützt auch andere Streamingdienste.",
   },
   {
     question: "Geht eine Crunchyroll Watchparty am Handy?",
@@ -132,7 +133,7 @@ export default function GermanCrunchyrollWatchPartyPage() {
         h1="Crunchyroll Watchparty: Crunchyroll zusammen schauen"
         heroLead="Die neue Folge zusammen schauen, auch wenn ihr in verschiedenen Städten wohnt."
         heroCtaLabel={CTA_LABEL}
-        heroWorksOn={["Crunchyroll", "Netflix", "YouTube"]}
+        heroWorksOn={["Crunchyroll", ...homePlatforms.filter(name => name !== "Crunchyroll")]}
         heroFinePrint={DE_HERO_FINE_PRINT}
         answer={
           <>
@@ -222,14 +223,14 @@ locale="de"
           href={DE_INSTALL_HUB_PATH}
           ctaLabel={CTA_LABEL}
           heading="Starte deine Crunchyroll Watchparty"
-          body="AniDachi installieren, Folge öffnen, Link schicken. 20 Minuten am Tag kostenlos, Freunde treten kostenlos bei."
+          body="AniDachi installieren, Folge öffnen, Link schicken. 30 Minuten am Tag kostenlos, Freunde treten kostenlos bei."
         />
 
         <h2 id="more" className="scroll-mt-24">
           Mehr Watchpartys
         </h2>
         <SeoGuideRelated links={[
-            { href: "/de", label: "Watchparty: Netflix, YouTube und Crunchyroll" },
+            { href: "/de", label: "Watchparty mit AniDachi" },
             { href: "/de/tools/crunchyroll-kalender", label: "Crunchyroll Kalender" },
             { href: "/de/netflix-watchparty", label: "Netflix Watchparty" },
             { href: "/de/youtube-watchparty", label: "YouTube Watchparty" },

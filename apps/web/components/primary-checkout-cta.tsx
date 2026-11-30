@@ -23,13 +23,13 @@ import { StoreRatingLine } from "@/components/store-rating-line";
 
 const COPY = {
   default: {
-    body: "Install the Chrome extension in about 2 minutes — Crunchyroll, YouTube, and Netflix watchrooms.",
+    body: "Install AniDachi in Chrome, open your video and invite a friend.",
   },
   guide: {
-    body: `Install AniDachi in Chrome for Crunchyroll, YouTube, and Netflix. ${PRICING_FREE20_SUMMARY}`,
+    body: `Install AniDachi in Chrome to watch together on your streaming service. ${PRICING_FREE20_SUMMARY}`,
   },
   compare: {
-    body: "Add AniDachi from the Chrome Web Store, then compare Crunchyroll, YouTube, and Netflix watchrooms.",
+    body: "Add AniDachi from the Chrome Web Store and try a watch party with friends.",
   },
   anime: {
     body: `Install AniDachi and open the video. ${PRICING_FREE20_SUMMARY} Friends join free.`,
@@ -44,7 +44,7 @@ const COPY = {
     body: `Add AniDachi from the Chrome Web Store. ${PRICING_FREE20_SUMMARY} Friends join free.`,
   },
   animePillar: {
-    body: `Add AniDachi to Chrome, then open the episode on Crunchyroll, YouTube, or Netflix. ${PRICING_FREE20_SUMMARY}`,
+    body: `Add AniDachi to Chrome, then open the episode on your streaming service. ${PRICING_FREE20_SUMMARY}`,
   },
 } as const;
 
@@ -53,14 +53,14 @@ export type CtaCopyKey = keyof typeof COPY;
 
 /** German card text for /de guide-layout pages. Install goes straight to the store listing. */
 const COPY_DE: Record<CtaCopyKey, { body: string }> = {
-  default: { body: "Installiere die Chrome-Erweiterung in etwa 2 Minuten: Räume für Crunchyroll, YouTube und Netflix." },
-  guide: { body: `Installiere AniDachi in Chrome für Crunchyroll, YouTube und Netflix. ${DE_PRICING_FREE20_SUMMARY}` },
-  compare: { body: "Hol dir AniDachi im Chrome Web Store und schau Crunchyroll, YouTube und Netflix zusammen." },
+  default: { body: "Installiere AniDachi in Chrome, öffne dein Video und lade jemanden ein." },
+  guide: { body: `Installiere AniDachi in Chrome und schau gemeinsam mit Freunden. ${DE_PRICING_FREE20_SUMMARY}` },
+  compare: { body: "Hol dir AniDachi im Chrome Web Store und probiere eine Watchparty mit Freunden aus." },
   anime: { body: `Installiere AniDachi und öffne das Video. ${DE_PRICING_FREE20_SUMMARY} Freunde treten kostenlos bei.` },
   listicle: { body: `Hol dir die Chrome-Erweiterung. ${DE_PRICING_FREE20_SUMMARY} Freunde treten kostenlos bei.` },
   glossary: { body: `Installiere AniDachi in Chrome auf dem Computer. ${DE_PRICING_FREE20_SUMMARY}` },
   pillar: { body: `Hol dir AniDachi im Chrome Web Store. ${DE_PRICING_FREE20_SUMMARY} Freunde treten kostenlos bei.` },
-  animePillar: { body: `Füge AniDachi zu Chrome hinzu und öffne die Folge auf Crunchyroll, YouTube oder Netflix. ${DE_PRICING_FREE20_SUMMARY}` },
+  animePillar: { body: `Füge AniDachi zu Chrome hinzu und öffne die Folge bei deinem Streamingdienst. ${DE_PRICING_FREE20_SUMMARY}` },
 };
 
 export interface PrimaryCheckoutCtaProps {

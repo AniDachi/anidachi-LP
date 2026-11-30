@@ -39,12 +39,11 @@ export const PLATFORM_GLYPHS: Record<string, PlatformGlyph> = {
 
 // Brand artwork: Prime Video, Hulu and Disney+ from https://github.com/pheralb/svgl
 // (static/library); Paramount+ from https://commons.wikimedia.org/wiki/File:Paramount%2B_logo.svg.
-// These marks identify planned integrations, not currently supported providers. A planned platform
-// with a published hub (pre-launch page that says support is coming) links to it.
-export const PLATFORM_LOGOS: Record<string, { file: string; width: number; height: number; href?: string }> = {
-  "Prime Video": { file: "primevideo", width: 162, height: 50, href: "/prime-video-watch-party" },
-  "Hulu": { file: "hulu", width: 110, height: 36 },
-  "Disney+": { file: "disneyplus", width: 162, height: 92 },
-  "Paramount+": { file: "paramountplus", width: 190, height: 44 },
+export const PLATFORM_LOGOS: Record<string, { file: string; width: number; height: number }> = {
+  "Prime Video": { file: "primevideo.svg", width: 162, height: 50 },
+  "HBO Max": { file: "hbomax.png", width: 88, height: 64 },
+  "Hulu": { file: "hulu.svg", width: 110, height: 36 },
+  "Disney+": { file: "disneyplus.svg", width: 162, height: 92 },
+  "Paramount+": { file: "paramountplus.svg", width: 190, height: 44 },
 };
 
