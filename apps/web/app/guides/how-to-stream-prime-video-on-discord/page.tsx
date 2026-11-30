@@ -136,6 +136,8 @@ export default function HowToStreamPrimeVideoOnDiscordPage() {
         articleImage={articleImage}
         ctaCopy="guide"
         aboveFoldCta
+        aboveFoldStyle="hero"
+        watchroom="prime_video"
       >
         <SeoGuideTitle>How to Stream Prime Video on Discord</SeoGuideTitle>
         <h2 id="answer" className="scroll-mt-24">

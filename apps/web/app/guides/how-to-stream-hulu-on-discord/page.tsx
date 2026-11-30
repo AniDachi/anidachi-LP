@@ -77,6 +77,7 @@ export default function HowToStreamHuluOnDiscordPage() {
     <DiscordStreamGuide
       path={PAGE_PATH}
       platform="Hulu"
+      watchroom="hulu"
       hubPath="/hulu-watch-party"
       hubLabel="Hulu Watch Party"
       h1="How to Stream Hulu on Discord"
