@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SeoPageLayout, type TocHeading } from "@/components/seo-page-layout";
 import { ResponsiveCompareTable } from "@/components/responsive-compare-table";
-import { PRICING_PRICE_TABLE, PRICING_CANCELLATION_NOTE } from "@/lib/pricing-copy";
+import { PRICING_PLUS_SHORT, PRICING_PRICE_TABLE, PRICING_CANCELLATION_NOTE } from "@/lib/pricing-copy";
 
 export const metadata: Metadata = {
   title: "Long Distance Anime: 6 Best Apps to Watch Together",
@@ -187,7 +187,7 @@ export default function BestAppsWatchAnimeTogetherLongDistancePage() {
         <li>Live chat and reactions alongside the player</li>
         <li>Personal progress with your own Plus/Pro access and recording permission</li>
         <li>Built-in voice and video during the room session</li>
-        <li>Free daily hosting for up to 4 people; Plus from $7.99/mo — {PRICING_CANCELLATION_NOTE}</li>
+        <li>Free daily hosting for up to 4 people; Plus from {PRICING_PLUS_SHORT} — {PRICING_CANCELLATION_NOTE}</li>
       </ul>
       <p className="text-foreground/80 mb-8">
         <strong>Best for:</strong> Long-distance couples on Crunchyroll with

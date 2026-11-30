@@ -2,7 +2,8 @@ import { disneyPlusRoutePath, hboMaxCatalogPath, MAX_ROOM_ID_CHARS, type RoomLob
 import { catalogRoomProvider } from "./catalog-room-routes";
 import { buildRoomShareableUrl } from "./room-url";
 
-export const ROOMS_PILOT = import.meta.env.WXT_EXTENSION_CHANNEL === "staging";
+export const ROOMS_PILOT = import.meta.env.WXT_EXTENSION_CHANNEL === "staging" ||
+	import.meta.env.WXT_EXTENSION_CHANNEL === "production";
 export const ROOM_LAUNCH_MESSAGE = "ANIDACHI_POPUP_ROOM_LAUNCH";
 
 export function isDisneyRoomSurface(href?: string): boolean {

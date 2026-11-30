@@ -32,6 +32,7 @@ class MigrationRelease(TestCase):
                     "POST", f"/v1/projects/{project}/cli/login-role", body=b'{"read_only":false}',
                     headers={"Authorization": "Bearer example-project-token", "Content-Type": "application/json"})
                 preview, apply = cli.call_args_list
+                self.assertIn("--include-all", apply.args[0])
                 self.assertEqual(preview.args[0], [*apply.args[0], "--dry-run"])
                 self.assertEqual(apply.args[0][-1],
                                  f"postgresql://cli_login_postgres.{project}@{host}:5432/postgres?sslmode=verify-full")

@@ -9,7 +9,6 @@ import { OnboardingTokenSchema } from "@anidachi/protocol";
 type Props = {
 	headingLevel?: 1 | 2;
 	showPlanMatrix?: boolean;
-	previewBlackFriday?: boolean;
 };
 
 function SelectedPricing(props: Props) {

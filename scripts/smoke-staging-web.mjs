@@ -92,8 +92,32 @@ async function verifyPlatformCopy(stagingCookie) {
     const page = await fetchManual(path, { headers });
     assertStatus(page, 200, path);
     const html = await assertTextIncludes(page, allowance, path);
+    if (path === "/de/preise" && !["BLACK FRIDAY", "4,99", "7,99"].every(text => html.includes(text))) {
+      throw new Error(path + ": missing German monthly offer");
+    }
     if (path === "/de/preise" && /20 Min(?:uten|\.) (?:pro|am) Tag/i.test(html)) {
       throw new Error(path + ": outdated daily allowance in the German pricing table");
+    }
+  }
+  // The English plan picker hydrates from the selected query string. The home
+  // page also publishes the monthly prices as server-rendered structured data.
+  const home = await fetchManual("/", { headers });
+  assertStatus(home, 200, "staging home");
+  const homeHtml = await home.text();
+  const app = [...homeHtml.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+    .map(match => JSON.parse(match[1])).find(schema => schema["@type"] === "SoftwareApplication");
+  for (const [name, price] of [["AniDachi Plus", "4.99"], ["AniDachi Pro", "7.99"]]) {
+    if (!app?.offers?.offers?.some(offer => offer.name === name && offer.price === price && offer.priceCurrency === "USD")) {
+      throw new Error("Missing published monthly price for " + name);
+    }
+  }
+  const offerResponse = await fetchManual("/api/billing/offer", { headers });
+  assertStatus(offerResponse, 200, "staging billing offer");
+  const offer = await offerResponse.json();
+  for (const [catalog, plus, pro] of [[offer.prices, 499, 799], [offer.yearlyPrices, 7670, 14390]]) {
+    if (catalog?.plus?.unitAmount !== plus || catalog?.pro?.unitAmount !== pro ||
+        catalog.plus.currency !== "usd" || catalog.pro.currency !== "usd") {
+      throw new Error("The staging Stripe catalog does not match the published USD prices");
     }
   }
   const llms = await fetchManual("/llms.txt", { headers });

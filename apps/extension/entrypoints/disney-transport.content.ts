@@ -3,7 +3,6 @@ import { listenDisneyTransport } from "../src/source-adapters/disneyplus/native-
 
 export default defineContentScript({
   matches: ["https://www.disneyplus.com/*"],
-  exclude: import.meta.env.WXT_EXTENSION_CHANNEL === "production" ? ["chrome"] : [],
   runAt: "document_start",
   world: "MAIN",
   main() {

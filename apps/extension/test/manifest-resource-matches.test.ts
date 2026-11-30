@@ -77,6 +77,7 @@ function manifest() {
 				all_frames: false,
 				js: ["prime.js"],
 			},
+			{ world: "MAIN", matches: ["https://www.disneyplus.com/*"], run_at: "document_start", all_frames: false, js: ["content-scripts/disney-transport.js", "content-scripts/disney-portrait.js"] },
 			{ world: "MAIN", matches: hboOrigins, run_at: "document_start", all_frames: false, js: ["content-scripts/hbomax.js"] },
 		],
 	};

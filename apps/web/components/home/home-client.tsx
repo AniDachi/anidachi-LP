@@ -18,8 +18,7 @@ import styles from "./home-sections.module.css";
 /** The homepage sections. German (/de) passes locale="de"; the demo and review quotes stay English. */
 export function HomeClient({
 	locale = "en",
-	previewBlackFriday = false,
-}: { locale?: PageLocale; previewBlackFriday?: boolean } = {}) {
+}: { locale?: PageLocale } = {}) {
 	const de = locale === "de";
 	const pageRef = useRef<HTMLElement>(null);
 	useHomeScrollAssist(pageRef);
@@ -38,7 +37,7 @@ export function HomeClient({
 			{de ? (
 				<PricingSectionDe pagePath="/de" />
 			) : (
-				<PricingSelection previewBlackFriday={previewBlackFriday} />
+				<PricingSelection />
 			)}
 			<StoreReviews title={de ? UI_STRINGS.de.reviewsTitle : undefined} />
 			<HomeFAQ locale={locale} />

@@ -51,7 +51,7 @@ function fixture() {
 			},
 		},
 	} as unknown as Stripe;
-	return { prices, inventories, stripe, reads };
+	return { prices, byId, inventories, stripe, reads };
 }
 
 async function configured(
@@ -260,6 +260,29 @@ test("LIVE catalog verifies monthly product isolation and rejects TEST prices", 
 				if (saved[i] === undefined) delete process.env[k];
 				else process.env[k] = saved[i];
 			});
+		}
+	});
+});
+
+test("Black Friday and original monthly subscribers remain eligible on the same products", async () => {
+	await configured(async (f) => {
+		const key = "STRIPE_PRICE_ID_PLUS_BLACK_FRIDAY_TEST";
+		const previous = process.env[key];
+		try {
+			const sale = { ...f.prices[0], id: "price_bf_plus", unit_amount: 499 };
+			process.env[key] = sale.id;
+			f.byId.set(sale.id, sale);
+			f.inventories.get("prod_plus")!.data.push(sale);
+			const result = await verifyCancellationCatalog(f.stripe);
+			assert.deepEqual(result.monthlyPriceIds.sort(), [
+				"price_bf_plus",
+				"price_plus_month",
+				"price_pro_month",
+			]);
+			assert.deepEqual(result.productIds, ["prod_plus", "prod_pro"]);
+		} finally {
+			if (previous === undefined) delete process.env[key];
+			else process.env[key] = previous;
 		}
 	});
 });

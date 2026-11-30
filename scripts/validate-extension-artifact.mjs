@@ -25,12 +25,15 @@ const manifestPath = path.join(dir, "manifest.json");
 const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
 const hostPermissions = manifest.host_permissions ?? [];
 const scripts = manifest.content_scripts ?? [];
-const portraitScripts = scripts.filter(script => script.js?.includes("content-scripts/disney-portrait.js"));
-if (portraitScripts.length > (channel === "staging" ? 1 : 0)) throw new Error("Unexpected Disney portrait bridge");
-for (const script of portraitScripts) assertExactAllowlist("Disney portrait bridge", script.matches, ["https://www.disneyplus.com/*"]);
-const contentMatches = scripts.filter(script => !portraitScripts.includes(script)).flatMap(
-  (script) => script.matches ?? [],
-);
+for (const name of ["disney-portrait", "disney-transport"]) {
+  const bridges = scripts.filter(script => script.js?.includes(`content-scripts/${name}.js`));
+  if (bridges.length !== 1 || bridges[0].world !== "MAIN" ||
+      bridges[0].run_at !== "document_start" || bridges[0].all_frames === true) {
+    throw new Error(`Expected one top-frame ${name} MAIN bridge at document_start`);
+  }
+  assertExactAllowlist(name, bridges[0].matches, ["https://www.disneyplus.com/*"]);
+}
+const contentMatches = scripts.flatMap(script => script.matches ?? []);
 const permissions = manifest.permissions ?? [];
 const optionalPermissions = manifest.optional_permissions ?? [];
 
@@ -93,12 +96,12 @@ const amazonVideoMatches = [
 
 const hboOrigins = ["www.hbomax.com", "play.hbomax.com", "hbomax.com", "play.max.com", "www.max.com", "max.com"]
   .map(host => `https://${host}/*`);
-const stagingVideoOrigins = channel === "staging" ? [
+const disneyAndHboOrigins = [
   "https://www.disneyplus.com/*",
   ...hboOrigins,
-] : [];
+];
 const videoContentMatches = [
-  ...stagingVideoOrigins,
+  ...disneyAndHboOrigins,
   "https://youtube.com/*",
   "https://*.youtube.com/*",
   "https://youtu.be/*",
@@ -112,7 +115,7 @@ const videoContentMatches = [
 ];
 
 const videoOrigins = [
-  ...stagingVideoOrigins,
+  ...disneyAndHboOrigins,
   "https://youtube.com/*",
   "https://*.youtube.com/*",
   "https://youtu.be/*",
@@ -167,7 +170,7 @@ const expectedByChannel = {
     extensionId: "ndkfphbchhfephdodcpehdcoclojagje",
   },
   production: {
-    name: "AniDachi: Watch Together, Synced Watch Party",
+    name: "AniDachi: Watch Party & Watch Together for Movies, Shows & Anime",
     web: "https://www.anidachi.app/*",
     api: "https://anidachi-api-production.vladislav-gul7.workers.dev/*",
     hostPermissions: [
@@ -207,12 +210,10 @@ if (primeMainScripts.length !== 1 || primeMainScripts[0].all_frames === true ||
 assertExactAllowlist("Prime MAIN matches", primeMainScripts[0].matches, expectedPrimeMatches);
 const hboMain = (manifest.content_scripts ?? []).filter(script =>
   script.world === "MAIN" && script.matches?.some(match => hboOrigins.includes(match)));
-if (channel === "staging") {
-  if (hboMain.length !== 1 || hboMain[0].run_at !== "document_start" || hboMain[0].all_frames === true ||
-      !hboMain[0].js?.includes("content-scripts/hbomax.js"))
-    throw new Error("Staging HBO Max requires one top-frame catalog bridge at document_start");
-  assertExactAllowlist("HBO MAIN matches", hboMain[0].matches, hboOrigins);
-}
+if (hboMain.length !== 1 || hboMain[0].run_at !== "document_start" || hboMain[0].all_frames === true ||
+    !hboMain[0].js?.includes("content-scripts/hbomax.js"))
+  throw new Error("HBO Max requires one top-frame catalog bridge at document_start");
+assertExactAllowlist("HBO MAIN matches", hboMain[0].matches, hboOrigins);
 const overlayScripts = (manifest.content_scripts ?? []).filter((script) =>
   script.world !== "MAIN" && (script.matches ?? []).includes("https://*.primevideo.com/*"));
 if (overlayScripts.length !== 1) throw new Error("Expected one Prime overlay content script");
@@ -227,11 +228,15 @@ const tile = publicResources.find(entry => entry.resources?.includes("prime-medi
 assertExactAllowlist("logo resource", logo?.resources ?? [], ["Anidachi_logo.png"]);
 assertExactAllowlist("logo match", logo?.matches ?? [], videoOrigins);
 assertExactAllowlist("Prime tile resource", tile?.resources ?? [], ["prime-media-tile.html", "prime-media-permission.html"]);
-assertExactAllowlist("Prime tile match", tile?.matches ?? [], ["https://www.youtube.com/*", "https://youtube.com/*", "https://m.youtube.com/*", "https://crunchyroll.com/*", "https://www.crunchyroll.com/*", ...stagingVideoOrigins, ...videoOrigins.filter(origin => origin === "https://www.netflix.com/*" || origin.includes(".primevideo.com/") || origin.includes(".amazon."))]);
+assertExactAllowlist("Prime tile match", tile?.matches ?? [], ["https://www.youtube.com/*", "https://youtube.com/*", "https://m.youtube.com/*", "https://crunchyroll.com/*", "https://www.crunchyroll.com/*", ...disneyAndHboOrigins, ...videoOrigins.filter(origin => origin === "https://www.netflix.com/*" || origin.includes(".primevideo.com/") || origin.includes(".amazon."))]);
 if (!permissions.includes("offscreen")) throw new Error("Missing offscreen permission for persistent Prime calls");
 
 if (manifest.name !== expected.name) {
   throw new Error(`Expected manifest.name ${expected.name}, got ${manifest.name}`);
+}
+
+if (channel === "production" && manifest.description !== "Ambient watch-party overlay for watching online video together.") {
+  throw new Error("Unexpected Chrome Web Store summary");
 }
 
 if (manifest.version_name !== undefined) {

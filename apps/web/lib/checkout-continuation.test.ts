@@ -20,8 +20,8 @@ const offer = {
 	paidHostingActive: true,
 	validForMs: 60000,
 	prices: {
-		plus: { unitAmount: 799, currency: "usd" },
-		pro: { unitAmount: 1499, currency: "usd" },
+		plus: { unitAmount: 499, currency: "usd" },
+		pro: { unitAmount: 799, currency: "usd" },
 	},
 	yearlyPrices: {
 		plus: { unitAmount: 7670, currency: "usd" },
@@ -430,7 +430,7 @@ test("checkout selection rejects foreign, malformed and duplicate targets", () =
 
 for (const [plan, billing, cents] of [
 	["plus", "yearly", 7670],
-	["pro", "monthly", 1499],
+	["pro", "monthly", 799],
 ] as const) {
 	test(`resumes ${plan} ${billing} exactly once, including StrictMode`, async () => {
 		const bodies: Record<string, unknown>[] = [];

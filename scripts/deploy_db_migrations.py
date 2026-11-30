@@ -44,7 +44,8 @@ def deploy():
         print(f"::add-mask::{masked}", flush=True)
     cli_env.update(PGPASSWORD=password, PGSSLROOTCERT=str(CA_CERT), PGSSLMODE="verify-full")
     database = f"postgresql://{quote(role, safe='')}.{project}@{host}:5432/postgres?sslmode=verify-full"
-    command = ["supabase", "--workdir", "apps/web", "db", "push", "--db-url", database]
+    # Independently released topics can have earlier versions than a migration already live.
+    command = ["supabase", "--workdir", "apps/web", "db", "push", "--include-all", "--db-url", database]
     subprocess.run([*command, "--dry-run"], env=cli_env, check=True)
     subprocess.run(command, env=cli_env, check=True)
 

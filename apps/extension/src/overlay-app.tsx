@@ -7099,9 +7099,9 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 			{ghostCamSession.permissionRequests?.map(request => <PrimeDevicePermissionPrompt key={request.ticket} {...request} />)}
 			<PlayerOnboarding
 				adapter={adapter}
-				popupHostId={import.meta.env.WXT_EXTENSION_CHANNEL === "staging" && isHost && isConnected && roomSnapshotReady ? participant?.id : undefined}
+				popupHostId={ROOMS_PILOT && isHost && isConnected && roomSnapshotReady ? participant?.id : undefined}
 				popupTourRoom={popupTourRoom}
-				showCatalogTip={import.meta.env.WXT_EXTENSION_CHANNEL === "staging" &&
+				showCatalogTip={ROOMS_PILOT &&
 					["netflix", "primevideo", "disneyplus", "hbomax", "crunchyroll", "youtube"].includes(adapter.provider)}
 				ready={adapterActive && identityLoaded && !extensionContextInvalidated}
 				canStart={() =>
