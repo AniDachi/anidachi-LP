@@ -662,6 +662,11 @@ export const guideLinks: GuideLinkItem[] = [
 		tags: ["template-c", "discord", "pillar-prime-video"],
 	},
 	{
+		href: "/guides/teleparty-prime-video",
+		label: "Teleparty on Amazon Prime Video",
+		tags: ["template-c", "teleparty", "pillar-prime-video"],
+	},
+	{
 		href: "/guides/how-to-stream-disney-plus-on-discord",
 		label: "How to Stream Disney Plus on Discord",
 		tags: ["template-c", "discord", "pillar-disney-plus"],

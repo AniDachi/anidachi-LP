@@ -110,9 +110,11 @@ async function pool<T, R>(items: T[], size: number, fn: (item: T) => Promise<R>)
 }
 
 /** Crawl every sitemap URL and collect body links (main content, navigation excluded). */
-async function crawlInbound(base: string): Promise<{ inbound: Map<string, InboundLink[]>; outbound: Map<string, Set<string>> }> {
+async function crawlInbound(base: string): Promise<{ inbound: Map<string, InboundLink[]>; outbound: Map<string, Set<string>> } | null> {
   const xml = await (await fetch(`${base}/sitemap.xml`)).text();
   const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname.replace(/\/$/, "") || "/");
+  // Previews and staging serve an empty sitemap on purpose, so there is nothing to crawl.
+  if (paths.length === 0) return null;
   const inbound = new Map<string, InboundLink[]>();
   const outbound = new Map<string, Set<string>>();
   await pool(paths, 8, async (from) => {
@@ -184,6 +186,9 @@ async function main() {
   assertNotGated(opt.base, targets[0].path, first.html);
 
   const crawl = opt.links ? await crawlInbound(opt.base) : null;
+  if (opt.links && !crawl) {
+    console.log(`Link checks skipped: ${opt.base}/sitemap.xml lists no pages (previews and staging leave it empty). Run against production for incoming links.`);
+  }
 
   const pages: { path: string; page: ExtractedPage }[] = [];
   const findings: Finding[] = [];

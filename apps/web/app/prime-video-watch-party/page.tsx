@@ -257,7 +257,9 @@ export default function PrimeVideoWatchPartyPage() {
         Teleparty Premium: $6.59 a month, or $47.88 a year, according to its support
         FAQ on 30 November 2026. Pick Teleparty if your group needs phones or a very
         large party. Pick AniDachi if you want calls included and rooms that stay in
-        sync through ads. For Teleparty&apos;s tiers and privacy, read{" "}
+        sync through ads. Setup and fixes are in{" "}
+        <Link href="/guides/teleparty-prime-video">Teleparty on Amazon Prime</Link>, and
+        tiers and privacy in{" "}
         <Link href="/guides/is-teleparty-free">is Teleparty free and safe</Link>.
       </p>
 
