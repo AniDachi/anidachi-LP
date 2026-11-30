@@ -18,6 +18,7 @@ import {
 	PRICING_PLAN_MATRIX_COLUMNS,
 	PRICING_TIERS,
 	PUBLISHED_PRICING,
+	REGULAR_MONTHLY_USD_CENTS,
 	type CheckoutTier,
 	type PricingTierId,
 } from "@/lib/pricing-tiers";
@@ -56,16 +57,12 @@ function FeatureList({ features }: { features: string[] }) {
 	);
 }
 
-const BLACK_FRIDAY_MONTHLY_PRICES = { plus: "$4.99", pro: "$7.99" } as const;
-
 export function Pricing({
-	previewBlackFriday = false,
 	headingLevel = 2,
 	showPlanMatrix = false,
 	initialPeriod = "monthly",
 	onboarding,
 }: {
-	previewBlackFriday?: boolean;
 	/** Use 1 on the dedicated /pricing page so the page has a single H1. */
 	headingLevel?: 1 | 2;
 	/** Full plan-limits table — keep on `/pricing`, omit from homepage `#pricing`. */
@@ -98,7 +95,6 @@ export function Pricing({
 	const departures = useRef(0);
 	const lifetime = useRef<AbortController | null>(null);
 	const lastAttemptedTier = useRef<CheckoutTier | null>(null);
-	const previewMonthly = previewBlackFriday && period === "monthly";
 	const displayPrices = PUBLISHED_PRICING[period];
 	const showTrialTerms = hasConfirmedTrialOffer(offer);
 	// The legacy allowance can end at the activation boundary carried by the
@@ -293,10 +289,6 @@ export function Pricing({
 
 	const handleSubscribe = async (tier: CheckoutTier) => {
 		if (checkoutLock.current) return;
-		if (previewMonthly && offer?.action !== "manage") {
-			window.alert("This Black Friday offer is a staging preview. Checkout is unavailable.");
-			return;
-		}
 		checkoutLock.current = true;
 		let checkedDeparture = departures.current;
 		const guard = async (owner: string) => {
@@ -563,17 +555,14 @@ export function Pricing({
 							}}
 						>
 							{value === "monthly" ? "Monthly" : "Yearly"}
-							{value === "yearly" ? <span>−20%</span> : null}
 						</button>
 					))}
 				</div>
-				<p className="pricing-plans__yearly-benefit">
-					{previewMonthly ? (
+				{period === "monthly" && (
+					<p className="pricing-plans__yearly-benefit">
 						<span className="pricing-plans__sale">BLACK FRIDAY</span>
-					) : (
-						<><strong>2+ months free</strong> {previewBlackFriday ? "vs. standard monthly pricing" : "with yearly billing"}</>
-					)}
-				</p>
+					</p>
+				)}
 
 				{checkoutError ? (
 					<div
@@ -611,8 +600,7 @@ export function Pricing({
 								className={`pricing-plans__card ${highlighted ? "pricing-plans__card--featured" : ""}`}
 							>
 								<TierCardBody
-									previewBlackFriday={previewBlackFriday}
-									tier={tier}
+										tier={tier}
 									highlighted={highlighted}
 									isSubmitting={isSubmitting}
 									submittingTier={submittingTier}
@@ -682,7 +670,6 @@ export function Pricing({
 }
 
 function TierCardBody({
-	previewBlackFriday,
 	tier,
 	highlighted,
 	isSubmitting,
@@ -696,7 +683,6 @@ function TierCardBody({
 	period,
 	headingLevel,
 }: {
-	previewBlackFriday: boolean;
 	tier: (typeof PRICING_TIERS)[number];
 	highlighted: boolean;
 	isSubmitting: boolean;
@@ -724,20 +710,11 @@ function TierCardBody({
 			]
 		: tier.features;
 	const yearly = period === "yearly" && !!paidTier;
-	const salePrice = previewBlackFriday && !yearly && paidTier
-		? BLACK_FRIDAY_MONTHLY_PRICES[paidTier]
+	const regularPrice = !yearly && paidTier
+		? formatMonthlyPrice({ unitAmount: REGULAR_MONTHLY_USD_CENTS[paidTier], currency: "usd" })
 		: null;
 	const selectedPrice = paidTier && prices ? prices[paidTier] : null;
 	const annualPrice = yearly ? selectedPrice : null;
-	const yearlySavings =
-		paidTier && annualPrice
-			? formatMonthlyPrice({
-					...annualPrice,
-					unitAmount:
-						PUBLISHED_PRICING.monthly[paidTier].unitAmount * 12 -
-						annualPrice.unitAmount,
-				})
-			: null;
 	const amount =
 		yearly && annualPrice
 			? { ...annualPrice, unitAmount: annualPrice.unitAmount / 12 }
@@ -772,7 +749,7 @@ function TierCardBody({
 								offer.trialAvailable &&
 								offer.trialMode === "cardless")
 							? `Renews at ${recurringAmount}/${unit}.`
-							: "Renews automatically. Cancel anytime.";
+							: `Renews automatically at ${recurringAmount}/${unit}. Cancel anytime.`;
 	const termsDetail =
 		trialOffered && offer?.trialMode === "cardless"
 			? `Continue for ${recurringAmount}/${unit} only if you enable renewal.`
@@ -800,10 +777,10 @@ function TierCardBody({
 					aria-atomic="true"
 				>
 					<div className="pricing-plans__price-line">
-						{salePrice ? (
+						{regularPrice ? (
 							<div className="pricing-plans__sale-price">
-								<del aria-label={`Regular price ${price}`}>{price}</del>
-								<span className="pricing-plans__amount">{salePrice}</span>
+								<del aria-label={`Regular price ${regularPrice}`}>{regularPrice}</del>
+								<span className="pricing-plans__amount">{price}</span>
 							</div>
 						) : (
 							<span className="pricing-plans__amount">{price}</span>
@@ -825,11 +802,7 @@ function TierCardBody({
 							)}
 						</p>
 					) : null}
-					{yearlySavings ? (
-						<p className="pricing-plans__savings">
-							Save <strong>{yearlySavings} / year</strong> vs {previewBlackFriday ? "standard monthly pricing" : "monthly"}
-						</p>
-					) : null}
+
 				</div>
 				{paidTier ? (
 					<Button
@@ -878,9 +851,7 @@ function TierCardBody({
 					className="pricing-plans__button-note"
 					id={`pricing-${tier.id}-terms`}
 				>
-					{salePrice && offer?.action !== "manage" ? (
-						"Staging preview only."
-					) : paidTier ? (
+					{paidTier ? (
 						<>
 							{termsSummary ? <strong>{termsSummary}</strong> : null}
 							{termsDetail ? <span>{termsDetail}</span> : null}

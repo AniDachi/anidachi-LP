@@ -1,6 +1,7 @@
 import { getSeoSiteOrigin } from "@/lib/site-url";
 import { CHROME_WEB_STORE_URL } from "@/lib/install-cta";
 import { homePlatforms } from "@/lib/home-platforms";
+import { PRICING_PLUS_MONTHLY, PRICING_PRO_MONTHLY } from "@/lib/pricing-tiers";
 import { PRICING_FREE20_SUMMARY } from "@/lib/pricing-copy";
 import { WATCH_PARTY_FEATURES } from "@/lib/product-facts";
 import { PUBLIC_SOCIAL_LINKS } from "@/lib/public-social-links";
@@ -73,7 +74,7 @@ export function SoftwareApplicationJsonLd() {
       "@type": "AggregateOffer",
       priceCurrency: "USD",
       lowPrice: "0",
-      highPrice: "14.99",
+      highPrice: PRICING_PRO_MONTHLY.toFixed(2),
       offerCount: 3,
       offers: [
         {
@@ -89,9 +90,8 @@ export function SoftwareApplicationJsonLd() {
           "@type": "Offer",
           name: "AniDachi Plus",
           description: "Monthly Plus subscription. Yearly billing is also available; see pricing for the yearly total and billing terms.",
-          price: "7.99",
+          price: PRICING_PLUS_MONTHLY.toFixed(2),
           priceCurrency: "USD",
-          priceValidUntil: "2027-12-31",
           availability: "https://schema.org/InStock",
           url: `${siteUrl}/pricing`,
         },
@@ -99,9 +99,8 @@ export function SoftwareApplicationJsonLd() {
           "@type": "Offer",
           name: "AniDachi Pro",
           description: "Monthly Pro subscription. Yearly billing is also available; see pricing for the yearly total and billing terms.",
-          price: "14.99",
+          price: PRICING_PRO_MONTHLY.toFixed(2),
           priceCurrency: "USD",
-          priceValidUntil: "2027-12-31",
           availability: "https://schema.org/InStock",
           url: `${siteUrl}/pricing`,
         },

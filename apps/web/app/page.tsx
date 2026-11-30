@@ -16,12 +16,9 @@ export const metadata: Metadata = {
 export const revalidate = 300;
 
 export default function Home() {
-	const previewBlackFriday =
-		process.env.VERCEL_ENV === "preview" &&
-		process.env.VERCEL_GIT_COMMIT_REF === "staging";
 	return (
 		<>
-			<HomeClient previewBlackFriday={previewBlackFriday} />
+			<HomeClient />
 			<SoftwareApplicationJsonLd />
 			<FAQPageJsonLd questions={homeFAQ} />
 			<HowToJsonLd

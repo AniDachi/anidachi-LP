@@ -19,7 +19,7 @@ export function uninstallService() {
 		stripe,
 		secret: getJwtSecret(),
 		config: uninstallCampaignConfig,
-		catalog: () => readUninstallCatalog(stripe),
+		catalog: (priceId) => readUninstallCatalog(stripe, priceId),
 		purchaseOffer: getPricingOffer,
 		account: readUninstallAccount,
 		readClaim: readRetentionClaim,

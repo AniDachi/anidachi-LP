@@ -56,8 +56,8 @@ test("published room limits and platform access match the active plan policies",
 		PRICING_TIERS.map(({ id, priceDisplay }) => ({ id, priceDisplay })),
 		[
 			{ id: "free", priceDisplay: "$0" },
-			{ id: "plus", priceDisplay: "$7.99" },
-			{ id: "pro", priceDisplay: "$14.99" },
+			{ id: "plus", priceDisplay: "$4.99" },
+			{ id: "pro", priceDisplay: "$7.99" },
 		],
 	);
 });

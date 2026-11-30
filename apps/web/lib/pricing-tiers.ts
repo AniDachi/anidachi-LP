@@ -7,10 +7,12 @@ export type CheckoutTier = "plus" | "pro";
 
 // Published site content, independent of Stripe/account availability. Checkout
 // must verify these displayed amounts against its server-owned Stripe prices.
+export const REGULAR_MONTHLY_USD_CENTS = { plus: 799, pro: 1499 } as const;
+
 export const PUBLISHED_PRICING: Record<BillingPeriod, PricingPrices> = {
   monthly: {
-    plus: { unitAmount: 799, currency: "usd" },
-    pro: { unitAmount: 1499, currency: "usd" },
+    plus: { unitAmount: 499, currency: "usd" },
+    pro: { unitAmount: 799, currency: "usd" },
   },
   yearly: {
     plus: { unitAmount: 7670, currency: "usd" },
@@ -29,8 +31,8 @@ export function pricingCheckoutCtaLabel(tier: CheckoutTier): string {
   return tier === "pro" ? "Start Pro" : "Start Plus";
 }
 
-export const PRICING_PLUS_SHORT = "$7.99/mo";
-export const PRICING_PRO_SHORT = "$14.99/mo";
+export const PRICING_PLUS_SHORT = `${PRICING_PLUS_LABEL}/mo`;
+export const PRICING_PRO_SHORT = `${PRICING_PRO_LABEL}/mo`;
 
 export type PricingTierId = "free" | CheckoutTier;
 
