@@ -1,4 +1,7 @@
 "use client";
+import {requestPrimeLaunch,primeResumeMessage} from "@/lib/prime-launch-client";
+import type {PrimeNavigation} from "@anidachi/protocol";
+
 
 import { WATCH_HISTORY_OWNER_HEADER } from "../../../lib/watch-history-owner";
 
@@ -20,7 +23,8 @@ import {
 import { RefreshCw, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api, ApiError } from "@/lib/client-api";
-import { LibraryEmptyState } from "./library-empty-state";
+import { LibraryRecordingPrompt } from "./library-recording-prompt";
+import { requestExtensionPresence } from "@/lib/extension-presence-client";
 import { WatchLibraryCapacity } from "./watch-library-capacity";
 import { HistoryBrowser, HistoryActions, type HistoryPlatform } from "./history-browser";
 import { useAccountViewState } from "@/components/account/account-workspace-state";
@@ -30,16 +34,19 @@ type Notice = { tone: "success" | "error"; text: string };
 export function WatchLibraryClient({
   initialHistory,
   initialAccess = "allowed",
+  extensionId,
 }: {
   initialHistory: WatchHistoryResponse;
   initialPreferences: WatchHistoryPreferencesResponse;
   initialAccess?: "allowed" | "plan_required";
+  extensionId?:string|null;
 }) {
   const ownerGenerationKey = `${initialHistory.meta.ownerUserId}:${initialHistory.meta.accountGeneration}:${initialAccess}`;
   return (
     <WatchLibraryOwnerClient
       initialHistory={initialHistory}
       initialAccess={initialAccess}
+      extensionId={extensionId}
       key={ownerGenerationKey}
     />
   );
@@ -48,9 +55,11 @@ export function WatchLibraryClient({
 function WatchLibraryOwnerClient({
   initialHistory,
   initialAccess = "allowed",
+  extensionId,
 }: {
   initialHistory: WatchHistoryResponse;
   initialAccess?: "allowed" | "plan_required";
+  extensionId?:string|null;
 }) {
   const [accessState, setAccessState] = useState<string>(initialAccess);
   const canRead = accessState === "allowed" || accessState === "plan_required";
@@ -65,6 +74,7 @@ function WatchLibraryOwnerClient({
   const [loading, setLoading] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
   const [busyAction, setBusyAction] = useState<string | null>(null);
+  const [primeFallback,setPrimeFallback]=useState<{url:string;navigation?:PrimeNavigation}|null>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
   const operationRevision = useRef(0);
   const mutationInFlight = useRef(false);
@@ -89,7 +99,7 @@ function WatchLibraryOwnerClient({
     try {
       const access = WatchHistoryAccessSchema.parse(
         await api<unknown>("/api/watch-history/v3/access", {
-          headers: { [WATCH_HISTORY_OWNER_HEADER]: ownerUserId },
+          headers: { "x-anidachi-prime-navigation":"1", [WATCH_HISTORY_OWNER_HEADER]: ownerUserId },
         }),
       );
       if (access.ownerUserId !== ownerUserId)
@@ -135,12 +145,12 @@ function WatchLibraryOwnerClient({
   }, [hideInaccessible]);
 
   const readPage = useCallback(async (cursor: string | null = null, signal?: AbortSignal) => {
-    const query = new URLSearchParams({ limit: "24", providerVersion: "2" });
+    const query = new URLSearchParams({ limit: "24", providerVersion: "5" });
     if (cursor) query.set("cursor", cursor);
     const filtered = provider !== "all";
     if (filtered) { query.set("mode", "personal"); query.set("provider", provider); }
     const value = await api<unknown>(`/api/watch-history/v3${filtered ? "/browse" : ""}?${query}`, {
-      signal, headers: { [WATCH_HISTORY_OWNER_HEADER]: ownerUserId },
+      signal, headers: { "x-anidachi-prime-navigation":"1", [WATCH_HISTORY_OWNER_HEADER]: ownerUserId },
     });
     const page = parseOwnedHistory(filtered ? WatchHistoryBrowseResponseSchema.parse(value).history : value, ownerUserId);
     if (filtered && page.items.some(item => item.provider !== provider)) throw new Error("History platform changed");
@@ -306,7 +316,7 @@ function WatchLibraryOwnerClient({
         const acknowledgement = WatchHistoryDeletionAckSchema.parse(
           await api<unknown>("/api/watch-history/v3/delete", {
             method: "POST",
-            headers: { [WATCH_HISTORY_OWNER_HEADER]: ownerUserId },
+            headers: { "x-anidachi-prime-navigation":"1", [WATCH_HISTORY_OWNER_HEADER]: ownerUserId },
             body: JSON.stringify({
               schemaVersion: 3,
               clientMutationId: crypto.randomUUID(),
@@ -379,15 +389,17 @@ function WatchLibraryOwnerClient({
       provider: WatchHistoryItem["provider"],
       sourceUrl: string,
       currentTime: number,
+      navigation?:PrimeNavigation,
     ) => {
       if (busyAction || mutationInFlight.current || !canRead) return;
-      if (provider !== "crunchyroll" && provider !== "youtube" && provider !== "netflix") return;
+      if (provider !== "crunchyroll" && provider !== "youtube" && provider !== "netflix" && provider !== "primevideo" && provider !== "disneyplus" && provider !== "hbomax") return;
       const revision = operationRevision.current;
       const generation = history.meta.accountGeneration;
       const current = () =>
         mounted.current &&
         operationRevision.current === revision &&
         !mutationInFlight.current;
+      setPrimeFallback(null);
       setBusyAction("resume");
       setNotice(null);
       try {
@@ -406,7 +418,12 @@ function WatchLibraryOwnerClient({
           sourceUrl,
           currentTime,
         });
-        if (current()) window.location.assign(url);
+        if (current()) {
+          if(provider==='primevideo') {
+            const opened=await requestPrimeLaunch(extensionId??null,primeResumeMessage(url,ownerUserId,navigation),current);
+            if(current()&&!opened)setPrimeFallback({url,navigation});
+          } else window.location.assign(url);
+        }
       } catch (error) {
         if (current()) {
           hideInaccessible(error);
@@ -427,8 +444,32 @@ function WatchLibraryOwnerClient({
       ownerUserId,
       readAccess,
       hideInaccessible,
+      extensionId,
     ],
   );
+
+  const [installed, setInstalled] = useState<boolean | null>(null);
+  useEffect(() => {
+    setInstalled(null);
+    if (!extensionId) return;
+    let pending: AbortController | undefined;
+    const check = () => {
+      pending?.abort();
+      const controller = new AbortController();
+      pending = controller;
+      void requestExtensionPresence(extensionId, controller.signal).then(present => {
+        if (!controller.signal.aborted) setInstalled(present);
+      });
+    };
+    check();
+    const unbind = bindWatchHistoryPageRefresh({ refresh: check });
+    window.addEventListener("pageshow", check);
+    return () => {
+      pending?.abort();
+      unbind();
+      window.removeEventListener("pageshow", check);
+    };
+  }, [extensionId]);
 
   // A filtered page is not evidence that the user's entire library is empty.
   const emptyLibrary = canRead && provider === "all" && historyProvider === "all"
@@ -436,6 +477,12 @@ function WatchLibraryOwnerClient({
 
   return (
     <div className={`wh-page${emptyLibrary ? " wh-page-first-watch" : ""}`}>
+      {primeFallback && <aside role="status" className="wh-notice">
+        <p>Update or enable the AniDachi extension to keep Resume through provider redirects. You can also open a known link below.</p>
+        <p><a href={primeFallback.url}>Open on Prime Video</a></p>
+        {primeFallback.navigation?.routes.map(route => { const url = new URL(route.url); url.hash = new URL(primeFallback.url).hash; return <p key={route.url}><a href={url.toString()}>Open on {url.hostname}</a></p>; })}
+        <button type="button" onClick={() => setPrimeFallback(null)}>Dismiss</button>
+      </aside>}
       <header className="wh-page-heading">
         <div>
           <h1>Watch Library</h1>
@@ -467,14 +514,8 @@ function WatchLibraryOwnerClient({
           </HistoryActions>}
         </div>}
       </header>
-      {accessState === "plan_required" && !emptyLibrary && (
-        <p className="wh-hint" role="status">
-          Your saved history stays here. Plus or Pro unlocks recording and
-          progress editing.{" "}
-          <a href="/pricing" className="text-brand-orange">
-            View plans
-          </a>
-        </p>
+      {canRead && (
+        <LibraryRecordingPrompt empty={emptyLibrary} installed={installed} canRecord={accessState === "allowed"} />
       )}
       {notice && (
         <div
@@ -490,9 +531,7 @@ function WatchLibraryOwnerClient({
             ? "Update AniDachi to use personal history."
             : "History access is temporarily unavailable. Please retry."}
         </section>
-      ) : emptyLibrary ? (
-        <LibraryEmptyState canRecord={accessState === "allowed"} />
-      ) : (
+      ) : !emptyLibrary && (
         <HistoryBrowser
           key={`${ownerUserId}:${history.meta.accountGeneration}`}
           items={history.items}
@@ -851,7 +890,7 @@ function deleteScopeKey(target: WatchHistoryDeleteScope): string {
 
 function deleteConfirmation(target: WatchHistoryDeleteScope): string {
   if (target.scope === "all")
-    return "Clear all your AniDachi watch history on YouTube, Crunchyroll, and Netflix? This cannot be undone.";
+    return "Clear your AniDachi watch history for all streaming services? This cannot be undone.";
   if (target.scope === "title")
     return "Delete this title from your watch history?";
   return "Delete this episode from your watch history?";

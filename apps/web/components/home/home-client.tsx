@@ -16,7 +16,9 @@ import { UI_STRINGS, type PageLocale } from "@/lib/locale/ui-strings";
 import styles from "./home-sections.module.css";
 
 /** The homepage sections. German (/de) passes locale="de"; the demo and review quotes stay English. */
-export function HomeClient({ locale = "en" }: { locale?: PageLocale } = {}) {
+export function HomeClient({
+	locale = "en",
+}: { locale?: PageLocale } = {}) {
 	const de = locale === "de";
 	const pageRef = useRef<HTMLElement>(null);
 	useHomeScrollAssist(pageRef);
@@ -32,7 +34,11 @@ export function HomeClient({ locale = "en" }: { locale?: PageLocale } = {}) {
 			<UpcomingPlatforms locale={locale} />
 			<CompareTable locale={locale} />
 			<MainAppFeatures locale={locale} />
-			{de ? <PricingSectionDe pagePath="/de" /> : <PricingSelection />}
+			{de ? (
+				<PricingSectionDe pagePath="/de" />
+			) : (
+				<PricingSelection />
+			)}
 			<StoreReviews title={de ? UI_STRINGS.de.reviewsTitle : undefined} />
 			<HomeFAQ locale={locale} />
 		</main>

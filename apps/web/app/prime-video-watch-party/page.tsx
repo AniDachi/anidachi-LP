@@ -1,29 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { HowToJsonLd } from "@/components/json-ld";
 import { HubCtaBand } from "@/components/hub-cta-band";
 import { HubFeatureGrid, HubLandingLayout } from "@/components/hub-landing-layout";
 import { ResponsiveCompareTable } from "@/components/responsive-compare-table";
-import { SeoGuideNote, SeoGuideRelated } from "@/components/seo-guide-blocks";
+import { SeoGuideRelated } from "@/components/seo-guide-blocks";
 import type { TocHeading } from "@/components/table-of-contents";
-import { PRICING_FREE20_SUMMARY } from "@/lib/pricing-copy";
+import { SUPPORTED_PLATFORM_LIST, SUPPORTED_PLATFORMS } from "@/lib/product-facts";
+import { PRICING_FREE20_SUMMARY, PRICING_FREE_TIER_TABLE } from "@/lib/pricing-copy";
 import { getSeoSiteOrigin } from "@/lib/site-url";
 
-/**
- * Prime Video hub, published before launch (ANI-52 step 1, owner-approved 2026-11-11). It uses the
- * platform hub template, but Prime Video is NOT a supported AniDachi platform yet:
- * - the hero button is the generic install label and "Works today on" lists only supported platforms;
- * - the steps are how to watch Prime Video together today, without AniDachi, and there is no
- *   HowTo JSON-LD;
- * - Prime Video stays out of lib/product-facts.ts SUPPORTED_PLATFORMS.
- * Launch day (ANI-43 checklist): "Start a Prime Video Watch Party" button, the AniDachi install
- * steps with HowTo JSON-LD, Prime Video first in heroWorksOn, and update the status table.
- */
 const PAGE_PATH = "/prime-video-watch-party";
 const articleImage = `${getSeoSiteOrigin()}/opengraph-image.png`;
 
 const PAGE_TITLE = "Prime Video Watch Party (Amazon Watch Party)";
 const PAGE_DESCRIPTION =
-  "Amazon removed Watch Party from Prime Video in 2024. What still works to watch Prime Video together online, the account rules, and AniDachi's Prime Video plans.";
+  "Watch Prime Video together with AniDachi in desktop Chrome. Sync movies and episodes, invite friends, and chat or call. Amazon retired its own Watch Party in 2024.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -38,7 +30,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: PAGE_TITLE,
-    description: "Prime Video's Watch Party is gone. What still works to watch together.",
+    description: PAGE_DESCRIPTION,
     images: ["/opengraph-image.png"],
   },
 };
@@ -62,19 +54,18 @@ const SOURCES = [
   { href: "https://www.teleparty.com/support", label: "Teleparty support FAQ" },
 ];
 
-/** Works today without AniDachi. Replace with the AniDachi install steps (and HowTo JSON-LD) on launch day. */
-const todaySteps = [
+const howToSteps = [
   {
-    name: "Open the same title on your own account",
-    text: "Each person signs in to their own Prime Video and opens the same movie or episode. Say the episode number out loud, and check that everyone can find the title in their country.",
+    name: "Install AniDachi in desktop Chrome",
+    text: "Each person adds AniDachi to Chrome on their computer and signs in.",
   },
   {
-    name: "Keep the players together",
-    text: "Use a browser extension that lists Prime Video support, such as Teleparty, so play, pause and seek stay in sync. Without one, count down and press play at the same moment.",
+    name: "Open a movie or episode on Prime Video",
+    text: "Choose a title everyone can play with their own Prime Video access. Open the AniDachi menu on the player and create a room.",
   },
   {
-    name: "Talk on a call",
-    text: "Use a phone, Discord or Zoom call for voice. Don't share your screen: Prime Video's DRM usually turns a screen share black.",
+    name: "Invite your friends",
+    text: "Copy the room link and send it to your friends. They open it in Chrome to join you. The host controls playback, and everyone can chat or call in the room.",
   },
 ];
 
@@ -87,12 +78,12 @@ const faq = [
   {
     question: "How can I watch Prime Video with friends online now?",
     answer:
-      "Use a browser extension that lists Prime Video support, such as Teleparty, which syncs everyone's player and adds a text chat on its free tier. Without an extension, start the title at the same moment on everyone's own account and talk on a call, but it drifts after every pause.",
+      "Install AniDachi in desktop Chrome, open a Prime Video title, create a room and share the invite link. Everyone plays the same title on their own account, and the host controls playback.",
   },
   {
     question: "Does AniDachi work with Prime Video?",
     answer:
-      "Not yet. Prime Video support is coming in an update. Today AniDachi syncs Crunchyroll, Netflix and YouTube in desktop Chrome, and Chrome updates the extension automatically when Prime Video is added.",
+      "Yes. AniDachi syncs Prime Video movies and episodes in desktop Chrome. Your room includes text chat, reactions, and voice and video calls.",
   },
   {
     question: "Does everyone need Prime Video for a watch party?",
@@ -112,7 +103,7 @@ const faq = [
   {
     question: "Does Amazon Prime have a watch party for anime?",
     answer:
-      "Not anymore. Some anime streams on Prime Video, depending on your region, but the built-in Watch Party feature is gone. Most popular anime and current simulcasts are on Crunchyroll, where AniDachi already syncs watch parties.",
+      "Amazon retired its built-in Watch Party. You can watch anime together with AniDachi on Prime Video when everyone has access to the same title in their region.",
   },
   {
     question: "What anime is on Prime Video vs Crunchyroll?",
@@ -144,7 +135,7 @@ export default function PrimeVideoWatchPartyPage() {
       description={PAGE_DESCRIPTION}
       url={PAGE_PATH}
       datePublished="2026-11-11"
-      dateModified="2026-11-14"
+      dateModified="2026-11-29"
       faq={faq}
       headings={tocHeadings}
       articleImage={articleImage}
@@ -158,31 +149,26 @@ export default function PrimeVideoWatchPartyPage() {
         { name: "Virtual movie night", url: "/virtual-movie-night", position: 3 },
       ]}
       h1="Prime Video Watch Party"
-      heroLead="Prime Video removed its watch party in 2024. AniDachi's Prime Video support is coming in an update."
-      heroWorksOn={["Netflix", "Crunchyroll", "YouTube"]}
+      heroLead="Watch Prime Video together in desktop Chrome. AniDachi syncs your players and keeps the conversation in the room."
+      heroCtaLabel="Start a Prime Video Watch Party"
+      heroWorksOn={["Prime Video", ...SUPPORTED_PLATFORMS.filter(p => p.name !== "Prime Video").map(p => p.displayName ?? p.name)]}
       heroWorksOnLabel="Works today on"
-      heroFinePrint="20 free minutes a day. Friends join free."
+      heroFinePrint="30 free minutes a day. Friends join free."
       answer={
         <>
-          <strong>
-            Prime Video no longer has a watch party. Amazon removed Watch Party
-            in spring 2024, and there is no built-in way to watch Prime Video
-            together today. Groups use a browser extension that syncs each
-            person&apos;s own player, or start the title at the same time and
-            talk on a call.
-          </strong>{" "}
-          AniDachi&apos;s Prime Video support is coming in an update; today it
-          syncs Netflix, Crunchyroll and YouTube.
+          <strong>Amazon retired its built-in Watch Party in 2024. With AniDachi,
+          you can still watch a Prime Video movie or episode together.</strong>{" "}
+          Everyone uses their own Prime Video player. Open a room, send the link,
+          and play, pause or seek for the group.
         </>
       }
       steps={{
         id: "how-to-watch",
-        heading: "How to Watch Prime Video Together Today",
-        intro:
-          "Until AniDachi adds Prime Video, this is the setup that works: everyone plays the title on their own account, and you talk on a call.",
-        items: todaySteps,
+        heading: "How to Watch Prime Video Together",
+        items: howToSteps,
       }}
     >
+      <HowToJsonLd name="How to host a Prime Video watch party" description={PAGE_DESCRIPTION} steps={howToSteps} />
       <h2 id="what-happened" className="scroll-mt-24">
         What happened to Amazon Watch Party
       </h2>
@@ -209,13 +195,13 @@ export default function PrimeVideoWatchPartyPage() {
           { feature: "Available today", values: { amazon: "No (removed in 2024)", anidachi: "yes" } },
           {
             feature: "Platforms",
-            values: { amazon: "Prime Video only, before removal", anidachi: "Netflix, Crunchyroll, YouTube" },
+            values: { amazon: "Prime Video only, before removal", anidachi: SUPPORTED_PLATFORM_LIST },
           },
           { feature: "Synced playback", values: { amazon: "Before removal", anidachi: "yes" } },
           { feature: "Chat", values: { amazon: "Before removal", anidachi: "yes" } },
           { feature: "Voice and video calls", values: { amazon: "no", anidachi: "yes" } },
-          { feature: "Prime Video", values: { amazon: "Before removal", anidachi: "Coming in an update" } },
-          { feature: "Cost", values: { amazon: "Was included with Prime", anidachi: "20 free minutes a day; Plus and Pro" } },
+          { feature: "Prime Video", values: { amazon: "Before removal", anidachi: "yes" } },
+          { feature: "Cost", values: { amazon: "Was included with Prime", anidachi: PRICING_FREE_TIER_TABLE } },
         ]}
       />
 
@@ -223,15 +209,14 @@ export default function PrimeVideoWatchPartyPage() {
         Your options today
       </h2>
       <p className="mb-4 leading-relaxed text-ani-muted">
-        Three setups work for watching Prime Video with friends online. They
-        differ in how well playback stays together after someone pauses.
+        Here is how a synced room, a countdown and a screen share handle playback when you watch with friends.
       </p>
       <HubFeatureGrid
         columns={3}
         items={[
           {
             title: "A sync extension",
-            body: "Each person plays the title on their own account, and the extension keeps the players together. Teleparty lists Prime Video on its free version, with video sync and text chat; its voice and video chat need Teleparty Premium.",
+            body: "AniDachi syncs each person’s Prime Video player and adds chat, voice and video calls. Teleparty also lists Prime Video for sync and text chat.",
           },
           {
             title: "A countdown",
@@ -250,8 +235,7 @@ export default function PrimeVideoWatchPartyPage() {
       <p className="mb-4 leading-relaxed text-ani-muted">
         Yes, for any setup that plays the video on each person&apos;s screen.
         Sync tools line up separate players, and nobody&apos;s video is sent to
-        the others. Teleparty&apos;s FAQ says each participant needs access to an
-        account for the service being used, and the same will apply to AniDachi.
+        the others. Each friend needs access to the same movie or episode in their region.
       </p>
       <p className="mb-6 leading-relaxed text-ani-muted">
         Can a group share one Amazon account? Only up to a point. Prime
@@ -266,32 +250,14 @@ export default function PrimeVideoWatchPartyPage() {
         AniDachi and Prime Video
       </h2>
       <p className="mb-4 leading-relaxed text-ani-muted">
-        AniDachi is a Chrome extension that keeps everyone&apos;s player on the
-        same moment, with chat, reactions, and voice and video calls in the
-        room. Prime Video support is coming in an update. Until it ships, this
-        is what works:
+        When the host pauses to talk or seeks back to a scene, AniDachi moves
+        everyone&apos;s Prime Video player to the same moment. You can send a
+        reaction, type in chat, or turn on your microphone and camera in the room.
       </p>
-      <ResponsiveCompareTable
-        columns={[{ id: "status", label: "AniDachi today", highlight: true }]}
-        rows={[
-          { feature: "Prime Video", values: { status: "Coming in an update" } },
-          { feature: "Netflix, Crunchyroll and YouTube", values: { status: "yes" } },
-          { feature: "Desktop Chrome", values: { status: "yes" } },
-          { feature: "Voice and video calls in the room", values: { status: "yes" } },
-          { feature: "Phones, tablets and TV apps", values: { status: "no" } },
-        ]}
-      />
       <p className="mb-6 leading-relaxed text-ani-muted">
-        If your group also watches Netflix, Crunchyroll or YouTube, you can
-        install AniDachi now and use it for those. Chrome updates extensions
-        automatically, so Prime Video support arrives in the same install.{" "}
-        {PRICING_FREE20_SUMMARY} Friends join free.
+        {PRICING_FREE20_SUMMARY} Friends join free. See how the{" "}
+        <Link href="/">watch party app</Link> works on other services.
       </p>
-      <SeoGuideNote>
-        We&apos;ll list Prime Video as supported only once it works in the
-        Chrome Web Store version. For films on Netflix, start a{" "}
-        <Link href="/netflix-watch-party">Netflix watch party</Link> instead.
-      </SeoGuideNote>
 
       <h2 id="anime" className="scroll-mt-24">
         Anime on Prime Video vs Crunchyroll
@@ -310,8 +276,9 @@ export default function PrimeVideoWatchPartyPage() {
 
       <HubCtaBand
         pagePath={PAGE_PATH}
-        heading="Get AniDachi before Prime Video lands"
-        body="Use it today for Netflix, Crunchyroll and YouTube. Prime Video support arrives in the same install. 20 free minutes a day, and friends join free."
+        heading="Watch your next Prime Video title together"
+        body="Open a room on the movie or episode you picked, then send your friends the invite link."
+        ctaLabel="Start a Prime Video Watch Party"
       />
 
       <h2 id="discord" className="scroll-mt-24">

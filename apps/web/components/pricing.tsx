@@ -18,6 +18,7 @@ import {
 	PRICING_PLAN_MATRIX_COLUMNS,
 	PRICING_TIERS,
 	PUBLISHED_PRICING,
+	REGULAR_MONTHLY_USD_CENTS,
 	type CheckoutTier,
 	type PricingTierId,
 } from "@/lib/pricing-tiers";
@@ -534,7 +535,7 @@ export function Pricing({
 					title="Watch together. Choose your plan."
 					description={
 						hostingModel === "daily_free20"
-							? "20 free minutes every day. No daily time limit with Plus or Pro."
+							? "30 free minutes every day. No daily time limit with Plus or Pro."
 							: "Watch together. Find the plan that fits your group."
 					}
 				/>
@@ -554,13 +555,14 @@ export function Pricing({
 							}}
 						>
 							{value === "monthly" ? "Monthly" : "Yearly"}
-							{value === "yearly" ? <span>−20%</span> : null}
 						</button>
 					))}
 				</div>
-				<p className="pricing-plans__yearly-benefit">
-					<strong>2+ months free</strong> with yearly billing
-				</p>
+				{period === "monthly" && (
+					<p className="pricing-plans__yearly-benefit">
+						<span className="pricing-plans__sale">BLACK FRIDAY</span>
+					</p>
+				)}
 
 				{checkoutError ? (
 					<div
@@ -598,7 +600,7 @@ export function Pricing({
 								className={`pricing-plans__card ${highlighted ? "pricing-plans__card--featured" : ""}`}
 							>
 								<TierCardBody
-									tier={tier}
+										tier={tier}
 									highlighted={highlighted}
 									isSubmitting={isSubmitting}
 									submittingTier={submittingTier}
@@ -699,7 +701,7 @@ function TierCardBody({
 	const features = paidTier
 		? [
 				"No daily hosting limit",
-				"Crunchyroll, YouTube, Netflix",
+				"All supported platforms",
 				"Synced video, chat & reactions",
 				`Up to ${policy.maxCameras} cameras & ${policy.maxMicrophones} mics`,
 				"Save, edit & resume watch progress",
@@ -708,17 +710,11 @@ function TierCardBody({
 			]
 		: tier.features;
 	const yearly = period === "yearly" && !!paidTier;
+	const regularPrice = !yearly && paidTier
+		? formatMonthlyPrice({ unitAmount: REGULAR_MONTHLY_USD_CENTS[paidTier], currency: "usd" })
+		: null;
 	const selectedPrice = paidTier && prices ? prices[paidTier] : null;
 	const annualPrice = yearly ? selectedPrice : null;
-	const yearlySavings =
-		paidTier && annualPrice
-			? formatMonthlyPrice({
-					...annualPrice,
-					unitAmount:
-						PUBLISHED_PRICING.monthly[paidTier].unitAmount * 12 -
-						annualPrice.unitAmount,
-				})
-			: null;
 	const amount =
 		yearly && annualPrice
 			? { ...annualPrice, unitAmount: annualPrice.unitAmount / 12 }
@@ -753,7 +749,7 @@ function TierCardBody({
 								offer.trialAvailable &&
 								offer.trialMode === "cardless")
 							? `Renews at ${recurringAmount}/${unit}.`
-							: "Renews automatically. Cancel anytime.";
+							: `Renews automatically at ${recurringAmount}/${unit}. Cancel anytime.`;
 	const termsDetail =
 		trialOffered && offer?.trialMode === "cardless"
 			? `Continue for ${recurringAmount}/${unit} only if you enable renewal.`
@@ -781,7 +777,14 @@ function TierCardBody({
 					aria-atomic="true"
 				>
 					<div className="pricing-plans__price-line">
-						<span className="pricing-plans__amount">{price}</span>
+						{regularPrice ? (
+							<div className="pricing-plans__sale-price">
+								<del aria-label={`Regular price ${regularPrice}`}>{regularPrice}</del>
+								<span className="pricing-plans__amount">{price}</span>
+							</div>
+						) : (
+							<span className="pricing-plans__amount">{price}</span>
+						)}
 						{paidTier ? (
 							<span className="pricing-plans__suffix">
 								{yearly ? "per month, approx." : "per month"}
@@ -799,11 +802,7 @@ function TierCardBody({
 							)}
 						</p>
 					) : null}
-					{yearlySavings ? (
-						<p className="pricing-plans__savings">
-							Save <strong>{yearlySavings} / year</strong> vs monthly
-						</p>
-					) : null}
+
 				</div>
 				{paidTier ? (
 					<Button

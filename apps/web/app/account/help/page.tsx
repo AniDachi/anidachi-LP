@@ -16,16 +16,15 @@ export default function AccountHelpPage() {
         <p className="profile-eyebrow">HELP</p>
         <h1>Get started with AniDachi</h1>
         <p>
-          A watch party runs in the Chrome extension, on each person’s own
-          Crunchyroll, YouTube, or Netflix tab. Open a title, then use the same controls
+          A watch party runs in the Chrome extension, in each person’s own streaming tab. Open a title, then use the same controls
           shown below.
         </p>
       </header>
       <section className="help-block">
         <h2>Before the room starts</h2>
         <ul className="help-facts">
-          <li>Sign in on Crunchyroll, YouTube, or Netflix with your own account. AniDachi does not share logins.</li>
-          <li>Use a Crunchyroll title, a Netflix movie or episode, or a full youtube.com/watch page. Shorts, embeds, and browse/homepage previews do not sync.</li>
+          <li>Sign in to the streaming service with your own account. AniDachi does not share logins.</li>
+          <li>Open the same on-demand title on a <Link href="/watch-party-app">supported streaming service</Link>. On YouTube, open the full watch page. Shorts, embeds, and browse/homepage previews do not sync.</li>
           <li>Sync resumes automatically after ads. If your browser blocks playback, click Resume sync in the player.</li>
           <li>Join a Free, Plus, or Pro host for free. {PRICING_FREE20_SUMMARY}</li>
         </ul>

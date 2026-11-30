@@ -70,6 +70,61 @@ async function fetchManual(pathname, init = {}) {
   return fetch(url(pathname), { redirect: "manual", ...init });
 }
 
+async function verifyPlatformCopy(stagingCookie) {
+  const platforms = ["Crunchyroll", "Netflix", "YouTube", "Disney+", "HBO Max", "Prime Video", "Hulu"];
+  const headers = { cookie: stagingCookie };
+  for (const path of ["/watch-party-app", "/extension", "/de/erweiterung"]) {
+    const page = await fetchManual(path, { headers });
+    assertStatus(page, 200, path);
+    const body = await page.text();
+    const schemas = [...body.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+      .map(match => JSON.parse(match[1]));
+    const answers = schemas.filter(schema => schema["@type"] === "FAQPage")
+      .flatMap(schema => schema.mainEntity.map(question => question.acceptedAnswer.text));
+    if (!answers.some(answer => platforms.every(name => answer.includes(name)))) {
+      throw new Error(`${path}: missing supported service in the published FAQ`);
+    }
+  }
+  for (const [path, allowance] of [
+    ["/pricing", "Free includes 30 minutes a day"],
+    ["/de/preise", "Mit Free hast du 30 Minuten am Tag"],
+  ]) {
+    const page = await fetchManual(path, { headers });
+    assertStatus(page, 200, path);
+    const html = await assertTextIncludes(page, allowance, path);
+    if (path === "/de/preise" && !["BLACK FRIDAY", "4,99", "7,99"].every(text => html.includes(text))) {
+      throw new Error(path + ": missing German monthly offer");
+    }
+    if (path === "/de/preise" && /20 Min(?:uten|\.) (?:pro|am) Tag/i.test(html)) {
+      throw new Error(path + ": outdated daily allowance in the German pricing table");
+    }
+  }
+  // The English plan picker hydrates from the selected query string. The home
+  // page also publishes the monthly prices as server-rendered structured data.
+  const home = await fetchManual("/", { headers });
+  assertStatus(home, 200, "staging home");
+  const homeHtml = await home.text();
+  const app = [...homeHtml.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+    .map(match => JSON.parse(match[1])).find(schema => schema["@type"] === "SoftwareApplication");
+  for (const [name, price] of [["AniDachi Plus", "4.99"], ["AniDachi Pro", "7.99"]]) {
+    if (!app?.offers?.offers?.some(offer => offer.name === name && offer.price === price && offer.priceCurrency === "USD")) {
+      throw new Error("Missing published monthly price for " + name);
+    }
+  }
+  const offerResponse = await fetchManual("/api/billing/offer", { headers });
+  assertStatus(offerResponse, 200, "staging billing offer");
+  const offer = await offerResponse.json();
+  for (const [catalog, plus, pro] of [[offer.prices, 499, 799], [offer.yearlyPrices, 7670, 14390]]) {
+    if (catalog?.plus?.unitAmount !== plus || catalog?.pro?.unitAmount !== pro ||
+        catalog.plus.currency !== "usd" || catalog.pro.currency !== "usd") {
+      throw new Error("The staging Stripe catalog does not match the published USD prices");
+    }
+  }
+  const llms = await fetchManual("/llms.txt", { headers });
+  assertStatus(llms, 404, "staging llms.txt indexing guard");
+  console.log("Seven supported streaming services verified on staging in English and German");
+}
+
 async function main() {
   const stagingExtensionId = "ndkfphbchhfephdodcpehdcoclojagje";
   const extensionNext = `/extension/connect?${new URLSearchParams({
@@ -117,6 +172,8 @@ async function main() {
     );
   }
 
+  await verifyPlatformCopy(stagingCookie);
+
   const connect = await fetchManual(extensionNext, {
     headers: { cookie: stagingCookie },
   });
@@ -148,6 +205,37 @@ async function main() {
       throw new Error(`GET /login with cookie: expected response text to include ${expected}`);
     }
   }
+
+  for (const [view, action] of [
+    ["install", "Install extension"], ["login", "Sign in to join"], ["join", "Join room"],
+  ]) {
+    const ticket = await fetchManual(`/dev/room-invite?view=${view}&platform=netflix`, {
+      headers: { cookie: stagingCookie },
+    });
+    assertStatus(ticket, 200, `Invite ticket ${view}`);
+    assertHeaderIncludes(ticket, "x-robots-tag", "noindex", `Invite ticket ${view}`);
+    const html = await ticket.text();
+    const homeLink = html.match(/<footer[^>]*><a ([^>]+)>AniDachi<\/a><\/footer>/)?.[1] ?? "";
+    if (!homeLink.includes('href="/"') || !homeLink.includes('target="_blank"')) {
+      throw new Error(`Invite ticket ${view}: expected homepage link in a new tab`);
+    }
+    for (const expected of ["Staging preview", "The Queen’s Gambit", "Invited by", "Doubled Pawns", action]) {
+      if (!html.includes(expected)) throw new Error(`Invite ticket ${view}: missing ${expected}`);
+    }
+  }
+  const invitePath = "/room/00000000-0000-4000-8000-000000000000";
+  const loginPath = "/login?next=" + encodeURIComponent(invitePath);
+  const guestInvite = await fetchManual(invitePath, { headers: { cookie: stagingCookie } });
+  assertStatus(guestInvite, 307, "Guest invitation");
+  if (new URL(guestInvite.headers.get("location"), baseUrl).href !== url(loginPath)) {
+    throw new Error("Guest invitation lost its return path");
+  }
+  const inviteLogin = await fetchManual(loginPath, {
+    headers: { cookie: stagingCookie },
+  });
+  assertStatus(inviteLogin, 200, "Guest invitation sign-in");
+  await assertTextIncludes(inviteLogin, 'aria-label="Room invitation"', "Guest invitation sign-in");
+  console.log("Invitation ticket smoke passed: install, sign in, join and guest invite route");
 
   // A guest must keep the chosen plan/period across the protected page and login.
   // Read-only: never start OAuth or create a Stripe session in this smoke.
@@ -195,6 +283,34 @@ async function main() {
     console.warn(`Community count unavailable (HTTP ${community.status}); counter remains hidden`);
   }
 
+  // The guest return control and the Chrome popup example must ship alongside the capsule guide.
+  for (const [path, heading, inviteAction] of [
+    ["/extension", "From the Chrome extension", "Invite friends and groups"],
+    ["/de/erweiterung", "Über die Chrome-Erweiterung", "Freunde und Gruppen einladen"],
+  ]) {
+    const page = await fetchManual(path, { headers: { cookie: stagingCookie } });
+    assertStatus(page, 200, path);
+    const html = await page.text();
+    // Both locales publish the walkthrough as HowTo data, including on prerendered pages.
+    const howTos = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+      .map((match) => JSON.parse(match[1])).filter((item) => item["@type"] === "HowTo");
+    if (!howTos.some((item) => item.step.some((step) => step.text.includes(heading))
+      && item.step.some((step) => step.text.includes(inviteAction))
+      && item.step.some((step) => step.text.includes("Back to video")))) {
+      throw new Error(path + ": missing localized room walkthrough");
+    }
+    if (path === "/extension") {
+      for (const marker of ['id="using-create-from-extension"', 'src="/demo/room-picker.webp"',
+        'id="using-open-the-capsule"', 'id="using-invite-a-friend"', 'id="return-to-video"']) {
+        if (!html.includes(marker)) throw new Error(path + ": missing " + marker);
+      }
+    }
+  }
+  const picker = await fetchManual("/demo/room-picker.webp", { headers: { cookie: stagingCookie } });
+  assertStatus(picker, 200, "Room tab screenshot");
+  assertHeaderIncludes(picker, "content-type", "image/webp", "Room tab screenshot");
+  console.log("English and German install walkthroughs and Chrome room picker passed");
+
   const apiRooms = await fetchManual("/api/rooms", { method: "POST" });
   assertStatus(apiRooms, 401, "POST /api/rooms without access");
   assertHeaderIncludes(apiRooms, "content-type", "application/json", "POST /api/rooms");
@@ -206,6 +322,23 @@ async function main() {
       )}`,
     );
   }
+
+  const install = await fetchManual("/extension", {
+    headers: { cookie: stagingCookie, "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Mobile" },
+  });
+  assertStatus(install, 200, "GET /extension on mobile");
+  await assertTextIncludes(install, "chromewebstore.google.com/detail/", "Mobile install page");
+  // Exercise the same-origin form route without reserving quota or sending mail.
+  const invalidEmail = await fetchManual("/api/extension/install-link", {
+    method: "POST",
+    headers: { cookie: stagingCookie, origin: new URL(baseUrl).origin, "content-type": "application/json" },
+    body: JSON.stringify({ email: "" }),
+  });
+  assertStatus(invalidEmail, 400, "POST install link without an email address");
+  if ((await invalidEmail.json()).error !== "invalid_email") {
+    throw new Error("Mobile install endpoint did not return its validation response");
+  }
+  console.log("Mobile install page and email endpoint smoke passed");
 
   const robots = await fetchManual("/robots.txt");
   assertStatus(robots, 200, "GET /robots.txt");

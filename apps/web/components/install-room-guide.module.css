@@ -1,0 +1,50 @@
+.guide, .guide [id] { scroll-margin-block-start: 6rem; }
+.guide { padding-block-end: clamp(2.5rem, 5vw, 4rem); }
+.guide h2 { margin: 0 0 clamp(1.35rem, 2.4vw, 2rem); font-weight: 600; font-size: clamp(1.9rem, 3.5vw, 2.75rem); line-height: 1.1; letter-spacing: -.045em; }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.steps > li { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5vw, 3.5rem); padding-block: 2rem; border-top: 1px solid #ffffff12; counter-increment: step; }
+.steps > li > div:first-child { position: relative; padding-inline-start: 2rem; }
+.steps > li > div:first-child::before { content: counter(step, decimal-leading-zero); position: absolute; inset: .36rem auto auto 0; font: 550 .77rem/1.2 var(--font-geist-mono), monospace; color: var(--ani-progress); }
+.steps [data-extension-example] { justify-self: center; }
+.steps h3 { margin: 0 0 .38rem; color: var(--ani-text); font-size: clamp(1.15rem, 1.9vw, 1.45rem); letter-spacing: -.035em; font-weight: 600; line-height: 1.2; }
+.steps p { margin: 0; color: var(--ani-muted); font-size: .99rem; line-height: 1.5; text-wrap: pretty; }
+.steps p + p { margin-block-start: .4rem; }
+.steps > .createStep { display: block; }
+.createPaths {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2rem);
+  margin-block-start: 1.25rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid #ffffff15;
+  border-radius: 1.25rem;
+  background: #ffffff03;
+}
+.createPath {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+.createPath h4 { margin: 0 0 .45rem; color: var(--ani-text); font-weight: 600; font-size: 1.1rem; }
+.popupCapture { display: block; justify-self: center; width: 100%; max-width: 324px; height: auto; border: 1px solid #ffffff20; border-radius: .9rem; }
+
+.inviteActions { display: grid; gap: 1rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.inviteActions li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .75rem; align-items: start; }
+.inviteActions strong { display: block; margin-bottom: .15rem; color: var(--ani-text); font-weight: 600; }
+.inviteIcon { display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid #ffffff24; border-radius: 50%; background: #ffffff08; color: var(--ani-text); }
+
+.preview { min-width: 0; margin: 0; }
+.screen { position: relative; isolation: isolate; overflow: hidden; width: 100%; aspect-ratio: 1.36; border-radius: 1rem; background: #201d22; }
+.screen video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 61% center; }
+.guestPill { position: absolute; inset: 0 0 auto; }
+.guestPill [data-extension-example] { margin-inline-start: auto; }
+.preview figcaption { display: flex; min-height: 2.5rem; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .25rem .75rem; margin-top: .55rem; color: var(--ani-muted); font-size: .83rem; }
+.returnHint { margin: .25rem 0 0; max-width: 49ch; color: var(--ani-text); font-size: .92rem; line-height: 1.45; text-wrap: pretty; }
+.preview figcaption button { display: inline-flex; gap: .35rem; align-items: center; color: var(--ani-text); padding: .2rem 0; cursor: pointer; }
+.preview figcaption button:focus-visible { outline: 2px solid var(--ani-progress); outline-offset: 3px; }
+@media (max-width: 740px) {
+  .steps > li { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-block: 1.5rem; }
+  .createPath { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .createPath + .createPath { padding-block-start: 1.5rem; border-block-start: 1px solid #ffffff15; }
+  .screen { aspect-ratio: 2.05; }
+}

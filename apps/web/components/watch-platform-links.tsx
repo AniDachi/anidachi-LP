@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
 export const CRUNCHYROLL_URL = "https://www.crunchyroll.com";
@@ -21,6 +22,9 @@ export function WatchPlatformLinks({
           YouTube
           <span className="sr-only">, opens in a new tab. Use a full watch page, not the homepage, Shorts, or embeds.</span>
         </a>
+      </Button>
+      <Button asChild variant="creamOutline" size="control">
+        <Link href="/watch-party-app">See all supported streaming services</Link>
       </Button>
     </div>
   );

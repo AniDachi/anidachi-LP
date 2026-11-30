@@ -1,5 +1,7 @@
 "use client";
 
+import { roomLauncherPreview } from "@/lib/install-room-guide";
+
 import { useEffect, useMemo, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -10,7 +12,7 @@ import {
   EllipsisVertical,
   Pin,
   Puzzle,
-  SquarePlay,
+  LogIn,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FAQSection } from "@/components/faq-section";
@@ -146,8 +148,8 @@ const COPY = {
     setupLabel: "Install AniDachi",
     setup: [
       ["Install", "Add AniDachi to Chrome."],
-      ["Pin", "Pin it from the Extensions menu."],
-      ["Open a video", "Open AniDachi and sign in."],
+      ["Pin", "Find AniDachi in Chrome’s Extensions menu and pin it."],
+      ["Sign in", "Click AniDachi in Chrome and sign in to your account."],
     ],
     faqTitle: "Questions",
   },
@@ -168,7 +170,7 @@ const COPY = {
     setup: [
       ["Installieren", "Füge AniDachi zu Chrome hinzu."],
       ["Anheften", "Hefte es über das Erweiterungsmenü an."],
-      ["Video öffnen", "Öffne AniDachi und melde dich an."],
+      ["Anmelden", "Öffne AniDachi in Chrome und melde dich an."],
     ],
     faqTitle: "Fragen",
   },
@@ -309,11 +311,11 @@ export function ExtensionInstallHub({
 
   return (
     <div className={styles.hub}>
-      {welcome ? <ExtensionWelcomeHero welcome={welcome} extensionId={extensionId} /> : <section className={styles.hero} aria-labelledby="install-title">
-        <div className={styles.brand}>
+      {welcome ? <ExtensionWelcomeHero welcome={welcome} extensionId={extensionId} /> : <section className={roomLauncherPreview ? styles.installIntro : styles.hero} aria-labelledby="install-title">
+        {roomLauncherPreview ? <AnidachiLogo size={52} priority aria-hidden className={styles.introMark} /> : <div className={styles.brand}>
           <AnidachiLogo size={44} priority aria-hidden />
           <span>AniDachi</span>
-        </div>
+        </div>}
         <h1 id="install-title" className={styles.title}>
           {isMobile ? copy.titleMobile : copy.title}
         </h1>
@@ -354,7 +356,7 @@ export function ExtensionInstallHub({
         {!isMobile && browser === "other" ? (
           <p className={styles.browserNote}>{copy.browserNote}</p>
         ) : null}
-        <InstallPlatformMarks label={copy.platformsLabel} />
+        {!roomLauncherPreview && <InstallPlatformMarks label={copy.platformsLabel} />}
         <span className="sr-only" role="status" aria-live="polite">
           {linkStatus === "shared" ? copy.linkShared : linkStatus === "copied" ? copy.linkCopied : ""}
         </span>
@@ -370,9 +372,9 @@ export function ExtensionInstallHub({
       {EXTENSION_INSTALL_MODE === "cws" ? (
         <OverlayUsingGuide
           locale={locale}
-          setup={welcome ? undefined : <>
+          setup={welcome || roomLauncherPreview ? undefined : <>
             <ol className={styles.setupSteps} aria-label={copy.setupLabel}>
-              {[Puzzle, Pin, SquarePlay].map((Icon, i) => (
+              {[Puzzle, Pin, LogIn].map((Icon, i) => (
                 <li key={copy.setup[i][0]}>
                   <Icon className={styles.setupIcon} strokeWidth={1.5} aria-hidden="true" />
                   <div>
@@ -439,8 +441,7 @@ export function ExtensionInstallHub({
             Click the puzzle-piece icon in Chrome&apos;s toolbar (top-right, next
             to your profile). Find AniDachi in the list. Click the{" "}
             <span className="text-ani-text">pin</span> on the right of that row
-            — it fills in when it is pinned. Then open Crunchyroll, YouTube, or Netflix
-            and sign in when AniDachi asks.
+            — it fills in when it is pinned. Then open AniDachi and sign in.
             {nextPath ? " Then return to your watchroom invite." : ""}
           </p>
           <div className="mt-3">

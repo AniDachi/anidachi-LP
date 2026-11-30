@@ -49,15 +49,15 @@ test("published room limits and platform access match the active plan policies",
 				? "No daily limit"
 				: `${policy.dailyHostSeconds / 60} min/day`,
 		);
-		assert.equal(platforms[tier], "Crunchyroll, YouTube, Netflix");
+		assert.equal(platforms[tier], "All supported platforms");
 	}
 
 	assert.deepEqual(
 		PRICING_TIERS.map(({ id, priceDisplay }) => ({ id, priceDisplay })),
 		[
 			{ id: "free", priceDisplay: "$0" },
-			{ id: "plus", priceDisplay: "$7.99" },
-			{ id: "pro", priceDisplay: "$14.99" },
+			{ id: "plus", priceDisplay: "$4.99" },
+			{ id: "pro", priceDisplay: "$7.99" },
 		],
 	);
 });
@@ -68,7 +68,7 @@ test("explicit Free20 matrix is separate from legacy and unknown offers stay neu
 	);
 	assert.match(
 		pricingFreeTier("daily_free20").features.join(" "),
-		/20 free minutes every day/,
+		/30 free minutes every day/,
 	);
 	assert.match(
 		pricingFreeTier("daily_free20").features.join(" "),
@@ -82,7 +82,7 @@ test("explicit Free20 matrix is separate from legacy and unknown offers stay neu
 		pricingMatrixRows("daily_free20").find(
 			(row) => row.feature === "Host your own room",
 		)!.values.free,
-		"20 min/day",
+		"30 min/day",
 	);
 	assert.equal(
 		pricingMatrixRows("legacy").find(

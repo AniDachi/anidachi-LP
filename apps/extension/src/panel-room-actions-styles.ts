@@ -1,7 +1,14 @@
+export const profilePlansLinkStyles = `
+  .panel-plan-link { display:inline-flex; align-items:center; align-self:flex-start; justify-self:start; gap:3px; padding:3px 0; margin:-3px 0; border-radius:3px; color:#dca575; font-size:11px; font-weight:550; line-height:14px; text-decoration:none; white-space:nowrap; }
+  .panel-plan-link:hover { color:#ffc18a; }
+  .panel-plan-link:focus-visible { outline:2px solid #edac72; outline-offset:3px; }
+  .panel-plan-link svg { flex:none; opacity:.85; }
+`;
+
 export const panelRoomActionsStyles = `
   .panel-account-link { color:inherit; text-decoration:none; cursor:pointer; transition:filter 120ms ease; }
   .panel-account-link:hover { filter:brightness(1.16); }
-  .panel-account-link:focus-visible, .panel-plan-link:focus-visible { outline:2px solid #edac72; outline-offset:3px; }
+  .panel-account-link:focus-visible { outline:2px solid #edac72; outline-offset:3px; }
   .panel-account-copy { gap:1px; }
   .panel-account-title-row { min-height:18px; }
   .panel-account-secondary { min-height:14px; display:flex; flex-direction:column; align-items:flex-start; }
@@ -11,9 +18,7 @@ export const panelRoomActionsStyles = `
   .panel-people-reveal[data-visible=true] { grid-template-rows:1fr; opacity:1; }
   .panel-people-reveal > div { min-height:0; overflow:hidden; }
   .panel-plan-link, .panel-account-title-row .plan-badge { animation:panel-content-in 160ms ease-out both; }
-  .panel-plan-link { display:inline-flex; align-items:center; gap:3px; align-self:flex-start; padding:3px 0; margin:-3px 0; border-radius:3px; color:#dca575; font-size:11px; font-weight:550; line-height:14px; text-decoration:none; white-space:nowrap; }
-  .panel-plan-link:hover { color:#ffc18a; }
-  .panel-plan-link svg { flex:none; opacity:.85; }
+  ${profilePlansLinkStyles}
   .panel-limit-copy { margin:0 1px 13px; }
   .panel-limit-copy strong { color:#f2ede5; font-size:13px; font-weight:650; line-height:1.4; }
   .panel-limit-copy p { margin:5px 0 0; color:#a9a8ac; font-size:11px; line-height:1.55; text-wrap:pretty; }
@@ -38,16 +43,22 @@ export const panelRoomActionsStyles = `
   .panel-room-actions[data-timed-layout=true] { display:block; }
   .panel-idle-time { position:absolute; top:0; left:1px; height:36px; display:flex; align-items:center; cursor:default; }
   .panel-room-actions[data-timed-layout=true] .panel-primary-action { position:absolute; top:0; left:126px; width:calc(100% - 126px); max-width:none; transition:background 160ms ease,box-shadow 160ms ease; }
-  .panel-room-actions.room-active[data-timed-layout=true] .panel-primary-action { left:0; }
+  .panel-room-actions[data-timer-in-button=true][data-timed-layout=true] .panel-primary-action { left:0; }
   .panel-room-actions.room-empty .panel-primary-action { transition:left 220ms ease,width 220ms ease,background 160ms ease,box-shadow 160ms ease; }
   .panel-room-actions[data-joining=true] .panel-primary-action { background:rgba(255,255,255,.07); border-color:rgba(255,255,255,.12); color:#c9c7c5; box-shadow:none; opacity:1; cursor:default; }
   .panel-room-actions[data-joining=true] .panel-primary-action:not(:disabled) { cursor:pointer; }
+  .panel-room-actions .panel-primary-action[data-show-action=true][data-cancel-ready=true]:focus-visible .panel-action-label { opacity:0; }
+  .panel-room-actions .panel-primary-action[data-show-action=true][data-cancel-ready=true]:focus-visible::before { content:attr(aria-label); }
+  @media(hover:hover) {
+    .panel-room-actions .panel-primary-action[data-show-action=true][data-cancel-ready=true]:not([data-suppress-start-hover=true]):hover .panel-action-label { opacity:0; }
+    .panel-room-actions .panel-primary-action[data-show-action=true][data-cancel-ready=true]:not([data-suppress-start-hover=true]):hover::before { content:attr(aria-label); }
+  }
   .panel-room-actions[data-room-motion=true] .panel-primary-action { transition:none; }
   .panel-room-actions[data-timed-layout=true] .panel-action-icons { position:absolute; top:0; right:0; }
   .panel-room-actions .panel-action-timer { position:absolute; top:0; left:0; width:calc(100% - 126px); height:36px; display:flex; align-items:center; justify-content:center; pointer-events:none; z-index:1; transition:opacity 120ms ease; }
   .panel-room-actions .panel-action-time-pending, .panel-room-actions .panel-action-label { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; transition:opacity 120ms ease; }
   .panel-action-time-pending { color:#c4b9ad; }
-  .panel-room-actions.room-active[data-timed=true] .panel-action-label,
+  .panel-room-actions[data-timer-in-button=true][data-timed=true] .panel-action-label,
   .panel-room-actions.room-active[data-awaiting-time=true] .panel-action-label { opacity:0; }
   .panel-room-actions .panel-primary-action[data-show-action=true] .panel-action-time-pending,
   .panel-room-actions .panel-primary-action[data-show-action=true] ~ .panel-action-timer { opacity:0; }
@@ -56,9 +67,9 @@ export const panelRoomActionsStyles = `
   .panel-room-actions .panel-primary-action:focus-visible ~ .panel-action-timer { opacity:0; }
   .panel-room-actions .panel-primary-action:focus-visible .panel-action-label { opacity:1; }
   @media(hover:hover) {
-    .panel-room-actions .panel-primary-action:not([data-suppress-start-hover=true]):hover .panel-action-time-pending,
-    .panel-room-actions .panel-primary-action:not([data-suppress-start-hover=true]):hover ~ .panel-action-timer { opacity:0; }
-    .panel-room-actions .panel-primary-action:not([data-suppress-start-hover=true]):hover .panel-action-label { opacity:1; }
+    .panel-room-actions .panel-primary-action:not(:disabled):not([data-suppress-start-hover=true]):hover .panel-action-time-pending,
+    .panel-room-actions .panel-primary-action:not(:disabled):not([data-suppress-start-hover=true]):hover ~ .panel-action-timer { opacity:0; }
+    .panel-room-actions .panel-primary-action:not(:disabled):not([data-suppress-start-hover=true]):hover .panel-action-label { opacity:1; }
   }
   .panel-room-actions[data-room-motion=true]:not([data-room-motion-direction=end])[data-timed=true] .panel-action-label,
   .panel-room-actions[data-room-motion=true]:not([data-room-motion-direction=end])[data-awaiting-time=true] .panel-action-label { visibility:hidden; }

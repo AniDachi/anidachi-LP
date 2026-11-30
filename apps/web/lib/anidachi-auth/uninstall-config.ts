@@ -1,6 +1,9 @@
 import type Stripe from "stripe";
 import { resolveStripeMode } from "./stripe-env";
-import { stripePriceIdForPlanCode } from "./stripe-plans";
+import {
+	regularMonthlyPriceId,
+	stripePriceIdForPlanCode,
+} from "./stripe-plans";
 import { UNINSTALL_REQUEST, verifyUninstallCatalog } from "./uninstall-stripe";
 
 /** Each deployment opts in independently; no unsuffixed/cross-mode fallback. */
@@ -17,11 +20,18 @@ export function uninstallCampaignConfig() {
 				: null,
 	};
 }
-export async function readUninstallCatalog(stripe: Stripe) {
-	const ids = [
-		stripePriceIdForPlanCode("plus"),
-		stripePriceIdForPlanCode("pro"),
+export async function readUninstallCatalog(
+	stripe: Stripe,
+	subscriptionPriceId?: string,
+) {
+	const standard = [
+		regularMonthlyPriceId("plus"),
+		regularMonthlyPriceId("pro"),
 	];
+	const ids =
+		subscriptionPriceId && standard.includes(subscriptionPriceId)
+			? standard
+			: [stripePriceIdForPlanCode("plus"), stripePriceIdForPlanCode("pro")];
 	if (ids.some((id) => !id)) throw new Error("Uninstall catalog unavailable.");
 	const prices = await Promise.all(
 		ids.map((id) => {

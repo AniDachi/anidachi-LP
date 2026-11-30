@@ -2,6 +2,7 @@ import {
 	type ClientEvent,
 	getSyncCorrection,
 	normalizeRemotePlaybackState,
+	SYNC_IGNORE_DRIFT_SECONDS,
 	type PlaybackState,
 	type ServerEvent,
 	type WatchSourceDescriptor,
@@ -15,6 +16,7 @@ import {
 	shouldThrottleRemoteSeekAttempt,
 	waitForMediaReady,
 } from "./playback-control";
+import type { GuestPlaybackTiming } from "./guest-viewing";
 import { logDebug } from "./debug-log";
 import type { RoomSendDisposition } from "./media-types";
 import type { PlaybackSyncStatus } from "./playback-sync-status";
@@ -29,6 +31,7 @@ import type {
 } from "./source-adapters/core/types";
 
 const HEARTBEAT_INTERVAL_MS = 1500;
+const ALIGNMENT_TOLERANCE_SECONDS = 0.15;
 const REMOTE_EVENT_SUPPRESSION_MS = 1800;
 const REMOTE_COMMAND_DEDUPE_MS = 800;
 const SOURCE_TRANSITION_TIMEOUT_MS = 10_000;
@@ -48,6 +51,9 @@ export interface PlaybackSyncTransport {
 }
 
 export interface PlaybackSyncControllerOptions {
+	/** Explicit host sync also works when a restored player is paused before its first play. */
+	sendLiveHostSync?: PlaybackSyncTransport["send"];
+	guestPlaybackAllowed?(): boolean;
 	transport: PlaybackSyncTransport;
 	ensureRemoteSource(
 		source: WatchSourceDescriptor,
@@ -123,11 +129,15 @@ export class PlaybackSyncController {
 	private lastRemoteCommand: { key: string; receivedAt: number } | null = null;
 	private lastRemoteSeekAttempt: RemoteSeekAttempt | null = null;
 	private latestHostState: PlaybackState | null = null;
+	private alignFingerprint: string | null = null;
+	private confirmedHostFingerprint: string | null = null;
 	private pendingLocalSeek: PendingLocalSeek | null = null;
 	private pendingPlayWait = false;
 	private pendingRemoteSeek: PendingRemoteSeek | null = null;
 	private pendingSourceNavigation: PendingSourceNavigation | null = null;
 	private playbackBarrier: AdapterPlaybackPhase | null = null;
+	private interstitialPlayAttempted = false;
+	private interstitialPlayAbort: AbortController | null = null;
 	private hostInterstitialHoldSent = false;
 	private hostBufferingHoldSent = false;
 	private hostBufferingTimeoutId: number | null = null;
@@ -143,12 +153,16 @@ export class PlaybackSyncController {
 	private readonly onStatus: (status: PlaybackSyncStatus) => void;
 	private readonly ensureRemoteSource: PlaybackSyncControllerOptions["ensureRemoteSource"];
 	private readonly transport: PlaybackSyncTransport;
+	private readonly sendLiveHostSync?: PlaybackSyncTransport["send"];
+	private readonly guestPlaybackAllowed?: () => boolean;
 
 	constructor(options: PlaybackSyncControllerOptions) {
 		this.now = options.now ?? Date.now;
 		this.onStatus = options.onStatus;
 		this.ensureRemoteSource = options.ensureRemoteSource;
 		this.transport = options.transport;
+		this.sendLiveHostSync = options.sendLiveHostSync;
+		this.guestPlaybackAllowed = options.guestPlaybackAllowed;
 	}
 
 	bindAdapter(adapter: VideoAdapter | null): void {
@@ -162,6 +176,7 @@ export class PlaybackSyncController {
 		this.invalidateAsyncWork();
 		this.unsubscribeFromAdapter();
 		this.clearPendingLocalSeek();
+		this.alignFingerprint = null;
 		this.adapter = adapter;
 		this.adapterActive = adapter !== null;
 		this.lastLocalSeekBroadcast = null;
@@ -171,9 +186,9 @@ export class PlaybackSyncController {
 		this.suppressLocalEventsUntil = 0;
 		this.lastConfirmedContentState = null;
 		this.lastPlaybackPhase = null;
-		// Replacing the player retires the old ad notice even if the new player
+		// Replacing the player retires the old phase notice even if the new player
 		// already reports content (and therefore has no barrier-exit event).
-		if (this.playbackBarrier === "interstitial") this.onStatus({ kind: "synced" });
+		if (this.playbackBarrier === "interstitial" || this.playbackBarrier === "unsupported") this.onStatus({ kind: "synced" });
 		this.playbackBarrier = null;
 		this.hostInterstitialHoldSent = false;
 		this.hostBufferingHoldSent = false;
@@ -202,11 +217,13 @@ export class PlaybackSyncController {
 		this.lastRemoteCommand = null;
 		this.lastRemoteSeekAttempt = null;
 		this.latestHostState = null;
+		this.alignFingerprint = null;
+		this.confirmedHostFingerprint = null;
 		this.authoritativeRoomSource = null;
 		this.pendingRemoteSeek = null;
 		// Membership/connection refresh resets the barrier too. Re-read the
 		// current phase below instead of retaining feedback from the old session.
-		if (this.playbackBarrier === "interstitial") this.onStatus({ kind: "synced" });
+		if (this.playbackBarrier === "interstitial" || this.playbackBarrier === "unsupported") this.onStatus({ kind: "synced" });
 		this.playbackBarrier = null;
 		this.hostInterstitialHoldSent = false;
 		this.hostBufferingHoldSent = false;
@@ -285,6 +302,7 @@ export class PlaybackSyncController {
 	handleHostState(
 		state: PlaybackState,
 		source?: WatchSourceDescriptor,
+		timing?: GuestPlaybackTiming,
 	): Promise<void> {
 		const adapter = this.getActiveAdapter();
 		if (
@@ -304,6 +322,8 @@ export class PlaybackSyncController {
 			}
 			this.rememberAuthoritativeRoomSource(adapter, source);
 		}
+		if (this.alignFingerprint !== state.videoFingerprint) this.alignFingerprint = null;
+		this.confirmedHostFingerprint = state.videoFingerprint;
 		const navigationSource =
 			source ?? this.getRememberedAuthoritativeRoomSource(state);
 		if (navigationSource) {
@@ -322,7 +342,10 @@ export class PlaybackSyncController {
 			return Promise.resolve();
 		}
 
-		const remoteState = normalizeRemotePlaybackState(state, this.now());
+		if (adapter.provider === "hbomax" && timing?.align && adapter.getFingerprint() === state.videoFingerprint) {
+			this.alignFingerprint = state.videoFingerprint;
+		}
+		const remoteState = normalizeRemotePlaybackState(state, timing?.receivedAt ?? this.now());
 		this.latestHostState = remoteState;
 		if (!remoteState.playing) {
 			this.clearResumeRequired();
@@ -338,7 +361,7 @@ export class PlaybackSyncController {
 			return Promise.resolve();
 		}
 
-		return this.applyHostState(state);
+		return this.applyHostState(remoteState);
 	}
 
 	pinRoomProvider(provider: SourceProvider): boolean {
@@ -367,7 +390,7 @@ export class PlaybackSyncController {
 			return Promise.resolve();
 		}
 
-		const remoteState = normalizeRemotePlaybackState(state, this.now());
+		const remoteState = adapter.provider === "hbomax" ? state : normalizeRemotePlaybackState(state, this.now());
 		this.applyAuthoritativePlaybackRate(adapter, remoteState.playbackRate);
 		const correction = getSyncCorrection(
 			adapter.getCurrentTime(),
@@ -385,9 +408,16 @@ export class PlaybackSyncController {
 			return Promise.resolve();
 		}
 
-		const shouldSeek = shouldSeekForHostState(correction.action, settling);
+		const align = this.alignFingerprint === state.videoFingerprint;
+		const alreadyAligned = Math.abs(correction.drift) <= ALIGNMENT_TOLERANCE_SECONDS;
+		// HBO startup may finish after the first seek. Recheck the running playhead
+		// on room updates, with a tighter tolerance for a stationary host or explicit Sync.
+		const tolerance = align || !remoteState.playing ? ALIGNMENT_TOLERANCE_SECONDS : SYNC_IGNORE_DRIFT_SECONDS;
+		const needsHboSeek = adapter.provider === "hbomax" && Math.abs(correction.drift) > tolerance;
+		const action = needsHboSeek ? "seek" : correction.action;
+		const shouldSeek = shouldSeekForHostState(action, settling);
 		const shouldDeferSeek = shouldDeferHostStateSeek(
-			correction.action,
+			action,
 			settling,
 		);
 		const shouldChangePlayback =
@@ -412,6 +442,8 @@ export class PlaybackSyncController {
 		if (shouldSeek) {
 			didSeek = this.seekFromRemote(correction.expectedTime);
 		}
+
+		if (align && (didSeek || alreadyAligned)) this.alignFingerprint = null;
 
 		if (correction.action === "catch-up" && !didSeek) {
 			this.onStatus({
@@ -454,6 +486,7 @@ export class PlaybackSyncController {
 		}
 		if (this.refreshPlaybackPhase(adapter)) {
 			this.updateLatestHostStateFromCommand(event);
+			this.continueGuestInterstitial(adapter);
 			return;
 		}
 
@@ -505,7 +538,7 @@ export class PlaybackSyncController {
 		if (!adapter || this.refreshPlaybackPhase(adapter)) {
 			return false;
 		}
-		return this.sendHostState(true);
+		return this.sendHostState(true, undefined, adapter.provider !== "generic");
 	}
 
 	suppressLocalEventsForRemoteTransition(): void {
@@ -540,6 +573,10 @@ export class PlaybackSyncController {
 	resumeFromUserGesture(): void {
 		const adapter = this.getActiveAdapter();
 		const state = this.latestHostState;
+		if (adapter?.getPlaybackSnapshot().phase === "interstitial" && this.resumeRequired && !this.resumeAttemptPending) {
+			this.continueGuestInterstitial(adapter, true);
+			return;
+		}
 		if (
 			!adapter ||
 			!state?.playing ||
@@ -580,6 +617,7 @@ export class PlaybackSyncController {
 		}
 
 		this.adapterActive = false;
+		this.alignFingerprint = null;
 		this.invalidateAsyncWork();
 		this.unsubscribeFromAdapter();
 		this.clearHeartbeatTimer();
@@ -601,6 +639,8 @@ export class PlaybackSyncController {
 		this.clearPendingLocalSeek();
 		this.adapter = null;
 		this.latestHostState = null;
+		this.alignFingerprint = null;
+		this.confirmedHostFingerprint = null;
 		this.authoritativeRoomSource = null;
 		this.lastConfirmedContentState = null;
 		this.lastPlaybackPhase = null;
@@ -646,7 +686,8 @@ export class PlaybackSyncController {
 
 		const latestHostState = pending.latestHostState;
 		this.clearPendingSourceNavigation();
-		void this.applyHostState(latestHostState);
+		// Identity can bind before playback is ready. Retain the state across that barrier.
+		void this.handleHostState(latestHostState);
 	}
 
 	private getRememberedAuthoritativeRoomSource(
@@ -801,6 +842,7 @@ export class PlaybackSyncController {
 	}
 
 	private getActiveAdapter(): VideoAdapter | null {
+		if (this.session.roomId && !this.session.isHost && this.guestPlaybackAllowed?.() === false) return null;
 		return this.adapterActive && !this.disposed ? this.adapter : null;
 	}
 
@@ -865,14 +907,18 @@ export class PlaybackSyncController {
 			previousPhase,
 		);
 		if (nextBarrier === this.playbackBarrier) {
+			if (nextBarrier === "interstitial") this.continueGuestInterstitial(adapter);
 			return nextBarrier !== null || guestBufferingBlocked;
 		}
 
 		const previousBarrier = this.playbackBarrier;
 		this.playbackBarrier = nextBarrier;
-		// Transition/unsupported is still a playback barrier, but it is no longer
-		// an advertisement. Do not leave the old ad copy attached to that state.
-		if (previousBarrier === "interstitial" && nextBarrier) this.onStatus({ kind: "synced" });
+		this.resetInterstitialPlayback();
+		if (previousBarrier === "interstitial") this.clearResumeRequired();
+		// Retire the previous phase's notice before applying the new one. This
+		// also matters during solo playback, which returns before room sync below.
+		if (previousBarrier === "interstitial" || previousBarrier === "unsupported")
+			this.onStatus({ kind: "synced" });
 		if (nextBarrier) {
 			this.clearHostBufferingTimer();
 			this.hostBufferingHoldSent = false;
@@ -888,6 +934,7 @@ export class PlaybackSyncController {
 					this.onStatus({ kind: "waiting-for-host-ad" });
 				} else {
 					this.onStatus({ kind: "watching-local-ad" });
+					this.continueGuestInterstitial(adapter);
 				}
 			} else if (nextBarrier === "unsupported") {
 				this.onStatus({ kind: "unsupported-media" });
@@ -1069,13 +1116,71 @@ export class PlaybackSyncController {
 			type: "HOST_STATE",
 			roomId,
 			state,
-			source: adapter.getSourceDescriptor(),
+			source: adapter.getSourceDescriptor(true),
 		});
 	}
 
 	private invalidateAsyncWork(): void {
 		this.asyncGeneration += 1;
+		this.resetInterstitialPlayback();
 		this.cancelPendingRemotePlayback();
+	}
+
+	private resetInterstitialPlayback(): void {
+		this.interstitialPlayAbort?.abort();
+		this.interstitialPlayAbort = null;
+		this.interstitialPlayAttempted = false;
+		this.resumeAttemptPending = false;
+	}
+
+	private continueGuestInterstitial(adapter: VideoAdapter, userGesture = false): void {
+		if (!adapter.resumeInterstitial || adapter !== this.getActiveAdapter() ||
+			this.playbackBarrier !== "interstitial" || this.session.isHost || !this.hasActiveRoomSession()) return;
+		const host = this.latestHostState;
+		if (!host?.playing || host.videoFingerprint !== adapter.getFingerprint() ||
+			this.confirmedHostFingerprint !== host.videoFingerprint) {
+			// Cancel pending work without restoring the one automatic attempt.
+			// A host pause must not undo the guest's later native pause.
+			this.interstitialPlayAbort?.abort();
+			this.resumeAttemptPending = false;
+			return;
+		}
+		if (!adapter.video.paused) {
+			this.interstitialPlayAttempted = true;
+			if (this.resumeRequired) {
+				this.clearResumeRequired();
+				this.onStatus({kind: "watching-local-ad"});
+			}
+			return;
+		}
+		if (!userGesture && this.interstitialPlayAbort?.signal.aborted && !this.resumeRequired) {
+			this.resumeRequired = true;
+			this.onStatus({kind: "resume-required", reason: "interstitial-paused"});
+		}
+		if (!userGesture && (this.interstitialPlayAttempted || this.resumeRequired)) return;
+		this.interstitialPlayAttempted = true;
+		this.interstitialPlayAbort?.abort();
+		const abort = new AbortController(), generation = this.asyncGeneration;
+		this.interstitialPlayAbort = abort;
+		this.resumeAttemptPending = true;
+		const current = () => !abort.signal.aborted && this.asyncGeneration === generation &&
+			this.getActiveAdapter() === adapter && this.playbackBarrier === "interstitial" &&
+			this.latestHostState?.playing && this.latestHostState.videoFingerprint === adapter.getFingerprint() &&
+			this.confirmedHostFingerprint === this.latestHostState.videoFingerprint;
+		const failed = (error: unknown) => {
+			if (!current()) return;
+			this.interstitialPlayAbort = null;
+			this.resumeAttemptPending = false;
+			this.handlePlayFailure(error);
+		};
+		try {
+			void adapter.resumeInterstitial(abort.signal).then(() => {
+				if (!current()) return;
+				this.interstitialPlayAbort = null;
+				this.clearResumeRequired();
+				this.onStatus({kind: "watching-local-ad"});
+			}, failed);
+		} catch (error) { failed(error); }
 	}
 
 	private isAsyncEpochCurrent(epoch: AsyncEpoch): boolean {
@@ -1432,6 +1537,7 @@ export class PlaybackSyncController {
 	private sendHostState(
 		allowController: boolean,
 		stateOverride?: Partial<PlaybackState>,
+		syncGuests = false,
 	): boolean {
 		const adapter = this.getActiveAdapter();
 		const { participantId, roomId } = this.session;
@@ -1457,12 +1563,15 @@ export class PlaybackSyncController {
 		const state = stateOverride
 			? { ...adapter.getState(), ...stateOverride }
 			: adapter.getState();
-		return this.transport.send({
+		const outgoingState = syncGuests ? { ...state, hostSurface: "player" as const } : state;
+		const event: ClientEvent = {
 			type: "HOST_STATE",
 			roomId,
-			state,
-			source: adapter.getSourceDescriptor(),
-		}) === "sent";
+			state: outgoingState,
+			source: adapter.getSourceDescriptor(true),
+			...(syncGuests ? { syncGuests: true } : {}),
+		};
+		return (syncGuests && this.sendLiveHostSync ? this.sendLiveHostSync(event) : this.transport.send(event)) === "sent";
 	}
 
 	private sendLocalControlEvent(

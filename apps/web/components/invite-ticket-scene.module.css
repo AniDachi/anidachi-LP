@@ -1,0 +1,111 @@
+.field {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  --offset-unit: clamp(.38px, .115vh, 1px);
+}
+.anchor {
+  position: absolute;
+  left: var(--x);
+  width: var(--size);
+  aspect-ratio: 1;
+  transform: translate(-50%, calc(-50% + var(--offset) * var(--offset-unit)));
+}
+.anchor[data-plane="near"] {
+  --size: clamp(46px, 8.1vw, 129px);
+  --travel: 44px;
+  --period: 17s;
+  --sway: 13px;
+  --lift: 17px;
+  filter: drop-shadow(0 9px 9px rgb(20 2 12 / .5));
+}
+.anchor[data-plane="middle"] {
+  --size: clamp(26px, 3.1vw, 48px);
+  --travel: 14px;
+  --period: 28s;
+  --sway: 6px;
+  --lift: 8px;
+  opacity: .71;
+  filter: blur(calc(var(--size) / 25)) saturate(.84);
+}
+.anchor[data-plane="far"] {
+  --size: clamp(20px, 2.3vw, 36px);
+  --travel: 7px;
+  --period: 34s;
+  --sway: 4px;
+  --lift: 5px;
+  opacity: .54;
+  filter: blur(calc(var(--size) / 14)) saturate(.78);
+}
+.camera, .charm { display: block; width: 100%; height: 100%; }
+.charm, .foreground > span {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", emoji;
+  font-weight: normal;
+  line-height: 1;
+}
+.charm { display: grid; place-items: center; font-size: var(--size); transform: rotate(var(--angle)); }
+.foreground {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+  user-select: none;
+}
+.foreground > span {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(var(--angle));
+  filter: blur(var(--blur)) saturate(.9);
+  opacity: var(--alpha);
+  font-size: var(--scale);
+  width: 1em; height: 1em;
+  --travel: 24px;
+}
+.foreground [data-closeup="slate"] {
+  left: 1%; top: 8%; --angle: -24deg; --scale: clamp(135px, 12vw, 210px); --blur: 6px; --alpha: .32;
+}
+.foreground [data-closeup="smile"] {
+  left: 98.5%; top: 5%; --angle: 17deg; --scale: clamp(82px, 8vw, 145px); --blur: 5px; --alpha: .53;
+}
+.foreground [data-closeup="heart"] {
+  left: 1%; top: 93%; --angle: -17deg; --scale: clamp(165px, 14.5vw, 255px); --blur: 8px; --alpha: .62;
+}
+.foreground [data-closeup="popcorn"] {
+  left: 97%; top: 99%; --angle: 18deg; --scale: clamp(180px, 15vw, 268px); --blur: 8px; --alpha: .58;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .foreground > span { animation: suspend 18s ease-in-out infinite alternate; }
+  .foreground > span:nth-child(even) { animation-delay: -9s; }
+}
+@keyframes suspend {
+  from { translate: -3px 5px; }
+  to { translate: 6px -7px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .charm { animation: drift var(--period) ease-in-out var(--delay) infinite; }
+}
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .camera {
+    transform: translate3d(calc(var(--push-x, 0) * var(--travel)), calc(var(--push-y, 0) * var(--travel) * .75), 0);
+    transition: transform 460ms cubic-bezier(.16,.66,.22,1);
+  }
+}
+@keyframes drift {
+  0%, 100% { transform: translate3d(calc(-.7 * var(--sway)),0,0) rotate(var(--angle)) scale(.96); }
+  33% { transform: translate3d(var(--sway),calc(-1 * var(--lift)),0) rotate(calc(var(--angle) + 9deg)) scale(1.025); }
+  68% { transform: translate3d(calc(.5 * var(--sway)),calc(.58 * var(--lift)),0) rotate(calc(var(--angle) - 4deg)) scale(1); }
+}
+@media (max-width: 720px) {
+  .field { --offset-unit: .43px; }
+  .anchor { left: var(--mobile-x); }
+  .anchor:not([data-compact]), .foreground { display: none; }
+  .anchor { --travel: 12px; }
+}
+@media (min-width: 721px) and (max-height: 620px) {
+  .field { --offset-unit: .56px; }
+  .anchor[data-plane="near"] { --size: clamp(38px, 7vh, 52px); }
+  .anchor[data-plane="middle"] { --size: clamp(26px, 5.5vh, 40px); }
+  .foreground { opacity: .55; }
+}

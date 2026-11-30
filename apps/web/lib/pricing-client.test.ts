@@ -21,8 +21,8 @@ const offer = {
 	validForMs: 60000,
 	yearlyPrices,
 	prices: {
-		plus: { unitAmount: 799, currency: "usd" },
-		pro: { unitAmount: 1499, currency: "usd" },
+		plus: { unitAmount: 499, currency: "usd" },
+		pro: { unitAmount: 799, currency: "usd" },
 	},
 };
 afterEach(async () => {
@@ -410,7 +410,9 @@ test("server-rendered pricing shows published prices before the account request"
 	assert.match(html, /\$14\.99/);
 	assert.match(html, /Loading options for Plus/);
 	assert.doesNotMatch(html, /Continue with|Try 3 days free/);
-	assert.match(html, /Yearly|Save 20%/);
+	assert.match(html, /BLACK FRIDAY/);
+	assert.match(html, /class="pricing-plans__amount">\$4\.99</);
+	assert.match(html, /class="pricing-plans__amount">\$7\.99</);
 });
 
 test("published yearly pricing is present in server HTML before account availability loads", () => {
@@ -611,7 +613,7 @@ test("purchase immediately posts the displayed offer once without a second prici
 	assert.equal(request.body?.expectedOwnerUserId, "owner");
 	assert.equal(request.body?.expectedTrialOffered, true);
 	assert.deepEqual(request.body?.expectedPrice, {
-		unitAmount: 799,
+		unitAmount: 499,
 		currency: "usd",
 	});
 	checkout.resolve(
@@ -696,7 +698,8 @@ test("explicit annual selection stays yearly and submits the verified full yearl
 		initialPeriod: "yearly",
 	});
 	assert.equal(periodButton(el, "Yearly").getAttribute("aria-pressed"), "true");
-	assert.match(el.textContent!, /−20%/);
+	assert.doesNotMatch(el.textContent!, /−20%|months free|BLACK FRIDAY/);
+	assert.equal(el.querySelector(".pricing-plans__savings"), null);
 	assert.match(el.textContent!, /\$6\.39/);
 	assert.match(el.textContent!, /\$11\.99/);
 	assert.match(el.textContent!, /\$76\.70 \/ year/);
@@ -1016,14 +1019,14 @@ test("explicit Free20 offer paints daily hosting while retired trials stay absen
 		});
 	const el = await mount({ showPlanMatrix: true });
 	const free = el.querySelector('[aria-labelledby="pricing-free-title"]')!;
-	assert.match(free.textContent!, /20 free minutes every day/);
+	assert.match(free.textContent!, /30 free minutes every day/);
 	assert.match(free.textContent!, /4 cameras & 4 mics/);
 	assert.doesNotMatch(
 		free.textContent!,
 		/Creating rooms.*require Plus|30 min|trial host/,
 	);
 	assert.doesNotMatch(el.textContent!, /3.day free trial|Try 3 days free/);
-	assert.match(el.textContent!, /20 min\/day/);
+	assert.match(el.textContent!, /30 min\/day/);
 });
 
 test("Free20 catalog survives offer expiry but an expired checkout still needs verification", async (t) => {
@@ -1123,9 +1126,9 @@ test("a confirmed hosting-policy change replaces the Free20 catalog", async () =
 		});
 	const el = await mount();
 	const free = el.querySelector('[aria-labelledby="pricing-free-title"]')!;
-	assert.match(free.textContent!, /20/);
+	assert.match(free.textContent!, /30/);
 	free20 = false;
 	await act(async () => window.dispatchEvent(new Event("focus")));
-	assert.doesNotMatch(free.textContent!, /20/);
+	assert.doesNotMatch(free.textContent!, /30/);
 	assert.match(free.textContent!, /Join friends/);
 });

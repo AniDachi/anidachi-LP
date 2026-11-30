@@ -1,6 +1,9 @@
 import { getSeoSiteOrigin } from "@/lib/site-url";
 import { CHROME_WEB_STORE_URL } from "@/lib/install-cta";
-import { PRODUCT_FEATURE_LIST } from "@/lib/product-facts";
+import { homePlatforms } from "@/lib/home-platforms";
+import { PRICING_PLUS_MONTHLY, PRICING_PRO_MONTHLY } from "@/lib/pricing-tiers";
+import { PRICING_FREE20_SUMMARY } from "@/lib/pricing-copy";
+import { WATCH_PARTY_FEATURES } from "@/lib/product-facts";
 import { PUBLIC_SOCIAL_LINKS } from "@/lib/public-social-links";
 
 interface JsonLdProps {
@@ -62,22 +65,22 @@ export function SoftwareApplicationJsonLd() {
     name: "AniDachi",
     applicationCategory: "EntertainmentApplication",
     operatingSystem: "Chrome, Web",
-    featureList: [...PRODUCT_FEATURE_LIST],
+    featureList: [...homePlatforms.map(name => `Synced watch parties on ${name}`), ...WATCH_PARTY_FEATURES],
     installUrl: CHROME_WEB_STORE_URL,
     description:
-      "Join friends for free on Crunchyroll, YouTube, and Netflix. Host rooms on Free (20 host minutes per UTC day for up to 4 people), Plus, or Pro, with live sync, chat, reactions, and calls. Recording personal history requires your own Plus or Pro access and permission in the extension. Async catch-up is coming soon.",
+      `Join friends for free to watch movies, shows and videos together with live sync, chat, reactions, and calls. ${PRICING_FREE20_SUMMARY} Recording personal history requires your own Plus or Pro access and permission in the extension. Async catch-up is coming soon.`,
     url: siteUrl,
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "USD",
       lowPrice: "0",
-      highPrice: "14.99",
+      highPrice: PRICING_PRO_MONTHLY.toFixed(2),
       offerCount: 3,
       offers: [
         {
           "@type": "Offer",
           name: "AniDachi Free",
-          description: "Join a Free, Plus, or Pro host for free. Free includes 20 host minutes per UTC day for up to 4 people. Recording personal history requires your own Plus or Pro access.",
+          description: "Join a Free, Plus, or Pro host for free. Free includes 30 host minutes per UTC day for up to 4 people. Recording personal history requires your own Plus or Pro access.",
           price: "0",
           priceCurrency: "USD",
           availability: "https://schema.org/InStock",
@@ -87,9 +90,8 @@ export function SoftwareApplicationJsonLd() {
           "@type": "Offer",
           name: "AniDachi Plus",
           description: "Monthly Plus subscription. Yearly billing is also available; see pricing for the yearly total and billing terms.",
-          price: "7.99",
+          price: PRICING_PLUS_MONTHLY.toFixed(2),
           priceCurrency: "USD",
-          priceValidUntil: "2027-12-31",
           availability: "https://schema.org/InStock",
           url: `${siteUrl}/pricing`,
         },
@@ -97,9 +99,8 @@ export function SoftwareApplicationJsonLd() {
           "@type": "Offer",
           name: "AniDachi Pro",
           description: "Monthly Pro subscription. Yearly billing is also available; see pricing for the yearly total and billing terms.",
-          price: "14.99",
+          price: PRICING_PRO_MONTHLY.toFixed(2),
           priceCurrency: "USD",
-          priceValidUntil: "2027-12-31",
           availability: "https://schema.org/InStock",
           url: `${siteUrl}/pricing`,
         },

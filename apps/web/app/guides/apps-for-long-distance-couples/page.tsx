@@ -1,3 +1,4 @@
+import { SUPPORTED_PLATFORM_LIST } from "@/lib/product-facts";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -14,7 +15,7 @@ const articleImage = `${getSeoSiteOrigin()}/opengraph-image.png`;
 export const metadata: Metadata = {
   title: "Apps for Long Distance Couples to Watch Together",
   description:
-    "Apps for long distance couples: a call for voice, and AniDachi when you want to watch Crunchyroll, YouTube, or Netflix in sync.",
+    "Apps for long distance couples: a call for voice, and AniDachi when you want to watch an episode in sync on your own streaming accounts.",
   alternates: { canonical: "/guides/apps-for-long-distance-couples" },
   openGraph: {
     title: "Apps for Long Distance Couples",
@@ -34,7 +35,7 @@ const faq = [
   {
     question: "What app should long distance couples use to watch together?",
     answer:
-      "Use FaceTime, Discord, or another call for voice. Use AniDachi to sync Crunchyroll or a full YouTube video in desktop Chrome. Each person needs their own streaming account.",
+      "Use FaceTime, Discord, or another call for voice. Use AniDachi to sync the same title on a supported streaming service in desktop Chrome. Each person needs their own streaming account.",
   },
   {
     question: "Is there an anime-only list of long distance apps?",
@@ -44,7 +45,7 @@ const faq = [
   {
     question: "Does one subscription cover both people?",
     answer:
-      "No. AniDachi does not share a Crunchyroll, YouTube, or Netflix login. Plus or Pro on AniDachi is for the person who wants to record their own watch progress.",
+      "No. AniDachi does not share your streaming login. Plus or Pro on AniDachi is for the person who wants to record their own watch progress.",
   },
 ];
 
@@ -70,7 +71,7 @@ export default function AppsForLongDistanceCouplesPage() {
         },
       ]}
       title="Apps for long distance couples"
-      description="A call plus a synced Crunchyroll, YouTube, or Netflix room."
+      description="Keep your call open and sync the episode in a watchroom."
       url="/guides/apps-for-long-distance-couples"
       datePublished="2026-09-26"
       dateModified="2026-10-17"
@@ -130,7 +131,7 @@ export default function AppsForLongDistanceCouplesPage() {
       </h2>
       <p className="mb-6 leading-relaxed text-ani-muted">
         That phrase is the same list: a call app plus a way to watch. AniDachi
-        is the watch half for Crunchyroll, YouTube, and Netflix. It does not replace your
+        syncs the video on {SUPPORTED_PLATFORM_LIST}. It does not replace your
         messages.
       </p>
       <SeoGuideRelated

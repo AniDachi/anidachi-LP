@@ -1,0 +1,75 @@
+/* The popup shell reserves Chrome's normal popup size. Only the welcome is
+   available to pointer, keyboard and assistive technology until acknowledged. */
+.popup-shell:has(> .room-welcome) > :not(.room-welcome):not(style) { display: none; }
+.popup-shell[data-starting] > .room-welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  visibility: visible;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px 21px 14px;
+  color: var(--ad-text, #f5ede3);
+  background: #101012;
+  text-align: left;
+}
+.room-welcome h1, .room-welcome h2, .room-welcome p { margin: 0; }
+.room-welcome h1 {
+  font-size: clamp(26px, 8.1vw, 33px);
+  line-height: 1.15;
+  letter-spacing: -.055em;
+}
+.room-welcome h1:focus { outline: none; }
+.room-welcome h1 em { color: var(--ad-accent, #ff8a32); font-style: normal; }
+.room-welcome header p, .room-welcome-option p {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.42;
+  color: #b6afa9;
+}
+.room-welcome-options { display: grid; flex: 1; align-content: stretch; }
+.room-welcome-option {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding-block: 13px;
+}
+.room-welcome-option + .room-welcome-option { border-top: 1px solid #403e3c; }
+.room-welcome-option h2 { font-size: 18px; line-height: 1.2; letter-spacing: -.045em; }
+.room-welcome-option img { display: block; width: 100%; height: auto; mix-blend-mode: lighten; }
+.room-welcome .room-welcome-invite {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+.room-welcome-invite svg { flex: none; color: var(--ad-accent, #ff8a32); }
+.room-welcome footer { display: grid; gap: 5px; text-align: center; }
+.room-welcome footer button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: #f1e9dc;
+  color: #201b17;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.room-welcome footer a {
+  display: inline-flex;
+  align-items: center;
+  justify-self: center;
+  gap: 3px;
+  padding: 6px 10px;
+  color: var(--ad-accent, #ff8a32);
+  font-size: 13px;
+  text-decoration: none;
+}
+.room-welcome footer :focus-visible { outline: 2px solid #ff9d54; outline-offset: 2px; }

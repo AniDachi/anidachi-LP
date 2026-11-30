@@ -34,7 +34,7 @@ const faq = [
   {
     question: "What is a good long distance date idea?",
     answer:
-      "Pick one episode or movie you can both stream, stay on a voice or video call, and sync playback so you react at the same moment. AniDachi does that for Crunchyroll, YouTube, and Netflix.",
+      "Pick one episode or movie you can both stream, stay on a voice or video call, and sync playback so you react at the same moment. AniDachi keeps your own streaming players together in desktop Chrome.",
   },
   {
     question: "Do we have to be online at the same time?",
@@ -44,7 +44,7 @@ const faq = [
   {
     question: "Can we watch Netflix together this way?",
     answer:
-      "Yes for Crunchyroll catalog pages, full YouTube watch pages, and Netflix movie or episode pages in desktop Chrome.",
+      "Yes. Each of you opens the Netflix movie or episode on your own account in desktop Chrome, then joins the same AniDachi room.",
   },
 ];
 

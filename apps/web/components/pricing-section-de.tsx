@@ -10,8 +10,9 @@ import { InstallLink } from "@/components/install-link";
 import { ResponsiveCompareTable } from "@/components/responsive-compare-table";
 import { trackConversion } from "@/lib/conversion-events";
 import { DE_INSTALL_CTA_LABEL, DE_INSTALL_HUB_PATH } from "@/lib/install-cta";
+import { DE_HERO_FINE_PRINT } from "@/lib/locale/de-copy";
 import type { BillingPeriod } from "@/lib/billing-view";
-import { PUBLISHED_PRICING, type CheckoutTier } from "@/lib/pricing-tiers";
+import { PUBLISHED_PRICING, REGULAR_MONTHLY_USD_CENTS, type CheckoutTier } from "@/lib/pricing-tiers";
 import "./pricing.css";
 
 /**
@@ -42,10 +43,10 @@ const TIERS: {
     audience: "Jeden Tag ein bisschen Zeit zusammen.",
     featureHeading: "In Free enthalten",
     features: [
-      "Jeden Tag 20 Minuten kostenlos",
+      "Jeden Tag 30 Minuten kostenlos",
       `Bis zu ${free.maxParticipants} Personen, dich eingeschlossen`,
       `Bis zu ${free.maxCameras} Kameras und ${free.maxMicrophones} Mikrofone`,
-      "Crunchyroll, YouTube, Netflix",
+      "Alle unterstützten Dienste",
       "Räumen von Freunden kostenlos beitreten",
       "Synchrones Video, Chat und Reaktionen",
       "Gespeicherten Verlauf ansehen, fortsetzen und löschen",
@@ -58,7 +59,7 @@ const TIERS: {
     featureHeading: `Bis zu ${plus.maxParticipants - 1} Freunde treten kostenlos bei`,
     features: [
       "Kein tägliches Zeitlimit als Gastgeber",
-      "Crunchyroll, YouTube, Netflix",
+      "Alle unterstützten Dienste",
       "Synchrones Video, Chat und Reaktionen",
       `Bis zu ${plus.maxCameras} Kameras und ${plus.maxMicrophones} Mikrofone`,
       "Schaufortschritt speichern, bearbeiten und fortsetzen",
@@ -72,7 +73,7 @@ const TIERS: {
     featureHeading: `Bis zu ${pro.maxParticipants - 1} Freunde treten kostenlos bei`,
     features: [
       "Kein tägliches Zeitlimit als Gastgeber",
-      "Crunchyroll, YouTube, Netflix",
+      "Alle unterstützten Dienste",
       "Synchrones Video, Chat und Reaktionen",
       `Bis zu ${pro.maxCameras} Kameras und ${pro.maxMicrophones} Mikrofone`,
       "Schaufortschritt speichern, bearbeiten und fortsetzen",
@@ -90,12 +91,12 @@ function matrixRows(period: BillingPeriod) {
   };
   return [
     { feature: "Preis", values: { free: "Kostenlos", plus: priceText("plus"), pro: priceText("pro") } },
-    { feature: "Dienste", values: { free: "Crunchyroll, YouTube, Netflix", plus: "Crunchyroll, YouTube, Netflix", pro: "Crunchyroll, YouTube, Netflix" } },
-    { feature: "Eigenen Raum veranstalten", values: { free: "20 Min. pro Tag", plus: "Kein Tageslimit", pro: "Kein Tageslimit" } },
+    { feature: "Dienste", values: { free: "Alle unterstützten Dienste", plus: "Alle unterstützten Dienste", pro: "Alle unterstützten Dienste" } },
+    { feature: "Eigenen Raum veranstalten", values: { free: DE_HERO_FINE_PRINT, plus: "Kein Tageslimit", pro: "Kein Tageslimit" } },
     { feature: "Personen im Raum (inkl. Gastgeber)", values: { free: `Bis zu ${free.maxParticipants}`, plus: `Bis zu ${plus.maxParticipants}`, pro: `Bis zu ${pro.maxParticipants}` } },
     { feature: "Kameras gleichzeitig", values: { free: `Bis zu ${free.maxCameras}`, plus: `Bis zu ${plus.maxCameras}`, pro: `Bis zu ${pro.maxCameras}` } },
     { feature: "Mikrofone gleichzeitig", values: { free: `Bis zu ${free.maxMicrophones}`, plus: `Bis zu ${plus.maxMicrophones}`, pro: `Bis zu ${pro.maxMicrophones}` } },
-    { feature: "Fortschritt speichern und bearbeiten", values: { free: "no", plus: "Ja, auf allen drei Diensten", pro: "Ja, auf allen drei Diensten" } },
+    { feature: "Fortschritt speichern und bearbeiten", values: { free: "no", plus: "Ja", pro: "Ja" } },
     { feature: "Gespeicherten Verlauf ansehen und fortsetzen", values: { free: "yes", plus: "yes", pro: "yes" } },
     { feature: "Räumen von Freunden beitreten", values: { free: "yes", plus: "yes", pro: "yes" } },
     { feature: "Synchronisation, Chat und Reaktionen", values: { free: "yes", plus: "yes", pro: "yes" } },
@@ -145,34 +146,29 @@ export function PricingSectionDe({
         <HomeSectionHeader
           titleAs={headingLevel === 1 ? "h1" : "h2"}
           title="Zusammen schauen. Wähle deinen Plan."
-          description="20 Minuten jeden Tag kostenlos. Kein tägliches Zeitlimit mit Plus oder Pro."
+          description="30 Minuten jeden Tag kostenlos. Kein tägliches Zeitlimit mit Plus oder Pro."
         />
         <div className="pricing-plans__period" role="group" aria-label="Abrechnungszeitraum">
           {(["monthly", "yearly"] as const).map((value) => (
             <button key={value} type="button" aria-pressed={period === value} onClick={() => setPeriod(value)}>
               {value === "monthly" ? "Monatlich" : "Jährlich"}
-              {value === "yearly" ? <span>−20%</span> : null}
             </button>
           ))}
         </div>
-        <p className="pricing-plans__yearly-benefit">
-          <strong>Über 2 Monate gratis</strong> bei jährlicher Zahlung
-        </p>
+        {period === "monthly" && (
+          <p className="pricing-plans__yearly-benefit"><span className="pricing-plans__sale">BLACK FRIDAY</span></p>
+        )}
 
         <div className="pricing-plans__grid">
           {TIERS.map((tier) => {
             const paid = tier.id === "free" ? null : tier.id;
             const highlighted = tier.id === "plus";
-            const monthly = paid ? PUBLISHED_PRICING.monthly[paid] : null;
             const selected = paid ? PUBLISHED_PRICING[period][paid] : null;
             const yearly = period === "yearly" && !!paid;
             const shown = selected
               ? formatPriceDe(yearly ? selected.unitAmount / 12 : selected.unitAmount, selected.currency)
               : "0 $";
-            const savings =
-              yearly && selected && monthly
-                ? formatPriceDe(monthly.unitAmount * 12 - selected.unitAmount, selected.currency)
-                : null;
+            const regularPrice = paid && !yearly ? formatPriceDe(REGULAR_MONTHLY_USD_CENTS[paid], "usd") : null;
             return (
               <article
                 key={tier.id}
@@ -187,7 +183,12 @@ export function PricingSectionDe({
                   </header>
                   <div className="pricing-plans__price-block" aria-live="polite" aria-atomic="true">
                     <div className="pricing-plans__price-line">
-                      <span className="pricing-plans__amount">{shown}</span>
+                      {regularPrice ? (
+                        <div className="pricing-plans__sale-price">
+                          <del aria-label={`Regulärer Preis ${regularPrice}`}>{regularPrice}</del>
+                          <span className="pricing-plans__amount">{shown}</span>
+                        </div>
+                      ) : <span className="pricing-plans__amount">{shown}</span>}
                       {paid ? (
                         <span className="pricing-plans__suffix">{yearly ? "pro Monat, ca." : "pro Monat"}</span>
                       ) : null}
@@ -203,11 +204,7 @@ export function PricingSectionDe({
                         )}
                       </p>
                     ) : null}
-                    {savings ? (
-                      <p className="pricing-plans__savings">
-                        Du sparst <strong>{savings} / Jahr</strong> gegenüber monatlich
-                      </p>
-                    ) : null}
+
                   </div>
                   {paid ? (
                     <Button

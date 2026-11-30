@@ -58,7 +58,7 @@ export type UninstallServiceDeps = {
 	now?: () => number;
 	secret: Uint8Array;
 	config: () => { firstCoupon: string | null; renewalCoupon: string | null };
-	catalog: () => Promise<UninstallCatalog>;
+	catalog: (subscriptionPriceId?: string) => Promise<UninstallCatalog>;
 	purchaseOffer: (
 		userId: string,
 	) => Promise<Pick<PricingOffer, "ownerUserId" | "action" | "validForMs">>;
@@ -180,7 +180,6 @@ export function createUninstallService(deps: UninstallServiceDeps) {
 					reason: "No uninstall offer is currently available.",
 				} as UninstallOffer,
 			};
-		const catalog = await deps.catalog();
 		let customer: Stripe.Customer | null = null;
 		let active: Stripe.Subscription[] = [];
 		let paidInvoices: Stripe.Invoice[] = [];
@@ -218,6 +217,7 @@ export function createUninstallService(deps: UninstallServiceDeps) {
 		if (active.length > 1)
 			throw new Error("Offer subscription mapping is ambiguous.");
 		const sub = active[0];
+		const catalog = await deps.catalog(sub?.items.data[0]?.price.id);
 		const manage = (reason: string) => ({
 			offer: { ...base, kind: "manage", reason, manageUrl } as UninstallOffer,
 		});

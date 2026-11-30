@@ -69,6 +69,15 @@ export class NetflixVideoAdapter extends Html5VideoAdapter {
 	getFingerprint(): string {
 		return `netflix|watch/${this.movieId ?? "unknown"}`;
 	}
+	getEpisodeSuccessor() {
+		const snapshot = this.getNetflixSnapshot();
+		const id = snapshot?.metadata.nextEpisodeId;
+		if (!snapshot || !id) return undefined;
+		return {
+			fingerprint: `netflix|watch/${id}`,
+			creditsStart: Math.min(snapshot.metadata.creditsStart ?? Infinity, Math.floor(snapshot.duration)),
+		};
+	}
 	getCurrentTime(): number {
 		return this.getNetflixSnapshot()?.currentTime ?? 0;
 	}
@@ -94,6 +103,7 @@ export class NetflixVideoAdapter extends Html5VideoAdapter {
 			canonicalUrl: sourceUrl,
 			videoFingerprint: this.getFingerprint(),
 			title: snapshot.metadata.title,
+			...(snapshot.metadata.identity?.kind === "episode" && { episodeSeriesId: snapshot.metadata.identity.providerSeriesId }),
 			duration: snapshot.duration,
 		};
 	}

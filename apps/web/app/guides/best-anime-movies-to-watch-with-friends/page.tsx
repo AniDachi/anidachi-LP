@@ -47,7 +47,7 @@ const faq = [
 	{
 		question: "Are Studio Ghibli movies on Crunchyroll?",
 		answer:
-			"Studio Ghibli films (Spirited Away, Howl's Moving Castle, Princess Mononoke, My Neighbor Totoro) are not on Crunchyroll — they are available on Max (HBO) in the US. AniDachi's watchroom syncs Crunchyroll streams; for Ghibli films, your group will need a shared Max subscription. Check your regional streaming options before your session.",
+			"Studio Ghibli films (Spirited Away, Howl's Moving Castle, Princess Mononoke, My Neighbor Totoro) are not on Crunchyroll — HBO Max carries them in the US. AniDachi can sync the film on HBO Max when each viewer has their own access to the same title. Check your regional catalog before your session.",
 	},
 	{
 		question: "Can I watch anime movies on Crunchyroll with friends?",
@@ -213,7 +213,7 @@ export default function BestAnimeMoviesWithFriendsPage() {
 					single most universally rewatchable anime film. A 10-year-old girl
 					gets trapped in a spirit bathhouse and must work to free her parents.
 					Dense with visual details that newcomers and veterans both notice for
-					the first time — plan for pausing. Available on Max in the US, not on
+					the first time — plan for pausing. Available on HBO Max in the US, not on
 					Crunchyroll.
 				</li>
 				<li>
@@ -229,7 +229,7 @@ export default function BestAnimeMoviesWithFriendsPage() {
 					wizard she falls for. The moving castle&apos;s mechanical design is a
 					pause-worthy marvel, and Howl&apos;s character choices consistently
 					spark debates about courage and self-worth. Great for mixed groups
-					where not everyone is an anime fan. Available on Max.
+					where not everyone is an anime fan. Available on HBO Max.
 				</li>
 				<li>
 					<strong>
@@ -243,8 +243,7 @@ export default function BestAnimeMoviesWithFriendsPage() {
 					— An epic environmental battle between industrialization and the
 					forest gods, with no clear villains. The moral ambiguity is the point
 					— groups who enjoy arguing about who is &quot;right&quot; will still
-					be debating Lady Eboshi versus San long after the credits. Available
-					on Max.
+					be debating Lady Eboshi versus San long after the credits. Available on HBO Max.
 				</li>
 				<li>
 					<strong>
@@ -384,7 +383,7 @@ export default function BestAnimeMoviesWithFriendsPage() {
 			<ul className="space-y-3 text-foreground/80 mb-10">
 				<li>
 					<strong>Choose your platform before committing to a title.</strong>{" "}
-					Studio Ghibli films are on Max; most other titles are on Crunchyroll.
+					Studio Ghibli films are on HBO Max in the US; most other titles are on Crunchyroll.
 					Confirm everyone has access before you pick a movie — nothing kills a
 					movie night like a last-minute platform mismatch.
 				</li>

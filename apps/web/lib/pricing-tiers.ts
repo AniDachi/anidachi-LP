@@ -7,10 +7,12 @@ export type CheckoutTier = "plus" | "pro";
 
 // Published site content, independent of Stripe/account availability. Checkout
 // must verify these displayed amounts against its server-owned Stripe prices.
+export const REGULAR_MONTHLY_USD_CENTS = { plus: 799, pro: 1499 } as const;
+
 export const PUBLISHED_PRICING: Record<BillingPeriod, PricingPrices> = {
   monthly: {
-    plus: { unitAmount: 799, currency: "usd" },
-    pro: { unitAmount: 1499, currency: "usd" },
+    plus: { unitAmount: 499, currency: "usd" },
+    pro: { unitAmount: 799, currency: "usd" },
   },
   yearly: {
     plus: { unitAmount: 7670, currency: "usd" },
@@ -29,8 +31,8 @@ export function pricingCheckoutCtaLabel(tier: CheckoutTier): string {
   return tier === "pro" ? "Start Pro" : "Start Plus";
 }
 
-export const PRICING_PLUS_SHORT = "$7.99/mo";
-export const PRICING_PRO_SHORT = "$14.99/mo";
+export const PRICING_PLUS_SHORT = `${PRICING_PLUS_LABEL}/mo`;
+export const PRICING_PRO_SHORT = `${PRICING_PRO_LABEL}/mo`;
 
 export type PricingTierId = "free" | CheckoutTier;
 
@@ -72,9 +74,9 @@ export const PRICING_PLAN_MATRIX_ROWS: CompareTableRow[] = [
   {
     feature: "Platforms",
     values: {
-      free: "Crunchyroll, YouTube, Netflix",
-      plus: "Crunchyroll, YouTube, Netflix",
-      pro: "Crunchyroll, YouTube, Netflix",
+      free: "All supported platforms",
+      plus: "All supported platforms",
+      pro: "All supported platforms",
     },
   },
   {
@@ -113,8 +115,8 @@ export const PRICING_PLAN_MATRIX_ROWS: CompareTableRow[] = [
     feature: "Record & edit progress",
     values: {
       free: "no",
-      plus: "Yes — all three platforms",
-      pro: "Yes — all three platforms",
+      plus: "Yes",
+      pro: "Yes",
     },
   },
   {
@@ -166,9 +168,9 @@ export const PRICING_TIERS: PricingTierMarketing[] = [
     priceDisplay: "$0",
     priceSuffix: "/month",
     audience: "Try AniDachi and join friends in their rooms",
-    summary: "Crunchyroll, YouTube, Netflix — join free, host with a daily limit",
+    summary: "All supported platforms — join free, host with a daily limit",
     features: [
-      "Crunchyroll, YouTube, Netflix",
+      "All supported platforms",
       `Host your own room: ${freeHostMins} min/day`,
       `Up to ${freePolicy.maxParticipants} people (incl. host)`,
       `Up to ${freePolicy.maxCameras} cameras & ${freePolicy.maxMicrophones} mics`,
@@ -185,13 +187,13 @@ export const PRICING_TIERS: PricingTierMarketing[] = [
     priceDisplay: PRICING_PLUS_LABEL,
     priceSuffix: "/month",
     audience: "Your room. Your favorite people.",
-    summary: "No daily host limit — record progress on all three platforms",
+    summary: "No daily host limit — save your watch progress",
     features: [
-      "Crunchyroll, YouTube, Netflix",
+      "All supported platforms",
       "Host your own room: no daily limit",
       `Up to ${plusPolicy.maxParticipants} people (incl. host)`,
       `Up to ${plusPolicy.maxCameras} cameras & ${plusPolicy.maxMicrophones} mics`,
-      "Record & edit progress on all three platforms",
+      "Record & edit your watch progress",
       "Resume from saved spot",
       "Join friends' rooms",
       "Sync, chat & reactions",
@@ -227,7 +229,7 @@ export function pricingFreeTier(
 	const base = PRICING_TIERS[0]!;
 	if (mode === "legacy") return base;
 	const common = [
-		"Crunchyroll, YouTube, Netflix",
+		"All supported platforms",
 		"Join friends’ rooms for free",
 		"Synced video, chat & reactions",
 		"View, resume & delete saved history",
@@ -236,9 +238,9 @@ export function pricingFreeTier(
 		return {
 			...base,
 			audience: "A little time together, every day.",
-			summary: "20 free minutes every day",
+			summary: "30 free minutes every day",
 			features: [
-				"20 free minutes every day",
+				"30 free minutes every day",
 				"Up to 4 people, including you",
 				"Up to 4 cameras & 4 mics",
 				...common,
@@ -265,7 +267,7 @@ export function pricingMatrixRows(
 			free:
 				row.feature === "Host your own room"
 					? mode === "daily_free20"
-						? "20 min/day"
+						? "30 min/day"
 						: mode === "paid_hosting"
 							? "Join only"
 							: "Check availability"

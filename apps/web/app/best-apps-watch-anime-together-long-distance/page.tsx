@@ -1,8 +1,9 @@
+import { SUPPORTED_PLATFORM_LIST } from "@/lib/product-facts";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SeoPageLayout, type TocHeading } from "@/components/seo-page-layout";
 import { ResponsiveCompareTable } from "@/components/responsive-compare-table";
-import { PRICING_PRICE_TABLE, PRICING_CANCELLATION_NOTE } from "@/lib/pricing-copy";
+import { PRICING_PLUS_SHORT, PRICING_PRICE_TABLE, PRICING_CANCELLATION_NOTE } from "@/lib/pricing-copy";
 
 export const metadata: Metadata = {
   title: "Long Distance Anime: 6 Best Apps to Watch Together",
@@ -112,8 +113,7 @@ export default function BestAppsWatchAnimeTogetherLongDistancePage() {
           playback on their own tab while AniDachi syncs the room.
         </strong>{" "}
         Live rooms still need a shared start time. Async catch-up is planned,
-        not available today. AniDachi also covers Netflix; if you need Disney+
-        or Hulu in the same tool, Teleparty or Rave are the live-only alternatives. Keep Discord for
+        not available today. AniDachi also syncs Netflix, Prime Video, Disney+, HBO Max and Hulu via Disney+. Keep Discord for
         voice; do not screen-share Crunchyroll.
       </p>
 
@@ -182,12 +182,12 @@ export default function BestAppsWatchAnimeTogetherLongDistancePage() {
         .
       </p>
       <ul className="list-disc pl-6 space-y-1 text-foreground/80 mb-6">
-        <li>Live sync on Crunchyroll, YouTube and Netflix (async planned)</li>
+        <li>Live sync on {SUPPORTED_PLATFORM_LIST}</li>
         <li>Auto anime detection on Crunchyroll</li>
         <li>Live chat and reactions alongside the player</li>
         <li>Personal progress with your own Plus/Pro access and recording permission</li>
         <li>Built-in voice and video during the room session</li>
-        <li>Free daily hosting for up to 4 people; Plus from $7.99/mo — {PRICING_CANCELLATION_NOTE}</li>
+        <li>Free daily hosting for up to 4 people; Plus from {PRICING_PLUS_SHORT} — {PRICING_CANCELLATION_NOTE}</li>
       </ul>
       <p className="text-foreground/80 mb-8">
         <strong>Best for:</strong> Long-distance couples on Crunchyroll with
@@ -318,8 +318,8 @@ export default function BestAppsWatchAnimeTogetherLongDistancePage() {
       </p>
       <ul className="list-disc pl-6 space-y-2 text-foreground/80 mb-8">
         <li><strong>You watch live on Crunchyroll or YouTube → AniDachi</strong> (sync, chat, reactions, and voice/video beside the player)</li>
-        <li><strong>You watch live together across multiple platforms → Teleparty or Rave</strong></li>
-        <li><strong>You want video calling built in → Rave or Scener</strong></li>
+        <li><strong>You watch live together across multiple platforms → AniDachi, Teleparty or Rave</strong></li>
+        <li><strong>You want video calling built in → AniDachi, Rave or Scener</strong></li>
         <li><strong>You want completely free + Crunchyroll → AniDachi&apos;s Free plan or Discord</strong></li>
       </ul>
       <p className="text-foreground/80 leading-relaxed mb-8">

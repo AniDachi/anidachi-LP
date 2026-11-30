@@ -41,12 +41,12 @@ const faq = [
   {
     question: "What is the best Kast alternative?",
     answer:
-      "For a shared room with free video chat on any device, Kosmi. For one cloud browser everyone controls, Hyperbeam. For Netflix, YouTube or Crunchyroll on each person's own account with calls on the player, AniDachi in desktop Chrome.",
+      "For a shared room with free video chat on any device, Kosmi. For one cloud browser everyone controls, Hyperbeam. For streaming on each person's own account with calls on the player, AniDachi in desktop Chrome.",
   },
   {
     question: "Is there a free alternative to Kast?",
     answer:
-      "Yes. Kosmi is free with voice and video chat, Watch2Gether and SyncUp have free rooms with no account, and Discord is free for the call. On AniDachi, friends join free and a Free host gets 20 minutes a day for up to 4 people.",
+      "Yes. Kosmi is free with voice and video chat, Watch2Gether and SyncUp have free rooms with no account, and Discord is free for the call. On AniDachi, friends join free and a Free host gets 30 minutes a day for up to 4 people.",
   },
 ];
 
@@ -68,7 +68,7 @@ export default function KastAlternativesPage() {
             kast.gg now says Kast is joining the Amaze family and no longer
             describes a watch party app. The closest match is Kosmi, a free shared
             room with video chat on any device. Hyperbeam offers a shared cloud
-            browser, and AniDachi syncs Netflix, YouTube or Crunchyroll on each
+            browser, and AniDachi syncs supported streaming services on each
             person&apos;s own account with calls on the player.
           </strong>{" "}
           Every competitor detail here comes from that company&apos;s own site,

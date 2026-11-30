@@ -29,9 +29,15 @@ export function stripePriceIdForPlanCode(
 			null
 		);
 	}
-	// Mode-aware: on staging/preview `stripeEnvForMode` resolves the *_TEST price,
-	// on production the *_LIVE price, with the unsuffixed var as transition
-	// fallback. Legacy CRUNCHYROLL_SUBSCRIBER/ANIME_JUNKIE vars remain a fallback.
+	return (
+		stripeEnvForMode(
+			`STRIPE_PRICE_ID_${planCode.toUpperCase()}_BLACK_FRIDAY`,
+		) ?? regularMonthlyPriceId(planCode)
+	);
+}
+
+// The original monthly IDs still identify subscriptions sold before Black Friday.
+export function regularMonthlyPriceId(planCode: PaidPlanCode): string | null {
 	if (planCode === "plus") {
 		return (
 			stripeEnvForMode("STRIPE_PRICE_ID_PLUS") ??
@@ -70,6 +76,9 @@ export function stripePlanCodeForPriceId(
 	// webhook resolves the plan regardless of which env mode produced the event.
 	const plusIds = [
 		...legacyYearlyPriceIds("PLUS"),
+		process.env.STRIPE_PRICE_ID_PLUS_BLACK_FRIDAY_TEST,
+		process.env.STRIPE_PRICE_ID_PLUS_BLACK_FRIDAY_LIVE,
+		process.env.STRIPE_PRICE_ID_PLUS_BLACK_FRIDAY,
 		process.env.STRIPE_PRICE_ID_PLUS_YEARLY_TEST,
 		process.env.STRIPE_PRICE_ID_PLUS_YEARLY_LIVE,
 		process.env.STRIPE_PRICE_ID_PLUS_YEARLY,
@@ -84,6 +93,9 @@ export function stripePlanCodeForPriceId(
 
 	const proIds = [
 		...legacyYearlyPriceIds("PRO"),
+		process.env.STRIPE_PRICE_ID_PRO_BLACK_FRIDAY_TEST,
+		process.env.STRIPE_PRICE_ID_PRO_BLACK_FRIDAY_LIVE,
+		process.env.STRIPE_PRICE_ID_PRO_BLACK_FRIDAY,
 		process.env.STRIPE_PRICE_ID_PRO_YEARLY_TEST,
 		process.env.STRIPE_PRICE_ID_PRO_YEARLY_LIVE,
 		process.env.STRIPE_PRICE_ID_PRO_YEARLY,

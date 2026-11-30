@@ -3,6 +3,8 @@ export const playerOnboardingStyles = `
 /* Player auto-hide can set cursor:none on our Shadow DOM host. */
 .player-introduction { color:#f0e7db; container-type:size; cursor:default; }
 .player-introduction * { box-sizing:border-box; }
+.player-introduction .tour-return-tab { position:absolute; top:var(--top-bubble-top,10px); right:calc(var(--top-bubble-right,10px) + 55px); display:flex; align-items:center; gap:6px; height:32px; padding:0 26px 0 12px; border:1px solid #ffffff28; border-radius:999px; background:#222224; color:#eeedeb; font:600 12px/1 Arial,sans-serif; cursor:pointer; pointer-events:auto; }
+.tour-tip.tour-step-return { width:min(500px,62cqw); }
 .tour-scene { position:absolute; inset:0; }
 .player-introduction.tour-exiting { overflow:hidden; }
 /* The wipe edge and rolling mark share the same timing and center line. */
