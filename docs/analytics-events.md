@@ -26,6 +26,7 @@ Added 2026-11-08 after the funnel audit. Code-only: no database, link or extensi
 | `free20_limit_reached` | `internal/rooms/[roomId]/ended` | Room ended with `quota_exhausted` in Free20 mode |
 | `purchase_completed` | `stripe-webhook-events.ts` | Live, paid, amount > 0. Plan, period, value, landing path from Stripe metadata |
 | `room_created`, `room_joined`, `room_connected` | rooms routes | `room_joined` = first guest join; `room_connected` once per user, room and role |
+| `room_create_failed` | `api/rooms/route.ts` | Signed-in create request the server rejected. `code` (e.g. `QUOTA_EXHAUSTED`, `ROOM_UPDATE_REQUIRED`, `INVALID_ROOM_SOURCE`, `ACTIVE_ROOM_CONFLICT`), `status`, `provider` (best effort from the body, else null), `host_plan`. Not sent for 401s or for failures that never reach the server |
 | `uninstall_reason_submitted`, `uninstall_checkout_started`, `uninstall_offer_claimed` | `uninstall-routes.ts` | |
 
 ## Browser events (GA4 + Amplitude unless noted)

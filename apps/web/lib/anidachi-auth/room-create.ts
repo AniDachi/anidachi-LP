@@ -1,5 +1,5 @@
 import { Free20ContextError } from "./free20-abuse";
-import { PrimeMarketplaceSchema, type PrimeMarketplace, type RoomLobbyProvider, RoomLobbyProviderSchema, RoomSessionAdmissionInputSchema } from "@anidachi/protocol";
+import { canonicalizeRoomSourceUrl, PrimeMarketplaceSchema, type PrimeMarketplace, type RoomLobbyProvider, RoomLobbyProviderSchema, RoomSessionAdmissionInputSchema, type RoomSourceProvider, RoomSourceProviderSchema } from "@anidachi/protocol";
 import {
 	RoomUpdateRequiredError,
 	roomUpdateRequiredBody,
@@ -123,6 +123,34 @@ export async function handleRoomCreateRequestBody<T>(params: {
 		}
 		throw error;
 	}
+}
+
+/**
+ * Best-effort platform of a create request, for analytics only. It never
+ * decides whether a room is admitted; the parser above does that.
+ */
+export function roomCreateAttemptProvider(
+	rawBody: string | null,
+): RoomSourceProvider | null {
+	if (!rawBody) return null;
+	let value: unknown;
+	try {
+		value = JSON.parse(rawBody);
+	} catch {
+		return null;
+	}
+	if (typeof value !== "object" || value === null || Array.isArray(value))
+		return null;
+	const record = value as Record<string, unknown>;
+	for (const candidate of [record.lobbyProvider, record.sourceProvider]) {
+		const provider = RoomSourceProviderSchema.safeParse(candidate);
+		if (provider.success) return provider.data;
+	}
+	if (typeof record.sourceUrl === "string") {
+		const source = canonicalizeRoomSourceUrl(record.sourceUrl);
+		if (source.ok) return source.source.provider;
+	}
+	return null;
 }
 
 function parseRoomCreateRequestBody(
