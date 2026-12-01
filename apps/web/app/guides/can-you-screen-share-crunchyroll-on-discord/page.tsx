@@ -18,22 +18,22 @@ const BRAND_OG_PATH = "/opengraph-image.png";
 const articleImageAbsolute = `${SITE_URL}${BRAND_OG_PATH}`;
 
 export const metadata: Metadata = {
-  title: "Stream Crunchyroll on Discord: Black Screen Fix",
+  title: { absolute: "Can You Stream Crunchyroll on Discord? Black Screen Fix" },
   description:
-    "How to stream Crunchyroll on Discord: Go Live steps, the hardware acceleration fix for the black screen, and how to watch together without screen share.",
+    "Can you stream Crunchyroll on Discord? Yes, but it often goes black. How to stream Crunchyroll on Discord without a black screen, or skip screen share.",
   alternates: {
     canonical: "/guides/can-you-screen-share-crunchyroll-on-discord",
   },
   openGraph: {
-    title: "How to Stream Crunchyroll on Discord: Black Screen Fix",
+    title: "Can You Stream Crunchyroll on Discord? Black Screen Fix",
     description:
-      "Go Live steps, black screen troubleshooting, and a way to watch without screen sharing.",
+      "Black screen troubleshooting for Crunchyroll on Discord, and a way to watch without screen sharing.",
     url: "/guides/can-you-screen-share-crunchyroll-on-discord",
     images: [{ url: BRAND_OG_PATH, alt: "AniDachi" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "How to Stream Crunchyroll on Discord",
+    title: "Can You Stream Crunchyroll on Discord? Black Screen Fix",
     description:
       "Why Go Live shows a black screen on Crunchyroll, and what to do about it.",
     images: [BRAND_OG_PATH],
@@ -140,15 +140,15 @@ export default function CanYouScreenShareCrunchyrollOnDiscordPage() {
         { name: "Home", url: "/" },
         { name: "Watch Crunchyroll Together", url: "/watch-crunchyroll-together" },
         {
-          name: "Stream Crunchyroll on Discord",
+          name: "Crunchyroll black screen on Discord",
           url: "/guides/can-you-screen-share-crunchyroll-on-discord",
         },
       ]}
-      title="How to Stream Crunchyroll on Discord"
-      description="How to stream Crunchyroll on Discord, why Go Live shows a black screen, and what works instead."
+      title="Can You Stream Crunchyroll on Discord? Black Screen Fix"
+      description="Why Crunchyroll goes black on Discord, how to fix the black screen, and what works instead."
       url="/guides/can-you-screen-share-crunchyroll-on-discord"
       datePublished="2026-07-19"
-      dateModified="2026-11-30"
+      dateModified="2026-12-01"
       faq={faq}
       headings={tocHeadings}
       articleImage={articleImageAbsolute}
@@ -156,18 +156,18 @@ export default function CanYouScreenShareCrunchyrollOnDiscordPage() {
       aboveFoldStyle="hero"
       watchroom="crunchyroll"
     >
-      <SeoGuideTitle>How to Stream Crunchyroll on Discord</SeoGuideTitle>
+      <SeoGuideTitle>Can You Stream Crunchyroll on Discord?</SeoGuideTitle>
 
       <h2 id="answer" className="scroll-mt-24">
         Short Answer
       </h2>
       <SeoGuideAnswer>
         <strong>
-          To stream Crunchyroll on Discord, share it with Go Live, but it
-          often fails: Crunchyroll protects its video, so friends usually see
-          a black screen. To stream Crunchyroll on Discord without a black
-          screen, turn off hardware acceleration in Chrome and in Discord;
-          that fixes it for some people.
+          Can you stream Crunchyroll on Discord? Yes, with Go Live, but friends
+          often see a black screen because Crunchyroll protects its video. To
+          stream Crunchyroll on Discord without a black screen, turn off
+          hardware acceleration in Chrome and in Discord; that fixes it for
+          some people.
         </strong>{" "}
         When it works, everyone watches one compressed feed from your upload
         and can&apos;t pause or pick their own subtitles. To avoid screen sharing,
