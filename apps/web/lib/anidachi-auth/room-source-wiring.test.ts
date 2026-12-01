@@ -68,7 +68,8 @@ test("main room route uses the empty-aware parser before atomic active-room crea
 	const source = await readFile(files.mainRoute, "utf8");
 
 	assert.match(source, /handleRoomCreateRequestBody\(\{/);
-	assert.match(source, /readBody: \(\) => request\.text\(\)/);
+	assert.match(source, /const rawBody = await request\.text\(\)/);
+	assert.match(source, /readBody: \(\) =>\s*rawBody === null/);
 	assert.match(source, /create: async \(input\) => \{/);
 	assert.match(source, /createRoomWithActiveSession\(\{/);
 	assert.match(source, /participantSessionId,/);

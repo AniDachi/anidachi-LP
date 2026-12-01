@@ -18,7 +18,7 @@ import { resolveAccountEntitlements } from "@/lib/anidachi-auth/account-entitlem
 import { clientMediaProtocolVersion } from "@/lib/anidachi-auth/room-media-negotiation";
 import { roomMediaLease } from "@/lib/anidachi-auth/room-capability";
 import { roomCapabilitiesForPlan } from "@/lib/anidachi-auth/plan-entitlements";
-import { handleRoomCreateRequestBody } from "@/lib/anidachi-auth/room-create";
+import { handleRoomCreateRequestBody, roomCreateAttemptProvider } from "@/lib/anidachi-auth/room-create";
 import {
   getHostQuotaView,
   quotaExhaustedResponseBody,
@@ -54,39 +54,49 @@ export async function POST(request: NextRequest) {
   const free20ClientVersion = parseFree20ClientVersion(request.headers.get(FREE20_CLIENT_HEADER));
   const mediaProtocolVersion = clientMediaProtocolVersion(request.headers.get("x-anidachi-media-protocol"));
   const user = await getUserById(session.userId);
-	let hostPlan;
+	let hostPlan: string | undefined;
 	let free20Access: Free20HostingAdmission | null = null;
 	let free20Context: Free20AbuseContext | null = null;
+	// Read once so every rejection below can say which platform was attempted.
+	const rawBody = await request.text().catch(() => null);
+	const attemptProvider = roomCreateAttemptProvider(rawBody);
+	const failed = (body: { code?: string }, status: number) => {
+		emitServerEvent({
+			eventType: "room_create_failed",
+			userId: session.userId,
+			properties: {
+				code: body.code ?? `HTTP_${status}`,
+				status,
+				provider: attemptProvider,
+				host_plan: hostPlan ?? null,
+			},
+		});
+		return NextResponse.json(body, { status });
+	};
 	try {
 		free20Context = resolveFree20RequestContext(request, session.userId);
 		const access = await resolveAccountEntitlements(session.userId, new Date());
 		free20Access = await readFree20HostingAdmission(session.userId, free20Context);
 		if (access.hosting?.canHost === false && !free20Access)
-			return NextResponse.json(
+			return failed(
 				hostingDeniedResponse(new URL("/pricing", request.nextUrl.origin).toString()),
-				{ status: 403 },
+				403,
 			);
 		hostPlan = free20Access?.planCode ?? access.policy.planCode;
 		if (mediaProtocolVersion === null)
-			return NextResponse.json(roomUpdateRequiredBody(), { status: 426 });
+			return failed(roomUpdateRequiredBody(), 426);
 		if (
 			(await getPersonalHistoryPolicyActive()) &&
 			mediaProtocolVersion === 1
 		)
-			return NextResponse.json(
-				roomUpdateRequiredBody(),
-				{ status: 426 },
-			);
+			return failed(roomUpdateRequiredBody(), 426);
 	} catch (error) {
 		if (error instanceof Free20ContextError)
-			return NextResponse.json(
+			return failed(
 				{ code: error.code },
-				{ status: error.code === "FREE20_CONTEXT_BUSY" ? 409 : 428 },
+				error.code === "FREE20_CONTEXT_BUSY" ? 409 : 428,
 			);
-		return NextResponse.json(
-			{ code: "ROOM_AUTHORITY_UNAVAILABLE" },
-			{ status: 503 },
-		);
+		return failed({ code: "ROOM_AUTHORITY_UNAVAILABLE" }, 503);
 	}
   const capabilities = roomCapabilitiesForPlan(hostPlan);
 
@@ -96,16 +106,15 @@ export async function POST(request: NextRequest) {
   // Unsupported Free20 candidates must reach the locked target lookup in SQL:
   // a same-request replay may target a marked room, even after a paid upgrade.
   if (free20Access?.quota.limitSeconds === 1800 && free20ClientVersion === 1)
-    return NextResponse.json(roomUpdateRequiredBody(true), { status: 426 });
+    return failed(roomUpdateRequiredBody(true), 426);
   if (!canStartHostSession(quota) && !(free20Access && free20ClientVersion === null)) {
-		return NextResponse.json(quotaExhaustedResponseBody(quota), {
-			status: 403,
-		});
+		return failed(quotaExhaustedResponseBody(quota), 403);
   }
 
   const creation = await handleRoomCreateRequestBody({
 		pricingUrl: new URL("/pricing", request.nextUrl.origin).toString(),
-    readBody: () => request.text(),
+    readBody: () =>
+      rawBody === null ? Promise.reject(new Error("Unreadable body")) : Promise.resolve(rawBody),
     create: async (input) => {
       const { participantSessionId, ...roomInput } = input;
       return {
@@ -124,14 +133,12 @@ export async function POST(request: NextRequest) {
   });
   if (!creation.ok) {
     if (creation.body.code === "QUOTA_EXHAUSTED")
-      return NextResponse.json(quotaExhaustedResponseBody(quota), { status: 403 });
-    return NextResponse.json(creation.body, { status: creation.status });
+      return failed(quotaExhaustedResponseBody(quota), 403);
+    return failed(creation.body, creation.status);
   }
   const { admission, participantSessionId } = creation.value;
   if (admission.outcome === "conflict") {
-		return NextResponse.json(activeRoomConflictResponse(admission.activeRoom), {
-			status: 409,
-		});
+		return failed(activeRoomConflictResponse(admission.activeRoom), 409);
   }
   const { room } = admission;
   const reused = admission.outcome === "reused";
@@ -152,9 +159,9 @@ export async function POST(request: NextRequest) {
 		try {
 			roomTime = await readFree20BoundRoomAdmission(room.room_id);
 			if (!roomTime) throw new Error("Missing Free20 authority");
-		} catch { return NextResponse.json({ code: "ROOM_AUTHORITY_UNAVAILABLE" }, { status: 503 }); }
+		} catch { return failed({ code: "ROOM_AUTHORITY_UNAVAILABLE" }, 503); }
 		if (!canStartHostSession(roomTime.quota))
-			return NextResponse.json(quotaExhaustedResponseBody(roomTime.quota), { status: 403 });
+			return failed(quotaExhaustedResponseBody(roomTime.quota), 403);
 	}
 	const frozenQuota = roomTime?.quota ?? await getHostQuotaView(
 		session.userId,
