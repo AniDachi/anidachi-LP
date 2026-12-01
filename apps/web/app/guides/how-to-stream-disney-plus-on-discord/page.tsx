@@ -46,7 +46,7 @@ const faq = [
   {
     question: "How do you stream Disney Plus on Discord without a black screen?",
     answer:
-      "There is no supported way. Disney+ protects its video with DRM, so Discord's screen capture usually shows black. Keep Discord for voice and have each person play the title on their own Disney+ account, kept together by a sync extension or a countdown.",
+      "Disney+ protects its video with DRM, so Discord's screen capture usually shows black. Switching off graphics acceleration in Chrome and hardware acceleration in Discord sometimes brings the picture back, but not reliably. The way that works every time is to keep Discord for voice and have each person play the title on their own Disney+ account, kept together by a sync extension or a countdown.",
   },
   {
     question: "Can you stream Disney Plus on Discord?",
@@ -82,7 +82,7 @@ export default function HowToStreamDisneyPlusOnDiscordPage() {
       title="How to stream Disney Plus on Discord"
       description="Why Disney Plus shows a black screen on Discord, what people try, and how to watch Disney+ together with Discord for voice."
       datePublished="2026-11-30"
-      dateModified="2026-11-30"
+      dateModified="2026-12-01"
       answer={
         <>
           <strong>
@@ -110,7 +110,7 @@ export default function HowToStreamDisneyPlusOnDiscordPage() {
             items={[
               {
                 title: "Turning off hardware acceleration",
-                body: "Some people report a picture after changing it in Chrome or Discord. It varies by version, can stop after an update, and can hurt playback. We don't give steps for it.",
+                body: "Some people get a picture after switching off \u201cUse graphics acceleration when available\u201d in Chrome (Settings, System, then Relaunch) and Hardware Acceleration in Discord (User Settings, Voice & Video, Video). It depends on the browser version, can stop working after an update and can make playback worse, so treat it as a maybe.",
               },
               {
                 title: "Sharing the whole screen",

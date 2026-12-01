@@ -48,7 +48,7 @@ const faq = [
   {
     question: "How do you stream HBO Max on Discord without a black screen?",
     answer:
-      "There's no supported way. HBO Max protects its video with DRM, so Discord's capture shows black. Talk on Discord and have each person play the title on their own HBO Max account, kept in sync by an extension or a countdown.",
+      "HBO Max protects its video with DRM, so Discord's capture usually shows black. Switching off graphics acceleration in Chrome and hardware acceleration in Discord sometimes brings the picture back, but not reliably. The way that works every time is to talk on Discord and have each person play the title on their own HBO Max account, kept in sync by an extension or a countdown.",
   },
   {
     question: "Can you stream HBO Max on Discord?",
@@ -79,7 +79,7 @@ export default function HowToStreamHboMaxOnDiscordPage() {
       title="How to stream HBO Max on Discord"
       description="Why HBO Max shows a black screen on Discord, what people try, and how to watch together with Discord for voice."
       datePublished="2026-11-30"
-      dateModified="2026-11-30"
+      dateModified="2026-12-01"
       answer={
         <>
           <strong>
