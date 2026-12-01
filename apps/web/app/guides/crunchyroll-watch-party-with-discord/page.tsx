@@ -11,21 +11,21 @@ const BRAND_OG_PATH = "/opengraph-image.png";
 const articleImageAbsolute = `${SITE_URL}${BRAND_OG_PATH}`;
 
 export const metadata: Metadata = {
-  title: "Watch Crunchyroll With Friends on Discord",
+  title: "How to Stream Crunchyroll on Discord With Friends",
   description:
-    "How to watch Crunchyroll with friends on Discord: use Discord voice for reactions and AniDachi for synced playback — not Go Live screen share.",
+    "How to stream Crunchyroll on Discord with friends: how to screen share Crunchyroll on Discord with Go Live, and synced playback for full episodes.",
   alternates: { canonical: "/guides/crunchyroll-watch-party-with-discord" },
   openGraph: {
-    title: "Watch Crunchyroll With Friends on Discord",
+    title: "How to Stream Crunchyroll on Discord With Friends",
     description:
-      "Hybrid setup: Discord voice + AniDachi per-user Crunchyroll sync for anime nights.",
+      "Go Live steps, and Discord voice with synced Crunchyroll playback for anime nights.",
     url: "/guides/crunchyroll-watch-party-with-discord",
     images: [{ url: BRAND_OG_PATH, alt: "AniDachi" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Watch Crunchyroll With Friends on Discord",
-    description: "Discord voice + AniDachi sync — skip Go Live for full episodes.",
+    title: "How to Stream Crunchyroll on Discord With Friends",
+    description: "Go Live for a quick share; Discord voice and synced playback for full episodes.",
     images: [BRAND_OG_PATH],
   },
 };
@@ -53,17 +53,38 @@ const faq = [
   {
     question: "Why is Crunchyroll a black screen on Discord?",
     answer:
-      "DRM. Discord Go Live captures the window, not a licensed decode path. Keep Discord for voice and sync Crunchyroll in AniDachi. Full answer: /guides/can-you-screen-share-crunchyroll-on-discord.",
+      "Crunchyroll's video is DRM-protected, so Discord's capture often shows black. Switching off graphics acceleration in Chrome and hardware acceleration in Discord sometimes fixes it; the black screen guide has the steps. For full episodes, keep Discord for voice and sync Crunchyroll in AniDachi.",
   },
 ];
 
 const tocHeadings: TocHeading[] = [
   { id: "answer", label: "Short answer", level: 2 },
+  { id: "go-live", label: "Screen share with Go Live", level: 2 },
   { id: "why-not-golive", label: "Why not Go Live", level: 2 },
   { id: "howto", label: "Setup with AniDachi", level: 2 },
   { id: "tips", label: "Voice and sync tips", level: 2 },
   { id: "related", label: "Related guides", level: 2 },
   { id: "faq", label: "FAQ", level: 2 },
+];
+
+/** Go Live steps, from Discord's "Go Live and Screen Share" article (checked 1 Dec 2026). */
+const goLiveSteps = [
+  {
+    name: "Join a voice channel or start a call",
+    text: "In a server, join a voice channel you're allowed to stream in. In a DM, start a call with the phone or video icon at the top.",
+  },
+  {
+    name: "Play the episode in Chrome",
+    text: "Open the episode on crunchyroll.com in a Chrome window. Discord can share its sound from the Windows and macOS apps or from Chrome, but not on Linux.",
+  },
+  {
+    name: "Click the screen share icon",
+    text: "In a server, it's the screen icon in the voice status panel near the bottom left. In a DM call, it's Share Your Screen.",
+  },
+  {
+    name: "Pick the Chrome window and go live",
+    text: "Choose the Chrome window, set the quality (up to 720p and 30 fps without Nitro), then click Go Live.",
+  },
 ];
 
 const howToSteps = [
@@ -112,18 +133,18 @@ export default function CrunchyrollWatchPartyWithDiscordPage() {
             url: "/guides/crunchyroll-watch-party-with-discord",
           },
         ]}
-        title="Watch Crunchyroll with friends on Discord"
+        title="How to Stream Crunchyroll on Discord With Friends"
         description="Discord voice + AniDachi sync — the hybrid setup anime groups prefer over Go Live."
         url="/guides/crunchyroll-watch-party-with-discord"
         datePublished="2026-07-22"
-        dateModified="2026-10-01"
+        dateModified="2026-12-01"
         faq={faq}
         headings={tocHeadings}
         articleImage={articleImageAbsolute}
         aboveFoldCta={true}
       >
         <h1 className="text-4xl font-bold text-foreground mb-6">
-          Watch Crunchyroll With Friends on Discord (Voice + Sync)
+          How to Stream Crunchyroll on Discord With Friends
         </h1>
 
         <h2
@@ -134,16 +155,43 @@ export default function CrunchyrollWatchPartyWithDiscordPage() {
         </h2>
         <p className="text-xl text-foreground/80 leading-relaxed mb-6">
           <strong>
-            The best Crunchyroll watch party with Discord uses voice chat on
-            Discord and synced playback via AniDachi — not Go Live screen share.
+            To stream Crunchyroll on Discord with friends, play the episode in
+            Chrome and share the window with Go Live. For full episodes, a better
+            way is Discord voice plus synced playback: everyone streams from their
+            own Crunchyroll tab at full quality while Discord carries the
+            reactions.
           </strong>{" "}
-          Everyone streams from their own Crunchyroll tab at full quality while
-          Discord carries reactions in real time. Setup steps without Discord
+          AniDachi keeps those tabs in sync. Setup steps without Discord
           are on the{" "}
           <Link href="/watch-crunchyroll-together" className="text-brand-orange hover:underline">
             Crunchyroll watch party
           </Link>{" "}
           page.
+        </p>
+
+        <h2
+          id="go-live"
+          className="text-2xl font-bold text-foreground mt-10 mb-4 scroll-mt-24"
+        >
+          How to screen share Crunchyroll on Discord with Go Live
+        </h2>
+        <ol className="list-decimal pl-6 space-y-3 text-foreground/80 mb-4">
+          {goLiveSteps.map((step) => (
+            <li key={step.name}>
+              <span className="font-medium text-foreground">{step.name}.</span>{" "}
+              {step.text}
+            </li>
+          ))}
+        </ol>
+        <p className="text-foreground/80 leading-relaxed mb-8">
+          If friends see a black rectangle instead of the episode, follow the{" "}
+          <Link
+            href="/guides/can-you-screen-share-crunchyroll-on-discord"
+            className="text-brand-orange hover:underline"
+          >
+            Crunchyroll black screen on Discord
+          </Link>{" "}
+          fix.
         </p>
 
         <h2
