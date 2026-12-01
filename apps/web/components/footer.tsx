@@ -65,6 +65,41 @@ const COMPANY_LINKS: readonly FooterLink[] = [
 
 const linkClass = "hover:text-ani-text transition-colors";
 
+/** Directory listing badges served by Citevant. Fixed sizes keep the footer from shifting on load. */
+const DIRECTORY_BADGES: readonly {
+  directory: string;
+  href: string;
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}[] = [
+  {
+    directory: "findly.tools",
+    href: "https://findly.tools/citevant?utm_source=citevant",
+    src: "https://directories.citevant.com/api/badges/findly.tools.svg",
+    alt: "Featured on Findly.tools",
+    width: 175,
+    height: 55,
+  },
+  {
+    directory: "saascubes.com",
+    href: "https://saascubes.com/",
+    src: "https://directories.citevant.com/api/badges/saascubes.com-light.png",
+    alt: "Listed on SaaS Cubes",
+    width: 175,
+    height: 54,
+  },
+  {
+    directory: "saasgrow.app",
+    href: "https://saasgrow.app/?ref=citevant.com",
+    src: "https://directories.citevant.com/api/badges/saasgrow.app.svg",
+    alt: "Citevant on SaaSGrow",
+    width: 240,
+    height: 54,
+  },
+];
+
 function FooterColumn({ title, links, children }: { title: string; links: readonly FooterLink[]; children?: ReactNode }) {
   return (
     <div>
@@ -130,7 +165,31 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <div className="border-t border-ani-line mt-12 pt-8 text-center text-ani-muted text-sm">
+        <div
+          data-citevant-badges
+          className="mt-12 flex flex-wrap items-center justify-center gap-2"
+        >
+          {DIRECTORY_BADGES.map((badge) => (
+            <div
+              key={badge.directory}
+              data-directory={badge.directory}
+              className="inline-flex items-center"
+            >
+              <a href={badge.href} target="_blank" rel="noopener">
+                {/* eslint-disable-next-line @next/next/no-img-element -- external directory badge */}
+                <img
+                  src={badge.src}
+                  alt={badge.alt}
+                  width={badge.width}
+                  height={badge.height}
+                  loading="lazy"
+                  className="h-9 w-auto rounded-lg opacity-50 grayscale transition duration-200 hover:opacity-100 hover:grayscale-0"
+                />
+              </a>
+            </div>
+          ))}
+        </div>
+        <div className="border-t border-ani-line mt-8 pt-8 text-center text-ani-muted text-sm">
           <LanguageSwitcher />
           <p>&copy; {new Date().getFullYear()} AniDachi. All rights reserved.</p>
         </div>
