@@ -48,7 +48,7 @@ const faq = [
   {
     question: "How do you stream Hulu on Discord without a black screen?",
     answer:
-      "You can't do it reliably. Hulu titles are DRM-protected, so a Discord share usually comes through black. Keep Discord for voice and have everyone play the Hulu title in their own Disney+, kept in sync by an extension or a countdown.",
+      "Hulu titles are DRM-protected, so a Discord share usually comes through black. Switching off graphics acceleration in Chrome and hardware acceleration in Discord sometimes brings the picture back, but not reliably. The way that works every time is to keep Discord for voice and have everyone play the Hulu title in their own Disney+, kept in sync by an extension or a countdown.",
   },
   {
     question: "Can you stream Hulu on Discord?",
@@ -84,7 +84,7 @@ export default function HowToStreamHuluOnDiscordPage() {
       title="How to stream Hulu on Discord"
       description="Why Hulu shows a black screen on Discord, and how to watch Hulu in Disney+ together with Discord for voice."
       datePublished="2026-11-30"
-      dateModified="2026-11-30"
+      dateModified="2026-12-01"
       answer={
         <>
           <strong>

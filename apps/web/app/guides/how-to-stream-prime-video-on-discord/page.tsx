@@ -71,7 +71,7 @@ const faq = [
   {
     question: "How do you stream Prime Video on Discord without a black screen?",
     answer:
-      "There's no supported way. Prime Video protects its video with DRM, so Discord's capture usually shows black. Keep Discord for voice and have each person play the title on their own Amazon account, kept together with a sync extension or a countdown.",
+      "Prime Video protects its video with DRM, so Discord's capture usually shows black. Switching off graphics acceleration in Chrome and hardware acceleration in Discord sometimes brings the picture back, but not reliably. The way that works every time is to keep Discord for voice and have each person play the title on their own Amazon account, kept together with a sync extension or a countdown.",
   },
   {
     question: "Why is Prime Video a black screen on Discord?",
@@ -130,7 +130,7 @@ export default function HowToStreamPrimeVideoOnDiscordPage() {
         description="Why Prime Video shows a black screen on Discord, what people try, and how to watch together with Discord for voice."
         url={PAGE_PATH}
         datePublished="2026-11-11"
-        dateModified="2026-11-30"
+        dateModified="2026-12-01"
         faq={faq}
         headings={tocHeadings}
         articleImage={articleImage}
@@ -191,7 +191,7 @@ export default function HowToStreamPrimeVideoOnDiscordPage() {
           items={[
             {
               title: "Turning off hardware acceleration",
-              body: "Some people report the picture appears after changing this setting in the browser or in Discord. It depends on the browser version, can stop working after an update, and can make playback worse. We don't give steps for it.",
+              body: "Some people get a picture after switching off \u201cUse graphics acceleration when available\u201d in Chrome (Settings, System, then Relaunch) and Hardware Acceleration in Discord (User Settings, Voice & Video, Video). It depends on the browser version, can stop working after an update and can make playback worse, so treat it as a maybe.",
             },
             {
               title: "Sharing the whole screen instead of the window",
