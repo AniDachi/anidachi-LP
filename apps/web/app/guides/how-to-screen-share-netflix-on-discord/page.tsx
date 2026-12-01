@@ -34,12 +34,60 @@ const SOURCES = [
     label: "Discord: Watch Together FAQ",
   },
   {
+    href: "https://support.discord.com/hc/en-us/articles/33030151293079-Discord-Voice-Video-Streaming-Guide",
+    label: "Discord: Voice, Video & Streaming Guide",
+  },
+  {
     href: "https://help.netflix.com/legal/termsofuse",
     label: "Netflix Terms of Use",
   },
   {
     href: "https://help.netflix.com/en/node/27451",
     label: "Netflix Help: error M7701-1003 (Widevine in Chrome)",
+  },
+];
+
+/** Go Live steps, from Discord's "Go Live and Screen Share" article (checked 1 Dec 2026). */
+const goLiveSteps = [
+  {
+    name: "Join a voice channel or start a call",
+    text: "In a server, join a voice channel you're allowed to stream in. In a DM, start a call with the phone or video icon at the top.",
+  },
+  {
+    name: "Play Netflix in Chrome",
+    text: "Open the movie or episode in a Chrome window. Discord can share its sound from the Windows and macOS apps or from Chrome, but not on Linux.",
+  },
+  {
+    name: "Click the screen share icon",
+    text: "In a server, it's the screen icon in the voice status panel near the bottom left. In a DM call, it's Share Your Screen.",
+  },
+  {
+    name: "Pick the Chrome window and go live",
+    text: "Choose the Chrome window (or your whole screen), set the quality (up to 720p and 30 fps without Nitro), then click Go Live.",
+  },
+];
+
+/**
+ * The acceleration settings people use for the black screen (owner OK to give them with a caveat,
+ * 1 Dec 2026). Chrome: Settings > System. Discord: Voice & Video > Video, per Discord's streaming
+ * troubleshooting guide, which suggests turning it off for laggy streams.
+ */
+const blackScreenSteps = [
+  {
+    name: "Turn off graphics acceleration in Chrome",
+    text: "Open Chrome's Settings, go to System, switch off \u201cUse graphics acceleration when available\u201d and click Relaunch.",
+  },
+  {
+    name: "Turn off hardware acceleration in Discord",
+    text: "In Discord, open User Settings (the cog at the bottom left), go to Voice & Video, open the Video tab and switch off Hardware Acceleration.",
+  },
+  {
+    name: "Go live again",
+    text: "Play Netflix in Chrome, share the Chrome window again and ask a friend whether they now see the picture.",
+  },
+  {
+    name: "Switch Chrome's setting back on afterwards",
+    text: "Graphics acceleration keeps Chrome smooth for everything else, so turn it back on when the movie is over.",
   },
 ];
 
@@ -65,7 +113,7 @@ const howToSteps = [
 export const metadata: Metadata = {
   title: { absolute: "How to Stream Netflix on Discord (Black Screen Fix)" },
   description:
-    "How to stream Netflix on Discord without a black screen: why Go Live goes black, what people try, and how to watch in sync with friends on Discord voice.",
+    "How to stream Netflix on Discord: the Go Live steps, the black screen fix that sometimes works, and how to watch in sync with friends on Discord voice.",
   alternates: languageAlternates({ en: PAGE_PATH, de: "/de/netflix-auf-discord-streamen" }, "en"),
   openGraph: {
     title: "How to Stream Netflix on Discord (Black Screen Fix)",
@@ -87,7 +135,7 @@ const faq = [
   {
     question: "How do you stream Netflix on Discord without a black screen?",
     answer:
-      "There is no supported way. Netflix video is DRM-protected, so Discord's capture usually shows black. Keep Discord for voice and have each person play the title on their own Netflix account, synced with a watch-party extension such as AniDachi in desktop Chrome.",
+      "Share the Chrome window with Go Live. If friends see black, switch off \u201cUse graphics acceleration when available\u201d in Chrome's System settings and Hardware Acceleration in Discord's Voice & Video settings, then go live again. It sometimes works, but not reliably. The way that works every time is to keep Discord for voice and have each person play the title on their own Netflix account, synced with a watch-party extension such as AniDachi in desktop Chrome.",
   },
   {
     question: "Why is Netflix a black screen on Discord?",
@@ -107,7 +155,7 @@ const faq = [
   {
     question: "Does turning off hardware acceleration fix the Netflix black screen?",
     answer:
-      "Sometimes people report a different result, but it is not a fix we recommend or document. It depends on how the browser handles protected video, it can change after any update, and working around content protection conflicts with Netflix's terms.",
+      "Sometimes. With graphics acceleration off in Chrome and hardware acceleration off in Discord, some people get a picture instead of a black screen. It depends on the browser version, the computer and its graphics card, it can stop working after an update, and playback can look worse. Turn Chrome's setting back on afterwards.",
   },
   {
     question: "Does everyone need Netflix to watch together on Discord?",
@@ -124,7 +172,9 @@ const faq = [
 const tocHeadings: TocHeading[] = [
   { id: "answer", label: "Short answer", level: 2 },
   { id: "why-black", label: "Why Netflix goes black", level: 2 },
-  { id: "what-people-try", label: "What people try", level: 2 },
+  { id: "go-live", label: "Go Live step by step", level: 2 },
+  { id: "fix-black-screen", label: "Fix the black screen", level: 2 },
+  { id: "what-people-try", label: "Other things people try", level: 2 },
   { id: "watch-in-sync", label: "Without a black screen", level: 2 },
   { id: "compare", label: "Screen share vs AniDachi", level: 2 },
   { id: "mobile", label: "Netflix on Discord mobile", level: 2 },
@@ -151,7 +201,7 @@ export default function HowToScreenShareNetflixOnDiscordPage() {
         description="Why Netflix shows a black screen on Discord, what people try, and how to watch in sync with Discord for voice."
         url={PAGE_PATH}
         datePublished="2026-10-08"
-        dateModified="2026-11-30"
+        dateModified="2026-12-01"
         faq={faq}
         headings={tocHeadings}
         articleImage={articleImage}
@@ -166,12 +216,14 @@ export default function HowToScreenShareNetflixOnDiscordPage() {
         <SeoGuideAnswer>
           <p>
             <strong>
-              To stream Netflix on Discord, you would share it with Go Live, but
-              it usually fails: Netflix video is DRM-protected, so friends see a
-              black screen and sometimes hear only the audio. To watch Netflix
-              on Discord without a black screen, stay in the Discord call for
-              voice and have each person play the same title on their own
-              Netflix account, kept in sync by a watch-party extension.
+              To stream Netflix on Discord, play it in Chrome and share the
+              window with Go Live. Netflix video is DRM-protected, so friends
+              often see a black screen; switching off graphics acceleration in
+              Chrome and hardware acceleration in Discord sometimes fixes it,
+              but not reliably. To watch Netflix on Discord without a black
+              screen every time, stay in the Discord call for voice and have
+              each person play the same title on their own Netflix account,
+              kept in sync by a watch-party extension.
             </strong>{" "}
             AniDachi does that in desktop Chrome, and friends join a{" "}
             <Link href="/netflix-watch-party">Netflix watch party</Link> free.
@@ -205,23 +257,53 @@ export default function HowToScreenShareNetflixOnDiscordPage() {
           </Link>
           . It is not a broken Discord install, a missing permission or a bad
           graphics driver. It is the streaming service protecting its video,
-          and it is working as intended.
+          and it is working as intended. How Chrome draws that video depends on
+          its graphics settings, which is why the acceleration steps below
+          sometimes bring the picture back.
         </p>
 
+        <h2 id="go-live" className="mt-10 scroll-mt-24 text-2xl font-bold text-ani-text">
+          How to Go Live with Netflix on Discord, step by step
+        </h2>
+        <p className="mb-4 leading-relaxed text-ani-muted">
+          Go Live works the same in a server voice channel and in a DM call. Use
+          the Discord desktop app on Windows or macOS so friends hear the movie
+          too.
+        </p>
+        <SeoGuideSteps steps={goLiveSteps} />
+
+        <h2 id="fix-black-screen" className="mt-10 scroll-mt-24 text-2xl font-bold text-ani-text">
+          How to fix the Netflix black screen on Discord
+        </h2>
+        <p className="mb-4 leading-relaxed text-ani-muted">
+          If friends see a black rectangle where the picture should be, people
+          usually change two settings: graphics acceleration in Chrome and
+          hardware acceleration in Discord. With both off, Chrome and Discord
+          do more of the work in software, and for some people the picture
+          appears.
+        </p>
+        <SeoGuideSteps steps={blackScreenSteps} />
+        <SeoGuideNote>
+          This doesn&apos;t always work. It depends on your browser version,
+          your computer and its graphics card, and an update can stop it
+          working. When it does work, the picture can look softer and stutter,
+          friends watch a delayed copy at up to 720p and 30 fps unless you have
+          Nitro, and only you can pause. Netflix&apos;s Terms of Use also say
+          an account is for your household, so friends watching your stream are
+          watching outside it. For a whole film, everyone on their own Netflix
+          is the better way (below).
+        </SeoGuideNote>
+
         <h2 id="what-people-try" className="mt-10 scroll-mt-24 text-2xl font-bold text-ani-text">
-          What people try, and the limits
+          Other things people try, and the limits
         </h2>
         <p className="mb-4 leading-relaxed text-ani-muted">
           Search for &quot;Netflix black screen Discord&quot; and you&apos;ll
-          find the same handful of suggestions. Here is what each one is, and
-          why we don&apos;t treat any of them as a fix.
+          find a few other suggestions besides the acceleration settings. Here
+          is what each one is, and why none of them is a reliable fix.
         </p>
         <SeoGuideBulletList
           items={[
-            {
-              title: "Turning off hardware acceleration",
-              body: "Some people report the picture appears after they change this browser setting. It depends on how a particular browser version handles protected video, it can stop working after an update, and it can make playback worse. We don't give steps for it.",
-            },
             {
               title: "Sharing the whole screen instead of the window",
               body: "Capturing the full screen instead of the Chrome window does not change how protected video is handled. Most of the time the result is the same black rectangle, just with your desktop around it.",
@@ -248,7 +330,7 @@ export default function HowToScreenShareNetflixOnDiscordPage() {
           How to stream Netflix on Discord without a black screen
         </h2>
         <p className="mb-4 leading-relaxed text-ani-muted">
-          The fix is to stop sending the video through Discord at all: voice in
+          The way that works every time is to stop sending the video through Discord at all: voice in
           Discord, video through each person&apos;s own Netflix. Discord
           keeps doing what it is good at, which is voice. The movie plays on
           each person&apos;s own Netflix account in their own Chrome tab, at
@@ -276,7 +358,7 @@ export default function HowToScreenShareNetflixOnDiscordPage() {
             {
               feature: "Picture on Netflix",
               values: {
-                share: "Usually black (DRM-protected video)",
+                share: "Often black (DRM-protected video); sometimes shows with acceleration off",
                 anidachi: "Each person's own Netflix player",
               },
             },
@@ -398,7 +480,7 @@ export default function HowToScreenShareNetflixOnDiscordPage() {
           Sources
         </h2>
         <p className="mb-8 leading-relaxed text-ani-muted">
-          Discord and Netflix details checked 30 Nov 2026:{" "}
+          Discord and Netflix details checked 1 Dec 2026:{" "}
           {SOURCES.map((source, index) => (
             <span key={source.href}>
               {index > 0 ? ", " : null}
