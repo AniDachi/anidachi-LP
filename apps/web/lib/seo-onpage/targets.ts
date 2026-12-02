@@ -141,7 +141,7 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
       { id: "group", label: "Group watch tips", headingPhrases: ["group watch"] },
     ],
     ownedElsewhere: [
-      { phrases: ["how to stream crunchyroll on discord"], owner: "/guides/can-you-screen-share-crunchyroll-on-discord" },
+      { phrases: ["how to stream crunchyroll on discord"], owner: "/guides/crunchyroll-watch-party-with-discord" },
     ],
     parentLinks: ["/"],
   },
@@ -461,10 +461,10 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     kind: "guide",
     ticket: "ANI-68",
     keywordMapKey: "discord_guides",
-    primary: g(4400, "how to stream crunchyroll on discord", "stream crunchyroll on discord"),
+    // ANI-86 (1 Dec 2026): this guide owns the black-screen searches; the head search moved to the
+    // friends guide, matching the ranking check's keyword map.
+    primary: g(1300, "can you stream crunchyroll on discord", "can i stream crunchyroll on discord"),
     secondary: [
-      g(1300, "can you stream crunchyroll on discord", "can i stream crunchyroll on discord"),
-      g(1300, "how to screen share crunchyroll on discord", "how to screenshare crunchyroll on discord"),
       g(1000, "how to stream crunchyroll on discord without black screen"),
       g(210, "crunchyroll black screen discord"),
     ],
@@ -484,11 +484,18 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     kind: "guide",
     ticket: "ANI-68",
     keywordMapKey: "discord_guides",
-    primary: g(320, "how to watch crunchyroll on discord"),
-    secondary: [g(880, "crunchyroll discord")],
-    questions: [{ id: "voice", label: "Voice on Discord, sync with AniDachi", headingPhrases: ["voice", "sync"] }],
+    // ANI-86 (1 Dec 2026): owns the head search, per the ranking check's keyword map.
+    primary: g(4400, "how to stream crunchyroll on discord", "stream crunchyroll on discord"),
+    secondary: [
+      g(1300, "how to screen share crunchyroll on discord", "how to screenshare crunchyroll on discord"),
+      g(320, "how to watch crunchyroll on discord"),
+    ],
+    questions: [
+      { id: "steps", label: "Go Live step by step", headingPhrases: ["go live"] },
+      { id: "voice", label: "Voice on Discord, sync with AniDachi", headingPhrases: ["voice", "sync"] },
+    ],
     ownedElsewhere: [
-      { phrases: ["how to stream crunchyroll on discord"], owner: "/guides/can-you-screen-share-crunchyroll-on-discord" },
+      { phrases: ["can you stream crunchyroll on discord", "without black screen"], owner: "/guides/can-you-screen-share-crunchyroll-on-discord" },
       { phrases: ["crunchyroll watch party"], owner: "/watch-crunchyroll-together" },
     ],
     parentLinks: ["/discord-watch-party", "/watch-crunchyroll-together"],
@@ -567,7 +574,7 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     ],
     ownedElsewhere: [
       { phrases: ["how to stream netflix on discord"], owner: "/guides/how-to-screen-share-netflix-on-discord" },
-      { phrases: ["how to stream crunchyroll on discord"], owner: "/guides/can-you-screen-share-crunchyroll-on-discord" },
+      { phrases: ["how to stream crunchyroll on discord"], owner: "/guides/crunchyroll-watch-party-with-discord" },
     ],
     parentLinks: ["/discord-watch-party"],
   },

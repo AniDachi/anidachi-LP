@@ -120,11 +120,13 @@ export default function BestAnimeWithFriendsPage() {
       description="115+ best anime to watch with friends, sorted by vibe — then host a synced AniDachi Crunchyroll watchroom."
       url="/guides/best-anime-to-watch-with-friends"
       datePublished="2026-04-23"
-      dateModified="2026-09-21"
+      dateModified="2026-12-01"
       faq={faq}
       headings={headings}
       itemList={itemList}
       aboveFoldCta
+      aboveFoldStyle="hero"
+      watchroom="anime"
     >
       <h1 className="text-4xl font-bold text-foreground mb-6">
         Best Anime to Watch with Friends in 2026 — 115+ Picks
