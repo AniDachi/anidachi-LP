@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { handleRoomCreateRequestBody } from "./room-create";
+import { handleRoomCreateRequestBody, roomCreateAttemptProvider } from "./room-create";
 import { RoomSourcePersistenceError } from "./room-source";
 import { hostingDeniedResponse } from "./hosting-denial";
 
@@ -209,4 +209,19 @@ test("catalog creation requires a supported platform, an idempotency key and an 
   for (const invalid of [{lobbyProvider: "primevideo", lobbyMarketplace: "amazon.example"}, {lobbyMarketplace: "amazon.com"}, {lobbyProvider: "other"}, {sourceUrl: "https://example.com"}, {clientRequestId: ""}]) {
     assert.equal((await request({...base, ...invalid})).ok, false);
   }
+});
+
+test("failed-create analytics names the attempted platform without trusting the body", () => {
+	assert.equal(roomCreateAttemptProvider(JSON.stringify({ lobbyProvider: "primevideo" })), "primevideo");
+	assert.equal(roomCreateAttemptProvider(JSON.stringify({ sourceProvider: "disneyplus" })), "disneyplus");
+	assert.equal(
+		roomCreateAttemptProvider(JSON.stringify({ sourceUrl: "https://www.netflix.com/watch/81234567" })),
+		"netflix",
+	);
+	assert.equal(roomCreateAttemptProvider(JSON.stringify({ sourceProvider: "vimeo" })), null);
+	assert.equal(roomCreateAttemptProvider(JSON.stringify({ sourceUrl: "http://www.netflix.com/watch/1" })), null);
+	assert.equal(roomCreateAttemptProvider("not json"), null);
+	assert.equal(roomCreateAttemptProvider("[]"), null);
+	assert.equal(roomCreateAttemptProvider(""), null);
+	assert.equal(roomCreateAttemptProvider(null), null);
 });

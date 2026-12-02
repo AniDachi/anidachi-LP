@@ -602,7 +602,7 @@ test("production create and connect routes admit only through the atomic assignm
   );
   assert.match(main, /createRoomWithActiveSession\(\{/);
   assert.match(main, /activeRoomConflictResponse\([\s\S]*activeRoom/);
-  assert.match(main, /status:\s*409/);
+  assert.match(main, /failed\(activeRoomConflictResponse\(admission\.activeRoom\),\s*409\)/);
   assert.match(main, /const \{ participantSessionId, \.\.\.roomInput \} = input/);
   assert.match(main, /signRoomToken\([\s\S]*participantSessionId/);
   assert.doesNotMatch(main, /createRoom\(\{/);
