@@ -125,9 +125,9 @@ export default function VirtualMovieNightPage() {
 					href="/guides/watch-movies-together-online"
 					className="text-brand-orange hover:underline"
 				>
-					how to watch movies together online
+					how to watch movies with friends online
 				</Link>
-				.
+				, compared by device.
 			</p>
 			<h2
 				id="start"
@@ -172,7 +172,7 @@ export default function VirtualMovieNightPage() {
 					},
 					{
 						href: "/guides/watch-movies-together-online",
-						label: "How to watch movies together online",
+						label: "How to watch movies with friends online",
 					},
 					{
 						href: "/watch-crunchyroll-together",

@@ -261,8 +261,10 @@ export default function DisneyPlusWatchPartyPage() {
         version with synced playback and text chat. Voice and video chat need
         Teleparty Premium: $6.59 a month, or $47.88 a year, according to its support
         FAQ on 30 November 2026. Pick Teleparty if your group needs phones or a very
-        large party. Pick AniDachi if you want calls included. For Teleparty&apos;s
-        tiers and privacy, read{" "}
+        large party. Pick AniDachi if you want calls included. Setup steps, fixes
+        and Hulu are in{" "}
+        <Link href="/guides/teleparty-disney-plus">Teleparty on Disney Plus and Hulu</Link>.
+        For Teleparty&apos;s tiers and privacy, read{" "}
         <Link href="/guides/is-teleparty-free">is Teleparty free and safe</Link>.
         Other apps like Teleparty for Disney+ are compared in{" "}
         <Link href="/guides/best-teleparty-alternatives-for-anime#disney-plus">best Teleparty alternatives</Link>.

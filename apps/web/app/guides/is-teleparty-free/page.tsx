@@ -216,7 +216,10 @@ export default function IsTelepartyFreePage() {
           $6.59 a month or $47.88 a year on its website when we checked on 30
           Nov 2026. The 7-day free trial is on the annual plan only. Does
           Teleparty cost money for guests? No: they can join a Premium
-          host&apos;s party for free.
+          host&apos;s party for free. Setup for each service:{" "}
+          <Link href="/guides/teleparty-prime-video">Teleparty on Prime Video</Link>,{" "}
+          <Link href="/guides/teleparty-hbo-max">Teleparty for HBO Max</Link> and{" "}
+          <Link href="/guides/teleparty-disney-plus">Teleparty on Disney Plus and Hulu</Link>.
         </p>
         <p>
           What it collects: Teleparty says it doesn&apos;t store your streaming

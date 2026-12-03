@@ -271,6 +271,8 @@ export default function TelepartyPrimeVideoPage() {
             { href: "/guides/is-teleparty-free", label: "Is Teleparty free and safe?" },
             { href: "/guides/best-teleparty-alternatives-for-anime", label: "Best Teleparty alternatives" },
             { href: "/guides/how-to-stream-prime-video-on-discord", label: "How to stream Prime Video on Discord" },
+            { href: "/guides/teleparty-hbo-max", label: "Teleparty on HBO Max" },
+            { href: "/guides/teleparty-disney-plus", label: "Teleparty on Disney+ and Hulu" },
           ]}
         />
       </SeoPageLayout>
