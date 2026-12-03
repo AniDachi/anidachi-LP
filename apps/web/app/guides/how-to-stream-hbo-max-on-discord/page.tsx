@@ -145,7 +145,6 @@ export default function HowToStreamHboMaxOnDiscordPage() {
       related={[
         { href: "/hbo-max-watch-party", label: "HBO Max watch party" },
         { href: "/discord-watch-party", label: "Discord watch party" },
-        { href: "/guides/how-to-screen-share-netflix-on-discord", label: "How to stream Netflix on Discord" },
         { href: "/guides/discord-screen-share-black-screen", label: "Discord screen share black screen" },
       ]}
     />

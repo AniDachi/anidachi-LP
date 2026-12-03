@@ -247,6 +247,8 @@ export default function HboMaxWatchPartyPage() {
         Teleparty if your group needs phones or a very large party. Pick AniDachi if
         you want calls included. For Teleparty&apos;s tiers and privacy, read{" "}
         <Link href="/guides/is-teleparty-free">is Teleparty free and safe</Link>.
+        Other apps like Teleparty for HBO Max are compared in{" "}
+        <Link href="/guides/best-teleparty-alternatives-for-anime#hbo-max">best Teleparty alternatives</Link>.
       </p>
 
       <h2 id="everyone-needs" className="scroll-mt-24">
@@ -307,6 +309,7 @@ export default function HboMaxWatchPartyPage() {
           { href: "/hulu-watch-party", label: "Hulu watch party" },
           { href: "/virtual-movie-night", label: "Virtual movie night" },
           { href: "/guides/is-teleparty-free", label: "Is Teleparty free?" },
+          { href: "/watch-party-app", label: "Watch party extension: every supported service" },
         ]}
       />
       <p className="mt-6 text-sm leading-relaxed text-ani-muted">

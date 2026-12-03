@@ -12,6 +12,7 @@ import { ResponsiveCompareTable } from "@/components/responsive-compare-table";
 import { getPlanPolicy } from "@anidachi/protocol";
 import { PRICING_COMPARE_OVERVIEW, PRICING_FREE20_SUMMARY, PRICING_FREE_TIER_TABLE } from "@/lib/pricing-copy";
 import { getSeoSiteOrigin } from "@/lib/site-url";
+import { WATCH_PARTY_PLATFORM_ROWS } from "@/lib/watch-party-competitors";
 
 /**
  * One Teleparty alternatives page for every platform (ANI-44, owner-approved 23 Nov 2026).
@@ -90,6 +91,11 @@ const faq = [
       "Watch2Gether for quick playlists with no install and no account. AniDachi for full youtube.com watch pages on everyone's own signed-in account, with calls on the player.",
   },
   {
+    question: "What is the best Teleparty alternative for Prime Video, Disney+, Hulu or HBO Max?",
+    answer:
+      "Teleparty is free on all four, so switch only for what it lacks. AniDachi and Kosmi include voice and video calls for free; Kosmi, and Rave on Android, work on phones. AniDachi runs in desktop Chrome and plays Hulu inside the Disney+ app.",
+  },
+  {
     question: "Is Netflix Party the same as Teleparty?",
     answer:
       "Yes. Netflix Party renamed itself Teleparty when it added other streaming services. It was never made by Netflix.",
@@ -122,7 +128,7 @@ export default function BestTelepartyAlternativesPage() {
       description="Apps like Teleparty compared: AniDachi, Kosmi, Rave, Watch2Gether and Discord, with what each does better and where Teleparty still wins."
       url={PAGE_PATH}
       datePublished="2026-07-19"
-      dateModified="2026-11-23"
+      dateModified="2026-12-03"
       faq={faq}
       headings={tocHeadings}
       articleImage={articleImageAbsolute}
@@ -151,13 +157,15 @@ export default function BestTelepartyAlternativesPage() {
       </SeoGuideAnswer>
 
       <h2 id="compared" className="mt-10 scroll-mt-24 text-2xl font-bold text-ani-text">
-        Apps and sites like Teleparty, compared
+        Apps like Teleparty, compared
       </h2>
       <p className="mb-4 leading-relaxed text-ani-muted">
-        Every tool here keeps video in sync, and with every one of them each
-        viewer still needs their own access to the streaming service. The
+        All of these apps and sites like Teleparty keep video in sync, and with
+        every one of them each viewer still needs their own access to the
+        streaming service. The
         differences are where it runs, which services it covers, and what the
-        calls cost.
+        calls cost. &quot;Not named&quot; means the tool&apos;s own pages don&apos;t list
+        that service.
       </p>
       <ResponsiveCompareTable
         columns={[
@@ -188,26 +196,7 @@ export default function BestTelepartyAlternativesPage() {
               w2g: "yes",
             },
           },
-          {
-            feature: "Netflix",
-            values: {
-              anidachi: "yes",
-              teleparty: "yes",
-              kosmi: "yes",
-              rave: "yes",
-              w2g: "Listed as supported",
-            },
-          },
-          {
-            feature: "Crunchyroll",
-            values: {
-              anidachi: "yes",
-              teleparty: "Premium only",
-              kosmi: "Not named",
-              rave: "yes",
-              w2g: "Not named",
-            },
-          },
+          ...WATCH_PARTY_PLATFORM_ROWS,
           {
             feature: "Voice and video chat",
             values: {
@@ -328,6 +317,37 @@ export default function BestTelepartyAlternativesPage() {
         the same title. Setup:{" "}
         <Link href="/netflix-watch-party">Netflix watch party</Link>.
       </p>
+      <h3 id="prime-video" className="mt-6 scroll-mt-24 text-xl font-semibold text-ani-text">
+        Prime Video
+      </h3>
+      <p className="mb-4 leading-relaxed text-ani-muted">
+        Teleparty hosts Prime Video parties on its free tier with text chat, so
+        switch for free voice and video calls (AniDachi or Kosmi) or for phones
+        (Kosmi, or Rave on Android). Rave doesn&apos;t play rented or bought
+        Amazon titles. AniDachi keeps rooms in sync through Prime Video ads.
+        Setup:{" "}
+        <Link href="/prime-video-watch-party">Prime Video watch party</Link>.
+      </p>
+      <h3 id="disney-plus" className="mt-6 scroll-mt-24 text-xl font-semibold text-ani-text">
+        Disney+ and Hulu
+      </h3>
+      <p className="mb-4 leading-relaxed text-ani-muted">
+        Disney+ removed its own GroupWatch in 2023, and Hulu titles now play
+        inside the Disney+ app. Teleparty covers both on its free tier with
+        text chat. AniDachi and Kosmi add free calls; Kosmi and Rave reach
+        phones (Rave doesn&apos;t name Hulu). Setup:{" "}
+        <Link href="/disney-plus-watch-party">Disney Plus watch party</Link> and{" "}
+        <Link href="/hulu-watch-party">Hulu watch party</Link>.
+      </p>
+      <h3 id="hbo-max" className="mt-6 scroll-mt-24 text-xl font-semibold text-ani-text">
+        HBO Max
+      </h3>
+      <p className="mb-4 leading-relaxed text-ani-muted">
+        Teleparty is free on HBO Max with text chat. For calls included, use
+        AniDachi or Kosmi; for phones, Kosmi or Rave on Android. Watch2Gether
+        doesn&apos;t name HBO Max. Setup:{" "}
+        <Link href="/hbo-max-watch-party">HBO Max watch party</Link>.
+      </p>
       <h3 id="youtube" className="mt-6 scroll-mt-24 text-xl font-semibold text-ani-text">
         YouTube
       </h3>
@@ -383,6 +403,10 @@ export default function BestTelepartyAlternativesPage() {
           { href: "/netflix-watch-party", label: "Netflix watch party" },
           { href: "/watch-crunchyroll-together", label: "Crunchyroll watch party" },
           { href: "/watch-youtube-together", label: "YouTube watch party" },
+          { href: "/prime-video-watch-party", label: "Prime Video watch party" },
+          { href: "/disney-plus-watch-party", label: "Disney Plus watch party" },
+          { href: "/hulu-watch-party", label: "Hulu watch party" },
+          { href: "/hbo-max-watch-party", label: "HBO Max watch party" },
         ]}
       />
     </SeoPageLayout>

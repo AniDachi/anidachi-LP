@@ -10,13 +10,14 @@ import {
   SeoGuideSteps,
   SeoGuideTitle,
 } from "@/components/seo-guide-blocks";
+import { DiscordPlatformGuides } from "@/components/discord-platform-guides";
 import { SeoPageLayout, type TocHeading } from "@/components/seo-page-layout";
 import { getSeoSiteOrigin } from "@/lib/site-url";
 
 const PAGE_PATH = "/guides/how-to-stream-prime-video-on-discord";
 const articleImage = `${getSeoSiteOrigin()}/opengraph-image.png`;
 
-const PAGE_TITLE = "How to Stream Prime Video on Discord (Black Screen Fix)";
+const PAGE_TITLE = "How to Stream Amazon Prime Video on Discord (Black Screen Fix)";
 
 const SOURCES = [
   {
@@ -126,11 +127,11 @@ export default function HowToStreamPrimeVideoOnDiscordPage() {
           { name: "Prime Video Watch Party", url: "/prime-video-watch-party" },
           { name: "Stream Prime Video on Discord", url: PAGE_PATH },
         ]}
-        title="How to stream Prime Video on Discord"
+        title="How to stream Amazon Prime Video on Discord"
         description="Why Prime Video shows a black screen on Discord, what people try, and how to watch together with Discord for voice."
         url={PAGE_PATH}
         datePublished="2026-11-11"
-        dateModified="2026-12-01"
+        dateModified="2026-12-03"
         faq={faq}
         headings={tocHeadings}
         articleImage={articleImage}
@@ -139,7 +140,7 @@ export default function HowToStreamPrimeVideoOnDiscordPage() {
         aboveFoldStyle="hero"
         watchroom="prime_video"
       >
-        <SeoGuideTitle>How to Stream Prime Video on Discord</SeoGuideTitle>
+        <SeoGuideTitle>How to Stream Amazon Prime Video on Discord</SeoGuideTitle>
         <h2 id="answer" className="scroll-mt-24">
           Short answer
         </h2>
@@ -324,15 +325,12 @@ export default function HowToStreamPrimeVideoOnDiscordPage() {
             { href: "/prime-video-watch-party", label: "Prime Video watch party" },
             { href: "/discord-watch-party", label: "Discord watch party" },
             {
-              href: "/guides/how-to-screen-share-netflix-on-discord",
-              label: "How to stream Netflix on Discord",
-            },
-            {
               href: "/guides/discord-screen-share-black-screen",
               label: "Discord screen share black screen",
             },
           ]}
         />
+        <DiscordPlatformGuides current={PAGE_PATH} />
       </SeoPageLayout>
     </>
   );

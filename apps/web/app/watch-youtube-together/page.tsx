@@ -464,6 +464,7 @@ export default function WatchYoutubeTogetherPage() {
             { href: "/prime-video-watch-party", label: "Prime Video watch party" },
             { href: "/watch-anime-together", label: "Watch anime together" },
             { href: "/pricing", label: "AniDachi pricing" },
+            { href: "/watch-party-app", label: "Watch party extension: every supported service" },
           ]}
         />
       </HubLandingLayout>

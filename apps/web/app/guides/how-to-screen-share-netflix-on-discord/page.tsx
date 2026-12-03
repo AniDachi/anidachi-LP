@@ -12,6 +12,7 @@ import {
 import { HowToJsonLd } from "@/components/json-ld";
 import { InstallLink } from "@/components/install-link";
 import { ResponsiveCompareTable } from "@/components/responsive-compare-table";
+import { DiscordPlatformGuides } from "@/components/discord-platform-guides";
 import { SeoPageLayout, type TocHeading } from "@/components/seo-page-layout";
 import { INSTALL_HOWTO_STEP_TEXT } from "@/lib/install-cta";
 import { PRICING_PLUS_SHORT, PRICING_PRO_SHORT } from "@/lib/pricing-copy";
@@ -505,12 +506,9 @@ export default function HowToScreenShareNetflixOnDiscordPage() {
               label: "Discord screen share black screen",
             },
             { href: "/netflix-watch-party#netflix-party", label: "Netflix Party (now Teleparty)" },
-            {
-              href: "/guides/how-to-stream-prime-video-on-discord",
-              label: "How to stream Prime Video on Discord",
-            },
           ]}
         />
+        <DiscordPlatformGuides current={PAGE_PATH} />
       </SeoPageLayout>
     </>
   );
