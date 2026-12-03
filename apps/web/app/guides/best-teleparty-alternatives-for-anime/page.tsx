@@ -326,7 +326,9 @@ export default function BestTelepartyAlternativesPage() {
         (Kosmi, or Rave on Android). Rave doesn&apos;t play rented or bought
         Amazon titles. AniDachi keeps rooms in sync through Prime Video ads.
         Setup:{" "}
-        <Link href="/prime-video-watch-party">Prime Video watch party</Link>.
+        <Link href="/prime-video-watch-party">Prime Video watch party</Link>. Staying
+        on Teleparty? See{" "}
+        <Link href="/guides/teleparty-prime-video">Teleparty on Prime Video</Link>.
       </p>
       <h3 id="disney-plus" className="mt-6 scroll-mt-24 text-xl font-semibold text-ani-text">
         Disney+ and Hulu
@@ -337,7 +339,9 @@ export default function BestTelepartyAlternativesPage() {
         text chat. AniDachi and Kosmi add free calls; Kosmi and Rave reach
         phones (Rave doesn&apos;t name Hulu). Setup:{" "}
         <Link href="/disney-plus-watch-party">Disney Plus watch party</Link> and{" "}
-        <Link href="/hulu-watch-party">Hulu watch party</Link>.
+        <Link href="/hulu-watch-party">Hulu watch party</Link>. Staying on
+        Teleparty? See{" "}
+        <Link href="/guides/teleparty-disney-plus">Teleparty on Disney Plus and Hulu</Link>.
       </p>
       <h3 id="hbo-max" className="mt-6 scroll-mt-24 text-xl font-semibold text-ani-text">
         HBO Max
@@ -346,7 +350,9 @@ export default function BestTelepartyAlternativesPage() {
         Teleparty is free on HBO Max with text chat. For calls included, use
         AniDachi or Kosmi; for phones, Kosmi or Rave on Android. Watch2Gether
         doesn&apos;t name HBO Max. Setup:{" "}
-        <Link href="/hbo-max-watch-party">HBO Max watch party</Link>.
+        <Link href="/hbo-max-watch-party">HBO Max watch party</Link>. Staying on
+        Teleparty? See{" "}
+        <Link href="/guides/teleparty-hbo-max">Teleparty for HBO Max</Link>.
       </p>
       <h3 id="youtube" className="mt-6 scroll-mt-24 text-xl font-semibold text-ani-text">
         YouTube

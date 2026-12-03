@@ -80,7 +80,7 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
       { id: "price", label: "What it costs", headingPhrases: ["free", "price", "pricing"] },
     ],
     ownedElsewhere: [
-      { phrases: ["how to watch movies together online"], owner: "/guides/watch-movies-together-online" },
+      { phrases: ["how to watch movies with friends online", "how to watch movies together online"], owner: "/guides/watch-movies-together-online" },
       { phrases: ["netflix watch party"], owner: "/netflix-watch-party" },
       { phrases: ["youtube watch party", "watch youtube together"], owner: "/watch-youtube-together" },
       { phrases: ["prime video watch party"], owner: "/prime-video-watch-party" },
@@ -248,7 +248,6 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     secondary: [
       g(880, "disney watch party"),
       g(720, "disney+ groupwatch", "disney plus groupwatch"),
-      g(480, "teleparty disney plus"),
       g(320, "how to watch disney plus with friends"),
       g(140, "how to watch disney plus together", "watch disney plus together"),
     ],
@@ -260,7 +259,10 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
       { id: "hulu", label: "Hulu inside Disney+", headingPhrases: ["hulu"] },
       { id: "discord", label: "Disney+ on Discord", headingPhrases: ["discord"] },
     ],
-    ownedElsewhere: [{ phrases: ["hulu watch party"], owner: "/hulu-watch-party" }],
+    ownedElsewhere: [
+      { phrases: ["hulu watch party"], owner: "/hulu-watch-party" },
+      { phrases: ["teleparty disney plus", "disney plus teleparty"], owner: "/guides/teleparty-disney-plus" },
+    ],
     parentLinks: ["/"],
   },
   {
@@ -271,7 +273,6 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     secondary: [
       g(70, "watch hulu together", "how to watch hulu together"),
       g(30, "how to watch hulu with friends"),
-      g(70, "hulu teleparty"),
     ],
     questions: [
       { id: "feature", label: "What happened to Hulu Watch Party", headingPhrases: ["what happened to hulu watch party"] },
@@ -279,7 +280,10 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
       { id: "howto", label: "How to watch Hulu together with friends", headingPhrases: ["how to watch hulu together"] },
       { id: "discord", label: "Hulu on Discord", headingPhrases: ["discord"] },
     ],
-    ownedElsewhere: [{ phrases: ["disney plus watch party"], owner: "/disney-plus-watch-party" }],
+    ownedElsewhere: [
+      { phrases: ["disney plus watch party"], owner: "/disney-plus-watch-party" },
+      { phrases: ["hulu teleparty", "teleparty hulu"], owner: "/guides/teleparty-disney-plus" },
+    ],
     parentLinks: ["/"],
   },
   {
@@ -289,7 +293,6 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     primary: g(720, "hbo max watch party", "watch party hbo max"),
     secondary: [
       g(480, "hbo watch party"),
-      g(260, "teleparty hbo max", "teleparty for hbo max"),
       g(170, "hbo max shareplay"),
       g(70, "watch hbo max together", "how to watch hbo max together"),
       g(70, "how to watch hbo max with friends"),
@@ -301,8 +304,55 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
       { id: "account", label: "Does everyone need HBO Max", headingPhrases: ["everyone need hbo max"] },
       { id: "discord", label: "HBO Max on Discord", headingPhrases: ["discord"] },
     ],
-    ownedElsewhere: [],
+    ownedElsewhere: [{ phrases: ["teleparty hbo max", "teleparty for hbo max"], owner: "/guides/teleparty-hbo-max" }],
     parentLinks: ["/"],
+  },
+  // Teleparty on HBO Max (ANI-96) and on Disney+ and Hulu (ANI-97). Keyword Planner exact, worldwide,
+  // 3 Dec 2026; US figures in comments.
+  {
+    path: "/guides/teleparty-hbo-max",
+    kind: "guide",
+    ticket: "ANI-96",
+    // US: teleparty for hbo max 210, teleparty hbo max 110, hbo max teleparty 70.
+    primary: g(260, "teleparty for hbo max", "teleparty hbo max", "hbo max teleparty"),
+    secondary: [
+      g(110, "hbo teleparty"),
+      g(50, "does teleparty work with hbo max"),
+    ],
+    questions: [
+      { id: "howto", label: "How to use Teleparty on HBO Max", headingPhrases: ["how to use teleparty on hbo max"] },
+      { id: "free", label: "Is Teleparty free on HBO Max", headingPhrases: ["teleparty free"] },
+      { id: "fix", label: "Teleparty not working on HBO Max", headingPhrases: ["not working"] },
+    ],
+    ownedElsewhere: [
+      { phrases: ["hbo max watch party"], owner: "/hbo-max-watch-party" },
+      { phrases: ["is teleparty free"], owner: "/guides/is-teleparty-free" },
+    ],
+    parentLinks: ["/hbo-max-watch-party"],
+  },
+  {
+    path: "/guides/teleparty-disney-plus",
+    kind: "guide",
+    ticket: "ANI-97",
+    // US: teleparty disney plus 140, teleparty for disney plus 30; teleparty hulu 70, teleparty for hulu 50.
+    primary: g(480, "teleparty disney plus", "teleparty for disney plus", "disney plus teleparty"),
+    secondary: [
+      g(90, "teleparty hulu", "hulu teleparty", "teleparty for hulu"),
+      g(70, "does teleparty work with disney plus"),
+      g(30, "does teleparty work with hulu"),
+    ],
+    questions: [
+      { id: "howto", label: "How to use Teleparty on Disney+", headingPhrases: ["how to use teleparty on disney"] },
+      { id: "hulu", label: "Teleparty and Hulu", headingPhrases: ["hulu"] },
+      { id: "free", label: "Is Teleparty free on Disney+", headingPhrases: ["teleparty free"] },
+      { id: "fix", label: "Teleparty not working on Disney+", headingPhrases: ["not working"] },
+    ],
+    ownedElsewhere: [
+      { phrases: ["disney plus watch party"], owner: "/disney-plus-watch-party" },
+      { phrases: ["hulu watch party"], owner: "/hulu-watch-party" },
+      { phrases: ["is teleparty free"], owner: "/guides/is-teleparty-free" },
+    ],
+    parentLinks: ["/disney-plus-watch-party"],
   },
   {
     path: "/discord-watch-party",
@@ -348,15 +398,28 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
   {
     path: "/guides/watch-movies-together-online",
     kind: "guide",
-    ticket: "ANI-47",
+    ticket: "ANI-93",
     keywordMapKey: "movies_guide",
-    primary: g(9900, "how to watch movies together online"),
-    secondary: [g(4400, "how to watch movies with friends online"), g(2400, "website to watch movies together")],
+    // Retargeted 3 Dec 2026 (ANI-93). Worldwide exact; US exact in brackets: how to watch movies with
+    // friends online 4,400 (US 1,900), how to watch movies together online 9,900 (US 720), how to watch a
+    // movie with someone online 1,600 (US 1,000), website to watch movies together 2,400 (US 390).
+    // "watch movies together online" (6,600; US 1,300) stays with the homepage.
+    primary: g(4400, "how to watch movies with friends online"),
+    secondary: [
+      g(9900, "how to watch movies together online"),
+      g(1600, "how to watch a movie with someone online"),
+      g(2400, "website to watch movies together"),
+    ],
     questions: [
-      { id: "ways", label: "The ways to watch together, compared", headingPhrases: ["ways"] },
+      { id: "ways", label: "The ways to watch together, by device", headingPhrases: ["ways"] },
+      { id: "phone", label: "Watching on phones", headingPhrases: ["phone"] },
+      { id: "discord", label: "Watching on Discord", headingPhrases: ["discord"] },
       { id: "best", label: "Best way for your group", headingPhrases: ["best way"] },
     ],
-    ownedElsewhere: [{ phrases: ["watch party app"], owner: "/" }],
+    ownedElsewhere: [
+      { phrases: ["watch party app"], owner: "/" },
+      { phrases: ["watch movies together online"], owner: "/" },
+    ],
     parentLinks: ["/"],
   },
   // ── Teleparty guides (ANI-68 "teleparty" section; convert best). Volumes: Keyword Planner exact, worldwide, 25 Nov 2026.
