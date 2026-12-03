@@ -245,7 +245,9 @@ export default function HboMaxWatchPartyPage() {
         text chat. Voice and video chat need Teleparty Premium: $6.59 a month, or
         $47.88 a year, according to its support FAQ on 30 November 2026. Pick
         Teleparty if your group needs phones or a very large party. Pick AniDachi if
-        you want calls included. For Teleparty&apos;s tiers and privacy, read{" "}
+        you want calls included. Setup steps and fixes are in{" "}
+        <Link href="/guides/teleparty-hbo-max">Teleparty for HBO Max</Link>. For
+        Teleparty&apos;s tiers and privacy, read{" "}
         <Link href="/guides/is-teleparty-free">is Teleparty free and safe</Link>.
         Other apps like Teleparty for HBO Max are compared in{" "}
         <Link href="/guides/best-teleparty-alternatives-for-anime#hbo-max">best Teleparty alternatives</Link>.

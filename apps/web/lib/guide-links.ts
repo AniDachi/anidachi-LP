@@ -537,7 +537,7 @@ export const guideLinks: GuideLinkItem[] = [
 	},
 	{
 		href: "/guides/watch-movies-together-online",
-		label: "How to Watch Movies Together Online",
+		label: "How to Watch Movies with Friends Online",
 		tags: ["template-c", "watch-party", "pillar-watch-party-app"],
 	},
 	{
@@ -672,6 +672,11 @@ export const guideLinks: GuideLinkItem[] = [
 		tags: ["template-c", "discord", "pillar-disney-plus"],
 	},
 	{
+		href: "/guides/teleparty-disney-plus",
+		label: "Teleparty on Disney+ and Hulu",
+		tags: ["template-c", "teleparty", "pillar-disney-plus", "pillar-hulu"],
+	},
+	{
 		href: "/guides/how-to-stream-hulu-on-discord",
 		label: "How to Stream Hulu on Discord",
 		tags: ["template-c", "discord", "pillar-hulu"],
@@ -680,6 +685,11 @@ export const guideLinks: GuideLinkItem[] = [
 		href: "/guides/how-to-stream-hbo-max-on-discord",
 		label: "How to Stream HBO Max on Discord",
 		tags: ["template-c", "discord", "pillar-hbo-max"],
+	},
+	{
+		href: "/guides/teleparty-hbo-max",
+		label: "Teleparty on HBO Max",
+		tags: ["template-c", "teleparty", "pillar-hbo-max"],
 	},
 ];
 

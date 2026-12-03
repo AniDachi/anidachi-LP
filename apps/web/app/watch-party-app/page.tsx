@@ -315,7 +315,7 @@ export default function WatchPartyAppPage() {
 					{ href: "/guides/best-teleparty-alternatives-for-anime", label: "Best Teleparty alternatives" },
 					{ href: "/compare/anidachi-vs-kosmi", label: "Kosmi alternatives" },
 					{ href: "/compare", label: "Best watch party apps" },
-					{ href: "/guides/watch-movies-together-online", label: "How to watch movies together online" },
+					{ href: "/guides/watch-movies-together-online", label: "How to watch movies with friends online" },
 				]}
 			/>
 		</SeoPageLayout>

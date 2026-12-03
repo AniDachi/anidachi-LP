@@ -242,8 +242,10 @@ export default function HuluWatchPartyPage() {
         ]}
       />
       <p className="mb-6 leading-relaxed text-ani-muted">
-        Teleparty details come from its support FAQ on 30 November 2026. For its
-        tiers and privacy, read{" "}
+        Teleparty details come from its support FAQ on 30 November 2026. How to
+        start one, and where Hulu fits, is in{" "}
+        <Link href="/guides/teleparty-disney-plus">our Hulu Teleparty guide</Link>.
+        For its tiers and privacy, read{" "}
         <Link href="/guides/is-teleparty-free">is Teleparty free and safe</Link>.
       </p>
 

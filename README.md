@@ -1,4 +1,4 @@
-# AniDachi — Watch Anime Together
+# AniDachi — Watch Anime Together (https://anidachi.app/)
 
 AniDachi (アニ友 = "anime friend") is a platform for watching anime together with friends. This repository is the source of truth for the website, Chrome extension, room API, shared protocol, SEO content hub, and internal tools.
 

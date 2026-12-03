@@ -75,7 +75,10 @@ export function UpcomingPlatforms({ locale = "en", compact = false }: { locale?:
         <Link href="/de/tools/crunchyroll-kalender">Crunchyroll Kalender</Link>
         <Link href="/de/netflix-auf-discord-streamen">Netflix auf Discord streamen</Link>
         <Link href="/de/watch2gether-alternative">Watch2Gether Alternative</Link>
-      </> : <Link href="/watch-party-app">Watch party extension guide <span aria-hidden="true">↗</span></Link>}
+      </> : <>
+        <Link href="/watch-party-app">Watch party extension guide <span aria-hidden="true">↗</span></Link>
+        <Link href="/guides/watch-movies-together-online">How to watch movies with friends online <span aria-hidden="true">↗</span></Link>
+      </>}
     </div>
   </aside>;
 }
