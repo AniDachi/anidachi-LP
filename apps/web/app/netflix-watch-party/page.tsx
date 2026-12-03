@@ -630,6 +630,7 @@ export default function NetflixWatchPartyPage() {
             { href: "/disney-plus-watch-party", label: "Disney Plus watch party" },
             { href: "/hbo-max-watch-party", label: "HBO Max watch party" },
             { href: "/hulu-watch-party", label: "Hulu watch party" },
+            { href: "/watch-party-app", label: "Watch party extension: every supported service" },
           ]}
         />
         <p className="mt-6 text-sm leading-relaxed text-ani-muted">

@@ -152,7 +152,6 @@ export default function HowToStreamHuluOnDiscordPage() {
       related={[
         { href: "/hulu-watch-party", label: "Hulu watch party" },
         { href: "/discord-watch-party", label: "Discord watch party" },
-        { href: "/guides/how-to-stream-disney-plus-on-discord", label: "How to stream Disney Plus on Discord" },
         { href: "/guides/discord-screen-share-black-screen", label: "Discord screen share black screen" },
       ]}
     />

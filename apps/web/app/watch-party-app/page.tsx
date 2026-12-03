@@ -7,16 +7,19 @@ import {
 	SeoGuideRelated,
 	SeoGuideTitle,
 } from "@/components/seo-guide-blocks";
+import { ResponsiveCompareTable } from "@/components/responsive-compare-table";
 import { SeoPageLayout, type TocHeading } from "@/components/seo-page-layout";
 import { EXTENSION_BROWSER_LABEL } from "@/lib/extension-store";
 import { PLATFORM_GLYPHS, PLATFORM_LOGOS } from "@/lib/platforms";
 import { PLANNED_PLATFORMS, SUPPORTED_PLATFORM_LIST, SUPPORTED_PLATFORMS, platformGuidePath } from "@/lib/product-facts";
 import {
 	PRICING_FREE20_SUMMARY,
+	PRICING_FREE_TIER_TABLE,
 	PRICING_FRIENDS_NEED_SUBSCRIPTION_ANSWER,
 	PRICING_IS_ANIDACHI_FREE_ANSWER,
 } from "@/lib/pricing-copy";
 import { getSeoSiteOrigin } from "@/lib/site-url";
+import { WATCH_PARTY_PLATFORM_ROWS } from "@/lib/watch-party-competitors";
 
 /**
  * Platform directory (ANI-40, launch copy ANI-75). Platforms come from lib/product-facts.ts. The homepage owns
@@ -91,6 +94,7 @@ const tocHeadings: TocHeading[] = [
 	{ id: "supported", label: "Supported today", level: 2 },
 	{ id: "coming-soon", label: "Coming soon", level: 2 },
 	{ id: "every-platform", label: "The same on every platform", level: 2 },
+	{ id: "compared", label: "Watch party extensions compared", level: 2 },
 	{ id: "occasions", label: "Pick by occasion", level: 2 },
 	{ id: "faq", label: "FAQ", level: 2 },
 ];
@@ -106,7 +110,7 @@ export default function WatchPartyAppPage() {
 			description={PAGE_DESCRIPTION}
 			url={PAGE_PATH}
 			datePublished="2026-05-08"
-			dateModified="2026-11-30"
+			dateModified="2026-12-03"
 			faq={faq}
 			headings={tocHeadings}
 			articleImage={articleImage}
@@ -201,6 +205,52 @@ export default function WatchPartyAppPage() {
 					},
 				]}
 			/>
+
+			<h2 id="compared" className="mt-10 scroll-mt-24 text-2xl font-bold text-ani-text">
+				Watch party extensions compared
+			</h2>
+			<p className="mb-4 leading-relaxed text-ani-muted">
+				The best-known watch party Chrome extensions, by the services each one
+				names on its own pages. With all of them, every viewer still needs their
+				own access to the service. &quot;Not named&quot; means the tool&apos;s own
+				pages don&apos;t list it.
+			</p>
+			<ResponsiveCompareTable
+				columns={[
+					{ id: "anidachi", label: "AniDachi", highlight: true },
+					{ id: "teleparty", label: "Teleparty" },
+					{ id: "w2g", label: "Watch2Gether" },
+				]}
+				rows={[
+					{
+						feature: "How it runs",
+						values: {
+							anidachi: "Chrome extension, each person's own player",
+							teleparty: "Browser extension; mobile apps",
+							w2g: "Website; extension for some services",
+						},
+					},
+					...WATCH_PARTY_PLATFORM_ROWS,
+					{
+						feature: "Voice and video chat",
+						values: { anidachi: "Included, on the player", teleparty: "Premium only", w2g: "Text chat, webcams" },
+					},
+					{
+						feature: "Price",
+						values: {
+							anidachi: PRICING_FREE_TIER_TABLE,
+							teleparty: "Free tier; Premium $6.59/month or $47.88/year",
+							w2g: "Free, no account needed",
+						},
+					},
+				]}
+			/>
+			<p className="mb-8 mt-4 leading-relaxed text-ani-muted">
+				Want no extension at all, or friends on phones? Kosmi and Rave are
+				compared in{" "}
+				<Link href="/guides/best-teleparty-alternatives-for-anime">best Teleparty alternatives</Link>,
+				with the sources for every row.
+			</p>
 
 			<h2 id="occasions" className="mt-10 scroll-mt-24 text-2xl font-bold text-ani-text">
 				Pick by occasion

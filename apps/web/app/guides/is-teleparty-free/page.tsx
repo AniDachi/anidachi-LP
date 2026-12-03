@@ -188,7 +188,7 @@ export default function IsTelepartyFreePage() {
       description={PAGE_DESCRIPTION}
       url={PAGE_PATH}
       datePublished="2026-10-20"
-      dateModified="2026-11-30"
+      dateModified="2026-12-03"
       faq={faq}
       headings={tocHeadings}
       articleImage={articleImage}
@@ -202,27 +202,27 @@ export default function IsTelepartyFreePage() {
       <SeoGuideAnswer>
         <p>
           <strong>
-            Yes, partly. Teleparty is free for parties on Netflix, YouTube,
-            Disney+, Hulu, HBO Max and Prime Video, with synced playback and
-            text chat. Crunchyroll, Paramount+, ESPN+ and other premium
-            services, plus voice and video chat, need Teleparty Premium:
-            $6.59 a month or $47.88 a year on its website when we checked on
-            30 Nov 2026.
-          </strong>{" "}
-          Does Teleparty cost money for guests? No: they can join a Premium
+            Is Teleparty free? Yes, Teleparty is free for parties on Netflix,
+            YouTube, Disney+, Hulu, HBO Max and Prime Video, with synced
+            playback and text chat. Is Teleparty safe? Yes, Teleparty is safe
+            to install: it is a legitimate extension with about 10 million
+            Chrome users, and it asks for only four basic permissions, with no
+            access to every website you visit.
+          </strong>
+        </p>
+        <p>
+          What isn&apos;t free: Crunchyroll, Paramount+, ESPN+ and other
+          premium services, plus voice and video chat, need Teleparty Premium,
+          $6.59 a month or $47.88 a year on its website when we checked on 30
+          Nov 2026. The 7-day free trial is on the annual plan only. Does
+          Teleparty cost money for guests? No: they can join a Premium
           host&apos;s party for free.
         </p>
         <p>
-          <strong>
-            And yes, it is safe to install. Teleparty is a legitimate extension
-            with about 10 million Chrome users, and its current version asks for
-            only four basic permissions, with no request to read every website
-            you visit.
-          </strong>{" "}
-          It says it doesn&apos;t store your streaming password or sell your
-          personal information, but it does give you a unique ID and collect
-          usage data, your IP address and your location for analytics. The
-          7-day free trial is on the annual plan only.
+          What it collects: Teleparty says it doesn&apos;t store your streaming
+          password or sell your personal information, but it gives you a
+          unique ID and collects usage data, your IP address and your location
+          for analytics.
         </p>
       </SeoGuideAnswer>
 
