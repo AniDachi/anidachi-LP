@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { handleRoomCreateRequestBody, roomCreateAttemptProvider } from "./room-create";
+import { handleRoomCreateRequestBody, isReportableRoomCreateFailure, roomCreateAttemptProvider } from "./room-create";
 import { RoomSourcePersistenceError } from "./room-source";
 import { hostingDeniedResponse } from "./hosting-denial";
 
@@ -224,4 +224,10 @@ test("failed-create analytics names the attempted platform without trusting the 
 	assert.equal(roomCreateAttemptProvider("[]"), null);
 	assert.equal(roomCreateAttemptProvider(""), null);
 	assert.equal(roomCreateAttemptProvider(null), null);
+});
+
+test("the Free20 handshake step is not reported as a failed create", () => {
+	assert.equal(isReportableRoomCreateFailure("FREE20_CONTEXT_REQUIRED"), false);
+	for (const code of ["FREE20_CONTEXT_BUSY", "QUOTA_EXHAUSTED", "ACTIVE_ROOM_CONFLICT", "ROOM_UPDATE_REQUIRED", undefined])
+		assert.equal(isReportableRoomCreateFailure(code), true);
 });

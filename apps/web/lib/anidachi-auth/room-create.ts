@@ -126,6 +126,16 @@ export async function handleRoomCreateRequestBody<T>(params: {
 }
 
 /**
+ * Whether a rejected create counts as `room_create_failed`. FREE20_CONTEXT_REQUIRED
+ * is the first step of the Free20 handshake: the extension enrolls and retries once
+ * (free20-abuse-client.ts), and a failed enrollment never reaches this route again,
+ * so counting it would report every new free host's first room as a failure.
+ */
+export function isReportableRoomCreateFailure(code: string | undefined): boolean {
+	return code !== "FREE20_CONTEXT_REQUIRED";
+}
+
+/**
  * Best-effort platform of a create request, for analytics only. It never
  * decides whether a room is admitted; the parser above does that.
  */

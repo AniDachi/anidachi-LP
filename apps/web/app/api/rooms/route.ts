@@ -18,7 +18,7 @@ import { resolveAccountEntitlements } from "@/lib/anidachi-auth/account-entitlem
 import { clientMediaProtocolVersion } from "@/lib/anidachi-auth/room-media-negotiation";
 import { roomMediaLease } from "@/lib/anidachi-auth/room-capability";
 import { roomCapabilitiesForPlan } from "@/lib/anidachi-auth/plan-entitlements";
-import { handleRoomCreateRequestBody, roomCreateAttemptProvider } from "@/lib/anidachi-auth/room-create";
+import { handleRoomCreateRequestBody, isReportableRoomCreateFailure, roomCreateAttemptProvider } from "@/lib/anidachi-auth/room-create";
 import {
   getHostQuotaView,
   quotaExhaustedResponseBody,
@@ -61,7 +61,7 @@ export async function POST(request: NextRequest) {
 	const rawBody = await request.text().catch(() => null);
 	const attemptProvider = roomCreateAttemptProvider(rawBody);
 	const failed = (body: { code?: string }, status: number) => {
-		emitServerEvent({
+		if (isReportableRoomCreateFailure(body.code)) emitServerEvent({
 			eventType: "room_create_failed",
 			userId: session.userId,
 			properties: {
