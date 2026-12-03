@@ -6,6 +6,7 @@ import {
   SeoGuideSteps,
   SeoGuideTitle,
 } from "@/components/seo-guide-blocks";
+import { DiscordPlatformGuides } from "@/components/discord-platform-guides";
 import { SeoPageLayout, type TocHeading } from "@/components/seo-page-layout";
 import { HowToJsonLd } from "@/components/json-ld";
 import { getGuideLinks } from "@/lib/guide-links";
@@ -318,6 +319,7 @@ export default function CanYouScreenShareCrunchyrollOnDiscordPage() {
                     ...relatedGuideLinks.map((g) => ({ href: g.href, label: g.label }))
         ]}
       />
+      <DiscordPlatformGuides current="/guides/can-you-screen-share-crunchyroll-on-discord" />
     </SeoPageLayout>
     </>
   );

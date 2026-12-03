@@ -546,6 +546,10 @@ export default function WatchCrunchyrollTogetherPage() {
 							href: "/virtual-movie-night",
 							label: "Virtual movie night",
 						},
+						{
+							href: "/watch-party-app",
+							label: "Watch party extension: every supported service",
+						},
 					]}
 				/>
 			</HubLandingLayout>

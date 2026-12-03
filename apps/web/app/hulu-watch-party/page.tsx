@@ -314,6 +314,8 @@ export default function HuluWatchPartyPage() {
           { href: "/hbo-max-watch-party", label: "HBO Max watch party" },
           { href: "/prime-video-watch-party", label: "Prime Video watch party" },
           { href: "/virtual-movie-night", label: "Virtual movie night" },
+          { href: "/guides/best-teleparty-alternatives-for-anime", label: "Best Teleparty alternatives" },
+          { href: "/watch-party-app", label: "Watch party extension: every supported service" },
         ]}
       />
       <p className="mt-6 text-sm leading-relaxed text-ani-muted">

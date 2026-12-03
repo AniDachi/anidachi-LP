@@ -9,6 +9,7 @@ import {
   SeoGuideSteps,
   SeoGuideTitle,
 } from "@/components/seo-guide-blocks";
+import { DiscordPlatformGuides } from "@/components/discord-platform-guides";
 import { SeoPageLayout, type TocHeading } from "@/components/seo-page-layout";
 import { getSeoSiteOrigin } from "@/lib/site-url";
 import type { Watchroom } from "@/lib/watchroom-cta";
@@ -185,6 +186,7 @@ export function DiscordStreamGuide({
           <Link href="/discord-watch-party">Discord watch party</Link>.
         </p>
         <SeoGuideRelated links={related} />
+        <DiscordPlatformGuides current={path} />
       </SeoPageLayout>
     </>
   );

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DiscordPlatformGuides } from "@/components/discord-platform-guides";
 import { SeoPageLayout, type TocHeading } from "@/components/seo-page-layout";
 import { HowToJsonLd } from "@/components/json-ld";
 import { getGuideLinks } from "@/lib/guide-links";
@@ -337,6 +338,7 @@ export default function CrunchyrollWatchPartyWithDiscordPage() {
             </li>
           ))}
         </ul>
+        <DiscordPlatformGuides current="/guides/crunchyroll-watch-party-with-discord" />
       </SeoPageLayout>
     </>
   );
