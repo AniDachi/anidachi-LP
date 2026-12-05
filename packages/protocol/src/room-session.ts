@@ -147,3 +147,11 @@ export const RoomRecoveryBatchSchema = z.array(RoomRecoveryCandidateSchema).max(
 export const RoomRecoveryReceiptSchema = z.strictObject({
   outcome: z.enum(["ended", "changed", "ambiguous"]),
 });
+
+// One newline-delimited result per job, in completion order. Null means the
+// claim failed. An empty array is a successful check with no assignments.
+export const RoomScheduleResultSchema = z.discriminatedUnion("job", [
+  z.strictObject({ job: z.literal("recovery"), batch: RoomRecoveryBatchSchema.nullable() }),
+  z.strictObject({ job: z.literal("refresh"), ok: z.boolean() }),
+]);
+export type RoomScheduleResult = z.infer<typeof RoomScheduleResultSchema>;

@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { drainFree20PurchaseDelivery } from "@/lib/anidachi-auth/free20-purchase-delivery";
+import { refreshScheduledPurchases } from "@/lib/anidachi-auth/room-schedule";
 import { hasValidInternalServiceAuthorization } from "@/lib/internal-service-auth";
 
 export const dynamic = "force-dynamic";
@@ -20,8 +20,7 @@ export async function POST(request: NextRequest) {
 		);
 	try {
 		// Caller payload is irrelevant: only committed SQL work can be drained.
-		const summary = await drainFree20PurchaseDelivery();
-		if (!summary.errors && !summary.pending)
+		if (await refreshScheduledPurchases())
 			return NextResponse.json({ ok: true }, { headers });
 	} catch {
 		console.error("[anidachi/free20-refresh] drain unavailable");

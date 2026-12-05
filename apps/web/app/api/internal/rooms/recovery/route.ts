@@ -1,4 +1,5 @@
-import { RoomRecoveryBatchSchema, RoomRecoveryCandidateSchema, RoomRecoveryReceiptSchema } from "@anidachi/protocol";
+import { claimRecoveryBatch } from "@/lib/anidachi-auth/room-schedule";
+import { RoomRecoveryCandidateSchema, RoomRecoveryReceiptSchema } from "@anidachi/protocol";
 import { db } from "@/lib/anidachi-auth/db";
 import { hasValidInternalServiceAuthorization } from "@/lib/internal-service-auth";
 
@@ -11,12 +12,7 @@ export async function POST(request: Request) {
   }
   const body: unknown = await request.json().catch(() => null);
   try {
-    if (body === "claim") {
-      const { data, error } = await db().rpc("claim_room_recovery_batch_v1")
-        .abortSignal(AbortSignal.timeout(3000));
-      if (error) throw error;
-      return reply(RoomRecoveryBatchSchema.parse(data));
-    }
+    if (body === "claim") return reply(await claimRecoveryBatch());
     const candidate = RoomRecoveryCandidateSchema.safeParse(body);
     if (!candidate.success || candidate.data.role !== "host") return reply({ error: "Invalid recovery request" }, 400);
     const c = candidate.data;

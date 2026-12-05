@@ -26,9 +26,12 @@ export async function finishEmptyRoom(env: Env, candidate: RoomRecoveryCandidate
 // One bounded SQL batch per tick. Probe named Durable Objects directly,
 // without exposing a public Worker endpoint or calling Web per live room.
 export async function recoverRooms(env: Partial<Env>): Promise<void> {
+  return probeRecoveryBatch(env, RoomRecoveryBatchSchema.parse(await requestWeb(env, "claim")));
+}
+
+export async function probeRecoveryBatch(env: Partial<Env>, batch: RoomRecoveryCandidate[]): Promise<void> {
   const rooms = env.ROOMS;
   if (!rooms) throw new Error("Missing room namespace");
-  const batch = RoomRecoveryBatchSchema.parse(await requestWeb(env, "claim"));
   const results = await Promise.allSettled(batch.map(async candidate => {
     const stub = rooms.get(rooms.idFromName(candidate.roomId));
     const response = await stub.fetch("https://room.internal" + RECOVERY_PATH, {

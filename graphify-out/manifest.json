@@ -3618,10 +3618,10 @@
     "semantic_hash": "4b3e69f7c66be6dd5977d22cbf37e980"
   },
   "docs/superpowers/plans/2026-06-07-production-room-p2p-hardening-roadmap.md": {
-    "mtime": 1796457805.6671019,
-    "seen": 1796457910.07808,
+    "mtime": 1796462475.7845404,
+    "seen": 1796462606.3782542,
     "ast_hash": "1a64e025a5001eede8fbb97c9ba09961",
-    "semantic_hash": "a00351aab9aee9c9fd1f3bd82ccbae01"
+    "semantic_hash": "21b15b9a8c400def8eb3a7d9b59622ae"
   },
   "docs/superpowers/plans/2026-06-12-room-flow-p2p-flawless-execution-plan.md": {
     "mtime": 1793705829.6530077,
@@ -5922,9 +5922,9 @@
     "semantic_hash": "bca839d4bb563a2daa13440d53c81a6b"
   },
   "packages/protocol/src/room-session.ts": {
-    "mtime": 1796453480.609138,
-    "seen": 1796453735.971322,
-    "ast_hash": "ce8ed044c49e5ab9c483c0f3855ea2ac",
+    "mtime": 1796462466.5346735,
+    "seen": 1796462606.306418,
+    "ast_hash": "2903b2a7e2e757c74d0d72eda103696c",
     "semantic_hash": ""
   },
   "packages/protocol/test/room-session.test.ts": {
@@ -11310,9 +11310,9 @@
     "semantic_hash": ""
   },
   "apps/api/src/recovery-scheduler.ts": {
-    "mtime": 1796452123.41402,
-    "seen": 1796453735.971313,
-    "ast_hash": "2e0ee7059c6a44c8ede2f651d5890348",
+    "mtime": 1796462466.56198,
+    "seen": 1796462606.306407,
+    "ast_hash": "44394555a39fd4731d20c043e8c6e402",
     "semantic_hash": ""
   },
   "apps/api/src/scheduled-outbox-drain.ts": {
@@ -11328,9 +11328,9 @@
     "semantic_hash": ""
   },
   "apps/web/app/api/internal/rooms/free20-refresh/drain/route.ts": {
-    "mtime": 1793521549.4192138,
-    "seen": 1793522091.866965,
-    "ast_hash": "dbd546df38967c46f8ebe6eb13a5d78a",
+    "mtime": 1796462466.5614953,
+    "seen": 1796462606.3064141,
+    "ast_hash": "85ef22645aa37273df86b26e630a9b6f",
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/free20-purchase-delivery.test.ts": {
@@ -12354,21 +12354,21 @@
     "semantic_hash": "e0be0f220b7f2cfd855f4e90c3194fa2"
   },
   "apps/api/src/room-recovery.ts": {
-    "mtime": 1796453480.6118295,
-    "seen": 1796453735.971314,
-    "ast_hash": "f1a127ba0ab92685ba69576f5ffbebc6",
+    "mtime": 1796462466.5616024,
+    "seen": 1796462606.306411,
+    "ast_hash": "6ade121219b8f416542cb1e8e4e4f73f",
     "semantic_hash": ""
   },
   "apps/api/test/room-recovery.test.ts": {
-    "mtime": 1796453480.6099074,
-    "seen": 1796453735.971315,
-    "ast_hash": "ac16cde5c656ba47f925505c2be08467",
+    "mtime": 1796462523.9884531,
+    "seen": 1796462606.3064132,
+    "ast_hash": "6ed40856c5a537b7daba4650fd39f92e",
     "semantic_hash": ""
   },
   "apps/web/app/api/internal/rooms/recovery/route.ts": {
-    "mtime": 1796453480.6092598,
-    "seen": 1796453735.971317,
-    "ast_hash": "3c1168d2c1bf01be214dd8801b9cb39b",
+    "mtime": 1796462466.5608294,
+    "seen": 1796462606.306415,
+    "ast_hash": "d3bbe9f20f3ebe36ef5088ffad5c1e96",
     "semantic_hash": ""
   },
   "apps/web/supabase/contracts/room_recovery_contract.sql": {
@@ -12381,6 +12381,36 @@
     "mtime": 1796453480.6087554,
     "seen": 1796453735.971322,
     "ast_hash": "cd07b440f6dc488efe29144fec9556a4",
+    "semantic_hash": ""
+  },
+  "apps/api/src/room-schedule.ts": {
+    "mtime": 1796462466.5706816,
+    "seen": 1796462606.306412,
+    "ast_hash": "38d82d66caac73757ea3aa253f73a4ad",
+    "semantic_hash": ""
+  },
+  "apps/web/app/api/internal/rooms/schedule/route.ts": {
+    "mtime": 1796462466.568943,
+    "seen": 1796462606.306416,
+    "ast_hash": "8d8a6df186d5e93b3ea528588750d73c",
+    "semantic_hash": ""
+  },
+  "apps/web/lib/anidachi-auth/room-schedule.ts": {
+    "mtime": 1796462466.5374336,
+    "seen": 1796462606.306417,
+    "ast_hash": "bf116dbc2af5985f6de325d11afd95b8",
+    "semantic_hash": ""
+  },
+  "apps/web/lib/internal-room-schedule.test.ts": {
+    "mtime": 1796462523.9862664,
+    "seen": 1796462606.306417,
+    "ast_hash": "57046ad602469916e956bcb37c39c46a",
+    "semantic_hash": ""
+  },
+  "apps/api/test/runtime/room-schedule-runtime.ts": {
+    "mtime": 1796462627.6163268,
+    "seen": 1796462645.26668,
+    "ast_hash": "0398646ed24d07c978b2425e83da876f",
     "semantic_hash": ""
   }
 }
