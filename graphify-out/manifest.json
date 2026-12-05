@@ -3510,10 +3510,10 @@
     "semantic_hash": "b0979d5c3588dbbfd34ff46d5274f5d2"
   },
   "docs/environment-and-secrets-matrix.md": {
-    "mtime": 1795085057.565834,
-    "seen": 1795085563.3625789,
+    "mtime": 1796457871.1378906,
+    "seen": 1796457910.0780768,
     "ast_hash": "05f5620e79ae61a5a1287c4fbb207054",
-    "semantic_hash": "0f58f992b11e4d1e7196059d2754b5c9"
+    "semantic_hash": "3ca8a6eb30ad27b8025428e3f5510df3"
   },
   "docs/experimental-features.md": {
     "mtime": 1789490459.005333,
@@ -3618,10 +3618,10 @@
     "semantic_hash": "4b3e69f7c66be6dd5977d22cbf37e980"
   },
   "docs/superpowers/plans/2026-06-07-production-room-p2p-hardening-roadmap.md": {
-    "mtime": 1796456361.3113847,
-    "seen": 1796456478.761939,
+    "mtime": 1796457805.6671019,
+    "seen": 1796457910.07808,
     "ast_hash": "1a64e025a5001eede8fbb97c9ba09961",
-    "semantic_hash": "64384ab23e20b3d2d1564170b850b51d"
+    "semantic_hash": "a00351aab9aee9c9fd1f3bd82ccbae01"
   },
   "docs/superpowers/plans/2026-06-12-room-flow-p2p-flawless-execution-plan.md": {
     "mtime": 1793705829.6530077,

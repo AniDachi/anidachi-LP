@@ -142,6 +142,7 @@ Engine is enabled and the GitHub token has the current scopes.
 | Analytics Engine binding | `ROOM_ANALYTICS` | `ROOM_ANALYTICS` | Dataset names differ by environment |
 | Analytics dataset | `anidachi_room_events_staging` | `anidachi_room_events_production` | Appears after binding and first writes |
 | Worker env var | `ANIDACHI_ENV=staging` | `ANIDACHI_ENV=production` | Used in telemetry/debugging |
+| Worker env var | `ANIDACHI_ROOM_RECOVERY_ENABLED="true"` | `ANIDACHI_ROOM_RECOVERY_ENABLED="true"` | Checks live room assignments on the existing two-minute schedule. Deploy the production Worker only after migration `20261205090000` and the compatible Web recovery route are live. Disable this flag independently of usage accounting to stop probes. |
 | Worker env var (both environments deployed) | `ANIDACHI_FREE20_ACCOUNTING_ENABLED="true"` in `[env.staging.vars]` | `"true"` in `[env.production.vars]`; deployed November 7 as `ad430c1c-a43b-47c7-82c2-e8e56bcf22f4` | Exact true enables SQL-marked daily-room accounting and internal refresh/retries. Unmarked rooms are not adopted. Production deployed by manual exact-main-SHA gate after schema/Web readiness, before SQL revision 4 activation; real room acceptance is separate |
 | Worker env var | `ANIDACHI_WEB_INTERNAL_BASE_URL=https://staging.anidachi.app` | `ANIDACHI_WEB_INTERNAL_BASE_URL=https://www.anidachi.app` | Environment-specific target for room callbacks and invitation-outbox recovery; scheduler rejects a mismatched origin |
 | Worker secret | `ANIDACHI_INTERNAL_API_SECRET` | `ANIDACHI_INTERNAL_API_SECRET` | Must match the Web value for the same environment and differ between staging/production |
@@ -150,9 +151,8 @@ The preceding invitation-outbox recovery caller uses the existing internal URL
 and secret. Supabase recovery is active on staging with a separate drain-only
 secret and does not access `ROOMS` or change room lifecycle alarms. The old
 staging invitation cron was disabled after automatic Supabase recovery was
-verified on 2026-09-04. The November1 Free20 purchase-delivery block adds a
-distinct `*/2 * * * *` staging Worker schedule; it only retries the Free20
-outbox when the existing Free20 flag is enabled. Invitations remain on
+verified on 2026-09-04. The `*/2 * * * *` Worker schedule handles Free20
+outbox retries and live room recovery under independent flags. Invitations remain on
 Supabase Cron. The corresponding production schedule and accounting flag were
 deployed through the exact-SHA manual gate on November 7; production activation
 is recorded in the Free20 launch receipt. The invitation rollout and acceptance

@@ -46,6 +46,7 @@ name = "anidachi-api-production"
 workers_dev = true
 
 [env.production.vars]
+ANIDACHI_ROOM_RECOVERY_ENABLED = "true"
 ANIDACHI_ENV = "production"
 ANIDACHI_WEB_INTERNAL_BASE_URL = "https://www.anidachi.app"
 # Deployment is manual and gated on the exact main SHA after schema/Web readiness.
