@@ -1,22 +1,41 @@
-import { Free20ContextError, type Free20AbuseContext } from "./free20-abuse";
+import {
+	ACCOUNT_HOSTING_OWNER_HEADER,
+	type AccountHostingStatus,
+	AccountHostingStatusSchema,
+	type Free20AccountAuthority as Authority,
+	Free20AccountAuthoritySchema,
+	type Free20LiveStatusRequest,
+	Free20LiveStatusSchema,
+} from "@anidachi/protocol";
+import { type NextRequest, NextResponse } from "next/server";
+import { internalServiceAuthorization } from "../internal-service-auth";
+import { db } from "./db";
+import { type Free20AbuseContext, Free20ContextError } from "./free20-abuse";
 import {
 	free20AbuseEnabled,
 	resolveFree20RequestContext,
 	resolveFree20SsrContext,
 } from "./free20-abuse-context";
-import {
-	ACCOUNT_HOSTING_OWNER_HEADER,
-	AccountHostingStatusSchema,
-	Free20LiveStatusSchema,
-	Free20AccountAuthoritySchema,
-	type Free20AccountAuthority as Authority,
-	type AccountHostingStatus,
-	type Free20LiveStatusRequest,
-} from "@anidachi/protocol";
-import { NextResponse, type NextRequest } from "next/server";
-import { internalServiceAuthorization } from "../internal-service-auth";
-import { db } from "./db";
 import { getAccountAccessSession } from "./watch-history-access";
+
+// Only fixed labels and HTTP status codes may reach the diagnostic log.
+class StatusFailure extends Error {
+	constructor(
+		readonly reason:
+			| "authority_read"
+			| "authority_invalid"
+			| "assignment_unsettled"
+			| "worker_http"
+			| "worker_read"
+			| "worker_invalid"
+			| "binding_changed"
+			| "authority_changed"
+			| "expired",
+		readonly workerStatus?: number,
+	) {
+		super(reason);
+	}
+}
 
 function authorityFor(owner: string, raw: unknown): Authority | null {
 	if (
@@ -43,6 +62,7 @@ function authorityFor(owner: string, raw: unknown): Authority | null {
 		throw new Error("Inconsistent account authority");
 	return value;
 }
+
 export { authorityFor as validateFree20StatusAuthority };
 
 export async function readFree20StatusAuthority(
@@ -111,7 +131,7 @@ export async function readLiveFree20Status(
 		},
 	);
 	if (response.status !== 200)
-		throw new Error("Live hosting status unavailable");
+		throw new StatusFailure("worker_http", response.status);
 	return response.json();
 }
 
@@ -136,18 +156,13 @@ function sameAuthority(a: Authority, b: Authority) {
 	);
 }
 
-async function resolveStatus(
-	owner: string,
-	deps: Omit<Dependencies, "getSession">,
-): Promise<AccountHostingStatus | null> {
-	const first = authorityFor(owner, await deps.readAuthority(owner));
-	if (!first) return null;
+function statusContext(first: Authority) {
 	const activeRoom = first.assignment
 		? { roomId: first.assignment.roomId, role: first.assignment.role }
 		: null;
-	const context = {
+	return {
 		accountHostingVersion: 1 as const,
-		ownerUserId: owner,
+		ownerUserId: first.ownerUserId,
 		planCode: first.planCode,
 		serverTime: first.serverTime,
 		validUntil: first.refreshBy,
@@ -157,11 +172,48 @@ async function resolveStatus(
 		},
 		activeRoom,
 	};
+}
+
+function nonHostingFreeStatus(current: Authority) {
+	const used = Math.min(current.budgetSeconds, current.committedSeconds);
+	return AccountHostingStatusSchema.parse({
+		...statusContext(current),
+		access: {
+			kind: "daily_free",
+			budgetSeconds: current.budgetSeconds,
+			usedSeconds: used,
+			remainingSeconds: current.budgetSeconds - used,
+			metering: false,
+		},
+		canCreateRoom: !current.assignment && used < current.budgetSeconds,
+	});
+}
+
+async function resolveStatus(
+	owner: string,
+	deps: Omit<Dependencies, "getSession">,
+): Promise<AccountHostingStatus | null> {
+	const readCurrent = async () => {
+		let raw: unknown;
+		try {
+			raw = await deps.readAuthority(owner);
+		} catch (error) {
+			if (error instanceof Free20ContextError) throw error;
+			throw new StatusFailure("authority_read");
+		}
+		try {
+			return authorityFor(owner, raw);
+		} catch {
+			throw new StatusFailure("authority_invalid");
+		}
+	};
+	const first = await readCurrent();
+	if (!first) return null;
 	if (first.grant)
 		return AccountHostingStatusSchema.parse({
-			...context,
+			...statusContext(first),
 			access: { kind: "confirmed_unlimited", ...first.grant },
-			canCreateRoom: activeRoom === null,
+			canCreateRoom: first.assignment === null,
 		});
 	if (first.assignment?.role === "host") {
 		const assignment = first.assignment;
@@ -169,24 +221,50 @@ async function resolveStatus(
 			assignment.hostingTimeMode !== "daily_free20" ||
 			assignment.status === "ended"
 		)
-			throw new Error("Unsettled or legacy hosting assignment");
-		const live = Free20LiveStatusSchema.parse(
-			await deps.readLive({
+			throw new StatusFailure("assignment_unsettled");
+		const context = statusContext(first);
+		let live;
+		try {
+			const raw = await deps.readLive({
 				ownerUserId: owner,
 				roomId: assignment.roomId,
 				roomGeneration: assignment.roomGeneration,
-			}),
-		);
+			});
+			const parsed = Free20LiveStatusSchema.safeParse(raw);
+			if (!parsed.success) throw new StatusFailure("worker_invalid");
+			live = parsed.data;
+		} catch (error) {
+			if (!(error instanceof StatusFailure))
+				throw new StatusFailure("worker_read");
+			if (error.workerStatus !== 503) throw error;
+			// A closing Worker can stop serving live time just before SQL settles.
+			// Give that transaction one short window, without polling the Worker.
+			await new Promise((resolve) => setTimeout(resolve, 300));
+		}
 		if (
-			live.ownerUserId !== owner ||
-			live.roomId !== assignment.roomId ||
-			live.roomGeneration !== assignment.roomGeneration ||
-			live.utcDay !== context.period.utcDay
+			live &&
+			(live.ownerUserId !== owner ||
+				live.roomId !== assignment.roomId ||
+				live.roomGeneration !== assignment.roomGeneration ||
+				live.utcDay !== context.period.utcDay)
 		)
-			throw new Error("Live status binding changed");
-		const current = authorityFor(owner, await deps.readAuthority(owner));
+			throw new StatusFailure("binding_changed");
+		const current = await readCurrent();
+		// Finalization releases the assignment and commits usage atomically.
+		// Discard all live values and use only the fresh, context-verified idle read.
+		if (
+			current &&
+			!current.assignment &&
+			!current.grant &&
+			current.accountGeneration === first.accountGeneration &&
+			current.accessEpoch === first.accessEpoch &&
+			current.resetAt === first.resetAt &&
+			current.serverTime >= first.serverTime
+		)
+			return nonHostingFreeStatus(current);
 		if (!current || !sameAuthority(first, current))
-			throw new Error("Account context changed during live read");
+			throw new StatusFailure("authority_changed");
+		if (!live) throw new StatusFailure("worker_http", 503);
 		// The live view already includes the account checkpoint plus unsettled room
 		// time. Never add the SQL total again or subtract a newer independent ACK.
 		return AccountHostingStatusSchema.parse({
@@ -197,18 +275,7 @@ async function resolveStatus(
 			canCreateRoom: false,
 		});
 	}
-	const used = Math.min(first.budgetSeconds, first.committedSeconds);
-	return AccountHostingStatusSchema.parse({
-		...context,
-		access: {
-			kind: "daily_free",
-			budgetSeconds: first.budgetSeconds,
-			usedSeconds: used,
-			remainingSeconds: first.budgetSeconds - used,
-			metering: false,
-		},
-		canCreateRoom: activeRoom === null && used < first.budgetSeconds,
-	});
+	return nonHostingFreeStatus(first);
 }
 
 export type AccountHostingRead =
@@ -243,7 +310,7 @@ export async function readAccountHostingStatus(
 		elapsed < 0 ||
 		status.validUntil - status.serverTime <= elapsed
 	)
-		throw new Error("Hosting status expired during read");
+		throw new StatusFailure("expired");
 	return { mode: "free20", status };
 }
 
@@ -296,6 +363,11 @@ export function createAccountHostingStatusHandler(
 					error.code,
 					error.code === "FREE20_CONTEXT_BUSY" ? 409 : 428,
 				);
+			console.warn("[anidachi/hosting-status]", {
+				reason: error instanceof StatusFailure ? error.reason : "unexpected",
+				workerStatus:
+					error instanceof StatusFailure ? error.workerStatus : undefined,
+			});
 			return failure("HOSTING_STATUS_UNAVAILABLE", 503);
 		}
 	};

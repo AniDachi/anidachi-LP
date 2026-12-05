@@ -85,6 +85,66 @@ afterEach(async () => {
 	await reset();
 });
 
+const recoveryGuest = "22222222-2222-4222-8222-222222222222";
+const recoveryOwner = "11111111-1111-4111-8111-111111111111";
+async function probe(stub: DurableObjectStub, roomId: string, session = "v2-session-0", secret = INTERNAL_SECRET, member?: string) {
+  if (roomId === "cold-host" || roomId === "lost-receipt") await runInDurableObject(stub, async instance => {
+    const runtime = instance as unknown as { env: Env };
+    runtime.env = { ...runtime.env, ANIDACHI_ENV: "local", ANIDACHI_WEB_INTERNAL_BASE_URL: "http://127.0.0.1:3003" };
+  });
+  return stub.fetch("https://room.internal/internal/reconcile-participant", {
+    method: "POST", headers: { Authorization: "Bearer " + secret, "Content-Type": "application/json" },
+    body: JSON.stringify({ roomId, role: member ? "member" : "host", userId: member ?? recoveryOwner, participantSessionId: session,
+      claimedAt: "2026-12-01T12:00:00.123456+00:00", probeAt: new Date().toISOString() }),
+  });
+}
+async function ageAbsence(stub: DurableObjectStub) {
+  await runInDurableObject(stub, async (_, state) => {
+    const old = await state.storage.get<{identity: string}>("host_absent_v1");
+    expect(old).toBeDefined();
+    await state.storage.put("host_absent_v1", { ...old, since: Date.now() - 61000 });
+  });
+}
+
+describe("missing host recovery", () => {
+  it("requires internal authorization, exact room and two spaced observations of the same claim", async () => {
+    const roomId = "cold-host";
+    const ns = (env as unknown as Env).ROOMS;
+    const stub = ns.get(ns.idFromName(roomId));
+    const finish = vi.fn(async () => Response.json({ outcome: "ended" }));
+    vi.stubGlobal("fetch", finish);
+    expect((await probe(stub, roomId, "s", "wrong")).status).toBe(401);
+    expect((await probe(stub, "different")).status).toBe(400);
+    expect((await probe(stub, roomId)).status).toBe(204);
+    await probe(stub, roomId);
+    await ageAbsence(stub);
+    await probe(stub, roomId, "replacement");
+    expect(finish).not.toHaveBeenCalled();
+    await ageAbsence(stub);
+    await evictDurableObject(stub);
+    expect((await probe(stub, roomId, "replacement")).status).toBe(204);
+    expect(finish).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps the exact pending SQL receipt across failure and eviction", async () => {
+    const roomId = "lost-receipt";
+    const ns = (env as unknown as Env).ROOMS;
+    const stub = ns.get(ns.idFromName(roomId));
+    const sent: string[] = [];
+    vi.stubGlobal("fetch", async (_url: string, init: RequestInit) => {
+      sent.push(String(init.body));
+      return sent.length === 1 ? new Response(null, {status:503}) : Response.json({outcome:"ended"});
+    });
+    await probe(stub, roomId);
+    await ageAbsence(stub);
+    expect((await probe(stub, roomId)).status).toBe(503);
+    await evictDurableObject(stub);
+    expect((await probe(stub, roomId)).status).toBe(204);
+    expect(sent).toHaveLength(2);
+    expect(sent[1]).toBe(sent[0]);
+  }, 15000);
+});
+
 describe("first host admission", () => {
   const owner = "b0897822-7da2-41ec-9126-8b61272826ed";
   for (const outcome of ["confirmed", "stale", "unavailable"] as const) {
@@ -3310,6 +3370,93 @@ function sleep(ms: number): Promise<void> {
 
 // Negotiated v2 rooms use real signed capabilities and the actual hibernating DO.
 describe("RoomDurableObject media v2", () => {
+  for (const missing of ["host", "member"] as const) {
+    it("repairs a lost " + missing + " socket with stale presence and an open Free interval", async () => {
+      const f = await fixture("free", 3, 1800, true);
+      const host = await f.join(0);
+      await host.waitFor(e => e.type === "ROOM_MEDIA_SNAPSHOT", "host");
+      const guest = await f.join(1, "v2-session-1", false, recoveryGuest);
+      await guest.waitFor(e => e.type === "ROOM_MEDIA_SNAPSHOT" && e.participants.length === 2, "guest");
+      const id = missing === "host" ? hostId : recoveryGuest;
+      const session = missing === "host" ? "v2-session-0" : "v2-session-1";
+      // Model the missed event, leaving durable presence and meter as they were.
+      const before = await runInDurableObject(f.stub, async instance => {
+        const i = instance as unknown as {
+          socketsByParticipant: Map<string, WebSocket>; participantsBySocket: Map<WebSocket, string>;
+          roomMeter: RoomMeterState;
+        };
+        const socket = i.socketsByParticipant.get(id)!;
+        i.participantsBySocket.delete(socket);
+        i.socketsByParticipant.delete(id);
+        expect(i.roomMeter.activeSince).not.toBeNull();
+        socket.close(1000, "test lost close");
+        return i.roomMeter.accumulatedMs;
+      });
+      await (missing === "host" ? host : guest).waitForClose(1000, "dropped");
+      await evictDurableObject(f.stub, { webSockets: "hibernate" });
+      expect((await probe(f.stub, f.roomId, session, INTERNAL_SECRET, missing === "member" ? id : undefined)).status).toBe(204);
+      await runInDurableObject(f.stub, async instance => {
+        const i = free20Room(instance);
+        expect(i.roomMeter.activeSince).toBeNull();
+        expect(i.roomMeter.accumulatedMs).toBe(before);
+        expect(i.currentRoomSnapshot().participants.find(p => p.id === id)?.connected).toBe(false);
+      });
+      if (missing === "member") {
+        const departed = vi.fn(async () => Response.json({ok:true, outcome:"departed"}));
+        stubWebFetch(departed, f.roomId);
+        await makeParticipantDisconnectDue(f.stub, id, session);
+        await runDurableObjectAlarm(f.stub);
+        expect(departed.mock.calls.some(call => String((call as unknown[])[0]).endsWith("/departed"))).toBe(true);
+        host.send({type:"PING",roomId:f.roomId,sentAt:777});
+        await host.waitFor(e => e.type === "PONG", "guest release preserves host");
+      }
+    });
+  }
+  it("protects a quiet hibernating host even from an old session probe", async () => {
+    const f = await fixture("plus", 3);
+    const host = await f.join(0);
+    await host.waitFor(e => e.type === "ROOM_MEDIA_SNAPSHOT", "joined");
+    await evictDurableObject(f.stub, {webSockets:"hibernate"});
+    expect((await probe(f.stub, f.roomId, "stale-session")).status).toBe(204);
+    await runInDurableObject(f.stub, async (_, state) => {
+      expect(await state.storage.get(PARTICIPANT_DISCONNECT_KEY)).toBeUndefined();
+      expect(await state.storage.get("host_absent_v1")).toBeUndefined();
+    });
+    host.send({type:"PING",roomId:f.roomId,sentAt:123});
+    await host.waitFor(e => e.type === "PONG", "still connected");
+  });
+
+  for (const reconnect of [true, false]) {
+    it("repairs a lost host disconnect and honors reconnect=" + reconnect, async () => {
+      const f = await fixture("plus", 3);
+      const host = await f.join(0);
+      await host.waitFor(e => e.type === "ROOM_MEDIA_SNAPSHOT", "joined");
+      host.close();
+      await waitForRoomRuntime(f.stub, v => !!v.pendingDisconnect?.records?.length, "host disconnected");
+      await runInDurableObject(f.stub, async (_, state) => {
+        await state.storage.delete(PARTICIPANT_DISCONNECT_KEY);
+        await state.storage.deleteAlarm();
+      });
+      await evictDurableObject(f.stub);
+      expect((await probe(f.stub, f.roomId)).status).toBe(204);
+      const read = () => runInDurableObject(f.stub, async (_, state) =>
+        state.storage.get<{records: {deadlineAt:number}[]}>(PARTICIPANT_DISCONNECT_KEY));
+      const pending = await read();
+      expect(pending?.records[0]?.deadlineAt).toBeGreaterThan(Date.now());
+      await probe(f.stub, f.roomId);
+      expect(await read()).toEqual(pending);
+      if (reconnect) {
+        const next = await f.join(0, "replacement");
+        await next.waitFor(e => e.type === "ROOM_MEDIA_SNAPSHOT", "rejoined");
+        expect((await read())?.records.length ?? 0).toBe(0);
+      } else {
+        await makeParticipantDisconnectDue(f.stub, hostId, "v2-session-0");
+        await runDurableObjectAlarm(f.stub);
+        await waitForRoomRuntime(f.stub, v => v.tombstone?.reason === "host_disconnected", "closed");
+      }
+    });
+  }
+
 	const hostId = "11111111-1111-4111-8111-111111111111";
 	async function fixture(plan: "free" | "plus" | "pro" = "pro", version: 2 | 3 = 2, dailyLimit: 1200 | 1800 = 1800, free20 = false, dailyMode = free20) {
 		const roomId = `media-v2-${crypto.randomUUID()}`;
@@ -3455,8 +3602,8 @@ describe("RoomDurableObject media v2", () => {
 				});
 			}), dailyMode ? roomId : undefined,
 		);
-		async function join(i: number, sessionId = `v2-session-${i}`, hostingTime = false) {
-			const userId = i === 0 ? hostId : `v2-user-${i}`;
+		async function join(i: number, sessionId = `v2-session-${i}`, hostingTime = false, guestId?: string) {
+			const userId = i === 0 ? hostId : guestId ?? `v2-user-${i}`;
 			const t = await token(userId, sessionId);
 			const response = await stub.fetch(
 				`https://room.test/?roomToken=${encodeURIComponent(t)}`,

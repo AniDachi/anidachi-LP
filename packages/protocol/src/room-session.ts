@@ -131,3 +131,19 @@ export type RoomDetachAcknowledgement = z.infer<
 export type RoomDepartureErrorResponse = z.infer<
   typeof RoomDepartureErrorResponseSchema
 >;
+
+// Internal only. Keep the original SQL timestamp string (including microseconds)
+// as a fence against a fresh claim using the same participant session.
+export const RoomRecoveryCandidateSchema = z.strictObject({
+  role: ActiveRoomRoleSchema,
+  roomId: RoomIdSchema,
+  userId: z.uuid(),
+  participantSessionId: ParticipantSessionIdSchema,
+  claimedAt: z.iso.datetime({ offset: true }),
+  probeAt: z.iso.datetime({ offset: true }),
+});
+export type RoomRecoveryCandidate = z.infer<typeof RoomRecoveryCandidateSchema>;
+export const RoomRecoveryBatchSchema = z.array(RoomRecoveryCandidateSchema).max(20);
+export const RoomRecoveryReceiptSchema = z.strictObject({
+  outcome: z.enum(["ended", "changed", "ambiguous"]),
+});

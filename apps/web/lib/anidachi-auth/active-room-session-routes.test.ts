@@ -410,16 +410,16 @@ test("host departure keeps the legacy Worker lifecycle isolated from guest mutat
   const hostWorkerSuccess = departureDependencies();
   hostWorkerSuccess.dependencies.getActiveAssignment = async () => {
     hostWorkerSuccess.calls.push("read");
-    return { ...MEMBER_ASSIGNMENT, role: "host" };
+    return hostWorkerSuccess.calls.length === 1 ? { ...MEMBER_ASSIGNMENT, role: "host" } : null;
   };
   assert.deepEqual(await depart(hostWorkerSuccess), okResult("room_ended"));
-  assert.deepEqual(hostWorkerSuccess.calls, ["read", "host-worker"]);
+  assert.deepEqual(hostWorkerSuccess.calls, ["read", "host-worker", "read"]);
   assert.deepEqual(hostWorkerSuccess.events, []);
 
   const hostWorkerStale = departureDependencies();
   hostWorkerStale.dependencies.getActiveAssignment = async () => {
     hostWorkerStale.calls.push("read");
-    return { ...MEMBER_ASSIGNMENT, role: "host" };
+    return hostWorkerStale.calls.length === 1 ? { ...MEMBER_ASSIGNMENT, role: "host" } : null;
   };
   hostWorkerStale.dependencies.syncHostDeparture = async () => {
     hostWorkerStale.calls.push("host-worker");
@@ -430,6 +430,7 @@ test("host departure keeps the legacy Worker lifecycle isolated from guest mutat
     "read",
     "host-worker",
     "host-fallback",
+    "read",
   ]);
   assert.deepEqual(hostWorkerStale.events, []);
 });
@@ -672,4 +673,28 @@ test("connect rejects unsupported durable media before active session claim", ()
   const create = readFileSync(new URL("../../app/api/rooms/route.ts", import.meta.url), "utf8");
   assert.match(create, /clientMediaProtocolVersion\(request.headers.get\("x-anidachi-media-protocol"\)\)/);
   assert.match(create, /createRoomWithActiveSession\(\{[\s\S]*mediaProtocolVersion,/);
+});
+
+test("host stale is only terminal after the exact assignment disappears", async () => {
+  for (const state of ["same", "gone", "replacement", "unavailable"] as const) {
+    const f = departureDependencies();
+    const host = { ...MEMBER_ASSIGNMENT, role: "host" as const };
+    let reads = 0;
+    f.dependencies.getActiveAssignment = async () => {
+      if (!reads++ || state === "same") return host;
+      if (state === "unavailable") throw new Error("database offline");
+      return state === "gone" ? null : { ...host, participantSessionId: "new-session" };
+    };
+    f.dependencies.syncHostDeparture = async () => ({ ok: true, outcome: "stale" });
+    f.dependencies.endHostLobby = async () => ({ outcome: "stale" });
+    assert.deepEqual(await depart(f), state === "same" || state === "unavailable"
+      ? unavailableResult() : okResult("stale"));
+    assert.equal(reads, 2);
+  }
+});
+
+test("a Worker end receipt alone cannot release a still-bound account", async () => {
+  const f = departureDependencies();
+  f.dependencies.getActiveAssignment = async () => ({ ...MEMBER_ASSIGNMENT, role: "host" });
+  assert.deepEqual(await depart(f), unavailableResult());
 });

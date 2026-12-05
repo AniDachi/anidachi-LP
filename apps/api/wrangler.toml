@@ -24,13 +24,13 @@ name = "anidachi-api-staging"
 workers_dev = true
 
 [env.staging.vars]
+ANIDACHI_ROOM_RECOVERY_ENABLED = "true"
 ANIDACHI_ENV = "staging"
 ANIDACHI_WEB_INTERNAL_BASE_URL = "https://staging.anidachi.app"
 ANIDACHI_FREE20_ACCOUNTING_ENABLED = "true"
 
 [env.staging.triggers]
-# Invitations stay on Supabase Cron. This distinct schedule only retries Free20
-# delivery, and makes no requests until the existing Free20 flag is enabled.
+# Invitations stay on Supabase Cron. Room recovery and Free20 delivery share this tick.
 crons = ["*/2 * * * *"]
 
 [[env.staging.durable_objects.bindings]]
@@ -46,6 +46,7 @@ name = "anidachi-api-production"
 workers_dev = true
 
 [env.production.vars]
+ANIDACHI_ROOM_RECOVERY_ENABLED = "true"
 ANIDACHI_ENV = "production"
 ANIDACHI_WEB_INTERNAL_BASE_URL = "https://www.anidachi.app"
 # Deployment is manual and gated on the exact main SHA after schema/Web readiness.

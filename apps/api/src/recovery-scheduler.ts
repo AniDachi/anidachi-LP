@@ -1,18 +1,12 @@
 import { parseMaintenanceMode } from "@anidachi/protocol";
+import { recoverRooms } from "./room-recovery";
 import type { Env } from "./index";
 import { scheduled as recoverNotifications } from "./notification-scheduler";
-import {
-	drainScheduledOutbox,
-	type SchedulerEnv,
-} from "./scheduled-outbox-drain";
+import { drainScheduledOutbox } from "./scheduled-outbox-drain";
 
 export const FREE20_RECOVERY_CRON = "*/2 * * * *";
-type RecoveryEnv = SchedulerEnv &
-	Pick<Env, "ANIDACHI_FREE20_ACCOUNTING_ENABLED">;
+type RecoveryEnv = Partial<Env>;
 
-/** Distinct schedules keep staging's Supabase invitation timer the sole owner.
- * This drains committed delivery work; it never polls individual room quotas.
- */
 export const scheduled: ExportedHandlerScheduledHandler<RecoveryEnv> = async (
 	event,
 	env,
@@ -24,6 +18,10 @@ export const scheduled: ExportedHandlerScheduledHandler<RecoveryEnv> = async (
 	}
 	if (event.cron !== FREE20_RECOVERY_CRON) return;
 	if (parseMaintenanceMode(env.ANIDACHI_MAINTENANCE_MODE) === "closed") return;
-	if (env.ANIDACHI_FREE20_ACCOUNTING_ENABLED !== "true") return;
-	await drainScheduledOutbox(env, "free20_refresh");
+	// Independent work. A failed delivery must not suppress recovery (or vice versa).
+	const results = await Promise.allSettled([
+		env.ANIDACHI_FREE20_ACCOUNTING_ENABLED === "true" && drainScheduledOutbox(env, "free20_refresh"),
+		env.ANIDACHI_ROOM_RECOVERY_ENABLED === "true" && recoverRooms(env),
+	]);
+	for (const result of results) if (result.status === "rejected") throw result.reason;
 };

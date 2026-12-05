@@ -1,3 +1,5 @@
+import { ROOM_DISCONNECT_GRACE_MS, RoomRecoveryCandidateSchema, type RoomRecoveryCandidate } from "@anidachi/protocol";
+import { ABSENT_KEY, PENDING_KEY, RECOVERY_PATH, finishEmptyRoom } from "./room-recovery";
 import { type Free20ContextTransferRequest } from "@anidachi/protocol";
 import { FREE20_TRANSFER_KEY, FREE20_TRANSFER_EPOCH_KEY, parseFree20TransferRequest, parseFree20ScopeTransfer, transferFree20Scope, free20TransferReceiptKey, type Free20ScopeTransfer } from "./free20-scope-transfer";
 import { notifyWebFree20Context } from "./internal-web-client";
@@ -147,6 +149,7 @@ import {
 } from "./telemetry";
 
 export interface Env {
+  ANIDACHI_ROOM_RECOVERY_ENABLED?: string;
   ANIDACHI_FREE20_ACCOUNTING_ENABLED?: string;
   ANIDACHI_MAINTENANCE_MODE?: string;
   ROOMS: DurableObjectNamespace;
@@ -745,6 +748,12 @@ export class RoomDurableObject {
 				),
       );
         this.restoreWebSocketsFromAttachments();
+        // An evicted actor may wake without a socket or its close event. Do
+        // this before an alarm or guest frame can charge the missing interval.
+        if (this.roomPolicy && !this.scopeTransfer && !this.terminalIntent &&
+            this.roomMeter.activeSince !== null && !this.shouldMeterRoom()) {
+          this.updateRoomMeter({ ...this.roomMeter, activeSince: null }, Date.now());
+        }
         if (this.scopeTransfer) {
           if (this.scopeTransfer.request.roomId !== this.room.roomId || this.scopeTransfer.request.ownerUserId !== this.roomPolicy?.hostId || this.roomMeter.activeSince !== null)
             throw new Error("Invalid restored transfer fence");
@@ -1744,9 +1753,113 @@ export class RoomDurableObject {
     await this.state.storage.sync();
   }
 
+  private upgradesInFlight = 0;
+
+  // Keep admissions fenced across eviction and a lost SQL receipt. Replaying
+  // the same probe is safe because SQL consumes it under the account lock.
+  private async resolveEmptyRecovery(): Promise<"ended" | "changed" | "ambiguous" | null> {
+    const raw = this.state.storage.kv.get(PENDING_KEY);
+    if (raw === undefined) return null;
+    const candidate = RoomRecoveryCandidateSchema.parse(raw);
+    if (candidate.roomId !== this.room.roomId) throw new Error("Recovery identity mismatch");
+    const outcome = await finishEmptyRoom(this.env, candidate);
+    this.state.storage.kv.delete(PENDING_KEY);
+    return outcome;
+  }
+
+  private async reconcileMissingParticipant(candidate: RoomRecoveryCandidate): Promise<Response> {
+    const ok = () => new Response(null, { status: 204 });
+    const uncertain = () => new Response(null, { status: 503 });
+    const storage = this.state.storage;
+    if (this.upgradesInFlight || this.scopeTransfer || this.roomEndInProgress || this.endedTombstone) return ok();
+    if (await this.resolveEmptyRecovery() === "ended") return ok();
+    const sockets = this.state.getWebSockets();
+    for (const socket of sockets) {
+      const attachment = this.getSocketAttachment(socket);
+      if (!attachment) return uncertain();
+      if (attachment.verified.sub === candidate.userId ||
+          (candidate.role === "host" && attachment.verified.role === "host")) {
+        if (candidate.role === "host" && storage.kv.get(ABSENT_KEY)) storage.kv.delete(ABSENT_KEY);
+        return ok();
+      }
+    }
+    if (this.roomPolicy) {
+      if ((this.roomPolicy.hostId === candidate.userId) !== (candidate.role === "host")) return uncertain();
+      if (this.terminalIntent) {
+        await storage.transaction(t => reconcileStoredRoomAlarm(t));
+        return ok();
+      }
+      const pending = await readStoredParticipantDisconnects(storage);
+      const previous = pending?.records.find(r => r.userId === candidate.userId);
+      const member = this.room.participants.find(p => p.id === candidate.userId);
+      const now = Date.now();
+      // Repair any stale in-memory mapping before evaluating shared usage.
+      const lost = this.socketsByParticipant.get(candidate.userId);
+      if (lost) {
+        if (lost.readyState === WebSocket.OPEN) return uncertain();
+        this.participantsBySocket.delete(lost);
+        this.verifiedBySocket.delete(lost);
+        this.sessionIdBySocket.delete(lost);
+        this.socketsByParticipant.delete(candidate.userId);
+      }
+      if (this.roomMeter.activeSince !== null && !this.shouldMeterRoom()) {
+        this.updateRoomMeter({ ...this.roomMeter, activeSince: null }, now);
+      }
+      // Reuse the normal disconnect alarm, guest release and metered end.
+      // A real JOIN cancels the record. Never extend an existing deadline.
+      if (previous) {
+        await storage.transaction(t => reconcileStoredRoomAlarm(t));
+      } else {
+        await storeParticipantDisconnect(storage, createParticipantDisconnect({
+          userId: candidate.userId, participantSessionId: candidate.participantSessionId,
+          role: candidate.role, disconnectedAt: now,
+        }), MAX_PERSISTED_PARTICIPANT_DISCONNECTS, reconcileStoredRoomAlarm);
+      }
+      if (member && member.connected !== false) {
+        this.room.disconnect(candidate.userId);
+        this.persistRoomState();
+        this.broadcast(this.currentRoomSnapshot());
+        await this.publishHostingTime();
+      }
+      return ok();
+    }
+    if (candidate.role !== "host") return uncertain();
+
+    // Legacy ticket-only rooms may never have initialized a Worker at all.
+    // Raw metadata (even if corrupt), a participant or metering evidence
+    // rules out the zero-usage fallback.
+    if (sockets.length || this.room.participants.length || this.free20Accounting ||
+        this.terminalIntent?.usage || storage.sql.exec("SELECT 1 FROM room_meta LIMIT 1").toArray().length) {
+      return uncertain();
+    }
+    const identity = JSON.stringify([candidate.userId, candidate.participantSessionId, candidate.claimedAt]);
+    const previous = storage.kv.get<{ identity: string; since: number }>(ABSENT_KEY);
+    if (!previous || previous.identity !== identity) {
+      storage.kv.put(ABSENT_KEY, { identity, since: Date.now() });
+      return ok();
+    }
+    if (!(Date.now() - previous.since >= ROOM_DISCONNECT_GRACE_MS)) return ok();
+    storage.kv.put(PENDING_KEY, candidate);
+    await storage.sync();
+    return await this.resolveEmptyRecovery() === "ambiguous" ? uncertain() : ok();
+  }
+
+  private recoveryInProgress = false;
+
   async fetch(request: Request): Promise<Response> {
     const url = new URL(request.url);
-    const admissionTransferEpoch = this.scopeTransferEpoch;
+    if (request.method === "POST" && url.pathname === RECOVERY_PATH) {
+      if (!hasValidInternalAuthorization(request.headers.get("authorization"), this.env.ANIDACHI_INTERNAL_API_SECRET))
+        return new Response(null, { status: 401 });
+      const command = RoomRecoveryCandidateSchema.safeParse(await request.json().catch(() => null));
+      if (!command.success || command.data.roomId !== this.room.roomId) return new Response(null, { status: 400 });
+      return this.runRoomEndExclusively(async () => {
+        this.recoveryInProgress = true;
+        try { return await this.reconcileMissingParticipant(command.data); }
+        catch { return new Response(null, { status: 503 }); }
+        finally { this.recoveryInProgress = false; }
+      });
+    }
     if (request.method === "POST" && url.pathname === "/internal/free20-context") {
       const headers = { "Cache-Control": "private, no-store" };
       if (!hasValidInternalAuthorization(request.headers.get("authorization"), this.env.ANIDACHI_INTERNAL_API_SECRET))
@@ -1868,6 +1981,17 @@ export class RoomDurableObject {
     if (this.roomEndInProgress || this.terminalIntent) {
       return Response.json({ error: "ROOM_ENDING" }, { status: 409 });
     }
+    // Reserve the entire upgrade, including admission I/O, against a probe.
+    // A queued probe checks this counter after entering the lifecycle queue.
+    this.upgradesInFlight++;
+    try {
+      return await this.upgrade(request, url, this.scopeTransferEpoch);
+    } finally {
+      this.upgradesInFlight--;
+    }
+  }
+
+  private async upgrade(request: Request, url: URL, admissionTransferEpoch: number): Promise<Response> {
     const upgradeHeader = request.headers.get("Upgrade");
     if (upgradeHeader !== "websocket") {
       return new Response("Expected WebSocket", { status: 426 });
@@ -1887,6 +2011,13 @@ export class RoomDurableObject {
     if (!verified) {
       this.track("ws_token_reject");
       return new Response("Invalid room token", { status: 401 });
+    }
+    if (this.recoveryInProgress || this.state.storage.kv.get(PENDING_KEY) !== undefined) {
+      try {
+        await this.runRoomEndExclusively(() => this.resolveEmptyRecovery());
+      } catch {
+        return Response.json({ error: "ROOM_AUTHORITY_UNAVAILABLE" }, { status: 503 });
+      }
     }
     if (verified.role === "host" && this.scopeTransfer)
       return Response.json({ code: "ROOM_AUTHORITY_UNAVAILABLE" }, { status: 503 });

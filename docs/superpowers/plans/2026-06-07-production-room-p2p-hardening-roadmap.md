@@ -1,5 +1,57 @@
 # Production Room, Realtime, and P2P Hardening Roadmap
 
+## 2026-12-05 — Account status during room closure
+
+The Web hosting status reader handles a room closing between its two account
+reads. When the Worker returns HTTP 503, Web waits 300 ms and reads the account
+once more. A successful live read already has this second check. Both paths
+can return the newly settled Free balance only after the verified account has
+no assignment and the account generation, access epoch and UTC period still
+match. The original request lifetime still applies. A replacement room or
+unconfirmed balance remains unavailable. The handler logs fixed failure labels
+and optional Worker HTTP status without account IDs, room IDs or raw errors.
+No extension, admission, charging or Worker contract changes are required.
+
+Older lobbies created before the November host confirmation change can have
+a connection timestamp equal to creation. Inspect historical cases individually
+before using the exact-session lobby finalizer. The automatic expiry rule still
+requires an unconfirmed lobby.
+
+## 2026-12-05 — Host closure recovery on staging
+
+The server now checks the exact host assignment before acknowledging departure.
+An unchanged binding returns a retryable error that extension 0.1.7 understands.
+Explicit room end retries a lost receipt once and verifies the database result.
+Guest exit still releases only that guest. Unjoined lobbies retain their own expiry.
+
+The staging Worker uses its two-minute schedule to check up to 20 live participant
+assignments in least-recently-checked order. A quiet or hibernating host socket
+protects the room. A missing guest goes through exact guest release.
+When a runtime with a media policy has lost its host and its
+disconnect record, the Worker restores the normal 60-second reconnect window.
+A successful JOIN cancels the deadline. The normal terminal path settles usage.
+Recovery preserves recorded usage and drops an unmeasured open interval when
+the disconnect timestamp is missing. This can undercount the last interval.
+
+For legacy reservations with no runtime evidence, two observations at least
+60 seconds apart must agree. SQL locks and rechecks the account, room, exact
+session, claim time and probe before finalizing with zero additional usage.
+Guest, usage or outstanding settlement evidence blocks this fallback. Investigate
+repeated probe errors instead of forcing closure. Network failure alone cannot
+authorize closure. A pending receipt survives eviction and gates new admissions.
+
+Both Worker configurations set `ANIDACHI_ROOM_RECOVERY_ENABLED` to true.
+For production, verify migration `20261205090000` and the compatible Web
+recovery route before dispatching the Worker deployment for the exact main
+commit. Verify the deployed flag and scheduled calls. To roll back, disable the schedule feature first,
+keep the compatible Web receipt route available for pending acknowledgements
+and retain the additive SQL objects. No Store update is required. Production
+activation takes effect with the gated Worker deployment.
+
+Verification covers the SQL rollback contract, Worker eviction, reconnect,
+missing disconnect alarms, lost receipts, exact departure and the room harness.
+Record live checks separately in the staging PR.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` for implementation tasks and update this file after every completed step. Use `superpowers:systematic-debugging` for regressions. Use the Cloudflare Durable Objects docs before changing hibernation behavior.
 
 **Goal:** Make AniDachi rooms, realtime sync, ultra-light P2P camera/audio, source switching, and durable watch progress reliable enough for normal development and staged releases.
