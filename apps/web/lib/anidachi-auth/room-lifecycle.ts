@@ -40,7 +40,7 @@ export interface RoomEndSyncResult {
 export class RoomLifecycleSyncError extends Error {
   readonly status = 502;
 	constructor(
-		message = "Room Worker synchronization failed; the room was not finalized",
+		message = "Could not confirm room closure. Please retry.",
 	) {
     super(message);
     this.name = "RoomLifecycleSyncError";
@@ -60,7 +60,13 @@ export async function completeHostRoomEnd(params: {
   try {
     synced = await params.dependencies.syncWorker();
   } catch {
-    throw new RoomLifecycleSyncError();
+    // A lost response is indistinguishable from an undelivered end. The
+    // same immutable room and end command are idempotent at the Worker.
+    try {
+      synced = await params.dependencies.syncWorker();
+    } catch {
+      throw new RoomLifecycleSyncError();
+    }
   }
   if (!params.alreadyEnded && synced.webFinalized !== true) {
     await params.dependencies.finalize(synced.usage);

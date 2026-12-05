@@ -252,7 +252,7 @@ function boundedInternalWebCallbackTimeout(timeoutMs: number): number {
     : INTERNAL_WEB_CALLBACK_TIMEOUT_MS;
 }
 
-async function fetchAndReadJsonWithBoundedTimeout(
+export async function fetchAndReadJsonWithBoundedTimeout(
   fetchImplementation: typeof fetch,
   input: URL,
   init: RequestInit,

@@ -1,5 +1,39 @@
 # Production Room, Realtime, and P2P Hardening Roadmap
 
+## 2026-12-05 — Host closure recovery on staging
+
+The server now checks the exact host assignment before acknowledging departure.
+An unchanged binding returns a retryable error that extension 0.1.7 understands.
+Explicit room end retries a lost receipt once and verifies the database result.
+Guest exit still releases only that guest. Unjoined lobbies retain their own expiry.
+
+The staging Worker uses its two-minute schedule to check up to 20 live participant
+assignments in least-recently-checked order. A quiet or hibernating host socket
+protects the room. A missing guest goes through exact guest release.
+When a runtime with a media policy has lost its host and its
+disconnect record, the Worker restores the normal 60-second reconnect window.
+A successful JOIN cancels the deadline. The normal terminal path settles usage.
+Recovery preserves recorded usage and drops an unmeasured open interval when
+the disconnect timestamp is missing. This can undercount the last interval.
+
+For legacy reservations with no runtime evidence, two observations at least
+60 seconds apart must agree. SQL locks and rechecks the account, room, exact
+session, claim time and probe before finalizing with zero additional usage.
+Guest, usage or outstanding settlement evidence blocks this fallback. Investigate
+repeated probe errors instead of forcing closure. Network failure alone cannot
+authorize closure. A pending receipt survives eviction and gates new admissions.
+
+Apply the additive migration before relying on the Web recovery route. Enable
+`ANIDACHI_ROOM_RECOVERY_ENABLED` only on the intended Worker. It is enabled
+in staging configuration only. To roll back, disable the schedule feature first,
+keep the compatible Web receipt route available for pending acknowledgements
+and retain the additive SQL objects. No Store update is required. Production
+activation needs a separate release decision.
+
+Verification covers the SQL rollback contract, Worker eviction, reconnect,
+missing disconnect alarms, lost receipts, exact departure and the room harness.
+Record live checks separately in the staging PR.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:executing-plans` for implementation tasks and update this file after every completed step. Use `superpowers:systematic-debugging` for regressions. Use the Cloudflare Durable Objects docs before changing hibernation behavior.
 
 **Goal:** Make AniDachi rooms, realtime sync, ultra-light P2P camera/audio, source switching, and durable watch progress reliable enough for normal development and staged releases.
