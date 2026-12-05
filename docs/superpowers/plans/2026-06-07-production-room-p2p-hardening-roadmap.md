@@ -1,5 +1,22 @@
 # Production Room, Realtime, and P2P Hardening Roadmap
 
+## 2026-12-05 — Account status during room closure
+
+The Web hosting status reader handles a room closing between its two account
+reads. When the Worker returns HTTP 503, Web waits 300 ms and reads the account
+once more. A successful live read already has this second check. Both paths
+can return the newly settled Free balance only after the verified account has
+no assignment and the account generation, access epoch and UTC period still
+match. The original request lifetime still applies. A replacement room or
+unconfirmed balance remains unavailable. The handler logs fixed failure labels
+and optional Worker HTTP status without account IDs, room IDs or raw errors.
+No extension, admission, charging or Worker contract changes are required.
+
+Older lobbies created before the November host confirmation change can have
+a connection timestamp equal to creation. Inspect historical cases individually
+before using the exact-session lobby finalizer. The automatic expiry rule still
+requires an unconfirmed lobby.
+
 ## 2026-12-05 — Host closure recovery on staging
 
 The server now checks the exact host assignment before acknowledging departure.
