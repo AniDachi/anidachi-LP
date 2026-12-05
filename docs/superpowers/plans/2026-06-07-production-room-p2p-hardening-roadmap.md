@@ -1,5 +1,22 @@
 # Production Room, Realtime, and P2P Hardening Roadmap
 
+## 2026-12-05 — Combined two-minute room checks for staging
+
+With both Worker flags enabled, each two-minute tick sends one authenticated
+POST to `/api/internal/rooms/schedule`. Web runs the existing recovery claim
+and purchase refresh drain concurrently and streams one private JSON line per
+job as it finishes. The Worker starts probing as soon as the validated batch
+arrives. A failed job or incomplete response fails the tick while already
+started probes finish. Check both Worker schedule outcomes and Web job errors
+because the stream can start with HTTP 200 before a job fails. Subsequent ticks
+use the same durable queues, limits and session checks. Follow-up finalization
+requests, notifications and immediate purchase delivery keep their own paths.
+
+A single enabled job uses its original route. During a mixed rollout only a
+404 on the new route falls back to both original calls. Roll back the Worker
+first, then Web if needed. No migration, new secrets or extension update.
+Verify consecutive scheduled calls and both job outcomes on staging before release.
+
 ## 2026-12-05 — Account status during room closure
 
 The Web hosting status reader handles a room closing between its two account
