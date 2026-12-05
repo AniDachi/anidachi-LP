@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
-import test from "node:test";
-import { NextRequest } from "next/server";
+import test, { type TestContext } from "node:test";
 import { ACCOUNT_HOSTING_OWNER_HEADER } from "@anidachi/protocol";
+import { NextRequest } from "next/server";
 import {
 	createAccountHostingStatusHandler,
 	readLiveFree20Status,
@@ -217,9 +217,113 @@ test("lost Worker results and mismatched snapshots cannot fall back to committed
 			503,
 		);
 });
+test("closure during a successful live read uses only the settled balance", async () => {
+	for (const committedSeconds of [610, 1200]) {
+		let reads = 0;
+		const f = fixture(null, {
+			readAuthority: async () =>
+				++reads === 1
+					? { ...authority(), assignment: assigned() }
+					: { ...authority(), committedSeconds, serverTime: iso(at + 190_000) },
+		});
+		const response = await f.request();
+		assert.equal(response.status, 200);
+		const body = await response.json();
+		assert.equal(body.activeRoom, null);
+		assert.equal(body.serverTime, at + 190_000);
+		assert.equal(body.access.usedSeconds, committedSeconds);
+		assert.equal(body.access.metering, false);
+		assert.equal(body.canCreateRoom, committedSeconds < 1200);
+		assert.equal(reads, 2);
+		assert.equal(f.calls.worker, 1);
+	}
+});
+
+function configureWorker(t: TestContext) {
+	const previousBase = process.env.ANIDACHI_API_INTERNAL_BASE_URL;
+	const previousSecret = process.env.ANIDACHI_INTERNAL_API_SECRET;
+	t.after(() => {
+		for (const [key, value] of [
+			["ANIDACHI_API_INTERNAL_BASE_URL", previousBase],
+			["ANIDACHI_INTERNAL_API_SECRET", previousSecret],
+		] as const) {
+			if (value === undefined) delete process.env[key];
+			else process.env[key] = value;
+		}
+	});
+	process.env.ANIDACHI_API_INTERNAL_BASE_URL = "https://worker.example.test";
+	process.env.ANIDACHI_INTERNAL_API_SECRET = "synthetic-test-secret";
+}
+
+test("only a Worker 503 rechecks SQL once and only settled, verified idle accounts recover", async (t) => {
+	configureWorker(t);
+	let status = 503;
+	const transport = t.mock.method(
+		globalThis,
+		"fetch",
+		async () => new Response("private upstream detail", { status }),
+	);
+	const log = t.mock.method(console, "warn", () => {});
+	const active = { ...authority(), assignment: assigned() };
+	const { Free20ContextError } = await import("./free20-abuse");
+	for (const [http, after, expected] of [
+		[503, { ...authority(), committedSeconds: 765 }, 200],
+		[503, active, 503],
+		[
+			503,
+			{ ...active, assignment: { ...assigned(), roomId: "replacement" } },
+			503,
+		],
+		[503, new Free20ContextError(), 428],
+		[503, new Free20ContextError("FREE20_CONTEXT_BUSY"), 409],
+		[503, new Error("private database detail"), 503],
+		[401, authority(), 503],
+		[500, authority(), 503],
+	] as const) {
+		status = http;
+		let reads = 0;
+		const before = transport.mock.callCount();
+		const f = fixture(null, {
+			readLive: readLiveFree20Status,
+			readAuthority: async () => {
+				if (++reads === 1) return active;
+				if (after instanceof Error) throw after;
+				return after;
+			},
+		});
+		const response = await f.request();
+		assert.equal(response.status, expected);
+		assert.equal(reads, http === 503 ? 2 : 1);
+		assert.equal(transport.mock.callCount(), before + 1);
+		const body = await response.json();
+		if (expected === 200) {
+			assert.equal(body.access.usedSeconds, 765);
+			assert.equal(body.canCreateRoom, true);
+		} else assert.equal("access" in body, false);
+	}
+	const diagnostics = JSON.stringify(
+		log.mock.calls.map((call) => call.arguments),
+	);
+	assert.match(diagnostics, /worker_http/);
+	assert.match(diagnostics, /authority_read/);
+	assert.match(diagnostics, /authority_changed/);
+	assert.doesNotMatch(
+		diagnostics,
+		/private|synthetic-test-secret|status-room|f6250000/,
+	);
+});
+
 test("account, grant and assignment changes during a live read invalidate the response", async () => {
 	for (const changed of [
-		{ assignment: null },
+		{ assignment: null, accountGeneration: 2 },
+		{ assignment: null, accessEpoch: 2 },
+		{ assignment: null, serverTime: iso(at - 1) },
+		{ assignment: null, ownerUserId: "f6250000-0000-4000-8000-000000000002" },
+		{
+			assignment: null,
+			planCode: "plus",
+			grant: { source: "manual", validUntil: null },
+		},
 		{ assignment: { ...assigned(), sessionId: "tab-b" } },
 		{ accessEpoch: 2 },
 		{ accountGeneration: 2 },
@@ -239,6 +343,20 @@ test("account, grant and assignment changes during a live read invalidate the re
 		assert.equal((await f.request()).status, 503);
 	}
 });
+test("a settled read still expires within the original request lifetime", async () => {
+	let elapsed = 0;
+	let reads = 0;
+	const f = fixture(null, {
+		clock: () => elapsed,
+		readAuthority: async () => {
+			if (++reads === 1) return { ...authority(), assignment: assigned() };
+			elapsed = 1500;
+			return { ...authority(), refreshBy: iso(at + 1000) };
+		},
+	});
+	assert.equal((await f.request()).status, 503);
+	assert.equal(reads, 2);
+});
 test("authority expiring while the response is assembled cannot be published", async () => {
 	let elapsed = 0;
 	const f = fixture(null, {
@@ -252,19 +370,7 @@ test("authority expiring while the response is assembled cannot be published", a
 });
 
 test("the Worker transport authenticates, never caches or follows redirects, and bounds lost reads", async (t) => {
-	const previousBase = process.env.ANIDACHI_API_INTERNAL_BASE_URL;
-	const previousSecret = process.env.ANIDACHI_INTERNAL_API_SECRET;
-	t.after(() => {
-		for (const [key, value] of [
-			["ANIDACHI_API_INTERNAL_BASE_URL", previousBase],
-			["ANIDACHI_INTERNAL_API_SECRET", previousSecret],
-		]) {
-			if (value === undefined) delete process.env[key!];
-			else process.env[key!] = value;
-		}
-	});
-	process.env.ANIDACHI_API_INTERNAL_BASE_URL = "https://worker.example.test";
-	process.env.ANIDACHI_INTERNAL_API_SECRET = "synthetic-test-secret";
+	configureWorker(t);
 	const input = {
 		ownerUserId: owner,
 		roomId: "status-room",
@@ -354,10 +460,19 @@ test("shared reader gates authority work and includes elapsed identity work", as
 	);
 });
 
-test("context errors remain 428/neutral 409 rather than invented zero or allowance",async()=>{
- const {Free20ContextError}=await import("./free20-abuse");
- for(const code of ["FREE20_CONTEXT_REQUIRED","FREE20_CONTEXT_BUSY"] as const){
- const f=fixture(undefined,{readAuthority:async()=>{throw new Free20ContextError(code);}});
- const response=await f.request();assert.equal(response.status,code==="FREE20_CONTEXT_BUSY"?409:428);assert.deepEqual(await response.json(),{code});
- }
+test("context errors remain 428/neutral 409 rather than invented zero or allowance", async () => {
+	const { Free20ContextError } = await import("./free20-abuse");
+	for (const code of [
+		"FREE20_CONTEXT_REQUIRED",
+		"FREE20_CONTEXT_BUSY",
+	] as const) {
+		const f = fixture(undefined, {
+			readAuthority: async () => {
+				throw new Free20ContextError(code);
+			},
+		});
+		const response = await f.request();
+		assert.equal(response.status, code === "FREE20_CONTEXT_BUSY" ? 409 : 428);
+		assert.deepEqual(await response.json(), { code });
+	}
 });

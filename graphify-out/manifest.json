@@ -3618,10 +3618,10 @@
     "semantic_hash": "4b3e69f7c66be6dd5977d22cbf37e980"
   },
   "docs/superpowers/plans/2026-06-07-production-room-p2p-hardening-roadmap.md": {
-    "mtime": 1796453480.6125417,
-    "seen": 1796453736.028297,
+    "mtime": 1796456361.3113847,
+    "seen": 1796456478.761939,
     "ast_hash": "1a64e025a5001eede8fbb97c9ba09961",
-    "semantic_hash": "ddb3848580dc863952bcb53e40024037"
+    "semantic_hash": "64384ab23e20b3d2d1564170b850b51d"
   },
   "docs/superpowers/plans/2026-06-12-room-flow-p2p-flawless-execution-plan.md": {
     "mtime": 1793705829.6530077,
@@ -11160,15 +11160,15 @@
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/account-hosting-status.test.ts": {
-    "mtime": 1793701498.9984095,
-    "seen": 1793706992.320949,
-    "ast_hash": "0d4977b4ff732ee402e96fe9b855aa9d",
+    "mtime": 1796456452.0877588,
+    "seen": 1796456478.679772,
+    "ast_hash": "3fd27641b8102cf0450fbcb04b7ecda0",
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/account-hosting-status.ts": {
-    "mtime": 1793701699.0821724,
-    "seen": 1793706992.320949,
-    "ast_hash": "32bd2dffe8c63bb4d14f4d4849c0526c",
+    "mtime": 1796456452.0906038,
+    "seen": 1796456478.679776,
+    "ast_hash": "47d78e739df8b2e960252c14dbad6a64",
     "semantic_hash": ""
   },
   "apps/web/supabase/migrations/20261031100000_free20_account_status.sql": {
