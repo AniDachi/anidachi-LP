@@ -40,12 +40,13 @@ Guest, usage or outstanding settlement evidence blocks this fallback. Investigat
 repeated probe errors instead of forcing closure. Network failure alone cannot
 authorize closure. A pending receipt survives eviction and gates new admissions.
 
-Apply the additive migration before relying on the Web recovery route. Enable
-`ANIDACHI_ROOM_RECOVERY_ENABLED` only on the intended Worker. It is enabled
-in staging configuration only. To roll back, disable the schedule feature first,
+Both Worker configurations set `ANIDACHI_ROOM_RECOVERY_ENABLED` to true.
+For production, verify migration `20261205090000` and the compatible Web
+recovery route before dispatching the Worker deployment for the exact main
+commit. Verify the deployed flag and scheduled calls. To roll back, disable the schedule feature first,
 keep the compatible Web receipt route available for pending acknowledgements
 and retain the additive SQL objects. No Store update is required. Production
-activation needs a separate release decision.
+activation takes effect with the gated Worker deployment.
 
 Verification covers the SQL rollback contract, Worker eviction, reconnect,
 missing disconnect alarms, lost receipts, exact departure and the room harness.
