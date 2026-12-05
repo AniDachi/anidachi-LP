@@ -120,28 +120,30 @@ async function departResolvedAssignment(params: {
   };
 
   if (params.assignment.role === "host") {
+    let outcome: "room_ended" | "stale";
     try {
       const worker = await params.dependencies.syncHostDeparture(
-        InternalRoomDepartureCommandSchema.parse({
-          ...exact,
-          requestedAt: params.requestedAt,
-        }),
+        InternalRoomDepartureCommandSchema.parse({ ...exact, requestedAt: params.requestedAt }),
       );
-      if (worker.outcome === "room_ended") {
-        return { status: 200, body: worker };
-      }
-      if (worker.outcome !== "stale") return unavailable();
+      if (worker.outcome === "room_ended") outcome = "room_ended";
+      else if (worker.outcome === "stale") {
+        outcome = (await params.dependencies.endHostLobby({
+          ...exact, endedAt: new Date(params.requestedAt).toISOString(),
+        })).outcome;
+      } else return unavailable();
     } catch {
       return unavailable();
     }
 
-    const ended = await params.dependencies
-      .endHostLobby({
-        ...exact,
-        endedAt: new Date(params.requestedAt).toISOString(),
-      })
-      .catch(() => null);
-    return ended ? ok(ended.outcome) : unavailable();
+    // 0.1.7 stops retrying on either acknowledgement. A Worker miss and a
+    // non-lobby assignment can both be stale while SQL still blocks this host.
+    const current = await params.dependencies.getActiveAssignment(exact.userId)
+      .catch(() => undefined);
+    if (current === undefined || (current && sameAssignment(current, params.assignment))) {
+      return unavailable();
+    }
+    if (current) return params.mode === "confirmed_recovery" ? activeRoomChanged() : ok("stale");
+    return ok(outcome);
   }
 
   const released = await params.dependencies.releaseGuest(exact).catch(() => null);

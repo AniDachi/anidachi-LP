@@ -137,7 +137,19 @@ test("does not finalize when Worker synchronization fails", async () => {
       error instanceof Error && error.name === "RoomLifecycleSyncError" &&
       (error as Error & { status?: number }).status === 502,
   );
-  assert.deepEqual(calls, ["sync"]);
+  assert.deepEqual(calls, ["sync", "sync"]);
+});
+
+test("retries a lost explicit end receipt without billing twice", async () => {
+  let attempts = 0;
+  await completeHostRoomEnd({ alreadyEnded: false, dependencies: {
+    syncWorker: async () => {
+      if (++attempts === 1) throw new Error("lost receipt");
+      return { webFinalized: true };
+    },
+    finalize: async () => { assert.fail("already settled"); },
+  } });
+  assert.equal(attempts, 2);
 });
 
 test("sends the internal secret and end command to the configured Worker", async () => {

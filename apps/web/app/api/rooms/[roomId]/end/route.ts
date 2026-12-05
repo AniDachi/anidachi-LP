@@ -63,9 +63,12 @@ export async function POST(
         syncWorker: () => syncRoomEndToWorker(roomId, {
           endedAt: Date.parse(endedAt),
           reason: "host_ended",
-        }),
+        }, { signal: AbortSignal.timeout(10000) }),
       },
     });
+    const confirmed = await getRoomById(roomId);
+    if (confirmed?.status !== "ended" || !confirmed.ended_at) throw new RoomLifecycleSyncError();
+    finalization.finalizedAt = confirmed.ended_at;
   } catch (error) {
     if (error instanceof RoomLifecycleSyncError) {
       return NextResponse.json(

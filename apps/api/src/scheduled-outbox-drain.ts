@@ -10,7 +10,7 @@ export type SchedulerEnv = Pick<
 const DRAIN_TIMEOUT_MS = 40_000;
 const MAX_ACKNOWLEDGEMENT_BYTES = 1024;
 
-function canonicalWebOrigin(env: SchedulerEnv): string {
+export function canonicalWebOrigin(env: SchedulerEnv): string {
 	const base = env.ANIDACHI_WEB_INTERNAL_BASE_URL;
 	if (!base || !env.ANIDACHI_INTERNAL_API_SECRET)
 		throw new Error("invalid_config");
