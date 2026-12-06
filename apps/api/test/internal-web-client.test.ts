@@ -225,6 +225,26 @@ describe("internal Web room source client", () => {
     expect(fetchImplementation).not.toHaveBeenCalled();
   });
 
+  it("retires only a verified closed-room receipt for this room and delivery", async () => {
+    const receipt = {
+      ok: true, outcome: "room_ended", roomId: "room-1", sourceGeneration: 2,
+      endedAt: "2026-12-06T05:29:09.326731+00:00",
+    };
+    const send = (body: unknown, status = 200) => internalWebClient.notifyWebRoomSource(
+      env, "room-1", sourceCallback, async () => Response.json(body, { status }),
+    );
+    await expect(send(receipt)).resolves.toBeUndefined();
+    for (const invalid of [
+      { roomId: "another-room" }, { sourceGeneration: 3 }, { endedAt: null }, { extra: true },
+    ]) {
+      await expect(send({ ...receipt, ...invalid })).rejects.toThrow("invalid acknowledgement");
+    }
+    for (const status of [202, 409, 503]) {
+      await expect(send(receipt, status)).rejects.toThrow();
+    }
+    await expect(send({ code: "ROOM_ENDED" }, 409)).rejects.toThrow();
+  });
+
   it("accepts only an exact shared acknowledgement for the attempted generation", async () => {
     for (const acknowledgement of [
       null,

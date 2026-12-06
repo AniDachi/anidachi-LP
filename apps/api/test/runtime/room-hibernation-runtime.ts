@@ -1057,7 +1057,7 @@ describe("RoomDurableObject WebSocket hibernation", () => {
 		host.close();
 	});
 
-	it("bounds terminal source retries over an hour and preserves pending work across restart", async () => {
+	it.each(["persisted", "room_ended"] as const)("bounds terminal retries across restart until a verified %s receipt", async (outcome) => {
 		const roomId = `runtime-terminal-source-backoff-${crypto.randomUUID()}`;
 		const ns = (env as unknown as { ROOMS: DurableObjectNamespace }).ROOMS;
 		const stub = ns.get(ns.idFromName(roomId));
@@ -1069,10 +1069,18 @@ describe("RoomDurableObject WebSocket hibernation", () => {
 				sourceAttempts++;
 				const body = JSON.parse(String(init?.body));
 				return allowSourceSuccess
-					? Response.json({ ok: true, outcome: "persisted", sourceGeneration: body.sourceGeneration })
+					? Response.json({
+						ok: true, outcome, sourceGeneration: body.sourceGeneration,
+						...(outcome === "room_ended" ? { roomId, endedAt: "2026-12-06T05:29:09Z" } : {}),
+					})
 					: Response.json({ error: "Room has ended", code: "ROOM_ENDED" }, { status: 409 });
 			}
-			if (String(input).endsWith("/ended")) finalizations++;
+			if (String(input).endsWith("/ended")) {
+				finalizations++;
+				if (outcome === "room_ended" && finalizations === 1) {
+					return Response.json({ error: "temporary" }, { status: 503 });
+				}
+			}
 			return Response.json({ ok: true, usageFinalized: true });
 		});
 		const host = await connectRoomClient(stub, {
@@ -1111,10 +1119,15 @@ describe("RoomDurableObject WebSocket hibernation", () => {
 		expect(finalizations).toBe(1);
 		expect(await readRoomRuntime(stub)).toMatchObject({ pendingSource: null, acknowledgedSourceGeneration: 2 });
 		const settledCalls = sourceAttempts;
+		if (outcome === "room_ended") {
+			expect((await readRoomRuntime(stub)).tombstone).toBeNull();
+			clock.mockReturnValue(start + 4_800_000);
+		}
 		await evictDurableObject(stub, { webSockets: "hibernate" });
 		await runInDurableObject(stub, async instance => { await (instance as any).runAlarmExclusive(); });
 		expect(sourceAttempts).toBe(settledCalls);
-		expect(finalizations).toBe(1);
+		expect(finalizations).toBe(outcome === "room_ended" ? 2 : 1);
+		expect((await readRoomRuntime(stub)).tombstone).not.toBeNull();
 		host.close();
 	});
 

@@ -16,7 +16,7 @@ const proof = {
 	source_generation: 2,
 };
 
-for (const scenario of ["persisted", "newer-pending", "read-error", "conflict", "unauthorized"] as const) {
+for (const scenario of ["persisted", "ended", "missing-end-time", "read-error", "conflict", "unauthorized"] as const) {
 	test(`real source route and Supabase boundary: ${scenario}`, async () => {
 		const priorFetch = globalThis.fetch;
 		const environment = {
@@ -44,9 +44,13 @@ for (const scenario of ["persisted", "newer-pending", "read-error", "conflict", 
 			assert.equal(init?.method, "GET");
 			assert.equal(url.searchParams.get("room_id"), "eq.route-proof-room");
 			assert.deepEqual(url.searchParams.get("select")?.split(",").sort(),
-				["room_id", "status", "source_provider", "source_url", "video_fingerprint", "source_generation", "prime_navigation"].sort());
+				["room_id", "status", "ended_at", "source_provider", "source_url", "video_fingerprint", "source_generation", "prime_navigation"].sort());
 			if (scenario === "read-error") return Response.json({ code: "42501", message: "private database detail" }, { status: 403 });
-			return Response.json([{ ...proof, source_generation: scenario === "newer-pending" ? 1 : 2 }]);
+			return Response.json([{
+				...proof,
+				source_generation: scenario === "persisted" ? 2 : 1,
+				ended_at: scenario === "missing-end-time" ? null : "2026-12-06T05:29:09.123456+00:00",
+			}]);
 		};
 		try {
 			const response = await POST(new NextRequest("https://web.test/api/internal/rooms/route-proof-room/source", {
@@ -57,8 +61,12 @@ for (const scenario of ["persisted", "newer-pending", "read-error", "conflict", 
 			}), { params: Promise.resolve({ roomId: callback.roomId }) });
 			const body = await response.json();
 			assert.equal(JSON.stringify(body).includes("private database detail"), false);
-			assert.equal(response.status, scenario === "persisted" ? 200 : scenario === "read-error" ? 500 : scenario === "unauthorized" ? 401 : 409);
+			assert.equal(response.status, scenario === "persisted" || scenario === "ended" ? 200 : scenario === "read-error" ? 500 : scenario === "unauthorized" ? 401 : 409);
 			if (scenario === "persisted") assert.deepEqual(body, { ok: true, outcome: "persisted", sourceGeneration: 2 });
+			if (scenario === "ended") assert.deepEqual(body, {
+				ok: true, outcome: "room_ended", roomId: callback.roomId,
+				sourceGeneration: 2, endedAt: "2026-12-06T05:29:09.123456+00:00",
+			});
 			assert.deepEqual(paths, scenario === "unauthorized" ? [] : scenario === "conflict"
 				? ["/rest/v1/rpc/persist_room_source_v1"]
 				: ["/rest/v1/rpc/persist_room_source_v1", "/rest/v1/rooms"]);

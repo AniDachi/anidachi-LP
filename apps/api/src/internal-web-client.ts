@@ -14,6 +14,7 @@ import {
   type RoomPresenceEvidence,
   RoomDepartureAcknowledgementSchema,
   RoomDepartureCallbackSchema,
+  EndedRoomSourceReceiptSchema,
   RoomSourcePersistenceAcknowledgementSchema,
   RoomSourcePersistenceCallbackSchema,
   type RoomSourcePersistenceCallback,
@@ -169,16 +170,18 @@ export async function notifyWebRoomSource(
     throw internalWebCallbackFailure(`Room source Web callback failed (${response.status})`, response);
   }
 
-	const acknowledgement =
-		RoomSourcePersistenceAcknowledgementSchema.safeParse(body);
+  const generation = parsedCallback.data.sourceGeneration;
+  const acknowledgement = RoomSourcePersistenceAcknowledgementSchema.safeParse(body);
+  if (acknowledgement.success && acknowledgement.data.sourceGeneration === generation) {
+    return;
+  }
+
+  const ended = EndedRoomSourceReceiptSchema.safeParse(body);
   if (
-    !acknowledgement.success ||
-		acknowledgement.data.sourceGeneration !==
-			parsedCallback.data.sourceGeneration
+    response.status !== 200 || !ended.success ||
+    ended.data.roomId !== roomId || ended.data.sourceGeneration !== generation
   ) {
-		throw new Error(
-			"Room source Web callback returned an invalid acknowledgement",
-		);
+    throw new Error("Room source Web callback returned an invalid acknowledgement");
   }
 }
 

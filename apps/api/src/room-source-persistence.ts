@@ -26,6 +26,8 @@ import {
 } from "./participant-disconnect";
 
 export const ROOM_SOURCE_PENDING_STORAGE_KEY = "room_source_pending_v1";
+// Highest delivery handled by Web (persisted, superseded, or room ended).
+// Only the matching generation may clear the pending callback.
 export const ROOM_SOURCE_ACKNOWLEDGED_GENERATION_STORAGE_KEY =
   "room_source_acknowledged_generation_v1";
 export const MAX_ROOM_SOURCE_PERSISTENCE_ATTEMPTS = 32;
