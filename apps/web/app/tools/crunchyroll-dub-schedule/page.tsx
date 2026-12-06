@@ -143,7 +143,7 @@ export default function CrunchyrollDubSchedulePage() {
         description={`English dub episodes on Crunchyroll for ${weekLabel}, converted to your time zone.`}
         url={url}
         datePublished="2026-10-20"
-        dateModified="2026-11-29"
+        dateModified="2026-12-06"
         faq={faq}
         headings={headings}
         itemList={itemList}
