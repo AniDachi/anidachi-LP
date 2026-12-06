@@ -206,6 +206,17 @@ export const RoomSourcePersistenceAcknowledgementSchema = z.strictObject({
   sourceGeneration: z.number().int().positive(),
 });
 
+// This receipt settles only the attempted delivery. It makes no claim that
+// the video was saved and cannot acknowledge room finalization or usage.
+export const EndedRoomSourceReceiptSchema = z.strictObject({
+  ok: z.literal(true),
+  outcome: z.literal("room_ended"),
+  roomId: RoomIdSchema,
+  sourceGeneration: z.number().int().positive(),
+  endedAt: z.iso.datetime({ offset: true }),
+});
+export type EndedRoomSourceReceipt = z.infer<typeof EndedRoomSourceReceiptSchema>;
+
 export const ReactionEventSchema = z
   .object({
     id: SessionIdSchema,

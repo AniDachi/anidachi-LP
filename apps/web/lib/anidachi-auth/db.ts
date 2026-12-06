@@ -1054,7 +1054,7 @@ export async function getPersistedRoomSourceProof(
   roomId: string,
 ): Promise<PersistedRoomSourceProof | null> {
   const result = await db().from("rooms")
-    .select("room_id,status,source_provider,source_url,video_fingerprint,source_generation,prime_navigation")
+    .select("room_id,status,ended_at,source_provider,source_url,video_fingerprint,source_generation,prime_navigation")
     .eq("room_id", roomId)
     .maybeSingle();
   if (result.error) throw new Error("Unable to read persisted room source");

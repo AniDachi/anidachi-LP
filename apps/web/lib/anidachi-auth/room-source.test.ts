@@ -490,6 +490,7 @@ test("internal callback maps every database failure to a stable privacy-safe res
 const persistedEndedSource = {
 	room_id: "room-1",
 	status: "ended",
+	ended_at: null,
 	source_provider: "youtube",
 	source_url: youtubeSource.sourceUrl,
 	video_fingerprint: youtubeSource.videoFingerprint,
@@ -516,11 +517,31 @@ test("lost source acknowledgement is recovered only from matching ended-room dur
 	}
 });
 
-test("ended status never acknowledges a newer, conflicting, missing or malformed source", async () => {
+test("a confirmed close retires late video delivery without claiming the video was saved", async () => {
+	const ended_at = "2026-12-06T05:29:09.326731+00:00";
+	for (const row of [
+		{ ...persistedEndedSource, ended_at, source_generation: 1 },
+		{ ...persistedEndedSource, ended_at, source_generation: null, source_provider: null },
+		{ ...persistedEndedSource, ended_at, video_fingerprint: "youtube|different" },
+	]) {
+		const response = await handleInternalRoomSourcePost({
+			authorization: "Bearer correct", secret: "correct", roomId: "room-1",
+			readJson: async () => callback,
+			persist: async () => { throw new RoomSourcePersistenceError("ended"); },
+			readPersistedSource: async () => row,
+		});
+		assert.deepEqual(response, { status: 200, body: {
+			ok: true, outcome: "room_ended", roomId: "room-1", sourceGeneration: 2, endedAt: ended_at,
+		} });
+	}
+});
+
+test("without exact closure or persistence proof the delivery stays retryable", async () => {
 	const rows = [
 		null,
-		{ ...persistedEndedSource, room_id: "another-room" },
-		{ ...persistedEndedSource, status: "live" },
+		{ ...persistedEndedSource, room_id: "another-room", ended_at: "2026-12-06T00:00:00Z" },
+		{ ...persistedEndedSource, status: "live", ended_at: "2026-12-06T00:00:00Z" },
+		{ ...persistedEndedSource, source_generation: 1, ended_at: "invalid" },
 		{ ...persistedEndedSource, source_generation: 1 },
 		{ ...persistedEndedSource, source_generation: null, source_provider: null },
 		{ ...persistedEndedSource, source_generation: "2" },

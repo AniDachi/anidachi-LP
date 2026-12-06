@@ -1,5 +1,26 @@
 # Production Room, Realtime, and P2P Hardening Roadmap
 
+## 2026-12-06 — Late video updates after room closure
+
+An authenticated source update can arrive after Web has closed the room.
+Web still acknowledges a matching saved video or an older update as before.
+When persistence reports closure and a fresh read confirms the same room,
+ended status and a valid end timestamp, Web can also return a separate
+`room_ended` receipt. This means the update can no longer be applied.
+It makes no claim that the video was saved.
+
+The Worker accepts that receipt only on HTTP 200 for the exact room and
+attempted source generation. The existing delivery transaction retires that
+generation across restarts and preserves newer pending work. Room finalization
+and usage settlement still require their own confirmations. Bare conflicts,
+missing proof and transport failures continue to retry.
+
+Either server can roll out first. Older versions keep retrying until both
+support the receipt. To roll back, revert the server changes together.
+No migration, new secret, extension update or storage conversion is required.
+On staging, verify late delivery, a normal live update, a transient failure
+and completion of the independent room end callback.
+
 ## 2026-12-05 — Combined two-minute room checks for staging
 
 With both Worker flags enabled, each two-minute tick sends one authenticated
