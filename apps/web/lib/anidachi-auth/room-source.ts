@@ -5,6 +5,8 @@ import {
 	MAX_ROOM_ID_CHARS,
 	type RoomSourceDescriptor,
  type PrimeNavigation,
+	EndedRoomSourceReceiptSchema,
+	type EndedRoomSourceReceipt,
 	RoomSourceDescriptorSchema,
 	type RoomSourcePersistenceAcknowledgement,
 	RoomSourcePersistenceAcknowledgementSchema,
@@ -113,6 +115,7 @@ export type DurableRoomSourceRow = {
 export type PersistedRoomSourceProof = DurableRoomSourceRow & {
 	room_id: unknown;
 	status: unknown;
+	ended_at: unknown;
 };
 
 export type DerivedDurableRoomSource = {
@@ -283,7 +286,7 @@ export function roomSourcePersistenceErrorFromDatabase(
 
 type InternalRoomSourceResponse = {
 	status: number;
-	body: RoomSourcePersistenceAcknowledgement | { error: string; code: string };
+	body: RoomSourcePersistenceAcknowledgement | EndedRoomSourceReceipt | { error: string; code: string };
 };
 
 export async function handleInternalRoomSourcePost(params: {
@@ -333,6 +336,18 @@ export async function handleInternalRoomSourcePost(params: {
 				const proof = await params.readPersistedSource(callback.data.roomId);
 				const acknowledgement = acknowledgePersistedEndedSource(callback.data, proof);
 				if (acknowledgement) return { status: 200, body: acknowledgement };
+				// A late video change can never be written once this room is final.
+				// Return a separate receipt only after reading the exact closed row.
+				if (proof?.room_id === callback.data.roomId && proof.status === "ended") {
+					const receipt = EndedRoomSourceReceiptSchema.safeParse({
+						ok: true,
+						outcome: "room_ended",
+						roomId: proof.room_id,
+						sourceGeneration: callback.data.sourceGeneration,
+						endedAt: proof.ended_at,
+					});
+					if (receipt.success) return { status: 200, body: receipt.data };
+				}
 			} catch {
 				return roomSourceErrorResponse(new RoomSourcePersistenceError("unexpected"));
 			}

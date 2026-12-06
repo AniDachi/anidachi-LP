@@ -20,6 +20,7 @@ import {
   ReactionEventSchema,
   RoomCapabilitiesSchema,
   RoomEndReasonSchema,
+  EndedRoomSourceReceiptSchema,
   RoomSourcePersistenceAcknowledgementSchema,
   RoomSourcePersistenceCallbackSchema,
   ServerEventSchema,
@@ -87,6 +88,21 @@ describe("room protocol schemas", () => {
       unexpected: true,
 			}),
 		).toThrow();
+  });
+
+  it("keeps a closed-room delivery receipt separate from proof of persistence", () => {
+    const receipt = {
+      ok: true, outcome: "room_ended", roomId: "room-1", sourceGeneration: 3,
+      endedAt: "2026-12-06T05:29:09.326731+00:00",
+    };
+    expect(EndedRoomSourceReceiptSchema.parse(receipt)).toEqual(receipt);
+    expect(RoomSourcePersistenceAcknowledgementSchema.safeParse(receipt).success).toBe(false);
+    for (const invalid of [
+      { endedAt: null }, { endedAt: "yesterday" }, { roomId: "" },
+      { sourceGeneration: 0 }, { ok: false }, { outcome: "persisted" }, { extra: true },
+    ]) {
+      expect(EndedRoomSourceReceiptSchema.safeParse({ ...receipt, ...invalid }).success).toBe(false);
+    }
   });
 
   it("derives one private empty-room callback identity across service planes", async () => {

@@ -42,9 +42,9 @@
     "semantic_hash": "100f08d3a9b31cd01b77e2faa47537f6"
   },
   "apps/api/src/internal-web-client.ts": {
-    "mtime": 1796453304.6485405,
-    "seen": 1796453735.971312,
-    "ast_hash": "fb2cfe48135271b041b622e13b405b11",
+    "mtime": 1796536914.428197,
+    "seen": 1796536993.939307,
+    "ast_hash": "635b9f2c0281a721fc8dc31753216285",
     "semantic_hash": ""
   },
   "apps/api/src/p2p-signal-buffer.ts": {
@@ -114,9 +114,9 @@
     "semantic_hash": "cfaf090132d03ae27d38c98cb121b2a3"
   },
   "apps/api/test/internal-web-client.test.ts": {
-    "mtime": 1793355774.3834805,
-    "seen": 1793424347.672145,
-    "ast_hash": "de15cfed3130974c1f783d02a6ed62e0",
+    "mtime": 1796536756.0760005,
+    "seen": 1796536993.939317,
+    "ast_hash": "bbb0dc0a3dc8b0abbf11db85569c7c2e",
     "semantic_hash": ""
   },
   "apps/api/test/p2p-signal-buffer.test.ts": {
@@ -168,9 +168,9 @@
     "semantic_hash": ""
   },
   "apps/api/test/runtime/room-hibernation-runtime.ts": {
-    "mtime": 1796453567.957603,
-    "seen": 1796453735.9713159,
-    "ast_hash": "9920bcf0aba852ffc4841fe52ff4330f",
+    "mtime": 1796536926.6411352,
+    "seen": 1796536993.9393191,
+    "ast_hash": "4176596aa93ba4bf6419053eab8eaae5",
     "semantic_hash": ""
   },
   "apps/api/test/telemetry.test.ts": {
@@ -2232,9 +2232,9 @@
     "semantic_hash": "1828197cc2e734653c06fe7fde317041"
   },
   "apps/web/lib/anidachi-auth/db.ts": {
-    "mtime": 1793701942.0779798,
-    "seen": 1793706992.320951,
-    "ast_hash": "17fcbebd9d9c7adc162457f0d7e1cf20",
+    "mtime": 1796536726.6453621,
+    "seen": 1796536993.939321,
+    "ast_hash": "f27cbd1482e49c9e21a71bcb6c93e55d",
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/extension-codes.ts": {
@@ -3144,15 +3144,15 @@
     "semantic_hash": "0802647ab982b462837c08eeae4e463e"
   },
   "packages/protocol/src/types.ts": {
-    "mtime": 1793515242.865281,
-    "seen": 1793515400.8040152,
-    "ast_hash": "06997c14416fbb1012fefab7b77f60f2",
+    "mtime": 1796536726.6238997,
+    "seen": 1796536993.939331,
+    "ast_hash": "d2b26c8952c3c685588906491a75677b",
     "semantic_hash": ""
   },
   "packages/protocol/test/protocol.test.ts": {
-    "mtime": 1790540101.9443822,
-    "seen": 1790541363.8632908,
-    "ast_hash": "c21c0889b13f99d19af7725e6a9450b2",
+    "mtime": 1796536756.0361142,
+    "seen": 1796536993.939332,
+    "ast_hash": "31729208a439dc8a785a443b0b43cf6e",
     "semantic_hash": ""
   },
   "packages/protocol/tsconfig.json": {
@@ -3618,10 +3618,10 @@
     "semantic_hash": "4b3e69f7c66be6dd5977d22cbf37e980"
   },
   "docs/superpowers/plans/2026-06-07-production-room-p2p-hardening-roadmap.md": {
-    "mtime": 1796462475.7845404,
-    "seen": 1796462606.3782542,
+    "mtime": 1796536774.9630768,
+    "seen": 1796536994.0711648,
     "ast_hash": "1a64e025a5001eede8fbb97c9ba09961",
-    "semantic_hash": "21b15b9a8c400def8eb3a7d9b59622ae"
+    "semantic_hash": "ca15719ee9a34343ec4d951fbf132d05"
   },
   "docs/superpowers/plans/2026-06-12-room-flow-p2p-flawless-execution-plan.md": {
     "mtime": 1793705829.6530077,
@@ -5724,9 +5724,9 @@
     "semantic_hash": "978a68293f85d7309a49ac36bb4360e7"
   },
   "apps/api/src/room-source-persistence.ts": {
-    "mtime": 1793703118.6422112,
-    "seen": 1793706992.320933,
-    "ast_hash": "4034bc1e9d391ace9d21e11d45ba0008",
+    "mtime": 1796536726.7006261,
+    "seen": 1796536993.939313,
+    "ast_hash": "631d8db40ee70bae31719c8a99728eef",
     "semantic_hash": ""
   },
   "apps/api/test/room-source-persistence.test.ts": {
@@ -5772,15 +5772,15 @@
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/room-source.test.ts": {
-    "mtime": 1791926591.6457384,
-    "seen": 1791928328.8363929,
-    "ast_hash": "7d440e4556a416899bf228f491a58254",
+    "mtime": 1796536756.0561821,
+    "seen": 1796536993.9393249,
+    "ast_hash": "74db1c375983201574339cfb4a57a6d2",
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/room-source.ts": {
-    "mtime": 1791926633.2185307,
-    "seen": 1791928328.8363929,
-    "ast_hash": "d4286eca34ef2e843fe280dbc244208b",
+    "mtime": 1796536726.6645577,
+    "seen": 1796536993.939328,
+    "ast_hash": "e9053413a3f3ee58fa54aec344cd6b2c",
     "semantic_hash": ""
   },
   "apps/web/supabase/migrations/20260821162622_watch_history_v2_resource_bounds.sql": {
@@ -10212,9 +10212,9 @@
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/room-source-route.test.ts": {
-    "mtime": 1791926999.8704112,
-    "seen": 1791928328.836392,
-    "ast_hash": "f81129c02f1854566e0202341b7668e6",
+    "mtime": 1796536914.403682,
+    "seen": 1796536993.939323,
+    "ast_hash": "2c3706ed4d35d8dbe437086ca9c631d0",
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-10-14-integrated-product-release.md": {
