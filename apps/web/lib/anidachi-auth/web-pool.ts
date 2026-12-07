@@ -44,7 +44,17 @@ const queries = {
 	history:
 		"select public.check_personal_history_operation_v1($1::uuid,$2::text) as value",
 	context:
-		"select public.read_free20_context_status_v1($1::uuid,$2::text,$3::text) as value",
+		"select web_pool.context_status($1::uuid,$2::text,$3::text) as value",
+	historyPage:
+		"select web_pool.history_page($1::uuid,$2::bigint,$3::int,$4::int,$5::timestamptz,$6::text) as value",
+	browse:
+		"select web_pool.browse_history($1::uuid,$2::jsonb,$3::text) as value",
+	sessions:
+		"select web_pool.session_page($1::uuid,$2::uuid[],$3::int,$4::int) as value",
+	participants:
+		"select web_pool.participant_page($1::uuid,$2::uuid[],$3::int,$4::int) as value",
+	inbox:
+		"select web_pool.inbox_page($1::uuid,$2::timestamptz,$3::timestamptz,$4::text,$5::int,$6::boolean) as value",
 	limit:
 		"select public.consume_trial_action_rate_limit_v1($1::uuid,$2::text) as value",
 };
@@ -56,6 +66,18 @@ type Args = {
 	access: [string];
 	history: [string, string];
 	context: [string, string | null, string | null];
+	historyPage: [
+		string,
+		number,
+		number,
+		number | null,
+		string | null,
+		string | null,
+	];
+	browse: [string, object, string];
+	sessions: [string, string[], number, number];
+	participants: [string, string[], number, number];
+	inbox: [string, string, string | null, string | null, number, boolean];
 	limit: [string, string];
 };
 type Result = { data: unknown; error: Error | null };
@@ -94,6 +116,9 @@ const expected = new Set([
 	"HISTORY_ACCESS_CHANGED",
 	"HISTORY_CLIENT_UPDATE_REQUIRED",
 	"HISTORY_ACCESS_UNAVAILABLE",
+	"watch_history_browse_cursor_invalid",
+	"watch_history_browse_invalid",
+	"watch_history_generation_mismatch",
 ]);
 
 // A single unnamed, parameterized statement keeps the original RPC transaction.
@@ -126,7 +151,16 @@ export async function poolQuery<K extends Operation>(
 		]);
 		if (result.rows.length !== 1 || result.rows[0].value === undefined)
 			throw new Error("Invalid pool response");
-		return { data: result.rows[0].value, error: null };
+		const value = result.rows[0].value;
+		if (
+			operation === "context" &&
+			value !== null &&
+			typeof value === "object" &&
+			"challenge" in value &&
+			value.challenge === "FREE20_CONTEXT_REQUIRED"
+		)
+			return { data: null, error: new Error("FREE20_CONTEXT_REQUIRED") };
+		return { data: value, error: null };
 	} catch (error) {
 		if (
 			error instanceof DatabaseError &&
@@ -142,6 +176,18 @@ export async function poolQuery<K extends Operation>(
 				? error.code
 				: "unavailable",
 		);
+		// Keep the inbox's existing 503 when its database function is unavailable.
+		if (
+			operation === "inbox" &&
+			error instanceof DatabaseError &&
+			error.code === "42883"
+		)
+			return {
+				data: null,
+				error: Object.assign(new Error("Database unavailable"), {
+					code: "42883",
+				}),
+			};
 		return { data: null, error: new Error("Database unavailable") };
 	} finally {
 		clearTimeout(timer);
