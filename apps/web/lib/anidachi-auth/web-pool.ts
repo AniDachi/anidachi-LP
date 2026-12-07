@@ -1,0 +1,144 @@
+import { attachDatabasePool } from "@vercel/functions/db-connections";
+import { DatabaseError, Pool, type PoolClient } from "pg";
+import ca from "./supabase-ca.json";
+
+const project = "cyppqpprkygjloyfvvvj";
+const host = "aws-1-ap-southeast-1.pooler.supabase.com";
+
+// A missing flag keeps the existing HTTP path. Never send a different
+// deployment's account IDs to the staging database.
+export function poolEnabled(env: NodeJS.ProcessEnv = process.env) {
+	if (env.ANIDACHI_WEB_POOL_ENABLED !== "1") return false;
+	if (
+		env.VERCEL_ENV !== "preview" ||
+		env.VERCEL_GIT_COMMIT_REF !== "staging" ||
+		env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "") !==
+			`https://${project}.supabase.co` ||
+		!env.ANIDACHI_WEB_POOL_PASSWORD
+	) {
+		throw new Error("Invalid web pool configuration");
+	}
+	return true;
+}
+
+const queries = {
+	identity: "select web_pool.identity_by_id($1::uuid) as value",
+	profile: "select web_pool.profile_by_id($1::uuid) as value",
+	settings: "select web_pool.settings_by_id($1::uuid) as value",
+	access: "select public.resolve_watch_history_access_v1($1::uuid) as value",
+	history:
+		"select public.check_personal_history_operation_v1($1::uuid,$2::text) as value",
+	context:
+		"select public.read_free20_context_status_v1($1::uuid,$2::text,$3::text) as value",
+	limit:
+		"select public.consume_trial_action_rate_limit_v1($1::uuid,$2::text) as value",
+};
+type Operation = keyof typeof queries;
+type Args = {
+	identity: [string];
+	profile: [string];
+	settings: [string];
+	access: [string];
+	history: [string, string];
+	context: [string, string | null, string | null];
+	limit: [string, string];
+};
+type Result = { data: unknown; error: Error | null };
+
+// Next.js can bundle this module into multiple route chunks in one warm process.
+const runtime = globalThis as typeof globalThis & { anidachiWebPool?: Pool };
+function getPool() {
+	if (!poolEnabled()) throw new Error("Web pool disabled");
+	if (runtime.anidachiWebPool) return runtime.anidachiWebPool;
+	const pool = new Pool({
+		host,
+		port: 6543,
+		database: "postgres",
+		user: `anidachi_web_pool.${project}`,
+		password: process.env.ANIDACHI_WEB_POOL_PASSWORD,
+		ssl: { ca, rejectUnauthorized: true, servername: host },
+		max: 3,
+		connectionTimeoutMillis: 1500,
+		idleTimeoutMillis: 5000,
+		maxLifetimeSeconds: 600,
+		allowExitOnIdle: true,
+	});
+	pool.on("error", () => console.warn("Web pool idle connection lost"));
+	attachDatabasePool(pool);
+	runtime.anidachiWebPool = pool;
+	return pool;
+}
+
+const expected = new Set([
+	"FREE20_CONTEXT_REQUIRED",
+	"FREE20_CONTEXT_INVALID",
+	"FREE20_CONTEXT_BUSY",
+	"HISTORY_PLAN_REQUIRED",
+	"HISTORY_ACCESS_CHANGED",
+	"HISTORY_CLIENT_UPDATE_REQUIRED",
+	"HISTORY_ACCESS_UNAVAILABLE",
+]);
+
+// A single unnamed, parameterized statement keeps the original RPC transaction.
+// A timeout can race a committed write. Never replay it via HTTP.
+export async function poolQuery<K extends Operation>(
+	operation: K,
+	args: Args[K],
+	pool: Pick<Pool, "connect"> = getPool(),
+): Promise<Result> {
+	const deadline =
+		Date.now() +
+		(operation === "context" ? 2000 : operation === "limit" ? 8000 : 10000);
+	let client: PoolClient | undefined;
+	let timer: ReturnType<typeof setTimeout> | undefined;
+	let discard = false;
+	const broken = () => {
+		discard = true;
+	};
+	try {
+		client = await pool.connect();
+		client.on("error", broken);
+		const remaining = deadline - Date.now();
+		if (remaining <= 0) throw new Error("Pool deadline");
+		const timeout = new Promise<never>((_, reject) => {
+			timer = setTimeout(() => reject(new Error("Pool deadline")), remaining);
+		});
+		const result = await Promise.race([
+			client.query<{ value: unknown }>(queries[operation], args),
+			timeout,
+		]);
+		if (result.rows.length !== 1 || result.rows[0].value === undefined)
+			throw new Error("Invalid pool response");
+		return { data: result.rows[0].value, error: null };
+	} catch (error) {
+		if (
+			error instanceof DatabaseError &&
+			error.severity === "ERROR" &&
+			expected.has(error.message)
+		)
+			return { data: null, error: new Error(error.message) };
+		discard = true;
+		console.warn(
+			"Web pool operation failed",
+			operation,
+			error instanceof DatabaseError && /^[0-9A-Z]{5}$/.test(error.code ?? "")
+				? error.code
+				: "unavailable",
+		);
+		return { data: null, error: new Error("Database unavailable") };
+	} finally {
+		clearTimeout(timer);
+		client?.removeListener("error", broken);
+		client?.release(discard);
+	}
+}
+
+export async function poolSettings(userId: string) {
+	const { data, error } = await poolQuery("settings", [userId]);
+	if (error) throw error;
+	return data as {
+		history_generation: number;
+		write_schema_version: number;
+		youtube_history_enabled: boolean;
+	} | null;
+}

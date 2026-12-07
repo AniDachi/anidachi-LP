@@ -1,3 +1,4 @@
+import { poolEnabled, poolQuery } from "./web-pool";
 import { WatchHistoryAccessSchema } from "@anidachi/protocol";
 import { db } from "./db";
 import { WatchHistoryV3ApiError } from "./watch-history-v3";
@@ -34,7 +35,7 @@ export async function checkPersonalHistoryOperation(
 	operation: "read" | "legacy" | "personal" | "metadata" = "read",
 ): Promise<PersonalHistoryReadFence> {
 	try {
-		const result = await db()
+		const result = poolEnabled() ? await poolQuery("history", [userId, operation]) : await db()
 			.rpc("check_personal_history_operation_v1", {
 				p_user_id: userId,
 				p_operation: operation,
