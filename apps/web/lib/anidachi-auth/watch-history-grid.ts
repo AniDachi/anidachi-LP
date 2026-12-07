@@ -1,3 +1,4 @@
+import { poolEnabled, poolSettings } from "./web-pool";
 import { withPersonalHistoryRead } from "./personal-history-policy";
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
@@ -45,6 +46,10 @@ const metadataColumns =
 
 export const supabaseWatchHistoryGridStore: WatchHistoryGridStore = {
 	async settings(owner) {
+		if (poolEnabled()) {
+			const row = await poolSettings(owner);
+			return row && { history_generation: row.history_generation, write_schema_version: row.write_schema_version };
+		}
 		const result = await db()
 			.from("user_watch_settings")
 			.select("history_generation,write_schema_version")

@@ -1,3 +1,4 @@
+import { poolEnabled, poolSettings } from "./web-pool";
 import { withTitlePortraits } from "../history-title-portraits";
 import { withPersonalHistoryRead } from "./personal-history-policy";
 import {
@@ -141,7 +142,7 @@ export const supabaseWatchHistoryBrowseStore: WatchHistoryBrowseStore = {
 		});
 		if (!raw.success) return invalidDatabase();
 		const sessions = await loadCanonicalSessions(userId, raw.data.sessionIds);
-		const settings = await db()
+		const settings = poolEnabled() ? { data: await poolSettings(userId), error: null } : await db()
 			.from("user_watch_settings")
 			.select("history_generation")
 			.eq("user_id", userId)
