@@ -6,6 +6,7 @@ import type {
 import { AccountInboxResponseSchema } from "@anidachi/protocol";
 import { createOwnedAccountResponseMeta } from "./account-response";
 import { db } from "./db";
+import { poolEnabled, poolQuery } from "./web-pool";
 import { isUuid } from "./social";
 
 const MISSED_RETENTION_MS = 24 * 60 * 60 * 1000;
@@ -161,18 +162,29 @@ export async function listAccountInbox(params: {
 		throw error;
 	}
 
-	const pageResult = await db().rpc(
-		params.includeReturnable
-			? "get_account_inbox_page_v3"
-			: "get_account_inbox_page_v2",
-		{
-			p_user_id: params.ownerUserId,
-			p_now: nowIso,
-			p_cursor_activity_at: cursor?.activityAt ?? null,
-			p_cursor_key: cursor?.key ?? null,
-			p_limit: limit + 1,
-		},
-	);
+	const at = cursor?.activityAt ?? null;
+	const key = cursor?.key ?? null;
+	const pageResult = poolEnabled()
+		? await poolQuery("inbox", [
+				params.ownerUserId,
+				nowIso,
+				at,
+				key,
+				limit + 1,
+				!!params.includeReturnable,
+			])
+		: await db().rpc(
+				params.includeReturnable
+					? "get_account_inbox_page_v3"
+					: "get_account_inbox_page_v2",
+				{
+					p_user_id: params.ownerUserId,
+					p_now: nowIso,
+					p_cursor_activity_at: at,
+					p_cursor_key: key,
+					p_limit: limit + 1,
+				},
+			);
 	if (pageResult.error) {
 		throw accountInboxDatabaseError("load account inbox", pageResult.error);
 	}
