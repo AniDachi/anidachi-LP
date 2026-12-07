@@ -1,3 +1,4 @@
+import { poolEnabled, poolQuery } from "./web-pool";
 import {
 	ACCOUNT_HOSTING_OWNER_HEADER,
 	type AccountHostingStatus,
@@ -82,7 +83,9 @@ export async function readFree20PublicStatusAuthority(
 	context: Free20AbuseContext | null = null,
 ): Promise<unknown> {
 	if (!free20AbuseEnabled()) return readFree20StatusAuthority(userId);
-	const { data, error } = await db()
+	const { data, error } = poolEnabled()
+		? await poolQuery("context", [userId, context?.browser ?? null, context?.installation ?? null])
+		: await db()
 		.rpc("read_free20_context_status_v1", {
 			p_user_id: userId,
 			p_browser_hash: context?.browser ?? null,

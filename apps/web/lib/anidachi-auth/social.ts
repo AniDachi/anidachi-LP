@@ -1,3 +1,4 @@
+import { poolEnabled, poolQuery } from "./web-pool";
 import { createHash, randomBytes, randomUUID } from "crypto";
 import type { RecentPerson } from "@anidachi/protocol";
 import { db, getUserById, getUserIdentityById, type RoomRow, type UserRow } from "./db";
@@ -322,7 +323,7 @@ export async function ensureProfileForUser(
   const user = loadedUser ?? await getUserIdentityById(userId);
   if (!user) return null;
 
-  const { data: existing, error: readError } = await db()
+  const { data: existing, error: readError } = poolEnabled() ? await poolQuery("profile", [user.id]) : await db()
     .from("profiles")
     .select(PROFILE_DISPLAY_COLUMNS)
     .eq("user_id", user.id)

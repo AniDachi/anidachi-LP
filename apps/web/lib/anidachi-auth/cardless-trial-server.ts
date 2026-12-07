@@ -1,3 +1,4 @@
+import { poolEnabled, poolQuery } from "./web-pool";
 import type Stripe from "stripe";
 import { readBillingPrice } from "./billing-price";
 import {
@@ -175,7 +176,7 @@ export async function allowTrialAction(
 		| "offer"
 		| "context",
 ): Promise<boolean> {
-	const { data, error } = await db()
+	const { data, error } = poolEnabled() ? await poolQuery("limit", [userId, action]) : await db()
 		.rpc("consume_trial_action_rate_limit_v1", {
 			p_user_id: userId,
 			p_action: action,

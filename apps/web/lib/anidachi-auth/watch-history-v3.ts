@@ -1,3 +1,4 @@
+import { poolEnabled, poolSettings } from "./web-pool";
 import {PrimeNavigationSchema,primeNavigationMatches,type PrimeNavigation} from "@anidachi/protocol";
 import { isPrimeVideoArtworkUrl } from "./prime-video-artwork";
 import { isNetflixArtworkUrl } from "./netflix-artwork";
@@ -1116,7 +1117,7 @@ export const supabaseWatchHistoryV3Store: WatchHistoryV3Store = {
         { onConflict: "user_id", ignoreDuplicates: true },
       );
     if (insertResult.error) throw insertResult.error;
-    const result = await db()
+    const result = poolEnabled() ? { data: await poolSettings(userId), error: null } : await db()
       .from("user_watch_settings")
       .select("history_generation,youtube_history_enabled")
       .eq("user_id", userId)

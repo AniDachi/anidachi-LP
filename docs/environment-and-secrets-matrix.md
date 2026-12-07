@@ -18,6 +18,8 @@ Project: Anidachi web app.
 
 | Variable | Environment | Purpose | Verification |
 | --- | --- | --- | --- |
+| `ANIDACHI_WEB_POOL_ENABLED` | Preview / exact branch `staging` | Only `1` routes selected server queries through the shared transaction pooler. All other values keep HTTP. | Follow [pooler rollout and rollback](web-pooler.md). |
+| `ANIDACHI_WEB_POOL_PASSWORD` | Sensitive, server only, Preview / exact branch `staging` | Independent password for the restricted database login | Check a private staging account and database role statistics. |
 | `ANIDACHI_EMAIL_LOGIN_ENABLED` | Preview / exact branch `staging` only; production needs separate approval | Exact `true` exposes email-code sign-in after additive migration `20261115125300`; absent/false leaves Google/Discord available | Code request/verification and unchanged account ID on staging; disable and redeploy to roll back |
 | `RESEND_API_KEY` | Server-only sensitive variable, Preview / exact branch `staging` | Sending-only key restricted to `anidachi.app`; sender is `AniDachi <notifications@anidachi.app>` | Accepted delivery without exposing recipient/code/provider responses in logs; no click/open tracking |
 | `ANIDACHI_EMAIL_OTP_SECRET` | Server-only sensitive variable, Preview / exact branch `staging` | Independent random HMAC secret (at least 32 characters) for code/browser/IP/email hashes | Wrong, expired and reused codes rejected; rotation invalidates pending challenges only |

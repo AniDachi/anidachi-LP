@@ -1,3 +1,4 @@
+import { poolEnabled, poolQuery } from "./web-pool";
 import type { PrimeMarketplace, RoomLobbyProvider } from "@anidachi/protocol";
 import { type Free20AbuseContext, Free20ContextError } from "./free20-abuse";
 import { buildFree20ContextTransfer, transferFree20RoomContext } from "./free20-abuse-transfer";
@@ -78,7 +79,7 @@ export type UserRow = {
 export type UserIdentityRow = Pick<UserRow, "id" | "email" | "display_name" | "avatar_url" | "plan">;
 
 export async function getUserIdentityById(userId: string): Promise<UserIdentityRow | null> {
-  const result = await db()
+  const result = poolEnabled() ? await poolQuery("identity", [userId]) : await db()
     .from("users")
     .select("id,email,display_name,avatar_url,plan")
     .eq("id", userId)
@@ -573,7 +574,7 @@ export async function markStripeEventFailed(
 export async function resolveWatchHistoryAccess(
 	userId: string,
 ): Promise<unknown> {
-	const { data, error } = await db()
+	const { data, error } = poolEnabled() ? await poolQuery("access", [userId]) : await db()
 		.rpc("resolve_watch_history_access_v1", { p_user_id: userId })
 		.abortSignal(AbortSignal.timeout(10_000));
   if (error || !data) throw new Error("History access authority unavailable");

@@ -2232,9 +2232,9 @@
     "semantic_hash": "1828197cc2e734653c06fe7fde317041"
   },
   "apps/web/lib/anidachi-auth/db.ts": {
-    "mtime": 1796536726.6453621,
-    "seen": 1796536993.939321,
-    "ast_hash": "f27cbd1482e49c9e21a71bcb6c93e55d",
+    "mtime": 1796615981.8147368,
+    "seen": 1796616285.412075,
+    "ast_hash": "aa01525e7960ecd8486503b48986eebf",
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/extension-codes.ts": {
@@ -2364,9 +2364,9 @@
     "semantic_hash": "c62fe3b6ed8d66674cdf21cb16808c66"
   },
   "apps/web/lib/anidachi-auth/social.ts": {
-    "mtime": 1793355774.5243263,
-    "seen": 1793424347.67238,
-    "ast_hash": "52c927b533d3b335871bd2a3531ddb0b",
+    "mtime": 1796615981.8154671,
+    "seen": 1796616285.4120781,
+    "ast_hash": "fc215615b0908e3d75282ebdf84ba02a",
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/stripe-env.test.ts": {
@@ -3510,10 +3510,10 @@
     "semantic_hash": "b0979d5c3588dbbfd34ff46d5274f5d2"
   },
   "docs/environment-and-secrets-matrix.md": {
-    "mtime": 1796457871.1378906,
-    "seen": 1796457910.0780768,
+    "mtime": 1796616105.314067,
+    "seen": 1796616285.553314,
     "ast_hash": "05f5620e79ae61a5a1287c4fbb207054",
-    "semantic_hash": "3ca8a6eb30ad27b8025428e3f5510df3"
+    "semantic_hash": "a6f6dc5e25a4454f721a648a2705f6d0"
   },
   "docs/experimental-features.md": {
     "mtime": 1789490459.005333,
@@ -6426,9 +6426,9 @@
     "semantic_hash": "e54dbcd5a9e8d56f66e58a47d773d3d7"
   },
   "apps/web/lib/anidachi-auth/watch-history-v3.ts": {
-    "mtime": 1791417999.1980271,
-    "seen": 1791422025.237393,
-    "ast_hash": "f071c920f25d1c4ea6bfc97c1b7ce2f9",
+    "mtime": 1796615981.818413,
+    "seen": 1796616285.412083,
+    "ast_hash": "10862a90c7f83d148427318ba950864c",
     "semantic_hash": ""
   },
   "apps/web/lib/watch-history-owner.ts": {
@@ -6630,9 +6630,9 @@
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/watch-history-browse.ts": {
-    "mtime": 1789490458.9699204,
-    "seen": 1789807056.437124,
-    "ast_hash": "ce4731d535d2bc134cae1f9de29dcf8c",
+    "mtime": 1796615981.8179123,
+    "seen": 1796616285.41208,
+    "ast_hash": "4ebb7f0397d2fcae1fc009dbf6891908",
     "semantic_hash": "ce4731d535d2bc134cae1f9de29dcf8c"
   },
   "apps/web/supabase/migrations/20260905084800_watch_history_browse.sql": {
@@ -6750,9 +6750,9 @@
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/watch-history-grid.ts": {
-    "mtime": 1791417957.3876128,
-    "seen": 1791422025.237391,
-    "ast_hash": "8ee3710d7e2ca7513e8207a7f5d75be4",
+    "mtime": 1796615981.817797,
+    "seen": 1796616285.412082,
+    "ast_hash": "efe363b457347ae6ec68c83b28f9c239",
     "semantic_hash": ""
   },
   "packages/protocol/src/watch-history-grid.ts": {
@@ -6936,9 +6936,9 @@
     "semantic_hash": "29926a70c8fcceb46ac3c6f2d718d6bb"
   },
   "apps/web/lib/anidachi-auth/personal-history-policy.ts": {
-    "mtime": 1789490458.966429,
-    "seen": 1789807056.437071,
-    "ast_hash": "90b20ecd13fa2febbb8b638422f03681",
+    "mtime": 1796615981.8161376,
+    "seen": 1796616285.412077,
+    "ast_hash": "b76ece3abceb8fda845c260d58121b94",
     "semantic_hash": "90b20ecd13fa2febbb8b638422f03681"
   },
   "apps/web/lib/anidachi-auth/personal-watch-history.test.ts": {
@@ -9798,9 +9798,9 @@
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/cardless-trial-server.ts": {
-    "mtime": 1793355774.5169942,
-    "seen": 1793424347.672367,
-    "ast_hash": "b3cefd76a5b04552a953106a6bb924d1",
+    "mtime": 1796615981.8173437,
+    "seen": 1796616285.412071,
+    "ast_hash": "349a075d2ab19888543888c9fa6b070c",
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/cardless-trial.test.ts": {
@@ -11166,9 +11166,9 @@
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/account-hosting-status.ts": {
-    "mtime": 1796456452.0906038,
-    "seen": 1796456478.679776,
-    "ast_hash": "47d78e739df8b2e960252c14dbad6a64",
+    "mtime": 1796615981.8167524,
+    "seen": 1796616285.412064,
+    "ast_hash": "bd14447402db899452f228bc1dc7ed4d",
     "semantic_hash": ""
   },
   "apps/web/supabase/migrations/20261031100000_free20_account_status.sql": {
@@ -12412,5 +12412,23 @@
     "seen": 1796462645.26668,
     "ast_hash": "0398646ed24d07c978b2425e83da876f",
     "semantic_hash": ""
+  },
+  "apps/web/lib/anidachi-auth/web-pool.test.ts": {
+    "mtime": 1796616071.7645903,
+    "seen": 1796616285.412085,
+    "ast_hash": "11f897c3241dcf5a572ef1b80e4fd381",
+    "semantic_hash": ""
+  },
+  "apps/web/lib/anidachi-auth/web-pool.ts": {
+    "mtime": 1796616071.765044,
+    "seen": 1796616285.412086,
+    "ast_hash": "40ab1298d57be07bbc7c95024e3a7dee",
+    "semantic_hash": ""
+  },
+  "docs/web-pooler.md": {
+    "mtime": 1796616105.318455,
+    "seen": 1796616285.5533178,
+    "ast_hash": "",
+    "semantic_hash": "f2e274de5921fdd8e5919bf0088e60c1"
   }
 }
