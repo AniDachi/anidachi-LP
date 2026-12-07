@@ -1,4 +1,4 @@
-import { poolEnabled, poolSettings } from "./web-pool";
+import { poolEnabled, poolQuery, poolSettings } from "./web-pool";
 import { withTitlePortraits } from "../history-title-portraits";
 import { withPersonalHistoryRead } from "./personal-history-policy";
 import {
@@ -129,24 +129,34 @@ export function parseWatchHistoryBrowseQuery(
 }
 export const supabaseWatchHistoryBrowseStore: WatchHistoryBrowseStore = {
 	async browse(userId, query, scope) {
-		const result = await db().rpc("browse_watch_history_v3_prime_navigation_v1", {
-			p_user_id: userId,
-			p_query: query,
-			p_scope: scope,
-		});
+		const result = poolEnabled()
+			? await poolQuery("browse", [userId, query, scope])
+			: await db().rpc("browse_watch_history_v3_prime_navigation_v1", {
+					p_user_id: userId,
+					p_query: query,
+					p_scope: scope,
+				});
 		if (result.error) throw result.error;
 		if (scope === "options") return result.data;
+		if (
+			!result.data ||
+			typeof result.data !== "object" ||
+			Array.isArray(result.data)
+		)
+			return invalidDatabase();
 		const raw = WatchHistoryBrowseDatabasePageSchema.safeParse({
 			...result.data,
 			sessions: [],
 		});
 		if (!raw.success) return invalidDatabase();
 		const sessions = await loadCanonicalSessions(userId, raw.data.sessionIds);
-		const settings = poolEnabled() ? { data: await poolSettings(userId), error: null } : await db()
-			.from("user_watch_settings")
-			.select("history_generation")
-			.eq("user_id", userId)
-			.maybeSingle();
+		const settings = poolEnabled()
+			? { data: await poolSettings(userId), error: null }
+			: await db()
+					.from("user_watch_settings")
+					.select("history_generation")
+					.eq("user_id", userId)
+					.maybeSingle();
 		if (settings.error) throw settings.error;
 		if (
 			(settings.data?.history_generation ?? 1) !== raw.data.accountGeneration ||
@@ -177,7 +187,11 @@ export async function readWatchHistoryBrowseV3(
 			readWatchHistoryBrowseV3(
 				{ ...params, store: supabaseWatchHistoryBrowseStore },
 				scope,
-			).then(async result => "history" in result ? { ...result, history: await withTitlePortraits(result.history) } : result),
+			).then(async (result) =>
+				"history" in result
+					? { ...result, history: await withTitlePortraits(result.history) }
+					: result,
+			),
 		);
 	const query = parseWatchHistoryBrowseQuery(params.input, scope);
 	if (

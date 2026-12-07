@@ -1,4 +1,4 @@
-import { poolEnabled, poolSettings } from "./web-pool";
+import { poolEnabled, poolQuery, poolSettings } from "./web-pool";
 import {PrimeNavigationSchema,primeNavigationMatches,type PrimeNavigation} from "@anidachi/protocol";
 import { isPrimeVideoArtworkUrl } from "./prime-video-artwork";
 import { isNetflixArtworkUrl } from "./netflix-artwork";
@@ -1047,14 +1047,19 @@ export const supabaseWatchHistoryV3Store: WatchHistoryV3Store = {
 
   async loadHistory(userId, page) {
     const preferences = await this.getPreferences(userId);
-    const result = await db().rpc((page.providerVersion !== undefined && page.providerVersion >= 2) ? "list_watch_history_v3_provider_page_prime_navigation_v1" : "list_watch_history_v3_bounded_page", {
-      ...((page.providerVersion !== undefined && page.providerVersion >= 2) ? { p_provider_version: page.providerVersion } : {}),
-      p_user_id: userId,
-      p_history_generation: preferences.accountGeneration,
-      p_limit: page.limit,
-      p_cursor_watched_at: page.cursor?.lastWatchedAt ?? null,
-      p_cursor_stable_id: page.cursor?.stableId ?? null,
-    });
+    const version = page.providerVersion !== undefined && page.providerVersion >= 2 ? page.providerVersion : null;
+    const at = page.cursor?.lastWatchedAt ?? null;
+    const id = page.cursor?.stableId ?? null;
+    const result = poolEnabled()
+      ? await poolQuery("historyPage", [userId, preferences.accountGeneration, page.limit, version, at, id])
+      : await db().rpc(version ? "list_watch_history_v3_provider_page_prime_navigation_v1" : "list_watch_history_v3_bounded_page", {
+          ...(version ? { p_provider_version: version } : {}),
+          p_user_id: userId,
+          p_history_generation: preferences.accountGeneration,
+          p_limit: page.limit,
+          p_cursor_watched_at: at,
+          p_cursor_stable_id: id,
+        });
     if (result.error) throw result.error;
     const boundedPage = parseResourceBoundedWatchHistoryPage(result.data);
     boundedPage.progressRows.forEach(parseProgressRow);
@@ -1110,32 +1115,41 @@ export const supabaseWatchHistoryV3Store: WatchHistoryV3Store = {
   },
 
   async getPreferences(userId) {
-    const insertResult = await db()
-      .from("user_watch_settings")
-      .upsert(
-        { user_id: userId, write_schema_version: 3 },
-        { onConflict: "user_id", ignoreDuplicates: true },
-      );
-    if (insertResult.error) throw insertResult.error;
-    const result = poolEnabled() ? { data: await poolSettings(userId), error: null } : await db()
-      .from("user_watch_settings")
-      .select("history_generation,youtube_history_enabled")
-      .eq("user_id", userId)
-      .single();
-    if (result.error) throw result.error;
+    const pooled = poolEnabled();
+    let settings: unknown = pooled ? await poolSettings(userId) : null;
+    if (settings === null) {
+      // A concurrent first read may create the row. Never replace its preferences.
+      const insertResult = await db()
+        .from("user_watch_settings")
+        .upsert(
+          { user_id: userId, write_schema_version: 3 },
+          { onConflict: "user_id", ignoreDuplicates: true },
+        );
+      if (insertResult.error) throw insertResult.error;
+      if (pooled) {
+        settings = await poolSettings(userId);
+      } else {
+        const result = await db()
+          .from("user_watch_settings")
+          .select("history_generation,youtube_history_enabled")
+          .eq("user_id", userId)
+          .single();
+        if (result.error) throw result.error;
+        settings = result.data;
+      }
+    }
     if (
-      !isRecord(result.data) ||
-      !isPositiveInteger(result.data.history_generation) ||
-      typeof result.data.youtube_history_enabled !== "boolean"
+      !isRecord(settings) ||
+      !isPositiveInteger(settings.history_generation) ||
+      typeof settings.youtube_history_enabled !== "boolean"
     ) {
       throw invalidDatabaseResponse();
     }
     return {
-      accountGeneration: result.data.history_generation,
-      youtubeHistoryEnabled: result.data.youtube_history_enabled,
+      accountGeneration: settings.history_generation,
+      youtubeHistoryEnabled: settings.youtube_history_enabled,
     };
   },
-
   async setPreferences(userId, preferences) {
     const result = await db().rpc("set_watch_preferences_v3", {
       p_user_id: userId,
@@ -1297,8 +1311,7 @@ async function loadWatchHistorySessionEnrichmentForIds(params: {
     return { sessions: [], participants: [], users: [], profiles: [] };
   }
 
-  // These bounded transport requests are exact for a quiescent database. During
-  // active playback, independent PostgREST pages are intentionally eventually consistent.
+  // Independent pages can observe concurrent playback changes on either transport.
   const sessions = await loadWatchHistoryBatches(
     params.sessionIds,
     params.loadSessions,
@@ -1327,6 +1340,16 @@ async function loadWatchHistorySessionEnrichmentForIds(params: {
   return { sessions, participants, users, profiles };
 }
 
+async function loadPoolSessionPage(
+  operation: "sessions" | "participants", owner: string, ids: string[], from: number, to: number,
+): Promise<WatchHistoryRangePage> {
+  const { data, error } = await poolQuery(operation, [owner, ids, from, to - from + 1]);
+  if (error) throw error;
+  if (!isRecord(data) || !Array.isArray(data.rows) || !isNonnegativeInteger(data.total))
+    throw invalidDatabaseResponse();
+  return { rows: data.rows, total: data.total };
+}
+
 export async function loadCanonicalSessions(
   userId: string,
   boundedSessionIds?: string[],
@@ -1345,6 +1368,7 @@ export async function loadCanonicalSessions(
       return { rows: (result.data as unknown[] | null) ?? [], total: result.count };
     },
     loadSessions: async (ids: string[], from: number, to: number) => {
+      if (poolEnabled()) return loadPoolSessionPage("sessions", userId, ids, from, to);
       const result = await db()
         .from("watch_sessions")
         .select(
@@ -1360,6 +1384,7 @@ export async function loadCanonicalSessions(
       return { rows: (result.data as unknown[] | null) ?? [], total: result.count };
     },
     loadParticipants: async (ids: string[], from: number, to: number) => {
+      if (poolEnabled()) return loadPoolSessionPage("participants", userId, ids, from, to);
       const result = await db()
         .from("watch_session_participants")
         .select(

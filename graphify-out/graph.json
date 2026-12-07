@@ -14176,7 +14176,7 @@
       "file_type": "code",
       "norm_label": "accountinboxapierror",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L66"
+      "source_location": "L67"
     },
     {
       "id": "apps_web_lib_anidachi_auth_account_inbox_accountinboxcountrow",
@@ -14189,7 +14189,7 @@
       "file_type": "code",
       "norm_label": "accountinboxcountrow",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L54"
+      "source_location": "L55"
     },
     {
       "id": "apps_web_lib_anidachi_auth_account_inbox_accountinboxentryrow",
@@ -14202,7 +14202,7 @@
       "file_type": "code",
       "norm_label": "accountinboxentryrow",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L32"
+      "source_location": "L33"
     },
     {
       "id": "apps_web_lib_anidachi_auth_account_inbox_accountinboxpagerpcdata",
@@ -14215,7 +14215,7 @@
       "file_type": "code",
       "norm_label": "accountinboxpagerpcdata",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L61"
+      "source_location": "L62"
     },
     {
       "id": "apps_web_lib_anidachi_auth_account_inbox_inboxcursor",
@@ -14228,20 +14228,19 @@
       "file_type": "code",
       "norm_label": "inboxcursor",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L27"
+      "source_location": "L28"
     },
     {
       "id": "apps_web_lib_anidachi_auth_account_inbox_roominviteinboxlifecycle",
-      "label": "roomInviteInboxLifecycle",
+      "label": "RoomInviteInboxLifecycle",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 71,
       "community_name": "account-inbox.ts",
       "file_type": "code",
-      "norm_label": "roominviteinboxlifecycle",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L75"
+      "source_location": "L24"
     },
     {
       "id": "apps_web_lib_anidachi_auth_account_inbox_roominviteinboxlifecycleinput",
@@ -14254,7 +14253,7 @@
       "file_type": "code",
       "norm_label": "roominviteinboxlifecycleinput",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L15"
+      "source_location": "L16"
     },
     {
       "id": "packages_protocol_src_account_accountinboxcounts",
@@ -29257,7 +29256,7 @@
       "file_type": "code",
       "norm_label": "publicdatabaseerror()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1921"
+      "source_location": "L1946"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_v3_routes_createwatchhistoryv3routehandlers",
@@ -63314,7 +63313,7 @@
       "file_type": "code",
       "norm_label": "buildhostauthoritativewatchhistoryroomsource()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1198"
+      "source_location": "L1212"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_v3_buildwatchhistorytitleepisodesv3response",
@@ -63362,7 +63361,7 @@
       "file_type": "code",
       "norm_label": "compareepisoderows()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1647"
+      "source_location": "L1672"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_v3_compareobservationdescending",
@@ -63374,7 +63373,7 @@
       "file_type": "code",
       "norm_label": "compareobservationdescending()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1658"
+      "source_location": "L1683"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_v3_databaserowkey",
@@ -63422,7 +63421,7 @@
       "file_type": "code",
       "norm_label": "hasonlykeys()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1852"
+      "source_location": "L1877"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_v3_invaliddatabaseresponse",
@@ -63434,7 +63433,7 @@
       "file_type": "code",
       "norm_label": "invaliddatabaseresponse()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1913"
+      "source_location": "L1938"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_v3_isboundedstring",
@@ -63446,7 +63445,7 @@
       "file_type": "code",
       "norm_label": "isboundedstring()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1861"
+      "source_location": "L1886"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_v3_ishttpsurl",
@@ -63458,7 +63457,7 @@
       "file_type": "code",
       "norm_label": "ishttpsurl()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1908"
+      "source_location": "L1933"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_v3_ishttpurl",
@@ -63470,7 +63469,7 @@
       "file_type": "code",
       "norm_label": "ishttpurl()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1894"
+      "source_location": "L1919"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_v3_ismeaningfulwatchhistoryv3sessionidentity",
@@ -63494,7 +63493,7 @@
       "file_type": "code",
       "norm_label": "isnonnegativeinteger()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1873"
+      "source_location": "L1898"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_v3_isnonnegativenumber",
@@ -63506,7 +63505,7 @@
       "file_type": "code",
       "norm_label": "isnonnegativenumber()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1869"
+      "source_location": "L1894"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_v3_isopaqueepisodecursor",
@@ -63518,7 +63517,7 @@
       "file_type": "code",
       "norm_label": "isopaqueepisodecursor()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1885"
+      "source_location": "L1910"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_v3_ispositiveinteger",
@@ -63530,7 +63529,7 @@
       "file_type": "code",
       "norm_label": "ispositiveinteger()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1877"
+      "source_location": "L1902"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_v3_isprogress",
@@ -63542,7 +63541,7 @@
       "file_type": "code",
       "norm_label": "isprogress()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1881"
+      "source_location": "L1906"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_v3_isrecord",
@@ -63554,7 +63553,7 @@
       "file_type": "code",
       "norm_label": "isrecord()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1848"
+      "source_location": "L1873"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_v3_istimestamp",
@@ -63566,7 +63565,7 @@
       "file_type": "code",
       "norm_label": "istimestamp()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1865"
+      "source_location": "L1890"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_v3_isuuid",
@@ -63578,7 +63577,7 @@
       "file_type": "code",
       "norm_label": "isuuid()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1857"
+      "source_location": "L1882"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_v3_listwatchhistorytitleepisodesv3",
@@ -63626,7 +63625,7 @@
       "file_type": "code",
       "norm_label": "loadcanonicalsessions()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1330"
+      "source_location": "L1353"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_v3_loadexactwatchhistorysessionenrichment",
@@ -63638,7 +63637,7 @@
       "file_type": "code",
       "norm_label": "loadexactwatchhistorysessionenrichment()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1246"
+      "source_location": "L1260"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_v3_loadwatchhistorybatches",
@@ -63662,7 +63661,7 @@
       "file_type": "code",
       "norm_label": "loadwatchhistorysessionenrichmentforids()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1284"
+      "source_location": "L1298"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_v3_mapprogressrowtoepisode",
@@ -63674,7 +63673,7 @@
       "file_type": "code",
       "norm_label": "mapprogressrowtoepisode()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1616"
+      "source_location": "L1641"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_v3_normalizewatchhistorypublicprofile",
@@ -63698,7 +63697,7 @@
       "file_type": "code",
       "norm_label": "parsehistorysessionrecord()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1668"
+      "source_location": "L1693"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_v3_parseparticipantdatabaserow",
@@ -63710,7 +63709,7 @@
       "file_type": "code",
       "norm_label": "parseparticipantdatabaserow()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1798"
+      "source_location": "L1823"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_v3_parseprogressrow",
@@ -63722,7 +63721,7 @@
       "file_type": "code",
       "norm_label": "parseprogressrow()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1692"
+      "source_location": "L1717"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_v3_parseresourceboundedwatchhistorypage",
@@ -63734,7 +63733,7 @@
       "file_type": "code",
       "norm_label": "parseresourceboundedwatchhistorypage()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1467"
+      "source_location": "L1492"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_v3_parsesessiondatabaserow",
@@ -63746,7 +63745,7 @@
       "file_type": "code",
       "norm_label": "parsesessiondatabaserow()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1751"
+      "source_location": "L1776"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_v3_parsewatchhistorycatalogprojection",
@@ -63758,7 +63757,7 @@
       "file_type": "code",
       "norm_label": "parsewatchhistorycatalogprojection()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1608"
+      "source_location": "L1633"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_v3_parsewatchhistorycursor",
@@ -63770,7 +63769,7 @@
       "file_type": "code",
       "norm_label": "parsewatchhistorycursor()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1828"
+      "source_location": "L1853"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_v3_parsewatchhistorytitleepisodespage",
@@ -63782,7 +63781,7 @@
       "file_type": "code",
       "norm_label": "parsewatchhistorytitleepisodespage()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1516"
+      "source_location": "L1541"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_v3_parsewatchhistorytitlesummary",
@@ -63794,7 +63793,7 @@
       "file_type": "code",
       "norm_label": "parsewatchhistorytitlesummary()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1562"
+      "source_location": "L1587"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_v3_unavailablecatalog",
@@ -70288,7 +70287,7 @@
       "file_type": "code",
       "norm_label": ".constructor()",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L67"
+      "source_location": "L68"
     },
     {
       "id": "apps_web_lib_anidachi_auth_account_inbox_accountinboxcountsfromrow",
@@ -70300,7 +70299,7 @@
       "file_type": "code",
       "norm_label": "accountinboxcountsfromrow()",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L446"
+      "source_location": "L458"
     },
     {
       "id": "apps_web_lib_anidachi_auth_account_inbox_accountinboxdatabaseerror",
@@ -70312,7 +70311,7 @@
       "file_type": "code",
       "norm_label": "accountinboxdatabaseerror()",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L470"
+      "source_location": "L482"
     },
     {
       "id": "apps_web_lib_anidachi_auth_account_inbox_accountinboxitemfromrow",
@@ -70324,7 +70323,7 @@
       "file_type": "code",
       "norm_label": "accountinboxitemfromrow()",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L277"
+      "source_location": "L289"
     },
     {
       "id": "apps_web_lib_anidachi_auth_account_inbox_buildaccountinboxpage",
@@ -70336,7 +70335,7 @@
       "file_type": "code",
       "norm_label": "buildaccountinboxpage()",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L106"
+      "source_location": "L107"
     },
     {
       "id": "apps_web_lib_anidachi_auth_account_inbox_buildaccountinboxresponsefromdatabase",
@@ -70348,7 +70347,7 @@
       "file_type": "code",
       "norm_label": "buildaccountinboxresponsefromdatabase()",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L188"
+      "source_location": "L200"
     },
     {
       "id": "apps_web_lib_anidachi_auth_account_inbox_compareinboxitems",
@@ -70360,7 +70359,7 @@
       "file_type": "code",
       "norm_label": "compareinboxitems()",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L384"
+      "source_location": "L396"
     },
     {
       "id": "apps_web_lib_anidachi_auth_account_inbox_compareinboxitemtocursor",
@@ -70372,7 +70371,7 @@
       "file_type": "code",
       "norm_label": "compareinboxitemtocursor()",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L393"
+      "source_location": "L405"
     },
     {
       "id": "apps_web_lib_anidachi_auth_account_inbox_countinboxitems",
@@ -70384,7 +70383,7 @@
       "file_type": "code",
       "norm_label": "countinboxitems()",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L362"
+      "source_location": "L374"
     },
     {
       "id": "apps_web_lib_anidachi_auth_account_inbox_databasecount",
@@ -70396,7 +70395,7 @@
       "file_type": "code",
       "norm_label": "databasecount()",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L457"
+      "source_location": "L469"
     },
     {
       "id": "apps_web_lib_anidachi_auth_account_inbox_decodeinboxcursor",
@@ -70408,7 +70407,7 @@
       "file_type": "code",
       "norm_label": "decodeinboxcursor()",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L419"
+      "source_location": "L431"
     },
     {
       "id": "apps_web_lib_anidachi_auth_account_inbox_encodeinboxcursor",
@@ -70420,7 +70419,7 @@
       "file_type": "code",
       "norm_label": "encodeinboxcursor()",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L408"
+      "source_location": "L420"
     },
     {
       "id": "apps_web_lib_anidachi_auth_account_inbox_encodeinboxcursorparts",
@@ -70432,7 +70431,7 @@
       "file_type": "code",
       "norm_label": "encodeinboxcursorparts()",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L412"
+      "source_location": "L424"
     },
     {
       "id": "apps_web_lib_anidachi_auth_account_inbox_inboxentrykey",
@@ -70444,7 +70443,7 @@
       "file_type": "code",
       "norm_label": "inboxentrykey()",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L442"
+      "source_location": "L454"
     },
     {
       "id": "apps_web_lib_anidachi_auth_account_inbox_inboxitemkey",
@@ -70456,7 +70455,7 @@
       "file_type": "code",
       "norm_label": "inboxitemkey()",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L402"
+      "source_location": "L414"
     },
     {
       "id": "apps_web_lib_anidachi_auth_account_inbox_listaccountinbox",
@@ -70468,7 +70467,7 @@
       "file_type": "code",
       "norm_label": "listaccountinbox()",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L137"
+      "source_location": "L138"
     },
     {
       "id": "apps_web_lib_anidachi_auth_account_inbox_markaccountinboxitemsseen",
@@ -70480,7 +70479,7 @@
       "file_type": "code",
       "norm_label": "markaccountinboxitemsseen()",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L216"
+      "source_location": "L228"
     },
     {
       "id": "apps_web_lib_anidachi_auth_account_inbox_routes_accountinboxerrorresponse",
@@ -70588,7 +70587,7 @@
       "file_type": "code",
       "norm_label": "unique()",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L466"
+      "source_location": "L478"
     },
     {
       "id": "apps_web_lib_anidachi_auth_account_response_createownedaccountresponsemeta",
@@ -71859,7 +71858,7 @@
       "file_type": "code",
       "norm_label": "browsewatchhistoryoptionsv3()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-browse.ts",
-      "source_location": "L462"
+      "source_location": "L476"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_browse_browsewatchhistorysessionsv3",
@@ -71871,7 +71870,7 @@
       "file_type": "code",
       "norm_label": "browsewatchhistorysessionsv3()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-browse.ts",
-      "source_location": "L454"
+      "source_location": "L468"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_browse_browsewatchhistorytitleepisodesv3",
@@ -71883,7 +71882,7 @@
       "file_type": "code",
       "norm_label": "browsewatchhistorytitleepisodesv3()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-browse.ts",
-      "source_location": "L446"
+      "source_location": "L460"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_browse_browsewatchhistoryv3",
@@ -71895,7 +71894,7 @@
       "file_type": "code",
       "norm_label": "browsewatchhistoryv3()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-browse.ts",
-      "source_location": "L438"
+      "source_location": "L452"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_browse_invaliddatabase",
@@ -71943,7 +71942,7 @@
       "file_type": "code",
       "norm_label": "readwatchhistorybrowsev3()",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-browse.ts",
-      "source_location": "L166"
+      "source_location": "L176"
     },
     {
       "id": "packages_protocol_src_watch_history_browse_getwatchhistorybrowsesourcemodes",
@@ -131149,7 +131148,7 @@
       "file_type": "code",
       "norm_label": "parseboundedwatchhistorypage",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1514"
+      "source_location": "L1539"
     },
     {
       "id": "packages_protocol_src_watch_history_watchhistoryresponseschema",
@@ -240722,20 +240721,19 @@
     {
       "id": "docs_web_pooler_document",
       "label": "PostgreSQL pooler",
-      "rationale": "Separate staging and production rollout and rollback instructions. The instructions do not document completed activation.",
       "file_type": "document",
       "source_file": "docs/web-pooler.md",
-      "source_location": "L1",
+      "source_location": "L1-L79",
       "source_url": null,
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "_origin": "semantic"
+      "_origin": "semantic",
+      "description": "Deployment, scope, verification and rollback for server-side Supavisor access."
     },
     {
       "id": "docs_web_pooler_scope",
       "label": "Exact environment, Git branch and Supabase project checks",
-      "rationale": "Only exact staging Preview and main Production can opt in, with fixed endpoints and independent credentials. Leave the switch unset on other previews. Reject an enabled mismatch before sending account data.",
       "file_type": "concept",
       "source_file": "docs/web-pooler.md",
       "source_location": "L3-L12",
@@ -240743,12 +240741,12 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "_origin": "semantic"
+      "_origin": "semantic",
+      "description": "The server rejects mismatched enabled targets before sending account data. Every allowed target has its own fixed endpoint and password. Other previews leave the switch unset."
     },
     {
       "id": "docs_web_pooler_supavisor",
       "label": "Supavisor transaction mode on port 6543",
-      "rationale": "Verify hostnames with the migration trust roots. Update the bundled CA JSON on rotation and run the parity test.",
       "file_type": "concept",
       "source_file": "docs/web-pooler.md",
       "source_location": "L13-L16",
@@ -240756,25 +240754,26 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "_origin": "semantic"
+      "_origin": "semantic",
+      "description": "Hostname verification uses the migration runner trust roots. Rotate the bundled CA JSON with the migration CA and check parity. HTTP is the default."
     },
     {
       "id": "docs_web_pooler_restricted_role",
       "label": "Restricted web login and caller ownership",
-      "rationale": "The login may invoke seven functions for any supplied ID. The server must authenticate each caller and choose the owner. Keep the password confidential.",
+      "rationale": "A caller-supplied identifier can select another account, so the server must authenticate and choose the owner.",
       "file_type": "concept",
       "source_file": "docs/web-pooler.md",
-      "source_location": "L18-L21",
+      "source_location": "L18-L20",
       "source_url": null,
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "_origin": "semantic"
+      "_origin": "semantic",
+      "description": "The server authenticates the caller and selects the owner. The credential can invoke functions with supplied IDs even though it lacks direct table access."
     },
     {
       "id": "docs_web_pooler_projections",
       "label": "Three private per-owner projections",
-      "rationale": "Only selected identity, profile and watch settings fields are exposed. The login cannot read tables directly.",
       "file_type": "concept",
       "source_file": "docs/web-pooler.md",
       "source_location": "L20-L21",
@@ -240782,12 +240781,12 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "_origin": "semantic"
+      "_origin": "semantic",
+      "description": "Identity, profile and watch settings expose selected fields."
     },
     {
       "id": "docs_web_pooler_authorities",
       "label": "Four existing database authorities",
-      "rationale": "History access, personal history, Free20 context and trial rate checks retain locks, writes and both history fences.",
       "file_type": "concept",
       "source_file": "docs/web-pooler.md",
       "source_location": "L22-L24",
@@ -240795,72 +240794,74 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "_origin": "semantic"
+      "_origin": "semantic",
+      "description": "History access, personal history, Free20 context and trial rate checks retain their SQL implementations, locks and possible writes. Both history authorization checks still run."
     },
     {
       "id": "docs_web_pooler_http",
       "label": "Remaining HTTP paths",
-      "rationale": "Settings creation, sign-in writes, payments and room recovery retain their existing transport.",
       "file_type": "concept",
       "source_file": "docs/web-pooler.md",
-      "source_location": "L24-L25",
+      "source_location": "L24-L45",
       "source_url": null,
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "_origin": "semantic"
+      "_origin": "semantic",
+      "description": "Sign-in writes, payments, room recovery, missing settings creation, marking items seen and display-name batches use HTTP. Older deployments can still use the original RPCs."
     },
     {
       "id": "docs_web_pooler_enable",
       "label": "Migrate and enable one deployment",
-      "rationale": "Apply the matching branch workflow migration, verify NOLOGIN grants and keep the working HTTP deployment. Enable login with a fresh high-entropy password through a protected channel. Store it only in the matching sensitive Vercel variable. Keep credentials out of SQL history, source, shell arguments and reports. Verify TLS, denied table access and isolated functions, then enable and redeploy the verified revision.",
       "file_type": "concept",
       "source_file": "docs/web-pooler.md",
-      "source_location": "L27-L37",
+      "source_location": "L53-L63",
       "source_url": null,
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "_origin": "semantic"
+      "_origin": "semantic",
+      "description": "Apply the matching branch migration, verify grants and provision the initial passwordless NOLOGIN role via a protected channel. Enable LOGIN and store its unique secret in the matching sensitive Vercel variable. Test TLS, grants and functions before enabling and redeploying."
     },
     {
       "id": "docs_web_pooler_verification",
       "label": "Controlled account and traffic comparisons",
-      "rationale": "Check the staging gate and noindex. Compare two owners, missing and valid context and history. Compare statement counts, HTTP and connection logs, latency, failures and memory duration under representative traffic.",
       "file_type": "concept",
       "source_file": "docs/web-pooler.md",
-      "source_location": "L38-L44",
+      "source_location": "L47-L70",
       "source_url": null,
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "_origin": "semantic"
+      "_origin": "semantic",
+      "description": "Use rollback-only SQL tests and isolated accounts to compare transports, paid and free access, missing and valid context, history pagination, owner mismatch and both inbox versions. Check the staging gate and noindex, restricted role statements, HTTP and database logs, latency, errors and Vercel memory duration."
     },
     {
       "id": "docs_web_pooler_capacity",
       "label": "Client reuse and independent limits",
-      "rationale": "Each warm process shares up to three clients with five-second idle expiry. The role allows eight PostgreSQL sessions. Supavisor client limits are separate.",
       "file_type": "concept",
       "source_file": "docs/web-pooler.md",
-      "source_location": "L41-L43",
+      "source_location": "L67-L69",
       "source_url": null,
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "_origin": "semantic"
+      "_origin": "semantic",
+      "description": "Each warm process shares up to three clients, closing idle clients after five seconds. The database role caps PostgreSQL sessions at eight. Supavisor client limits are separate."
     },
     {
       "id": "docs_web_pooler_rollback",
       "label": "Restore the verified HTTP deployment",
-      "rationale": "Restore the affected environment’s verified HTTP deployment or set its switch to zero and redeploy. Recheck account and history. Never replay uncertain writes. Drain previous deployments during rotation or retirement, account for open sessions and re-provision after restore. No data conversion is required.",
+      "rationale": "A write with an uncertain outcome may already have committed. Never retry it on another transport.",
       "file_type": "concept",
       "source_file": "docs/web-pooler.md",
-      "source_location": "L46-L53",
+      "source_location": "L72-L79",
       "source_url": null,
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "_origin": "semantic"
+      "_origin": "semantic",
+      "description": "Restore the HTTP deployment or disable the flag and redeploy. Recheck account and history responses. Drain old deployments for access retirement or rotation and account for existing sessions. Re-provision the password after a restore. No data reversal is needed."
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_grid_restoreprimecatalognavigation",
@@ -240935,7 +240936,7 @@
       "label": "Operation",
       "file_type": "code",
       "source_file": "apps/web/lib/anidachi-auth/web-pool.ts",
-      "source_location": "L51",
+      "source_location": "L61",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -240945,7 +240946,7 @@
       "label": "Args",
       "file_type": "code",
       "source_file": "apps/web/lib/anidachi-auth/web-pool.ts",
-      "source_location": "L52",
+      "source_location": "L62",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -240955,7 +240956,7 @@
       "label": "Result",
       "file_type": "code",
       "source_file": "apps/web/lib/anidachi-auth/web-pool.ts",
-      "source_location": "L61",
+      "source_location": "L83",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -240965,7 +240966,7 @@
       "label": "runtime",
       "file_type": "code",
       "source_file": "apps/web/lib/anidachi-auth/web-pool.ts",
-      "source_location": "L64",
+      "source_location": "L86",
       "_origin": "ast"
     },
     {
@@ -240973,7 +240974,7 @@
       "label": "getPool()",
       "file_type": "code",
       "source_file": "apps/web/lib/anidachi-auth/web-pool.ts",
-      "source_location": "L65",
+      "source_location": "L87",
       "_callable": true,
       "metadata": {
         "unresolved_calls": [
@@ -240981,7 +240982,7 @@
             "callee": "on",
             "receiver_type": "Pool",
             "lang": "typescript",
-            "line": "L83",
+            "line": "L105",
             "file": "apps/web/lib/anidachi-auth/web-pool.ts"
           }
         ]
@@ -240993,7 +240994,7 @@
       "label": "expected",
       "file_type": "code",
       "source_file": "apps/web/lib/anidachi-auth/web-pool.ts",
-      "source_location": "L89",
+      "source_location": "L111",
       "_origin": "ast"
     },
     {
@@ -241001,7 +241002,7 @@
       "label": "poolQuery()",
       "file_type": "code",
       "source_file": "apps/web/lib/anidachi-auth/web-pool.ts",
-      "source_location": "L101",
+      "source_location": "L126",
       "_callable": true,
       "metadata": {
         "unresolved_calls": [
@@ -241009,7 +241010,7 @@
             "callee": "connect",
             "receiver_type": "Pool",
             "lang": "typescript",
-            "line": "L116",
+            "line": "L141",
             "file": "apps/web/lib/anidachi-auth/web-pool.ts"
           }
         ]
@@ -241021,7 +241022,7 @@
       "label": "poolSettings()",
       "file_type": "code",
       "source_file": "apps/web/lib/anidachi-auth/web-pool.ts",
-      "source_location": "L153",
+      "source_location": "L199",
       "_callable": true,
       "_origin": "ast"
     },
@@ -241145,28 +241146,28 @@
     {
       "id": "docs_web_pooler_staging_target",
       "label": "Staging Preview in Singapore",
-      "rationale": "The staging branch targets the Singapore pooler for project cyppqpprkygjloyfvvvj.",
       "file_type": "concept",
       "source_file": "docs/web-pooler.md",
-      "source_location": "L8",
+      "source_location": "L6-L8",
       "source_url": null,
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "_origin": "semantic"
+      "_origin": "semantic",
+      "description": "The staging branch targets the Singapore Supabase project."
     },
     {
       "id": "docs_web_pooler_production_target",
       "label": "Production main in the western US",
-      "rationale": "The main branch targets the western US pooler for project bynsjjxzatxndzjkogim.",
       "file_type": "concept",
       "source_file": "docs/web-pooler.md",
-      "source_location": "L9",
+      "source_location": "L6-L9",
       "source_url": null,
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "_origin": "semantic"
+      "_origin": "semantic",
+      "description": "The main branch targets the western US Supabase project."
     },
     {
       "id": "apps_web_lib_anidachi_auth_web_pool_test_prod",
@@ -241199,6 +241200,169 @@
       "source_file": "apps/web/lib/anidachi-auth/web-pool.ts",
       "source_location": "L16",
       "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_web_pooler_reads_migration",
+      "label": "20261207100000_web_pool_reads.sql",
+      "file_type": "concept",
+      "source_file": "docs/web-pooler.md",
+      "source_location": "L27-L31",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "description": "Apply and verify the migration before deploying new callers to any enabled environment, including a future main release. Old RPCs remain available.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_web_pooler_settings_read",
+      "label": "Read settings before creating a row",
+      "file_type": "concept",
+      "source_file": "docs/web-pooler.md",
+      "source_location": "L33-L35",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "description": "Read existing settings once. Only a missing row triggers conflict-safe HTTP creation and a fresh read of the winning row. Stop on read failure. Settings and authorization decisions remain uncached.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_web_pooler_context_challenge",
+      "label": "Free20 missing-proof challenge",
+      "file_type": "concept",
+      "source_file": "docs/web-pooler.md",
+      "source_location": "L36-L39",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "description": "Run the original authority. After subtransaction rollback only the expected missing-proof exception becomes a challenge result. Preserve client behavior and handling of invalid proof, contention and unexpected failures.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_web_pooler_history_pages",
+      "label": "History pages and filters",
+      "file_type": "concept",
+      "source_file": "docs/web-pooler.md",
+      "source_location": "L40-L41",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "description": "Private entry points call the same underlying functions for history pages and filters.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_web_pooler_inbox_versions",
+      "label": "Both inbox versions",
+      "file_type": "concept",
+      "source_file": "docs/web-pooler.md",
+      "source_location": "L40-L42",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "description": "Private entry points call the original inbox functions. Marking items seen stays on HTTP.",
+      "rationale": "Reconciliation may write invitation state, so a timeout must never trigger replay.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_web_pooler_session_batches",
+      "label": "Owner-scoped session and participant batches",
+      "file_type": "concept",
+      "source_file": "docs/web-pooler.md",
+      "source_location": "L43-L45",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "description": "Bind at most 100 IDs per batch and require the owner to participate. Project the requested fields with stable order and exact totals. Display names still use HTTP batches.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_web_pooler_ingestion_comparison",
+      "label": "Log ingestion comparison",
+      "file_type": "concept",
+      "source_file": "docs/web-pooler.md",
+      "source_location": "L49-L51",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "description": "Compare complete billing days with similar traffic using role statement counts, gateway logs and PostgreSQL logs.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_lib_anidachi_auth_account_inbox_roominviteinboxlifecycle_3811f2d80cef",
+      "label": "roomInviteInboxLifecycle()",
+      "file_type": "code",
+      "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
+      "source_location": "L76",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_lib_anidachi_auth_account_inbox_accountinboxpagerpcdata_6a5d0d6de88b",
+      "label": "accountInboxPageRpcData()",
+      "file_type": "code",
+      "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
+      "source_location": "L266",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_lib_anidachi_auth_watch_history_v3_loadpoolsessionpage",
+      "label": "loadPoolSessionPage()",
+      "file_type": "code",
+      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
+      "source_location": "L1343",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_lib_anidachi_auth_web_pool_reads_test",
+      "label": "web-pool-reads.test.ts",
+      "file_type": "code",
+      "source_file": "apps/web/lib/anidachi-auth/web-pool-reads.test.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_lib_anidachi_auth_web_pool_reads_test_now",
+      "label": "now",
+      "file_type": "code",
+      "source_file": "apps/web/lib/anidachi-auth/web-pool-reads.test.ts",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_lib_anidachi_auth_web_pool_reads_test_settings",
+      "label": "settings",
+      "file_type": "code",
+      "source_file": "apps/web/lib/anidachi-auth/web-pool-reads.test.ts",
+      "source_location": "L16",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_lib_anidachi_auth_web_pool_reads_test_setup",
+      "label": "setup()",
+      "file_type": "code",
+      "source_file": "apps/web/lib/anidachi-auth/web-pool-reads.test.ts",
+      "source_location": "L22",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "after",
+            "receiver_type": "TestContext",
+            "lang": "typescript",
+            "line": "L39",
+            "file": "apps/web/lib/anidachi-auth/web-pool-reads.test.ts"
+          }
+        ]
+      },
       "_origin": "ast"
     }
   ],
@@ -287796,10 +287960,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L450",
+      "source_location": "L462",
       "weight": 1.0
     },
     {
@@ -287808,10 +287971,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L475",
+      "source_location": "L487",
       "weight": 1.0
     },
     {
@@ -287820,10 +287982,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L119",
+      "source_location": "L120",
       "weight": 1.0
     },
     {
@@ -287832,10 +287993,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L120",
+      "source_location": "L121",
       "weight": 1.0
     },
     {
@@ -287844,10 +288004,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L122",
+      "source_location": "L123",
       "weight": 1.0
     },
     {
@@ -287856,10 +288015,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L129",
+      "source_location": "L130",
       "weight": 1.0
     },
     {
@@ -287868,10 +288026,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L133",
+      "source_location": "L134",
       "weight": 1.0
     },
     {
@@ -287880,10 +288037,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L198",
+      "source_location": "L210",
       "weight": 1.0
     },
     {
@@ -287892,10 +288048,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L203",
+      "source_location": "L215",
       "weight": 1.0
     },
     {
@@ -287904,10 +288059,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L205",
+      "source_location": "L217",
       "weight": 1.0
     },
     {
@@ -287916,10 +288070,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L208",
+      "source_location": "L220",
       "weight": 1.0
     },
     {
@@ -287928,10 +288081,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L210",
+      "source_location": "L222",
       "weight": 1.0
     },
     {
@@ -287964,10 +288116,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L390",
+      "source_location": "L402",
       "weight": 1.0
     },
     {
@@ -287976,10 +288127,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L399",
+      "source_location": "L411",
       "weight": 1.0
     },
     {
@@ -287988,10 +288138,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L409",
+      "source_location": "L421",
       "weight": 1.0
     },
     {
@@ -288000,10 +288149,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L409",
+      "source_location": "L421",
       "weight": 1.0
     },
     {
@@ -288012,10 +288160,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L144",
+      "source_location": "L145",
       "weight": 1.0
     },
     {
@@ -288024,10 +288171,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L145",
+      "source_location": "L146",
       "weight": 1.0
     },
     {
@@ -288036,10 +288182,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L156",
+      "source_location": "L157",
       "weight": 1.0
     },
     {
@@ -288048,10 +288193,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L164",
+      "source_location": "L176",
       "weight": 1.0
     },
     {
@@ -288060,10 +288204,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L177",
+      "source_location": "L189",
       "weight": 1.0
     },
     {
@@ -288072,10 +288215,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L180",
+      "source_location": "L192",
       "weight": 1.0
     },
     {
@@ -288084,10 +288226,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L223",
+      "source_location": "L235",
       "weight": 1.0
     },
     {
@@ -288096,10 +288237,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L224",
+      "source_location": "L236",
       "weight": 1.0
     },
     {
@@ -288108,10 +288248,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L227",
+      "source_location": "L239",
       "weight": 1.0
     },
     {
@@ -288120,10 +288259,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L238",
+      "source_location": "L250",
       "weight": 1.0
     },
     {
@@ -288132,10 +288270,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L244",
+      "source_location": "L256",
       "weight": 1.0
     },
     {
@@ -288144,10 +288281,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L246",
+      "source_location": "L258",
       "weight": 1.0
     },
     {
@@ -293820,7 +293956,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-browse.ts",
-      "source_location": "L465",
+      "source_location": "L479",
       "weight": 1.0
     },
     {
@@ -293831,7 +293967,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-browse.ts",
-      "source_location": "L457",
+      "source_location": "L471",
       "weight": 1.0
     },
     {
@@ -293842,7 +293978,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-browse.ts",
-      "source_location": "L449",
+      "source_location": "L463",
       "weight": 1.0
     },
     {
@@ -293853,7 +293989,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-browse.ts",
-      "source_location": "L441",
+      "source_location": "L455",
       "weight": 1.0
     },
     {
@@ -293899,7 +294035,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-browse.ts",
-      "source_location": "L176",
+      "source_location": "L186",
       "weight": 1.0
     },
     {
@@ -293910,7 +294046,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-browse.ts",
-      "source_location": "L182",
+      "source_location": "L196",
       "weight": 1.0
     },
     {
@@ -293922,7 +294058,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-browse.ts",
-      "source_location": "L188",
+      "source_location": "L202",
       "weight": 1.0
     },
     {
@@ -293933,7 +294069,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-browse.ts",
-      "source_location": "L199",
+      "source_location": "L213",
       "weight": 1.0
     },
     {
@@ -293944,7 +294080,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-browse.ts",
-      "source_location": "L229",
+      "source_location": "L243",
       "weight": 1.0
     },
     {
@@ -293955,7 +294091,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-browse.ts",
-      "source_location": "L256",
+      "source_location": "L270",
       "weight": 1.0
     },
     {
@@ -293966,7 +294102,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-browse.ts",
-      "source_location": "L320",
+      "source_location": "L334",
       "weight": 1.0
     },
     {
@@ -294375,7 +294511,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1205",
+      "source_location": "L1219",
       "weight": 1.0
     },
     {
@@ -294386,7 +294522,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1207",
+      "source_location": "L1221",
       "weight": 1.0
     },
     {
@@ -294397,7 +294533,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1220",
+      "source_location": "L1234",
       "weight": 1.0
     },
     {
@@ -294408,7 +294544,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1223",
+      "source_location": "L1237",
       "weight": 1.0
     },
     {
@@ -294419,7 +294555,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1230",
+      "source_location": "L1244",
       "weight": 1.0
     },
     {
@@ -294540,7 +294676,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1653",
+      "source_location": "L1678",
       "weight": 1.0
     },
     {
@@ -294661,7 +294797,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1914",
+      "source_location": "L1939",
       "weight": 1.0
     },
     {
@@ -294672,7 +294808,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1909",
+      "source_location": "L1934",
       "weight": 1.0
     },
     {
@@ -294683,7 +294819,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1874",
+      "source_location": "L1899",
       "weight": 1.0
     },
     {
@@ -294694,7 +294830,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1878",
+      "source_location": "L1903",
       "weight": 1.0
     },
     {
@@ -294705,7 +294841,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1882",
+      "source_location": "L1907",
       "weight": 1.0
     },
     {
@@ -294881,7 +295017,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1336",
+      "source_location": "L1359",
       "weight": 1.0
     },
     {
@@ -294892,7 +295028,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1400",
+      "source_location": "L1425",
       "weight": 1.0
     },
     {
@@ -294903,7 +295039,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1407",
+      "source_location": "L1432",
       "weight": 1.0
     },
     {
@@ -294914,7 +295050,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1412",
+      "source_location": "L1437",
       "weight": 1.0
     },
     {
@@ -294925,7 +295061,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1412",
+      "source_location": "L1437",
       "weight": 1.0
     },
     {
@@ -294936,7 +295072,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1412",
+      "source_location": "L1437",
       "weight": 1.0
     },
     {
@@ -294947,7 +295083,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1429",
+      "source_location": "L1454",
       "weight": 1.0
     },
     {
@@ -294958,7 +295094,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1258",
+      "source_location": "L1272",
       "weight": 1.0
     },
     {
@@ -294969,7 +295105,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1264",
+      "source_location": "L1278",
       "weight": 1.0
     },
     {
@@ -294980,7 +295116,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1264",
+      "source_location": "L1278",
       "weight": 1.0
     },
     {
@@ -294991,7 +295127,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1265",
+      "source_location": "L1279",
       "weight": 1.0
     },
     {
@@ -295002,7 +295138,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1275",
+      "source_location": "L1289",
       "weight": 1.0
     },
     {
@@ -295024,7 +295160,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1302",
+      "source_location": "L1315",
       "weight": 1.0
     },
     {
@@ -295035,7 +295171,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1305",
+      "source_location": "L1318",
       "weight": 1.0
     },
     {
@@ -295139,143 +295275,11 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1670",
+      "source_location": "L1695",
       "weight": 1.0
     },
     {
       "source": "apps_web_lib_anidachi_auth_watch_history_v3_parsehistorysessionrecord",
-      "target": "apps_web_lib_anidachi_auth_watch_history_v3_hasonlykeys",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "context": "call",
-      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1671",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parsehistorysessionrecord",
-      "target": "apps_web_lib_anidachi_auth_watch_history_v3_isboundedstring",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "context": "call",
-      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1677",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parsehistorysessionrecord",
-      "target": "apps_web_lib_anidachi_auth_watch_history_v3_invaliddatabaseresponse",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "context": "call",
-      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1680",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parseparticipantdatabaserow",
-      "target": "apps_web_lib_anidachi_auth_watch_history_v3_invaliddatabaseresponse",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "context": "call",
-      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1799",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parseparticipantdatabaserow",
-      "target": "apps_web_lib_anidachi_auth_watch_history_v3_isrecord",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "context": "call",
-      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1799",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parseparticipantdatabaserow",
-      "target": "apps_web_lib_anidachi_auth_watch_history_v3_hasonlykeys",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "context": "call",
-      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1802",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parseparticipantdatabaserow",
-      "target": "apps_web_lib_anidachi_auth_watch_history_v3_isuuid",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "context": "call",
-      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1813",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parseparticipantdatabaserow",
-      "target": "apps_web_lib_anidachi_auth_watch_history_v3_isnonnegativenumber",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "context": "call",
-      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1817",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parseparticipantdatabaserow",
-      "target": "apps_web_lib_anidachi_auth_watch_history_v3_isprogress",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "context": "call",
-      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1818",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parseparticipantdatabaserow",
-      "target": "apps_web_lib_anidachi_auth_watch_history_v3_istimestamp",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "context": "call",
-      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1819",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parseprogressrow",
-      "target": "apps_web_lib_anidachi_auth_watch_history_v3_invaliddatabaseresponse",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "context": "call",
-      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1693",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parseprogressrow",
-      "target": "apps_web_lib_anidachi_auth_watch_history_v3_isrecord",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "context": "call",
-      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1693",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parseprogressrow",
       "target": "apps_web_lib_anidachi_auth_watch_history_v3_hasonlykeys",
       "relation": "calls",
       "_origin": "ast",
@@ -295286,6 +295290,138 @@
       "weight": 1.0
     },
     {
+      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parsehistorysessionrecord",
+      "target": "apps_web_lib_anidachi_auth_watch_history_v3_isboundedstring",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "context": "call",
+      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
+      "source_location": "L1702",
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parsehistorysessionrecord",
+      "target": "apps_web_lib_anidachi_auth_watch_history_v3_invaliddatabaseresponse",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "context": "call",
+      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
+      "source_location": "L1705",
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parseparticipantdatabaserow",
+      "target": "apps_web_lib_anidachi_auth_watch_history_v3_invaliddatabaseresponse",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "context": "call",
+      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
+      "source_location": "L1824",
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parseparticipantdatabaserow",
+      "target": "apps_web_lib_anidachi_auth_watch_history_v3_isrecord",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "context": "call",
+      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
+      "source_location": "L1824",
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parseparticipantdatabaserow",
+      "target": "apps_web_lib_anidachi_auth_watch_history_v3_hasonlykeys",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "context": "call",
+      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
+      "source_location": "L1827",
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parseparticipantdatabaserow",
+      "target": "apps_web_lib_anidachi_auth_watch_history_v3_isuuid",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "context": "call",
+      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
+      "source_location": "L1838",
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parseparticipantdatabaserow",
+      "target": "apps_web_lib_anidachi_auth_watch_history_v3_isnonnegativenumber",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "context": "call",
+      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
+      "source_location": "L1842",
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parseparticipantdatabaserow",
+      "target": "apps_web_lib_anidachi_auth_watch_history_v3_isprogress",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "context": "call",
+      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
+      "source_location": "L1843",
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parseparticipantdatabaserow",
+      "target": "apps_web_lib_anidachi_auth_watch_history_v3_istimestamp",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "context": "call",
+      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
+      "source_location": "L1844",
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parseprogressrow",
+      "target": "apps_web_lib_anidachi_auth_watch_history_v3_invaliddatabaseresponse",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "context": "call",
+      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
+      "source_location": "L1718",
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parseprogressrow",
+      "target": "apps_web_lib_anidachi_auth_watch_history_v3_isrecord",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "context": "call",
+      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
+      "source_location": "L1718",
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parseprogressrow",
+      "target": "apps_web_lib_anidachi_auth_watch_history_v3_hasonlykeys",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "context": "call",
+      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
+      "source_location": "L1721",
+      "weight": 1.0
+    },
+    {
       "source": "apps_web_lib_anidachi_auth_watch_history_v3_parseprogressrow",
       "target": "apps_web_lib_anidachi_auth_watch_history_v3_isuuid",
       "relation": "calls",
@@ -295293,7 +295429,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1720",
+      "source_location": "L1745",
       "weight": 1.0
     },
     {
@@ -295304,7 +295440,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1722",
+      "source_location": "L1747",
       "weight": 1.0
     },
     {
@@ -295315,7 +295451,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1726",
+      "source_location": "L1751",
       "weight": 1.0
     },
     {
@@ -295326,7 +295462,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1732",
+      "source_location": "L1757",
       "weight": 1.0
     },
     {
@@ -295337,7 +295473,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1734",
+      "source_location": "L1759",
       "weight": 1.0
     },
     {
@@ -295348,7 +295484,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1738",
+      "source_location": "L1763",
       "weight": 1.0
     },
     {
@@ -295359,7 +295495,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1739",
+      "source_location": "L1764",
       "weight": 1.0
     },
     {
@@ -295370,7 +295506,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1742",
+      "source_location": "L1767",
       "weight": 1.0
     },
     {
@@ -295381,7 +295517,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1476",
+      "source_location": "L1501",
       "weight": 1.0
     },
     {
@@ -295392,7 +295528,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1477",
+      "source_location": "L1502",
       "weight": 1.0
     },
     {
@@ -295403,7 +295539,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1485",
+      "source_location": "L1510",
       "weight": 1.0
     },
     {
@@ -295414,7 +295550,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1486",
+      "source_location": "L1511",
       "weight": 1.0
     },
     {
@@ -295425,7 +295561,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1491",
+      "source_location": "L1516",
       "weight": 1.0
     },
     {
@@ -295436,7 +295572,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1494",
+      "source_location": "L1519",
       "weight": 1.0
     },
     {
@@ -295447,7 +295583,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1752",
+      "source_location": "L1777",
       "weight": 1.0
     },
     {
@@ -295458,7 +295594,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1752",
+      "source_location": "L1777",
       "weight": 1.0
     },
     {
@@ -295469,7 +295605,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1755",
+      "source_location": "L1780",
       "weight": 1.0
     },
     {
@@ -295480,7 +295616,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1772",
+      "source_location": "L1797",
       "weight": 1.0
     },
     {
@@ -295491,7 +295627,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1774",
+      "source_location": "L1799",
       "weight": 1.0
     },
     {
@@ -295502,7 +295638,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1779",
+      "source_location": "L1804",
       "weight": 1.0
     },
     {
@@ -295513,7 +295649,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1782",
+      "source_location": "L1807",
       "weight": 1.0
     },
     {
@@ -295524,7 +295660,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1784",
+      "source_location": "L1809",
       "weight": 1.0
     },
     {
@@ -295535,7 +295671,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1785",
+      "source_location": "L1810",
       "weight": 1.0
     },
     {
@@ -295546,7 +295682,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1788",
+      "source_location": "L1813",
       "weight": 1.0
     },
     {
@@ -295557,7 +295693,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1612",
+      "source_location": "L1637",
       "weight": 1.0
     },
     {
@@ -295568,7 +295704,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1829",
+      "source_location": "L1854",
       "weight": 1.0
     },
     {
@@ -295579,7 +295715,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1829",
+      "source_location": "L1854",
       "weight": 1.0
     },
     {
@@ -295590,7 +295726,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1830",
+      "source_location": "L1855",
       "weight": 1.0
     },
     {
@@ -295601,78 +295737,12 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1838",
+      "source_location": "L1863",
       "weight": 1.0
     },
     {
       "source": "apps_web_lib_anidachi_auth_watch_history_v3_parsewatchhistorytitleepisodespage",
       "target": "apps_web_lib_anidachi_auth_watch_history_v3_isrecord",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "context": "call",
-      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1521",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parsewatchhistorytitleepisodespage",
-      "target": "apps_web_lib_anidachi_auth_watch_history_v3_hasonlykeys",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "context": "call",
-      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1522",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parsewatchhistorytitleepisodespage",
-      "target": "apps_web_lib_anidachi_auth_watch_history_v3_ispositiveinteger",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "context": "call",
-      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1533",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parsewatchhistorytitleepisodespage",
-      "target": "apps_web_lib_anidachi_auth_watch_history_v3_isboundedstring",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "context": "call",
-      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1535",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parsewatchhistorytitleepisodespage",
-      "target": "apps_web_lib_anidachi_auth_watch_history_v3_isnonnegativeinteger",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "context": "call",
-      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1536",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parsewatchhistorytitleepisodespage",
-      "target": "apps_web_lib_anidachi_auth_watch_history_v3_isopaqueepisodecursor",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "context": "call",
-      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1540",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parsewatchhistorytitleepisodespage",
-      "target": "apps_web_lib_anidachi_auth_watch_history_v3_invaliddatabaseresponse",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -295683,13 +295753,79 @@
     },
     {
       "source": "apps_web_lib_anidachi_auth_watch_history_v3_parsewatchhistorytitleepisodespage",
+      "target": "apps_web_lib_anidachi_auth_watch_history_v3_hasonlykeys",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "context": "call",
+      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
+      "source_location": "L1547",
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parsewatchhistorytitleepisodespage",
+      "target": "apps_web_lib_anidachi_auth_watch_history_v3_ispositiveinteger",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "context": "call",
+      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
+      "source_location": "L1558",
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parsewatchhistorytitleepisodespage",
+      "target": "apps_web_lib_anidachi_auth_watch_history_v3_isboundedstring",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "context": "call",
+      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
+      "source_location": "L1560",
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parsewatchhistorytitleepisodespage",
+      "target": "apps_web_lib_anidachi_auth_watch_history_v3_isnonnegativeinteger",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "context": "call",
+      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
+      "source_location": "L1561",
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parsewatchhistorytitleepisodespage",
+      "target": "apps_web_lib_anidachi_auth_watch_history_v3_isopaqueepisodecursor",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "context": "call",
+      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
+      "source_location": "L1565",
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parsewatchhistorytitleepisodespage",
+      "target": "apps_web_lib_anidachi_auth_watch_history_v3_invaliddatabaseresponse",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "context": "call",
+      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
+      "source_location": "L1571",
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_watch_history_v3_parsewatchhistorytitleepisodespage",
       "target": "apps_web_lib_anidachi_auth_watch_history_v3_parsewatchhistorycatalogprojection",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1548",
+      "source_location": "L1573",
       "weight": 1.0
     },
     {
@@ -295700,7 +295836,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1564",
+      "source_location": "L1589",
       "weight": 1.0
     },
     {
@@ -295711,7 +295847,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1565",
+      "source_location": "L1590",
       "weight": 1.0
     },
     {
@@ -295722,7 +295858,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1575",
+      "source_location": "L1600",
       "weight": 1.0
     },
     {
@@ -295733,7 +295869,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1576",
+      "source_location": "L1601",
       "weight": 1.0
     },
     {
@@ -295744,7 +295880,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1577",
+      "source_location": "L1602",
       "weight": 1.0
     },
     {
@@ -295755,7 +295891,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1585",
+      "source_location": "L1610",
       "weight": 1.0
     },
     {
@@ -295766,7 +295902,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1591",
+      "source_location": "L1616",
       "weight": 1.0
     },
     {
@@ -295777,7 +295913,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1593",
+      "source_location": "L1618",
       "weight": 1.0
     },
     {
@@ -295799,7 +295935,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1923",
+      "source_location": "L1948",
       "weight": 1.0
     },
     {
@@ -295810,7 +295946,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1958",
+      "source_location": "L1983",
       "weight": 1.0
     },
     {
@@ -351386,59 +351522,10 @@
     },
     {
       "source": "apps_web_lib_anidachi_auth_account_inbox",
-      "target": "packages_protocol_src_account_accountinboxcounts",
-      "relation": "imports",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L1",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_lib_anidachi_auth_account_inbox",
-      "target": "packages_protocol_src_account_accountinboxitem",
-      "relation": "imports",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L1",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_lib_anidachi_auth_account_inbox",
-      "target": "packages_protocol_src_account_accountinboxresponse",
-      "relation": "imports",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L1",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_lib_anidachi_auth_account_inbox",
-      "target": "packages_protocol_src_account_accountinboxresponseschema",
-      "relation": "imports",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L6",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_lib_anidachi_auth_account_inbox",
       "target": "apps_web_lib_anidachi_auth_account_response_createownedaccountresponsemeta",
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
       "source_location": "L7",
@@ -351450,7 +351537,6 @@
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
       "source_location": "L8",
@@ -351462,10 +351548,9 @@
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L9",
+      "source_location": "L10",
       "weight": 1.0
     },
     {
@@ -392725,10 +392810,9 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L6",
+      "source_location": "L1",
       "type_only": true,
       "weight": 1.0
     },
@@ -392738,7 +392822,6 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
       "source_location": "L7",
@@ -392750,7 +392833,6 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
       "source_location": "L8",
@@ -392762,10 +392844,9 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L9",
+      "source_location": "L10",
       "weight": 1.0
     },
     {
@@ -455642,9 +455723,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L106",
+      "source_location": "L107",
       "weight": 1.0
     },
     {
@@ -455653,9 +455733,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L137",
+      "source_location": "L138",
       "weight": 1.0
     },
     {
@@ -455664,9 +455743,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L15",
+      "source_location": "L16",
       "weight": 1.0
     },
     {
@@ -455675,9 +455753,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L188",
+      "source_location": "L200",
       "weight": 1.0
     },
     {
@@ -455686,9 +455763,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L216",
+      "source_location": "L228",
       "weight": 1.0
     },
     {
@@ -455697,9 +455773,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L254",
+      "source_location": "L62",
       "weight": 1.0
     },
     {
@@ -455708,9 +455783,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0
     },
     {
@@ -455719,9 +455793,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L277",
+      "source_location": "L289",
       "weight": 1.0
     },
     {
@@ -455730,9 +455803,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L32",
+      "source_location": "L33",
       "weight": 1.0
     },
     {
@@ -455741,9 +455813,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L362",
+      "source_location": "L374",
       "weight": 1.0
     },
     {
@@ -455752,9 +455823,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L384",
+      "source_location": "L396",
       "weight": 1.0
     },
     {
@@ -455763,9 +455833,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L393",
+      "source_location": "L405",
       "weight": 1.0
     },
     {
@@ -455774,9 +455843,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L402",
+      "source_location": "L414",
       "weight": 1.0
     },
     {
@@ -455785,9 +455853,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L408",
+      "source_location": "L420",
       "weight": 1.0
     },
     {
@@ -455796,9 +455863,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L412",
+      "source_location": "L424",
       "weight": 1.0
     },
     {
@@ -455807,9 +455873,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L419",
+      "source_location": "L431",
       "weight": 1.0
     },
     {
@@ -455818,9 +455883,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L442",
+      "source_location": "L454",
       "weight": 1.0
     },
     {
@@ -455829,9 +455893,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L446",
+      "source_location": "L458",
       "weight": 1.0
     },
     {
@@ -455840,9 +455903,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L457",
+      "source_location": "L469",
       "weight": 1.0
     },
     {
@@ -455851,9 +455913,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L466",
+      "source_location": "L478",
       "weight": 1.0
     },
     {
@@ -455862,9 +455923,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L470",
+      "source_location": "L482",
       "weight": 1.0
     },
     {
@@ -455873,9 +455933,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L54",
+      "source_location": "L55",
       "weight": 1.0
     },
     {
@@ -455884,9 +455943,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L66",
+      "source_location": "L67",
       "weight": 1.0
     },
     {
@@ -455895,9 +455953,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L75",
+      "source_location": "L24",
       "weight": 1.0
     },
     {
@@ -461842,7 +461899,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-browse.ts",
-      "source_location": "L166",
+      "source_location": "L176",
       "weight": 1.0
     },
     {
@@ -461882,7 +461939,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-browse.ts",
-      "source_location": "L438",
+      "source_location": "L452",
       "weight": 1.0
     },
     {
@@ -461902,7 +461959,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-browse.ts",
-      "source_location": "L446",
+      "source_location": "L460",
       "weight": 1.0
     },
     {
@@ -461912,7 +461969,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-browse.ts",
-      "source_location": "L454",
+      "source_location": "L468",
       "weight": 1.0
     },
     {
@@ -461922,7 +461979,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-browse.ts",
-      "source_location": "L462",
+      "source_location": "L476",
       "weight": 1.0
     },
     {
@@ -462350,7 +462407,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1198",
+      "source_location": "L1212",
       "weight": 1.0
     },
     {
@@ -462370,7 +462427,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1246",
+      "source_location": "L1260",
       "weight": 1.0
     },
     {
@@ -462380,7 +462437,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1284",
+      "source_location": "L1298",
       "weight": 1.0
     },
     {
@@ -462390,7 +462447,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1330",
+      "source_location": "L1353",
       "weight": 1.0
     },
     {
@@ -462410,7 +462467,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1467",
+      "source_location": "L1492",
       "weight": 1.0
     },
     {
@@ -462430,7 +462487,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1514",
+      "source_location": "L1539",
       "weight": 1.0
     },
     {
@@ -462440,7 +462497,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1516",
+      "source_location": "L1541",
       "weight": 1.0
     },
     {
@@ -462450,7 +462507,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1562",
+      "source_location": "L1587",
       "weight": 1.0
     },
     {
@@ -462460,7 +462517,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1608",
+      "source_location": "L1633",
       "weight": 1.0
     },
     {
@@ -462470,7 +462527,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1616",
+      "source_location": "L1641",
       "weight": 1.0
     },
     {
@@ -462480,7 +462537,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1647",
+      "source_location": "L1672",
       "weight": 1.0
     },
     {
@@ -462490,7 +462547,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1658",
+      "source_location": "L1683",
       "weight": 1.0
     },
     {
@@ -462500,7 +462557,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1668",
+      "source_location": "L1693",
       "weight": 1.0
     },
     {
@@ -462510,7 +462567,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1692",
+      "source_location": "L1717",
       "weight": 1.0
     },
     {
@@ -462520,7 +462577,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1751",
+      "source_location": "L1776",
       "weight": 1.0
     },
     {
@@ -462530,7 +462587,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1798",
+      "source_location": "L1823",
       "weight": 1.0
     },
     {
@@ -462540,7 +462597,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1828",
+      "source_location": "L1853",
       "weight": 1.0
     },
     {
@@ -462560,7 +462617,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1848",
+      "source_location": "L1873",
       "weight": 1.0
     },
     {
@@ -462570,7 +462627,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1852",
+      "source_location": "L1877",
       "weight": 1.0
     },
     {
@@ -462580,7 +462637,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1857",
+      "source_location": "L1882",
       "weight": 1.0
     },
     {
@@ -462590,7 +462647,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1861",
+      "source_location": "L1886",
       "weight": 1.0
     },
     {
@@ -462600,7 +462657,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1865",
+      "source_location": "L1890",
       "weight": 1.0
     },
     {
@@ -462610,7 +462667,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1869",
+      "source_location": "L1894",
       "weight": 1.0
     },
     {
@@ -462620,7 +462677,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1873",
+      "source_location": "L1898",
       "weight": 1.0
     },
     {
@@ -462630,7 +462687,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1877",
+      "source_location": "L1902",
       "weight": 1.0
     },
     {
@@ -462640,7 +462697,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1881",
+      "source_location": "L1906",
       "weight": 1.0
     },
     {
@@ -462650,7 +462707,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1885",
+      "source_location": "L1910",
       "weight": 1.0
     },
     {
@@ -462660,7 +462717,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1894",
+      "source_location": "L1919",
       "weight": 1.0
     },
     {
@@ -462670,7 +462727,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1908",
+      "source_location": "L1933",
       "weight": 1.0
     },
     {
@@ -462680,7 +462737,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1913",
+      "source_location": "L1938",
       "weight": 1.0
     },
     {
@@ -462690,7 +462747,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1921",
+      "source_location": "L1946",
       "weight": 1.0
     },
     {
@@ -505484,9 +505541,8 @@
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L67",
+      "source_location": "L68",
       "weight": 1.0
     },
     {
@@ -512939,7 +512995,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
-      "source_location": "L118",
+      "source_location": "L119",
       "weight": 1.0
     },
     {
@@ -513059,7 +513115,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1408",
+      "source_location": "L1433",
       "weight": 1.0
     },
     {
@@ -513071,7 +513127,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1409",
+      "source_location": "L1434",
       "weight": 1.0
     },
     {
@@ -513083,7 +513139,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1496",
+      "source_location": "L1521",
       "weight": 1.0
     },
     {
@@ -547602,7 +547658,6 @@
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
       "source_location": "L1",
@@ -547614,7 +547669,6 @@
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
       "source_location": "L1",
@@ -547626,7 +547680,6 @@
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
       "source_location": "L1",
@@ -547638,7 +547691,6 @@
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
       "source_location": "L6",
@@ -551858,7 +551910,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-browse.ts",
-      "source_location": "L177",
+      "source_location": "L187",
       "weight": 1.0
     },
     {
@@ -761384,7 +761436,7 @@
       "source": "docs_web_pooler_document",
       "target": "docs_web_pooler_restricted_role",
       "source_file": "docs/web-pooler.md",
-      "source_location": "L18-L21",
+      "source_location": "L18-L20",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -761428,7 +761480,7 @@
       "source": "docs_web_pooler_document",
       "target": "docs_web_pooler_enable",
       "source_file": "docs/web-pooler.md",
-      "source_location": "L27-L37",
+      "source_location": "L53-L63",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -761439,7 +761491,7 @@
       "source": "docs_web_pooler_enable",
       "target": "docs_web_pooler_verification",
       "source_file": "docs/web-pooler.md",
-      "source_location": "L38-L44",
+      "source_location": "L61-L70",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -761450,7 +761502,7 @@
       "source": "docs_web_pooler_supavisor",
       "target": "docs_web_pooler_capacity",
       "source_file": "docs/web-pooler.md",
-      "source_location": "L41-L43",
+      "source_location": "L67-L69",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -761461,7 +761513,7 @@
       "source": "docs_web_pooler_document",
       "target": "docs_web_pooler_rollback",
       "source_file": "docs/web-pooler.md",
-      "source_location": "L46-L53",
+      "source_location": "L72-L79",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -761483,7 +761535,7 @@
       "source": "docs_web_pooler_enable",
       "target": "docs_environment_and_secrets_matrix_document",
       "source_file": "docs/web-pooler.md",
-      "source_location": "L33",
+      "source_location": "L59",
       "relation": "cites",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -761494,7 +761546,7 @@
       "source": "docs_web_pooler_supavisor",
       "target": "docs_environment_and_secrets_matrix_supabase_cli_public_ca_bundle",
       "source_file": "docs/web-pooler.md",
-      "source_location": "L14",
+      "source_location": "L13-L16",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -761505,7 +761557,7 @@
       "source": "docs_web_pooler_enable",
       "target": "docs_environment_and_secrets_matrix_anidachi_web_pool_password",
       "source_file": "docs/web-pooler.md",
-      "source_location": "L31-L33",
+      "source_location": "L57-L60",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -761516,7 +761568,7 @@
       "source": "docs_web_pooler_enable",
       "target": "docs_environment_and_secrets_matrix_anidachi_web_pool_enabled",
       "source_file": "docs/web-pooler.md",
-      "source_location": "L36",
+      "source_location": "L62-L63",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -761527,7 +761579,7 @@
       "source": "docs_web_pooler_verification",
       "target": "docs_environment_and_secrets_matrix_staging_gate",
       "source_file": "docs/web-pooler.md",
-      "source_location": "L38",
+      "source_location": "L64",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -761538,7 +761590,7 @@
       "source": "docs_web_pooler_enable",
       "target": "docs_web_pooler_restricted_role",
       "source_file": "docs/web-pooler.md",
-      "source_location": "L29-L34",
+      "source_location": "L55-L60",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -761549,7 +761601,7 @@
       "source": "docs_web_pooler_enable",
       "target": "docs_web_pooler_supavisor",
       "source_file": "docs/web-pooler.md",
-      "source_location": "L35",
+      "source_location": "L61-L63",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -761560,7 +761612,7 @@
       "source": "docs_web_pooler_verification",
       "target": "docs_web_pooler_capacity",
       "source_file": "docs/web-pooler.md",
-      "source_location": "L40-L43",
+      "source_location": "L66-L69",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -761571,7 +761623,7 @@
       "source": "docs_web_pooler_rollback",
       "target": "docs_web_pooler_http",
       "source_file": "docs/web-pooler.md",
-      "source_location": "L48-L50",
+      "source_location": "L74-L76",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -761582,7 +761634,7 @@
       "source": "docs_web_pooler_rollback",
       "target": "docs_web_pooler_restricted_role",
       "source_file": "docs/web-pooler.md",
-      "source_location": "L51-L53",
+      "source_location": "L76-L79",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -762067,7 +762119,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1227",
+      "source_location": "L1241",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -762078,7 +762130,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1534",
+      "source_location": "L1559",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -762089,7 +762141,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1574",
+      "source_location": "L1599",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -762100,7 +762152,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1676",
+      "source_location": "L1701",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -762111,7 +762163,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1721",
+      "source_location": "L1746",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -762122,7 +762174,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
-      "source_location": "L1773",
+      "source_location": "L1798",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -762315,7 +762367,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/web-pool.ts",
-      "source_location": "L51",
+      "source_location": "L61",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -762325,7 +762377,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/web-pool.ts",
-      "source_location": "L52",
+      "source_location": "L62",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -762335,7 +762387,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/web-pool.ts",
-      "source_location": "L61",
+      "source_location": "L83",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -762345,7 +762397,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/web-pool.ts",
-      "source_location": "L64",
+      "source_location": "L86",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -762355,7 +762407,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/web-pool.ts",
-      "source_location": "L65",
+      "source_location": "L87",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -762365,7 +762417,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/web-pool.ts",
-      "source_location": "L89",
+      "source_location": "L111",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -762375,7 +762427,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/web-pool.ts",
-      "source_location": "L101",
+      "source_location": "L126",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -762385,7 +762437,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/web-pool.ts",
-      "source_location": "L153",
+      "source_location": "L199",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -762396,7 +762448,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/web-pool.ts",
-      "source_location": "L154",
+      "source_location": "L200",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -762569,7 +762621,7 @@
       "source": "docs_web_pooler_enable",
       "target": "docs_web_pooler_rollback",
       "source_file": "docs/web-pooler.md",
-      "source_location": "L29-L30",
+      "source_location": "L56",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -762645,7 +762697,584 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/anidachi-auth/web-pool.ts",
-      "source_location": "L66",
+      "source_location": "L88",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "docs_web_pooler_document",
+      "target": "docs_web_pooler_reads_migration",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "source_file": "docs/web-pooler.md",
+      "source_location": "L27-L31",
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_web_pooler_document",
+      "target": "docs_web_pooler_verification",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "source_file": "docs/web-pooler.md",
+      "source_location": "L47-L51",
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_web_pooler_settings_read",
+      "target": "docs_web_pooler_http",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "source_file": "docs/web-pooler.md",
+      "source_location": "L33-L35",
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_web_pooler_settings_read",
+      "target": "docs_web_pooler_projections",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "source_file": "docs/web-pooler.md",
+      "source_location": "L20-L35",
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_web_pooler_context_challenge",
+      "target": "docs_web_pooler_authorities",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "source_file": "docs/web-pooler.md",
+      "source_location": "L36-L39",
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_web_pooler_inbox_versions",
+      "target": "docs_web_pooler_http",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "source_file": "docs/web-pooler.md",
+      "source_location": "L42",
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_web_pooler_session_batches",
+      "target": "docs_web_pooler_http",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "source_file": "docs/web-pooler.md",
+      "source_location": "L45",
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_web_pooler_verification",
+      "target": "docs_web_pooler_ingestion_comparison",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "source_file": "docs/web-pooler.md",
+      "source_location": "L49-L51",
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_web_pooler_verification",
+      "target": "docs_web_pooler_context_challenge",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "source_file": "docs/web-pooler.md",
+      "source_location": "L47-L49",
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_web_pooler_verification",
+      "target": "docs_web_pooler_history_pages",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "source_file": "docs/web-pooler.md",
+      "source_location": "L47-L49",
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_web_pooler_verification",
+      "target": "docs_web_pooler_inbox_versions",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "source_file": "docs/web-pooler.md",
+      "source_location": "L47-L49",
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_web_pooler_enable",
+      "target": "docs_web_pooler_reads_migration",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "source_file": "docs/web-pooler.md",
+      "source_location": "L29-L31",
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_web_pooler_reads_migration",
+      "target": "docs_web_pooler_settings_read",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "source_file": "docs/web-pooler.md",
+      "source_location": "L33-L35",
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_web_pooler_reads_migration",
+      "target": "docs_web_pooler_context_challenge",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "source_file": "docs/web-pooler.md",
+      "source_location": "L36-L39",
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_web_pooler_reads_migration",
+      "target": "docs_web_pooler_history_pages",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "source_file": "docs/web-pooler.md",
+      "source_location": "L40-L41",
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_web_pooler_reads_migration",
+      "target": "docs_web_pooler_inbox_versions",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "source_file": "docs/web-pooler.md",
+      "source_location": "L40-L42",
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_web_pooler_reads_migration",
+      "target": "docs_web_pooler_session_batches",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "source_file": "docs/web-pooler.md",
+      "source_location": "L43-L45",
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_account_inbox",
+      "target": "packages_protocol_src_index",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_account_inbox",
+      "target": "apps_web_lib_anidachi_auth_web_pool",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_account_inbox",
+      "target": "apps_web_lib_anidachi_auth_web_pool_poolenabled",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_account_inbox",
+      "target": "apps_web_lib_anidachi_auth_web_pool_poolquery",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_account_inbox",
+      "target": "apps_web_lib_anidachi_auth_account_inbox_roominviteinboxlifecycle_3811f2d80cef",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
+      "source_location": "L76",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_account_inbox",
+      "target": "apps_web_lib_anidachi_auth_account_inbox_accountinboxpagerpcdata_6a5d0d6de88b",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
+      "source_location": "L266",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_account_inbox_buildaccountinboxresponsefromdatabase",
+      "target": "apps_web_lib_anidachi_auth_account_inbox_accountinboxpagerpcdata_6a5d0d6de88b",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
+      "source_location": "L206",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_account_inbox_accountinboxitemfromrow",
+      "target": "apps_web_lib_anidachi_auth_account_inbox_roominviteinboxlifecycle_3811f2d80cef",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
+      "source_location": "L332",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_watch_history_browse",
+      "target": "apps_web_lib_anidachi_auth_web_pool_poolquery",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/watch-history-browse.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_watch_history_v3",
+      "target": "apps_web_lib_anidachi_auth_web_pool_poolquery",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_watch_history_v3",
+      "target": "apps_web_lib_anidachi_auth_watch_history_v3_loadpoolsessionpage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
+      "source_location": "L1343",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_watch_history_v3_loadpoolsessionpage",
+      "target": "apps_web_lib_anidachi_auth_watch_history_v3_isrecord",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
+      "source_location": "L1348",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_watch_history_v3_loadpoolsessionpage",
+      "target": "apps_web_lib_anidachi_auth_watch_history_v3_isnonnegativeinteger",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
+      "source_location": "L1348",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_watch_history_v3_loadpoolsessionpage",
+      "target": "apps_web_lib_anidachi_auth_watch_history_v3_invaliddatabaseresponse",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
+      "source_location": "L1349",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_watch_history_v3_loadcanonicalsessions",
+      "target": "apps_web_lib_anidachi_auth_watch_history_v3_loadpoolsessionpage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
+      "source_location": "L1371",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_web_pool_reads_test",
+      "target": "ref_node_assert",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/web-pool-reads.test.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_web_pool_reads_test",
+      "target": "ref_node_events",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/web-pool-reads.test.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_web_pool_reads_test",
+      "target": "ref_node_test",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/web-pool-reads.test.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_web_pool_reads_test",
+      "target": "ref_pg",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/web-pool-reads.test.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_web_pool_reads_test",
+      "target": "apps_web_lib_anidachi_auth_account_inbox",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/web-pool-reads.test.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_web_pool_reads_test",
+      "target": "apps_web_lib_anidachi_auth_account_inbox_listaccountinbox",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/web-pool-reads.test.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_web_pool_reads_test",
+      "target": "apps_web_lib_anidachi_auth_watch_history_browse",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/web-pool-reads.test.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_web_pool_reads_test",
+      "target": "apps_web_lib_anidachi_auth_watch_history_browse_supabasewatchhistorybrowsestore",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/web-pool-reads.test.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_web_pool_reads_test",
+      "target": "apps_web_lib_anidachi_auth_watch_history_v3",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/web-pool-reads.test.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_web_pool_reads_test",
+      "target": "apps_web_lib_anidachi_auth_watch_history_v3_loadcanonicalsessions",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/web-pool-reads.test.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_web_pool_reads_test",
+      "target": "apps_web_lib_anidachi_auth_watch_history_v3_supabasewatchhistoryv3store",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/web-pool-reads.test.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_web_pool_reads_test",
+      "target": "apps_web_lib_anidachi_auth_web_pool",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/web-pool-reads.test.ts",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_web_pool_reads_test",
+      "target": "apps_web_lib_anidachi_auth_web_pool_poolquery",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/web-pool-reads.test.ts",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_web_pool_reads_test",
+      "target": "apps_web_lib_anidachi_auth_web_pool_reads_test_now",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/web-pool-reads.test.ts",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_web_pool_reads_test",
+      "target": "apps_web_lib_anidachi_auth_web_pool_reads_test_settings",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/web-pool-reads.test.ts",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_web_pool_reads_test",
+      "target": "apps_web_lib_anidachi_auth_web_pool_reads_test_setup",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/web-pool-reads.test.ts",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_web_pool_reads_test",
+      "target": "apps_web_lib_anidachi_auth_web_pool_reads_test_setup",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/web-pool-reads.test.ts",
+      "source_location": "L70",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_account_inbox_listaccountinbox",
+      "target": "apps_web_lib_anidachi_auth_web_pool_poolenabled",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
+      "source_location": "L167",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_account_inbox_listaccountinbox",
+      "target": "apps_web_lib_anidachi_auth_web_pool_poolquery",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/account-inbox.ts",
+      "source_location": "L168",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_watch_history_v3_loadpoolsessionpage",
+      "target": "apps_web_lib_anidachi_auth_web_pool_poolquery",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
+      "source_location": "L1346",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_anidachi_auth_watch_history_v3_loadcanonicalsessions",
+      "target": "apps_web_lib_anidachi_auth_web_pool_poolenabled",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/anidachi-auth/watch-history-v3.ts",
+      "source_location": "L1371",
       "weight": 1.0,
       "_origin": "ast"
     }

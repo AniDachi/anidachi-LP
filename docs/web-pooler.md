@@ -16,13 +16,39 @@ Update the bundled CA JSON when rotating the migration CA. The parity test
 checks both files. HTTP remains the default until explicitly enabled.
 
 The server still authenticates the caller and selects the owner. The database
-login can call seven functions for any supplied ID, so its credential is
+login can call restricted functions for supplied IDs, so its credential is
 sensitive even though it cannot read tables directly. The three private
 projections return selected identity, profile and watch settings fields.
 Existing history access, personal history, Free20 context and trial rate
 checks keep their SQL implementations, including locks and possible writes.
-Both history fences still run. Other requests, including settings creation,
-sign-in writes, payment processing and room recovery, keep using HTTP.
+Both history fences still run. Sign-in writes, payment processing and room
+recovery keep using HTTP.
+
+## History and inbox reads
+
+Apply `20261207100000_web_pool_reads.sql` and verify it before deploying the
+new callers wherever the pool is already enabled. This order also applies to a
+future release to main. Older deployments can continue using the original RPCs.
+
+- Existing settings need one read. On a missing row the server still uses
+  conflict-safe HTTP creation and reads back the winner. A failed read stops
+  the request. No settings or authorization decisions are cached.
+- The private context wrapper runs the original authority. Only the expected
+  missing-proof exception becomes a challenge result after subtransaction
+  rollback. The server returns the same challenge to the client. Invalid proof,
+  contention and unexpected failures retain their existing handling.
+- History pages, filters and both inbox versions call the same underlying
+  functions through fixed private entry points. Inbox reconciliation may write.
+  Never replay it after a timeout. Marking items seen still uses HTTP.
+- Session and participant queries bind batches of up to 100 IDs. Each requires
+  the owner's participation, projects only the requested fields and preserves
+  order and exact totals. Account display names still use the HTTP batch reads.
+
+Run the rollback-only pool SQL tests and compare both transports on isolated
+accounts. Cover paid and free access, missing and valid context, history
+pagination, owner mismatch, and both inbox versions. Check the pool role's
+statement counts alongside gateway and Postgres logs. Use complete billing
+days with comparable traffic to estimate ingestion savings.
 
 ## Enable
 
