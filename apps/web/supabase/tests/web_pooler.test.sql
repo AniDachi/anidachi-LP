@@ -18,7 +18,7 @@ select ok(has_function_privilege('anidachi_web_pool','public.resolve_watch_histo
   and has_function_privilege('anidachi_web_pool','public.consume_trial_action_rate_limit_v1(uuid,text)','execute'), 'existing authorities callable');
 select is((select count(*) from pg_proc p join pg_namespace n on n.oid=p.pronamespace
   where n.nspname in ('public','web_pool') and p.prosecdef
-  and has_function_privilege('anidachi_web_pool',p.oid,'execute')),7::bigint,'only seven privileged entry points');
+  and has_function_privilege('anidachi_web_pool',p.oid,'execute')),12::bigint,'only twelve privileged entry points');
 insert into public.users(id,email,display_name) values ('71b74e12-5424-4e40-b764-92f418de12b1','pool-test@example.invalid','Pool Test');
 insert into public.profiles(user_id,display_name) values ('71b74e12-5424-4e40-b764-92f418de12b1','Pool Test') on conflict(user_id) do nothing;
 insert into public.user_watch_settings(user_id,write_schema_version) values ('71b74e12-5424-4e40-b764-92f418de12b1',3) on conflict(user_id) do nothing;
