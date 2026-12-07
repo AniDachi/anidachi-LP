@@ -2,23 +2,38 @@ import { attachDatabasePool } from "@vercel/functions/db-connections";
 import { DatabaseError, Pool, type PoolClient } from "pg";
 import ca from "./supabase-ca.json";
 
-const project = "cyppqpprkygjloyfvvvj";
-const host = "aws-1-ap-southeast-1.pooler.supabase.com";
+const staging = {
+	project: "cyppqpprkygjloyfvvvj",
+	host: "aws-1-ap-southeast-1.pooler.supabase.com",
+};
+const production = {
+	project: "bynsjjxzatxndzjkogim",
+	host: "aws-1-us-west-1.pooler.supabase.com",
+};
 
-// A missing flag keeps the existing HTTP path. Never send a different
-// deployment's account IDs to the staging database.
-export function poolEnabled(env: NodeJS.ProcessEnv = process.env) {
-	if (env.ANIDACHI_WEB_POOL_ENABLED !== "1") return false;
+// Bind the deployment, branch and HTTP database to the same fixed pooler.
+// Returning null selects HTTP only when the operator has not opted in.
+export function poolTarget(env: NodeJS.ProcessEnv = process.env) {
+	if (env.ANIDACHI_WEB_POOL_ENABLED !== "1") return null;
+	const target =
+		env.VERCEL_ENV === "preview" && env.VERCEL_GIT_COMMIT_REF === "staging"
+			? staging
+			: env.VERCEL_ENV === "production" && env.VERCEL_GIT_COMMIT_REF === "main"
+				? production
+				: null;
 	if (
-		env.VERCEL_ENV !== "preview" ||
-		env.VERCEL_GIT_COMMIT_REF !== "staging" ||
+		!target ||
 		env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "") !==
-			`https://${project}.supabase.co` ||
+			`https://${target.project}.supabase.co` ||
 		!env.ANIDACHI_WEB_POOL_PASSWORD
 	) {
 		throw new Error("Invalid web pool configuration");
 	}
-	return true;
+	return target;
+}
+
+export function poolEnabled(env: NodeJS.ProcessEnv = process.env) {
+	return poolTarget(env) !== null;
 }
 
 const queries = {
@@ -48,7 +63,9 @@ type Result = { data: unknown; error: Error | null };
 // Next.js can bundle this module into multiple route chunks in one warm process.
 const runtime = globalThis as typeof globalThis & { anidachiWebPool?: Pool };
 function getPool() {
-	if (!poolEnabled()) throw new Error("Web pool disabled");
+	const target = poolTarget();
+	if (!target) throw new Error("Web pool disabled");
+	const { host, project } = target;
 	if (runtime.anidachiWebPool) return runtime.anidachiWebPool;
 	const pool = new Pool({
 		host,

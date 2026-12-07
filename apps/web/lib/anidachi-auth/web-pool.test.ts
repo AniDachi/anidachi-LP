@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { DatabaseError, type Pool } from "pg";
 import ca from "./supabase-ca.json";
-import { poolEnabled, poolQuery } from "./web-pool";
+import { poolEnabled, poolQuery, poolTarget } from "./web-pool";
 
 const stage = {
 	...process.env,
@@ -14,7 +14,52 @@ const stage = {
 	ANIDACHI_WEB_POOL_PASSWORD: "fixture",
 	ANIDACHI_WEB_POOL_ENABLED: "1",
 };
-test("HTTP is the default and rollback, only the exact staging target can opt in", () => {
+const prod = {
+	...stage,
+	VERCEL_ENV: "production",
+	VERCEL_GIT_COMMIT_REF: "main",
+	NEXT_PUBLIC_SUPABASE_URL: "https://bynsjjxzatxndzjkogim.supabase.co",
+};
+test("only the matching deployment, branch and database select a pool", () => {
+	assert.deepEqual(poolTarget(stage), {
+		project: "cyppqpprkygjloyfvvvj",
+		host: "aws-1-ap-southeast-1.pooler.supabase.com",
+	});
+	assert.deepEqual(poolTarget(prod), {
+		project: "bynsjjxzatxndzjkogim",
+		host: "aws-1-us-west-1.pooler.supabase.com",
+	});
+	for (const env of [stage, prod]) {
+		const other = env === stage ? prod : stage;
+		for (const key of [
+			"VERCEL_ENV",
+			"VERCEL_GIT_COMMIT_REF",
+			"NEXT_PUBLIC_SUPABASE_URL",
+		] as const) {
+			assert.throws(
+				() => poolTarget({ ...env, [key]: other[key] }),
+				/Invalid web pool/,
+			);
+			assert.throws(
+				() => poolTarget({ ...env, [key]: undefined }),
+				/Invalid web pool/,
+			);
+		}
+		assert.throws(
+			() => poolTarget({ ...env, ANIDACHI_WEB_POOL_PASSWORD: "" }),
+			/Invalid web pool/,
+		);
+		assert.equal(
+			poolTarget({
+				...env,
+				ANIDACHI_WEB_POOL_ENABLED: "0",
+				ANIDACHI_WEB_POOL_PASSWORD: undefined,
+			}),
+			null,
+		);
+	}
+});
+test("HTTP is the default and rollback, unrelated previews cannot opt in", () => {
 	assert.equal(
 		poolEnabled({ ...stage, ANIDACHI_WEB_POOL_ENABLED: undefined }),
 		false,

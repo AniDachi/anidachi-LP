@@ -3510,10 +3510,10 @@
     "semantic_hash": "b0979d5c3588dbbfd34ff46d5274f5d2"
   },
   "docs/environment-and-secrets-matrix.md": {
-    "mtime": 1796616105.314067,
-    "seen": 1796616285.553314,
+    "mtime": 1796619730.6476815,
+    "seen": 1796619783.0766091,
     "ast_hash": "05f5620e79ae61a5a1287c4fbb207054",
-    "semantic_hash": "a6f6dc5e25a4454f721a648a2705f6d0"
+    "semantic_hash": "088f247b0e38c231663478742a988871"
   },
   "docs/experimental-features.md": {
     "mtime": 1789490459.005333,
@@ -12414,21 +12414,21 @@
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/web-pool.test.ts": {
-    "mtime": 1796616071.7645903,
-    "seen": 1796616285.412085,
-    "ast_hash": "11f897c3241dcf5a572ef1b80e4fd381",
+    "mtime": 1796619730.9553137,
+    "seen": 1796619783.003766,
+    "ast_hash": "c1c620dc8cc52491d82d925e6075cd72",
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/web-pool.ts": {
-    "mtime": 1796616071.765044,
-    "seen": 1796616285.412086,
-    "ast_hash": "40ab1298d57be07bbc7c95024e3a7dee",
+    "mtime": 1796619730.6446285,
+    "seen": 1796619783.0037692,
+    "ast_hash": "9841f6a7c76755a164673f5c32da2681",
     "semantic_hash": ""
   },
   "docs/web-pooler.md": {
-    "mtime": 1796616105.318455,
-    "seen": 1796616285.5533178,
+    "mtime": 1796619730.648916,
+    "seen": 1796619783.076611,
     "ast_hash": "",
-    "semantic_hash": "f2e274de5921fdd8e5919bf0088e60c1"
+    "semantic_hash": "9d805a7b4b3891ef43ab2d4df84b060c"
   }
 }
