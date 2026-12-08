@@ -23,6 +23,7 @@ import {
   listInviteTargetsFromApi,
   listInviteTargetsHttpMessage,
   listRoomInvitesFromApi,
+  requestRoomCode,
   removeFriendGroupMemberFromApi,
   removeGroupMemberHttpMessage,
   sendFriendRequest,
@@ -663,4 +664,22 @@ describe("extension social HTTP bridge", () => {
       }),
     ).toBe(false);
   });
+});
+
+it("restricts room code requests to a room ID and sends the bearer through the background", async () => {
+  const request = vi.fn().mockResolvedValueOnce(jsonResponse({ code: "001234" }))
+    .mockResolvedValueOnce(jsonResponse({ code: 1234 }));
+  vi.stubGlobal("fetch", request);
+  vi.stubGlobal("chrome", { runtime: { sendMessage: handleSocialHttpMessage } });
+  const message = { type: "ANIDACHI_SOCIAL_HTTP", command: "room-code", accessToken: "test-token", roomId: "test-room" };
+  expect(isSocialHttpMessage(message)).toBe(true);
+  expect(isSocialHttpMessage({ ...message, roomId: "../other" })).toBe(false);
+  expect(isSocialHttpMessage({ ...message, accessToken: " " })).toBe(false);
+  expect(await requestRoomCode("test-token", "test-room")).toBe("001234");
+  expect(request.mock.calls[0][0].pathname).toBe("/api/rooms/test-room/code");
+  expect(request.mock.calls[0][1]).toMatchObject({
+    method: "POST", redirect: "error", cache: "no-store", credentials: "omit",
+    headers: { Authorization: "Bearer test-token" },
+  });
+  await expect(requestRoomCode("test-token", "test-room")).rejects.toThrow();
 });

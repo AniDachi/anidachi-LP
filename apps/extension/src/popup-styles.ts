@@ -1,3 +1,4 @@
+import { popupRoomCodeStyles } from "./popup-room-code-styles";
 import { popupInboxStyles } from "./popup-inbox-styles";
 import { profilePlansLinkStyles } from "./panel-room-actions-styles";
 import { popupPeopleStyles } from "./popup-people-styles";
@@ -3985,4 +3986,5 @@ ${popupWatchHistoryStyles}
   }
   .rooms-history p {font-size:12px;color:#bbb}
   .rooms-card p {font-size:12px;margin:10px 0 0;color:#ffc79f}
+${popupRoomCodeStyles}
 `;

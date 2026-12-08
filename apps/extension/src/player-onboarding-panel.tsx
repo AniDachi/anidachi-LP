@@ -2,7 +2,7 @@ import type { Participant, RoomMediaV3Snapshot } from "@anidachi/protocol";
 import {
 	Check,
 	CircleHelp,
-	Copy,
+	Link2,
 	RefreshCw,
 	Settings2,
 	UserPlus,
@@ -213,13 +213,13 @@ export function PracticePanel({
 							<button
 								aria-label={copied ? "Invite copied" : "Copy invite"}
 								title="Copy invite"
-								className={`panel-icon-action${copied ? " success" : ""}`}
+								className={`panel-icon-action room-share-trigger${copied ? " success" : ""}`}
 								type="button"
 								aria-disabled={settingsActive || cameraActive || undefined}
 								tabIndex={settingsActive || cameraActive ? -1 : undefined}
 								onClick={onCopy}
 							>
-								{copied ? <Check size={14} /> : <Copy size={14} />}
+								{copied ? <Check size={14} /> : <Link2 size={20} strokeWidth={2.05} />}
 							</button>
 							<button
 								className="panel-icon-action"
