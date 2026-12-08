@@ -1,3 +1,5 @@
+// The website also loads these JSX values through its classic JSX test runner.
+import * as React from "react";
 import { defineMessages } from "./locale";
 
 const steps = {
