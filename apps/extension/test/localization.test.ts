@@ -9,9 +9,9 @@ import { roomText } from "../src/i18n/room";
 describe("extension language", () => {
 	const both = ["en", "pt-BR"] as const;
 
-	it("keeps English until a second language is enabled", () => {
-		expect(resolveLocale("auto", "pt-BR")).toBe("en");
-		expect(resolveLocale("pt-BR", "en")).toBe("en");
+	it("enables Brazilian Portuguese and keeps English for unsupported languages", () => {
+		expect(resolveLocale("auto", "pt-BR")).toBe("pt-BR");
+		expect(resolveLocale("pt-BR", "en")).toBe("pt-BR");
 	});
 
 	it("recognizes Chrome locale spellings and respects an explicit choice", () => {
@@ -55,6 +55,7 @@ describe("extension language", () => {
 		});
 		expect(messages("pt-BR").count(2)).toBe("Pessoas: 2");
 		expect(messages().join).toBe("Join");
+		// @ts-expect-error Missing enabled domains are rejected even though runtime falls back.
 		expect(defineMessages(en, {})("pt-BR")).toBe(en);
 		// @ts-expect-error A shipped translation must supply every English key.
 		const incomplete = defineMessages(en, { "pt-BR": { join: "Entrar" } });

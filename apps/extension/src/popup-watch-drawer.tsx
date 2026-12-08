@@ -1,3 +1,4 @@
+import { systemNotice } from "./i18n/feedback";
 import { historyText } from "./i18n/history";
 import type {PrimeNavigation} from "@anidachi/protocol";
 import {startPrimeResume,findPrimeNavigation} from "./prime-launch-client";
@@ -896,7 +897,7 @@ function WatchDrawer({
 			) : null}
 			{error ? (
 				<div className="popup-social-empty" data-tone="error" role="alert">
-					{error}
+					{systemNotice(error)}
 				</div>
 			) : null}
 			{groups.length > 1 && <PopupPlatformCarousel groups={groups} selected={selected} onSelect={setPlatform} />}

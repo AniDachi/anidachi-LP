@@ -19,11 +19,11 @@ export const emptyHistoryConditions: PopupHistoryConditions = {
 	throughDate: "",
 };
 const periods = {
-	"all-time": historyText().allTime,
-	today: historyText().today,
-	"last-7-days": historyText().lastWeek,
-	"this-month": historyText().month,
-	custom: historyText().custom,
+	get "all-time"() { return historyText().allTime; },
+	get today() { return historyText().today; },
+	get "last-7-days"() { return historyText().lastWeek; },
+	get "this-month"() { return historyText().month; },
+	get custom() { return historyText().custom; },
 };
 export function PopupWatchFilters({
 	ownerUserId,

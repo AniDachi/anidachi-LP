@@ -1,3 +1,5 @@
+import { failureText } from "./i18n/feedback";
+import { useLanguage } from "./i18n/use-language";
 import { popupText } from "./i18n/popup";
 import { ROOMS_PILOT } from "./popup-room-launch";
 import { PopupRoomHistory } from "./popup-room-history";
@@ -164,6 +166,7 @@ export function unseenAccountInboxItems(
 }
 
 export function PopupApp() {
+  useLanguage();
   const shellRef = useRef<HTMLElement>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const settingsReturnPosition = useRef<{ owner: string | null; top: number } | null>(null);
@@ -301,7 +304,7 @@ export function PopupApp() {
           accountErrorState(
             tokens.user.id,
             current,
-            error instanceof Error ? error.message : popupText().loadFriendsFailed,
+            failureText(error, popupText().loadFriendsFailed),
           ),
         );
         return false;
@@ -356,7 +359,7 @@ export function PopupApp() {
           accountErrorState(
             tokens.user.id,
             current,
-            error instanceof Error ? error.message : popupText().loadInboxFailed,
+            failureText(error, popupText().loadInboxFailed),
           ),
         );
         return false;
@@ -413,7 +416,7 @@ export function PopupApp() {
         return tokens;
       } catch (error) {
         if (!isCurrentSync()) return null;
-        const message = error instanceof Error ? error.message : popupText().syncFailed;
+        const message = failureText(error, popupText().syncFailed);
         const cachedTokens = await getCachedExtensionSession().catch(() => null);
         if (!isCurrentSync()) return null;
         const activeUserId = accountGateRef.current.currentUserId();
@@ -593,7 +596,7 @@ export function PopupApp() {
         setSocialNotice({
           actionKey: key,
           tone: "error",
-          text: error instanceof Error ? error.message : fallbackError,
+          text: failureText(error, fallbackError),
         });
         return false;
       } finally {
@@ -842,7 +845,7 @@ export function PopupApp() {
       setNotificationStatus(await requestRoomInviteNotificationStatus());
     } catch (error) {
       setNotificationSettingsError(
-        error instanceof Error ? error.message : popupText().loadNotificationsFailed,
+        failureText(error, popupText().loadNotificationsFailed),
       );
     } finally {
       setNotificationSettingsBusy(false);
@@ -867,7 +870,7 @@ export function PopupApp() {
       }
     } catch (error) {
       setNotificationSettingsError(
-        error instanceof Error ? error.message : popupText().updateNotificationsFailed,
+        failureText(error, popupText().updateNotificationsFailed),
       );
     } finally {
       setNotificationSettingsBusy(false);

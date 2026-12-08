@@ -1,3 +1,4 @@
+import { startLanguageSync } from "./i18n/storage";
 import { notificationsText } from "./i18n/notifications";
 import {
   type AccountInboxResponse,
@@ -437,6 +438,7 @@ async function reconcileInboxNotificationNow(
       permissionGranted &&
       Boolean(chrome.notifications);
     if (canDisplayNotification) {
+      await startLanguageSync();
       const plan = buildInboxNotificationPlan(inbox, pruned);
       if (plan) {
         if (!(await isCurrentReconciliation(tokens.user.id, expectedAuthSessionEpoch))) return false;

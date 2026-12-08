@@ -12,15 +12,15 @@ const MICROPHONE_OPTIONS: ReadonlyArray<{
 	label: string;
 	value: MicrophoneOnJoin;
 }> = [
-	{ label: settingsText().lastUsed, value: "last-used" },
-	{ label: settingsText().pushToTalk, value: "push-to-talk" },
-	{ label: settingsText().openMic, value: "open-mic" },
+	{ get label() { return settingsText().lastUsed; }, value: "last-used" },
+	{ get label() { return settingsText().pushToTalk; }, value: "push-to-talk" },
+	{ get label() { return settingsText().openMic; }, value: "open-mic" },
 ];
 
 const CAMERA_OPTIONS: ReadonlyArray<{ label: string; value: CameraOnJoin }> = [
-	{ label: settingsText().lastUsed, value: "last-used" },
-	{ label: settingsText().off, value: "off" },
-	{ label: settingsText().on, value: "on" },
+	{ get label() { return settingsText().lastUsed; }, value: "last-used" },
+	{ get label() { return settingsText().off; }, value: "off" },
+	{ get label() { return settingsText().on; }, value: "on" },
 ];
 
 export interface RoomDefaultsSettingsPanelProps {

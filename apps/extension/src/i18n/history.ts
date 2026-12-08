@@ -1,3 +1,4 @@
+import { ptBR } from "./pt-BR/history";
 import { defineMessages } from "./locale";
 
 const en = {
@@ -143,4 +144,4 @@ const en = {
 	progress: (value: string) => `Watch progress: ${value}`,
 };
 
-export const historyText = defineMessages(en, {});
+export const historyText = defineMessages(en, { "pt-BR": ptBR });

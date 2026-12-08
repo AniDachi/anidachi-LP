@@ -30,8 +30,6 @@ import type { FriendInviteLink } from "./friend-invite-link";
 export type { FriendInviteLink } from "./friend-invite-link";
 
 const SOCIAL_HTTP_MESSAGE_TYPE = "ANIDACHI_SOCIAL_HTTP";
-const INVALID_ACCOUNT_RESPONSE_MESSAGE =
-  errorsText().accountData;
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -433,7 +431,7 @@ function parseSocialContract<T>(
       path: issue.path.join("."),
     })),
   });
-  throw new RoomApiError(INVALID_ACCOUNT_RESPONSE_MESSAGE, "INVALID_ACCOUNT_RESPONSE");
+  throw new RoomApiError(errorsText().accountData, "INVALID_ACCOUNT_RESPONSE");
 }
 
 async function decodeSocialAccountResponse(response: Response, responseName: string): Promise<unknown> {
@@ -444,7 +442,7 @@ async function decodeSocialAccountResponse(response: Response, responseName: str
       responseName,
       issues: [{ code: "invalid_json", path: "" }],
     });
-    throw new RoomApiError(INVALID_ACCOUNT_RESPONSE_MESSAGE, "INVALID_ACCOUNT_RESPONSE");
+    throw new RoomApiError(errorsText().accountData, "INVALID_ACCOUNT_RESPONSE");
   }
 }
 
@@ -1172,7 +1170,7 @@ function parseFriendInviteLink(value: unknown): FriendInviteLink {
       !/^\/friend\/invite\/[a-zA-Z0-9_-]+$/.test(url.pathname) || url.search || url.hash) throw new Error();
     return { url: url.toString(), expiresAt: link.expiresAt };
   } catch {
-    throw new RoomApiError(INVALID_ACCOUNT_RESPONSE_MESSAGE, "INVALID_ACCOUNT_RESPONSE");
+    throw new RoomApiError(errorsText().accountData, "INVALID_ACCOUNT_RESPONSE");
   }
 }
 
@@ -1183,7 +1181,7 @@ export async function saveFriendGroupFromApi(accessToken: string, ownerUserId: s
   });
   if (!response.ok) throw await socialHttpError(response, errorsText().saveGroup);
   const group = parseSocialContract(FriendGroupSchema, responseField(await decodeSocialAccountResponse(response, "saved group"), "group"), "saved group");
-  if (group.id !== input.groupId) throw new RoomApiError(INVALID_ACCOUNT_RESPONSE_MESSAGE, "INVALID_ACCOUNT_RESPONSE");
+  if (group.id !== input.groupId) throw new RoomApiError(errorsText().accountData, "INVALID_ACCOUNT_RESPONSE");
   return group;
 }
 
@@ -1208,7 +1206,7 @@ export async function saveFriendGroup(accessToken: string, ownerUserId: string, 
   if (!response.ok) throw socialBridgeError(response);
   if (!("group" in response)) throw new Error("Social bridge response is missing group");
   const group = parseSocialContract(FriendGroupSchema, response.group, "saved group bridge");
-  if (group.id !== input.groupId) throw new RoomApiError(INVALID_ACCOUNT_RESPONSE_MESSAGE, "INVALID_ACCOUNT_RESPONSE");
+  if (group.id !== input.groupId) throw new RoomApiError(errorsText().accountData, "INVALID_ACCOUNT_RESPONSE");
   return group;
 }
 

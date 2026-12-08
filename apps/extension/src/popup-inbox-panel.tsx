@@ -1,3 +1,4 @@
+import { systemNotice } from "./i18n/feedback";
 import { currentLocale } from "./i18n/locale";
 import { inboxText } from "./i18n/inbox";
 import {
@@ -152,7 +153,7 @@ export function PopupInboxPanel({
 			<div aria-live="polite" aria-atomic="true">
 				{notice ? (
 					<div className="inbox-status" data-tone={notice.tone}>
-						{notice.text}
+						{systemNotice(notice.text)}
 					</div>
 				) : null}
 			</div>
@@ -320,7 +321,7 @@ function FriendRequestRow({
 				</div>
 				<ActivityTime value={request.activityAt} />
 			</div>
-			{notice ? <p className="inbox-item-notice" role="status">{notice.text}</p> : null}
+			{notice ? <p className="inbox-item-notice" role="status">{systemNotice(notice.text)}</p> : null}
 			{!notice?.terminal ? <div className="inbox-actions">
 				<button
 					className="inbox-primary"
@@ -390,7 +391,7 @@ function RoomInviteRow({
 					<p className="inbox-message">{invite.message}</p>
 				) : null}
 			</div>
-			{!missed && notice ? <p className="inbox-item-notice" role="status">{notice.text}</p> : null}
+			{!missed && notice ? <p className="inbox-item-notice" role="status">{systemNotice(notice.text)}</p> : null}
 			{!missed && !notice?.terminal ? (
 				<div className="inbox-actions">
 					<button

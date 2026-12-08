@@ -25,12 +25,12 @@ export function getHostingNoticeKind(current: HostingDisplayState) {
 }
 
 const titles = {
-  ended: quotaText().trialEnded,
-  plans: quotaText().hostNext,
-  ready: quotaText().ready,
-  error: quotaText().accessFailed,
-  unverified: quotaText().checkAccess,
-  checking: quotaText().checkingAccess,
+  get ended() { return quotaText().trialEnded; },
+  get plans() { return quotaText().hostNext; },
+  get ready() { return quotaText().ready; },
+  get error() { return quotaText().accessFailed; },
+  get unverified() { return quotaText().checkAccess; },
+  get checking() { return quotaText().checkingAccess; },
 };
 
 /** Display only. The create endpoint and website remain the access/trial authority. */

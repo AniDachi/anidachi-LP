@@ -17,10 +17,10 @@ interface RecipientStatusEntry {
 }
 
 const STATUS_LABELS: Readonly<Record<RoomInviteRecipientStatus, string>> = {
-	accepted: friendsText().accepted,
-	declined: friendsText().declined,
-	expired: friendsText().expired,
-	pending: friendsText().pending,
+	get accepted() { return friendsText().accepted; },
+	get declined() { return friendsText().declined; },
+	get expired() { return friendsText().expired; },
+	get pending() { return friendsText().pending; },
 };
 
 const GROUP_STATUS_ORDER: readonly RoomInviteRecipientStatus[] = [

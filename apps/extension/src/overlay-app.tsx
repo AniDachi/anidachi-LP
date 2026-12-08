@@ -1,3 +1,6 @@
+import { failureText, systemNotice } from "./i18n/feedback";
+import { errorsText } from "./i18n/errors";
+import { useLanguage } from "./i18n/use-language";
 import { chatText } from "./i18n/chat";
 import { friendsText } from "./i18n/friends";
 import { mediaText } from "./i18n/media";
@@ -167,7 +170,6 @@ import {
 	waitForOverlayPaint,
 } from "./overlay-panel-interaction";
 import {
-	ACTIVE_ROOM_CONFLICT_MESSAGE,
 	copyRoomInviteText,
 	getPrimaryRoomActionKind,
 	getPrimaryRoomActionLabel,
@@ -321,7 +323,6 @@ import {
 	authErrorMessage,
 	type CurrentParticipantResult,
 	createCurrentParticipant,
-	EXTENSION_CONTEXT_INVALIDATED_MESSAGE,
 	isExtensionContextInvalidatedError,
 	signInAndCreateParticipant,
 	trySilentSignIn,
@@ -569,6 +570,7 @@ function requiresPlayableRoomSource(provider: VideoAdapter["provider"]) {
 }
 
 export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, initialPrimeRoom, initialLobbyInvite, primeBrowsing = false, onPrimeRoomChange, onPrimeClose, onPrimeRestoreLost, preservePrimeRoomOnUnmount }: OverlayAppProps) {
+  useLanguage();
 	const lobbyInvite = useRef(initialLobbyInvite);
 	const readLobbyRoom = useCallback(() => lobbyInvite.current?.read(location.href) ?? lobbyRoomFromUrl(location.href), []);
 	const popupCreate = useSyncExternalStore(subscribePopupCreate, getPopupCreate, () => null);
@@ -4270,8 +4272,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 						setCamsEnabled(false);
 						enqueueRoomCameraEnabledPersistence(false);
 						setAuthMessage(
-							event.message ||
-								mediaText().noSeatsAvailable,
+							failureText(event, mediaText().noSeatsAvailable),
 						);
 						setPanelOpen(true);
 						return;
@@ -4288,7 +4289,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 							event.code === "ROOM_FULL"
 								? roomText().fullFour
 								: roomText().takenOver;
-						terminateRoomSession(event.message || fallback);
+						terminateRoomSession(failureText(event, fallback));
 					}
 					return;
 			}
@@ -4733,7 +4734,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 				resetLocalRoomSession("", false, record);
 		}).catch(error => {
 			if (roomAuthSessionKeyRef.current === login && storedRoomSessionRef.current &&
-				roomSessionIdentityMatches(storedRoomSessionRef.current, record)) setAuthMessage(error instanceof Error ? error.message : String(error));
+				roomSessionIdentityMatches(storedRoomSessionRef.current, record)) setAuthMessage(failureText(error, roomText().leaveFailed));
 			logDebug("overlay.room", "player departure failed", {message:String(error)});
 		}).finally(() => {
 			if (playerDepartureRef.current !== departure) return;
@@ -5132,7 +5133,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 			);
 		} catch (error) {
 			setExtensionContextInvalidated(isExtensionContextInvalidatedError(error));
-			setAuthMessage(authErrorMessage(error, roomText().signInFailed));
+			setAuthMessage(isExtensionContextInvalidatedError(error) ? errorsText().updated : failureText(error, roomText().signInFailed));
 		} finally {
 			setAuthBusy(false);
 		}
@@ -5594,7 +5595,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 					roomId: initialRoomId,
 					message,
 				});
-				setAuthMessage(message);
+				setAuthMessage(failureText(error, roomText().joinFailed));
 				if (invitation) setFailedPrimeInvite(invitation);
 				setPanelOpen(true);
 			});
@@ -5653,7 +5654,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 		}
 
 		if (extensionContextInvalidated) {
-			setAuthMessage(EXTENSION_CONTEXT_INVALIDATED_MESSAGE);
+			setAuthMessage(errorsText().updated);
 			return;
 		}
 
@@ -5695,7 +5696,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 			const message = authErrorMessage(error, roomText().createFailed);
 			logDebug("overlay.room", "manual create failed", { message });
 			setExtensionContextInvalidated(isExtensionContextInvalidatedError(error));
-			setAuthMessage(message);
+			setAuthMessage(isExtensionContextInvalidatedError(error) ? errorsText().updated : failureText(error, roomText().createFailed));
 		} finally {
 			setRoomCreatePending(false);
 		}
@@ -5769,7 +5770,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 				roomId: roomIdRef.current,
 				message,
 			});
-			setAuthMessage(message);
+			setAuthMessage(failureText(error, roomText().endFailed));
 		} finally {
 			setRoomEndPending(false);
 			if (roomIdRef.current !== null && roomAuthSessionKeyRef.current === endingLogin) roomClosing.cancel();
@@ -5870,7 +5871,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 				roomId: roomIdRef.current,
 				message,
 			});
-			setAuthMessage(message);
+			setAuthMessage(failureText(error, roomText().leaveFailed));
 			if (statusRef.current === "closed" || statusRef.current === "error") {
 				scheduleRoomReconnect("leave-failed");
 			}
@@ -6016,7 +6017,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 			});
 		} catch (error) {
 			if (!isCurrentAccount() || roomIdRef.current !== activeRoomId || inviteTargetsRequestEpochRef.current !== targetsEpoch) return;
-			const message = authErrorMessage(error, friendsText().loadTargetsFailed);
+			const message = failureText(error, friendsText().loadTargetsFailed);
 			showInviteNotice(message, "error");
 			logDebug("overlay.invite", "targets failed", { message });
 		} finally {
@@ -6057,7 +6058,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 		} catch (error) {
 			logDebug("overlay.invite", "membership status refresh failed", {
 				roomId: activeRoomId,
-				message: authErrorMessage(error, friendsText().refreshFailed),
+				message: failureText(error, friendsText().refreshFailed),
 			});
 		}
 	}, [refreshRoomActionIdentity]);
@@ -6172,7 +6173,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 				if (!isCurrent()) return;
 				setInviteFailedTargets((previous) => new Set(previous).add(targetKey));
 				showInviteNotice(
-					authErrorMessage(error, friendsText().inviteFailed),
+					failureText(error, friendsText().inviteFailed),
 					"error",
 				);
 			} finally {
@@ -7345,7 +7346,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 							className="auth-notice panel-action-notice"
 							role="status"
 						>
-							<span>{transientPanelNotice}</span>
+							<span>{systemNotice(transientPanelNotice)}</span>
 						</div>
 					) : null}
 					{!joiningRoom && !roomExitPending && !roomId && panelOpen && hostingPaywallOpen && hostingRequiredOwner === accountUser?.id ? (
@@ -7354,7 +7355,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 					{!joiningRoom && !roomExitPending && !quotaExhausted && !roomId && hostingRequiredOwner !== accountUser?.id && displayedQuotaNotice ? <FreeQuotaNotice state={displayedQuotaNotice} onRetry={refreshDisplayedQuota} /> : null}
 					{roomActionMessage ? (
 						<div className="auth-notice">
-							<span>{roomActionMessage}</span>
+							<span>{systemNotice(roomActionMessage)}</span>
 							{extensionContextInvalidated ? (
 								<button
 									className="button compact"
@@ -7388,7 +7389,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 					) : null}
 					{playbackSyncNotice ? (
 						<div className="playback-sync-notice" role="status">
-							<span>{playbackSyncNotice}</span>
+							<span>{systemNotice(playbackSyncNotice)}</span>
 							{resumeSyncRequired ? (
 								<button
 									className="playback-sync-resume"
@@ -8243,7 +8244,7 @@ function activeRoomConflictMessage(
 	currentProvider: VideoAdapter["provider"],
 ): string {
 	if (!provider || provider === currentProvider) {
-		return ACTIVE_ROOM_CONFLICT_MESSAGE;
+		return roomText().active;
 	}
 	if (provider === "youtube") {
 		return roomText().activeYouTube;

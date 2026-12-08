@@ -33,6 +33,14 @@ export const popupSettingsStyles = `
   .popup-settings-group + .popup-settings-group { margin-top: 24px; padding-top: 24px; border-top: 1px solid #3a342e; }
   .popup-settings-group h3 { display: flex; align-items: center; gap: 9px; margin: 0 0 7px; color: var(--ad-text); font-size: 15px; line-height: 1.4; font-weight: 600; letter-spacing: -.2px; }
   .popup-settings-group h3 svg { flex: 0 0 18px; color: var(--ad-accent); }
+  .popup-language { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; }
+  .popup-language h3 { margin: 0; }
+  .popup-language-field { position: relative; justify-self: end; max-width: 100%; }
+  .popup-language-field select { appearance: none; color-scheme: dark; background: var(--ad-surface, #202026); color: var(--ad-text); border: 1px solid var(--ad-border, #393940); border-radius: 10px; padding: 9px 36px 9px 12px; width: 190px; max-width: 100%; font: inherit; font-size: 13px; cursor: pointer; }
+  .popup-language-field select:hover { border-color: #79777c; }
+  .popup-language-field select:focus-visible { outline: 2px solid var(--ad-accent); outline-offset: 2px; }
+  .popup-language-field svg { position: absolute; top: 50%; right: 12px; transform: translateY(-50%); pointer-events: none; }
+  .popup-language p { grid-column: 1 / -1; }
   .popup-setting-row { display: flex; align-items: center; gap: 20px; min-height: 78px; padding: 16px 0; }
   .popup-setting-row ~ .popup-setting-row { border-top: 1px solid var(--ad-border); }
   .popup-setting-copy { flex: 1; min-width: 0; }

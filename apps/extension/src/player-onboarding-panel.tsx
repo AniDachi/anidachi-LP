@@ -49,7 +49,7 @@ const noop = () => {};
 const practiceHost: Participant = {
 	id: "practice-you",
 	participantSessionId: "practice-session",
-	displayName: tourText().you,
+	get displayName() { return tourText().you; },
 	role: "host",
 	mediaSeat: "none",
 	cameraEnabled: false,

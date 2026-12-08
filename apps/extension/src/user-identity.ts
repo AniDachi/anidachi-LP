@@ -1,3 +1,4 @@
+import { failureText } from "./i18n/feedback";
 import { errorsText } from "./i18n/errors";
 import type { Participant } from "@anidachi/protocol";
 import { ExtensionAuthTemporarilyUnavailableError, sendAuthCommand } from "./auth-client";
@@ -11,8 +12,6 @@ export interface CurrentParticipantResult {
   message?: string;
 }
 
-export const EXTENSION_CONTEXT_INVALIDATED_MESSAGE =
-  errorsText().updated;
 
 export function isExtensionContextInvalidatedError(error: unknown): boolean {
   const message =
@@ -22,7 +21,7 @@ export function isExtensionContextInvalidatedError(error: unknown): boolean {
 
 export function authErrorMessage(error: unknown, fallback: string): string {
   if (isExtensionContextInvalidatedError(error)) {
-    return EXTENSION_CONTEXT_INVALIDATED_MESSAGE;
+    return errorsText().updated;
   }
 
   return error instanceof Error ? error.message : fallback;
@@ -55,7 +54,7 @@ export async function createCurrentParticipant(
         authenticated: false,
         tokens: null,
         requiresPageReload: true,
-        message: EXTENSION_CONTEXT_INVALIDATED_MESSAGE,
+        message: errorsText().updated,
       };
     }
 
@@ -79,7 +78,7 @@ export async function createCurrentParticipant(
       participant: participantFromTokens(response.tokens),
       authenticated: true,
       tokens: response.tokens,
-      ...(!response.ok ? { message: response.error } : {}),
+      ...(!response.ok ? { message: failureText(response.error, errorsText().authUnavailable) } : {}),
     };
   }
 
@@ -106,7 +105,7 @@ export async function trySilentSignIn(): Promise<CurrentParticipantResult | null
         authenticated: false,
         tokens: null,
         requiresPageReload: true,
-        message: EXTENSION_CONTEXT_INVALIDATED_MESSAGE,
+        message: errorsText().updated,
       };
     }
 

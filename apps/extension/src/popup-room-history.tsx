@@ -12,15 +12,16 @@ import { WEB_HTTP_BASE } from "./constants";
 import { platformLabels } from "./popup-rooms";
 import { ProviderLogo } from "./provider-logo";
 
-const clock = new Intl.DateTimeFormat(currentLocale() === "en" ? "en-GB" : currentLocale(), {
-	hour: "2-digit",
-	minute: "2-digit",
-});
-const dateLabel = new Intl.DateTimeFormat(currentLocale() === "en" ? "en-US" : currentLocale(), {
-	month: "short",
-	day: "numeric",
-	year: "numeric",
-});
+const formats = {
+	en: {
+		clock: new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit" }),
+		date: new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" }),
+	},
+	"pt-BR": {
+		clock: new Intl.DateTimeFormat("pt-BR", { hour: "2-digit", minute: "2-digit" }),
+		date: new Intl.DateTimeFormat("pt-BR", { month: "short", day: "numeric", year: "numeric" }),
+	},
+};
 
 function dayLabel(date: Date) {
 	const today = new Date();
@@ -28,7 +29,7 @@ function dayLabel(date: Date) {
 	today.setDate(today.getDate() - 1);
 	return date.toDateString() === today.toDateString()
 		? historyText().yesterday
-		: dateLabel.format(date);
+		: formats[currentLocale()].date.format(date);
 }
 
 export function roomDuration(createdAt: string, endedAt: string) {
@@ -83,11 +84,11 @@ export function RoomHistoryEntry({ room }: { room: CompletedRoom }) {
 				<dl className="rooms-timeline">
 					<div>
 						<dt>{historyText().created}</dt>
-						<dd><time dateTime={room.createdAt}>{clock.format(start)}</time></dd>
+						<dd><time dateTime={room.createdAt}>{formats[currentLocale()].clock.format(start)}</time></dd>
 					</div>
 					<div>
 						<dt>{historyText().ended}{end.toDateString() !== start.toDateString() && ` · ${dayLabel(end)}`}</dt>
-						<dd><time dateTime={room.endedAt}>{clock.format(end)}</time></dd>
+						<dd><time dateTime={room.endedAt}>{formats[currentLocale()].clock.format(end)}</time></dd>
 					</div>
 				</dl>
 			</div>

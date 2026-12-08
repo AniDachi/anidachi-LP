@@ -12,8 +12,8 @@ export const SETTINGS_PANEL_CATEGORIES: ReadonlyArray<{
   id: SettingsPanelCategory;
   label: string;
 }> = [
-  { id: "reactions", label: settingsText().reactionsTab },
-  { id: "layout", label: settingsText().layoutTab },
-  { id: "interface", label: settingsText().interfaceTab },
-  { id: "room", label: settingsText().roomTab },
+  { id: "reactions", get label() { return settingsText().reactionsTab; } },
+  { id: "layout", get label() { return settingsText().layoutTab; } },
+  { id: "interface", get label() { return settingsText().interfaceTab; } },
+  { id: "room", get label() { return settingsText().roomTab; } },
 ];
