@@ -1,4 +1,5 @@
 import { SignJWT, jwtVerify } from "jose";
+import type { AccountReadBudget } from "./account-read";
 import {
   getUserIdentityById,
 } from "./db";
@@ -90,8 +91,9 @@ export async function getExtensionSessionFromAuthorization(
 
 export async function getExtensionUserProfile(
   userId: string,
+  budget?: AccountReadBudget,
 ): Promise<ExtensionUserProfile | null> {
-  const user = await getUserIdentityById(userId);
+  const user = await getUserIdentityById(userId, budget);
   if (!user) return null;
 
   return {

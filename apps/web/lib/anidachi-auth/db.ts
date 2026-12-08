@@ -1,4 +1,5 @@
 import { poolEnabled, poolQuery } from "./web-pool";
+import { type AccountReadBudget, readAccountRow } from "./account-read";
 import type { PrimeMarketplace, RoomLobbyProvider } from "@anidachi/protocol";
 import { type Free20AbuseContext, Free20ContextError } from "./free20-abuse";
 import { buildFree20ContextTransfer, transferFree20RoomContext } from "./free20-abuse-transfer";
@@ -78,12 +79,11 @@ export type UserRow = {
 // Display/session reads do not need OAuth provider IDs or creation timestamps.
 export type UserIdentityRow = Pick<UserRow, "id" | "email" | "display_name" | "avatar_url" | "plan">;
 
-export async function getUserIdentityById(userId: string): Promise<UserIdentityRow | null> {
-  const result = poolEnabled() ? await poolQuery("identity", [userId]) : await db()
-    .from("users")
-    .select("id,email,display_name,avatar_url,plan")
-    .eq("id", userId)
-    .maybeSingle();
+export async function getUserIdentityById(userId: string, budget?: AccountReadBudget): Promise<UserIdentityRow | null> {
+  const result = await readAccountRow("identity", userId, (signal) => {
+    const query = db().from("users").select("id,email,display_name,avatar_url,plan").eq("id", userId);
+    return signal ? query.abortSignal(signal).maybeSingle().retry(false) : query.maybeSingle();
+  }, budget);
   return databaseResultOrThrow("load user", {
     data: (result.data as UserIdentityRow | null) ?? null,
     error: result.error,

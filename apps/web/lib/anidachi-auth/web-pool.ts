@@ -97,7 +97,7 @@ function getPool() {
 		password: process.env.ANIDACHI_WEB_POOL_PASSWORD,
 		ssl: { ca, rejectUnauthorized: true, servername: host },
 		max: 3,
-		connectionTimeoutMillis: 1500,
+		connectionTimeoutMillis: 3000,
 		idleTimeoutMillis: 5000,
 		maxLifetimeSeconds: 600,
 		allowExitOnIdle: true,
@@ -121,16 +121,82 @@ const expected = new Set([
 	"watch_history_generation_mismatch",
 ]);
 
+export class TransientPoolError extends Error {}
+class PoolDeadline extends Error {}
+
+const transientCodes = new Set([
+	"ECONNRESET",
+	"ECONNREFUSED",
+	"ETIMEDOUT",
+	"EPIPE",
+	"EAI_AGAIN",
+	"ENETUNREACH",
+	"EHOSTUNREACH",
+	"08000",
+	"08001",
+	"08003",
+	"08006",
+	"57P01",
+	"57P02",
+	"57P03",
+	"53300",
+]);
+
+function transientReason(error: unknown) {
+	if (error instanceof PoolDeadline) return "deadline";
+	if (!(error instanceof Error)) return null;
+	const code = "code" in error ? error.code : null;
+	if (typeof code === "string" && transientCodes.has(code)) return code;
+	if (error instanceof DatabaseError || code) return null;
+	switch (error.message) {
+		case "Connection terminated due to connection timeout":
+		case "timeout exceeded when trying to connect":
+		case "timeout expired":
+			return "connect_timeout";
+		case "Connection terminated unexpectedly":
+		case "Connection terminated":
+			return "disconnected";
+		default:
+			return null;
+	}
+}
+
+// pg cannot cancel a queued checkout. Return a late client without running SQL.
+function acquire(pool: Pick<Pool, "connect">, waitMs: number) {
+	return new Promise<PoolClient>((resolve, reject) => {
+		let expired = false;
+		const pending = pool.connect();
+		const timer = setTimeout(() => {
+			expired = true;
+			reject(new PoolDeadline());
+		}, waitMs);
+		pending.then(
+			(client) => {
+				clearTimeout(timer);
+				if (expired) client.release();
+				else resolve(client);
+			},
+			(error) => {
+				clearTimeout(timer);
+				reject(error);
+			},
+		);
+	});
+}
+
 // A single unnamed, parameterized statement keeps the original RPC transaction.
 // A timeout can race a committed write. Never replay it via HTTP.
 export async function poolQuery<K extends Operation>(
 	operation: K,
 	args: Args[K],
 	pool: Pick<Pool, "connect"> = getPool(),
+	readAttempt?: { deadline: number; attempt: number },
 ): Promise<Result> {
+	const started = Date.now();
 	const deadline =
-		Date.now() +
-		(operation === "context" ? 2000 : operation === "limit" ? 8000 : 10000);
+		readAttempt?.deadline ??
+		started +
+			(operation === "context" ? 2000 : operation === "limit" ? 8000 : 10000);
 	let client: PoolClient | undefined;
 	let timer: ReturnType<typeof setTimeout> | undefined;
 	let discard = false;
@@ -138,12 +204,14 @@ export async function poolQuery<K extends Operation>(
 		discard = true;
 	};
 	try {
-		client = await pool.connect();
+		const wait = Math.min(readAttempt ? 3000 : 1500, deadline - Date.now());
+		if (wait <= 0) throw new PoolDeadline();
+		client = await acquire(pool, wait);
 		client.on("error", broken);
 		const remaining = deadline - Date.now();
-		if (remaining <= 0) throw new Error("Pool deadline");
+		if (remaining <= 0) throw new PoolDeadline();
 		const timeout = new Promise<never>((_, reject) => {
-			timer = setTimeout(() => reject(new Error("Pool deadline")), remaining);
+			timer = setTimeout(() => reject(new PoolDeadline()), remaining);
 		});
 		const result = await Promise.race([
 			client.query<{ value: unknown }>(queries[operation], args),
@@ -169,13 +237,23 @@ export async function poolQuery<K extends Operation>(
 		)
 			return { data: null, error: new Error(error.message) };
 		discard = true;
-		console.warn(
-			"Web pool operation failed",
-			operation,
+		const transient = transientReason(error);
+		const sqlState =
 			error instanceof DatabaseError && /^[0-9A-Z]{5}$/.test(error.code ?? "")
 				? error.code
-				: "unavailable",
-		);
+				: null;
+		console.warn("Web pool operation failed", {
+			operation,
+			phase: client ? "query" : "connect",
+			elapsedMs: Date.now() - started,
+			attempt: readAttempt?.attempt ?? 1,
+			reason: transient ?? sqlState ?? "unexpected",
+		});
+		if (transient)
+			return {
+				data: null,
+				error: new TransientPoolError("Database unavailable"),
+			};
 		// Keep the inbox's existing 503 when its database function is unavailable.
 		if (
 			operation === "inbox" &&

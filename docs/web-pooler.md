@@ -24,6 +24,25 @@ checks keep their SQL implementations, including locks and possible writes.
 Both history fences still run. Sign-in writes, payment processing and room
 recovery keep using HTTP.
 
+## Account reads
+
+After authenticating a bearer or cookie session, GET `/api/me` can retry
+each of its two read-only projections once on a known transient connection
+failure or local deadline. Each attempt has up to three seconds. Both reads
+share 8.5 seconds, with the last 2.5 seconds reserved for HTTP. If the pool
+still fails or runs out of time, the rest of this request reads through
+Supabase HTTP, using the same owner and columns. The HTTP SDK gets the
+remaining deadline and no automatic retries. The next request tries the
+pool normally. Other callers retain their 1.5 second checkout limit.
+
+A missing user still returns 404. Configuration, TLS verification, permission
+and unexpected SQL failures do not trigger fallback. Profile creation and
+avatar repair stay outside the retry loop. Temporary read outages return
+503 with `Retry-After` and `no-store`. No identity or authorization result
+is cached. Pool failure logs report operation, phase, attempt, elapsed time
+and a bounded reason. HTTP fallback logs report status and timing. Neither
+log includes the owner, credentials, query text or raw error message.
+
 ## History and inbox reads
 
 Apply `20261207100000_web_pool_reads.sql` and verify it before deploying the
