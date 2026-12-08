@@ -356,7 +356,7 @@ it.each([
 	});
 	await createPractice();
 	expect(host.textContent).toContain("Invite a friend");
-	expect(host.textContent).toContain("Share the link anywhere.");
+	expect(host.textContent).toContain("Use the green link button to copy the room code or invite link.");
 	expect(host.textContent).toContain(
 		"Add friends in your account → Friends & Groups, then invite them here.",
 	);

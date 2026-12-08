@@ -285,6 +285,7 @@ import {
 	type FriendListItem,
 	type InviteTargets,
 	listInviteTargets,
+	requestRoomCode,
 	listRoomInvites,
 } from "./social-client";
 import type { HistoryObservation } from "./source-adapters/core/history-policy";
@@ -1963,14 +1964,6 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 			participant: result.participant,
 		};
 	}, [syncAuthUserScopedState]);
-
-	const getFreshAuthAccessToken = useCallback(
-		async (reason: string): Promise<string | null> => {
-			const refreshed = await refreshRoomActionIdentity(reason);
-			return refreshed.accessToken;
-		},
-		[refreshRoomActionIdentity],
-	);
 
 	const setMessageComposerDomGuard = useCallback(
 		(mode: "true" | "quiet" | null) => {
@@ -5869,7 +5862,24 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 		window.location.reload();
 	}, []);
 
-	const copyInvite = async () => {
+	const loadRoomCode = useCallback(async () => {
+		const owner = authUserIdRef.current;
+		const generation = authGenerationRef.current;
+		const current = () => owner && roomId && roomIdRef.current === roomId &&
+			authUserIdRef.current === owner && authGenerationRef.current === generation;
+		if (!current() || !roomId) throw new Error("No active room");
+		// Reading a code must never reset the room or clear its existing link.
+		const { tokens } = await createCurrentParticipant({ requireVerified: true });
+		if (!tokens || !current() || tokens.user.id !== owner ||
+			roomAuthSessionKey(tokens) !== roomAuthSessionKeyRef.current) {
+			throw new Error("Room changed");
+		}
+		const code = await requestRoomCode(tokens.accessToken, roomId);
+		if (!current()) throw new Error("Room changed");
+		return code;
+	}, [roomId]);
+
+	const copyInvite = async (code?: string) => {
 		if (!roomId) {
 			logDebug("overlay.invite", "copy skipped without room");
 			return false;
@@ -5878,7 +5888,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 		const invite = ROOMS_PILOT && popupRoomProvider(location.href) === adapter.provider ? popupRoomInvite(roomId, popupRoomProvider(location.href)) :
 			roomShareableLinkRef.current ?? buildRoomShareableUrl(roomId);
 		const copied = await copyRoomInviteText(
-			invite,
+			code ?? invite,
 			async (text) => {
 				if (!navigator.clipboard) {
 					throw new Error("Clipboard API unavailable");
@@ -5892,7 +5902,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 			return false;
 		}
 
-		logDebug("overlay.invite", "copied", { roomId, invite });
+		logDebug("overlay.invite", "copied", { roomId, kind: code ? "code" : "link" });
 		return true;
 	};
 
@@ -7290,7 +7300,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 						awaitingHostingTime={isHost && !legacyQuotaEnabled && hasFreeTimePresentation && (!liveHostingTime || liveHostingTime.snapshot.access.kind === "unknown")}
 						retainIdleTimeWhileConnecting={accountHostingTime.mode === "legacy" && !hostingTimeClock.observed}
 						onPrimaryAction={primaryRoomActionKind === "leave" ? handleLeaveRoom : primaryRoomActionKind === "end" ? handleRequestEndRoom : () => handleCreateRoom()}
-						onCopyInvite={copyInvite} onSync={() => playbackSyncController.broadcastHostState()}
+						loadRoomCode={loadRoomCode} onCopyInvite={copyInvite} onSync={() => playbackSyncController.broadcastHostState()}
 						onToggleInvite={toggleInvitePanel} inviteOpen={invitePanelOpen} inviteDisabled={!authAuthenticated}
 						syncDisabled={!isConnected || !roomSnapshotReady || extensionContextInvalidated || playerSourcePending}
 					/>}

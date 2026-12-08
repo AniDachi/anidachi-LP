@@ -1,7 +1,7 @@
 import {
 	ArrowUpRight,
 	ChevronRight,
-	Copy,
+	Link2,
 	Eye,
 	EyeOff,
 	PanelsTopLeft,
@@ -799,10 +799,10 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 									{step === "invite" ? (
 										<div className="tour-invite-options">
 											<div className="tour-invite-option">
-												<Copy size={21} aria-hidden />
+												<Link2 size={21} className="room-share-link" aria-hidden />
 												<div>
 													<h3>Copy invite</h3>
-													<p>Share the link anywhere.</p>
+													<p>Use the green link button to copy the room code or invite link.</p>
 												</div>
 											</div>
 											<div className="tour-invite-option">

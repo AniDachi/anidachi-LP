@@ -650,3 +650,13 @@ test("Free20 enrollment staging exception is exactly authenticated POST",()=>{
  assert.equal(canBypassStagingGate({pathname:"/api/me/free20-context",method:"POST",authorization:"Bearer token"}),true);
  for(const input of [{pathname:"/api/me/free20-context",method:"GET",authorization:"Bearer token"},{pathname:"/api/me/free20-context/extra",method:"POST",authorization:"Bearer token"},{pathname:"/api/me/free20-context",method:"POST"}])assert.equal(canBypassStagingGate(input),false);
 });
+
+test("only bearer-protected issuance can bypass staging, never code entry or resolution", () => {
+  const authorization = "Bearer token";
+  const pathname = "/api/rooms/example/code";
+  assert.equal(canBypassStagingGate({ pathname, method:"POST", authorization }), true);
+  assert.equal(canBypassStagingGate({ pathname, method:"POST" }), false);
+  assert.equal(canBypassStagingGate({ pathname, method:"GET", authorization }), false);
+  assert.equal(canBypassStagingGate({ pathname:"/api/room-code", method:"POST", authorization }), false);
+  assert.equal(canBypassStagingGate({ pathname:"/room-code", method:"GET", authorization }), false);
+});

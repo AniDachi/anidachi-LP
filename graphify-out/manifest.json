@@ -342,9 +342,9 @@
     "semantic_hash": ""
   },
   "apps/extension/src/overlay-app.tsx": {
-    "mtime": 1793966987.3593824,
-    "seen": 1793967124.808342,
-    "ast_hash": "dcce90dfe99dd8ee78fdad8038919ee6",
+    "mtime": 1796718708.1090527,
+    "seen": 1796718760.9194748,
+    "ast_hash": "16388bf31ac596d725d888fe9b12cf37",
     "semantic_hash": ""
   },
   "apps/extension/src/overlay-layout.ts": {
@@ -396,9 +396,9 @@
     "semantic_hash": ""
   },
   "apps/extension/src/popup-styles.ts": {
-    "mtime": 1793966987.3871083,
-    "seen": 1793967124.8083441,
-    "ast_hash": "8150fd24843a2ddab07ac6fbc9beefc7",
+    "mtime": 1796717834.3463905,
+    "seen": 1796718760.919489,
+    "ast_hash": "fe1c450f8830966c647f412c7b29bee5",
     "semantic_hash": ""
   },
   "apps/extension/src/privacy-sanitizer.ts": {
@@ -450,15 +450,15 @@
     "semantic_hash": "c0512c914b34023f94a02fcb98cb161f"
   },
   "apps/extension/src/social-client.ts": {
-    "mtime": 1793975250.4047189,
-    "seen": 1793975501.835447,
-    "ast_hash": "acb4a6ee4bcd10e4dc172c524a99e561",
+    "mtime": 1796717737.1476007,
+    "seen": 1796718760.919491,
+    "ast_hash": "30e3cd88974d359c9c26fd816a9ff393",
     "semantic_hash": ""
   },
   "apps/extension/src/styles.ts": {
-    "mtime": 1793966759.8959732,
-    "seen": 1793967124.808345,
-    "ast_hash": "ac6d6c369d06ee2231b3fa1ce73d858d",
+    "mtime": 1796717834.3452966,
+    "seen": 1796718760.919492,
+    "ast_hash": "60c327657d9d8f392e7a657d7b047fa4",
     "semantic_hash": ""
   },
   "apps/extension/src/user-identity.ts": {
@@ -606,9 +606,9 @@
     "semantic_hash": "4990f2060084364a9ec5f6f98a328f29"
   },
   "apps/extension/test/social-client.test.ts": {
-    "mtime": 1793961107.8567023,
-    "seen": 1793961761.8041039,
-    "ast_hash": "cb9645c8006d6c57266585dc5f7358d0",
+    "mtime": 1796718464.4240623,
+    "seen": 1796718760.919497,
+    "ast_hash": "627b198623996c69a174e3537e442bfd",
     "semantic_hash": ""
   },
   "apps/extension/test/video-adapter.test.ts": {
@@ -2034,9 +2034,9 @@
     "semantic_hash": ""
   },
   "apps/web/components/conditional-site-chrome.tsx": {
-    "mtime": 1793801888.58118,
-    "seen": 1793804855.432759,
-    "ast_hash": "4504317a88ce8ccc79acc89a31626892",
+    "mtime": 1796719080.8603144,
+    "seen": 1796719153.097051,
+    "ast_hash": "668efe6e13246102863256f7e5234414",
     "semantic_hash": ""
   },
   "apps/web/components/discord-contact.tsx": {
@@ -2076,9 +2076,9 @@
     "semantic_hash": ""
   },
   "apps/web/components/hero.tsx": {
-    "mtime": 1793355774.5077636,
-    "seen": 1793424347.6723468,
-    "ast_hash": "33d51526e7fd4fe3df339fc3ffb9c914",
+    "mtime": 1796717834.3496585,
+    "seen": 1796718760.919502,
+    "ast_hash": "b376974500c464c7a54c6bed21bec8d2",
     "semantic_hash": ""
   },
   "apps/web/components/home/home-client.tsx": {
@@ -2784,9 +2784,9 @@
     "semantic_hash": ""
   },
   "apps/web/lib/sitemap-discovery.ts": {
-    "mtime": 1793803948.8613596,
-    "seen": 1793804855.432773,
-    "ast_hash": "6f916bda5221713adc32bc2bc27e6cae",
+    "mtime": 1796718053.9440622,
+    "seen": 1796718760.9195058,
+    "ast_hash": "1eb3bd36811cf8acf17d94a5c5cd8e8a",
     "semantic_hash": ""
   },
   "apps/web/lib/social-account-limits.ts": {
@@ -2796,15 +2796,15 @@
     "semantic_hash": "2bd9076a26ba347c45d44e3606e7dc72"
   },
   "apps/web/lib/staging-access.test.ts": {
-    "mtime": 1793701647.8618681,
-    "seen": 1793706992.320962,
-    "ast_hash": "9ccb6cd05a54dde193018120e5247c22",
+    "mtime": 1796717960.0608513,
+    "seen": 1796718760.919507,
+    "ast_hash": "cf5fabc1e76009c46471a4437f081cdc",
     "semantic_hash": ""
   },
   "apps/web/lib/staging-access.ts": {
-    "mtime": 1793987655.20199,
-    "seen": 1793987888.756193,
-    "ast_hash": "850dd25e4776813eaab2418feb73859d",
+    "mtime": 1796717694.4513917,
+    "seen": 1796718760.919508,
+    "ast_hash": "a076754a675f5efcb0a2dbec8411bb9b",
     "semantic_hash": ""
   },
   "apps/web/lib/tiktok/api.test.ts": {
@@ -3120,9 +3120,9 @@
     "semantic_hash": "008cbb7aa3e7e7917fd1e68946868fb6"
   },
   "packages/protocol/src/index.ts": {
-    "mtime": 1793987655.1027718,
-    "seen": 1793987888.756199,
-    "ast_hash": "ca8ab3a63f0215042e52bb8df9db4c36",
+    "mtime": 1796717659.8989043,
+    "seen": 1796718760.919511,
+    "ast_hash": "ce2ebc907be4718cc8c1f8698a6386c5",
     "semantic_hash": ""
   },
   "packages/protocol/src/limits.ts": {
@@ -3222,9 +3222,9 @@
     "semantic_hash": "7111f1819b7d5f6bb54f14e194520847"
   },
   "scripts/smoke-staging-web.mjs": {
-    "mtime": 1790856799.8637693,
-    "seen": 1790856803.063537,
-    "ast_hash": "49a1c2af1ef20d8521a5141984a23206",
+    "mtime": 1796721087.57119,
+    "seen": 1796721112.181844,
+    "ast_hash": "63df7b81d9b468310682f1418d0e7843",
     "semantic_hash": ""
   },
   "scripts/smoke-worker.mjs": {
@@ -10128,9 +10128,9 @@
     "semantic_hash": ""
   },
   "apps/web/lib/seo-guards.test.ts": {
-    "mtime": 1793803934.8384674,
-    "seen": 1793804855.4327722,
-    "ast_hash": "bbb730f56ff66bc1a31db9439fbbc299",
+    "mtime": 1796718053.9446409,
+    "seen": 1796718760.919505,
+    "ast_hash": "8f7246945bab23f124ab96a9f96167be",
     "semantic_hash": ""
   },
   "apps/web/lib/seo-origin.test.ts": {
@@ -10362,9 +10362,9 @@
     "semantic_hash": ""
   },
   "apps/extension/src/player-onboarding-panel.tsx": {
-    "mtime": 1793355774.4015963,
-    "seen": 1793424347.672169,
-    "ast_hash": "957aa3b00fab89264708a593fd3feddf",
+    "mtime": 1796717737.1510644,
+    "seen": 1796718760.919484,
+    "ast_hash": "7a698ff530f077742e24edb1e8499d14",
     "semantic_hash": ""
   },
   "apps/extension/src/player-onboarding-storage.ts": {
@@ -10380,9 +10380,9 @@
     "semantic_hash": ""
   },
   "apps/extension/src/player-onboarding.tsx": {
-    "mtime": 1793530492.9537697,
-    "seen": 1793533463.160873,
-    "ast_hash": "bce1c83c02549ae7b9468e2e4e85574f",
+    "mtime": 1796717737.1515758,
+    "seen": 1796718760.9194849,
+    "ast_hash": "b24e43d7a28fb46bafcda6b8df701be5",
     "semantic_hash": ""
   },
   "apps/extension/src/provider-logo.tsx": {
@@ -10428,9 +10428,9 @@
     "semantic_hash": ""
   },
   "apps/extension/test/player-onboarding.test.tsx": {
-    "mtime": 1793530411.8506866,
-    "seen": 1793533463.1608782,
-    "ast_hash": "529720665acd688742412cf31a526f75",
+    "mtime": 1796718053.945367,
+    "seen": 1796718760.9194949,
+    "ast_hash": "9e0b0a072bdafb13822ad001ef43bebf",
     "semantic_hash": ""
   },
   "apps/extension/test/trial-installation.test.ts": {
@@ -11196,15 +11196,15 @@
     "semantic_hash": ""
   },
   "apps/extension/src/panel-room-actions-styles.ts": {
-    "mtime": 1793784523.1867166,
-    "seen": 1793785100.4620512,
-    "ast_hash": "af005d02dd8661864eafdc5afbdba918",
+    "mtime": 1796718464.4233096,
+    "seen": 1796718760.91948,
+    "ast_hash": "71b480907b564e93503ff5b679be745c",
     "semantic_hash": ""
   },
   "apps/extension/src/panel-room-actions.tsx": {
-    "mtime": 1793690449.4320843,
-    "seen": 1793690482.06705,
-    "ast_hash": "57021f2bb47668cbd182c0ec03a4b876",
+    "mtime": 1796718464.4223952,
+    "seen": 1796718760.9194822,
+    "ast_hash": "2e628ce7d0dd128472ecb78e7f9bf6bb",
     "semantic_hash": ""
   },
   "apps/extension/src/panel-room-start-motion.ts": {
@@ -11214,9 +11214,9 @@
     "semantic_hash": ""
   },
   "apps/extension/test/panel-room-actions.test.tsx": {
-    "mtime": 1793690449.4514418,
-    "seen": 1793690482.067053,
-    "ast_hash": "78946d24cfdc8c7da9a88e045e712421",
+    "mtime": 1796718640.5730493,
+    "seen": 1796718760.9194932,
+    "ast_hash": "6b14e790d287484bb3d98787122d8be8",
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-11-01-free20-overlay-design-staging.md": {
@@ -12435,6 +12435,114 @@
     "mtime": 1796623115.0424957,
     "seen": 1796623130.918155,
     "ast_hash": "f3095ca7b79c9c3f9f132521a67babd2",
+    "semantic_hash": ""
+  },
+  "apps/extension/src/popup-room-code-styles.ts": {
+    "mtime": 1796718167.9206843,
+    "seen": 1796718760.919486,
+    "ast_hash": "43382943aa99548884213ebc0b4e35b2",
+    "semantic_hash": ""
+  },
+  "apps/extension/src/popup-room-code.tsx": {
+    "mtime": 1796718464.4234374,
+    "seen": 1796718760.919487,
+    "ast_hash": "8d68fcbb7e24427e04f3f5bb8ce62e0f",
+    "semantic_hash": ""
+  },
+  "apps/extension/src/popup-rooms.tsx": {
+    "mtime": 1796717834.347227,
+    "seen": 1796718760.919488,
+    "ast_hash": "f46deceaf43670ee73781ed4cd80db52",
+    "semantic_hash": ""
+  },
+  "apps/extension/src/room-share-menu.tsx": {
+    "mtime": 1796718624.859533,
+    "seen": 1796718760.91949,
+    "ast_hash": "9dffd6d20175d2a4127a5a529861eb2f",
+    "semantic_hash": ""
+  },
+  "apps/extension/src/room-share-styles.ts": {
+    "mtime": 1796717795.602817,
+    "seen": 1796718760.91949,
+    "ast_hash": "2470a750172e623be611a27b07c8aaaa",
+    "semantic_hash": ""
+  },
+  "apps/extension/test/popup-room-code.test.tsx": {
+    "mtime": 1796718168.9882867,
+    "seen": 1796718760.9194949,
+    "ast_hash": "4a9b0e077f154b7440bb995ae097a59b",
+    "semantic_hash": ""
+  },
+  "apps/web/app/api/room-code/route.ts": {
+    "mtime": 1796717694.4250832,
+    "seen": 1796718760.919497,
+    "ast_hash": "1baa835e50ccc3e822cc979213b88e10",
+    "semantic_hash": ""
+  },
+  "apps/web/app/api/rooms/[roomId]/code/route.ts": {
+    "mtime": 1796717694.4233208,
+    "seen": 1796718760.919498,
+    "ast_hash": "d5268a9b5a5e88a296d2b16615eb246e",
+    "semantic_hash": ""
+  },
+  "apps/web/app/room-code/page.tsx": {
+    "mtime": 1796719085.6459634,
+    "seen": 1796719153.097046,
+    "ast_hash": "d319229083e4a2649fd200f5615d30f8",
+    "semantic_hash": ""
+  },
+  "apps/web/components/invite-ticket.tsx": {
+    "mtime": 1796719080.8607023,
+    "seen": 1796719153.0970519,
+    "ast_hash": "f4d85bba68b5d98e462cdfd2d77d996e",
+    "semantic_hash": ""
+  },
+  "apps/web/lib/anidachi-auth/room-code.test.ts": {
+    "mtime": 1796718168.9879487,
+    "seen": 1796718760.919504,
+    "ast_hash": "69313294058c950be36918ac28c06502",
+    "semantic_hash": ""
+  },
+  "apps/web/lib/anidachi-auth/room-code.ts": {
+    "mtime": 1796718168.9887383,
+    "seen": 1796718760.919504,
+    "ast_hash": "954d887abbb500a58bb3e0c8b505b7e2",
+    "semantic_hash": ""
+  },
+  "apps/web/supabase/migrations/20261208090000_room_join_codes.sql": {
+    "mtime": 1796717659.9013948,
+    "seen": 1796718760.919509,
+    "ast_hash": "06639e3bb09f072a56b43934e1a446fb",
+    "semantic_hash": ""
+  },
+  "apps/web/supabase/tests/room_join_codes.test.sql": {
+    "mtime": 1796718708.1412802,
+    "seen": 1796718760.9195101,
+    "ast_hash": "10e39f9674586c8468934e01341d9f2d",
+    "semantic_hash": ""
+  },
+  "packages/protocol/src/room-code.test.ts": {
+    "mtime": 1796718168.9882786,
+    "seen": 1796718760.919512,
+    "ast_hash": "0ee11391fd1ed9bf565b06999c10bc1d",
+    "semantic_hash": ""
+  },
+  "packages/protocol/src/room-code.ts": {
+    "mtime": 1796718168.9879527,
+    "seen": 1796718760.919512,
+    "ast_hash": "1b707ce66c7e944f048c2a401fc6fa3e",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/plans/2026-12-08-room-join-code.md": {
+    "mtime": 1796720982.5556,
+    "seen": 1796721049.260111,
+    "ast_hash": "",
+    "semantic_hash": "2347486f59b77042964be55e33f8f199"
+  },
+  "apps/web/app/room-code/room-code-form.tsx": {
+    "mtime": 1796719085.6459675,
+    "seen": 1796719153.097049,
+    "ast_hash": "efd0cae17ecdd0662c63e2828d10076d",
     "semantic_hash": ""
   }
 }

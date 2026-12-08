@@ -3,6 +3,7 @@ import {
 	type RoomLobbyProvider,
 } from "@anidachi/protocol";
 import { useEffect, useRef, useState } from "react";
+import { PopupRoomCode } from "./popup-room-code";
 import { ProviderLogo } from "./provider-logo";
 import { ROOM_LAUNCH_MESSAGE } from "./popup-room-launch";
 
@@ -227,6 +228,7 @@ export function PopupRooms({
 	else if (state?.room?.here) label = copied ? "Copied" : "Copy invite";
 	else if (state?.room) label = "Return to room";
 	return (
+		<>
 		<RoomsCard
 			state={state}
 			selected={selected}
@@ -238,5 +240,7 @@ export function PopupRooms({
 			}
 			error={error}
 		/>
+		<PopupRoomCode />
+		</>
 	);
 }
