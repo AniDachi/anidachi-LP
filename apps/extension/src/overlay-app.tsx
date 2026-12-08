@@ -7103,7 +7103,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 				popupTourRoom={popupTourRoom}
 				showCatalogTip={ROOMS_PILOT &&
 					["netflix", "primevideo", "disneyplus", "hbomax", "crunchyroll", "youtube"].includes(adapter.provider)}
-				ready={adapterActive && identityLoaded && !extensionContextInvalidated}
+				ready={(adapterActive || (primeBrowsing && !!roomId)) && identityLoaded && !extensionContextInvalidated}
 				canStart={() =>
 					roomSessionLoadedForUserId === (participant?.id ?? null) &&
 					!roomIdRef.current && !storedRoomSessionRef.current &&

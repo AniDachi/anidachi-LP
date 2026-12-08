@@ -44,7 +44,7 @@ import {
 	registerPlayerIntroductionRoot,
 } from "./player-onboarding-input";
 import { PracticePanel } from "./player-onboarding-panel";
-import { PLAYER_INTRODUCTION_MESSAGE, POPUP_HOST_INTRODUCTION_MESSAGE } from "./player-onboarding-storage";
+import { isHostStep, PLAYER_INTRODUCTION_MESSAGE, POPUP_HOST_INTRODUCTION_MESSAGE } from "./player-onboarding-storage";
 import { playerOnboardingStyles } from "./player-onboarding-styles";
 import type { VideoAdapter } from "./source-adapters/core/types";
 import type { useAccountHostingStatus } from "./use-account-hosting-status";
@@ -179,6 +179,8 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 	const root = useRef<HTMLDivElement>(null),
 		tip = useRef<HTMLElement>(null);
 	const close = useRef<(resume: boolean) => void>(() => {});
+	const finishHostTour = useRef<(() => void) | null>(null);
+	const retryHostTour = useRef<(() => void) | null>(null);
 	const [layout, setLayout] = useState<{
 		hole: { x: number; y: number; w: number; h: number };
 		tip: CSSProperties;
@@ -238,6 +240,7 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 	const finish = () => {
 		if (finishing.current || step !== "settings" || !root.current) return;
 		finishing.current = true;
+		finishHostTour.current?.();
 		const { width, height } = root.current.getBoundingClientRect();
 		const size = Math.max(1, Math.min(height * 0.56, width * 0.48, 420));
 		root.current.focus({ preventScroll: true });
@@ -267,15 +270,94 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 		};
 	}, [exit]);
 
+	// A catalog has a detached placeholder video. The confirmed host session
+	// owns this tour, so replacing the player must not reset or pause it.
 	useEffect(() => {
-		const { adapter, roomId, popupHostId } = props;
-		if (!props.ready || (roomId && !popupHostId)) return;
-		const hostTour = Boolean(roomId && popupHostId);
+		const { roomId, popupHostId: owner } = props;
+		const surface = root.current;
+		if (!props.ready || !roomId || !owner || !surface) return;
+		let disposed = false, requested = false, shown = false, dismissed = false;
+		const message = { type: POPUP_HOST_INTRODUCTION_MESSAGE, roomId, owner };
+		const visible = () => {
+			const rect = surface.getBoundingClientRect();
+			return !disposed && latest.current.ready && latest.current.roomId === roomId &&
+				latest.current.popupHostId === owner && document.visibilityState === "visible" &&
+				rect.width >= 600 && rect.height >= 340;
+		};
+		const hide = () => {
+			if (!shown) return;
+			shown = false;
+			finishHostTour.current = null;
+			finishing.current = false;
+			setExit(null);
+			setStep(null);
+			latest.current.onActiveChange(false);
+		};
+		const check = async () => {
+			if (requested || dismissed || shown || !visible()) return;
+			requested = true;
+			try {
+				const result = await chrome.runtime.sendMessage({ ...message, action: "claim" });
+				if (result?.allowed !== true || disposed || shown || dismissed) return;
+				if (!visible()) {
+					requested = false;
+					return;
+				}
+				shown = true;
+				finishHostTour.current = () => {
+					dismissed = true;
+					finishHostTour.current = null;
+					void chrome.runtime.sendMessage({ ...message, action: "finish" }).catch(() => {});
+				};
+				close.current = () => {
+					finishHostTour.current?.();
+					hide();
+				};
+				setStep(isHostStep(result.step) ? result.step : "invite");
+				latest.current.onActiveChange(true);
+			} catch {
+				// Losing the extension context must leave the room usable.
+			}
+		};
+		const resize = new ResizeObserver(check);
+		retryHostTour.current = () => {
+			requested = false;
+			void check();
+		};
+		resize.observe(surface);
+		document.addEventListener("visibilitychange", check);
+		void check();
+		return () => {
+			disposed = true;
+			retryHostTour.current = null;
+			resize.disconnect();
+			document.removeEventListener("visibilitychange", check);
+			// Navigation can remount the overlay. Only an explicit exit ends the tour.
+			hide();
+		};
+	}, [props.ready, props.roomId, props.popupHostId]);
+
+	// The creation receipt may arrive after the first room snapshot.
+	useEffect(() => {
+		if (props.popupTourRoom && props.popupTourRoom === latest.current.roomId)
+			retryHostTour.current?.();
+	}, [props.popupTourRoom]);
+
+	useEffect(() => {
+		if (!finishHostTour.current || !isHostStep(step)) return;
+		void chrome.runtime.sendMessage({
+			type: POPUP_HOST_INTRODUCTION_MESSAGE, action: "progress",
+			roomId: props.roomId, owner: props.popupHostId, step,
+		}).catch(() => {});
+	}, [step, props.roomId, props.popupHostId]);
+
+	useEffect(() => {
+		const { adapter } = props;
+		if (!props.ready || props.roomId) return;
 		let disposed = false,
 			attempted = false,
 			shown = false,
 			wasPlaying = false;
-		let attemptedWithMarker = false;
 		let fingerprint: string | null = null;
 		let warmup: { fingerprint: string; startedAt: number } | null = null;
 		const safe = () =>
@@ -285,7 +367,7 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 			adapter.getPlaybackSnapshot().phase === "content";
 		const available = () =>
 			safe() &&
-			(hostTour ? latest.current.roomId === roomId && latest.current.popupHostId === popupHostId : !latest.current.roomId && latest.current.canStart()) &&
+			!latest.current.roomId && latest.current.canStart() &&
 			document.visibilityState === "visible" &&
 			adapter.video.readyState >= 2 &&
 			!!root.current &&
@@ -302,7 +384,7 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 			setStep(null);
 			latest.current.onActiveChange(false);
 			if (
-				resume && !hostTour &&
+				resume &&
 				wasPlaying &&
 				!latest.current.roomId &&
 				safe() &&
@@ -319,19 +401,16 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 				// backgrounded; only a changed player/source or real room ends the tour.
 				if (
 					!safe() ||
-					latest.current.roomId !== roomId ||
-					latest.current.popupHostId !== popupHostId ||
+					latest.current.roomId ||
 					adapter.getFingerprint() !== fingerprint
 				) {
 					stop(false);
 					return;
 				}
-				if (!hostTour && adapter.getPlaybackSnapshot().playing) adapter.pause();
+				if (adapter.getPlaybackSnapshot().playing) adapter.pause();
 				return;
 			}
-			// A live snapshot can arrive before the popup creation receipt is saved.
-			const hasMarker = hostTour && latest.current.popupTourRoom === roomId;
-			if (attempted && (!hasMarker || attemptedWithMarker)) return;
+			if (attempted) return;
 			if (!available() || !frameReady()) {
 				warmup = null;
 				return;
@@ -345,11 +424,8 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 			// after this wait so navigation/loading does not consume the one-time tour.
 			if (performance.now() - warmup.startedAt < VIDEO_WARMUP_MS) return;
 			attempted = true;
-			attemptedWithMarker = hasMarker;
 			try {
-				const result = await chrome.runtime.sendMessage(hostTour ? {
-					type: POPUP_HOST_INTRODUCTION_MESSAGE, action: "claim", roomId, owner: popupHostId,
-				} : { type: PLAYER_INTRODUCTION_MESSAGE });
+				const result = await chrome.runtime.sendMessage({ type: PLAYER_INTRODUCTION_MESSAGE });
 				if (
 					result?.allowed !== true ||
 					!available() ||
@@ -359,10 +435,10 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 				)
 					return;
 				fingerprint = source;
-				wasPlaying = !hostTour && adapter.getPlaybackSnapshot().playing;
+				wasPlaying = adapter.getPlaybackSnapshot().playing;
 				if (wasPlaying) adapter.pause();
 				shown = true;
-				setStep(hostTour ? "invite" : "launcher");
+				setStep("launcher");
 				latest.current.onActiveChange(true);
 			} catch {
 				/* A lost extension context must leave the player usable. */
@@ -400,7 +476,7 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 			document.removeEventListener("visibilitychange", update);
 			window.removeEventListener("pagehide", hide);
 		};
-	}, [props.adapter, props.ready, props.roomId, props.popupHostId]);
+	}, [props.adapter, props.ready, props.roomId]);
 
 	useEffect(() => {
 		if (!active || !root.current) return;
