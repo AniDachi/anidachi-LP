@@ -648,7 +648,7 @@ export const guideLinks: GuideLinkItem[] = [
 	},
 	{
 		href: "/guides/does-netflix-have-a-watch-party",
-		label: "Does Netflix Have a Watch Party?",
+		label: "How to Do a Netflix Watch Party",
 		tags: ["template-c", "pillar-netflix"],
 	},
 	{

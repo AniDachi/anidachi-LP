@@ -174,8 +174,8 @@ const faq = [
 ];
 
 const tocHeadings: TocHeading[] = [
-  { id: "how-it-works", label: "How to watch Netflix together", level: 2 },
-  { id: "with-friends", label: "How to watch Netflix with friends online", level: 2 },
+  { id: "how-it-works", label: "How AniDachi syncs Netflix", level: 2 },
+  { id: "with-friends", label: "Hosting friends in other homes", level: 2 },
   { id: "what-works", label: "What works and the limits", level: 2 },
   { id: "everyone-needs-netflix", label: "Does everyone need Netflix?", level: 2 },
   { id: "not-working", label: "Watch party not working", level: 2 },
@@ -204,13 +204,13 @@ export default function NetflixWatchPartyPage() {
         description={PAGE_DESCRIPTION}
         url={PAGE_PATH}
         datePublished="2026-10-08"
-        dateModified="2026-11-30"
+        dateModified="2026-12-08"
         faq={faq}
         headings={tocHeadings}
         articleImage={articleImage}
         itemList={[
           {
-            name: "Does Netflix have a watch party?",
+            name: "How to do a Netflix watch party",
             url: "/guides/does-netflix-have-a-watch-party",
             position: 1,
           },
@@ -238,20 +238,27 @@ export default function NetflixWatchPartyPage() {
         }
         steps={{
           id: "how-it-works",
-          heading: "How to Watch Netflix Together",
+          heading: "How AniDachi Syncs Netflix",
           intro:
-            "To watch Netflix with friends online, each person runs Netflix in their own Chrome tab, on their own account, and AniDachi keeps the players at the same moment. Nobody watches a compressed copy of someone else's screen.",
+            "Each person runs Netflix in their own Chrome tab, on their own account, and AniDachi keeps the players at the same moment. Nobody watches a compressed copy of someone else's screen.",
           items: howToSteps,
         }}
       >
         <h2 id="with-friends" className="scroll-mt-24">
-          How to watch Netflix with friends online
+          Hosting friends in other homes
         </h2>
         <p className="mb-4 leading-relaxed text-ani-muted">
-          To watch Netflix with friends online, everyone opens the same title on their
-          own Netflix account in desktop Chrome. One person hosts an AniDachi room and
-          sends the invite link. Friends join free from the link, and the room keeps
-          every player on the same moment.
+          Everyone opens the same title on their own Netflix account in desktop Chrome.
+          One person hosts an AniDachi room and sends the invite link. Friends join free
+          from the link, and the room keeps every player on the same moment. For the full
+          walkthrough, with video chat and what to do on a TV or phone, read{" "}
+          <Link
+            href="/guides/does-netflix-have-a-watch-party"
+            className="text-brand-orange hover:underline"
+          >
+            how to watch Netflix together
+          </Link>
+          .
         </p>
         <p className="mb-6 leading-relaxed text-ani-muted">
           Talk in the room&apos;s voice and video call, or keep your usual Discord or
@@ -610,13 +617,12 @@ export default function NetflixWatchPartyPage() {
           <a href="#netflix-party" className="text-brand-orange hover:underline">
             what happened to Netflix Party
           </a>{" "}
-          explains what it became. The dated answer to whether Netflix will add its
-          own button is on{" "}
+          explains what it became. For a step-by-step setup with video chat, read{" "}
           <Link
             href="/guides/does-netflix-have-a-watch-party"
             className="text-brand-orange hover:underline"
           >
-            does Netflix have a watch party
+            how to do a Netflix watch party
           </Link>
           .
         </p>
