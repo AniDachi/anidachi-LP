@@ -3,12 +3,16 @@ import {
 	type RoomLobbyProvider,
 } from "@anidachi/protocol";
 import { useEffect, useRef, useState } from "react";
+import { PopupRoomCode, PopupRoomShare } from "./popup-room-code";
 import { ProviderLogo } from "./provider-logo";
 import { ROOM_LAUNCH_MESSAGE } from "./popup-room-launch";
 
 export type RoomsState = {
 	here: RoomLobbyProvider | null;
 	room: {
+		roomId: string;
+		participantSessionId: string;
+		code: string | null;
 		provider: string;
 		here: boolean;
 		tabId: number;
@@ -63,7 +67,10 @@ export function RoomsCard({
 		<section className="rooms-card" aria-label="Watch room">
 			{active ? (
 				<div className="rooms-provider rooms-heading">
-					<ProviderLogo provider={active} label={platformLabels[active] ?? "Watch room"} />
+					<ProviderLogo
+						provider={active}
+						label={platformLabels[active] ?? "Watch room"}
+					/>
 					<strong>{platformLabels[active] ?? "Watch room"}</strong>
 					<span className="rooms-status">Active room</span>
 				</div>
@@ -142,14 +149,26 @@ export function RoomsCard({
 				</div>
 			)}
 
-			<button
-				className="rooms-primary"
-				type="button"
-				disabled={disabled}
-				onClick={onAction}
-			>
-				{label}
-			</button>
+			{state?.room && (
+				<PopupRoomShare
+					key={JSON.stringify([state.room.roomId, state.room.participantSessionId])}
+					roomId={state.room.roomId}
+					invite={state.room.invite}
+					participantSessionId={state.room.participantSessionId}
+					tabId={state.room.tabId}
+					initialCode={state.room.code}
+				/>
+			)}
+			{!state?.room?.here && (
+				<button
+					className={state?.room ? "rooms-return" : "rooms-primary"}
+					type="button"
+					disabled={disabled}
+					onClick={onAction}
+				>
+					{label}
+				</button>
+			)}
 			{error && <p role="alert">{error}</p>}
 		</section>
 	);
@@ -157,15 +176,19 @@ export function RoomsCard({
 
 export function PopupRooms({
 	owner,
+	checking = false,
+	onCodeFocus,
 	onSignIn,
 }: {
 	owner: string | null;
+	checking?: boolean;
+	onCodeFocus?: () => void;
 	onSignIn: () => void;
 }) {
+	const [editingCode, setEditingCode] = useState(false);
 	const [state, setState] = useState<RoomsState | null>(null);
 	const [selected, select] = useState<RoomLobbyProvider | null>(null);
 	const [busy, setBusy] = useState(false);
-	const [copied, setCopied] = useState(false);
 	const [error, setError] = useState("");
 	const [revision, refresh] = useState(0);
 	useEffect(() => {
@@ -191,6 +214,7 @@ export function PopupRooms({
 		};
 	}, [owner, revision]);
 	const act = async () => {
+		if (checking) return;
 		if (!owner) return onSignIn();
 		if (!state) {
 			refresh((value) => value + 1);
@@ -200,20 +224,15 @@ export function PopupRooms({
 		setBusy(true);
 		setError("");
 		try {
-			if (state.room?.here) {
-				await navigator.clipboard.writeText(state.room.invite);
-				setCopied(true);
-			} else {
-				const result = await chrome.runtime.sendMessage({
-					type: ROOM_LAUNCH_MESSAGE,
-					action: "open",
-					provider: selected,
-					owner,
-				});
-				if (!result?.ok)
-					throw new Error(result?.error || "Could not open the room.");
-				window.close();
-			}
+			const result = await chrome.runtime.sendMessage({
+				type: ROOM_LAUNCH_MESSAGE,
+				action: "open",
+				provider: selected,
+				owner,
+			});
+			if (!result?.ok)
+				throw new Error(result?.error || "Could not open the room.");
+			window.close();
 		} catch (e) {
 			setError(e instanceof Error ? e.message : "Try again.");
 		} finally {
@@ -221,22 +240,31 @@ export function PopupRooms({
 		}
 	};
 	let label = "Create room";
-	if (!owner) label = "Sign in";
+	if (!owner && !checking) label = "Sign in";
 	else if (!state && error) label = "Try again";
 	else if (busy) label = "Opening…";
-	else if (state?.room?.here) label = copied ? "Copied" : "Copy invite";
 	else if (state?.room) label = "Return to room";
 	return (
-		<RoomsCard
-			state={state}
-			selected={selected}
-			onSelect={select}
-			onAction={() => void act()}
-			label={label}
-			disabled={
-				busy || Boolean(owner && !state?.room && !selected && (state || !error))
-			}
-			error={error}
-		/>
+		<>
+			<RoomsCard
+				state={state}
+				selected={selected}
+				onSelect={select}
+				onAction={() => void act()}
+				label={label}
+				disabled={
+					checking ||
+					busy ||
+					Boolean(owner && !state?.room && !selected && (state || !error))
+				}
+				error={error}
+			/>
+			{!state?.room && (editingCode || !owner || state || error) && (
+				<PopupRoomCode onFocus={() => {
+					setEditingCode(true);
+					onCodeFocus?.();
+				}} />
+			)}
+		</>
 	);
 }

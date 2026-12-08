@@ -16,6 +16,7 @@ const EXCLUDED_URL_PATHS = new Set([
   "/checkout",
   "/login",
   "/uninstall",
+  "/room-code",
   "/join",
   "/join/complete",
   "/friends",

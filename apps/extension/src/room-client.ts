@@ -13,6 +13,7 @@ import {
   HOST_SUBSCRIPTION_REQUIRED,
   ROOM_CONNECT_REQUEST_TIMEOUT_MS,
   RoomSessionAdmissionInputSchema,
+  RoomCodeSchema,
   RoomCapabilitiesSchema,
   RoomMediaCapabilitiesSchema,
   type RoomMediaCapabilities,
@@ -250,6 +251,8 @@ export function cancelRoomAdmissionForTab(
 export type RoomConnectionStatus = "idle" | "connecting" | "connected" | "closed" | "error";
 
 export interface RoomClientOptions {
+  /** Local invitation hint for the extension transport. Never part of JOIN. */
+  roomCode?: string;
   roomId: string;
   roomToken: string;
   participant: Participant;
@@ -277,6 +280,7 @@ export interface RoomQuotaSummary {
 }
 
 export interface CreatedRoom {
+  roomCode?: string;
   roomId: string;
   roomToken: string;
   shareableLink: string;
@@ -613,6 +617,7 @@ export async function createWebsiteRoomFromApi(
 
   const payload = (await response.json()) as {
     roomId: string;
+    roomCode?: unknown;
     roomToken?: unknown;
     shareableLink?: unknown;
     reused?: unknown;
@@ -628,7 +633,9 @@ export async function createWebsiteRoomFromApi(
     roomId: payload.roomId,
     reused: payload.reused === true,
   });
+  const roomCode = RoomCodeSchema.safeParse(payload.roomCode).data;
   return {
+    ...(roomCode ? { roomCode } : {}),
     roomId: payload.roomId,
     roomToken: payload.roomToken,
     shareableLink: payload.shareableLink,

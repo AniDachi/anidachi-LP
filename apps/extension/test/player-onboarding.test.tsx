@@ -355,11 +355,11 @@ it.each([
 		value: { writeText: clipboard },
 	});
 	await createPractice();
-	expect(host.textContent).toContain("Invite a friend");
-	expect(host.textContent).toContain("Share the link anywhere.");
-	expect(host.textContent).toContain(
-		"Add friends in your account → Friends & Groups, then invite them here.",
-	);
+	expect(host.querySelector(".tour-step-invite h2")?.textContent).toBe("Invite a friend.");
+	expect(host.textContent).not.toContain("Your room is ready");
+	expect(host.textContent).toContain("Share your room");
+	expect(host.textContent).toContain("Copy your room code or invite link and send it to a friend.");
+	expect(host.textContent).toContain("Invite someone directly from your AniDachi friends list.");
 	const inviteTarget = host.querySelector('[data-tour-target="invite"]');
 	expect(inviteTarget?.querySelectorAll("button")).toHaveLength(2);
 	expect(inviteTarget?.querySelector('[aria-label="Sync now"]')).toBeNull();
@@ -1240,10 +1240,16 @@ it("starts the popup host at invite, rehearses the return capsule and leaves liv
 	expect(send).toHaveBeenCalledWith({ type: "ANIDACHI_POPUP_HOST_INTRODUCTION", action: "claim", roomId: "popup-room", owner: "host" });
 	expect(host.querySelector(".tour-step-invite")).not.toBeNull();
 	expect(host.querySelector(".tour-progress")?.getAttribute("aria-label")).toBe("Step 1 of 5");
+	expect(host.querySelector(".tour-step-invite h2")?.textContent).toBe("Welcome to AniDachi!");
+	expect(host.querySelector(".tour-room-ready")?.textContent).toBe(
+		"Your room is ready. Let’s take a quick tour and invite your first friend.",
+	);
+	expect(host.querySelector(".tour-cue-invite")?.textContent).toBe("Invite a friend here");
 	await advance(1_000);
 	expect(playing).toBe(true);
 	await click("Copy invite");
 	expect(host.querySelector(".tour-step-return")?.textContent).toContain("guests");
+	expect(host.querySelector(".tour-room-ready")).toBeNull();
 	await click("Back to video");
 	expect(host.querySelector(".tour-step-chat")).not.toBeNull();
 	playing = false;

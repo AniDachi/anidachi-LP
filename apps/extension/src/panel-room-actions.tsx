@@ -1,7 +1,6 @@
 import {
 	Check,
 	CircleHelp,
-	Copy,
 	RefreshCw,
 	Timer,
 	UserPlus,
@@ -14,6 +13,7 @@ import {
 	type CSSProperties,
 	type MouseEvent,
 } from "react";
+import { RoomShareMenu } from "./room-share-menu";
 import {
 	animatePanelRoomStart,
 	capturePanelRoomStart,
@@ -63,7 +63,10 @@ export interface PanelRoomActionsProps {
 	 * observations must retire it as soon as the consumer passes null. */
 	retainIdleTimeWhileConnecting?: boolean;
 	onPrimaryAction(event: MouseEvent<HTMLButtonElement>): void;
-	onCopyInvite(): Promise<boolean>;
+	preloadRoomCode?: boolean;
+	initialRoomCode?: string;
+	loadRoomCode(): Promise<string>;
+	onCopyInvite(code?: string): Promise<boolean>;
 	onSync(): boolean;
 	onToggleInvite(): void;
 	inviteOpen: boolean;
@@ -82,7 +85,7 @@ export function PanelTimeCounter({ seconds }: { seconds: number }) {
 	);
 }
 
-type Notice = { action: "copy" | "sync"; error: boolean; message: string };
+type Notice = { error: boolean; message: string };
 
 // Only bounds the presentation hold. The connection/retry lifecycle continues,
 // and the existing departure action becomes available if membership stalls.
@@ -102,7 +105,7 @@ export function PanelRoomActions(props: PanelRoomActionsProps) {
 	const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 	const [notice, setNotice] = useState<Notice | null>(null);
 	const [visible, setVisible] = useState(false);
-	const [pending, setPending] = useState<"copy" | "sync" | null>(null);
+	const [syncing, setSyncing] = useState(false);
 	const stripRef = useRef<HTMLDivElement>(null);
 	const buttonRef = useRef<HTMLButtonElement>(null);
 	const [createPointer, setCreatePointer] = useState<{ x: number; y: number } | null>(null);
@@ -181,7 +184,7 @@ export function PanelRoomActions(props: PanelRoomActionsProps) {
 		cancelTimers();
 		setNotice(null);
 		setVisible(false);
-		setPending(null);
+		setSyncing(false);
 		return () => {
 			++sequence.current;
 			cancelTimers();
@@ -251,38 +254,23 @@ export function PanelRoomActions(props: PanelRoomActionsProps) {
 		}
 	});
 
-	const begin = (action: "copy" | "sync") => {
+	const beginSync = () => {
 		const operation = ++sequence.current;
 		cancelTimers();
 		setNotice(null);
 		setVisible(false);
-		setPending(action);
+		setSyncing(true);
 		return () =>
 			operation === sequence.current && currentScope.current === scope;
 	};
 	const publish = (value: Notice) => {
-		setPending(null);
+		setSyncing(false);
 		setNotice(value);
 		setVisible(true);
 		timers.current.push(setTimeout(() => setVisible(false), 2800));
 	};
-	const copy = async () => {
-		const current = begin("copy");
-		let success = false;
-		try {
-			success = await props.onCopyInvite();
-		} catch {
-			/* Clipboard rejection is shown below. */
-		}
-		if (current())
-			publish({
-				action: "copy",
-				error: !success,
-				message: success ? "Invite link copied" : "Could not copy. Try again.",
-			});
-	};
 	const sync = () => {
-		const current = begin("sync");
+		const current = beginSync();
 		let sent = false;
 		try {
 			sent = props.onSync();
@@ -291,7 +279,6 @@ export function PanelRoomActions(props: PanelRoomActionsProps) {
 		}
 		if (!sent) {
 			publish({
-				action: "sync",
 				error: true,
 				message: "Sync unavailable. Try again.",
 			});
@@ -305,12 +292,11 @@ export function PanelRoomActions(props: PanelRoomActionsProps) {
 		timers.current.push(
 			setTimeout(() => {
 				if (current())
-					publish({ action: "sync", error: false, message: "Synced" });
+					publish({ error: false, message: "Synced" });
 			}, delay),
 		);
 	};
-	const copied = visible && notice?.action === "copy" && !notice.error;
-	const synced = visible && notice?.action === "sync" && !notice.error;
+	const synced = visible && notice?.error === false;
 	const showLabel = props.confirming || !visibleActive || actionBusy || (!timed && !awaitingTimer);
 	return (
 		<div
@@ -400,17 +386,8 @@ export function PanelRoomActions(props: PanelRoomActionsProps) {
 					role="group"
 					aria-label="Room actions"
 				>
-					<button
-						type="button"
-						aria-label="Copy invite"
-						title="Copy invite"
-						className={`panel-icon-action reveal-action${copied ? " success" : ""}`}
-						disabled={busy || pending === "copy"}
-						onClick={() => void copy()}
-						style={{ "--action-index": 0 } as CSSProperties}
-					>
-						{copied ? <Check size={14} /> : <Copy size={14} />}
-					</button>
+					<RoomShareMenu key={scope} disabled={busy} initialCode={props.initialRoomCode} preload={props.preloadRoomCode} loadRoomCode={props.loadRoomCode}
+						onCopy={props.onCopyInvite} />
 					<button
 						type="button"
 						aria-label={
@@ -435,10 +412,10 @@ export function PanelRoomActions(props: PanelRoomActionsProps) {
 						aria-label="Sync now"
 						title={props.isHost ? "Sync now" : "Only the host can sync"}
 						className={`panel-icon-action reveal-action panel-sync-action${synced ? " success" : ""}`}
-						aria-busy={pending === "sync"}
-						data-syncing={pending === "sync"}
+						aria-busy={syncing}
+						data-syncing={syncing}
 						disabled={
-							props.syncDisabled || !props.isHost || busy || pending === "sync"
+							props.syncDisabled || !props.isHost || busy || syncing
 						}
 						onClick={sync}
 						style={{ "--action-index": 2 } as CSSProperties}
@@ -450,7 +427,6 @@ export function PanelRoomActions(props: PanelRoomActionsProps) {
 			{visibleActive && (
 				<div
 					className="panel-media-tooltip panel-action-feedback"
-					data-action={notice?.action}
 					data-visible={visible}
 					data-error={notice?.error}
 					role="status"

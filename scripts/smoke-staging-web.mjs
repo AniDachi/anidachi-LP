@@ -70,6 +70,34 @@ async function fetchManual(pathname, init = {}) {
   return fetch(url(pathname), { redirect: "manual", ...init });
 }
 
+async function verifyRoomCodeEntry(stagingCookie) {
+  const headers = { cookie: stagingCookie };
+  for (const [home, path] of [["/", "/room-code"], ["/de", "/room-code?lang=de"]]) {
+    const landing = await fetchManual(home, { headers });
+    assertStatus(landing, 200, home);
+    await assertTextIncludes(landing, `href="${path}"`, home);
+    const form = await fetchManual(path, { headers });
+    assertStatus(form, 200, path);
+    assertHeaderIncludes(form, "x-robots-tag", "noindex", path);
+    await assertTextIncludes(form, 'id="room-digits"', path);
+  }
+
+  // Never guess a real room code or spend the shared lookup budget in CI.
+  const invalid = { method: "POST", body: JSON.stringify({ code: "short" }) };
+  const json = { "content-type": "application/json" };
+  const gated = await fetchManual("/api/room-code", { ...invalid, headers: json });
+  assertStatus(gated, 401, "Room code lookup without staging access");
+  const lookup = await fetchManual("/api/room-code", { ...invalid, headers: { ...json, ...headers } });
+  assertStatus(lookup, 400, "Invalid room code");
+  assertHeaderIncludes(lookup, "cache-control", "no-store", "Room code lookup");
+  const issue = await fetchManual("/api/rooms/smoke/code", {
+    method: "POST", headers: { authorization: "Bearer invalid" },
+  });
+  assertStatus(issue, 401, "Issue room code with invalid extension session");
+  await assertTextIncludes(issue, "unauthorized", "Room code session check");
+  console.log("Room code pages, staging gate and invalid input checks passed.");
+}
+
 async function verifyPlatformCopy(stagingCookie) {
   const platforms = ["Crunchyroll", "Netflix", "YouTube", "Disney+", "HBO Max", "Prime Video", "Hulu"];
   const headers = { cookie: stagingCookie };
@@ -183,6 +211,7 @@ async function main() {
   }
 
   await verifyPlatformCopy(stagingCookie);
+  await verifyRoomCodeEntry(stagingCookie);
 
   const connect = await fetchManual(extensionNext, {
     headers: { cookie: stagingCookie },

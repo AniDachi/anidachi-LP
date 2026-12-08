@@ -13,7 +13,7 @@ const pendingKey = "anidachi:rooms:popup-launch";
 type Pending = { provider: RoomLobbyProvider; id: string; owner: string; tabId: number; expires: number };
 type ProfileInvite = { room: string; owner: string; expires: number };
 
-async function activeContext(owner: string) {
+async function activeContext(owner: string, loginId: string | null) {
 	const [active] = await chrome.tabs.query({
 		active: true,
 		lastFocusedWindow: true,
@@ -24,12 +24,16 @@ async function activeContext(owner: string) {
 		.sendMessage({
 			type: PRIME_ROOM_INTERNAL,
 			action: "popup-room",
+			loginId,
 			owner,
 		})
 		.catch(() => null);
 	const room =
 		live && Number.isInteger(live.tabId) && typeof live.roomId === "string"
 			? {
+					roomId: live.roomId,
+					participantSessionId: live.participantSessionId,
+					code: live.code ?? null,
 					tabId: live.tabId as number,
 					here: active?.id === live.tabId,
 					provider: live.provider,
@@ -96,7 +100,7 @@ export function registerPopupRoomLaunch() {
 			}
 			if (message.owner !== owner)
 				return { error: "Your account changed. Open the Room tab again." };
-			const { active, room } = await activeContext(owner);
+			const { active, room } = await activeContext(owner, auth.authSessionId ?? null);
 			if (message.action === "state")
 				return { here: popupRoomProvider(active?.url), room };
 			if (message.action !== "open") return;

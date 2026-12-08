@@ -115,16 +115,17 @@ it("opens the selector, selects a platform without creating a room, and restores
 it("keeps the active platform and room status in the shared heading above the invite action", async () => {
 	vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
 	const view = root();
-	const state = { here: null, room: { provider: "crunchyroll", here: true, tabId: 7, invite: "test-invite" } };
+	const state = { here: null, room: { roomId: "test", participantSessionId: "session", code: "001234", provider: "crunchyroll", here: true, tabId: 7, invite: "test-invite" } };
 	try {
 		await act(async () => view.render(
 			<RoomsCard state={state} selected={null} onSelect={vi.fn()} onAction={vi.fn()}
-				label="Copy invite" disabled={false} error="" />,
+				label="Return to room" disabled={false} error="" />,
 		));
 		const heading = container.querySelector(".rooms-card > .rooms-heading");
 		expect(heading?.querySelector("strong")?.textContent).toBe("Crunchyroll");
 		expect(heading?.textContent).toContain("Active room");
-		expect(heading?.nextElementSibling?.textContent).toBe("Copy invite");
+		expect(heading?.nextElementSibling?.textContent).toContain("Your room code");
+		expect(container.querySelector(".room-link-copy")?.textContent).toBe("Copy invite link");
 		expect(container.querySelector(".rooms-picker")).toBeNull();
 	} finally {
 		await act(async () => view.unmount());
