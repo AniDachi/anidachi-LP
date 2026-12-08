@@ -101,13 +101,11 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     primary: g(18100, "netflix watch party", "watch party netflix"),
     secondary: [
       g(5400, "watch netflix together"),
-      g(3600, "how to watch netflix together"),
-      g(1000, "how to watch netflix with friends"),
       g(8100, "teleparty netflix", "netflix teleparty"),
     ],
     questions: [
-      { id: "howto", label: "How to watch Netflix together", headingPhrases: ["how to watch netflix together"] },
-      { id: "friends", label: "How to watch Netflix with friends online", headingPhrases: ["watch netflix with friends online"] },
+      { id: "howto", label: "How AniDachi syncs Netflix", headingPhrases: ["how anidachi syncs netflix"] },
+      { id: "friends", label: "Hosting friends in other homes", headingPhrases: ["friends in other homes"] },
       { id: "party", label: "What happened to Netflix Party", headingPhrases: ["netflix party"] },
       { id: "teleparty", label: "AniDachi vs Teleparty", headingPhrases: ["teleparty"] },
       { id: "discord", label: "Netflix on Discord", headingPhrases: ["discord"] },
@@ -115,10 +113,51 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     ],
     ownedElsewhere: [
       { phrases: ["netflix party"], owner: "(not targeted: searches for Teleparty itself, ANI-37)" },
+      // S13 (8 Dec 2026): the step-by-step searches moved to the how-to guide.
+      { phrases: ["how to watch netflix together"], owner: "/guides/does-netflix-have-a-watch-party" },
+      { phrases: ["how to watch netflix with friends"], owner: "/guides/does-netflix-have-a-watch-party" },
       { phrases: ["does netflix have a watch party"], owner: "/guides/does-netflix-have-a-watch-party" },
       { phrases: ["how to stream netflix on discord"], owner: "/guides/how-to-screen-share-netflix-on-discord" },
     ],
     parentLinks: ["/"],
+  },
+  {
+    // S13 (ANI-67, owner OK 8 Dec 2026): the Netflix how-to guide. Keyword Planner exact, worldwide,
+    // 8 Dec 2026 (December 2025 in brackets). The URL keeps its old slug on purpose: it is indexed.
+    path: "/guides/does-netflix-have-a-watch-party",
+    kind: "guide",
+    ticket: "ANI-67",
+    keywordMapKey: "netflix",
+    // 720 (1,300) is "how to do netflix watch party"; "how to do a netflix watch party" is 480 (880).
+    primary: g(720, "how to do a netflix watch party", "how to do netflix watch party"),
+    secondary: [
+      g(3600, "how to watch netflix together"), // 5,400 last December
+      g(1000, "how to watch netflix with friends"), // 1,600
+      g(590, "how to do a watch party on netflix"), // 880
+      g(590, "netflix party video call"), // 260
+      g(140, "how to have a watch party on netflix"), // 210
+      g(110, "does netflix have a watch party", "does netflix have watch party"), // 260
+    ],
+    questions: [
+      { id: "steps", label: "Step-by-step setup", headingPhrases: ["step by step"] },
+      { id: "video", label: "Watching with video chat", headingPhrases: ["video chat"] },
+      { id: "friends", label: "Friends in other homes", headingPhrases: ["with friends"] },
+      { id: "devices", label: "TV and phone", headingPhrases: ["tv", "phone"] },
+    ],
+    ownedElsewhere: [
+      { phrases: ["netflix watch party", "watch party netflix"], owner: "/netflix-watch-party" },
+      { phrases: ["watch netflix together"], owner: "/netflix-watch-party" },
+      { phrases: ["how to stream netflix on discord"], owner: "/guides/how-to-screen-share-netflix-on-discord" },
+    ],
+    parentLinks: ["/netflix-watch-party"],
+    exceptions: [
+      {
+        rule: "owned-elsewhere",
+        reason:
+          "Owner-approved S13 title \"How to Do a Netflix Watch Party\" contains the hub's search; the title leads with \"How to\". Watch the ranking check's wrong-page flag for \"netflix watch party\".",
+        ref: "ANI-67",
+      },
+    ],
   },
   {
     path: "/watch-crunchyroll-together",
