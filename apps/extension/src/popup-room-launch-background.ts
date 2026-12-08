@@ -30,6 +30,7 @@ async function activeContext(owner: string) {
 	const room =
 		live && Number.isInteger(live.tabId) && typeof live.roomId === "string"
 			? {
+					roomId: live.roomId,
 					tabId: live.tabId as number,
 					here: active?.id === live.tabId,
 					provider: live.provider,
