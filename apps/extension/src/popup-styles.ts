@@ -48,7 +48,9 @@ ${popupSettingsStyles}
   }
 
   [data-popup-tab][hidden] { display: none !important; }
-  .popup-shell[data-starting="true"] > :not(style) { visibility: hidden; }
+  @media (prefers-reduced-motion: no-preference) {
+    .popup-profile-button[aria-busy="true"] svg { animation: popup-spin 900ms linear infinite; }
+  }
 
   .popup-shell {
     position: relative;

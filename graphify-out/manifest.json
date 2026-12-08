@@ -390,15 +390,15 @@
     "semantic_hash": "36308950ab5526f30362d99a6ae2826f"
   },
   "apps/extension/src/popup-app.tsx": {
-    "mtime": 1796728618.5395088,
-    "seen": 1796730018.971346,
-    "ast_hash": "06ed3887f244dcc0f438c8b0ba47094c",
+    "mtime": 1796741164.233467,
+    "seen": 1796741264.9102561,
+    "ast_hash": "1dbffa86eefcf604ef38e7d577e301b4",
     "semantic_hash": ""
   },
   "apps/extension/src/popup-styles.ts": {
-    "mtime": 1796717834.3463905,
-    "seen": 1796718760.919489,
-    "ast_hash": "fe1c450f8830966c647f412c7b29bee5",
+    "mtime": 1796741049.5228155,
+    "seen": 1796741264.910262,
+    "ast_hash": "aa4a83524fa6d6e9e9dddfeed0ffce51",
     "semantic_hash": ""
   },
   "apps/extension/src/privacy-sanitizer.ts": {
@@ -7362,9 +7362,9 @@
     "semantic_hash": "ff14bafa7aad5f14059bf33819a6bbfe"
   },
   "apps/extension/src/use-popup-navigation.tsx": {
-    "mtime": 1790862365.8104296,
-    "seen": 1790862436.8218281,
-    "ast_hash": "f048b2f865a3cc96775f16b64b85522d",
+    "mtime": 1796741049.5899317,
+    "seen": 1796741264.910263,
+    "ast_hash": "aef57cd7fb48caab7676779d5f4fc7d4",
     "semantic_hash": ""
   },
   "apps/extension/test/popup-view-state.test.tsx": {
@@ -9306,9 +9306,9 @@
     "semantic_hash": ""
   },
   "apps/extension/src/popup-settings-panel.tsx": {
-    "mtime": 1790874332.9213586,
-    "seen": 1790874353.5279481,
-    "ast_hash": "3de2ce62a7cbd11bf503b459d9287b80",
+    "mtime": 1796741078.7093043,
+    "seen": 1796741264.910261,
+    "ast_hash": "942ab65913c89e8c26077ad22acd7fc9",
     "semantic_hash": ""
   },
   "apps/extension/src/use-popup-provider-browse.ts": {
@@ -12444,15 +12444,15 @@
     "semantic_hash": ""
   },
   "apps/extension/src/popup-room-code.tsx": {
-    "mtime": 1796728958.0272715,
-    "seen": 1796730018.971346,
-    "ast_hash": "8b3fa1d22805d3e5305592dd0ffaf610",
+    "mtime": 1796741078.7449377,
+    "seen": 1796741264.910259,
+    "ast_hash": "ae9bcc3d034da1299db445c7e4cae769",
     "semantic_hash": ""
   },
   "apps/extension/src/popup-rooms.tsx": {
-    "mtime": 1796728618.5409067,
-    "seen": 1796730018.971348,
-    "ast_hash": "0f00e6e5177ab0d3e884167ac6c11036",
+    "mtime": 1796741078.7284343,
+    "seen": 1796741264.91026,
+    "ast_hash": "b5a514b2187b78fe7cf5c8c9846fd06d",
     "semantic_hash": ""
   },
   "apps/extension/src/room-share-menu.tsx": {
@@ -12534,10 +12534,10 @@
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-12-08-room-join-code.md": {
-    "mtime": 1796729882.2068472,
-    "seen": 1796730019.045537,
+    "mtime": 1796741164.2534673,
+    "seen": 1796741264.970819,
     "ast_hash": "",
-    "semantic_hash": "c0dd05058bcb2835fde429f56d5c9b06"
+    "semantic_hash": "33ba21d6c2199a5c3c4e91eaefc68d25"
   },
   "apps/web/app/room-code/room-code-form.tsx": {
     "mtime": 1796719085.6459675,
@@ -12603,6 +12603,12 @@
     "mtime": 1796729691.018142,
     "seen": 1796730018.971358,
     "ast_hash": "155ea161e6dda204a875db8e97d6a479",
+    "semantic_hash": ""
+  },
+  "apps/extension/test/popup-startup.test.tsx": {
+    "mtime": 1796741137.5500114,
+    "seen": 1796741264.910264,
+    "ast_hash": "11f5de3fb31a053192e509fde34d1a64",
     "semantic_hash": ""
   }
 }

@@ -809,6 +809,13 @@ export function PopupApp() {
   }, [transitionToResolvedSession]);
 
   const authChecking = authSession.status === "loading";
+  // Keep the public code input mounted through the first account lookup.
+  // Every subsequent session change still replaces the entire room panel.
+  const roomSession = extensionAuthSessionKey(tokens) ?? "signed-out";
+  const [roomPanel, setRoomPanel] = useState<{ session: string | null; key: number }>({ session: null, key: 0 });
+  if (!authChecking && roomPanel.session !== roomSession) {
+    setRoomPanel({ session: roomSession, key: roomPanel.key + (roomPanel.session === null ? 0 : 1) });
+  }
   const openAccount = async (path = "/account") => {
     const tokens =
       authSession.status === "ready" &&
@@ -878,7 +885,7 @@ export function PopupApp() {
   }, [settingsOpen, accountUser?.id]);
 
   return (
-    <main className="popup-shell" ref={shellRef} data-starting={authChecking}>
+    <main className="popup-shell" ref={shellRef}>
       <style>{popupStyles}</style>
       {ROOMS_PILOT && (
         <PopupWelcome active fullscreen onDismiss={() => requestAnimationFrame(() => {
@@ -893,6 +900,7 @@ export function PopupApp() {
             }
             className="popup-profile-button"
             type="button"
+            aria-busy={authChecking}
             disabled={authChecking}
             onClick={() => void openAccount()}
           >
@@ -909,7 +917,7 @@ export function PopupApp() {
               )}
             </span>
           </button>
-          <span className="popup-profile-copy">
+          <span className="popup-profile-copy" aria-live="polite">
             {accountUser ? (
               <>
                 <PanelAccountTitle displayName={accountUser.displayName} plan={currentPlan} />
@@ -941,7 +949,7 @@ export function PopupApp() {
         </div>
       </header>
 
-      {settingsOpen && <PopupSettingsPanel ownerUserId={accountUser?.id ?? null}
+      {settingsOpen && <PopupSettingsPanel ownerUserId={accountUser?.id ?? null} checking={authChecking}
         notifications={notificationStatus} notificationsBusy={notificationSettingsBusy}
         notificationsError={notificationSettingsError}
         onToggleNotifications={() => void toggleRoomInviteNotifications()}
@@ -951,7 +959,7 @@ export function PopupApp() {
       <PopupNavigation activeTab={activeTab} onSelect={setActiveTab}
         inboxUnseenCount={accountUser?.id && inboxState.ownerUserId === accountUser.id ? popupInboxBadgeCount(inboxModel) : 0} />
 
-      <PopupRetainedPanel key={`${accountUser?.id}:resources`} active={activeTab === "resources"} tab="resources">
+      <PopupRetainedPanel key={`${accountUser?.id}:resources`} active={activeTab === "resources"} tab="resources" pending={authChecking}>
         {!ROOMS_PILOT && (
           <PopupWelcome active={activeTab === "resources" && !settingsOpen && !authChecking}
             onDismiss={() => shellRef.current?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus()} />
@@ -964,10 +972,13 @@ export function PopupApp() {
         />
         </div>
       </PopupRetainedPanel>
-      {ROOMS_PILOT && activeTab === "rooms" && <div data-popup-tab="rooms"><PopupRooms key={extensionAuthSessionKey(tokens) ?? "signed-out"} owner={accountUser?.id ?? null} onSignIn={() => void syncPopupData({interactive:true})} />
+      {ROOMS_PILOT && activeTab === "rooms" && <div data-popup-tab="rooms">
+        <PopupRooms key={roomPanel.key} owner={accountUser?.id ?? null} checking={authChecking}
+          onCodeFocus={() => setActiveTab("rooms")}
+          onSignIn={() => void syncPopupData({ interactive: true })} />
         {authSession.status === "ready" && <PopupRoomHistory key={extensionAuthSessionKey(authSession.tokens)} tokens={authSession.tokens} />}
       </div>}
-      <PopupRetainedPanel key={`${accountUser?.id}:friends`} active={activeTab === "friends"} tab="friends">
+      <PopupRetainedPanel key={`${accountUser?.id}:friends`} active={activeTab === "friends"} tab="friends" pending={authChecking}>
         <PopupPeoplePanel
           actionNotice={peopleActionNotice}
           pendingActionKey={peoplePendingActionKey}
@@ -982,7 +993,7 @@ export function PopupApp() {
           state={peoplePresentationState}
         />
       </PopupRetainedPanel>
-      <PopupRetainedPanel key={`${accountUser?.id}:inbox`} active={activeTab === "inbox"} tab="inbox">
+      <PopupRetainedPanel key={`${accountUser?.id}:inbox`} active={activeTab === "inbox"} tab="inbox" pending={authChecking}>
         <PopupInboxPanel
               itemNotices={inboxItemNotices}
           actionNotice={socialNotice}

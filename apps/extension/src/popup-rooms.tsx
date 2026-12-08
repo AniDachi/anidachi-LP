@@ -176,11 +176,16 @@ export function RoomsCard({
 
 export function PopupRooms({
 	owner,
+	checking = false,
+	onCodeFocus,
 	onSignIn,
 }: {
 	owner: string | null;
+	checking?: boolean;
+	onCodeFocus?: () => void;
 	onSignIn: () => void;
 }) {
+	const [editingCode, setEditingCode] = useState(false);
 	const [state, setState] = useState<RoomsState | null>(null);
 	const [selected, select] = useState<RoomLobbyProvider | null>(null);
 	const [busy, setBusy] = useState(false);
@@ -209,6 +214,7 @@ export function PopupRooms({
 		};
 	}, [owner, revision]);
 	const act = async () => {
+		if (checking) return;
 		if (!owner) return onSignIn();
 		if (!state) {
 			refresh((value) => value + 1);
@@ -234,7 +240,7 @@ export function PopupRooms({
 		}
 	};
 	let label = "Create room";
-	if (!owner) label = "Sign in";
+	if (!owner && !checking) label = "Sign in";
 	else if (!state && error) label = "Try again";
 	else if (busy) label = "Opening…";
 	else if (state?.room) label = "Return to room";
@@ -247,12 +253,18 @@ export function PopupRooms({
 				onAction={() => void act()}
 				label={label}
 				disabled={
+					checking ||
 					busy ||
 					Boolean(owner && !state?.room && !selected && (state || !error))
 				}
 				error={error}
 			/>
-			{!state?.room && (!owner || state || error) && <PopupRoomCode />}
+			{!state?.room && (editingCode || !owner || state || error) && (
+				<PopupRoomCode onFocus={() => {
+					setEditingCode(true);
+					onCodeFocus?.();
+				}} />
+			)}
 		</>
 	);
 }
