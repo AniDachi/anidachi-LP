@@ -1777,7 +1777,7 @@
         "confidence": "EXTRACTED",
         "confidence_score": 1.0,
         "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-        "source_location": "L11",
+        "source_location": "L13",
         "_origin": "semantic"
       },
       {
@@ -1796,7 +1796,7 @@
         "confidence": "EXTRACTED",
         "confidence_score": 1.0,
         "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-        "source_location": "L13",
+        "source_location": "L15",
         "_origin": "semantic"
       },
       {
@@ -1813,7 +1813,7 @@
         "confidence": "EXTRACTED",
         "confidence_score": 1.0,
         "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-        "source_location": "L6",
+        "source_location": "L8",
         "_origin": "semantic"
       }
     ]
@@ -42472,7 +42472,7 @@
       "file_type": "code",
       "norm_label": "usepopupnavigation()",
       "source_file": "apps/extension/src/use-popup-navigation.tsx",
-      "source_location": "L11"
+      "source_location": "L17"
     },
     {
       "id": "apps_extension_src_use_watch_filter_popover_usewatchfilterpopover",
@@ -60149,7 +60149,7 @@
       "file_type": "code",
       "norm_label": "getinitials()",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L1033"
+      "source_location": "L1044"
     },
     {
       "id": "apps_extension_src_popup_app_ispopuppeopleactionkey",
@@ -60161,7 +60161,7 @@
       "file_type": "code",
       "norm_label": "ispopuppeopleactionkey()",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L1009"
+      "source_location": "L1020"
     },
     {
       "id": "apps_extension_src_popup_app_ispopuppeopleactionnotice",
@@ -60173,7 +60173,7 @@
       "file_type": "code",
       "norm_label": "ispopuppeopleactionnotice()",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L1013"
+      "source_location": "L1024"
     },
     {
       "id": "apps_extension_src_popup_app_mapsocialstatetopeoplepresentation",
@@ -60221,7 +60221,7 @@
       "file_type": "code",
       "norm_label": "profileavatar()",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L1019"
+      "source_location": "L1030"
     },
     {
       "id": "apps_extension_src_popup_app_unseenaccountinboxitems",
@@ -241477,7 +241477,7 @@
       "label": "Green chain in the player",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L8",
+      "source_location": "L10",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -241490,7 +241490,7 @@
       "label": "Existing invite link",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L5",
+      "source_location": "L7",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -241503,7 +241503,7 @@
       "label": "Live participant fallback /api/rooms/[roomId]/code",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L7",
+      "source_location": "L9",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -241516,7 +241516,7 @@
       "label": "Shared locked room code allocator",
       "file_type": "rationale",
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L7",
+      "source_location": "L9",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -241530,7 +241530,7 @@
       "label": "Extension Room tab code entry",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L9",
+      "source_location": "L11",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -241543,7 +241543,7 @@
       "label": "Join with a room code",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L10",
+      "source_location": "L12",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -241556,7 +241556,7 @@
       "label": "POST /api/room-code",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L11",
+      "source_location": "L13",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -241569,7 +241569,7 @@
       "label": "Ordinary /room/[roomId] invitation",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L11",
+      "source_location": "L13",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -241582,7 +241582,7 @@
       "label": "Live room lookup",
       "file_type": "rationale",
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L12",
+      "source_location": "L14",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -241596,7 +241596,7 @@
       "label": "Shared lookup attempt limits",
       "file_type": "rationale",
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L12",
+      "source_location": "L14",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -241610,7 +241610,7 @@
       "label": "Private code tables and service role RPCs",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L13",
+      "source_location": "L15",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -241623,7 +241623,7 @@
       "label": "Closed alias retention",
       "file_type": "rationale",
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L13",
+      "source_location": "L15",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -241636,7 +241636,7 @@
       "label": "Staging password gate",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L13",
+      "source_location": "L15",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -241649,7 +241649,7 @@
       "label": "Room code rollout and rollback",
       "file_type": "rationale",
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L15",
+      "source_location": "L17",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -241662,7 +241662,7 @@
       "label": "Room code staging acceptance",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L15",
+      "source_location": "L17",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -243282,7 +243282,7 @@
       "label": "Active room sharing in the extension Room tab",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L9",
+      "source_location": "L11",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -243295,7 +243295,7 @@
       "label": "PopupRoomShare()",
       "file_type": "code",
       "source_file": "apps/extension/src/popup-room-code.tsx",
-      "source_location": "L177",
+      "source_location": "L180",
       "_callable": true,
       "_origin": "ast"
     },
@@ -243304,7 +243304,7 @@
       "label": "copy()",
       "file_type": "code",
       "source_file": "apps/extension/src/popup-room-code.tsx",
-      "source_location": "L223",
+      "source_location": "L226",
       "_callable": true,
       "_origin": "ast"
     },
@@ -243532,7 +243532,7 @@
       "label": "Host session reservation in POST /api/rooms",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L5",
+      "source_location": "L7",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -243545,7 +243545,7 @@
       "label": "Host join confirmation",
       "file_type": "rationale",
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L6",
+      "source_location": "L8",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -243558,7 +243558,7 @@
       "label": "Room-scoped in-memory code",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L6",
+      "source_location": "L8",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -243571,7 +243571,7 @@
       "label": "Shared fallback request",
       "file_type": "rationale",
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L7",
+      "source_location": "L9",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -244267,6 +244267,105 @@
     {
       "id": "packages_protocol_src_index_roomcodedestinationschema",
       "label": "packages_protocol_src_index_roomcodedestinationschema",
+      "file_type": "concept",
+      "type": "external",
+      "external": true,
+      "source_file": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_superpowers_plans_2026_12_08_room_join_code_popup_welcome",
+      "label": "Popup navigation after Got it",
+      "file_type": "concept",
+      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
+      "source_location": "L5",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "description": "Dismissal immediately reveals navigation. The profile indicates the ongoing account check. Sign-in and room creation wait for the result while guests can already enter a code.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_superpowers_plans_2026_12_08_room_join_code_popup_entry_continuity",
+      "label": "Room code during the initial account check",
+      "file_type": "concept",
+      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
+      "source_location": "L5",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "description": "A focused field retains its digits after the initial check unless the active room replaces it. Switching accounts or signing out clears the field.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_superpowers_plans_2026_12_08_room_join_code_welcome_acceptance",
+      "label": "Fresh-profile welcome verification",
+      "file_type": "concept",
+      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
+      "source_location": "L5",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "description": "In a fresh browser profile, test both dismissal before the initial account check finishes and dismissal after sign-in resolves.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_extension_test_popup_startup_test",
+      "label": "popup-startup.test.tsx",
+      "file_type": "code",
+      "source_file": "apps/extension/test/popup-startup.test.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_test_popup_startup_test_tokens",
+      "label": "tokens",
+      "file_type": "code",
+      "source_file": "apps/extension/test/popup-startup.test.tsx",
+      "source_location": "L18",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_test_popup_startup_test_commands",
+      "label": "commands",
+      "file_type": "code",
+      "source_file": "apps/extension/test/popup-startup.test.tsx",
+      "source_location": "L23",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_test_popup_startup_test_button",
+      "label": "button()",
+      "file_type": "code",
+      "source_file": "apps/extension/test/popup-startup.test.tsx",
+      "source_location": "L24",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_test_popup_startup_test_code",
+      "label": "code()",
+      "file_type": "code",
+      "source_file": "apps/extension/test/popup-startup.test.tsx",
+      "source_location": "L25",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_src_popup_app_popuptab",
+      "label": "apps_extension_src_popup_app_popuptab",
+      "file_type": "concept",
+      "type": "external",
+      "external": true,
+      "source_file": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_src_popup_view_state_default_popup_tab",
+      "label": "apps_extension_src_popup_view_state_default_popup_tab",
       "file_type": "concept",
       "type": "external",
       "external": true,
@@ -261200,7 +261299,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L1016",
+      "source_location": "L1027",
       "weight": 1.0
     },
     {
@@ -261662,7 +261761,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L834",
+      "source_location": "L841",
       "weight": 1.0
     },
     {
@@ -261673,7 +261772,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L850",
+      "source_location": "L857",
       "weight": 1.0
     },
     {
@@ -261684,7 +261783,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L854",
+      "source_location": "L861",
       "weight": 1.0
     },
     {
@@ -261695,7 +261794,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L1030",
+      "source_location": "L1041",
       "weight": 1.0
     },
     {
@@ -276520,10 +276619,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/extension/src/use-popup-navigation.tsx",
-      "source_location": "L12",
+      "source_location": "L18",
       "weight": 1.0
     },
     {
@@ -276532,10 +276630,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/extension/src/use-popup-navigation.tsx",
-      "source_location": "L18",
+      "source_location": "L29",
       "weight": 1.0
     },
     {
@@ -422092,7 +422189,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L1009",
+      "source_location": "L1020",
       "weight": 1.0
     },
     {
@@ -422102,7 +422199,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L1013",
+      "source_location": "L1024",
       "weight": 1.0
     },
     {
@@ -422112,7 +422209,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L1019",
+      "source_location": "L1030",
       "weight": 1.0
     },
     {
@@ -422122,7 +422219,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L1033",
+      "source_location": "L1044",
       "weight": 1.0
     },
     {
@@ -433538,7 +433635,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/use-popup-navigation.tsx",
-      "source_location": "L11",
+      "source_location": "L17",
       "weight": 1.0
     },
     {
@@ -646859,7 +646956,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L901",
+      "source_location": "L909",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -675471,7 +675568,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L915",
+      "source_location": "L923",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -675483,7 +675580,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L944",
+      "source_location": "L952",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -675495,7 +675592,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L954",
+      "source_location": "L962",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -675507,7 +675604,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L884",
+      "source_location": "L891",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -675519,7 +675616,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L971",
+      "source_location": "L982",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -675531,7 +675628,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L986",
+      "source_location": "L997",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -745741,7 +745838,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L952",
+      "source_location": "L960",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -745816,7 +745913,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L951",
+      "source_location": "L959",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -765684,7 +765781,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L8",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765695,35 +765792,13 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L5",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "semantic"
     },
     {
       "source": "docs_superpowers_plans_2026_12_08_room_join_code_plan",
       "target": "docs_superpowers_plans_2026_12_08_room_join_code_issue",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L7",
-      "weight": 1.0,
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_superpowers_plans_2026_12_08_room_join_code_plan",
-      "target": "docs_superpowers_plans_2026_12_08_room_join_code_issuance_policy",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L7",
-      "weight": 1.0,
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_superpowers_plans_2026_12_08_room_join_code_plan",
-      "target": "docs_superpowers_plans_2026_12_08_room_join_code_popup_entry",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -765734,12 +765809,34 @@
     },
     {
       "source": "docs_superpowers_plans_2026_12_08_room_join_code_plan",
+      "target": "docs_superpowers_plans_2026_12_08_room_join_code_issuance_policy",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_08_room_join_code_plan",
+      "target": "docs_superpowers_plans_2026_12_08_room_join_code_popup_entry",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_08_room_join_code_plan",
       "target": "docs_superpowers_plans_2026_12_08_room_join_code_web_entry",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L10",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765750,7 +765847,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L11",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765761,7 +765858,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L11",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765772,7 +765869,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L12",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765783,7 +765880,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L12",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765794,7 +765891,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L13",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765805,7 +765902,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L13",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765816,7 +765913,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L13",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765827,7 +765924,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L15",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765838,7 +765935,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L15",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765849,7 +765946,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L8",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765860,7 +765957,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L7",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765871,7 +765968,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L11",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765882,7 +765979,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L11",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765893,7 +765990,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L11",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765904,7 +766001,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L12",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765915,7 +766012,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L12",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765926,7 +766023,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L13",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765937,7 +766034,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L13",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765948,7 +766045,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L13",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765959,7 +766056,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L13",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765970,7 +766067,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L13",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765981,7 +766078,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L15",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765992,7 +766089,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L15",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -767181,7 +767278,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-rooms.tsx",
-      "source_location": "L243",
+      "source_location": "L249",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -768931,7 +769028,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/extension/src/popup-rooms.tsx",
-      "source_location": "L255",
+      "source_location": "L263",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -769131,7 +769228,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L10",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -769272,7 +769369,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L9",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -769283,7 +769380,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L9",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -769294,7 +769391,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L6",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -769436,7 +769533,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-room-code.tsx",
-      "source_location": "L177",
+      "source_location": "L180",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -769446,7 +769543,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-room-code.tsx",
-      "source_location": "L223",
+      "source_location": "L226",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -769457,7 +769554,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-room-code.tsx",
-      "source_location": "L245",
+      "source_location": "L248",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -770093,7 +770190,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L967",
+      "source_location": "L976",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -770141,7 +770238,7 @@
       "confidence_score": 1.0,
       "weight": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L5",
+      "source_location": "L7",
       "_origin": "semantic"
     },
     {
@@ -770152,110 +770249,11 @@
       "confidence_score": 1.0,
       "weight": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L6",
+      "source_location": "L8",
       "_origin": "semantic"
     },
     {
       "source": "docs_superpowers_plans_2026_12_08_room_join_code_plan",
-      "target": "docs_superpowers_plans_2026_12_08_room_join_code_live_transport",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "weight": 1.0,
-      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L6",
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_superpowers_plans_2026_12_08_room_join_code_plan",
-      "target": "docs_superpowers_plans_2026_12_08_room_join_code_fallback_request",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "weight": 1.0,
-      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L7",
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_superpowers_plans_2026_12_08_room_join_code_host_reservation",
-      "target": "docs_superpowers_plans_2026_12_08_room_join_code_direct_link",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "weight": 1.0,
-      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L5",
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_superpowers_plans_2026_12_08_room_join_code_host_reservation",
-      "target": "docs_superpowers_plans_2026_12_08_room_join_code_activation",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "weight": 1.0,
-      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L6",
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_superpowers_plans_2026_12_08_room_join_code_resolve",
-      "target": "docs_superpowers_plans_2026_12_08_room_join_code_activation",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "weight": 1.0,
-      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L6",
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_superpowers_plans_2026_12_08_room_join_code_live_transport",
-      "target": "docs_superpowers_plans_2026_12_08_room_join_code_host_reservation",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "weight": 1.0,
-      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L6",
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_superpowers_plans_2026_12_08_room_join_code_host_reservation",
-      "target": "docs_superpowers_plans_2026_12_08_room_join_code_issuance_policy",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "weight": 1.0,
-      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L7",
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_superpowers_plans_2026_12_08_room_join_code_fallback_request",
-      "target": "docs_superpowers_plans_2026_12_08_room_join_code_issue",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "weight": 1.0,
-      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L7",
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_superpowers_plans_2026_12_08_room_join_code_live_transport",
-      "target": "docs_superpowers_plans_2026_12_08_room_join_code_fallback_request",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "weight": 1.0,
-      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L7",
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_superpowers_plans_2026_12_08_room_join_code_share_menu",
       "target": "docs_superpowers_plans_2026_12_08_room_join_code_live_transport",
       "relation": "references",
       "confidence": "EXTRACTED",
@@ -770266,8 +770264,8 @@
       "_origin": "semantic"
     },
     {
-      "source": "docs_superpowers_plans_2026_12_08_room_join_code_popup_active_room",
-      "target": "docs_superpowers_plans_2026_12_08_room_join_code_live_transport",
+      "source": "docs_superpowers_plans_2026_12_08_room_join_code_plan",
+      "target": "docs_superpowers_plans_2026_12_08_room_join_code_fallback_request",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -770278,13 +770276,112 @@
     },
     {
       "source": "docs_superpowers_plans_2026_12_08_room_join_code_host_reservation",
+      "target": "docs_superpowers_plans_2026_12_08_room_join_code_direct_link",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
+      "source_location": "L7",
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_08_room_join_code_host_reservation",
+      "target": "docs_superpowers_plans_2026_12_08_room_join_code_activation",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
+      "source_location": "L8",
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_08_room_join_code_resolve",
+      "target": "docs_superpowers_plans_2026_12_08_room_join_code_activation",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
+      "source_location": "L8",
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_08_room_join_code_live_transport",
+      "target": "docs_superpowers_plans_2026_12_08_room_join_code_host_reservation",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
+      "source_location": "L8",
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_08_room_join_code_host_reservation",
+      "target": "docs_superpowers_plans_2026_12_08_room_join_code_issuance_policy",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
+      "source_location": "L9",
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_08_room_join_code_fallback_request",
+      "target": "docs_superpowers_plans_2026_12_08_room_join_code_issue",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
+      "source_location": "L9",
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_08_room_join_code_live_transport",
+      "target": "docs_superpowers_plans_2026_12_08_room_join_code_fallback_request",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
+      "source_location": "L9",
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_08_room_join_code_share_menu",
+      "target": "docs_superpowers_plans_2026_12_08_room_join_code_live_transport",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
+      "source_location": "L10",
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_08_room_join_code_popup_active_room",
+      "target": "docs_superpowers_plans_2026_12_08_room_join_code_live_transport",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
+      "source_location": "L11",
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_08_room_join_code_host_reservation",
       "target": "docs_superpowers_plans_2026_12_08_room_join_code_storage",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "weight": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L13",
+      "source_location": "L15",
       "_origin": "semantic"
     },
     {
@@ -770295,7 +770392,7 @@
       "confidence_score": 1.0,
       "weight": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L13",
+      "source_location": "L15",
       "_origin": "semantic"
     },
     {
@@ -770306,7 +770403,7 @@
       "confidence_score": 1.0,
       "weight": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L13",
+      "source_location": "L15",
       "_origin": "semantic"
     },
     {
@@ -770317,7 +770414,7 @@
       "confidence_score": 1.0,
       "weight": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L15",
+      "source_location": "L17",
       "_origin": "semantic"
     },
     {
@@ -770328,7 +770425,7 @@
       "confidence_score": 1.0,
       "weight": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L15",
+      "source_location": "L17",
       "_origin": "semantic"
     },
     {
@@ -772592,17 +772689,6 @@
       "_origin": "ast"
     },
     {
-      "source": "apps_extension_src_popup_app",
-      "target": "apps_extension_src_friend_invite_link_friendinvitelink",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L81",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
       "source": "apps_extension_src_live_room_code_background_registerliveroomcodes",
       "target": "apps_extension_src_auth_tokens_getstoredauthtokens",
       "relation": "calls",
@@ -772675,7 +772761,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-room-code.tsx",
-      "source_location": "L201",
+      "source_location": "L204",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -772947,6 +773033,313 @@
       "confidence_score": 1.0,
       "source_file": "apps/extension/src/prime-room-offscreen.ts",
       "source_location": "L141",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_08_room_join_code_plan",
+      "target": "docs_superpowers_plans_2026_12_08_room_join_code_popup_welcome",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_08_room_join_code_popup_welcome",
+      "target": "docs_superpowers_plans_2026_12_08_room_join_code_popup_entry",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_08_room_join_code_popup_welcome",
+      "target": "docs_superpowers_plans_2026_12_08_room_join_code_popup_entry_continuity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_08_room_join_code_popup_entry_continuity",
+      "target": "docs_superpowers_plans_2026_12_08_room_join_code_popup_entry",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_08_room_join_code_popup_entry_continuity",
+      "target": "docs_superpowers_plans_2026_12_08_room_join_code_popup_active_room",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_08_room_join_code_acceptance",
+      "target": "docs_superpowers_plans_2026_12_08_room_join_code_welcome_acceptance",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_08_room_join_code_welcome_acceptance",
+      "target": "docs_superpowers_plans_2026_12_08_room_join_code_popup_welcome",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_extension_src_use_popup_navigation",
+      "target": "apps_extension_src_popup_app_popuptab",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/use-popup-navigation.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_use_popup_navigation",
+      "target": "apps_extension_src_popup_view_state_default_popup_tab",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/use-popup-navigation.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_startup_test",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-startup.test.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_startup_test",
+      "target": "ref_react_dom",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-startup.test.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_startup_test",
+      "target": "ref_vitest",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-startup.test.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_startup_test",
+      "target": "apps_extension_src_popup_app",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-startup.test.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_startup_test",
+      "target": "apps_extension_src_popup_app_popupapp",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-startup.test.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_startup_test",
+      "target": "apps_extension_src_auth_tokens",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-startup.test.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_startup_test",
+      "target": "apps_extension_src_auth_tokens_auth_tokens_storage_key",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-startup.test.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_startup_test",
+      "target": "apps_extension_src_popup_view_state",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-startup.test.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_startup_test",
+      "target": "apps_extension_src_popup_view_state_writepopupnavigation",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-startup.test.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_startup_test",
+      "target": "apps_extension_test_popup_startup_test_tokens",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-startup.test.tsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_startup_test",
+      "target": "apps_extension_test_popup_startup_test_commands",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-startup.test.tsx",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_startup_test",
+      "target": "apps_extension_test_popup_startup_test_button",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-startup.test.tsx",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_startup_test",
+      "target": "apps_extension_test_popup_startup_test_code",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-startup.test.tsx",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_startup_test",
+      "target": "apps_extension_test_popup_startup_test_button",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-startup.test.tsx",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_startup_test",
+      "target": "apps_extension_test_popup_startup_test_code",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-startup.test.tsx",
+      "source_location": "L69",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_use_popup_navigation",
+      "target": "apps_extension_src_popup_navigation_popuptab",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/use-popup-navigation.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_settings_panel_popupsettingspanel",
+      "target": "apps_extension_src_popup_history_recording_choice_popuphistoryrecordingchoice",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/extension/src/popup-settings-panel.tsx",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_settings_panel_popupsettingspanel",
+      "target": "apps_extension_src_popup_history_settings_popuphistorysettings",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/extension/src/popup-settings-panel.tsx",
+      "source_location": "L33",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_settings_panel_popupsettingspanel",
+      "target": "apps_extension_src_popup_setting_row_popupsettingrow",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/extension/src/popup-settings-panel.tsx",
+      "source_location": "L39",
       "weight": 1.0,
       "_origin": "ast"
     }
@@ -774726,7 +775119,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L11",
+      "source_location": "L13",
       "_origin": "semantic"
     },
     {
@@ -774745,7 +775138,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L13",
+      "source_location": "L15",
       "_origin": "semantic"
     },
     {
@@ -774762,7 +775155,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L6",
+      "source_location": "L8",
       "_origin": "semantic"
     }
   ],

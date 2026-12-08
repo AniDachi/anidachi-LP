@@ -15,7 +15,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { WEB_HTTP_BASE } from "./constants";
 import { readLiveRoomCode } from "./live-room-code";
 
-export function PopupRoomCode() {
+export function PopupRoomCode({ onFocus }: { onFocus?: () => void }) {
 	const [digits, setDigits] = useState("");
 	const [focused, setFocused] = useState(false);
 	const [selection, select] = useState([0, 0]);
@@ -86,7 +86,10 @@ export function PopupRoomCode() {
 						aria-invalid={!!error}
 						readOnly={busy}
 						value={digits}
-						onFocus={() => setFocused(true)}
+						onFocus={() => {
+							setFocused(true);
+							onFocus?.();
+						}}
 						onBlur={() => setFocused(false)}
 						onSelect={(e) =>
 							select([

@@ -4,8 +4,9 @@ import { PopupHistorySettings } from "./popup-history-settings";
 import { PopupSettingRow } from "./popup-setting-row";
 import type { RoomInviteNotificationStatus } from "./room-invite-notifications";
 
-export function PopupSettingsPanel({ ownerUserId, notifications, notificationsBusy, notificationsError, onToggleNotifications, onClose }: {
+export function PopupSettingsPanel({ ownerUserId, checking, notifications, notificationsBusy, notificationsError, onToggleNotifications, onClose }: {
   ownerUserId: string | null;
+  checking?: boolean;
   notifications: RoomInviteNotificationStatus | null;
   notificationsBusy: boolean;
   notificationsError: string | null;
@@ -31,7 +32,7 @@ export function PopupSettingsPanel({ ownerUserId, notifications, notificationsBu
           <PopupHistoryRecordingChoice ownerUserId={ownerUserId} />
           <PopupHistorySettings ownerUserId={ownerUserId} />
           <p className="popup-settings-note">Turning history off keeps your saved progress.</p>
-        </> : <p className="popup-settings-note">Sign in to manage your watch history.</p>}
+        </> : <p className="popup-settings-note">{checking ? "Checking your account…" : "Sign in to manage your watch history."}</p>}
       </section>
       <section className="popup-settings-group" aria-label="Notifications">
         <h3><Bell size={18} strokeWidth={1.7} aria-hidden="true" />Notifications</h3>
