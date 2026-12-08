@@ -1777,7 +1777,7 @@
         "confidence": "EXTRACTED",
         "confidence_score": 1.0,
         "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-        "source_location": "L8",
+        "source_location": "L9",
         "_origin": "semantic"
       },
       {
@@ -1794,7 +1794,7 @@
         "confidence": "EXTRACTED",
         "confidence_score": 1.0,
         "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-        "source_location": "L10",
+        "source_location": "L11",
         "_origin": "semantic"
       }
     ]
@@ -11485,7 +11485,7 @@
       "file_type": "code",
       "norm_label": "accountinboxstate",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L114"
+      "source_location": "L119"
     },
     {
       "id": "apps_extension_src_popup_app_authsessionstate",
@@ -11498,7 +11498,7 @@
       "file_type": "code",
       "norm_label": "authsessionstate",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L116"
+      "source_location": "L121"
     },
     {
       "id": "apps_extension_src_popup_app_popupnotice",
@@ -11511,7 +11511,7 @@
       "file_type": "code",
       "norm_label": "popupnotice",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L106"
+      "source_location": "L111"
     },
     {
       "id": "apps_extension_src_popup_app_popupsocialactionkey",
@@ -11524,7 +11524,7 @@
       "file_type": "code",
       "norm_label": "popupsocialactionkey",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L101"
+      "source_location": "L106"
     },
     {
       "id": "apps_extension_src_popup_app_socialpaneldata",
@@ -11537,7 +11537,7 @@
       "file_type": "code",
       "norm_label": "socialpaneldata",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L99"
+      "source_location": "L104"
     },
     {
       "id": "apps_extension_src_popup_app_socialpanelstate",
@@ -11550,7 +11550,7 @@
       "file_type": "code",
       "norm_label": "socialpanelstate",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L112"
+      "source_location": "L117"
     },
     {
       "id": "apps_extension_src_room_invite_notifications_roominvitenotificationstatus",
@@ -60130,7 +60130,7 @@
       "file_type": "code",
       "norm_label": "getinitials()",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L1015"
+      "source_location": "L1033"
     },
     {
       "id": "apps_extension_src_popup_app_ispopuppeopleactionkey",
@@ -60142,7 +60142,7 @@
       "file_type": "code",
       "norm_label": "ispopuppeopleactionkey()",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L991"
+      "source_location": "L1009"
     },
     {
       "id": "apps_extension_src_popup_app_ispopuppeopleactionnotice",
@@ -60154,7 +60154,7 @@
       "file_type": "code",
       "norm_label": "ispopuppeopleactionnotice()",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L995"
+      "source_location": "L1013"
     },
     {
       "id": "apps_extension_src_popup_app_mapsocialstatetopeoplepresentation",
@@ -60166,7 +60166,7 @@
       "file_type": "code",
       "norm_label": "mapsocialstatetopeoplepresentation()",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L122"
+      "source_location": "L127"
     },
     {
       "id": "apps_extension_src_popup_app_popupapp",
@@ -60178,7 +60178,7 @@
       "file_type": "code",
       "norm_label": "popupapp()",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L160"
+      "source_location": "L165"
     },
     {
       "id": "apps_extension_src_popup_app_popupinboxbadgecount",
@@ -60190,7 +60190,7 @@
       "file_type": "code",
       "norm_label": "popupinboxbadgecount()",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L145"
+      "source_location": "L150"
     },
     {
       "id": "apps_extension_src_popup_app_profileavatar",
@@ -60202,7 +60202,7 @@
       "file_type": "code",
       "norm_label": "profileavatar()",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L1001"
+      "source_location": "L1019"
     },
     {
       "id": "apps_extension_src_popup_app_unseenaccountinboxitems",
@@ -60214,7 +60214,7 @@
       "file_type": "code",
       "norm_label": "unseenaccountinboxitems()",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L149"
+      "source_location": "L154"
     },
     {
       "id": "apps_extension_src_room_invite_notifications_consumepopuprouteintent",
@@ -241516,7 +241516,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "description": "The Room tab accepts typed or pasted digits in a six-cell form.",
+      "description": "When there is no active room, the Room tab keeps the platform picker and Create room button. Guests type or paste six digits into one compact field, then press the arrow or Enter to open the invitation.",
       "_origin": "semantic"
     },
     {
@@ -241524,12 +241524,12 @@
       "label": "Join with a room code",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L7",
+      "source_location": "L8",
       "source_url": null,
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "description": "The home page links to /room-code. The German home page uses /room-code?lang=de. The standalone six-cell form matches the extension. The ticket stays on the invitation page and the existing /join redirect stays intact.",
+      "description": "The home page links to /room-code. The German home page uses /room-code?lang=de. The standalone form keeps six cells. The invitation page keeps its ticket and the old /join redirect is unchanged.",
       "_origin": "semantic"
     },
     {
@@ -241537,7 +241537,7 @@
       "label": "POST /api/room-code",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L8",
+      "source_location": "L9",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -241550,7 +241550,7 @@
       "label": "Ordinary /room/[roomId] invitation",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L8",
+      "source_location": "L9",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -241563,7 +241563,7 @@
       "label": "Live room lookup",
       "file_type": "rationale",
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L9",
+      "source_location": "L10",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -241577,7 +241577,7 @@
       "label": "Shared lookup attempt limits",
       "file_type": "rationale",
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L9",
+      "source_location": "L10",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -241591,7 +241591,7 @@
       "label": "Private code tables and service role RPCs",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L10",
+      "source_location": "L11",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -241604,7 +241604,7 @@
       "label": "Closed alias retention",
       "file_type": "rationale",
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L10",
+      "source_location": "L11",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -241617,7 +241617,7 @@
       "label": "Staging password gate",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L10",
+      "source_location": "L11",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -241630,7 +241630,7 @@
       "label": "Room code rollout and rollback",
       "file_type": "rationale",
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L12",
+      "source_location": "L13",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -241643,7 +241643,7 @@
       "label": "Room code staging acceptance",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L12",
+      "source_location": "L13",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -241732,7 +241732,7 @@
       "label": "PopupRoomCode()",
       "file_type": "code",
       "source_file": "apps/extension/src/popup-room-code.tsx",
-      "source_location": "L10",
+      "source_location": "L18",
       "_callable": true,
       "_origin": "ast"
     },
@@ -241741,7 +241741,7 @@
       "label": "submit()",
       "file_type": "code",
       "source_file": "apps/extension/src/popup-room-code.tsx",
-      "source_location": "L19",
+      "source_location": "L27",
       "_callable": true,
       "metadata": {
         "unresolved_calls": [
@@ -241749,7 +241749,7 @@
             "callee": "preventDefault",
             "receiver_type": "FormEvent",
             "lang": "typescript",
-            "line": "L20",
+            "line": "L28",
             "file": "apps/extension/src/popup-room-code.tsx"
           }
         ]
@@ -241779,7 +241779,7 @@
       "label": "platformLabels",
       "file_type": "code",
       "source_file": "apps/extension/src/popup-rooms.tsx",
-      "source_location": "L19",
+      "source_location": "L20",
       "_origin": "ast"
     },
     {
@@ -241787,7 +241787,7 @@
       "label": "RoomsCard()",
       "file_type": "code",
       "source_file": "apps/extension/src/popup-rooms.tsx",
-      "source_location": "L28",
+      "source_location": "L29",
       "_callable": true,
       "metadata": {
         "unresolved_calls": [
@@ -241795,7 +241795,7 @@
             "callee": "preventDefault",
             "receiver_type": "PointerEvent",
             "lang": "typescript",
-            "line": "L82",
+            "line": "L88",
             "file": "apps/extension/src/popup-rooms.tsx"
           }
         ]
@@ -241807,7 +241807,7 @@
       "label": "PopupRooms()",
       "file_type": "code",
       "source_file": "apps/extension/src/popup-rooms.tsx",
-      "source_location": "L159",
+      "source_location": "L175",
       "_callable": true,
       "_origin": "ast"
     },
@@ -241910,7 +241910,7 @@
       "label": "host",
       "file_type": "code",
       "source_file": "apps/extension/test/popup-room-code.test.tsx",
-      "source_location": "L7",
+      "source_location": "L8",
       "_origin": "ast"
     },
     {
@@ -241918,7 +241918,7 @@
       "label": "create",
       "file_type": "code",
       "source_file": "apps/extension/test/popup-room-code.test.tsx",
-      "source_location": "L9",
+      "source_location": "L10",
       "_origin": "ast"
     },
     {
@@ -241926,7 +241926,7 @@
       "label": "request",
       "file_type": "code",
       "source_file": "apps/extension/test/popup-room-code.test.tsx",
-      "source_location": "L10",
+      "source_location": "L11",
       "_origin": "ast"
     },
     {
@@ -241934,7 +241934,7 @@
       "label": "enter()",
       "file_type": "code",
       "source_file": "apps/extension/test/popup-room-code.test.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "_callable": true,
       "_origin": "ast"
     },
@@ -241943,7 +241943,7 @@
       "label": "submit()",
       "file_type": "code",
       "source_file": "apps/extension/test/popup-room-code.test.tsx",
-      "source_location": "L37",
+      "source_location": "L38",
       "_callable": true,
       "_origin": "ast"
     },
@@ -243256,6 +243256,257 @@
       "source_file": "scripts/smoke-staging-web.mjs",
       "source_location": "L101",
       "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_superpowers_plans_2026_12_08_room_join_code_popup_active_room",
+      "label": "Active room sharing in the extension Room tab",
+      "file_type": "concept",
+      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
+      "source_location": "L7",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "description": "Opening the Room tab with an active room requests the same code as the player. Clicking the digits copies the code. Copy invite link remains available during loading or failure. Return to room is separate when viewing another tab. The popup neither polls nor persists the code.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_extension_src_popup_room_code_popuproomshare",
+      "label": "PopupRoomShare()",
+      "file_type": "code",
+      "source_file": "apps/extension/src/popup-room-code.tsx",
+      "source_location": "L177",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_src_popup_room_code_popuproomshare_copy",
+      "label": "copy()",
+      "file_type": "code",
+      "source_file": "apps/extension/src/popup-room-code.tsx",
+      "source_location": "L220",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_src_popup_room_launch_background",
+      "label": "popup-room-launch-background.ts",
+      "file_type": "code",
+      "source_file": "apps/extension/src/popup-room-launch-background.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_src_popup_room_launch_background_pending",
+      "label": "Pending",
+      "file_type": "code",
+      "source_file": "apps/extension/src/popup-room-launch-background.ts",
+      "source_location": "L13",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_src_popup_room_launch_background_profileinvite",
+      "label": "ProfileInvite",
+      "file_type": "code",
+      "source_file": "apps/extension/src/popup-room-launch-background.ts",
+      "source_location": "L14",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_src_popup_room_launch_background_activecontext",
+      "label": "activeContext()",
+      "file_type": "code",
+      "source_file": "apps/extension/src/popup-room-launch-background.ts",
+      "source_location": "L16",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_src_popup_room_launch_background_registerpopuproomlaunch",
+      "label": "registerPopupRoomLaunch()",
+      "file_type": "code",
+      "source_file": "apps/extension/src/popup-room-launch-background.ts",
+      "source_location": "L43",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_test_popup_room_code_test_room",
+      "label": "room",
+      "file_type": "code",
+      "source_file": "apps/extension/test/popup-room-code.test.tsx",
+      "source_location": "L92",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_test_popup_room_code_test_showroom",
+      "label": "showRoom()",
+      "file_type": "code",
+      "source_file": "apps/extension/test/popup-room-code.test.tsx",
+      "source_location": "L99",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_test_popup_room_code_test_click",
+      "label": "click()",
+      "file_type": "code",
+      "source_file": "apps/extension/test/popup-room-code.test.tsx",
+      "source_location": "L116",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_test_popup_room_history_test",
+      "label": "popup-room-history.test.tsx",
+      "file_type": "code",
+      "source_file": "apps/extension/test/popup-room-history.test.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_test_popup_room_history_test_tokens",
+      "label": "tokens",
+      "file_type": "code",
+      "source_file": "apps/extension/test/popup-room-history.test.tsx",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_test_popup_room_history_test_room",
+      "label": "room",
+      "file_type": "code",
+      "source_file": "apps/extension/test/popup-room-history.test.tsx",
+      "source_location": "L19",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_test_popup_room_history_test_container",
+      "label": "container",
+      "file_type": "code",
+      "source_file": "apps/extension/test/popup-room-history.test.tsx",
+      "source_location": "L28",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_test_popup_room_history_test_root",
+      "label": "root()",
+      "file_type": "code",
+      "source_file": "apps/extension/test/popup-room-history.test.tsx",
+      "source_location": "L29",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_test_popup_room_launch_background_test",
+      "label": "popup-room-launch-background.test.ts",
+      "file_type": "code",
+      "source_file": "apps/extension/test/popup-room-launch-background.test.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_test_popup_room_launch_background_test_testtab",
+      "label": "TestTab",
+      "file_type": "code",
+      "source_file": "apps/extension/test/popup-room-launch-background.test.ts",
+      "source_location": "L111",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_test_popup_room_launch_background_test_browser",
+      "label": "browser()",
+      "file_type": "code",
+      "source_file": "apps/extension/test/popup-room-launch-background.test.ts",
+      "source_location": "L113",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_test_popup_room_launch_background_test_browser_send",
+      "label": "send()",
+      "file_type": "code",
+      "source_file": "apps/extension/test/popup-room-launch-background.test.ts",
+      "source_location": "L143",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_test_popup_room_launch_background_test_titles",
+      "label": "titles",
+      "file_type": "code",
+      "source_file": "apps/extension/test/popup-room-launch-background.test.ts",
+      "source_location": "L156",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_src_popup_room_history",
+      "label": "apps_extension_src_popup_room_history",
+      "file_type": "concept",
+      "type": "external",
+      "external": true,
+      "source_file": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_src_popup_room_history_popuproomhistory",
+      "label": "apps_extension_src_popup_room_history_popuproomhistory",
+      "file_type": "concept",
+      "type": "external",
+      "external": true,
+      "source_file": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_src_social_client_friendinvitelink",
+      "label": "apps_extension_src_social_client_friendinvitelink",
+      "file_type": "concept",
+      "type": "external",
+      "external": true,
+      "source_file": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "packages_protocol_src_index_room_lobby_home",
+      "label": "packages_protocol_src_index_room_lobby_home",
+      "file_type": "concept",
+      "type": "external",
+      "external": true,
+      "source_file": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_src_prime_room_contract_prime_room_internal",
+      "label": "apps_extension_src_prime_room_contract_prime_room_internal",
+      "file_type": "concept",
+      "type": "external",
+      "external": true,
+      "source_file": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_src_popup_room_launch_popupcreateprovider",
+      "label": "apps_extension_src_popup_room_launch_popupcreateprovider",
+      "file_type": "concept",
+      "type": "external",
+      "external": true,
+      "source_file": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_src_popup_room_history_roomduration",
+      "label": "apps_extension_src_popup_room_history_roomduration",
+      "file_type": "concept",
+      "type": "external",
+      "external": true,
+      "source_file": "",
       "_origin": "ast"
     }
   ],
@@ -260185,7 +260436,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L998",
+      "source_location": "L1016",
       "weight": 1.0
     },
     {
@@ -260196,7 +260447,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L189",
+      "source_location": "L194",
       "weight": 1.0
     },
     {
@@ -260207,7 +260458,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L196",
+      "source_location": "L201",
       "weight": 1.0
     },
     {
@@ -260218,7 +260469,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L197",
+      "source_location": "L202",
       "weight": 1.0
     },
     {
@@ -260229,7 +260480,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L212",
+      "source_location": "L217",
       "weight": 1.0
     },
     {
@@ -260240,7 +260491,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L216",
+      "source_location": "L221",
       "weight": 1.0
     },
     {
@@ -260251,7 +260502,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L246",
+      "source_location": "L251",
       "weight": 1.0
     },
     {
@@ -260262,7 +260513,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L247",
+      "source_location": "L252",
       "weight": 1.0
     },
     {
@@ -260273,7 +260524,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L248",
+      "source_location": "L253",
       "weight": 1.0
     },
     {
@@ -260284,7 +260535,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L249",
+      "source_location": "L254",
       "weight": 1.0
     },
     {
@@ -260295,7 +260546,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L250",
+      "source_location": "L255",
       "weight": 1.0
     },
     {
@@ -260306,7 +260557,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L265",
+      "source_location": "L270",
       "weight": 1.0
     },
     {
@@ -260317,7 +260568,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L269",
+      "source_location": "L274",
       "weight": 1.0
     },
     {
@@ -260328,7 +260579,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L270",
+      "source_location": "L275",
       "weight": 1.0
     },
     {
@@ -260339,7 +260590,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L282",
+      "source_location": "L287",
       "weight": 1.0
     },
     {
@@ -260350,7 +260601,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L283",
+      "source_location": "L288",
       "weight": 1.0
     },
     {
@@ -260361,7 +260612,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L288",
+      "source_location": "L293",
       "weight": 1.0
     },
     {
@@ -260372,7 +260623,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L295",
+      "source_location": "L300",
       "weight": 1.0
     },
     {
@@ -260383,7 +260634,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L323",
+      "source_location": "L328",
       "weight": 1.0
     },
     {
@@ -260394,7 +260645,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L329",
+      "source_location": "L334",
       "weight": 1.0
     },
     {
@@ -260405,7 +260656,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L334",
+      "source_location": "L339",
       "weight": 1.0
     },
     {
@@ -260416,7 +260667,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L339",
+      "source_location": "L344",
       "weight": 1.0
     },
     {
@@ -260427,7 +260678,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L376",
+      "source_location": "L381",
       "weight": 1.0
     },
     {
@@ -260438,7 +260689,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L390",
+      "source_location": "L395",
       "weight": 1.0
     },
     {
@@ -260449,7 +260700,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L391",
+      "source_location": "L396",
       "weight": 1.0
     },
     {
@@ -260460,7 +260711,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L391",
+      "source_location": "L396",
       "weight": 1.0
     },
     {
@@ -260471,7 +260722,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L476",
+      "source_location": "L481",
       "weight": 1.0
     },
     {
@@ -260482,7 +260733,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L481",
+      "source_location": "L486",
       "weight": 1.0
     },
     {
@@ -260493,7 +260744,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L604",
+      "source_location": "L609",
       "weight": 1.0
     },
     {
@@ -260504,7 +260755,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L611",
+      "source_location": "L616",
       "weight": 1.0
     },
     {
@@ -260515,7 +260766,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L616",
+      "source_location": "L621",
       "weight": 1.0
     },
     {
@@ -260526,7 +260777,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L620",
+      "source_location": "L625",
       "weight": 1.0
     },
     {
@@ -260537,7 +260788,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L629",
+      "source_location": "L634",
       "weight": 1.0
     },
     {
@@ -260548,7 +260799,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L642",
+      "source_location": "L647",
       "weight": 1.0
     },
     {
@@ -260559,7 +260810,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L699",
+      "source_location": "L704",
       "weight": 1.0
     },
     {
@@ -260570,7 +260821,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L708",
+      "source_location": "L713",
       "weight": 1.0
     },
     {
@@ -260581,7 +260832,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L716",
+      "source_location": "L721",
       "weight": 1.0
     },
     {
@@ -260592,7 +260843,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L736",
+      "source_location": "L741",
       "weight": 1.0
     },
     {
@@ -260603,7 +260854,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L750",
+      "source_location": "L755",
       "weight": 1.0
     },
     {
@@ -260614,7 +260865,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L767",
+      "source_location": "L772",
       "weight": 1.0
     },
     {
@@ -260625,7 +260876,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L785",
+      "source_location": "L790",
       "weight": 1.0
     },
     {
@@ -260636,7 +260887,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L787",
+      "source_location": "L792",
       "weight": 1.0
     },
     {
@@ -260647,7 +260898,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L829",
+      "source_location": "L834",
       "weight": 1.0
     },
     {
@@ -260658,7 +260909,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L845",
+      "source_location": "L850",
       "weight": 1.0
     },
     {
@@ -260669,7 +260920,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L849",
+      "source_location": "L854",
       "weight": 1.0
     },
     {
@@ -260680,7 +260931,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L1012",
+      "source_location": "L1030",
       "weight": 1.0
     },
     {
@@ -311177,7 +311428,7 @@
       "confidence": "EXTRACTED",
       "context": "export",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L64",
+      "source_location": "L68",
       "weight": 1.0
     },
     {
@@ -320843,7 +321094,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L2",
+      "source_location": "L5",
       "weight": 1.0
     },
     {
@@ -320854,7 +321105,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L2",
+      "source_location": "L5",
       "weight": 1.0
     },
     {
@@ -320865,7 +321116,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L16",
+      "source_location": "L19",
       "weight": 1.0
     },
     {
@@ -320876,7 +321127,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L16",
+      "source_location": "L19",
       "weight": 1.0
     },
     {
@@ -320887,7 +321138,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L16",
+      "source_location": "L19",
       "weight": 1.0
     },
     {
@@ -320898,7 +321149,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L16",
+      "source_location": "L19",
       "weight": 1.0
     },
     {
@@ -320909,7 +321160,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L16",
+      "source_location": "L19",
       "weight": 1.0
     },
     {
@@ -320920,7 +321171,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L3",
+      "source_location": "L6",
       "weight": 1.0
     },
     {
@@ -320931,7 +321182,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L24",
+      "source_location": "L27",
       "weight": 1.0
     },
     {
@@ -320942,7 +321193,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L24",
+      "source_location": "L27",
       "weight": 1.0
     },
     {
@@ -320953,7 +321204,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L25",
+      "source_location": "L28",
       "weight": 1.0
     },
     {
@@ -320964,7 +321215,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L25",
+      "source_location": "L28",
       "weight": 1.0
     },
     {
@@ -320975,7 +321226,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L25",
+      "source_location": "L28",
       "weight": 1.0
     },
     {
@@ -320986,7 +321237,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L25",
+      "source_location": "L28",
       "weight": 1.0
     },
     {
@@ -320997,7 +321248,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L25",
+      "source_location": "L28",
       "weight": 1.0
     },
     {
@@ -321008,7 +321259,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L25",
+      "source_location": "L28",
       "weight": 1.0
     },
     {
@@ -321019,7 +321270,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L25",
+      "source_location": "L28",
       "weight": 1.0
     },
     {
@@ -321030,7 +321281,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L25",
+      "source_location": "L28",
       "weight": 1.0
     },
     {
@@ -321041,7 +321292,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L25",
+      "source_location": "L28",
       "weight": 1.0
     },
     {
@@ -321052,7 +321303,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L36",
+      "source_location": "L39",
       "weight": 1.0
     },
     {
@@ -321063,7 +321314,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L36",
+      "source_location": "L39",
       "weight": 1.0
     },
     {
@@ -321074,7 +321325,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L36",
+      "source_location": "L39",
       "weight": 1.0
     },
     {
@@ -321085,7 +321336,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L36",
+      "source_location": "L39",
       "weight": 1.0
     },
     {
@@ -321096,7 +321347,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L42",
+      "source_location": "L45",
       "weight": 1.0
     },
     {
@@ -321107,7 +321358,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L42",
+      "source_location": "L45",
       "weight": 1.0
     },
     {
@@ -321118,7 +321369,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L42",
+      "source_location": "L45",
       "weight": 1.0
     },
     {
@@ -321129,7 +321380,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L48",
+      "source_location": "L51",
       "weight": 1.0
     },
     {
@@ -321140,7 +321391,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L49",
+      "source_location": "L52",
       "weight": 1.0
     },
     {
@@ -321151,7 +321402,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L50",
+      "source_location": "L53",
       "weight": 1.0
     },
     {
@@ -321162,7 +321413,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L52",
+      "source_location": "L56",
       "weight": 1.0
     },
     {
@@ -321173,7 +321424,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L52",
+      "source_location": "L56",
       "weight": 1.0
     },
     {
@@ -321184,7 +321435,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L56",
+      "source_location": "L60",
       "weight": 1.0
     },
     {
@@ -321195,7 +321446,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L56",
+      "source_location": "L60",
       "weight": 1.0
     },
     {
@@ -321206,7 +321457,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L56",
+      "source_location": "L60",
       "weight": 1.0
     },
     {
@@ -321217,7 +321468,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L56",
+      "source_location": "L60",
       "weight": 1.0
     },
     {
@@ -321228,7 +321479,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L62",
+      "source_location": "L66",
       "weight": 1.0
     },
     {
@@ -321239,7 +321490,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L65",
+      "source_location": "L69",
       "weight": 1.0
     },
     {
@@ -321250,7 +321501,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L69",
+      "source_location": "L73",
       "weight": 1.0
     },
     {
@@ -321261,7 +321512,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L69",
+      "source_location": "L73",
       "weight": 1.0
     },
     {
@@ -321272,7 +321523,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L69",
+      "source_location": "L73",
       "weight": 1.0
     },
     {
@@ -321283,7 +321534,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L69",
+      "source_location": "L73",
       "weight": 1.0
     },
     {
@@ -321294,7 +321545,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L69",
+      "source_location": "L73",
       "weight": 1.0
     },
     {
@@ -321305,7 +321556,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L69",
+      "source_location": "L73",
       "weight": 1.0
     },
     {
@@ -321316,7 +321567,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L77",
+      "source_location": "L81",
       "weight": 1.0
     },
     {
@@ -321327,7 +321578,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L77",
+      "source_location": "L81",
       "weight": 1.0
     },
     {
@@ -321338,7 +321589,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L77",
+      "source_location": "L81",
       "weight": 1.0
     },
     {
@@ -321349,7 +321600,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L77",
+      "source_location": "L81",
       "weight": 1.0
     },
     {
@@ -321360,7 +321611,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L77",
+      "source_location": "L81",
       "weight": 1.0
     },
     {
@@ -321371,7 +321622,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L77",
+      "source_location": "L81",
       "weight": 1.0
     },
     {
@@ -321382,7 +321633,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L77",
+      "source_location": "L81",
       "weight": 1.0
     },
     {
@@ -321393,7 +321644,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L77",
+      "source_location": "L81",
       "weight": 1.0
     },
     {
@@ -321404,7 +321655,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L77",
+      "source_location": "L81",
       "weight": 1.0
     },
     {
@@ -321415,7 +321666,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L77",
+      "source_location": "L81",
       "weight": 1.0
     },
     {
@@ -321426,7 +321677,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L77",
+      "source_location": "L81",
       "weight": 1.0
     },
     {
@@ -321437,7 +321688,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L91",
+      "source_location": "L95",
       "weight": 1.0
     },
     {
@@ -321448,7 +321699,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L91",
+      "source_location": "L95",
       "weight": 1.0
     },
     {
@@ -321459,7 +321710,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L91",
+      "source_location": "L95",
       "weight": 1.0
     },
     {
@@ -370256,7 +370507,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L2",
+      "source_location": "L5",
       "weight": 1.0
     },
     {
@@ -370267,7 +370518,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L15",
+      "source_location": "L18",
       "weight": 1.0
     },
     {
@@ -370278,7 +370529,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L16",
+      "source_location": "L19",
       "weight": 1.0
     },
     {
@@ -370289,7 +370540,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L3",
+      "source_location": "L6",
       "weight": 1.0
     },
     {
@@ -370300,7 +370551,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L24",
+      "source_location": "L27",
       "weight": 1.0
     },
     {
@@ -370311,7 +370562,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L25",
+      "source_location": "L28",
       "weight": 1.0
     },
     {
@@ -370322,7 +370573,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L4",
+      "source_location": "L7",
       "weight": 1.0
     },
     {
@@ -370333,7 +370584,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L36",
+      "source_location": "L39",
       "weight": 1.0
     },
     {
@@ -370344,7 +370595,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L42",
+      "source_location": "L45",
       "weight": 1.0
     },
     {
@@ -370355,7 +370606,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L48",
+      "source_location": "L51",
       "weight": 1.0
     },
     {
@@ -370366,7 +370617,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L49",
+      "source_location": "L52",
       "weight": 1.0
     },
     {
@@ -370377,7 +370628,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L50",
+      "source_location": "L53",
       "weight": 1.0
     },
     {
@@ -370388,7 +370639,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L52",
+      "source_location": "L56",
       "weight": 1.0
     },
     {
@@ -370399,7 +370650,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L56",
+      "source_location": "L60",
       "weight": 1.0
     },
     {
@@ -370410,7 +370661,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L65",
+      "source_location": "L69",
       "weight": 1.0
     },
     {
@@ -370421,7 +370672,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L66",
+      "source_location": "L70",
       "weight": 1.0
     },
     {
@@ -370432,7 +370683,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L69",
+      "source_location": "L73",
       "weight": 1.0
     },
     {
@@ -370443,7 +370694,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L77",
+      "source_location": "L81",
       "weight": 1.0
     },
     {
@@ -370454,7 +370705,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L91",
+      "source_location": "L95",
       "weight": 1.0
     },
     {
@@ -406141,7 +406392,7 @@
       "confidence": "EXTRACTED",
       "context": "re-export",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L64",
+      "source_location": "L68",
       "weight": 1.0
     },
     {
@@ -421077,7 +421328,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L991",
+      "source_location": "L1009",
       "weight": 1.0
     },
     {
@@ -421087,7 +421338,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L995",
+      "source_location": "L1013",
       "weight": 1.0
     },
     {
@@ -421097,7 +421348,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L1001",
+      "source_location": "L1019",
       "weight": 1.0
     },
     {
@@ -421107,7 +421358,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L1015",
+      "source_location": "L1033",
       "weight": 1.0
     },
     {
@@ -421117,7 +421368,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L106",
+      "source_location": "L111",
       "weight": 1.0
     },
     {
@@ -421127,7 +421378,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L112",
+      "source_location": "L117",
       "weight": 1.0
     },
     {
@@ -421137,7 +421388,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L114",
+      "source_location": "L119",
       "weight": 1.0
     },
     {
@@ -421147,7 +421398,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L116",
+      "source_location": "L121",
       "weight": 1.0
     },
     {
@@ -421157,7 +421408,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L122",
+      "source_location": "L127",
       "weight": 1.0
     },
     {
@@ -421167,7 +421418,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L145",
+      "source_location": "L150",
       "weight": 1.0
     },
     {
@@ -421177,7 +421428,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L149",
+      "source_location": "L154",
       "weight": 1.0
     },
     {
@@ -421187,7 +421438,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L160",
+      "source_location": "L165",
       "weight": 1.0
     },
     {
@@ -421197,7 +421448,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L99",
+      "source_location": "L104",
       "weight": 1.0
     },
     {
@@ -421207,7 +421458,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L101",
+      "source_location": "L106",
       "weight": 1.0
     },
     {
@@ -535741,7 +535992,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L4",
+      "source_location": "L7",
       "weight": 1.0
     },
     {
@@ -535752,7 +536003,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L4",
+      "source_location": "L7",
       "weight": 1.0
     },
     {
@@ -535763,7 +536014,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L4",
+      "source_location": "L7",
       "weight": 1.0
     },
     {
@@ -535774,7 +536025,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L4",
+      "source_location": "L7",
       "weight": 1.0
     },
     {
@@ -535785,7 +536036,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L10",
+      "source_location": "L13",
       "weight": 1.0
     },
     {
@@ -565400,7 +565651,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L51",
+      "source_location": "L55",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -565411,7 +565662,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L51",
+      "source_location": "L55",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -565422,7 +565673,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L239",
+      "source_location": "L244",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -597080,7 +597331,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L62",
+      "source_location": "L66",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -597091,7 +597342,7 @@
       "context": "re-export",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L64",
+      "source_location": "L68",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -597102,7 +597353,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L62",
+      "source_location": "L66",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -597113,7 +597364,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L66",
+      "source_location": "L70",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -597124,7 +597375,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L68",
+      "source_location": "L72",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -597135,7 +597386,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L68",
+      "source_location": "L72",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -598409,7 +598660,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L735",
+      "source_location": "L740",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -598456,7 +598707,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L67",
+      "source_location": "L71",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -598467,7 +598718,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L67",
+      "source_location": "L71",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -645833,7 +646084,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L16",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -645844,7 +646095,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L891",
+      "source_location": "L901",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -671124,7 +671375,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L679",
+      "source_location": "L684",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -674456,7 +674707,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L904",
+      "source_location": "L915",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -674468,7 +674719,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L931",
+      "source_location": "L944",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -674480,7 +674731,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L941",
+      "source_location": "L954",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -674492,7 +674743,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L942",
+      "source_location": "L884",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -674504,7 +674755,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L953",
+      "source_location": "L971",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -674516,7 +674767,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L968",
+      "source_location": "L986",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -723650,7 +723901,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L42",
+      "source_location": "L45",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -723672,7 +723923,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L241",
+      "source_location": "L246",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -744431,7 +744682,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L62",
+      "source_location": "L66",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -744442,7 +744693,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L62",
+      "source_location": "L66",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -744453,7 +744704,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L63",
+      "source_location": "L67",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -744464,7 +744715,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L63",
+      "source_location": "L67",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -744942,7 +745193,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L455",
+      "source_location": "L460",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -744954,7 +745205,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L262",
+      "source_location": "L267",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -745122,7 +745373,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L1",
+      "source_location": "L4",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -745133,7 +745384,7 @@
       "context": "re-export",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L97",
+      "source_location": "L101",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -745144,7 +745395,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L1",
+      "source_location": "L4",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -745155,7 +745406,7 @@
       "context": "re-export",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L97",
+      "source_location": "L101",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -745166,7 +745417,7 @@
       "context": "re-export",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L97",
+      "source_location": "L101",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -745177,7 +745428,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L939",
+      "source_location": "L952",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -745240,7 +745491,7 @@
       "context": "export",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L97",
+      "source_location": "L101",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -745252,7 +745503,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/extension/src/popup-app.tsx",
-      "source_location": "L938",
+      "source_location": "L951",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -765175,7 +765426,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L7",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765186,7 +765437,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765197,7 +765448,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765208,7 +765459,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L9",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765219,7 +765470,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L9",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765230,7 +765481,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765241,7 +765492,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765252,7 +765503,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765263,7 +765514,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L12",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765274,7 +765525,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L12",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765318,7 +765569,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765329,7 +765580,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765340,7 +765591,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765351,7 +765602,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L9",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765362,7 +765613,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L9",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765373,7 +765624,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765384,7 +765635,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765395,7 +765646,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765406,7 +765657,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765417,7 +765668,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765428,7 +765679,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765439,7 +765690,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L12",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -765450,7 +765701,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L12",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -766436,7 +766687,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-room-code.tsx",
-      "source_location": "L7",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -766447,7 +766698,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-room-code.tsx",
-      "source_location": "L8",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -766458,7 +766709,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-room-code.tsx",
-      "source_location": "L8",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -766468,7 +766719,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-room-code.tsx",
-      "source_location": "L10",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -766478,7 +766729,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-room-code.tsx",
-      "source_location": "L19",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -766608,7 +766859,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-rooms.tsx",
-      "source_location": "L19",
+      "source_location": "L20",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -766618,7 +766869,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-rooms.tsx",
-      "source_location": "L28",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -766628,7 +766879,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-rooms.tsx",
-      "source_location": "L159",
+      "source_location": "L175",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -766639,7 +766890,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/popup-rooms.tsx",
-      "source_location": "L232",
+      "source_location": "L243",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -766920,7 +767171,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/popup-room-code.test.tsx",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -766931,7 +767182,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/popup-room-code.test.tsx",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -766941,7 +767192,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/popup-room-code.test.tsx",
-      "source_location": "L7",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -766951,7 +767202,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/popup-room-code.test.tsx",
-      "source_location": "L9",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -766961,7 +767212,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/popup-room-code.test.tsx",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -766971,7 +767222,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/popup-room-code.test.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -766981,29 +767232,29 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/popup-room-code.test.tsx",
-      "source_location": "L37",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "apps_extension_test_popup_room_code_test",
       "target": "apps_extension_test_popup_room_code_test_enter",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/extension/test/popup-room-code.test.tsx",
-      "source_location": "L46",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_extension_test_popup_room_code_test",
-      "target": "apps_extension_test_popup_room_code_test_submit",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/popup-room-code.test.tsx",
       "source_location": "L47",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_code_test",
+      "target": "apps_extension_test_popup_room_code_test_submit",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-code.test.tsx",
+      "source_location": "L48",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -768422,61 +768673,6 @@
       "_origin": "ast"
     },
     {
-      "source": "apps_extension_src_popup_room_code",
-      "target": "packages_protocol_src_room_code_roomcodeschema",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/extension/src/popup-room-code.tsx",
-      "source_location": "L1",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_extension_src_popup_room_code",
-      "target": "packages_protocol_src_room_code_roomcodedigits",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/extension/src/popup-room-code.tsx",
-      "source_location": "L1",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_extension_src_popup_room_code",
-      "target": "packages_protocol_src_room_code_roomcodeinvitepath",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/extension/src/popup-room-code.tsx",
-      "source_location": "L1",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_extension_src_popup_rooms",
-      "target": "packages_protocol_src_room_session_roomlobbyproviderschema",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/extension/src/popup-rooms.tsx",
-      "source_location": "L1",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_extension_src_popup_rooms",
-      "target": "packages_protocol_src_room_session_roomlobbyprovider",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/extension/src/popup-rooms.tsx",
-      "source_location": "L1",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
       "source": "apps_extension_src_room_share_menu",
       "target": "packages_protocol_src_room_code_roomcodeschema",
       "relation": "imports",
@@ -768774,28 +768970,6 @@
       "_origin": "ast"
     },
     {
-      "source": "apps_extension_src_popup_room_code_popuproomcode",
-      "target": "packages_protocol_src_room_code_roomcodeinvitepath",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/extension/src/popup-room-code.tsx",
-      "source_location": "L50",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_extension_src_popup_room_code_popuproomcode",
-      "target": "packages_protocol_src_room_code_roomcodedigits",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/extension/src/popup-room-code.tsx",
-      "source_location": "L86",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
       "source": "apps_extension_src_social_client_handlesocialhttpmessage",
       "target": "apps_extension_src_room_client_createwebsiteroomheaders",
       "relation": "calls",
@@ -768931,18 +769105,6 @@
       "_origin": "ast"
     },
     {
-      "source": "apps_extension_src_popup_room_code_popuproomcode_submit",
-      "target": "packages_protocol_src_room_code_roomcodeinvitepath",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "apps/extension/src/popup-room-code.tsx",
-      "source_location": "L50",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
       "source": "apps_extension_src_popup_rooms_roomscard",
       "target": "apps_extension_src_provider_logo_providerlogo",
       "relation": "calls",
@@ -768950,7 +769112,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/extension/src/popup-rooms.tsx",
-      "source_location": "L67",
+      "source_location": "L70",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -768962,7 +769124,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/extension/src/popup-rooms.tsx",
-      "source_location": "L243",
+      "source_location": "L256",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -769157,23 +769319,12 @@
     },
     {
       "source": "docs_superpowers_plans_2026_12_08_room_join_code_web_entry",
-      "target": "docs_superpowers_plans_2026_12_08_room_join_code_popup_entry",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L7",
-      "weight": 1.0,
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_superpowers_plans_2026_12_08_room_join_code_web_entry",
       "target": "docs_superpowers_plans_2026_12_08_room_join_code_invitation",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L7",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -769304,6 +769455,918 @@
       "confidence": "EXTRACTED",
       "source_file": "scripts/smoke-staging-web.mjs",
       "source_location": "L269",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_08_room_join_code_plan",
+      "target": "docs_superpowers_plans_2026_12_08_room_join_code_popup_active_room",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_08_room_join_code_popup_active_room",
+      "target": "docs_superpowers_plans_2026_12_08_room_join_code_issue",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_08_room_join_code_popup_active_room",
+      "target": "docs_superpowers_plans_2026_12_08_room_join_code_direct_link",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_08_room_join_code_popup_active_room",
+      "target": "docs_superpowers_plans_2026_12_08_room_join_code_share_menu",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_extension_src_popup_app",
+      "target": "apps_extension_src_popup_room_launch",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-app.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_app",
+      "target": "apps_extension_src_popup_room_launch_rooms_pilot",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-app.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_app",
+      "target": "apps_extension_src_popup_room_history",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-app.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_app",
+      "target": "apps_extension_src_popup_room_history_popuproomhistory",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-app.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_app",
+      "target": "apps_extension_src_popup_rooms",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-app.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_app",
+      "target": "apps_extension_src_popup_rooms_popuprooms",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-app.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_app",
+      "target": "apps_extension_src_profile_plans_link",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-app.tsx",
+      "source_location": "L54",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_app",
+      "target": "apps_extension_src_profile_plans_link_profileplanslink",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-app.tsx",
+      "source_location": "L54",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_app",
+      "target": "apps_extension_src_social_client_friendinvitelink",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-app.tsx",
+      "source_location": "L81",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_room_code",
+      "target": "packages_protocol_src_index_roomcodeschema",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-room-code.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_room_code",
+      "target": "packages_protocol_src_index_roomcodedigits",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-room-code.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_room_code",
+      "target": "packages_protocol_src_index_roomcodeinvitepath",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-room-code.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_room_code",
+      "target": "apps_extension_src_social_client",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-room-code.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_room_code",
+      "target": "apps_extension_src_social_client_requestroomcode",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-room-code.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_room_code",
+      "target": "apps_extension_src_popup_room_code_popuproomshare",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-room-code.tsx",
+      "source_location": "L177",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_room_code_popuproomshare",
+      "target": "apps_extension_src_popup_room_code_popuproomshare_copy",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-room-code.tsx",
+      "source_location": "L220",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_room_code_popuproomshare",
+      "target": "apps_extension_src_popup_room_code_popuproomshare_copy",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-room-code.tsx",
+      "source_location": "L242",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_room_launch_background",
+      "target": "packages_protocol_src_index",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-room-launch-background.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_room_launch_background",
+      "target": "packages_protocol_src_index_room_lobby_home",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-room-launch-background.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_room_launch_background",
+      "target": "packages_protocol_src_index_roomlobbyproviderschema",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-room-launch-background.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_room_launch_background",
+      "target": "packages_protocol_src_index_roomlobbyprovider",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-room-launch-background.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_room_launch_background",
+      "target": "apps_extension_src_auth_tokens",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-room-launch-background.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_room_launch_background",
+      "target": "apps_extension_src_auth_tokens_getstoredauthtokens",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-room-launch-background.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_room_launch_background",
+      "target": "apps_extension_src_prime_room_contract",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-room-launch-background.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_room_launch_background",
+      "target": "apps_extension_src_prime_room_contract_prime_room_internal",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-room-launch-background.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_room_launch_background",
+      "target": "apps_extension_src_popup_room_launch",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-room-launch-background.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_room_launch_background",
+      "target": "apps_extension_src_popup_room_launch_popuproomprovider",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-room-launch-background.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_room_launch_background",
+      "target": "apps_extension_src_popup_room_launch_popupcreateprovider",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-room-launch-background.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_room_launch_background",
+      "target": "apps_extension_src_popup_room_launch_lobbyroomfromurl",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-room-launch-background.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_room_launch_background",
+      "target": "apps_extension_src_popup_room_launch_popuproominvite",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-room-launch-background.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_room_launch_background",
+      "target": "apps_extension_src_popup_room_launch_room_launch_message",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-room-launch-background.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_room_launch_background",
+      "target": "apps_extension_src_popup_room_launch_background_pending",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-room-launch-background.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_room_launch_background",
+      "target": "apps_extension_src_popup_room_launch_background_profileinvite",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-room-launch-background.ts",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_room_launch_background",
+      "target": "apps_extension_src_popup_room_launch_background_activecontext",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-room-launch-background.ts",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_room_launch_background",
+      "target": "apps_extension_src_popup_room_launch_background_registerpopuproomlaunch",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-room-launch-background.ts",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_room_launch_background_registerpopuproomlaunch",
+      "target": "apps_extension_src_popup_room_launch_background_activecontext",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-room-launch-background.ts",
+      "source_location": "L100",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_rooms",
+      "target": "apps_extension_src_popup_room_code_popuproomshare",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-rooms.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_code_test",
+      "target": "apps_extension_src_popup_rooms",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-code.test.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_code_test",
+      "target": "apps_extension_src_popup_rooms_popuprooms",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-code.test.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_code_test",
+      "target": "apps_extension_test_popup_room_code_test_room",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-code.test.tsx",
+      "source_location": "L92",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_code_test",
+      "target": "apps_extension_test_popup_room_code_test_showroom",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-code.test.tsx",
+      "source_location": "L99",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_code_test",
+      "target": "apps_extension_test_popup_room_code_test_click",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-code.test.tsx",
+      "source_location": "L116",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_code_test",
+      "target": "apps_extension_test_popup_room_code_test_showroom",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-code.test.tsx",
+      "source_location": "L120",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_code_test",
+      "target": "apps_extension_test_popup_room_code_test_click",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-code.test.tsx",
+      "source_location": "L134",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_history_test",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-history.test.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_history_test",
+      "target": "ref_react_dom",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-history.test.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_history_test",
+      "target": "ref_vitest",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-history.test.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_history_test",
+      "target": "apps_extension_src_popup_room_history",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-history.test.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_history_test",
+      "target": "apps_extension_src_popup_room_history_popuproomhistory",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-history.test.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_history_test",
+      "target": "apps_extension_src_popup_room_history_roomduration",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-history.test.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_history_test",
+      "target": "apps_extension_src_popup_rooms",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-history.test.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_history_test",
+      "target": "apps_extension_src_popup_rooms_roomscard",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-history.test.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_history_test",
+      "target": "apps_extension_src_auth_tokens",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-history.test.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "type_only": true,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_history_test",
+      "target": "apps_extension_src_auth_tokens_extensionauthtokens",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-history.test.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_history_test",
+      "target": "apps_extension_test_popup_room_history_test_tokens",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-history.test.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_history_test",
+      "target": "apps_extension_test_popup_room_history_test_room",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-history.test.tsx",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_history_test",
+      "target": "apps_extension_test_popup_room_history_test_container",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-history.test.tsx",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_history_test",
+      "target": "apps_extension_test_popup_room_history_test_root",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-history.test.tsx",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_history_test",
+      "target": "apps_extension_test_popup_room_history_test_root",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-history.test.tsx",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_launch_background_test",
+      "target": "packages_protocol_src_index",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-launch-background.test.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_launch_background_test",
+      "target": "packages_protocol_src_index_room_lobby_home",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-launch-background.test.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_launch_background_test",
+      "target": "packages_protocol_src_index_roomlobbyprovider",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-launch-background.test.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_launch_background_test",
+      "target": "ref_vitest",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-launch-background.test.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_launch_background_test",
+      "target": "apps_extension_src_popup_room_launch_background",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-launch-background.test.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_launch_background_test",
+      "target": "apps_extension_src_popup_room_launch_background_registerpopuproomlaunch",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-launch-background.test.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_launch_background_test",
+      "target": "apps_extension_src_popup_room_launch",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-launch-background.test.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_launch_background_test",
+      "target": "apps_extension_src_popup_room_launch_room_launch_message",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-launch-background.test.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_launch_background_test",
+      "target": "apps_extension_test_popup_room_launch_background_test_testtab",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-launch-background.test.ts",
+      "source_location": "L111",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_launch_background_test",
+      "target": "apps_extension_test_popup_room_launch_background_test_browser",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-launch-background.test.ts",
+      "source_location": "L113",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_launch_background_test_browser",
+      "target": "apps_extension_test_popup_room_launch_background_test_browser_send",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-launch-background.test.ts",
+      "source_location": "L143",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_launch_background_test",
+      "target": "apps_extension_test_popup_room_launch_background_test_titles",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-launch-background.test.ts",
+      "source_location": "L156",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_launch_background_test_browser",
+      "target": "apps_extension_test_popup_room_launch_background_test_browser_send",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-launch-background.test.ts",
+      "source_location": "L151",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_launch_background_test",
+      "target": "apps_extension_test_popup_room_launch_background_test_browser",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-launch-background.test.ts",
+      "source_location": "L167",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_room_code_popuproomshare",
+      "target": "apps_extension_src_social_client_requestroomcode",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-room-code.tsx",
+      "source_location": "L198",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_room_launch_background_registerpopuproomlaunch",
+      "target": "apps_extension_src_auth_tokens_getstoredauthtokens",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/popup-room-launch-background.ts",
+      "source_location": "L65",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_launch_background_test_browser",
+      "target": "apps_extension_src_popup_room_launch_background_registerpopuproomlaunch",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/popup-room-launch-background.test.ts",
+      "source_location": "L142",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_app_popupapp",
+      "target": "apps_extension_src_popup_rooms_popuprooms",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/extension/src/popup-app.tsx",
+      "source_location": "L967",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_popup_rooms_roomscard",
+      "target": "apps_extension_src_popup_room_code_popuproomshare",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/extension/src/popup-rooms.tsx",
+      "source_location": "L153",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_code_test_showroom",
+      "target": "apps_extension_src_popup_rooms_popuprooms",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/extension/test/popup-room-code.test.tsx",
+      "source_location": "L111",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_popup_room_launch_background_test",
+      "target": "apps_extension_src_popup_people_model_immutableidset_values",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "apps/extension/test/popup-room-launch-background.test.ts",
+      "source_location": "L33",
       "weight": 1.0,
       "_origin": "ast"
     }
@@ -771083,7 +772146,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L8",
+      "source_location": "L9",
       "_origin": "semantic"
     },
     {
@@ -771100,7 +772163,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
-      "source_location": "L10",
+      "source_location": "L11",
       "_origin": "semantic"
     }
   ],

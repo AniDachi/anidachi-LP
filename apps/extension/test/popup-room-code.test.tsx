@@ -2,6 +2,7 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { PopupRoomCode } from "../src/popup-room-code";
+import { PopupRooms } from "../src/popup-rooms";
 import { WEB_HTTP_BASE } from "../src/constants";
 
 const host = document.createElement("div");
@@ -68,4 +69,117 @@ it.each([
 	expect(host.querySelector("[role=alert]")).not.toBeNull();
 	expect(create).not.toHaveBeenCalled();
 	expect(window.close).not.toHaveBeenCalled();
+});
+
+it("hides the prompt on focus and accepts a full pasted replacement", async () => {
+	const field = host.querySelector("input")!;
+	expect(host.textContent).toContain("Enter room code");
+	await act(async () => field.focus());
+	expect(host.textContent).not.toContain("Enter room code");
+	expect(host.querySelector("[data-current=true] i")).not.toBeNull();
+	await enter("78");
+	await act(async () => {
+		const event = new Event("paste", { bubbles: true, cancelable: true });
+		Object.defineProperty(event, "clipboardData", {
+			value: { getData: () => "001-234" },
+		});
+		field.dispatchEvent(event);
+	});
+	expect(field.value).toBe("001234");
+	expect(host.querySelector("button")!.disabled).toBe(false);
+});
+
+const room = {
+	roomId: "live",
+	tabId: 7,
+	provider: "youtube",
+	here: true,
+	invite: "https://example.test/room/live?lobby=youtube",
+};
+async function showRoom(here: boolean, load: () => Promise<unknown>) {
+	const writeText = vi.fn().mockResolvedValue(undefined);
+	vi.stubGlobal("navigator", { clipboard: { writeText } });
+	const sendMessage = vi.fn(async (msg) => {
+		if (msg.action === "state") return { here: null, room: { ...room, here } };
+		if (msg.action === "open") return { ok: true };
+		if (msg.command === "room-code") return load();
+		throw new Error("Unexpected request");
+	});
+	vi.stubGlobal("chrome", { runtime: { sendMessage } });
+	await act(async () =>
+		root.render(
+			<PopupRooms owner="owner" accessToken="access" onSignIn={vi.fn()} />,
+		),
+	);
+	return { writeText, sendMessage };
+}
+const click = (selector: string) =>
+	act(async () => host.querySelector<HTMLButtonElement>(selector)!.click());
+
+it("shows only the active room, copies the raw code and preserves the full invite", async () => {
+	const { writeText, sendMessage } = await showRoom(true, async () => ({
+		ok: true,
+		code: "001234",
+	}));
+	expect(sendMessage).toHaveBeenCalledWith(
+		expect.objectContaining({
+			command: "room-code",
+			roomId: "live",
+			accessToken: "access",
+		}),
+	);
+	expect(host.querySelector("input")).toBeNull();
+	expect(host.querySelector(".rooms-return")).toBeNull();
+	expect(host.querySelector(".room-code-copy")?.textContent).toBe("001 234");
+	await click(".room-code-copy");
+	expect(writeText).toHaveBeenLastCalledWith("001234");
+	expect(host.textContent).toContain("Room code copied");
+	await click(".room-link-copy");
+	expect(writeText).toHaveBeenLastCalledWith(room.invite);
+	expect(sendMessage).toHaveBeenCalledTimes(2);
+	writeText.mockRejectedValueOnce(new Error("denied"));
+	await click(".room-code-copy");
+	expect(host.textContent).toContain("Could not copy");
+	expect(host.textContent).not.toContain("Room code copied");
+});
+
+it("keeps copying the link and returning to another tab available if code loading fails", async () => {
+	const load = vi
+		.fn()
+		.mockResolvedValueOnce({ ok: true, code: "bad" })
+		.mockResolvedValueOnce({ ok: true, code: "000023" });
+	const { writeText, sendMessage } = await showRoom(false, load);
+	expect(host.querySelector(".room-code-copy")).toBeNull();
+	await click(".room-link-copy");
+	expect(writeText).toHaveBeenCalledWith(room.invite);
+	await click(".room-code-retry");
+	expect(host.querySelector(".room-code-copy")?.textContent).toBe("000 023");
+	await click(".rooms-return");
+	expect(sendMessage).toHaveBeenLastCalledWith(
+		expect.objectContaining({ action: "open", owner: "owner" }),
+	);
+	expect(window.close).toHaveBeenCalled();
+});
+
+it("ignores a late code response after a login changes", async () => {
+	let resolve!: (value: unknown) => void;
+	const pending = new Promise<unknown>((done) => {
+		resolve = done;
+	});
+	const { writeText } = await showRoom(true, () => pending);
+	await click(".room-link-copy");
+	expect(writeText).toHaveBeenCalledWith(room.invite);
+	await act(async () =>
+		root.render(
+			<PopupRooms
+				key="signed-out"
+				owner={null}
+				accessToken={null}
+				onSignIn={vi.fn()}
+			/>,
+		),
+	);
+	await act(async () => resolve({ ok: true, code: "999999" }));
+	expect(host.querySelector("input")).not.toBeNull();
+	expect(host.querySelector(".room-code-copy")).toBeNull();
 });

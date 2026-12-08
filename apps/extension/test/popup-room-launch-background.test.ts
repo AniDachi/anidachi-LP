@@ -75,6 +75,7 @@ it("only the popup can request creation, only its destination can claim it, and 
 	expect(await send("claim", content)).toBeNull();
 	live = { tabId: 19, roomId: "live", provider: "netflix" };
 	expect((await send("state", popup)).room).toMatchObject({
+		roomId: "live",
 		tabId: 19,
 		here: false,
 		provider: "netflix",

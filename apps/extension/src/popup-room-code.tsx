@@ -3,9 +3,17 @@ import {
 	roomCodeDigits,
 	roomCodeInvitePath,
 } from "@anidachi/protocol";
-import { ArrowRight } from "lucide-react";
+import {
+	ArrowRight,
+	Check,
+	Copy,
+	Link2,
+	LoaderCircle,
+	Ticket,
+} from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { WEB_HTTP_BASE } from "./constants";
+import { requestRoomCode } from "./social-client";
 
 export function PopupRoomCode() {
 	const [digits, setDigits] = useState("");
@@ -18,11 +26,7 @@ export function PopupRoomCode() {
 
 	async function submit(event: FormEvent) {
 		event.preventDefault();
-		if (
-			request.current ||
-			!RoomCodeSchema.safeParse(digits).success
-		)
-			return;
+		if (request.current || !RoomCodeSchema.safeParse(digits).success) return;
 		const controller = new AbortController();
 		request.current = controller;
 		setBusy(true);
@@ -62,80 +66,231 @@ export function PopupRoomCode() {
 
 	return (
 		<form className="room-code-entry" onSubmit={submit}>
-			<div className="room-code-field">
-				<input
-					type="text"
-					enterKeyHint="go"
-					spellCheck={false}
-					inputMode="numeric"
-					autoComplete="off"
-					aria-label="Six-digit room code"
-					title="Enter room code"
-					aria-invalid={!!error}
-					readOnly={busy}
-					value={digits}
-					onFocus={() => setFocused(true)}
-					onBlur={() => setFocused(false)}
-					onSelect={(e) =>
-						select([
-							e.currentTarget.selectionStart ?? 0,
-							e.currentTarget.selectionEnd ?? 0,
-						])
-					}
-					onChange={(e) => {
-						const value = roomCodeDigits(e.target.value);
-						if (value === null) {
-							setDigits("");
-							select([0, 0]);
-							setError("Enter exactly six digits.");
-							return;
+			<div className="room-code-ticket">
+				<label className="room-code-field">
+					<Ticket size={23} aria-hidden />
+					{!focused && !digits && (
+						<span className="room-code-placeholder" aria-hidden>
+							Enter room code
+						</span>
+					)}
+					<input
+						type="text"
+						enterKeyHint="go"
+						spellCheck={false}
+						inputMode="numeric"
+						autoComplete="off"
+						aria-label="Six-digit room code"
+						aria-describedby={error ? "room-code-error" : undefined}
+						title="Enter room code"
+						aria-invalid={!!error}
+						readOnly={busy}
+						value={digits}
+						onFocus={() => setFocused(true)}
+						onBlur={() => setFocused(false)}
+						onSelect={(e) =>
+							select([
+								e.currentTarget.selectionStart ?? 0,
+								e.currentTarget.selectionEnd ?? 0,
+							])
 						}
-						setDigits(value);
-						setError("");
-						const pos = Math.min(
-							e.target.selectionStart ?? value.length,
-							value.length,
-						);
-						select([pos, pos]);
-					}}
-					onClick={(e) => {
-						const target = e.currentTarget;
-						if (!e.detail || target.selectionStart !== target.selectionEnd)
-							return;
-						const cells =
-							target.parentElement!.querySelectorAll(".room-code-cell");
-						const index = Array.from(cells).findIndex(
-							(cell) => e.clientX < cell.getBoundingClientRect().right,
-						);
-						const pos =
-							index < 0 ? digits.length : Math.min(index, digits.length);
-						target.setSelectionRange(pos, Math.min(pos + 1, digits.length));
-					}}
-				/>
-				{Array.from({ length: 6 }, (_, i) => (
-					<span
-						key={i}
-						aria-hidden
-						className="room-code-cell"
-						data-current={
-							focused &&
-							(selection[0] === selection[1]
-								? i === Math.min(selection[0], 5)
-								: i >= selection[0] && i < selection[1])
-						}
+						onPaste={(e) => {
+							if (busy) return;
+							const pasted = roomCodeDigits(e.clipboardData.getData("text"));
+							if (pasted?.length !== 6) return;
+							e.preventDefault();
+							setDigits(pasted);
+							setError("");
+							select([6, 6]);
+						}}
+						onChange={(e) => {
+							const value = roomCodeDigits(e.target.value);
+							if (value === null) {
+								setDigits("");
+								select([0, 0]);
+								setError("Enter exactly six digits.");
+								return;
+							}
+							setDigits(value);
+							setError("");
+							const pos = Math.min(
+								e.target.selectionStart ?? value.length,
+								value.length,
+							);
+							select([pos, pos]);
+						}}
+						onClick={(e) => {
+							const target = e.currentTarget;
+							if (!e.detail || target.selectionStart !== target.selectionEnd)
+								return;
+							const cells =
+								target.parentElement!.querySelectorAll(".room-code-cell");
+							const index = Array.from(cells).findIndex(
+								(cell) => e.clientX < cell.getBoundingClientRect().right,
+							);
+							const pos =
+								index < 0 ? digits.length : Math.min(index, digits.length);
+							const end = Math.min(pos + 1, digits.length);
+							target.setSelectionRange(pos, end);
+							select([pos, end]);
+						}}
+					/>
+					{Array.from({ length: 6 }, (_, i) => (
+						<span
+							key={i}
+							aria-hidden
+							className="room-code-cell"
+							data-visible={focused || !!digits}
+							data-current={
+								focused &&
+								(selection[0] === selection[1]
+									? i === Math.min(selection[0], 5)
+									: i >= selection[0] && i < selection[1])
+							}
+						>
+							{digits[i] ?? <i />}
+						</span>
+					))}
+				</label>
+				<button
+					type="submit"
+					aria-label={busy ? "Opening invitation" : "Open invite"}
+					title="Open invite"
+					disabled={busy || digits.length !== 6}
+				>
+					{busy ? (
+						<LoaderCircle size={20} aria-hidden />
+					) : (
+						<ArrowRight size={21} aria-hidden />
+					)}
+				</button>
+			</div>
+			{error && (
+				<p id="room-code-error" role="alert">
+					{error}
+				</p>
+			)}
+		</form>
+	);
+}
+
+export function PopupRoomShare({
+	roomId,
+	invite,
+	accessToken,
+}: {
+	roomId: string;
+	invite: string;
+	accessToken: string | null;
+}) {
+	const [digits, setDigits] = useState<string | null>();
+	const [attempt, retry] = useState(0);
+	const [result, setResult] = useState<"code" | "link" | "error" | null>(null);
+	const latestCopy = useRef(0);
+
+	useEffect(() => {
+		let current = true;
+		setDigits(undefined);
+		if (!accessToken) {
+			setDigits(null);
+			return;
+		}
+		void requestRoomCode(accessToken, roomId).then(
+			(code) => {
+				if (current) setDigits(code);
+			},
+			() => {
+				if (current) setDigits(null);
+			},
+		);
+		return () => {
+			current = false;
+		};
+	}, [accessToken, roomId, attempt]);
+
+	useEffect(() => {
+		if (!result) return;
+		const timer = setTimeout(
+			() => setResult(null),
+			result === "error" ? 3000 : 1600,
+		);
+		return () => clearTimeout(timer);
+	}, [result]);
+
+	async function copy(kind: "code" | "link", value: string) {
+		const operation = ++latestCopy.current;
+		setResult(null);
+		try {
+			await navigator.clipboard.writeText(value);
+			if (operation === latestCopy.current) setResult(kind);
+		} catch {
+			if (operation === latestCopy.current) setResult("error");
+		}
+	}
+
+	const formatted = digits && `${digits.slice(0, 3)} ${digits.slice(3)}`;
+	return (
+		<>
+			<div className="room-code-share">
+				<span>Your room code</span>
+				{digits ? (
+					<button
+						className="room-code-copy"
+						type="button"
+						title="Copy room code"
+						aria-label={`Copy room code ${formatted}`}
+						onClick={() => void copy("code", digits)}
 					>
-						{digits[i] ?? <i />}
+						{formatted}
+						{result === "code" ? (
+							<Check size={17} aria-hidden />
+						) : (
+							<Copy size={16} aria-hidden />
+						)}
+					</button>
+				) : digits === null ? (
+					<button
+						className="room-code-retry"
+						type="button"
+						onClick={() => retry((value) => value + 1)}
+					>
+						Code unavailable · Try again
+					</button>
+				) : (
+					<span className="room-code-loading" role="status">
+						Loading…
 					</span>
-				))}
+				)}
 			</div>
 			<button
-				type="submit"
-				disabled={busy || digits.length !== 6}
+				className="rooms-primary room-link-copy"
+				type="button"
+				onClick={() => void copy("link", invite)}
 			>
-				{busy ? "Opening…" : "Join room"}
-				<ArrowRight size={20} aria-hidden />
+				{result === "link" ? (
+					<>
+						<Check size={17} aria-hidden />
+						Link copied
+					</>
+				) : (
+					<>
+						<Link2 size={17} aria-hidden />
+						Copy invite link
+					</>
+				)}
 			</button>
-			{error && <p role="alert">{error}</p>}
-		</form>
+			<div
+				role="status"
+				className={result === "error" ? "room-copy-error" : "popup-sr-only"}
+			>
+				{result === "error"
+					? "Could not copy. Try again."
+					: result === "code"
+						? "Room code copied"
+						: result === "link"
+							? "Invite link copied"
+							: ""}
+			</div>
+		</>
 	);
 }
