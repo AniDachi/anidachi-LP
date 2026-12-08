@@ -7,18 +7,17 @@
  * `/watch`; they just stop being pushed at Google, so crawling goes to pages
  * that earn impressions (the Netflix hub first). Re-measure on 2026-12-08:
  * put a page back once it earns impressions or gets enriched.
+ *
+ * 2026-12-08 (ANI-55): 27 stay out. Solo Leveling, Dandadan, Spy x Family,
+ * Oshi no Ko and JoJo's Bizarre Adventure went back into the sitemap as a
+ * discovery test; read their impressions again in 4–6 weeks.
  */
 export const SITEMAP_EXCLUDED_WATCH_SLUGS: ReadonlySet<string> = new Set([
-  "solo-leveling",
-  "dandadan",
-  "spy-x-family",
   "made-in-abyss",
   "code-geass",
   "boruto",
-  "oshi-no-ko",
   "konosuba",
   "undead-unluck",
-  "jojos-bizarre-adventure",
   "no-game-no-life",
   "ranking-of-kings",
   "wind-breaker",

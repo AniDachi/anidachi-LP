@@ -33,7 +33,7 @@ export function buildLlmsTxt(origin: string): string {
     `- [Best Teleparty alternatives](${url("/guides/best-teleparty-alternatives-for-anime")}): five apps like Teleparty compared.`,
     `- [Best watch party apps](${url("/compare")}): 10 watch party apps and websites compared for phones, Netflix, price and video chat.`,
     `- [Is Teleparty free and safe?](${url("/guides/is-teleparty-free")}): Teleparty's free and Premium tiers, permissions, data collection and privacy policy.`,
-    `- [Does Netflix have a watch party?](${url("/guides/does-netflix-have-a-watch-party")}): Netflix's own features.`,
+    `- [How to do a Netflix watch party](${url("/guides/does-netflix-have-a-watch-party")}): step-by-step setup with video chat; Netflix has no built-in watch party.`,
     `- [How to watch movies with friends online](${url("/guides/watch-movies-together-online")}): every way to watch films with friends far away, compared by device.`,
     `- [Virtual movie night](${url("/virtual-movie-night")}): planning a movie night online.`,
     `- [Watch anime together](${url("/watch-anime-together")}): anime watch parties.`,
