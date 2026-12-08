@@ -229,6 +229,16 @@ describe("authenticated room client", () => {
     ).toBe(false);
   });
 
+  it.each([["000012", "000012"], ["12345", undefined], [123456, undefined], [null, undefined]])(
+    "only carries valid creation codes into the extension (%s)", async (roomCode, expected) => {
+      vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({
+        roomId: "room-1", roomToken: "token", shareableLink: "https://example.test/room/room-1", roomCode,
+      })));
+      const result = await createWebsiteRoomFromApi("access-1", "participant-session-1");
+      expect(result.roomCode).toBe(expected);
+    },
+  );
+
   it("creates authenticated website rooms from the background API helper", async () => {
     const fetchMock = vi.fn().mockResolvedValue(
       new Response(

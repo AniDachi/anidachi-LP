@@ -14,6 +14,7 @@ import {
 import { activeRoomConflictResponse } from "@/lib/anidachi-auth/active-room-session";
 import { getExtensionSessionFromAuthorization } from "@/lib/anidachi-auth/extension-session";
 import { signRoomToken } from "@/lib/anidachi-auth/jwt";
+import { reserveHostRoomCode } from "@/lib/anidachi-auth/room-code";
 import { resolveAccountEntitlements } from "@/lib/anidachi-auth/account-entitlements";
 import { clientMediaProtocolVersion } from "@/lib/anidachi-auth/room-media-negotiation";
 import { roomMediaLease } from "@/lib/anidachi-auth/room-capability";
@@ -141,6 +142,7 @@ export async function POST(request: NextRequest) {
 		return failed(activeRoomConflictResponse(admission.activeRoom), 409);
   }
   const { room } = admission;
+  const roomCode = reserveHostRoomCode(room.room_id, session.userId, participantSessionId);
   const reused = admission.outcome === "reused";
   if (!reused) {
     emitServerEvent({
@@ -186,11 +188,12 @@ export async function POST(request: NextRequest) {
   const origin = request.nextUrl.origin;
   return NextResponse.json({
     roomId: room.room_id,
+    roomCode: await roomCode,
     roomToken,
     shareableLink: `${origin}/room/${room.room_id}`,
     reused,
 		capabilities: roomCapabilitiesFromRoom(room),
 		mediaCapabilities: roomMediaLease(room)?.capabilities,
 		quota: quotaSummaryForResponse(roomTime?.planCode ?? room.host_plan_code, frozenQuota),
-  });
+  }, { headers: { "Cache-Control": "private, no-store" } });
 }

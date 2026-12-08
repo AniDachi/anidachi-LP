@@ -132,6 +132,31 @@ describe("real room action feedback", () => {
 		await render({ confirming: true, label: "Press again to end" });
 		expect(button("Press again to end").dataset.showAction).toBe("true");
 	});
+	it("shows the reserved code immediately and forgets it for a different room", async () => {
+		const loadRoomCode = vi.fn(async () => "345678");
+		const copy = vi.fn().mockResolvedValue(true);
+		await render({ initialRoomCode: "000121", preloadRoomCode: true, loadRoomCode, onCopyInvite: copy });
+		await click("Room code and invite link");
+		await click("Copy room code 000 121");
+		expect(copy).toHaveBeenCalledWith("000121");
+		expect(loadRoomCode).not.toHaveBeenCalled();
+		await render({ roomId: "room-b", initialRoomCode: undefined });
+		await click("Room code and invite link");
+		expect(button("Copy room code 345 678")).toBeDefined();
+		expect(loadRoomCode).toHaveBeenCalledTimes(1);
+	});
+	it("has the code on the first open and keeps it when the share menu reopens", async () => {
+		const loadRoomCode = vi.fn(async () => "000121");
+		await render({ preloadRoomCode: true, loadRoomCode });
+		expect(loadRoomCode).toHaveBeenCalledTimes(1);
+		for (let n = 0; n < 3; n++) {
+			await click("Room code and invite link");
+			expect(button("Copy room code 000 121")).toBeDefined();
+			expect(host.textContent).not.toContain("Loading…");
+			await click("Room code and invite link");
+		}
+		expect(loadRoomCode).toHaveBeenCalledTimes(1);
+	});
 	it("loads only on demand, copies raw digits or the original link and dismisses on Escape", async () => {
 		const loadRoomCode = vi.fn(async () => "012345");
 		const onCopyInvite = vi.fn(async () => true);

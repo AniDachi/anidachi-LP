@@ -1,6 +1,7 @@
 import { createHmac } from "node:crypto";
 import {
 	RoomCodeDestinationSchema,
+	RoomCodeSchema,
 	RoomCodeResponseSchema,
 } from "@anidachi/protocol";
 import { db } from "./db";
@@ -34,6 +35,27 @@ export function roomCodeNetwork(ip: string) {
 			.join(".");
 	}
 	return parts.slice(0, 4).join(":");
+}
+
+// Run alongside the remaining creation work. If reservation fails, admission
+// still succeeds and the extension can use the existing live member endpoint.
+export async function reserveHostRoomCode(
+	roomId: string,
+	userId: string,
+	participantSessionId: string,
+) {
+	try {
+		const { data, error } = await db()
+			.rpc("reserve_host_room_code_v1", {
+				p_room_id: roomId,
+				p_user_id: userId,
+				p_participant_session_id: participantSessionId,
+			})
+			.abortSignal(AbortSignal.timeout(1500));
+		return error ? undefined : RoomCodeSchema.safeParse(data).data;
+	} catch {
+		return undefined;
+	}
 }
 
 export async function issueRoomCode(request: Request, roomId: string) {

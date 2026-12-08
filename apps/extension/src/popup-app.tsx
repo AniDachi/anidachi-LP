@@ -964,7 +964,7 @@ export function PopupApp() {
         />
         </div>
       </PopupRetainedPanel>
-      {ROOMS_PILOT && activeTab === "rooms" && <div data-popup-tab="rooms"><PopupRooms key={extensionAuthSessionKey(tokens) ?? "signed-out"} owner={accountUser?.id ?? null} accessToken={tokens?.accessToken ?? null} onSignIn={() => void syncPopupData({interactive:true})} />
+      {ROOMS_PILOT && activeTab === "rooms" && <div data-popup-tab="rooms"><PopupRooms key={extensionAuthSessionKey(tokens) ?? "signed-out"} owner={accountUser?.id ?? null} onSignIn={() => void syncPopupData({interactive:true})} />
         {authSession.status === "ready" && <PopupRoomHistory key={extensionAuthSessionKey(authSession.tokens)} tokens={authSession.tokens} />}
       </div>}
       <PopupRetainedPanel key={`${accountUser?.id}:friends`} active={activeTab === "friends"} tab="friends">

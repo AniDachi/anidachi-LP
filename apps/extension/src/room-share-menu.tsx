@@ -6,10 +6,14 @@ type Choice = "code" | "link";
 
 export function RoomShareMenu({
 	disabled,
+	preload = false,
+	initialCode,
 	loadRoomCode,
 	onCopy,
 }: {
 	disabled: boolean;
+	preload?: boolean;
+	initialCode?: string;
 	loadRoomCode(): Promise<string>;
 	onCopy(code?: string): Promise<boolean>;
 }) {
@@ -21,26 +25,34 @@ export function RoomShareMenu({
 	const [pending, setPending] = useState(false);
 	const operation = useRef(0);
 	const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-	const [digits, setDigits] = useState<string | null | undefined>();
+	const [fetched, setDigits] = useState<string | null | undefined>();
+	const cached = RoomCodeSchema.safeParse(initialCode).data;
+	const digits = cached ?? fetched;
 	const formatted = digits && `${digits.slice(0, 3)} ${digits.slice(3)}`;
 
 	useEffect(() => {
 		if (disabled) setOpen(false);
 	}, [disabled]);
 
+	// The parent keys this menu by login, room and connection. Closing the
+	// menu only dismisses it; the code belongs to that whole room attachment.
+	const [requested, setRequested] = useState(false);
+	const [attempt, retry] = useState(0);
+	const shouldLoad = !cached && (preload || requested);
 	useEffect(() => {
-		if (!open) return;
+		if (!shouldLoad) return;
 		let current = true;
 		void loadRoomCode()
 			.then((value) => RoomCodeSchema.parse(value))
 			.then(
-				(value) => {
-					if (current) setDigits(value);
-				},
-				() => {
-					if (current) setDigits(null);
-				},
+				(value) => { if (current) setDigits(value); },
+				() => { if (current) setDigits(null); },
 			);
+		return () => { current = false; };
+	}, [shouldLoad, attempt, loadRoomCode]);
+
+	useEffect(() => {
+		if (!open) return;
 		// The player uses a closed shadow root. Only listeners inside it can
 		// distinguish the menu from the other controls on the same host.
 		const tree = root.current?.getRootNode();
@@ -57,7 +69,6 @@ export function RoomShareMenu({
 			shadow?.addEventListener(type, outside, true);
 		}
 		return () => {
-			current = false;
 			for (const type of events) {
 				document.removeEventListener(type, outside, true);
 				shadow?.removeEventListener(type, outside, true);
@@ -65,7 +76,7 @@ export function RoomShareMenu({
 			operation.current++;
 			clearTimeout(timer.current);
 		};
-	}, [open, loadRoomCode]);
+	}, [open]);
 
 	async function copy(choice: Choice) {
 		if (pending || (choice === "code" && !digits)) return;
@@ -110,7 +121,13 @@ export function RoomShareMenu({
 				onClick={() => {
 					setResult(null);
 					setPending(false);
-					setDigits(undefined);
+					if (!open) {
+						setRequested(true);
+						if (digits === null) {
+							setDigits(undefined);
+							retry(value => value + 1);
+						}
+					}
 					setOpen(!open);
 				}}
 			>

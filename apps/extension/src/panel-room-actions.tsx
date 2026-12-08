@@ -63,6 +63,8 @@ export interface PanelRoomActionsProps {
 	 * observations must retire it as soon as the consumer passes null. */
 	retainIdleTimeWhileConnecting?: boolean;
 	onPrimaryAction(event: MouseEvent<HTMLButtonElement>): void;
+	preloadRoomCode?: boolean;
+	initialRoomCode?: string;
 	loadRoomCode(): Promise<string>;
 	onCopyInvite(code?: string): Promise<boolean>;
 	onSync(): boolean;
@@ -384,7 +386,7 @@ export function PanelRoomActions(props: PanelRoomActionsProps) {
 					role="group"
 					aria-label="Room actions"
 				>
-					<RoomShareMenu key={scope} disabled={busy} loadRoomCode={props.loadRoomCode}
+					<RoomShareMenu key={scope} disabled={busy} initialCode={props.initialRoomCode} preload={props.preloadRoomCode} loadRoomCode={props.loadRoomCode}
 						onCopy={props.onCopyInvite} />
 					<button
 						type="button"
