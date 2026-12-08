@@ -1,4 +1,4 @@
-import { poolEnabled, poolQuery } from "./web-pool";
+import { type AccountReadBudget, readAccountRow } from "./account-read";
 import { createHash, randomBytes, randomUUID } from "crypto";
 import type { RecentPerson } from "@anidachi/protocol";
 import { db, getUserById, getUserIdentityById, type RoomRow, type UserRow } from "./db";
@@ -318,16 +318,16 @@ export async function ensureProfileForUser(
   userId: string,
   // Only a user already read by the server in this request, never request-body data.
   loadedUser?: Pick<UserRow, "id" | "display_name" | "avatar_url">,
+  budget?: AccountReadBudget,
 ): Promise<ProfileDisplayRow | null> {
   if (loadedUser && loadedUser.id !== userId) throw new Error("Loaded user ID mismatch");
-  const user = loadedUser ?? await getUserIdentityById(userId);
+  const user = loadedUser ?? await getUserIdentityById(userId, budget);
   if (!user) return null;
 
-  const { data: existing, error: readError } = poolEnabled() ? await poolQuery("profile", [user.id]) : await db()
-    .from("profiles")
-    .select(PROFILE_DISPLAY_COLUMNS)
-    .eq("user_id", user.id)
-    .maybeSingle();
+  const { data: existing, error: readError } = await readAccountRow("profile", user.id, (signal) => {
+    const query = db().from("profiles").select(PROFILE_DISPLAY_COLUMNS).eq("user_id", user.id);
+    return signal ? query.abortSignal(signal).maybeSingle().retry(false) : query.maybeSingle();
+  }, budget);
   if (readError) throw new Error(`Failed to load profile: ${readError.message}`);
 
   if (existing) {
@@ -364,7 +364,7 @@ export async function ensureProfileForUser(
     if (error.code !== UNIQUE_VIOLATION) {
       throw new Error(`Failed to ensure profile: ${error.message}`);
     }
-    const existingProfile = await ensureProfileForUser(userId, user);
+    const existingProfile = await ensureProfileForUser(userId, user, budget);
     if (existingProfile) return existingProfile;
   }
 
