@@ -58,6 +58,8 @@ function RoomActions({
 				<button
 					type="button"
 					className={`panel-icon-action${highlight === "friends" ? " example-highlight" : ""}`}
+					data-friends-toggle=""
+					aria-expanded={friendsOpen}
 					aria-label={friendsOpen ? "Close friends and groups" : "Invite friends and groups"}
 				>
 					<UserPlus size={14} />

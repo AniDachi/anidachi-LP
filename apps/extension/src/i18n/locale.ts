@@ -27,7 +27,12 @@ export function resolveLocale(
 // The offscreen document only has chrome.runtime, and tests may have no chrome.
 function readBrowserLanguage(): string {
 	try {
-		return globalThis.chrome?.i18n?.getUILanguage?.() ?? "en";
+		// The website also renders extension components. Its previews have no
+		// extension runtime and must match the server-rendered English markup.
+		const { chrome } = globalThis as {
+			chrome?: { runtime?: { id?: string }; i18n?: { getUILanguage?: () => string } };
+		};
+		return chrome?.runtime?.id ? chrome.i18n?.getUILanguage?.() ?? "en" : "en";
 	} catch {
 		// WXT also evaluates entry modules at build time with a stub Chrome API.
 		return "en";

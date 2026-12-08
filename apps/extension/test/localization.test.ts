@@ -24,9 +24,22 @@ describe("extension language", () => {
 		}
 	});
 
+	it("does not read a browser extension language in website previews", async () => {
+		const getUILanguage = vi.fn(() => "pt-BR");
+		vi.resetModules();
+		vi.stubGlobal("chrome", { i18n: { getUILanguage } });
+		try {
+			expect((await import("../src/i18n/locale")).currentLocale()).toBe("en");
+			expect(getUILanguage).not.toHaveBeenCalled();
+		} finally {
+			vi.unstubAllGlobals();
+			vi.resetModules();
+		}
+	});
+
 	it("loads even when the browser API is unavailable during extension preparation", async () => {
 		vi.resetModules();
-		vi.stubGlobal("chrome", { i18n: { getUILanguage() { throw new Error("Unavailable"); } } });
+		vi.stubGlobal("chrome", { runtime: { id: "test" }, i18n: { getUILanguage() { throw new Error("Unavailable"); } } });
 		try {
 			expect((await import("../src/i18n/locale")).currentLocale()).toBe("en");
 		} finally {
