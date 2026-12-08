@@ -646934,7 +646934,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/player-onboarding.tsx",
-      "source_location": "L616",
+      "source_location": "L617",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -675496,7 +675496,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/extension/src/player-onboarding.tsx",
-      "source_location": "L700",
+      "source_location": "L701",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -675508,7 +675508,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/extension/src/player-onboarding.tsx",
-      "source_location": "L709",
+      "source_location": "L710",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -675520,7 +675520,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/extension/src/player-onboarding.tsx",
-      "source_location": "L736",
+      "source_location": "L737",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -675532,7 +675532,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/extension/src/player-onboarding.tsx",
-      "source_location": "L751",
+      "source_location": "L752",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -675544,7 +675544,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/extension/src/player-onboarding.tsx",
-      "source_location": "L831",
+      "source_location": "L838",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -675556,7 +675556,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/extension/src/player-onboarding.tsx",
-      "source_location": "L845",
+      "source_location": "L852",
       "weight": 1.0,
       "_origin": "ast"
     },

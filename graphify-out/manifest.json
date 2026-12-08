@@ -10374,15 +10374,15 @@
     "semantic_hash": ""
   },
   "apps/extension/src/player-onboarding-styles.ts": {
-    "mtime": 1793355774.4017396,
-    "seen": 1793424347.67217,
-    "ast_hash": "1f8bef55b87d321219490cb2912c795e",
+    "mtime": 1796743173.22734,
+    "seen": 1796743232.6821,
+    "ast_hash": "62c822e6a8fccdff0df8cfa19a490df6",
     "semantic_hash": ""
   },
   "apps/extension/src/player-onboarding.tsx": {
-    "mtime": 1796717737.1515758,
-    "seen": 1796718760.9194849,
-    "ast_hash": "b24e43d7a28fb46bafcda6b8df701be5",
+    "mtime": 1796743173.2012167,
+    "seen": 1796743232.682104,
+    "ast_hash": "8fab07f8df1bfe1c253fb380c964475d",
     "semantic_hash": ""
   },
   "apps/extension/src/provider-logo.tsx": {
@@ -10428,9 +10428,9 @@
     "semantic_hash": ""
   },
   "apps/extension/test/player-onboarding.test.tsx": {
-    "mtime": 1796718053.945367,
-    "seen": 1796718760.9194949,
-    "ast_hash": "9e0b0a072bdafb13822ad001ef43bebf",
+    "mtime": 1796743079.5282273,
+    "seen": 1796743232.682105,
+    "ast_hash": "69546f1574a0b29b7238a181d24f9d0c",
     "semantic_hash": ""
   },
   "apps/extension/test/trial-installation.test.ts": {

@@ -6,7 +6,7 @@ AST uses no LLM. Codex semantic token usage is unavailable.
 # Graph Report - anidachi-LP-monorepo  (2026-12-08)
 
 ## Corpus Check
-- Large corpus: 2399 files · ~2,224,996 words. Semantic extraction will be expensive (many Claude tokens). Consider running on a subfolder.
+- Large corpus: 2399 files · ~2,225,109 words. Semantic extraction will be expensive (many Claude tokens). Consider running on a subfolder.
 
 ## Summary
 - 20046 nodes · 46093 edges · 1391 communities (760 shown, 631 thin omitted)
