@@ -1,3 +1,4 @@
+import { roomText } from "./i18n/room";
 import {
 	RoomLobbyProviderSchema,
 	type RoomLobbyProvider,
@@ -64,15 +65,15 @@ export function RoomsCard({
 	}, [open]);
 
 	return (
-		<section className="rooms-card" aria-label="Watch room">
+		<section className="rooms-card" aria-label={roomText().watchRoom}>
 			{active ? (
 				<div className="rooms-provider rooms-heading">
 					<ProviderLogo
 						provider={active}
-						label={platformLabels[active] ?? "Watch room"}
+						label={platformLabels[active] ?? roomText().watchRoom}
 					/>
-					<strong>{platformLabels[active] ?? "Watch room"}</strong>
-					<span className="rooms-status">Active room</span>
+					<strong>{platformLabels[active] ?? roomText().watchRoom}</strong>
+					<span className="rooms-status">{roomText().activeRoom}</span>
 				</div>
 			) : (
 				<div
@@ -97,8 +98,8 @@ export function RoomsCard({
 						ref={trigger}
 						aria-label={
 							selected
-								? "Choose a platform, " + platformLabels[selected]
-								: "Choose a platform"
+								? roomText().choosePlatformLabel(platformLabels[selected])
+								: roomText().choosePlatform
 						}
 						aria-expanded={open}
 						aria-controls="rooms-platforms"
@@ -112,13 +113,13 @@ export function RoomsCard({
 							/>
 						)}
 						<strong>
-							{selected ? platformLabels[selected] : "Choose a platform"}
+							{selected ? platformLabels[selected] : roomText().choosePlatform}
 						</strong>
 						<span aria-hidden="true" className="rooms-chevron" />
 					</button>
 					<div className="rooms-reveal" inert={!open}>
 						<div>
-							<div id="rooms-platforms" role="group" aria-label="Platforms">
+							<div id="rooms-platforms" role="group" aria-label={roomText().platforms}>
 								{RoomLobbyProviderSchema.options.map((provider) => (
 									<button
 										key={provider}
@@ -200,7 +201,7 @@ export function PopupRooms({
 				if (!current) return;
 				if (!result || result.error)
 					throw new Error(
-						result?.error || "Could not load room details. Try again.",
+						result?.error || roomText().detailsFailed,
 					);
 				setState(result);
 				select(result.here);
@@ -231,19 +232,19 @@ export function PopupRooms({
 				owner,
 			});
 			if (!result?.ok)
-				throw new Error(result?.error || "Could not open the room.");
+				throw new Error(result?.error || roomText().openError);
 			window.close();
 		} catch (e) {
-			setError(e instanceof Error ? e.message : "Try again.");
+			setError(e instanceof Error ? e.message : roomText().tryAgainHint);
 		} finally {
 			setBusy(false);
 		}
 	};
-	let label = "Create room";
-	if (!owner && !checking) label = "Sign in";
-	else if (!state && error) label = "Try again";
-	else if (busy) label = "Opening…";
-	else if (state?.room) label = "Return to room";
+	let label = roomText().create;
+	if (!owner && !checking) label = roomText().signIn;
+	else if (!state && error) label = roomText().retry;
+	else if (busy) label = roomText().opening;
+	else if (state?.room) label = roomText().returnRoom;
 	return (
 		<>
 			<RoomsCard

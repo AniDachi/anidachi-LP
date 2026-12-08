@@ -1,3 +1,5 @@
+import { currentLocale } from "./i18n/locale";
+import { quotaText } from "./i18n/quota";
 import { Clock3, Check, RefreshCw, ArrowUpRight } from "lucide-react";
 import { WEB_HTTP_BASE } from "./constants";
 import type { FreeQuotaNoticeState } from "./use-free-quota-notice";
@@ -16,10 +18,10 @@ function localRenewalLabel(renewal: FreeQuotaRenewal | null): string | null {
     return Date.UTC(Number(parts.year),Number(parts.month)-1,Number(parts.day)) / 86_400_000;
   };
   const difference = localDay(renewal.resetAt) - localDay(renewal.serverTime);
-  const day = difference === 0 ? 'today' : difference === 1 ? 'tomorrow'
-    : new Intl.DateTimeFormat('en', {month:'short',day:'numeric'}).format(renewal.resetAt);
-  const time = new Intl.DateTimeFormat('en', {hour:'numeric',minute:'2-digit',hour12:true}).format(renewal.resetAt);
-  return `${day} at ${time}`;
+  const day = difference === 0 ? quotaText().today : difference === 1 ? quotaText().tomorrow
+    : new Intl.DateTimeFormat(currentLocale(), {month:'short',day:'numeric'}).format(renewal.resetAt);
+  const time = new Intl.DateTimeFormat(currentLocale(), {hour:'numeric',minute:'2-digit'}).format(renewal.resetAt);
+  return quotaText().renewalAt(day, time);
 }
 
 export function FreeQuotaNotice({ state, onRetry, compact = false, dailyFree = false, renewal = null }: {
@@ -28,32 +30,32 @@ export function FreeQuotaNotice({ state, onRetry, compact = false, dailyFree = f
 }) {
   if (compact && dailyFree) {
     const label = localRenewalLabel(renewal);
-    return <section className="panel-limit-copy" data-daily-free="true" aria-label="Free watch-party limit">
-      <h2>Daily limit reached</h2>
-      {label ? <p>{renewal?.budgetSeconds ? `${renewal.budgetSeconds / 60} free minutes` : "Free minutes renew"} <strong className="panel-limit-renewal"><time dateTime={new Date(renewal!.resetAt).toISOString()}>{label}</time></strong></p>
-        : <p>{state.kind === 'unavailable' ? "Couldn't check renewal time." : 'Checking renewal time…'}</p>}
-      {!label && state.kind === 'unavailable' && <button type="button" className="free-quota-retry" onClick={onRetry}><RefreshCw size={13} aria-hidden="true" />Retry</button>}
+    return <section className="panel-limit-copy" data-daily-free="true" aria-label={quotaText().limit}>
+      <h2>{quotaText().dailyLimit}</h2>
+      {label ? <p>{renewal?.budgetSeconds ? quotaText().minutes(renewal.budgetSeconds / 60) : quotaText().renews} <strong className="panel-limit-renewal"><time dateTime={new Date(renewal!.resetAt).toISOString()}>{label}</time></strong></p>
+        : <p>{state.kind === 'unavailable' ? quotaText().renewalFailed : quotaText().checkingRenewal}</p>}
+      {!label && state.kind === 'unavailable' && <button type="button" className="free-quota-retry" onClick={onRetry}><RefreshCw size={13} aria-hidden="true" />{quotaText().retry}</button>}
     </section>;
   }
-  if (compact) return <section className="panel-limit-copy" aria-label="Free watch-party limit">
-    <strong>{state.kind === "unavailable" ? "Free time unavailable" : state.remainingSeconds === null ? "Checking your limit…" : "Today's free time is used up"}</strong>
-    {state.kind === "unavailable" && <p>Couldn't check your free time.</p>}
-    <p>{state.kind !== "unavailable" && state.remainingSeconds !== null ? `Renews in ${formatResetCountdown(state.remainingSeconds)}. ` : ""}You can still join a friend's room.</p>
-    {state.kind === "unavailable" && <button type="button" className="free-quota-retry" onClick={onRetry}><RefreshCw size={13} aria-hidden="true" />Retry</button>}
+  if (compact) return <section className="panel-limit-copy" aria-label={quotaText().limit}>
+    <strong>{state.kind === "unavailable" ? quotaText().unavailable : state.remainingSeconds === null ? quotaText().checking : quotaText().exhausted}</strong>
+    {state.kind === "unavailable" && <p>{quotaText().checkFailed}</p>}
+    <p>{state.kind !== "unavailable" && state.remainingSeconds !== null ? quotaText().renewsIn(formatResetCountdown(state.remainingSeconds)) : ""}{quotaText().joinFriend}</p>
+    {state.kind === "unavailable" && <button type="button" className="free-quota-retry" onClick={onRetry}><RefreshCw size={13} aria-hidden="true" />{quotaText().retry}</button>}
   </section>;
   const ready = state.kind === "ready";
-  return <section className="free-quota-notice" data-state={state.kind} aria-label="Free watch-party limit">
+  return <section className="free-quota-notice" data-state={state.kind} aria-label={quotaText().limit}>
     <div className="free-quota-heading" role="status">
       {ready ? <Check size={17} aria-hidden="true" /> : <Clock3 size={17} aria-hidden="true" />}
-      <strong>{ready ? "Free time renewed" : "Free time used up"}</strong>
+      <strong>{ready ? quotaText().renewed : quotaText().used}</strong>
     </div>
     {state.kind === "exhausted" && state.remainingSeconds !== null ?
-      <div className="free-quota-countdown"><span>Renews in</span><strong role="timer" aria-live="off">{formatResetCountdown(state.remainingSeconds)}</strong></div>
-      : <p>{ready ? "Your daily time is available. Create a new room to continue." : state.kind === "unavailable" ? "Connect to check when your time renews." : "Checking your limit…"}</p>}
+      <div className="free-quota-countdown"><span>{quotaText().renewsInLabel}</span><strong role="timer" aria-live="off">{formatResetCountdown(state.remainingSeconds)}</strong></div>
+      : <p>{ready ? quotaText().available : state.kind === "unavailable" ? quotaText().connect : quotaText().checking}</p>}
     {!ready && <div className="free-quota-footer">
-      <span>You can still join someone else's room.</span>
-      {state.kind === "unavailable" ? <button type="button" className="free-quota-retry" onClick={onRetry}><RefreshCw size={13} aria-hidden="true" />Retry</button> : null}
-      <a className="free-quota-plans" href={new URL("/pricing", WEB_HTTP_BASE).href} target="_blank" rel="noopener noreferrer">View plans<ArrowUpRight size={13} aria-hidden="true" /></a>
+      <span>{quotaText().joinOther}</span>
+      {state.kind === "unavailable" ? <button type="button" className="free-quota-retry" onClick={onRetry}><RefreshCw size={13} aria-hidden="true" />{quotaText().retry}</button> : null}
+      <a className="free-quota-plans" href={new URL("/pricing", WEB_HTTP_BASE).href} target="_blank" rel="noopener noreferrer">{quotaText().plans}<ArrowUpRight size={13} aria-hidden="true" /></a>
     </div>}
   </section>;
 }

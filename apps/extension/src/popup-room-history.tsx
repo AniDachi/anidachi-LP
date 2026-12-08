@@ -1,3 +1,5 @@
+import { currentLocale } from "./i18n/locale";
+import { historyText } from "./i18n/history";
 import {
 	CompletedRoomsPageSchema,
 	type CompletedRoom,
@@ -10,11 +12,11 @@ import { WEB_HTTP_BASE } from "./constants";
 import { platformLabels } from "./popup-rooms";
 import { ProviderLogo } from "./provider-logo";
 
-const clock = new Intl.DateTimeFormat("en-GB", {
+const clock = new Intl.DateTimeFormat(currentLocale() === "en" ? "en-GB" : currentLocale(), {
 	hour: "2-digit",
 	minute: "2-digit",
 });
-const dateLabel = new Intl.DateTimeFormat("en-US", {
+const dateLabel = new Intl.DateTimeFormat(currentLocale() === "en" ? "en-US" : currentLocale(), {
 	month: "short",
 	day: "numeric",
 	year: "numeric",
@@ -22,10 +24,10 @@ const dateLabel = new Intl.DateTimeFormat("en-US", {
 
 function dayLabel(date: Date) {
 	const today = new Date();
-	if (date.toDateString() === today.toDateString()) return "Today";
+	if (date.toDateString() === today.toDateString()) return historyText().today;
 	today.setDate(today.getDate() - 1);
 	return date.toDateString() === today.toDateString()
-		? "Yesterday"
+		? historyText().yesterday
 		: dateLabel.format(date);
 }
 
@@ -33,20 +35,13 @@ export function roomDuration(createdAt: string, endedAt: string) {
 	const minutes = Math.floor(
 		Math.max(0, Date.parse(endedAt) - Date.parse(createdAt)) / 60_000,
 	);
-	if (!minutes) return "<1 min";
-	if (minutes < 60) return minutes + " min";
-	const remainder = minutes % 60;
-	return (
-		Math.floor(minutes / 60) +
-		" h" +
-		(remainder ? " " + remainder + " min" : "")
-	);
+	return historyText().duration(minutes);
 }
 
 export function RoomHistoryEntry({ room }: { room: CompletedRoom }) {
 	const start = new Date(room.createdAt);
 	const end = new Date(room.endedAt);
-	const name = room.provider ? platformLabels[room.provider] : "Watch room";
+	const name = room.provider ? platformLabels[room.provider] : historyText().watchRoom;
 	return (
 		<details className="rooms-history-entry">
 			<summary>
@@ -63,7 +58,7 @@ export function RoomHistoryEntry({ room }: { room: CompletedRoom }) {
 			<div className="rooms-history-detail">
 				{room.companions.length > 0 && (
 					<div className="rooms-companions">
-						<span className="rooms-with">Watched with</span>
+						<span className="rooms-with">{historyText().watchedWith}</span>
 						{room.companions.map((person) => (
 							<span className="rooms-companion" key={person.id}>
 								<span className="rooms-avatar" aria-hidden="true">
@@ -87,11 +82,11 @@ export function RoomHistoryEntry({ room }: { room: CompletedRoom }) {
 				)}
 				<dl className="rooms-timeline">
 					<div>
-						<dt>Created</dt>
+						<dt>{historyText().created}</dt>
 						<dd><time dateTime={room.createdAt}>{clock.format(start)}</time></dd>
 					</div>
 					<div>
-						<dt>Ended{end.toDateString() !== start.toDateString() && ` · ${dayLabel(end)}`}</dt>
+						<dt>{historyText().ended}{end.toDateString() !== start.toDateString() && ` · ${dayLabel(end)}`}</dt>
 						<dd><time dateTime={room.endedAt}>{clock.format(end)}</time></dd>
 					</div>
 				</dl>
@@ -125,9 +120,9 @@ async function readPage(
 		if (fresh?.user.id === owner && !signal.aborted)
 			response = await request(fresh.accessToken);
 	}
-	if (!response.ok) throw new Error("Room history unavailable");
+	if (!response.ok) throw new Error(historyText().roomsUnavailable);
 	const page = CompletedRoomsPageSchema.parse(await response.json());
-	if (page.ownerUserId !== owner) throw new Error("Account changed");
+	if (page.ownerUserId !== owner) throw new Error(historyText().accountChanged);
 	return page;
 }
 
@@ -169,9 +164,9 @@ export function PopupRoomHistory({ tokens }: { tokens: ExtensionAuthTokens }) {
 
 	if (!rooms.length && !failed) return null;
 	return (
-		<section className="rooms-history" aria-label="Recent rooms">
+		<section className="rooms-history" aria-label={historyText().recent}>
 			<header>
-				<h2>Recent rooms</h2>
+				<h2>{historyText().recent}</h2>
 				{(next || rooms.length > 3) && (
 					<button
 						type="button"
@@ -181,7 +176,7 @@ export function PopupRoomHistory({ tokens }: { tokens: ExtensionAuthTokens }) {
 							setAll(!all);
 						}}
 					>
-						{all ? "Show less" : "View all"}
+						{all ? historyText().less : historyText().viewAll}
 					</button>
 				)}
 			</header>
@@ -190,9 +185,9 @@ export function PopupRoomHistory({ tokens }: { tokens: ExtensionAuthTokens }) {
 			))}
 			{failed && (
 				<p role="status">
-					Couldn’t load room history.{" "}
+					{historyText().roomsFailed}{" "}
 					<button type="button" onClick={() => setRetry((n) => n + 1)}>
-						Try again
+						{historyText().tryAgain}
 					</button>
 				</p>
 			)}
@@ -202,7 +197,7 @@ export function PopupRoomHistory({ tokens }: { tokens: ExtensionAuthTokens }) {
 					disabled={loading}
 					onClick={() => setCursor(next)}
 				>
-					{loading ? "Loading…" : "Load more"}
+					{loading ? historyText().loading : historyText().more}
 				</button>
 			)}
 		</section>

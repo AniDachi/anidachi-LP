@@ -1,0 +1,19 @@
+import { defineMessages } from "./locale";
+
+const en = {
+	sample: "Hey, watch buddy! 🍿",
+	add: (emoji: string) => `Add ${emoji}`,
+	continueSend: "Send and continue the tour",
+	clickSend: "Click Send!",
+	closeHint: "Close without sending",
+	reopen: "Open chat again",
+	chooseEmoji: "Choose emoji",
+	message: "Anidachi message",
+	placeholder: "Type a quick reaction",
+	send: "Send message",
+	close: "Close message",
+	closeMac: "Close without sending (⌥ Option + C)",
+	closeOther: "Close without sending (Alt + C)",
+};
+
+export const chatText = defineMessages(en, {});

@@ -1,3 +1,4 @@
+import { quotaText } from "./i18n/quota";
 import { useRef } from "react";
 import { ArrowUpRight, Clock3, X } from "lucide-react";
 import { WEB_HTTP_BASE } from "./constants";
@@ -32,7 +33,7 @@ export function Free20WarningNotice({ kind, remainingSeconds, open, onDismiss, r
     onDismiss("dismiss");
     if (heldFocus) restoreFocus();
   };
-  return <aside ref={notice} className="free20-warning-notice" aria-label={kind === "warning" ? "Hosting time warning" : "Room closed notification"}
+  return <aside ref={notice} className="free20-warning-notice" aria-label={kind === "warning" ? quotaText().warning : quotaText().closedNotice}
     data-kind={kind} data-open={open} data-urgent={closingSoon}
     inert={!open} aria-hidden={!open || undefined}
     {...overlayHotkeyBoundaryProps} {...overlayInteractionBoundaryProps}
@@ -41,12 +42,12 @@ export function Free20WarningNotice({ kind, remainingSeconds, open, onDismiss, r
       overlayInteractionBoundaryProps.onKeyDown(event);
     }}>
     <span className="free20-notice-announcement" role="status" aria-live="polite" aria-atomic="true">
-      {open ? kind === "closed" ? "Room closed. Daily limit reached." : closingSoon ? "Final minute. The room will close when free hosting time runs out." : "Free hosting time is running low" : ""}
+      {open ? kind === "closed" ? quotaText().closedLimit : closingSoon ? quotaText().finalMinute : quotaText().runningLow : ""}
     </span>
     <div className="free20-notice-layout">
       <div className="free20-notice-sleeve">
         <button className="free20-notice-dismiss" type="button"
-          aria-label={kind === "warning" ? "Dismiss hosting time warning" : "Dismiss room closed notification"} onClick={dismiss}>
+          aria-label={kind === "warning" ? quotaText().dismissWarning : quotaText().dismissClosed} onClick={dismiss}>
           <X size={14} strokeWidth={1.7} aria-hidden="true" />
         </button>
       </div>
@@ -55,19 +56,19 @@ export function Free20WarningNotice({ kind, remainingSeconds, open, onDismiss, r
           <div className="free20-notice-copy">
             {kind === "warning" ? <>
               <span className="free20-notice-timer" role="timer" aria-live="off"
-                aria-label={seconds === null ? "Remaining time unavailable" : `${Math.floor(seconds / 60)} minutes ${seconds % 60} seconds left today`}>
+                aria-label={seconds === null ? quotaText().timeUnavailable : quotaText().remaining(Math.floor(seconds / 60), seconds % 60)}>
                 <Clock3 className="free20-notice-clock" size={16} strokeWidth={1.5} aria-hidden="true" />
                 <span className="free20-notice-digits" aria-hidden="true"><span>{minutesText}</span><span className="free20-notice-colon">:</span><span>{secondsText}</span></span>
               </span>
-              <span className="free20-notice-context" aria-hidden="true">{closingSoon ? "until close" : "left today"}</span>
+              <span className="free20-notice-context" aria-hidden="true">{closingSoon ? quotaText().untilClose : quotaText().leftToday}</span>
             </> : <>
               <Clock3 className="free20-notice-clock" size={18} strokeWidth={1.65} aria-hidden="true" />
-              <span className="free20-notice-context" aria-hidden="true"><strong>Room closed</strong><span>Daily limit reached</span></span>
+              <span className="free20-notice-context" aria-hidden="true"><strong>{quotaText().closed}</strong><span>{quotaText().dailyLimit}</span></span>
             </>}
           </div>
           <a className="free20-notice-plans" href={new URL("/pricing", WEB_HTTP_BASE).href} target="_blank" rel="noopener noreferrer"
-            aria-label="View plans" title={kind === "warning" ? "View plans to keep your room going" : "View plans for more room time"} onClick={() => onDismiss("plans")}>
-            <span>View plans</span><ArrowUpRight size={11} strokeWidth={1.5} aria-hidden="true" />
+            aria-label={quotaText().plans} title={kind === "warning" ? quotaText().keepGoing : quotaText().moreTime} onClick={() => onDismiss("plans")}>
+            <span>{quotaText().plans}</span><ArrowUpRight size={11} strokeWidth={1.5} aria-hidden="true" />
           </a>
         </div>
       </div>

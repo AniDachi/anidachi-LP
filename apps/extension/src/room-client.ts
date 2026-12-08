@@ -1,3 +1,4 @@
+import { roomText } from "./i18n/room";
 import type { Free20Request } from "./free20-abuse-client";
 import type { RoomHostingTimeScope } from "./room-hosting-time";
 import {
@@ -612,7 +613,7 @@ export async function createWebsiteRoomFromApi(
 
   if (!response.ok) {
     logDebug("room.http", "create website room failed", { status: response.status });
-    throw await websiteRoomHttpError(response, "Failed to create website room");
+    throw await websiteRoomHttpError(response, roomText().websiteCreateFailed);
   }
 
   const payload = (await response.json()) as {
@@ -706,7 +707,7 @@ export async function connectWebsiteRoomFromApi(
 
     if (!response.ok) {
       logDebug("room.http", "connect website room failed", { roomId, status: response.status });
-      throw await websiteRoomHttpError(response, "Failed to connect website room");
+      throw await websiteRoomHttpError(response, roomText().websiteConnectFailed);
     }
 
     const payload = (await response.json()) as {
@@ -743,7 +744,7 @@ export async function endWebsiteRoomFromApi(
 
   if (!response.ok) {
     logDebug("room.http", "end website room failed", { roomId, status: response.status });
-    throw await websiteRoomHttpError(response, "Failed to end room");
+    throw await websiteRoomHttpError(response, roomText().endFailed);
   }
 
   const payload = (await response.json()) as { endedAt?: unknown };
@@ -909,7 +910,7 @@ export async function handleRoomHttpMessage(
       );
       if (!roomSession) {
         throw new RoomApiError(
-          "This room action was replaced by a newer tab action.",
+          roomText().replaced,
           "STALE_ROOM_SESSION",
           undefined,
           409,
@@ -972,7 +973,7 @@ export async function handleRoomHttpMessage(
         admissionFinished = true;
       }
       throw new RoomApiError(
-        "This room action was replaced by a newer tab action.",
+        roomText().replaced,
         "STALE_ROOM_SESSION",
         undefined,
         409,
@@ -1008,7 +1009,7 @@ export async function handleRoomHttpMessage(
       );
       admissionFinished = true;
       throw new RoomApiError(
-        "This room action was replaced by a newer tab action.",
+        roomText().replaced,
         "STALE_ROOM_SESSION",
         undefined,
         409,
@@ -1050,7 +1051,7 @@ export async function handleRoomHttpMessage(
         );
         admissionFinished = true;
         throw new RoomApiError(
-          "This room action was replaced by a newer tab action.",
+          roomText().replaced,
           "STALE_ROOM_SESSION",
           undefined,
           409,
@@ -1129,7 +1130,7 @@ export async function handleRoomHttpMessage(
     }
     return {
       ok: false,
-      error: responseError instanceof Error ? responseError.message : "Room request failed",
+      error: responseError instanceof Error ? responseError.message : roomText().requestFailed,
     };
   }
 }

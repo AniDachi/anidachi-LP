@@ -1,3 +1,4 @@
+import { chatText } from "./i18n/chat";
 import { SendHorizontal, SmilePlus, X } from "lucide-react";
 import { useLayoutEffect, useRef, useState } from "react";
 import { ANIDACHI_EMOJI_CATALOG } from "./emoji-catalog";
@@ -20,7 +21,7 @@ export function PracticeChat({
 	onContinue: () => void;
 }) {
 	const [open, setOpen] = useState(true);
-	const [text, setText] = useState("Hey, watch buddy! 🍿");
+	const [text, setText] = useState(chatText().sample);
 	const [emojiOpen, setEmojiOpen] = useState(false);
 	const input = useRef<HTMLInputElement>(null);
 	const trigger = useRef<HTMLButtonElement>(null);
@@ -61,7 +62,7 @@ export function PracticeChat({
 						<button
 							type="button"
 							className="message-composer-emoji-button"
-							aria-label="Choose emoji"
+							aria-label={chatText().chooseEmoji}
 							aria-expanded={emojiOpen}
 							onClick={() => setEmojiOpen((value) => !value)}
 						>
@@ -73,7 +74,7 @@ export function PracticeChat({
 									<button
 										key={emoji}
 										type="button"
-										aria-label={`Add ${emoji}`}
+										aria-label={chatText().add(emoji)}
 										onClick={() => {
 											setText((value) => `${value}${emoji}`.slice(0, 140));
 											setEmojiOpen(false);
@@ -88,31 +89,32 @@ export function PracticeChat({
 					</div>
 					<input
 						ref={input}
-						aria-label="Anidachi message"
+						aria-label={chatText().message}
 						aria-describedby="tour-chat-help"
 						maxLength={140}
 						type="text"
-						placeholder="Type a quick reaction"
+						placeholder={chatText().placeholder}
 						value={text}
 						onChange={(event) => setText(event.currentTarget.value)}
 					/>
 					<button
 						type="submit"
-						aria-label="Send message"
-						title="Send and continue the tour"
+						aria-label={chatText().send}
+						title={chatText().continueSend}
 						className="message-composer-send"
 					>
 						<SendHorizontal size={15} />
 						<TourSketchCue
 							className="tour-chat-send-cue"
 							direction="down"
-							label="Click Send!"
+							label={chatText().clickSend}
 						/>
 					</button>
 					<button
 						type="button"
-						aria-label="Close message"
-						title="Close without sending"
+						data-close-practice-message=""
+						aria-label={chatText().close}
+						title={chatText().closeHint}
 						className="message-composer-close"
 						onClick={close}
 					>
@@ -128,9 +130,9 @@ export function PracticeChat({
 					onClick={() => {
 						setOpen(true);
 					}}
-					aria-label="Open chat again"
+					aria-label={chatText().reopen}
 				>
-					<span>Open chat again</span>
+					<span>{chatText().reopen}</span>
 				</button>
 			)}
 		</>

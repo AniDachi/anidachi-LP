@@ -1,3 +1,4 @@
+import { currentLocale } from "../src/i18n/locale";
 import { ROOMS_PILOT, ROOM_LAUNCH_MESSAGE, captureHboLobbyInvite, popupRoomProvider, popupCreateProvider, hasCatalogNavigation, lobbyRoomFromUrl, netflixProfileGate, netflixProfileReturn, setPopupCreate } from "../src/popup-room-launch";
 import { hasPrimeBrowserHost, HBO_MAX_BROWSER_HOSTS, isHboMaxOrigin } from "@anidachi/protocol";
 import { HboMaxVideoAdapter } from "../src/source-adapters/hbomax/adapter";
@@ -812,6 +813,7 @@ export function mountOverlay(
 
   const shadow = host.attachShadow({ mode: "closed" });
   const appRoot = document.createElement("div");
+  appRoot.lang = currentLocale();
   shadow.append(appRoot);
   function placeHost(target: HTMLElement) {
     if (supportsCatalogRoom(adapter.provider) && target.moveBefore && target.isConnected && host.isConnected) {

@@ -1,3 +1,4 @@
+import { friendsText } from "./i18n/friends";
 import type { RoomInvite } from "@anidachi/protocol";
 
 type RoomInviteRecipientStatus = RoomInvite["recipients"][number]["status"];
@@ -16,10 +17,10 @@ interface RecipientStatusEntry {
 }
 
 const STATUS_LABELS: Readonly<Record<RoomInviteRecipientStatus, string>> = {
-	accepted: "Accepted",
-	declined: "Declined",
-	expired: "Expired",
-	pending: "Pending",
+	accepted: friendsText().accepted,
+	declined: friendsText().declined,
+	expired: friendsText().expired,
+	pending: friendsText().pending,
 };
 
 const GROUP_STATUS_ORDER: readonly RoomInviteRecipientStatus[] = [
@@ -126,7 +127,7 @@ export function roomInviteTargetStatusLabel(
 	return GROUP_STATUS_ORDER.flatMap((recipientStatus) => {
 		const count = counts.get(recipientStatus);
 		return count
-			? [`${count} ${STATUS_LABELS[recipientStatus].toLowerCase()}`]
+			? [friendsText().inviteCount(count, recipientStatus)]
 			: [];
 	}).join(" · ");
 }

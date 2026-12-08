@@ -1,3 +1,5 @@
+import { richText } from "./i18n/rich";
+import { mediaText } from "./i18n/media";
 import { useEffect, useId, useRef, useState } from "react";
 import type { MicrophoneStatus, VoiceMode } from "./media-types";
 
@@ -85,28 +87,22 @@ export function PanelMediaControls({
 	const openMic = voiceMode === "open-mic" && !microphoneDisabled;
 	const cameraOn = cameraEnabled && !cameraDisabled;
 	const micLabel = microphoneDisabled
-		? "Microphone unavailable"
+		? mediaText().micUnavailable
 		: openMic
-			? "Microphone: always on. Switch to hold V"
-			: "Microphone: hold V to talk. Switch to always on";
+			? mediaText().switchToHold
+			: mediaText().switchToOpen;
 	const cameraLabel = cameraDisabled
-		? "Camera unavailable"
+		? mediaText().cameraUnavailable
 		: cameraOn
-			? "Turn camera off"
-			: "Turn camera on";
+			? mediaText().turnOff
+			: mediaText().turnOn;
 	// Confirm the selected mode without cycling through capture startup states.
 	// Real failures still override the mode hint; device status remains separate.
-	const micHint =
-		microphoneStatus === "error"
-			? "Microphone unavailable"
-			: openMic
-				? "Microphone always on"
-				: "Hold V to talk";
 	return (
 		<div
 			className="panel-media-dock"
 			role="group"
-			aria-label="Camera and microphone"
+			aria-label={mediaText().controls}
 		>
 			<div
 				className="panel-media-mic-hint"
@@ -156,13 +152,9 @@ export function PanelMediaControls({
 						</span>
 						<span className="panel-media-tooltip-copy">
 							<strong>
-								{micHint === "Hold V to talk" ? (
-									<>
-										Hold <kbd>V</kbd> to talk
-									</>
-								) : (
-									micHint
-								)}
+								{microphoneStatus === "error"
+									? mediaText().micUnavailable
+									: openMic ? mediaText().alwaysOn : richText().pushToTalk}
 							</strong>
 						</span>
 					</div>

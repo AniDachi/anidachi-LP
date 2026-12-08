@@ -1,3 +1,4 @@
+import { quotaText } from "./i18n/quota";
 import { HOST_SUBSCRIPTION_REQUIRED, ROOM_QUOTA_OWNER_HEADER, RoomQuotaStatusSchema, type RoomQuotaStatus } from "@anidachi/protocol";
 import { WEB_HTTP_BASE } from "./constants";
 import { getStoredAuthTokens, isSameExtensionAuthSession } from "./auth-tokens";
@@ -7,7 +8,7 @@ const TYPE = "ANIDACHI_ROOM_QUOTA_STATUS";
 type Message = { type: typeof TYPE; ownerUserId: string; accessToken: string };
 export class HostingQuotaRetiredError extends Error {
   readonly code = HOST_SUBSCRIPTION_REQUIRED;
-  constructor() { super("Free hosting quota is no longer available"); }
+  constructor() { super(quotaText().quotaUnavailable); }
 }
 
 export function isRoomQuotaStatusMessage(value: unknown): value is Message {
@@ -64,7 +65,7 @@ export async function requestRoomQuotaStatus(ownerUserId: string, accessToken: s
   if (response?.ok === false && response.code === HOST_SUBSCRIPTION_REQUIRED && response.ownerUserId === ownerUserId) {
     throw new HostingQuotaRetiredError();
   }
-  if (!response?.ok) throw new Error("Quota status unavailable");
+  if (!response?.ok) throw new Error(quotaText().statusUnavailable);
   const status = RoomQuotaStatusSchema.parse(response.status);
   if (status.ownerUserId !== ownerUserId) throw new Error("Quota owner changed");
   return status;

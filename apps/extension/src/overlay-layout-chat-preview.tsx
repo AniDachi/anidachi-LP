@@ -1,14 +1,15 @@
+import { settingsText } from "./i18n/settings";
 import type { CSSProperties } from "react";
 
 const CHAT_PREVIEW_MESSAGES = [
-  { color: "#c4a7ff", name: "Mika", text: "That scene was perfect." },
-  { color: "#8bd5ca", name: "Ren", text: "Wait for the next part..." },
-  { color: "#f5bde6", name: "You", text: "No way." },
-  { color: "#91d7e3", name: "Ari", text: "The timing was perfect." },
-  { color: "#f0c6c6", name: "Niko", text: "I knew it." },
-  { color: "#c4a7ff", name: "Mika", text: "One more episode?" },
-  { color: "#8bd5ca", name: "Ren", text: "Watch this scene." },
-  { color: "#f5bde6", name: "You", text: "That was close." },
+  { color: "#c4a7ff", name: "Mika", text: settingsText().scene },
+  { color: "#8bd5ca", name: "Ren", text: settingsText().nextPart },
+  { color: "#f5bde6", name: settingsText().you, text: settingsText().surprise },
+  { color: "#91d7e3", name: "Ari", text: settingsText().timing },
+  { color: "#f0c6c6", name: "Niko", text: settingsText().knewIt },
+  { color: "#c4a7ff", name: "Mika", text: settingsText().anotherEpisode },
+  { color: "#8bd5ca", name: "Ren", text: settingsText().watchScene },
+  { color: "#f5bde6", name: settingsText().you, text: settingsText().closeCall },
 ] as const;
 
 export function OverlayLayoutChatPreview({ messageCount }: { messageCount: number }) {

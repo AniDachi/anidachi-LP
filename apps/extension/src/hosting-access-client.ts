@@ -1,3 +1,4 @@
+import { errorsText } from "./i18n/errors";
 import {
 	AccountEntitlementsMetadataSchema,
 	HostingAccessSchema,
@@ -169,7 +170,7 @@ export async function requestHostingAccess(
 		ownerUserId,
 		...(fresh ? { fresh: true } : {}),
 	});
-	if (!response?.ok) throw new Error("Hosting access unavailable");
+	if (!response?.ok) throw new Error(errorsText().access);
 	const access = HostingAccountAccessSchema.parse(response.access);
 	if (access.ownerUserId !== ownerUserId)
 		throw new Error("Hosting access owner changed");

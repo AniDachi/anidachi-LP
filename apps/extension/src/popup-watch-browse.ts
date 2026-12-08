@@ -1,3 +1,4 @@
+import { historyText } from "./i18n/history";
 import {
 	createContext,
 	useCallback,
@@ -340,8 +341,8 @@ export function usePopupWatchBrowse<T>({
 								: "invalid-response",
 						error:
 							!response.ok && response.status === "storage-full"
-								? "Browser storage is full."
-								: "Could not refresh watch history. Please retry.",
+								? historyText().storageFull
+								: historyText().refreshFailed,
 					}));
 					return;
 				}

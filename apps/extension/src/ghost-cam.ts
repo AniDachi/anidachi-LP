@@ -1,3 +1,4 @@
+import { errorsText } from "./i18n/errors";
 import type { Participant, VoiceMode, RoomMediaSnapshot } from "@anidachi/protocol";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { logDebug } from "./debug-log";
@@ -311,7 +312,7 @@ function useP2PGhostCam(options: GhostCamOptions): GhostCamSession {
         setMicrophoneStatus(
           microphonePublishingRef.current ? "error" : "off",
         );
-        setVoiceMessage("Media relay is temporarily unavailable.");
+        setVoiceMessage(errorsText().relay);
         return;
       }
 

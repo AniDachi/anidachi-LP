@@ -1,3 +1,5 @@
+import { friendsText } from "./i18n/friends";
+import { roomText } from "./i18n/room";
 import {
 	Check,
 	CircleHelp,
@@ -42,7 +44,7 @@ export interface PanelRoomActionsProps {
 	/** Admission exists but membership is still unconfirmed after its wait window. */
 	connectionStalled?: boolean;
 	closing?: boolean;
-	closingLabel?: "Closing room" | "Leaving room";
+	closingLabel?: string;
 	idleTimePending?: boolean;
 	reserveFreeTimerSlot?: boolean;
 	idleTimeUnavailable?: boolean;
@@ -130,12 +132,12 @@ export function PanelRoomActions(props: PanelRoomActionsProps) {
 	const visibleActive = Boolean(props.closing) || (active && !waitingForRoom && !pendingMembership);
 	// HTTP admission can finish before the first room snapshot. Keep Creating
 	// throughout that gap, until the room is ready or the existing escape applies.
-	const label = props.closing ? props.closingLabel ?? "Closing room"
-		: connectionStalled ? "Cancel connection"
-		: props.checkingPrime ? "Checking Prime Video"
-		: joining ? "Joining room"
-		: props.onRetryJoin ? "Retry joining"
-		: !visibleActive ? (props.creating || waitingForRoom ? "Creating room" : "Create room")
+	const label = props.closing ? props.closingLabel ?? roomText().closing
+		: connectionStalled ? roomText().cancelConnection
+		: props.checkingPrime ? roomText().checkingPrime
+		: joining ? roomText().joining
+		: props.onRetryJoin ? roomText().retryJoin
+		: !visibleActive ? (props.creating || waitingForRoom ? roomText().creating : roomText().create)
 		: props.label;
 	const actionBusy = busy || waitingForRoom || joining || Boolean(props.closing);
 	// Keep the account timer beside the create action until membership arrives.
@@ -280,7 +282,7 @@ export function PanelRoomActions(props: PanelRoomActionsProps) {
 		if (!sent) {
 			publish({
 				error: true,
-				message: "Sync unavailable. Try again.",
+				message: roomText().syncUnavailable,
 			});
 			return;
 		}
@@ -292,7 +294,7 @@ export function PanelRoomActions(props: PanelRoomActionsProps) {
 		timers.current.push(
 			setTimeout(() => {
 				if (current())
-					publish({ error: false, message: "Synced" });
+					publish({ error: false, message: roomText().synced });
 			}, delay),
 		);
 	};
@@ -309,10 +311,10 @@ export function PanelRoomActions(props: PanelRoomActionsProps) {
 			data-joining={pendingMembership && !pendingHostTimer}
 		>
 			{!timerInButton && !timed && timedLayout && (props.idleTimePending || props.idleTimeUnavailable) && !props.creating && !waitingForRoom && (
-				<div className="panel-idle-time panel-time-loading" aria-label="Remaining time unavailable">
+				<div className="panel-idle-time panel-time-loading" aria-label={roomText().remainingUnavailable}>
 					<Timer size={20} strokeWidth={1.8} aria-hidden="true" />
 					{props.idleTimeUnavailable ? <button type="button" className="panel-time-retry"
-						onClick={props.onRetryHosting} aria-label="Retry loading remaining time" title="Time unavailable. Try again">
+						onClick={props.onRetryHosting} aria-label={roomText().retryTime} title={roomText().timeUnavailable}>
 						<span aria-hidden="true">—:—</span><RefreshCw size={14} aria-hidden="true" />
 					</button> : <span className="panel-time-placeholder" aria-hidden="true" />}
 				</div>
@@ -352,7 +354,7 @@ export function PanelRoomActions(props: PanelRoomActionsProps) {
 							buttonRef.current,
 						);
 						// The action being handed off at membership confirmation.
-						start.current.label = "Creating room";
+						start.current.label = roomText().creating;
 						startRoomId.current = null;
 						setStartTime(remainingSeconds);
 					}
@@ -365,40 +367,42 @@ export function PanelRoomActions(props: PanelRoomActionsProps) {
 					</span>
 				)}
 				<span className="panel-action-label" aria-live="polite">
-					{quietCancel ? "Creating room" : label}
+					{quietCancel ? roomText().creating : label}
 				</span>
 			</button>
 			{timed && (
 				<div key="time" className={timerInButton ? "panel-action-timer" : "panel-idle-time"}
-					title="Free time remaining today" role="timer" aria-live="off"
-					aria-label={`${displaySeconds} seconds of free time remaining today`}>
+					title={roomText().remainingToday} role="timer" aria-live="off"
+					aria-label={roomText().remainingSeconds(displaySeconds)}>
 					<PanelTimeCounter seconds={displaySeconds!} />
 				</div>
 			)}
 			{active && timed && (
 				<span id={descriptionId} className="sr-only" aria-live="off">
-					{displaySeconds} seconds of free time remaining today
+					{roomText().remainingSeconds(displaySeconds)}
 				</span>
 			)}
 			{visibleActive && !props.closing && (
 				<div
 					className="panel-action-icons"
 					role="group"
-					aria-label="Room actions"
+					aria-label={roomText().actions}
 				>
 					<RoomShareMenu key={scope} disabled={busy} initialCode={props.initialRoomCode} preload={props.preloadRoomCode} loadRoomCode={props.loadRoomCode}
 						onCopy={props.onCopyInvite} />
 					<button
 						type="button"
+						data-friends-toggle=""
+						aria-expanded={props.inviteOpen}
 						aria-label={
 							props.inviteOpen
-								? "Close friends and groups"
-								: "Invite friends and groups"
+								? friendsText().closePanel
+								: friendsText().invitePanel
 						}
 						title={
 							props.inviteOpen
-								? "Close friends and groups"
-								: "Invite friends and groups"
+								? friendsText().closePanel
+								: friendsText().invitePanel
 						}
 						className="panel-icon-action reveal-action"
 						disabled={props.inviteDisabled || busy}
@@ -409,8 +413,8 @@ export function PanelRoomActions(props: PanelRoomActionsProps) {
 					</button>
 					<button
 						type="button"
-						aria-label="Sync now"
-						title={props.isHost ? "Sync now" : "Only the host can sync"}
+						aria-label={roomText().sync}
+						title={props.isHost ? roomText().sync : roomText().hostSyncOnly}
 						className={`panel-icon-action reveal-action panel-sync-action${synced ? " success" : ""}`}
 						aria-busy={syncing}
 						data-syncing={syncing}

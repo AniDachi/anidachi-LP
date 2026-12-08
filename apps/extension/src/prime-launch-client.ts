@@ -1,3 +1,4 @@
+import { primeText } from "./i18n/prime";
 import { catalogContentId, renderedHboMaxWatchUrl, catalogPlayerProvider, catalogRoomProvider, supportsCatalogRoom } from "./catalog-room-routes";
 import {
 	canonicalizeRoomSourceUrl,
@@ -55,7 +56,7 @@ export async function startPrimeResume(
 		newTab: true,
 	});
 	if (!["ready", "choice-required"].includes(result?.status))
-		throw new Error("Launch expired");
+		throw new Error(primeText().launchExpired);
 }
 export async function followPrimeRoom(source: WatchSourceDescriptor, roomId: string, visit: string | undefined,
 	signal: AbortSignal): Promise<boolean> {
@@ -230,7 +231,7 @@ export async function recoverPrimeLaunch(
 			async verifyRoom() {
 				const next = await recover();
 				if (next?.status === "blocked" || next?.status === "empty") return false;
-				if (next?.status !== "ready") throw new Error("Could not verify the invitation. Try again.");
+				if (next?.status !== "ready") throw new Error(primeText().verifyFailed);
 				return next.pending?.intentId === pending.intentId;
 			},
 			blocksFragment(href: string) {

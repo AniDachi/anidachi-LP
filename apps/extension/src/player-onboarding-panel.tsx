@@ -1,3 +1,7 @@
+import { friendsText } from "./i18n/friends";
+import { roomText } from "./i18n/room";
+import { settingsText } from "./i18n/settings";
+import { tourText } from "./i18n/tour";
 import type { Participant, RoomMediaV3Snapshot } from "@anidachi/protocol";
 import {
 	Check,
@@ -45,7 +49,7 @@ const noop = () => {};
 const practiceHost: Participant = {
 	id: "practice-you",
 	participantSessionId: "practice-session",
-	displayName: "You",
+	displayName: tourText().you,
 	role: "host",
 	mediaSeat: "none",
 	cameraEnabled: false,
@@ -155,15 +159,15 @@ export function PracticePanel({
 		<section
 			ref={panel}
 			className="mini-panel tour-practice-panel"
-			aria-label="AniDachi practice controls"
+			aria-label={tourText().practiceControls}
 			{...overlayInteractionBoundaryProps}
 		>
 			<div className="panel-header">
 				<div className="panel-account">
 					<span className="mini-avatar panel-account-avatar">Y</span>
 					<div className="panel-account-copy">
-						<PanelAccountTitle displayName="You" plan={null} />
-						<div className="panel-account-helper">Practice mode</div>
+						<PanelAccountTitle displayName={roomText().you} plan={null} />
+						<div className="panel-account-helper">{tourText().practice}</div>
 					</div>
 				</div>
 				{created && (
@@ -196,23 +200,23 @@ export function PracticePanel({
 					onClick={created ? undefined : onCreate}
 					aria-disabled={created || undefined}
 				>
-					<span>{created ? "End room" : "Create room"}</span>
+					<span>{created ? roomText().end : roomText().create}</span>
 				</button>
 				{created && (
 					<div
 						className="panel-action-icons"
 						role="group"
-						aria-label="Room actions"
+						aria-label={roomText().actions}
 					>
 						<div
 							className="tour-invite-actions"
 							data-tour-target="invite"
 							role="group"
-							aria-label="Invite your friends"
+							aria-label={tourText().inviteFriends}
 						>
 							<button
-								aria-label={copied ? "Invite copied" : "Copy invite"}
-								title="Copy invite"
+								aria-label={copied ? tourText().copied : tourText().copy}
+								title={tourText().copy}
 								className={`panel-icon-action room-share-trigger${copied ? " success" : ""}`}
 								type="button"
 								aria-disabled={settingsActive || cameraActive || undefined}
@@ -226,8 +230,8 @@ export function PracticePanel({
 								type="button"
 								aria-disabled={settingsActive || cameraActive || undefined}
 								tabIndex={settingsActive || cameraActive ? -1 : undefined}
-								aria-label="Invite friends and groups"
-								title="Invite friends and groups"
+								aria-label={friendsText().invitePanel}
+								title={friendsText().invitePanel}
 								onClick={onInviteFriends}
 							>
 								<UserPlus size={14} />
@@ -237,7 +241,7 @@ export function PracticePanel({
 							className="panel-icon-action"
 							type="button"
 							tabIndex={-1}
-							aria-label="Sync now"
+							aria-label={roomText().sync}
 							aria-disabled
 						>
 							<RefreshCw size={14} />
@@ -314,12 +318,12 @@ function PracticeSettings() {
 					size={15}
 					strokeWidth={1.8}
 				/>
-				<span className="settings-section-title-label">Settings</span>
+				<span className="settings-section-title-label">{settingsText().settings}</span>
 			</div>
 			<div className="settings-shell" ref={shell}>
 				<div className="settings-category-rail">
 					<div
-						aria-label="Settings sections"
+						aria-label={settingsText().sections}
 						data-tour-target="settings"
 						className="settings-category-scroll settings-category-scroll-static"
 						role="tablist"
@@ -352,12 +356,12 @@ function PracticeSettings() {
 							<div className="settings-toggle-row">
 								<div className="settings-toggle-heading">
 									<span className="settings-toggle-switch-label">
-										Quick reactions
+										{settingsText().reactions}
 									</span>
 									<span className="settings-help">
 										<button
 											aria-describedby={helpId}
-											aria-label="About quick reactions"
+											aria-label={settingsText().aboutReactions}
 											className="settings-help-trigger"
 											type="button"
 										>
@@ -368,14 +372,13 @@ function PracticeSettings() {
 											id={helpId}
 											role="tooltip"
 										>
-											Assign emojis to keys 1–0. Press a number during a room to
-											send a quick reaction.
+											{settingsText().shortcutHelp}
 										</span>
 									</span>
 								</div>
 								<button
 									aria-checked={reactionsEnabled}
-									aria-label="Quick reactions"
+									aria-label={settingsText().reactions}
 									className="settings-toggle-switch"
 									data-state={reactionsEnabled ? "on" : "off"}
 									role="switch"

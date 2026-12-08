@@ -1,3 +1,4 @@
+import { roomText } from "./i18n/room";
 import { Play } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
@@ -6,7 +7,7 @@ const INTRO_DURATION_MS = 2600;
 export function WatchTogetherTab({ returning, onJoin }: { returning: boolean; onJoin(): void }) {
   const tab = useRef<HTMLButtonElement>(null);
   const [introducing, setIntroducing] = useState(true);
-  const label = returning ? "Back to video" : "Watch together";
+  const label = returning ? roomText().backToVideo : roomText().watchTogether;
 
   useEffect(() => {
     const timer = window.setTimeout(() => setIntroducing(false), INTRO_DURATION_MS);

@@ -1,3 +1,4 @@
+import { roomText } from "./i18n/room";
 import type { Participant, ReactionEvent } from "@anidachi/protocol";
 import type { CSSProperties, RefObject } from "react";
 import { useLayoutEffect, useRef, useState } from "react";
@@ -191,7 +192,7 @@ export function ReactionPop({
 	const isFallback =
 		reaction.userId === fallbackParticipantId && participant === undefined;
 	const displayName =
-		participant?.displayName ?? (isFallback ? "You" : "Friend");
+		participant?.displayName ?? (isFallback ? roomText().you : roomText().friend);
 	const resolvedPlacement = placement ?? {
 		curveX: -14,
 		curveY: -42,

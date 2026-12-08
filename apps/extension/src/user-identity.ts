@@ -1,3 +1,4 @@
+import { errorsText } from "./i18n/errors";
 import type { Participant } from "@anidachi/protocol";
 import { ExtensionAuthTemporarilyUnavailableError, sendAuthCommand } from "./auth-client";
 import type { ExtensionAuthTokens } from "./auth-tokens";
@@ -11,7 +12,7 @@ export interface CurrentParticipantResult {
 }
 
 export const EXTENSION_CONTEXT_INVALIDATED_MESSAGE =
-  "Anidachi was updated. Reload this page to reconnect the extension.";
+  errorsText().updated;
 
 export function isExtensionContextInvalidatedError(error: unknown): boolean {
   const message =
@@ -126,7 +127,7 @@ export async function trySilentSignIn(): Promise<CurrentParticipantResult | null
 export async function signInAndCreateParticipant(): Promise<CurrentParticipantResult> {
   const response = await sendAuthCommand("sign-in");
   if (!response.ok || !response.tokens) {
-    throw new Error(response.ok ? "Sign in did not return a session" : response.error);
+    throw new Error(response.ok ? errorsText().signInFailed : response.error);
   }
 
   return {

@@ -1,3 +1,6 @@
+import { richText } from "./i18n/rich";
+import { mediaText } from "./i18n/media";
+import { tourText } from "./i18n/tour";
 import {
 	ArrowUpRight,
 	ChevronRight,
@@ -104,65 +107,6 @@ export function getPlayerIntroductionOffer(
 	// Missing/failed terms are retryable, never a temporary purchase offer.
 	return "retry";
 }
-
-const copy = {
-	launcher: {
-		title: (
-			<>
-				Welcome to <br />
-				<em>AniDachi</em>
-			</>
-		),
-		text: "Watch together with friends.\nClick the icon to get started.",
-	},
-	create: {
-		title: (
-			<>
-				Your <em>room</em>
-				<br />
-				starts here.
-			</>
-		),
-		text: "Start a room and invite your friends.\nYour friends join free.",
-	},
-	invite: {
-		title: (
-			<>
-				Invite a <br />
-				<em>friend.</em>
-			</>
-		),
-		text: "Share the link with your friends.\nWatch, chat and react together.",
-	},
-	return: {
-		title: <>Back to <em>video.</em></>,
-		text: "When you browse the catalog, your room stays in the AniDachi capsule. While the host has a video open, guests can click Back to video to return to it.",
-	},
-	chat: {
-		title: (
-			<>
-				Chat with <em>Enter.</em>
-			</>
-		),
-		text: "Press Enter to open chat while watching.",
-	},
-	camera: {
-		title: (
-			<>
-				Camera <em>&amp; mic.</em>
-			</>
-		),
-		text: "Talk with friends while you watch.",
-	},
-	settings: {
-		title: (
-			<>
-				Make it <em>yours.</em>
-			</>
-		),
-		text: "Your reactions, your layout, your preferences.",
-	},
-};
 
 export function PlayerOnboarding(props: PlayerOnboardingProps) {
 	const latest = useRef(props);
@@ -497,7 +441,7 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 			if (event.key === "Escape") {
 				if (composer) {
 					composer
-						.querySelector<HTMLButtonElement>('[aria-label="Close message"]')
+						.querySelector<HTMLButtonElement>('[data-close-practice-message]')
 						?.click();
 					return;
 				}
@@ -686,7 +630,7 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 		(props.showCatalogTip || item !== "return") &&
 		(!props.roomId || (item !== "launcher" && item !== "create"))
 	);
-	const details = step ? copy[step] : null;
+	const details = step ? richText().steps[step] : null;
 	const welcomeHost = step === "invite" && Boolean(props.roomId);
 	const progress = step ? steps.indexOf(step) + 1 : 0;
 	const afterInvite = () => setStep(props.showCatalogTip ? "return" : "chat");
@@ -696,7 +640,7 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 		props.accountHostingTime,
 	);
 	const dailyAccess = props.accountHostingTime?.status?.access;
-	const dailyAllowance = dailyAccess?.kind === "daily_free" ? `Free includes ${dailyAccess.budgetSeconds / 60} host minutes per UTC day.` : "Free hosting time is shared across rooms each UTC day.";
+	const dailyAllowance = dailyAccess?.kind === "daily_free" ? tourText().freeMinutes(dailyAccess.budgetSeconds / 60) : tourText().sharedTime;
 	const h = layout?.hole;
 	const chatClosed = step === "chat" && chatPhase === "closed";
 	// Dim the surrounding controls as well as the video. The visual masks
@@ -760,14 +704,14 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 							{step === "return" && (
 								<button type="button" className="tour-return-tab" data-tour-target="return"
 									onClick={() => setStep("chat")}>
-									<Play size={13} fill="currentColor" aria-hidden /> Back to video
+									<Play size={13} fill="currentColor" aria-hidden />{tourText().back}
 								</button>
 							)}
 							<button
 								className="top-bubble"
 								type="button"
 								data-tour-target="launcher"
-								aria-label="Open AniDachi controls"
+								aria-label={tourText().open}
 								aria-expanded={step !== "launcher" && step !== "chat"}
 								tabIndex={step === "launcher" ? 0 : -1}
 								onClick={() => {
@@ -839,21 +783,21 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 								}
 								label={
 									step === "launcher"
-										? "Start here!"
+										? tourText().start
 										: step === "create"
-											? "Click to create"
+											? tourText().createHint
 											: step === "invite"
-												? "Invite a friend here"
+												? tourText().inviteHint
 												: step === "camera"
-													? "Click either to continue"
-													: step === "return" ? "Try it here" : "Explore the settings"
+													? tourText().either
+													: step === "return" ? tourText().tryHere : tourText().explore
 								}
 							/>
 						)}
 						<button
 							type="button"
 							className="tour-close"
-							aria-label="Close tour"
+							aria-label={tourText().close}
 							onClick={() => close.current(true)}
 						>
 							<X size={20} />
@@ -863,24 +807,24 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 							className={`tour-tip tour-step-${step}`}
 							style={layout?.tip ?? { visibility: "hidden" }}
 							role="dialog"
-							aria-label="AniDachi guided tour"
+							aria-label={tourText().title}
 							{...overlayHotkeyBoundaryProps}
 							{...overlayInteractionBoundaryProps}
 						>
 							{details && (
 								<>
 									{step === "settings" && (
-										<div className="tour-eyebrow">Explore the tabs</div>
+										<div className="tour-eyebrow">{tourText().exploreTabs}</div>
 									)}
 									<h2>
 										{welcomeHost ? (
-											<>Welcome to <br /><em>AniDachi!</em></>
+											richText().hostTitle
 										) : details.title}
 									</h2>
 									{welcomeHost && (
 										<p className="tour-room-ready">
-											<span>Your room is ready.</span>{" "}
-											Let’s take a quick tour and invite your first friend.
+											<span>{tourText().ready}</span>{" "}
+											{tourText().introduction}
 										</p>
 									)}
 									{step === "invite" ? (
@@ -888,15 +832,15 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 											<div className="tour-invite-option">
 												<Link2 size={21} className="room-share-link" aria-hidden />
 												<div>
-													<h3>Share your room</h3>
-													<p>Copy your room code or invite link and send it to a friend.</p>
+													<h3>{tourText().share}</h3>
+													<p>{tourText().shareHelp}</p>
 												</div>
 											</div>
 											<div className="tour-invite-option">
 												<UserPlus size={21} aria-hidden />
 												<div>
-													<h3>Invite friends</h3>
-													<p>Invite someone directly from your AniDachi friends list.</p>
+													<h3>{tourText().invite}</h3>
+													<p>{tourText().inviteHelp}</p>
 												</div>
 											</div>
 										</div>
@@ -907,33 +851,33 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 											<p>{details.text}</p>
 											<ul
 												className="tour-media-states"
-												aria-label="Camera and microphone states"
+												aria-label={tourText().mediaStates}
 											>
 												<li>
 													<span className="tour-media-state-icon tour-media-state-ptt">
 														<SolidMicrophoneIcon />
 													</span>
 													<span>
-														Hold <kbd>V</kbd> to talk
+														{richText().pushToTalk}
 													</span>
 												</li>
 												<li>
 													<span className="tour-media-state-icon tour-media-state-on">
 														<SolidMicrophoneIcon />
 													</span>
-													<span>Microphone always on</span>
+													<span>{mediaText().alwaysOn}</span>
 												</li>
 												<li>
 													<span className="tour-media-state-icon tour-media-state-on">
 														<SolidCameraIcon enabled />
 													</span>
-													<span>Camera on</span>
+													<span>{mediaText().cameraOn}</span>
 												</li>
 												<li>
 													<span className="tour-media-state-icon tour-media-state-off">
 														<SolidCameraIcon enabled={false} />
 													</span>
-													<span>Camera off</span>
+													<span>{mediaText().cameraOff}</span>
 												</li>
 											</ul>
 										</>
@@ -956,30 +900,30 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 													<div>
 														<dt>
 															<Smile aria-hidden />
-															Reactions
+															{tourText().reactions}
 														</dt>
-														<dd>Pick emojis for quick reactions.</dd>
+														<dd>{tourText().reactionsHelp}</dd>
 													</div>
 													<div>
 														<dt>
 															<PanelsTopLeft aria-hidden />
-															Layout
+															{tourText().layout}
 														</dt>
-														<dd>Arrange chat and cameras.</dd>
+														<dd>{tourText().layoutHelp}</dd>
 													</div>
 													<div>
 														<dt>
 															<Eye aria-hidden />
-															Interface
+															{tourText().interface}
 														</dt>
-														<dd>Show or auto-hide controls.</dd>
+														<dd>{tourText().interfaceHelp}</dd>
 													</div>
 													<div>
 														<dt>
 															<SlidersHorizontal aria-hidden />
-															Room
+															{tourText().room}
 														</dt>
-														<dd>Choose your mic &amp; camera defaults.</dd>
+														<dd>{tourText().roomHelp}</dd>
 													</div>
 												</dl>
 											</div>
@@ -989,24 +933,24 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 												onClick={finish}
 											>
 												<Play aria-hidden fill="currentColor" />
-												Let’s watch
+												{tourText().finish}
 											</button>
 										</>
 									) : (
 										<p>
 											{step === "create" && offer === "daily-free"
-												? `${dailyAllowance}\n${Math.ceil((props.accountHostingTime?.remainingSeconds ?? 0) / 60)} minutes remaining; up to 4 people.`
+												? tourText().remaining(dailyAllowance, Math.ceil((props.accountHostingTime?.remainingSeconds ?? 0) / 60))
 												: step === "create" && offer === "exhausted"
-													? "Today’s hosting time is used. Resets at 00:00 UTC.\nJoin friends free, or upgrade for no daily host limit."
+													? tourText().exhausted
 													: step === "create" && offer === "active-room"
-														? "You’re already in a room.\nReturn to it before creating another."
+														? tourText().activeRoom
 														: step === "create" &&
 																(offer === "retry" || offer === "loading")
-															? "Check your current hosting access.\nYour friends join free."
+															? tourText().checkAccess
 															: step === "create" && !offer
-																? "Your plan includes room creation.\nYour friends join free."
+																? tourText().included
 																: step === "create" && offer === "trial"
-																	? "Try Plus free for 3 days. No card required.\nYour friends join free."
+																	? tourText().trial
 																	: details.text}
 										</p>
 									)}
@@ -1014,7 +958,7 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 										<button
 											type="button"
 											className="tour-plan-link"
-											aria-label="Loading plan options"
+											aria-label={tourText().loading}
 											aria-busy="true"
 											disabled
 										>
@@ -1026,7 +970,7 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 											className="tour-plan-link"
 											onClick={props.onRefreshHosting}
 										>
-											Try again
+											{tourText().retry}
 											<RefreshCw size={17} aria-hidden />
 										</button>
 									) : step === "create" &&
@@ -1058,10 +1002,10 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 											rel="noopener noreferrer"
 										>
 											{offer === "trial"
-												? "Try 3 days free"
+												? tourText().tryFree
 												: offer === "sign-in"
-													? "Sign in"
-													: "View plans"}
+													? tourText().signIn
+													: tourText().plans}
 											<ArrowUpRight size={17} aria-hidden />
 										</a>
 									) : null}
@@ -1079,7 +1023,7 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 											}
 										: { visibility: "hidden" }
 								}
-								aria-label="How to hide the AniDachi capsule"
+								aria-label={tourText().hideHelp}
 								{...overlayInteractionBoundaryProps}
 							>
 								<svg
@@ -1109,14 +1053,14 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 								</svg>
 								<p>
 									<EyeOff size={15} aria-hidden />
-									<span>You can hide the capsule</span>
+									<span>{tourText().hideCapsule}</span>
 								</p>
 								<div className="tour-settings-path">
-									<span>Settings</span>
+									<span>{tourText().settings}</span>
 									<ChevronRight size={10} aria-hidden />
-									<span>Interface</span>
+									<span>{tourText().interface}</span>
 									<ChevronRight size={10} aria-hidden />
-									<strong>Auto hide</strong>
+									<strong>{tourText().autoHide}</strong>
 								</div>
 							</aside>
 						)}
@@ -1126,7 +1070,7 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 							{details && (
 								<ol
 									className="tour-progress"
-									aria-label={`Step ${progress} of ${steps.length}`}
+									aria-label={tourText().step(progress, steps.length)}
 									data-total={` / ${steps.length}`}
 								>
 									{Array.from({ length: steps.length }, (_, i) => i + 1).map(
@@ -1149,7 +1093,7 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 									className="tour-skip"
 									onClick={() => close.current(true)}
 								>
-									Skip tour
+									{tourText().skip}
 								</button>
 							)}
 						</div>
