@@ -1,3 +1,4 @@
+import { quotaText } from "./i18n/quota";
 import { useEffect, useId, useRef } from "react";
 import {
 	ArrowUpRight,
@@ -24,12 +25,12 @@ export function getHostingNoticeKind(current: HostingDisplayState) {
 }
 
 const titles = {
-  ended: "Your trial has ended",
-  plans: "Host your next watch party",
-  ready: "You’re ready to host",
-  error: "Couldn’t check your access",
-  unverified: "Check your hosting access",
-  checking: "Checking your access…",
+  ended: quotaText().trialEnded,
+  plans: quotaText().hostNext,
+  ready: quotaText().ready,
+  error: quotaText().accessFailed,
+  unverified: quotaText().checkAccess,
+  checking: quotaText().checkingAccess,
 };
 
 /** Display only. The create endpoint and website remain the access/trial authority. */
@@ -94,7 +95,7 @@ export function HostingPaywall({
 				<button
 					className="hosting-notice-close"
 					type="button"
-					aria-label="Close plan offer"
+					aria-label={quotaText().closeOffer}
 					onClick={onClose}
 				>
           <X size={17} strokeWidth={1.7} aria-hidden="true" />
@@ -105,21 +106,21 @@ export function HostingPaywall({
         <div id={descriptionId} className="hosting-notice-description">
 					{
 						<p>
-							{kind === "ended" ? "Choose a plan to keep creating rooms and watching with friends."
-            : kind === "error" ? "Please try again. Your subscription hasn’t changed."
-            : kind === "unverified" ? "Refresh your access to see the options available to your account."
-            : ready ? "Your hosting access is up to date. Create a room when you’re ready."
-            : checking ? "Getting the latest status for your account."
-            : "Choose Plus or Pro to create rooms and watch with friends."}
+							{kind === "ended" ? quotaText().choosePlan
+            : kind === "error" ? quotaText().unchanged
+            : kind === "unverified" ? quotaText().refreshDescription
+            : ready ? quotaText().readyDescription
+            : checking ? quotaText().loadingDescription
+            : quotaText().upgrade}
 						</p>
 					}
         </div>
       </div>
       {retry || ready || checking ? (
         <button className="hosting-notice-primary" type="button" disabled={checking}
-          onClick={ready ? onClose : onRefresh} aria-label={retry ? "Refresh hosting access" : undefined}>
+          onClick={ready ? onClose : onRefresh} aria-label={retry ? quotaText().refresh : undefined}>
 					<span>
-						{ready ? "Back to rooms" : checking ? "Checking…" : "Try again"}
+						{ready ? quotaText().back : checking ? quotaText().busy : quotaText().tryAgain}
 					</span>
 					{retry && (
 						<RefreshCw size={16} strokeWidth={1.8} aria-hidden="true" />
@@ -134,16 +135,15 @@ export function HostingPaywall({
 				>
 					<span>
 						{entry === "trial"
-							? "Try 3 days free"
-							: "View plans"}
+							? quotaText().tryFree
+							: quotaText().plans}
 					</span>
           <ArrowUpRight size={18} strokeWidth={1.8} aria-hidden="true" />
         </a>
       )}
 			{!retry && !checking && !ready && (
 				<p className="hosting-notice-footer">
-					{entry === "trial" && <>No card required. </>}You can still join
-					friends for free.
+					{entry === "trial" && <>{quotaText().noCard}</>}{quotaText().joinFree}
 				</p>
 			)}
     </section>

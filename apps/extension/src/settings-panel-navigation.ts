@@ -1,3 +1,4 @@
+import { settingsText } from "./i18n/settings";
 export type SettingsPanelCategory =
   | "reactions"
   | "layout"
@@ -11,8 +12,8 @@ export const SETTINGS_PANEL_CATEGORIES: ReadonlyArray<{
   id: SettingsPanelCategory;
   label: string;
 }> = [
-  { id: "reactions", label: "Reactions" },
-  { id: "layout", label: "Layout" },
-  { id: "interface", label: "Interface" },
-  { id: "room", label: "Room" },
+  { id: "reactions", label: settingsText().reactionsTab },
+  { id: "layout", label: settingsText().layoutTab },
+  { id: "interface", label: settingsText().interfaceTab },
+  { id: "room", label: settingsText().roomTab },
 ];

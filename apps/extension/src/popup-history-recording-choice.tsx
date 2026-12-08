@@ -1,3 +1,4 @@
+import { historyText } from "./i18n/history";
 import { PopupSettingRow } from "./popup-setting-row";
 import { useEffect, useRef, useState } from "react";
 import { readHistoryRecordingEnabled, setHistoryRecordingChoice, subscribeHistoryRecordingChoice } from "./history-recording-choice";
@@ -22,7 +23,7 @@ export function PopupHistoryRecordingChoice({ ownerUserId }: { ownerUserId: stri
       } catch {
         if (epoch === generation.current && request === revision) {
           setLoaded({ owner: ownerUserId, enabled: false });
-          setError("Could not read this browser's history setting. Recording stays off.");
+          setError(historyText().readFailed);
         }
       }
     };
@@ -42,14 +43,14 @@ export function PopupHistoryRecordingChoice({ ownerUserId }: { ownerUserId: stri
       if (epoch !== generation.current) return;
       setLoaded({ owner: ownerUserId, enabled });
     } catch (cause) {
-      if (epoch === generation.current) setError(cause instanceof Error ? cause.message : "Could not save. Please try again.");
+      if (epoch === generation.current) setError(cause instanceof Error ? cause.message : historyText().saveFailed);
     } finally {
       if (epoch === generation.current) setBusy(false);
     }
   };
   return (
     <>
-      <PopupSettingRow label="Save watch history" description="Save titles, links and progress to your account with Plus or Pro."
+      <PopupSettingRow label={historyText().save} description={historyText().recordingHelp}
         checked={loaded.enabled} busy={busy} onChange={() => void update()} />
       {error && <p role="alert" className="popup-local-settings-error">{error}</p>}
     </>

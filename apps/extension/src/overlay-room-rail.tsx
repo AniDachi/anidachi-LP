@@ -1,3 +1,4 @@
+import { mediaText } from "./i18n/media";
 import type { Participant, RoomMediaSnapshot } from "@anidachi/protocol";
 import { VolumeX } from "lucide-react";
 import {
@@ -266,7 +267,7 @@ export function RoomRail({
 
 	return (
 		<aside
-			aria-label="Room participants"
+			aria-label={mediaText().participants}
 			className={`room-rail ${railPresentation.fullListExpanded ? "open" : ""} ${
 				railPresentation.persistentCompact ? "persistent" : ""
 			} ${edgeNear && !railPresentation.fullListExpanded ? "edge-near" : ""}`}
@@ -358,7 +359,7 @@ export function RoomRail({
 							: null;
 						const roleLabel = item.role === "host" ? "host" : "guest";
 						const statusLabel = speaking
-							? `${roleLabel} · speaking`
+							? mediaText().speakingName(roleLabel)
 							: roleLabel;
 						const presentation = resolveParticipantPillPresentation({
 							interacted:
@@ -370,7 +371,7 @@ export function RoomRail({
 							speaking,
 						});
 						const localMuteLabel = participantAudioPreference?.muted
-							? " · muted locally"
+							? mediaText().mutedLocalSuffix
 							: "";
 
 						return (
@@ -452,7 +453,7 @@ export function RoomRail({
 											/>
 										) : active ? (
 											<span className="room-rail-status room-rail-self-status">
-												{speaking ? "You · speaking" : `You · ${roleLabel}`}
+												{speaking ? mediaText().youSpeaking : mediaText().youStatus(roleLabel)}
 											</span>
 										) : null}
 									</div>

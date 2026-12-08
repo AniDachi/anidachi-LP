@@ -1,3 +1,4 @@
+import { settingsText } from "./i18n/settings";
 import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import { overlayHotkeyBoundaryProps } from "./overlay-interaction-boundary";
 import type {
@@ -11,15 +12,15 @@ const MICROPHONE_OPTIONS: ReadonlyArray<{
 	label: string;
 	value: MicrophoneOnJoin;
 }> = [
-	{ label: "Last used", value: "last-used" },
-	{ label: "Push to talk", value: "push-to-talk" },
-	{ label: "Open mic", value: "open-mic" },
+	{ label: settingsText().lastUsed, value: "last-used" },
+	{ label: settingsText().pushToTalk, value: "push-to-talk" },
+	{ label: settingsText().openMic, value: "open-mic" },
 ];
 
 const CAMERA_OPTIONS: ReadonlyArray<{ label: string; value: CameraOnJoin }> = [
-	{ label: "Last used", value: "last-used" },
-	{ label: "Off", value: "off" },
-	{ label: "On", value: "on" },
+	{ label: settingsText().lastUsed, value: "last-used" },
+	{ label: settingsText().off, value: "off" },
+	{ label: settingsText().on, value: "on" },
 ];
 
 export interface RoomDefaultsSettingsPanelProps {
@@ -44,23 +45,23 @@ export function RoomDefaultsSettingsPanel({
 			className="settings-panel-stack room-defaults-settings-panel"
 		>
 			<div className="room-defaults-intro">
-				<h3 className="room-defaults-title">Room defaults</h3>
+				<h3 className="room-defaults-title">{settingsText().defaults}</h3>
 				<p className="room-defaults-description">
-					Choose your starting setup for every room.
+					{settingsText().defaultsHelp}
 				</p>
 			</div>
 
 			<div className="room-defaults-controls">
 				<RoomDefaultControl
 					disabled={!ready}
-					label="Microphone"
+					label={settingsText().mic}
 					onSelect={(microphoneOnJoin) => onChange({ microphoneOnJoin })}
 					options={MICROPHONE_OPTIONS}
 					value={preferences.microphoneOnJoin}
 				/>
 				<RoomDefaultControl
 					disabled={!ready}
-					label="Camera"
+					label={settingsText().camera}
 					onSelect={(cameraOnJoin) => onChange({ cameraOnJoin })}
 					options={CAMERA_OPTIONS}
 					value={preferences.cameraOnJoin}

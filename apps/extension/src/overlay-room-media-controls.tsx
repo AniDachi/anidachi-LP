@@ -1,3 +1,5 @@
+import { currentLocale } from "./i18n/locale";
+import { mediaText } from "./i18n/media";
 import type {
 	Participant,
 	RoomMediaSnapshot,
@@ -77,8 +79,8 @@ export function RoomPeopleSection({
 		? mediaSnapshot.participants.filter(p => p.microphoneGranted).length : seatsUsed;
 	const capacityLimit = mediaSnapshot && "maxMicrophones" in mediaSnapshot.capabilities
 		? mediaSnapshot.capabilities.maxMicrophones : seatsLimit;
-	const capacityLabel = mediaSnapshot && !mediaV3 ? "microphones" : "media seats";
-	const cameraCount = mediaSnapshot?.participants.filter(p => p.cameraGranted).length;
+	const capacityLabel = mediaSnapshot && !mediaV3 ? mediaText().microphones : mediaText().seatsLabel;
+	const cameraCount = mediaSnapshot?.participants.filter(p => p.cameraGranted).length ?? 0;
 	const mediaSeatsFull = seatsUsed >= seatsLimit;
 	const showFullSeatReason = mediaV3 && currentUserIsHost && mediaSeatsFull && participants.some(item =>
 		!mediaSnapshot?.participants.some(p => p.participantSessionId === item.participantSessionId && "mediaSeatGranted" in p && p.mediaSeatGranted),
@@ -92,9 +94,9 @@ export function RoomPeopleSection({
 		const isSelf = item.id === currentParticipantId;
 		const isHost = item.role === "host";
 		const identityLabel = isHost ? (
-			<span className="room-people-role">Host</span>
+			<span className="room-people-role">{mediaText().host}</span>
 		) : isSelf ? (
-			<span className="room-people-you">You</span>
+			<span className="room-people-you">{mediaText().you}</span>
 		) : null;
 		const grant = mediaSnapshot?.participants.find(
 			(p) => p.participantSessionId === item.participantSessionId,
@@ -107,13 +109,13 @@ export function RoomPeopleSection({
 					className={`room-media-seat-control ${hasSeat ? "active" : "inactive"}`}
 					type="button"
 					aria-pressed={hasSeat}
-					aria-label={`${hasSeat ? "Revoke" : "Grant"} media seat: ${item.displayName}`}
-					title={`${hasSeat ? "Revoke" : "Grant"} media seat`}
+					aria-label={mediaText().seatAction(hasSeat ? mediaText().revoke : mediaText().grant, item.displayName)}
+					title={mediaText().seatFor(hasSeat ? mediaText().revoke : mediaText().grant)}
 					aria-describedby={!hasSeat && mediaSeatsFull ? fullReasonId : undefined}
 					disabled={!grant || seatControl?.pending || (!hasSeat && mediaSeatsFull)}
 					onClick={() => onSetMediaSeat?.(item.id, !hasSeat)}
 				><Radio aria-hidden="true" size={15} /></button> :
-				<span className={`room-media-seat-control ${hasSeat ? "active" : "inactive"}`} role="img" aria-label={`${hasSeat ? "Media seat" : "Listener"}: ${item.displayName}`}><Radio aria-hidden="true" size={15} /></span>
+				<span className={`room-media-seat-control ${hasSeat ? "active" : "inactive"}`} role="img" aria-label={`${hasSeat ? mediaText().seat : mediaText().listener}: ${item.displayName}`}><Radio aria-hidden="true" size={15} /></span>
 			) : mediaSnapshot !== undefined ? (
 				currentUserIsHost && grant ? (
 					<span>
@@ -127,7 +129,7 @@ export function RoomPeopleSection({
 										onRevokeGrant?.(grant.participantSessionId, media)
 									}
 								>
-									Revoke {media}
+									{media === "camera" ? mediaText().revokeCamera : mediaText().revokeMicrophone}
 								</button>
 							) : null,
 						)}
@@ -171,11 +173,11 @@ export function RoomPeopleSection({
 								{mediaV3 ? identityLabel : null}
 							</span>
 							<span className="room-people-status" role={mediaV3 && seatControl?.error ? "alert" : mediaV3 && seatControl?.pending ? "status" : undefined} title={seatControl?.error}>
-								{mediaV3 && seatControl?.error ? seatControl.error : mediaV3 && seatControl?.pending ? "Updating media seat…" : item.connected === false
-									? "Reconnecting — places reserved"
+								{mediaV3 && seatControl?.error ? seatControl.error : mediaV3 && seatControl?.pending ? mediaText().updating : item.connected === false
+									? mediaText().reconnecting
 									: mediaV3 ? <ParticipantStatus cameraEnabled={item.cameraEnabled} speaking={isSpeaking} listening={!hasSeat} />
 									: mediaSnapshot !== undefined
-										? `${item.cameraEnabled ? "Camera on" : grant?.cameraGranted ? "Camera granted, off" : "Camera off"} · ${isSpeaking ? "Speaking" : grant?.microphoneGranted ? "Microphone ready" : "Listening"}`
+										? `${item.cameraEnabled ? mediaText().cameraOn : grant?.cameraGranted ? mediaText().cameraGranted : mediaText().cameraOff} · ${isSpeaking ? mediaText().speaking : grant?.microphoneGranted ? mediaText().micReady : mediaText().listening}`
 										: participantMediaStatus(item)}
 							</span>
 						</span>
@@ -194,7 +196,7 @@ export function RoomPeopleSection({
 	});
 
 	return (
-		<section className="room-people-section" aria-label="Room participants">
+		<section className="room-people-section" aria-label={mediaText().participants}>
 			<div className="section-title room-people-heading">
 				<span className="room-people-heading-label">
 					<UsersRound
@@ -203,39 +205,39 @@ export function RoomPeopleSection({
 						size={15}
 						strokeWidth={1.8}
 					/>
-					<span>People</span>
+					<span>{mediaText().people}</span>
 					<span className="room-people-count" role="img" aria-label={roomPeopleCountText} title={roomPeopleCountText}>{roomPeopleCountText.replace(/\s+in room$/, "")}</span>
 				</span>
 				{mediaSnapshot ? <span className="room-people-capacities">
 					<span className="room-people-capacity" role="img" aria-label={`${capacityCount}/${capacityLimit} ${capacityLabel}`} title={`${capacityCount}/${capacityLimit} ${capacityLabel}`}>
 						<Headphones aria-hidden="true" size={12} /><span>{capacityCount}/{capacityLimit}</span>
 					</span>
-					<span className="room-people-capacity" role="img" aria-label={`${cameraCount}/${mediaSnapshot.capabilities.maxCameras} cameras`} title={`${cameraCount}/${mediaSnapshot.capabilities.maxCameras} cameras`}>
+					<span className="room-people-capacity" role="img" aria-label={mediaText().cameraCount(cameraCount, mediaSnapshot.capabilities.maxCameras)} title={mediaText().cameraCount(cameraCount, mediaSnapshot.capabilities.maxCameras)}>
 						<Video aria-hidden="true" size={12} /><span>{cameraCount}/{mediaSnapshot.capabilities.maxCameras}</span>
 					</span>
 				</span> : null}
 			</div>
 			{mediaSnapshot !== undefined ? (
 				<div className="room-media-grants">
-					{!mediaSnapshot ? <p className="room-people-status">Waiting for room media permissions…</p> : null}
+					{!mediaSnapshot ? <p className="room-people-status">{mediaText().waitingPermissions}</p> : null}
 					{!mediaV3 ? <button
 						className="button secondary"
 						type="button"
 						disabled={!mediaSnapshot}
 						onClick={() => onMicrophoneReadyChange?.(!microphoneReady)}
 					>
-						{microphoneReady ? "Disable microphone" : "Enable microphone"}
+						{microphoneReady ? mediaText().disableMic : mediaText().enableMic}
 					</button> : null}
 					{!mediaV3 && microphoneReady ? (
 						<p className="room-people-status">
-							Microphone ready · Hold V to talk
+							{mediaText().micReadyHold}
 						</p>
 					) : null}
-					{showFullSeatReason ? <p className="room-media-seat-notice" id={fullReasonId}>All media seats are in use. Free a seat first.</p> : null}
+					{showFullSeatReason ? <p className="room-media-seat-notice" id={fullReasonId}>{mediaText().allSeatsUsed}</p> : null}
 					{mediaSnapshot?.closingAt ? (
 						<p role="status">
-							Room access could not be renewed. This room is scheduled to close at{" "}
-							<time dateTime={new Date(mediaSnapshot.closingAt).toISOString()}>{new Date(mediaSnapshot.closingAt).toLocaleTimeString()}</time>.
+							{mediaText().closingAt}{" "}
+							<time dateTime={new Date(mediaSnapshot.closingAt).toISOString()}>{new Date(mediaSnapshot.closingAt).toLocaleTimeString(currentLocale() === "en" ? undefined : currentLocale())}</time>.
 						</p>
 					) : null}
 				</div>
@@ -250,7 +252,7 @@ export function RoomPeopleSection({
 						aria-hidden={!expanded}
 						inert={!expanded}
 					>
-						<div role="group" className="room-people-extra-scroll" tabIndex={expanded ? 0 : -1} aria-label="More room participants">
+						<div role="group" className="room-people-extra-scroll" tabIndex={expanded ? 0 : -1} aria-label={mediaText().moreParticipants}>
 							{participantRows.slice(2)}
 						</div>
 					</div>
@@ -261,10 +263,10 @@ export function RoomPeopleSection({
 						type="button"
 						aria-expanded={expanded}
 						aria-controls={extraParticipantsId}
-						aria-label={expanded ? "Show fewer participants" : `Show ${extraCount} more participants`}
+						aria-label={expanded ? mediaText().fewerParticipants : mediaText().showParticipants(extraCount)}
 						onClick={() => onExpandedChange(!expanded)}
 					>
-						<span>{expanded ? "Show less" : `Show ${extraCount} more`}</span>
+						<span>{expanded ? mediaText().less : mediaText().showMore(extraCount)}</span>
 						<ChevronDown aria-hidden="true" size={14} />
 					</button>
 				) : null}
@@ -308,14 +310,14 @@ function participantInitials(displayName: string): string {
 }
 
 function participantMediaStatus(participant: Participant): ReactNode {
-	if (participant.mediaSeat === "requested") return "Requested media";
-	if (participant.mediaSeat !== "joined") return "Chat only";
+	if (participant.mediaSeat === "requested") return mediaText().requested;
+	if (participant.mediaSeat !== "joined") return mediaText().chatOnly;
 	return <ParticipantStatus cameraEnabled={participant.cameraEnabled} />;
 }
 
 function ParticipantStatus({ cameraEnabled, speaking = false, listening = false }: { cameraEnabled: boolean; speaking?: boolean; listening?: boolean }) {
 	const Icon = speaking ? Mic : cameraEnabled ? Video : listening ? Headphones : VideoOff;
-	const label = speaking ? "Speaking" : cameraEnabled ? "Camera on" : listening ? "Listening" : "Camera off";
+	const label = speaking ? mediaText().speaking : cameraEnabled ? mediaText().cameraOn : listening ? mediaText().listening : mediaText().cameraOff;
 	return <span className="room-people-status-detail" data-active={speaking || cameraEnabled}>
 		<Icon aria-hidden="true" size={11} /><span>{label}</span>
 	</span>;
@@ -353,7 +355,7 @@ function getMediaAction({
 					type="button"
 				>
 					<X aria-hidden="true" size={11} />
-					Cancel
+					{mediaText().cancel}
 				</button>
 			);
 		}
@@ -366,7 +368,7 @@ function getMediaAction({
 					type="button"
 				>
 					<CirclePlus aria-hidden="true" size={11} />
-					Request
+					{mediaText().request}
 				</button>
 			);
 		}
@@ -383,7 +385,7 @@ function getMediaAction({
 				type="button"
 			>
 				<CircleMinus aria-hidden="true" size={11} />
-				Remove
+				{mediaText().remove}
 			</button>
 		);
 	}
@@ -398,12 +400,12 @@ function getMediaAction({
 			{item.mediaSeat === "requested" ? (
 				<>
 					<CircleCheck aria-hidden="true" size={11} />
-					Accept
+					{mediaText().accept}
 				</>
 			) : (
 				<>
 					<CirclePlus aria-hidden="true" size={11} />
-					Give seat
+					{mediaText().giveSeat}
 				</>
 			)}
 		</button>

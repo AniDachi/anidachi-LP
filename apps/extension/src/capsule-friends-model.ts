@@ -1,3 +1,4 @@
+import { friendsText } from "./i18n/friends";
 import type { RoomInviteTargetStatus } from "./room-invite-target-status";
 import { roomInviteEligibleRecipientIds } from "./room-invite-target-status";
 
@@ -35,14 +36,14 @@ export function capsuleInvitePresentation(input: {
 		: 0;
 	const base = { inRoomCount, detail: null };
 	if (!ids.length || !input.membershipReady)
-		return { ...base, state: "idle", label: "Invite", disabled: true };
+		return { ...base, state: "idle", label: friendsText().invite, disabled: true };
 	if (inRoomCount === ids.length)
-		return { ...base, state: "in-room", label: "In room", disabled: true };
+		return { ...base, state: "in-room", label: friendsText().inRoom, disabled: true };
 	if (ids.some((id) => input.sending.has(id)))
 		return {
 			...base,
 			state: "sending",
-			label: "Sending invitation",
+			label: friendsText().sending,
 			disabled: true,
 		};
 	const statuses = ids
@@ -56,7 +57,7 @@ export function capsuleInvitePresentation(input: {
 	if (eligible.length) {
 		const accepted = statuses.includes("accepted");
 		const state = input.failed ? "error" : accepted ? "accepted" : "idle";
-		const label = input.failed ? "Retry" : "Invite";
+		const label = input.failed ? friendsText().retry : friendsText().invite;
 		return {
 			...base,
 			state,
@@ -65,7 +66,7 @@ export function capsuleInvitePresentation(input: {
 					? `${label} ${eligible.length}`
 					: label,
 			disabled: false,
-			detail: input.failed ? "Could not send" : accepted ? "Accepted" : null,
+			detail: input.failed ? friendsText().sendFailed : accepted ? friendsText().accepted : null,
 		};
 	}
 	const state: CapsuleInviteState = statuses.includes("pending")
@@ -79,10 +80,10 @@ export function capsuleInvitePresentation(input: {
 		...base,
 		state,
 		label: {
-			sent: "Sent",
-			declined: "Declined",
-			expired: "Expired",
-			ended: "Ended",
+			sent: friendsText().sent,
+			declined: friendsText().declined,
+			expired: friendsText().expired,
+			ended: friendsText().ended,
 		}[state],
 		disabled: true,
 	};

@@ -1,3 +1,4 @@
+import { popupText } from "./i18n/popup";
 import { ROOMS_PILOT } from "./popup-room-launch";
 
 export type PopupTab = "resources" | "rooms" | "friends" | "inbox";
@@ -12,23 +13,23 @@ export function PopupNavigation({
   onSelect: (tab: PopupTab) => void;
 }) {
   return (
-    <div className="popup-tabs" role="tablist" aria-label="Popup sections">
+    <div className="popup-tabs" role="tablist" aria-label={popupText().sections}>
       {ROOMS_PILOT && (
-        <PopupNavigationButton active={activeTab === "rooms"} label="Room" onClick={() => onSelect("rooms")} />
+        <PopupNavigationButton active={activeTab === "rooms"} label={popupText().room} onClick={() => onSelect("rooms")} />
       )}
       <PopupNavigationButton
         active={activeTab === "resources"}
-        label="Watch"
+        label={popupText().watch}
         onClick={() => onSelect("resources")}
       />
       <PopupNavigationButton
         active={activeTab === "friends"}
-        label="People"
+        label={popupText().people}
         onClick={() => onSelect("friends")}
       />
       <PopupNavigationButton
         active={activeTab === "inbox"}
-        label="Inbox"
+        label={popupText().inbox}
         unseenCount={inboxUnseenCount}
         onClick={() => onSelect("inbox")}
       />
@@ -50,7 +51,7 @@ function PopupNavigationButton({
   return (
     <button
       aria-selected={active}
-      aria-label={unseenCount > 0 ? `${label}, ${unseenCount} unread ${unseenCount === 1 ? "invitation" : "invitations"}` : undefined}
+      aria-label={unseenCount > 0 ? popupText().unread(label, unseenCount) : undefined}
       className="popup-tab"
       data-active={active}
       role="tab"

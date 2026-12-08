@@ -1,3 +1,4 @@
+import { settingsText } from "./i18n/settings";
 import { type CSSProperties, useId, useState } from "react";
 import { overlayHotkeyBoundaryProps } from "./overlay-interaction-boundary";
 import {
@@ -28,7 +29,7 @@ export function ReactionShortcutEditor({
 
 	return (
 		<div
-			aria-label="Reaction shortcut editor"
+			aria-label={settingsText().reactionEditor}
 			className="reaction-shortcut-editor"
 			onKeyDown={(event) => {
 				if (event.key === "Escape" && activeIndex !== null) {
@@ -40,7 +41,7 @@ export function ReactionShortcutEditor({
 			{...overlayHotkeyBoundaryProps}
 		>
 			<div
-				aria-label="Quick reaction shortcuts"
+				aria-label={settingsText().shortcuts}
 				className="reaction-shortcut-grid"
 				onPointerLeave={() => setHoveredIndex(null)}
 				role="group"
@@ -60,7 +61,7 @@ export function ReactionShortcutEditor({
 						<button
 							aria-controls={activeIndex === index ? pickerId : undefined}
 							aria-expanded={activeIndex === index}
-							aria-label={`Key ${key}: ${emoji}. Change reaction`}
+							aria-label={settingsText().changeReaction(key, emoji)}
 							className={`reaction-shortcut${activeIndex === index ? " active" : ""}`}
 							key={key}
 							onBlur={() => setFocusedIndex(null)}
@@ -83,16 +84,16 @@ export function ReactionShortcutEditor({
 
 			{activeIndex !== null ? (
 				<div
-					aria-label={`Choose reaction for key ${REACTION_SHORTCUT_KEYS[activeIndex]}`}
+					aria-label={settingsText().chooseForKey(REACTION_SHORTCUT_KEYS[activeIndex])}
 					className="reaction-emoji-picker"
 					id={pickerId}
 					role="dialog"
 				>
 					<div className="reaction-emoji-picker-header">
-						<span>Key {REACTION_SHORTCUT_KEYS[activeIndex]}</span>
-						<span>Choose reaction</span>
+						<span>{settingsText().keyLabel(REACTION_SHORTCUT_KEYS[activeIndex])}</span>
+						<span>{settingsText().chooseReaction}</span>
 						<button
-							aria-label="Close reaction picker"
+							aria-label={settingsText().closePicker}
 							onClick={closePicker}
 							type="button"
 						>
@@ -102,7 +103,7 @@ export function ReactionShortcutEditor({
 					<div className="reaction-emoji-picker-grid" role="group">
 						{REACTION_EMOJI_CATALOG.map((emoji) => (
 							<button
-								aria-label={`Assign ${emoji} to key ${REACTION_SHORTCUT_KEYS[activeIndex]}`}
+								aria-label={settingsText().assignReaction(emoji, REACTION_SHORTCUT_KEYS[activeIndex])}
 								aria-pressed={assignments[activeIndex] === emoji}
 								className="reaction-emoji-option"
 								key={emoji}

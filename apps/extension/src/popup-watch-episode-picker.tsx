@@ -1,3 +1,4 @@
+import { historyText } from "./i18n/history";
 import type {
 	WatchHistoryEpisode,
 	WatchHistoryGridEpisode,
@@ -74,7 +75,7 @@ export function PopupSeasonPicker({
 				className="popup-season-trigger"
 				ref={triggerRef}
 				type="button"
-				aria-label={`Season for ${title}: ${current?.seasonTitle ?? "Episodes"}`}
+				aria-label={historyText().seasonFor(title, current?.seasonTitle ?? historyText().episodes)}
 				aria-haspopup="listbox"
 				aria-expanded={open}
 				aria-controls={id}
@@ -86,7 +87,7 @@ export function PopupSeasonPicker({
 					}
 				}}
 			>
-				<span dir="auto">{current?.seasonTitle ?? "Episodes"}</span>
+				<span dir="auto">{current?.seasonTitle ?? historyText().episodes}</span>
 				<ChevronDown size={13} aria-hidden="true" />
 			</button>
 			{open ? (
@@ -95,7 +96,7 @@ export function PopupSeasonPicker({
 					ref={panelRef}
 					id={id}
 					role="listbox"
-					aria-label={`Seasons and specials for ${title}`}
+					aria-label={historyText().seasonsFor(title)}
 					onKeyDown={(event) => {
 						if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key))
 							return;
@@ -276,7 +277,7 @@ export function PopupEpisodePicker({
 					<div
 						className={special ? "popup-special-choices" : "popup-episode-grid"}
 						role="group"
-						aria-label={`Episodes in ${seasonTitle}`}
+						aria-label={historyText().episodesIn(seasonTitle)}
 					>
 						{entries.map((entry, index) => {
 							const completed = Boolean(entry.history?.completedAt);
@@ -302,7 +303,7 @@ export function PopupEpisodePicker({
 									data-episode-key={entry.key}
 									data-completed={completed}
 									data-current={current}
-									aria-label={`${entry.number === null ? entry.title : `Episode ${entry.number}: ${entry.title}`}, ${completed ? "watched" : hasProgress ? "in progress" : "not watched"}`}
+									aria-label={`${entry.number === null ? entry.title : historyText().episodeTitle(entry.number, entry.title)}, ${completed ? historyText().watchedLower : hasProgress ? historyText().inProgressLower : historyText().unwatchedLower}`}
 									aria-pressed={entry.key === selected?.key}
 									tabIndex={entry.key === focusKey ? 0 : -1}
 									title={entry.title}
@@ -392,12 +393,12 @@ export function PopupEpisodePicker({
 					{hasMore ? (
 						<button
 							className="popup-watch-load-more"
-							aria-label={`Load more episodes for ${title}`}
+							aria-label={historyText().moreFor(title)}
 							type="button"
 							onClick={loadMore}
 							disabled={loading}
 						>
-							Load more episodes
+							{historyText().moreEpisodes}
 						</button>
 					) : null}
 				</div>
@@ -422,10 +423,10 @@ export function PopupUnwatchedEpisode({
 			<div className="popup-selected-episode-heading">
 				<span>
 					{entry.number === null
-						? "Special episode"
-						: `Episode ${entry.number}`}
+						? historyText().special
+						: historyText().episodeNumber(entry.number)}
 				</span>
-				<span>Not watched</span>
+				<span>{historyText().unwatched}</span>
 			</div>
 			<strong className="popup-selected-episode-title" dir="auto">
 				{entry.title}
@@ -435,7 +436,7 @@ export function PopupUnwatchedEpisode({
 				elapsed="0:00"
 				duration="—"
 				progress={0}
-				action={`Watch${entry.number === null ? "" : ` E${entry.number}`}`}
+				action={historyText().watchEpisode(entry.number === null ? "" : historyText().episodeSuffix(entry.number))}
 				disabled={busy}
 				onOpen={() => episode.sourceUrl.startsWith("https://www.primevideo.com/detail/") ? onOpen(episode.sourceUrl,0,episode.primeNavigation) : onOpen(episode.sourceUrl)}
 			/>

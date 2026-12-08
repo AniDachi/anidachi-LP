@@ -1,3 +1,8 @@
+import { chatText } from "./i18n/chat";
+import { friendsText } from "./i18n/friends";
+import { mediaText } from "./i18n/media";
+import { roomText } from "./i18n/room";
+import { settingsText } from "./i18n/settings";
 import { continueGuestEpisode, navigateToGuestPlayback } from "./guest-playback-navigation";
 import { bindHboMaxGuestExit, isHboMaxPlayerStarting } from "./source-adapters/hbomax/navigation";
 import { observeHboMaxRoomSource, clearHboMaxRoomSource } from "./source-adapters/hbomax/metadata";
@@ -905,19 +910,19 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 				}
 				setCatchUp(null);
 				if (syncStatus.kind === "waiting-for-host-ad") {
-					setPlaybackSyncNotice("Ad playing · room paused");
+					setPlaybackSyncNotice(roomText().adPaused);
 				} else if (syncStatus.kind === "watching-local-ad") {
 					setResumeSyncRequired(false);
-					setPlaybackSyncNotice("Ad playing · sync will resume automatically");
+					setPlaybackSyncNotice(roomText().adResume);
 				} else if (syncStatus.kind === "buffering") {
-					setPlaybackSyncNotice("Buffering · room paused");
+					setPlaybackSyncNotice(roomText().buffering);
 				} else if (syncStatus.kind === "resume-required") {
 					setPlaybackSyncNotice(syncStatus.reason === "interstitial-paused"
-						? "Resume the ad to continue syncing"
-						: "Playback needs your permission");
+						? roomText().resumeAd
+						: roomText().permission);
 					setResumeSyncRequired(true);
 				} else if (syncStatus.kind === "unsupported-media") {
-					setPlaybackSyncNotice("This video cannot be synchronized");
+					setPlaybackSyncNotice(roomText().unwatchable);
 				} else if (syncStatus.kind === "synced") {
 					setPlaybackSyncNotice(null);
 					setResumeSyncRequired(false);
@@ -2066,14 +2071,14 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 		: [];
 	const liveMediaAvailable = roomMediaSeatLimit > 0 && localHasMediaSeat && !(mediaV3 && !camsEnabled && camerasFull);
 	const mediaSeatText =
-		mediaV3 ? `${occupiedMediaSeatCount}/${roomMediaSeatLimit} media seats · ${currentMediaSnapshot?.participants.filter(p => p.cameraGranted).length ?? 0}/4 cameras` : versionedMedia ? `${currentMediaSnapshot?.participants.filter(p => p.cameraGranted).length ?? 0}/${currentMediaSnapshot?.capabilities.maxCameras ?? 4} cameras · ${currentMediaSnapshot?.participants.filter(p => p.microphoneGranted).length ?? 0}/${roomCapabilities && "maxMicrophones" in roomCapabilities ? roomCapabilities.maxMicrophones : 0} microphones` : roomMediaSeatLimit > 0
-			? `${Math.min(occupiedMediaSeatCount, roomMediaSeatLimit)}/${roomMediaSeatLimit} media seats`
-			: "No live media";
+		mediaV3 ? mediaText().occupancy(occupiedMediaSeatCount, roomMediaSeatLimit, currentMediaSnapshot?.participants.filter(p => p.cameraGranted).length ?? 0) : versionedMedia ? mediaText().devices(currentMediaSnapshot?.participants.filter(p => p.cameraGranted).length ?? 0, currentMediaSnapshot?.capabilities.maxCameras ?? 4, currentMediaSnapshot?.participants.filter(p => p.microphoneGranted).length ?? 0, roomCapabilities && "maxMicrophones" in roomCapabilities ? roomCapabilities.maxMicrophones : 0) : roomMediaSeatLimit > 0
+			? mediaText().seats(Math.min(occupiedMediaSeatCount, roomMediaSeatLimit), roomMediaSeatLimit)
+			: mediaText().noLive;
 	const mediaSeatSummaryText =
 		versionedMedia ? mediaSeatText : roomMediaSeatLimit > 0
-			? `${Math.min(occupiedMediaSeatCount, roomMediaSeatLimit)}/${roomMediaSeatLimit} media seats`
-			: "No media seats";
-	const roomPeopleCountText = `${participantCount}/${roomParticipantLimit} in room`;
+			? mediaText().seats(Math.min(occupiedMediaSeatCount, roomMediaSeatLimit), roomMediaSeatLimit)
+			: mediaText().noSeats;
+	const roomPeopleCountText = roomText().occupancy(participantCount, roomParticipantLimit);
 	const isHost = currentParticipant?.role === "host";
 	useEffect(() => {
 		if (roomId && adapterActive && adapter.provider === "hbomax" && currentParticipant?.role === "viewer")
@@ -3321,7 +3326,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 		if (nextEnabled) primeMediaBridge(clientRef.current)?.sendMediaCommand({type: "gesture", device: "camera"});
 		if (versionedMedia) {
 			if (mediaV3 && nextEnabled && (!localHasMediaSeat || camerasFull)) {
-				showTransientPanelNotice(!localHasMediaSeat ? "Media seat required" : "All 4 cameras are in use");
+				showTransientPanelNotice(!localHasMediaSeat ? mediaText().seatRequired : mediaText().camerasFull);
 				return;
 			}
 			if (clientRef.current.setMediaIntent("camera", nextEnabled) === "dropped") return;
@@ -3331,7 +3336,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 			return;
 		}
 		if (nextEnabled && roomIdRef.current && roomMediaSeatLimit <= 0) {
-			showTransientPanelNotice("Live media is not available in this room.");
+			showTransientPanelNotice(mediaText().unavailableRoom);
 			setPanelOpen(true);
 			return;
 		}
@@ -3339,8 +3344,8 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 		if (nextEnabled && roomIdRef.current && !localHasMediaSeat) {
 			showTransientPanelNotice(
 				localMediaSeatState === "requested"
-					? "Waiting for the host to approve live media."
-					: "Ask the host for a live media seat before turning on camera.",
+					? mediaText().pendingCamera
+					: mediaText().askCamera,
 			);
 			setPanelOpen(true);
 			return;
@@ -3411,10 +3416,10 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 			) {
 				showTransientPanelNotice(
 					!roomId
-						? "Join a room before enabling Open mic."
+						? mediaText().joinFirst
 						: localMediaSeatState === "requested"
-							? "Waiting for the host to approve live media."
-							: "A live media seat is required for Open mic.",
+							? mediaText().pendingMic
+							: mediaText().needMic,
 				);
 				return;
 			}
@@ -3626,12 +3631,12 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 		[adaptiveOverlayLayout, adaptiveOverlayLayoutRuntimeContext, displayLayout, overlayLayoutRuntimeContext],
 	);
 	const cameraControlDisabledReason =
-		mediaV3 && localHasMediaSeat && camerasFull && !camsEnabled ? "All 4 cameras are in use" :
+		mediaV3 && localHasMediaSeat && camerasFull && !camsEnabled ? mediaText().camerasFull :
 		roomMediaSeatLimit <= 0
-			? "Live media is not available in this room"
+			? mediaText().noMedia
 			: localMediaSeatState === "requested"
-				? "Waiting for the host to approve media access"
-				: "Media seat required";
+				? mediaText().pending
+				: mediaText().seatRequired;
 	const overlayCssVariables = {
 		...getOverlayLayoutRuntimeStyles(resolvedOverlayLayout),
 		...getRoomRailRuntimeStyles({
@@ -3931,12 +3936,12 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 							showFreeQuotaNotice(resetAt, free20, !free20);
 							terminateRoomSession("", undefined, !free20);
 						} else {
-							terminateRoomSession("The host's Free time is used up. You can join another room or create your own.");
+							terminateRoomSession(roomText().hostTimeUsed);
 						}
 					} else if (event.reason === "capability_expired") {
 						terminateRoomSession(event.hostingCutover
-							? "This Free room closed because creating rooms now requires Plus or Pro. You can still join rooms for free."
-							: "This room closed because the host's room access could not be renewed. You can still join rooms for free.");
+							? roomText().paidRequired
+							: roomText().accessEnded);
 					} else terminateRoomSession("", "room-closed");
 					return;
 				}
@@ -4266,7 +4271,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 						enqueueRoomCameraEnabledPersistence(false);
 						setAuthMessage(
 							event.message ||
-								"No live media seats are available in this room.",
+								mediaText().noSeatsAvailable,
 						);
 						setPanelOpen(true);
 						return;
@@ -4281,8 +4286,8 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 						// two tabs/devices of the same user (one active session).
 						const fallback =
 							event.code === "ROOM_FULL"
-								? "This watch room is full (max 4 people)."
-								: "This room was opened in another tab or device.";
+								? roomText().fullFour
+								: roomText().takenOver;
 						terminateRoomSession(event.message || fallback);
 					}
 					return;
@@ -4554,7 +4559,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 				const activeAccessToken = refreshed.accessToken;
 				if (!activeParticipant || !activeAccessToken) {
 					setPanelOpen(true);
-					setAuthMessage("Sign in to join Anidachi rooms.");
+					setAuthMessage(roomText().signInToJoin);
 					logDebug("overlay.room", "join skipped without auth", {
 						reason,
 						roomId: nextRoomId,
@@ -4573,7 +4578,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 					}
 					if (!verified || invitation.readRoom(location.href, targetFingerprint, activeParticipant.id) !== nextRoomId) {
 						invitation.consumeRoom();
-						setRoomTerminalMessage("This Prime Video invitation has expired or changed. Open the room link again.");
+						setRoomTerminalMessage(roomText().expiredPrime);
 						setPanelOpen(true);
 						return;
 					}
@@ -4895,7 +4900,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 						}
 
 						const message =
-							error instanceof Error ? error.message : "Room reconnect failed";
+							error instanceof Error ? error.message : roomText().reconnectFailed;
 						logDebug("overlay.room", "auto reconnect failed", {
 							attempt,
 							message,
@@ -4903,7 +4908,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 							roomId: reconnectRoomId,
 						});
 						if (!roomReconnectSuppressedRef.current) {
-							setAuthMessage("Connection lost. Reconnecting...");
+							setAuthMessage(roomText().reconnecting);
 							scheduleRoomReconnect(`${reason}:retry`);
 						}
 					})
@@ -5127,7 +5132,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 			);
 		} catch (error) {
 			setExtensionContextInvalidated(isExtensionContextInvalidatedError(error));
-			setAuthMessage(authErrorMessage(error, "Sign in failed"));
+			setAuthMessage(authErrorMessage(error, roomText().signInFailed));
 		} finally {
 			setAuthBusy(false);
 		}
@@ -5247,7 +5252,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 			setHostingPaywallOpen(false);
 			if (!activeParticipant || !activeAccessToken) {
 				setPanelOpen(true);
-				setAuthMessage("Sign in to create Anidachi rooms.");
+				setAuthMessage(roomText().signInToHost);
 				logDebug("overlay.room", "create skipped without participant", {
 					reason,
 				});
@@ -5258,7 +5263,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 			// another tab while one is already active here.
 			if (!(await acquireRoomTabLock())) {
 				setPanelOpen(true);
-				setAuthMessage("A watch room is already open in another tab.");
+				setAuthMessage(roomText().otherTab);
 				logDebug("overlay.room", "create blocked by tab lock", { reason });
 				return null;
 			}
@@ -5287,9 +5292,9 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 				const fromCatalog = browseMode.current;
 				const lobbyProvider = fromCatalog && ROOMS_PILOT ? popupRoomProvider(location.href) : null;
 				if (fromCatalog && (!lobbyProvider || lobbyProvider !== adapter.provider))
-					throw new Error("The page changed. Open Room and choose the platform again.");
+					throw new Error(roomText().pageChanged);
 				const source = fromCatalog ? null : adapter.getSourceDescriptor();
-        if (reason === "popup" && !fromCatalog && !source) throw new Error("Start the video, or create a room from the catalog.");
+        if (reason === "popup" && !fromCatalog && !source) throw new Error(roomText().startVideo);
 				if (!lobbyProvider && !source && requiresPlayableRoomSource(adapter.provider)) {
 					setPlayerSourcePending(true);
 					const provider = adapter.provider === "hbomax" ? "HBO Max" : "Prime Video";
@@ -5511,7 +5516,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 		const initialRoomId = hashRoomId ?? (primeRoomRestoreSuppressed ? null : persistedRoomId);
 		if (initialRoomId) {
 			if (!participant) {
-				setAuthMessage("Sign in to join Anidachi rooms.");
+				setAuthMessage(roomText().signInToJoin);
 				setPanelOpen(true);
 				return;
 			}
@@ -5584,7 +5589,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 				}
 
 				const message =
-					error instanceof Error ? error.message : "Failed to join room";
+					error instanceof Error ? error.message : roomText().joinFailed;
 				logDebug("overlay.room", "initial join failed", {
 					roomId: initialRoomId,
 					message,
@@ -5687,7 +5692,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 				return;
 			}
 
-			const message = authErrorMessage(error, "Failed to create room");
+			const message = authErrorMessage(error, roomText().createFailed);
 			logDebug("overlay.room", "manual create failed", { message });
 			setExtensionContextInvalidated(isExtensionContextInvalidatedError(error));
 			setAuthMessage(message);
@@ -5759,7 +5764,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 			);
 		} catch (error) {
 			const message =
-				error instanceof Error ? error.message : "Failed to end room";
+				error instanceof Error ? error.message : roomText().endFailed;
 			logDebug("overlay.room", "end failed", {
 				roomId: roomIdRef.current,
 				message,
@@ -5820,7 +5825,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 				departingSession.ownerUserId !== expectedUserId
 			) {
 				throw new Error(
-					"Could not verify this room session. Please try again.",
+					roomText().verifyFailed,
 				);
 			}
 
@@ -5860,7 +5865,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 			const message =
 				error instanceof Error
 					? error.message
-					: "Could not leave the room. Please try again.";
+					: roomText().leaveFailed;
 			logDebug("overlay.room", "leave failed", {
 				roomId: roomIdRef.current,
 				message,
@@ -5888,23 +5893,23 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 		const generation = authGenerationRef.current;
 		const current = () => owner && roomId && roomIdRef.current === roomId &&
 			authUserIdRef.current === owner && authGenerationRef.current === generation;
-		if (!current() || !roomId) throw new Error("No active room");
+		if (!current() || !roomId) throw new Error(roomText().inactive);
 		if (clientRef.current instanceof PrimeRoomClient) {
 			const session = storedRoomSessionRef.current;
-			if (!session || session.roomId !== roomId || session.ownerUserId !== owner) throw new Error("Room changed");
+			if (!session || session.roomId !== roomId || session.ownerUserId !== owner) throw new Error(roomText().changed);
 			const code = await readLiveRoomCode(roomId, session.participantSessionId);
 			if (!current() || storedRoomSessionRef.current?.participantSessionId !== session.participantSessionId)
-				throw new Error("Room changed");
+				throw new Error(roomText().changed);
 			return code;
 		}
 		// Reading a code must never reset the room or clear its existing link.
 		const { tokens } = await createCurrentParticipant({ requireVerified: true });
 		if (!tokens || !current() || tokens.user.id !== owner ||
 			roomAuthSessionKey(tokens) !== roomAuthSessionKeyRef.current) {
-			throw new Error("Room changed");
+			throw new Error(roomText().changed);
 		}
 		const code = await requestRoomCode(tokens.accessToken, roomId);
-		if (!current()) throw new Error("Room changed");
+		if (!current()) throw new Error(roomText().changed);
 		return code;
 	}, [roomId]);
 
@@ -5920,7 +5925,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 			code ?? invite,
 			async (text) => {
 				if (!navigator.clipboard) {
-					throw new Error("Clipboard API unavailable");
+					throw new Error(roomText().noClipboard);
 				}
 				await navigator.clipboard.writeText(text);
 			},
@@ -5942,7 +5947,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 		clearInviteNotice();
 		if (!activeRoomId) {
 			setPanelOpen(true);
-			showInviteNotice("Create a room before inviting friends.", "error");
+			showInviteNotice(friendsText().createFirst, "error");
 			setInviteTargetsLoading(false);
 			return;
 		}
@@ -5965,7 +5970,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 				roomIdRef.current === activeRoomId;
 			if (!accessToken) {
 				if (roomIdRef.current === activeRoomId && authGenerationRef.current === accountGeneration) {
-					showInviteNotice("Sign in to invite friends.", "error");
+					showInviteNotice(friendsText().signIn, "error");
 					setInviteTargetsLoading(false);
 				}
 				return;
@@ -5994,14 +5999,14 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 				inviteStatusRequestEpochRef.current === statusRequestEpoch
 			) {
 				showInviteNotice(
-					"Could not refresh invite status. Showing the latest available status.",
+					friendsText().staleStatus,
 					"error",
 				);
 				logDebug("overlay.invite", "status refresh failed", {
 					roomId: activeRoomId,
 					message: authErrorMessage(
 						inviteResult.error,
-						"Failed to load invite status",
+						friendsText().loadStatusFailed,
 					),
 				});
 			}
@@ -6011,7 +6016,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 			});
 		} catch (error) {
 			if (!isCurrentAccount() || roomIdRef.current !== activeRoomId || inviteTargetsRequestEpochRef.current !== targetsEpoch) return;
-			const message = authErrorMessage(error, "Failed to load invite targets");
+			const message = authErrorMessage(error, friendsText().loadTargetsFailed);
 			showInviteNotice(message, "error");
 			logDebug("overlay.invite", "targets failed", { message });
 		} finally {
@@ -6052,7 +6057,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 		} catch (error) {
 			logDebug("overlay.invite", "membership status refresh failed", {
 				roomId: activeRoomId,
-				message: authErrorMessage(error, "Failed to refresh invite status"),
+				message: authErrorMessage(error, friendsText().refreshFailed),
 			});
 		}
 	}, [refreshRoomActionIdentity]);
@@ -6139,7 +6144,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 					await refreshRoomActionIdentity("send-invite");
 				if (!isCurrent()) return;
 				if (!accessToken || !ownerUserId)
-					throw new Error("Sign in to invite friends.");
+					throw new Error(friendsText().signIn);
 				const requestKey = `${ownerUserId}:${activeRoomId}:${targetKey}`;
 				const clientActionId =
 					inviteActionIdsRef.current.get(requestKey) ?? crypto.randomUUID();
@@ -6159,15 +6164,15 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 				void refreshInviteStatusesForRoom();
 				showInviteNotice(
 					result.created
-						? `Invite sent to ${label}. Waiting for a response.`
-						: `An invite for ${label} already exists in this room.`,
+						? friendsText().sentTo(label)
+						: friendsText().alreadyInvited(label),
 					result.created ? "success" : "info",
 				);
 			} catch (error) {
 				if (!isCurrent()) return;
 				setInviteFailedTargets((previous) => new Set(previous).add(targetKey));
 				showInviteNotice(
-					authErrorMessage(error, "Could not send invitation. Try again."),
+					authErrorMessage(error, friendsText().inviteFailed),
 					"error",
 				);
 			} finally {
@@ -6246,12 +6251,12 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 			!identity.ownerUserId ||
 			identity.ownerUserId !== owner
 		)
-			throw new Error("Account changed. Open Add friend again.");
+			throw new Error(friendsText().accountChanged);
 		const link = await createFriendInviteLink(
 			identity.accessToken,
 			identity.ownerUserId,
 		);
-		if (!current()) throw new Error("Account changed. Open Add friend again.");
+		if (!current()) throw new Error(friendsText().accountChanged);
 		return link;
 	}, [refreshRoomActionIdentity]);
 
@@ -6300,7 +6305,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 	]);
 
 	const saveDiagnostics = async (mode: DiagnosticMode) => {
-		setDiagnosticStatus(`Saving ${mode}...`);
+		setDiagnosticStatus(settingsText().saving(mode));
 		try {
 			const p2pDiagnostics = await ghostCamSession.getDiagnostics();
 			const voiceDiagnostics = {
@@ -6343,14 +6348,14 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 
 			setDebugEntriesCount(getDebugEntryCount());
 			setDiagnosticStatus(
-				`Save dialog opened for ${response.filename ?? `${mode} diagnostics`}`,
+				settingsText().saveOpened(response.filename ?? settingsText().diagnostics(mode)),
 			);
 		} catch (error) {
 			logDebug("debug", "diagnostics save failed", {
 				errorName: error instanceof Error ? error.name : "UnknownError",
 				mode,
 			});
-			setDiagnosticStatus("Could not save diagnostics. Try again.");
+			setDiagnosticStatus(settingsText().saveFailed);
 		}
 	};
 
@@ -6359,7 +6364,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 		await clearDiagnosticsFromPage().catch(() => undefined);
 		setDiagnosticStatus(null);
 		setDebugEntriesCount(getDebugEntryCount());
-		setDiagnosticStatus("Logs cleared");
+		setDiagnosticStatus(settingsText().cleared);
 	};
 
 	const sendReaction = useCallback(
@@ -6531,8 +6536,8 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 		if (!localHasMediaSeat) {
 			setAuthMessage(
 				localMediaSeatState === "requested"
-					? "Waiting for the host to approve live media."
-					: "Ask the host for a live media seat before using push to talk.",
+					? mediaText().pendingVoice
+					: mediaText().askVoice,
 			);
 			setPanelOpen(true);
 			return;
@@ -7113,14 +7118,14 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 	const accountDisplayName =
 		accountUser?.displayName ??
 		participant?.displayName ??
-		(identityLoaded ? "Sign in to Anidachi" : "Checking account");
+		(identityLoaded ? roomText().signInBrand : roomText().checkingAccount);
 	const accountAvatarLabel =
 		accountUser?.displayName ??
 		participant?.displayName ??
 		(identityLoaded ? "A" : "...");
 	const accountHelperText = identityLoaded
-		? "Create rooms and invite friends"
-		: "Checking account...";
+		? roomText().createAndInvite
+		: roomText().checking;
 
 	return (
 		<div
@@ -7178,7 +7183,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 					<button type="button" className="catalog-return-to-video"
 						onClick={backToCatalogVideo}>
 						<Play size={12} fill="currentColor" aria-hidden="true" />
-						<span className="catalog-return-label">Back to video</span>
+						<span className="catalog-return-label">{roomText().backToVideo}</span>
 					</button>
 				)}
 				{capsuleNotice.present && capsuleNoticeKind ? <Free20WarningNotice
@@ -7191,7 +7196,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 				<button
 					aria-controls="anidachi-mini-panel"
 					aria-expanded={panelOpen}
-					aria-label={`${panelOpen ? "Close" : "Open"} Anidachi controls`}
+					aria-label={roomText().controlsAction(panelOpen ? roomText().close : roomText().open)}
 					className="top-bubble"
 					onBlur={topBubbleReveal.handleBubbleBlur}
 					onFocus={topBubbleReveal.handleBubbleFocus}
@@ -7224,13 +7229,13 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 					className="mini-panel"
 					data-guarded-panel={guardedPanelOpen || undefined}
 					id="anidachi-mini-panel"
-					aria-label="Anidachi controls"
+					aria-label={roomText().controls}
 					ref={miniPanelRef}
 					{...overlayInteractionBoundaryProps}
 				>
 					<div className="panel-header">
 						<div className="panel-account">
-							<a className="mini-avatar panel-account-avatar panel-account-link" href={new URL("/account", WEB_HTTP_BASE).href} target="_blank" rel="noopener noreferrer" aria-label="Open your account in a new tab" title="Open your account">
+							<a className="mini-avatar panel-account-avatar panel-account-link" href={new URL("/account", WEB_HTTP_BASE).href} target="_blank" rel="noopener noreferrer" aria-label={roomText().accountNewTab} title={roomText().account}>
 								{identityLoaded ? initials(accountAvatarLabel) : null}
 							</a>
 							<div className="panel-account-copy">
@@ -7255,7 +7260,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 							</div>
 						</div>
 						<div className="panel-header-actions">
-							{accountHostingTime.mode === "legacy" && quotaExhausted && displayedQuotaNotice?.kind === "exhausted" && displayedQuotaNotice.remainingSeconds !== null ? <span role="timer" aria-label="Free time used up" aria-live="off"><PanelTimeCounter seconds={0} /></span> : null}
+							{accountHostingTime.mode === "legacy" && quotaExhausted && displayedQuotaNotice?.kind === "exhausted" && displayedQuotaNotice.remainingSeconds !== null ? <span role="timer" aria-label={roomText().timeUsed} aria-live="off"><PanelTimeCounter seconds={0} /></span> : null}
 							{identityLoaded && !authAuthenticated ? (
 								<button
 									className="button compact panel-sign-in-button"
@@ -7265,7 +7270,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 										authBusy || !identityLoaded || extensionContextInvalidated
 									}
 								>
-									Sign in
+									{roomText().signIn}
 								</button>
 							) : null}
 							{roomId && currentParticipant && !joiningRoom ? (
@@ -7282,10 +7287,10 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 										}
 									microphoneDisabledReason={
 											!p2pSessionActive
-												? "Connecting to room"
+												? roomText().connecting
 												: localMediaSeatState === "requested"
-													? "Waiting for the host to approve media access"
-													: "Media seat required"
+													? mediaText().pending
+													: mediaText().seatRequired
 										}
 									microphoneStatus={ghostCamSession.microphoneStatus}
 									microphoneFeedback={ghostCamSession.voiceMessage}
@@ -7303,11 +7308,11 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 					{quotaExhausted ? <>
 						<FreeQuotaNotice state={displayedQuotaNotice!} onRetry={refreshDisplayedQuota} compact
 							dailyFree={accountHostingTime.mode === "free20"} renewal={accountHostingTime.renewal} />
-						<div className="panel-actions room-empty"><a className="button primary panel-primary-action panel-limit-plans" href={new URL("/pricing", WEB_HTTP_BASE).href} target="_blank" rel="noopener noreferrer">View plans<ArrowUpRight size={15} aria-hidden="true" /></a></div>
+						<div className="panel-actions room-empty"><a className="button primary panel-primary-action panel-limit-plans" href={new URL("/pricing", WEB_HTTP_BASE).href} target="_blank" rel="noopener noreferrer">{roomText().plans}<ArrowUpRight size={15} aria-hidden="true" /></a></div>
 					</> : <PanelRoomActions key={roomAuthSessionKeyRef.current ?? "anonymous"}
 						scopeKey={`${roomAuthSessionKeyRef.current}:${roomGeneration}:${sourceGeneration}:${connectionGenerationRef.current}:${isConnected}`}
 						roomId={roomId} roomReady={isConnected && roomSnapshotReady} isHost={isHost} label={primaryRoomActionLabel}
-						closing={roomExitPending} closingLabel={roomLeaving.closing ? "Leaving room" : "Closing room"}
+						closing={roomExitPending} closingLabel={roomLeaving.closing ? roomText().leaving : roomText().closing}
 						joining={joiningRoom}
 						checkingPrime={initialPrimeLaunchRef.current?.waiting}
 						onRetryJoin={canRetryPrimeInvite ? () => {
@@ -7356,7 +7361,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 									type="button"
 									onClick={reloadPage}
 								>
-									Reload page
+									{roomText().reload}
 								</button>
 							) : null}
 						</div>
@@ -7373,7 +7378,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 
 					{playerSourcePending && adapterActive ? (
 						<div className="playback-sync-notice" role="status">
-							<span>{adapter.provider === "hbomax" ? "Waiting for HBO Max playback…" : "Waiting for Prime Video title information…"}</span>
+							<span>{adapter.provider === "hbomax" ? roomText().waitingHbo : roomText().waitingPrime}</span>
 						</div>
 					) : null}
 					{currentResourceEntry ? (
@@ -7390,7 +7395,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 									onClick={() => playbackSyncController.resumeFromUserGesture()}
 									type="button"
 								>
-									Resume sync
+									{roomText().resumeSync}
 								</button>
 							) : null}
 						</div>
@@ -7440,7 +7445,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 								size={15}
 								strokeWidth={1.8}
 							/>
-							<span className="settings-section-title-label">Settings</span>
+							<span className="settings-section-title-label">{settingsText().settings}</span>
 						</div>
 						<div className="settings-shell">
 							<div
@@ -7454,7 +7459,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 									.join(" ")}
 							>
 								<div
-									aria-label="Settings sections"
+									aria-label={settingsText().sections}
 									className="settings-category-scroll"
 									data-active-category={settingsPanelCategory}
 									onClickCapture={handleSettingsCategoryClickCapture}
@@ -7505,12 +7510,12 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 										<div className="settings-toggle-row">
 											<div className="settings-toggle-heading">
 												<span className="settings-toggle-switch-label">
-													Quick reactions
+													{settingsText().reactions}
 												</span>
 												<span className="settings-help">
 													<button
 														aria-describedby={quickReactionsHelpId}
-														aria-label="About quick reactions"
+														aria-label={settingsText().aboutReactions}
 														className="settings-help-trigger"
 														type="button"
 													>
@@ -7525,14 +7530,13 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 														id={quickReactionsHelpId}
 														role="tooltip"
 													>
-														Assign emojis to keys 1–0. Press a number during a
-														room to send a quick reaction.
+														{settingsText().shortcutHelp}
 													</span>
 												</span>
 											</div>
 											<button
 												aria-checked={reactionsEnabled}
-												aria-label="Quick reactions"
+												aria-label={settingsText().reactions}
 												className="settings-toggle-switch"
 												data-state={reactionsEnabled ? "on" : "off"}
 												onClick={handleReactionsEnabledToggle}
@@ -7589,23 +7593,23 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 									<div className="settings-panel-stack">
 										<div className="debug-box">
 											<div className="debug-line">
-												<span>Build</span>
+												<span>{settingsText().build}</span>
 												<strong>{ANIDACHI_BUILD_ID}</strong>
 											</div>
 											<div className="debug-line">
-												<span>Adapter</span>
+												<span>{settingsText().adapter}</span>
 												<strong>{adapter.id}</strong>
 											</div>
 											<div className="debug-line">
-												<span>Media</span>
+												<span>{settingsText().media}</span>
 												<strong>P2P</strong>
 											</div>
 											<div className="debug-line">
-												<span>Seats</span>
+												<span>{settingsText().seats}</span>
 												<strong>{mediaSeatText}</strong>
 											</div>
 											<div className="debug-line">
-												<span>Logs</span>
+												<span>{settingsText().logs}</span>
 												<strong>{debugEntriesCount}</strong>
 											</div>
 											<div className="debug-actions">
@@ -7614,21 +7618,21 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 													type="button"
 													onClick={() => saveDiagnostics("light")}
 												>
-													Save light
+													{settingsText().saveLight}
 												</button>
 												<button
 													className="button"
 													type="button"
 													onClick={() => saveDiagnostics("full")}
 												>
-													Save full
+													{settingsText().saveFull}
 												</button>
 												<button
 													className="button"
 													type="button"
 													onClick={clearDebug}
 												>
-													Clear
+													{settingsText().clear}
 												</button>
 											</div>
 											{diagnosticStatus ? (
@@ -7638,8 +7642,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 											) : null}
 										</div>
 										<div className="footnote">
-											Debug logging is temporarily always on. Media transport is
-											P2P-only.
+											{settingsText().debugNote}
 										</div>
 									</div>
 								) : null}
@@ -7682,7 +7685,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 					<div className="message-composer-emoji">
 						<button
 							aria-expanded={messageComposerEmojiOpen}
-							aria-label="Choose emoji"
+							aria-label={chatText().chooseEmoji}
 							className="message-composer-emoji-button"
 							onClick={() => setMessageComposerEmojiOpen((value) => !value)}
 							type="button"
@@ -7704,20 +7707,20 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 						) : null}
 					</div>
 					<input
-						aria-label="Anidachi message"
+						aria-label={chatText().message}
 						maxLength={140}
 						onChange={(event) =>
 							setMessageComposerText(event.currentTarget.value)
 						}
 						onKeyDown={handleMessageComposerKeyDown}
 						onKeyUp={stopNativeEvent}
-						placeholder="Type a quick reaction"
+						placeholder={chatText().placeholder}
 						ref={messageComposerInputRef}
 						type="text"
 						value={messageComposerText}
 					/>
 					<button
-						aria-label="Send message"
+						aria-label={chatText().send}
 						className="message-composer-send"
 						disabled={!messageComposerText.trim()}
 						type="submit"
@@ -7725,13 +7728,13 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 						<SendHorizontal size={15} />
 					</button>
 					<button
-						aria-label="Close message"
+						aria-label={chatText().close}
 						className="message-composer-close"
 						onClick={closeMessageComposer}
 						title={
 							navigator.platform.startsWith("Mac")
-								? "Close without sending (⌥ Option + C)"
-								: "Close without sending (Alt + C)"
+								? chatText().closeMac
+								: chatText().closeOther
 						}
 						type="button"
 					>
@@ -7820,7 +7823,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 
 					{catchUp ? (
 						<div className="catch-up">
-							{Math.abs(catchUp.drift).toFixed(1)}s out of sync
+							{roomText().drift(Math.abs(catchUp.drift).toFixed(1))}
 							<button
 								className="button primary"
 								type="button"
@@ -7833,7 +7836,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 									playbackSyncController.catchUpFromUserGesture();
 								}}
 							>
-								Catch up
+								{roomText().catchUp}
 							</button>
 						</div>
 					) : null}
@@ -8068,7 +8071,7 @@ function LiveChatColumn({
 				const isFallback =
 					message.reaction.userId === fallbackParticipantId && !participant;
 				const displayName =
-					participant?.displayName ?? (isFallback ? "You" : "Friend");
+					participant?.displayName ?? (isFallback ? roomText().you : roomText().friend);
 				const style = {
 					"--chat-name-color": getLiveChatNameColor(message.reaction.userId),
 				} as CSSProperties;
@@ -8212,27 +8215,27 @@ function clearRoomHash(invite?: ReturnType<typeof captureHboLobbyInvite>): void 
 
 function roomJoinUnavailableMessage(error: { status?: number }): string {
   if (isQuotaExhaustedError(error)) {
-    return "The host's Free time is used up. You can join another room or create your own.";
+    return roomText().hostTimeUsed;
   }
   if (isHostingSubscriptionRequiredError(error)) {
-    return "This room needs a host with Plus or Pro. You can join another paid host’s room for free.";
+    return roomText().needsHost;
   }
-  if (error.status === 426) return "Update Anidachi to join this room.";
+  if (error.status === 426) return roomText().updateRequired;
 	if (error.status === 404) {
-		return "This watch room is no longer available.";
+		return roomText().unavailable;
 	}
 
-	return "This watch room is not available for this account.";
+	return roomText().denied;
 }
 
 function roomTerminalCloseMessage(code: number): string {
 	if (code === ROOM_SESSION_TAKEN_OVER_CLOSE_CODE) {
-		return "This room was opened in another tab or device.";
+		return roomText().takenOver;
 	}
 	if (code === ROOM_FULL_CLOSE_CODE) {
-		return "This watch room is full.";
+		return roomText().full;
 	}
-	return "Watch room ended.";
+	return roomText().ended;
 }
 
 function activeRoomConflictMessage(
@@ -8243,12 +8246,12 @@ function activeRoomConflictMessage(
 		return ACTIVE_ROOM_CONFLICT_MESSAGE;
 	}
 	if (provider === "youtube") {
-		return "You already have an active watch room on YouTube.";
+		return roomText().activeYouTube;
 	}
 	if (provider === "crunchyroll") {
-		return "You already have an active watch room on Crunchyroll.";
+		return roomText().activeCrunchyroll;
 	}
-	return "You already have an active watch room on another supported site.";
+	return roomText().activeElsewhere;
 }
 
 function shouldOpenPanelForInitialRoom(

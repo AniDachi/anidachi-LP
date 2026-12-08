@@ -1,3 +1,4 @@
+import { errorsText } from "./i18n/errors";
 import {
   type AccountInboxResponse,
   AccountInboxResponseSchema,
@@ -10,7 +11,7 @@ import { withInvitationHttpDeadline } from "./invitation-http-deadline";
 import { createWebsiteRoomHeaders, RoomApiError } from "./room-client";
 
 const ACCOUNT_INBOX_HTTP_MESSAGE_TYPE = "ANIDACHI_ACCOUNT_INBOX_HTTP";
-const INVALID_ACCOUNT_RESPONSE_MESSAGE = "Account data is temporarily unavailable. Try again.";
+const INVALID_ACCOUNT_RESPONSE_MESSAGE = errorsText().accountData;
 
 export class AccountInboxUnauthorizedError extends RoomApiError {}
 
@@ -74,7 +75,7 @@ export async function listAccountInboxFromApi(accessToken: string): Promise<Acco
       headers: createWebsiteRoomHeaders(accessToken),
       signal,
     });
-    if (!response.ok) throw await accountInboxHttpError(response, "Failed to load inbox");
+    if (!response.ok) throw await accountInboxHttpError(response, errorsText().loadInbox);
     return parseAccountInboxResponse(await decodeAccountInboxResponse(response));
   });
 }
@@ -94,7 +95,7 @@ export async function markAccountInboxItemsSeenFromApi(
       body: JSON.stringify(payload),
       signal,
     });
-    if (!response.ok) throw await accountInboxHttpError(response, "Failed to update inbox");
+    if (!response.ok) throw await accountInboxHttpError(response, errorsText().updateInbox);
     return parseAccountInboxResponse(await decodeAccountInboxResponse(response));
   });
 }
@@ -114,7 +115,7 @@ export async function handleAccountInboxHttpMessage(
     }
     return {
       ok: false,
-      error: error instanceof Error ? error.message : "Inbox request failed",
+      error: error instanceof Error ? error.message : errorsText().inbox,
     };
   }
 }
@@ -138,7 +139,7 @@ function accountInboxFromBridge(value: unknown): AccountInboxResponse {
   if (!isRecord(value)) throw new Error("Inbox bridge did not return a response");
   if (value.ok !== true) {
     throw new RoomApiError(
-      typeof value.error === "string" ? value.error : "Inbox request failed",
+      typeof value.error === "string" ? value.error : errorsText().inbox,
       typeof value.code === "string" ? value.code : undefined,
     );
   }

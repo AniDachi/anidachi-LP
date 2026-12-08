@@ -1,3 +1,4 @@
+import { historyText } from "./i18n/history";
 import { PopupSettingRow } from "./popup-setting-row";
 import { WatchHistoryPreferencesResponseSchema } from "@anidachi/protocol";
 import { useEffect, useRef, useState } from "react";
@@ -59,7 +60,7 @@ function HistoryConsent({
 				setEnabled(parsed.data.preferences.youtubeHistoryEnabled);
 			} else
 				setError(
-					"Could not refresh your history preference. You can still change it here.",
+					historyText().refreshSettingsFailed,
 				);
 		});
 		const unsubscribe = client.subscribe?.(ownerUserId, (snapshot) => {
@@ -96,7 +97,7 @@ function HistoryConsent({
 		pending.current = false;
 		if (!response.ok) {
 			setEnabled(before);
-			setError("Could not save your history preference. Please try again.");
+			setError(historyText().saveSettingsFailed);
 		}
 		// Success can omit data: the background has committed explicit browser-local
 		// consent and queued account mirroring, including while offline.
@@ -104,7 +105,7 @@ function HistoryConsent({
 	};
 	return (
 		<>
-			<PopupSettingRow label="Include YouTube" description="Also save the videos you watch on YouTube."
+			<PopupSettingRow label={historyText().youtube} description={historyText().youtubeHelp}
                 checked={enabled} busy={busy} onChange={() => void update()} />
 			{error ? (
 				<p className="popup-local-settings-error" role="alert">

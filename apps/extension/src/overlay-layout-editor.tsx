@@ -1,3 +1,4 @@
+import { settingsText } from "./i18n/settings";
 import { Check, MessageCircle, RotateCcw, Video } from "lucide-react";
 import {
 	type CSSProperties,
@@ -88,14 +89,14 @@ const CHAT_TEXT_SCALE_OPTIONS: ReadonlyArray<{
 	label: string;
 	value: OverlayLayoutTextScale;
 }> = [
-	{ label: "Small", value: "compact" },
-	{ label: "Medium", value: "normal" },
-	{ label: "Large", value: "large" },
+	{ label: settingsText().small, value: "compact" },
+	{ label: settingsText().medium, value: "normal" },
+	{ label: settingsText().large, value: "large" },
 	{ label: "XL", value: "xlarge" },
 ];
 
 function formatChatWidth(width: number): string {
-	return width === 1 ? "1 column" : `${width} columns`;
+	return width === 1 ? settingsText().oneColumn : settingsText().columns(width);
 }
 
 export function OverlayLayoutEditor({
@@ -464,7 +465,7 @@ export function OverlayLayoutEditor({
 				mountedRef.current &&
 				applyGenerationRef.current === applyGeneration
 			) {
-				setErrorMessage("Layout could not be saved.");
+				setErrorMessage(settingsText().layoutSaveFailed);
 			}
 		} finally {
 			if (
@@ -521,14 +522,13 @@ export function OverlayLayoutEditor({
 	};
 
 	return (
-		<section className="layout-editor-v2" aria-label="Overlay layout editor">
+		<section className="layout-editor-v2" aria-label={settingsText().editor}>
 			<p className="sr-only" id="anidachi-layout-editor-instructions">
-				Select a layout object, then use arrow keys to move it one grid cell.
-				Press Escape to restore the position from the start of the current move.
+				{settingsText().instructions}
 			</p>
 			<div
 				aria-describedby="anidachi-layout-editor-instructions"
-				aria-label="Overlay layout preview"
+				aria-label={settingsText().preview}
 				role="group"
 				ref={previewRef}
 				className="layout-preview-v2"
@@ -580,7 +580,7 @@ export function OverlayLayoutEditor({
 						<button
 							key="video-leader"
 							type="button"
-							aria-label="Move video"
+							aria-label={settingsText().moveVideo}
 							aria-describedby="anidachi-layout-editor-instructions"
 							aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Escape"
 							aria-pressed={selectedObject === "video"}
@@ -613,7 +613,7 @@ export function OverlayLayoutEditor({
 
 				<button
 					type="button"
-					aria-label="Move chat"
+					aria-label={settingsText().moveChat}
 					aria-describedby="anidachi-layout-editor-instructions"
 					aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Escape"
 					aria-pressed={selectedObject === "chat"}
@@ -664,7 +664,7 @@ export function OverlayLayoutEditor({
 
 			<div
 				className="layout-object-selector-v2"
-				aria-label="Layout object"
+				aria-label={settingsText().object}
 				role="group"
 			>
 				<button
@@ -674,7 +674,7 @@ export function OverlayLayoutEditor({
 					onClick={() => setSelectedObject("video")}
 				>
 					<Video aria-hidden="true" size={15} strokeWidth={2.2} />
-					Video
+					{settingsText().video}
 				</button>
 				<button
 					type="button"
@@ -683,7 +683,7 @@ export function OverlayLayoutEditor({
 					onClick={() => setSelectedObject("chat")}
 				>
 					<MessageCircle aria-hidden="true" size={15} strokeWidth={2.2} />
-					Chat
+					{settingsText().chat}
 				</button>
 			</div>
 
@@ -692,21 +692,21 @@ export function OverlayLayoutEditor({
 					<SteppedSettingSlider
 						disabled={saving}
 						endLabel={GHOST_CAM_SIZE_STEPS.at(-1)?.label ?? "XL"}
-						label="Camera size"
+						label={settingsText().cameraSize}
 						max={GHOST_CAM_SIZE_STEPS.length - 1}
 						min={0}
 						onValueChange={handleCameraSizeChange}
-						startLabel={GHOST_CAM_SIZE_STEPS[0]?.label ?? "Small"}
+						startLabel={GHOST_CAM_SIZE_STEPS[0]?.label ?? settingsText().small}
 						value={draft.video.sizeStep}
 						valueLabel={
-							GHOST_CAM_SIZE_STEPS[draft.video.sizeStep]?.label ?? "Medium"
+							GHOST_CAM_SIZE_STEPS[draft.video.sizeStep]?.label ?? settingsText().medium
 						}
 					/>
 				</div>
 			) : (
 				<div className="layout-controls-v2" data-layout-controls="chat">
 					<div
-						aria-label="Chat display mode"
+						aria-label={settingsText().chatDisplay}
 						className="layout-chat-mode-segmented-v2"
 						data-state={chatDisplayMode}
 						role="group"
@@ -717,7 +717,7 @@ export function OverlayLayoutEditor({
 							onClick={() => onChatDisplayModeChange("live")}
 							type="button"
 						>
-							Live
+							{settingsText().live}
 						</button>
 						<button
 							aria-pressed={chatDisplayMode === "history"}
@@ -725,42 +725,42 @@ export function OverlayLayoutEditor({
 							onClick={() => onChatDisplayModeChange("history")}
 							type="button"
 						>
-							History
+							{settingsText().history}
 						</button>
 					</div>
 					<SteppedSettingSlider
 						disabled={saving}
-						endLabel="Wide"
-						label="Chat width"
+						endLabel={settingsText().wide}
+						label={settingsText().chatWidth}
 						max={OVERLAY_LAYOUT_MAX_CHAT_WIDTH}
 						min={OVERLAY_LAYOUT_MIN_CHAT_WIDTH}
 						onValueChange={handleChatWidthChange}
-						startLabel="Narrow"
+						startLabel={settingsText().narrow}
 						value={draft.chat.width}
 						valueLabel={formatChatWidth(draft.chat.width)}
 					/>
 					<SteppedSettingSlider
 						disabled={saving}
 						endLabel={CHAT_TEXT_SCALE_OPTIONS.at(-1)?.label ?? "XL"}
-						label="Text scale"
+						label={settingsText().textScale}
 						max={CHAT_TEXT_SCALE_OPTIONS.length - 1}
 						min={0}
 						onValueChange={handleTextScaleChange}
-						startLabel={CHAT_TEXT_SCALE_OPTIONS[0]?.label ?? "Small"}
+						startLabel={CHAT_TEXT_SCALE_OPTIONS[0]?.label ?? settingsText().small}
 						value={Math.max(0, textScaleIndex)}
 						valueLabel={
-							CHAT_TEXT_SCALE_OPTIONS[textScaleIndex]?.label ?? "Medium"
+							CHAT_TEXT_SCALE_OPTIONS[textScaleIndex]?.label ?? settingsText().medium
 						}
 					/>
 					<SteppedSettingSlider
 						ariaValueText={
 							draft.chat.maxMessages === "fill"
-								? `Fill · ${fillMessageCapacity}`
-								: `${draft.chat.maxMessages} messages`
+								? settingsText().fillCount(fillMessageCapacity)
+								: settingsText().messageCount(draft.chat.maxMessages)
 						}
 						disabled={saving}
-						endLabel="Fill"
-						label="Visible messages"
+						endLabel={settingsText().fill}
+						label={settingsText().visibleMessages}
 						max={messageSliderMax}
 						min={OVERLAY_LAYOUT_MIN_MESSAGES}
 						onValueChange={handleMessageCountChange}
@@ -768,14 +768,14 @@ export function OverlayLayoutEditor({
 						value={messageSliderValue}
 						valueLabel={
 							draft.chat.maxMessages === "fill"
-								? `Fill · ${fillMessageCapacity}`
+								? settingsText().fillCount(fillMessageCapacity)
 								: `${draft.chat.maxMessages}`
 						}
 					/>
 					<SteppedSettingSlider
 						disabled={saving}
 						endLabel="100%"
-						label="Text opacity"
+						label={settingsText().opacity}
 						max={100 - OVERLAY_LAYOUT_MIN_CHAT_TRANSPARENCY}
 						min={100 - OVERLAY_LAYOUT_MAX_CHAT_TRANSPARENCY}
 						onValueChange={handleTextOpacityChange}
@@ -790,7 +790,7 @@ export function OverlayLayoutEditor({
 			<div className="layout-editor-actions-v2">
 				<button type="button" disabled={saving || clean} onClick={handleRevert}>
 					<RotateCcw aria-hidden="true" size={15} strokeWidth={2.2} />
-					Revert
+					{settingsText().revert}
 				</button>
 				<button
 					type="button"
@@ -798,7 +798,7 @@ export function OverlayLayoutEditor({
 					onClick={() => void handleApply()}
 				>
 					<Check aria-hidden="true" size={16} strokeWidth={2.4} />
-					{saving ? "Applying" : "Apply"}
+					{saving ? settingsText().applying : settingsText().apply}
 				</button>
 			</div>
 			{errorMessage !== null ? <p role="status">{errorMessage}</p> : null}

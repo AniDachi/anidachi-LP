@@ -1,3 +1,4 @@
+import { historyText } from "./i18n/history";
 import type {PrimeNavigation} from "@anidachi/protocol";
 import {startPrimeResume,findPrimeNavigation} from "./prime-launch-client";
 import { PopupPlatformCarousel } from "./popup-platform-carousel";
@@ -105,7 +106,7 @@ export function PopupWatchHistoryPanel({
 			refreshSignal={refreshSignal}
 		/>
 	) : (
-		<div className="popup-empty">Sign in to sync watch history.</div>
+		<div className="popup-empty">{historyText().signIn}</div>
 	);
 }
 
@@ -393,7 +394,7 @@ function WatchDrawer({
 				return true;
 			} catch {
 				if (current())
-					setRecoveryError("Could not refresh watch history. Please retry.");
+					setRecoveryError(historyText().refreshFailed);
 				return false;
 			} finally {
 				if (current()) {
@@ -652,7 +653,7 @@ function WatchDrawer({
 			await work();
 		} catch {
 			if (actionGeneration.current === token)
-				setActionError("Could not complete this action. Please retry.");
+				setActionError(historyText().actionFailed);
 		}
 		if (actionGeneration.current === token) setBusy(null);
 	};
@@ -724,18 +725,18 @@ function WatchDrawer({
 		});
 	const error = actionError ?? recoveryError ?? browsing.error;
 	if (accessStatus === "checking" && !showAccessCheck)
-		return <section className="popup-watch-screen" aria-label="Watch History" aria-busy="true" />;
+		return <section className="popup-watch-screen" aria-label={historyText().title} aria-busy="true" />;
 	if (!accessAllowed)
 		return (
-			<section className="popup-watch-screen" aria-label="Watch History">
+			<section className="popup-watch-screen" aria-label={historyText().title}>
 				<div className="popup-empty" role="status">
 					{accessStatus === "checking"
-						? "Checking history access..."
+						? historyText().checking
 						: accessStatus === "plan-required"
-							? "Recording new progress needs your own Plus or Pro plan. Use Manage history to view, resume or delete your saved videos."
+							? historyText().pausedRecording
 							: accessStatus === "upgrade-required"
-								? "Update AniDachi to use personal history."
-								: "History access is temporarily unavailable. Please retry."}
+								? historyText().update
+								: historyText().unavailable}
 				</div>
 				<footer className="popup-watch-footer">
 					{accessStatus === "plan-required" ? (
@@ -745,14 +746,14 @@ function WatchDrawer({
 								openUrl(new URL("/pricing", WEB_HTTP_BASE).toString())
 							}
 						>
-							View plans
+							{historyText().plans}
 						</button>
 					) : (
 						<button
 							type="button"
 							onClick={() => setRefresh((value) => value + 1)}
 						>
-							Retry history access
+							{historyText().retryAccess}
 						</button>
 					)}
 					<button
@@ -763,7 +764,7 @@ function WatchDrawer({
 							)
 						}
 					>
-						Manage history
+						{historyText().manageHistory}
 					</button>
 				</footer>
 			</section>
@@ -772,15 +773,15 @@ function WatchDrawer({
 		<section
 			ref={watchRootRef}
 			className="popup-watch-screen"
-			aria-label="Watch History"
+			aria-label={historyText().title}
 		>
 			{accessStatus === "read-only" || snapshot?.captureAllowed === false ? (
 				<aside className="popup-watch-plan-notice" role="status">
 					<div>
-						<strong>History recording is paused</strong>
-						<span>Save new progress with Plus or Pro.</span>
+						<strong>{historyText().paused}</strong>
+						<span>{historyText().upgradeHelp}</span>
 					</div>
-					<button type="button" aria-label="Upgrade to Plus or Pro" onClick={() => openUrl(new URL("/pricing", WEB_HTTP_BASE).toString())}>Upgrade</button>
+					<button type="button" aria-label={historyText().upgradeTitle} onClick={() => openUrl(new URL("/pricing", WEB_HTTP_BASE).toString())}>{historyText().upgrade}</button>
 				</aside>
 			) : null}
 			<PopupWatchCapacityNotice ownerUserId={ownerUserId} accountGeneration={accessState.generation}
@@ -790,9 +791,9 @@ function WatchDrawer({
 				<div className="popup-watch-search">
 					<Search aria-hidden="true" size={15} />
 					<input
-						aria-label="Search watch history"
+						aria-label={historyText().searchHistory}
 						type="search"
-						placeholder="Search"
+						placeholder={historyText().search}
 						maxLength={200}
 						ref={searchRef}
 						value={search}
@@ -800,7 +801,7 @@ function WatchDrawer({
 					/>
 					{search ? (
 						<button
-							aria-label="Clear watch history search"
+							aria-label={historyText().clearSearch}
 							type="button"
 							onClick={() => {
 								changeSearch("");
@@ -832,48 +833,47 @@ function WatchDrawer({
 			>
 				<span role="status">
 					{recovering
-						? "Recovering watch history..."
+						? historyText().recovering
 						: browsing.loading
 							? browsing.pages.length
-								? "Updating..."
-								: "Loading watch history..."
+								? historyText().updating
+								: historyText().loadingHistory
 							: ""}
 				</span>
 				{error || snapshot?.capturePaused ? (
 					<button
-						aria-label="Retry watch history"
+						aria-label={historyText().retryHistory}
 						className="popup-watch-refresh"
 						disabled={recovering || browsing.loading || Boolean(busy)}
 						type="button"
 						onClick={refreshHistory}
 					>
 						<RefreshCw aria-hidden="true" size={12} />
-						Retry
+						{historyText().retry}
 					</button>
 				) : null}
 			</div>
 			{snapshot?.capturePaused ? (
 				<div className="popup-social-empty" data-tone="error">
-					Watch History is paused because browser storage is full.
+					{historyText().pausedTitle}
 				</div>
 			) : null}
 			{snapshot?.retiredUnprovenCount ? (
 				<div className="popup-social-empty" data-tone="warning">
-					Older pending history could not be verified and was not uploaded. Your
-					saved history is retained.
+					{historyText().oldPending}
 				</div>
 			) : null}
 			{oldOwnerPending ? (
 				<div className="popup-social-empty" data-tone="warning">
-					<span>Pending history from another account</span>
+					<span>{historyText().pendingOther}</span>
 					<button
-						aria-label="Discard pending history from another account"
+						aria-label={historyText().discardTitle}
 						disabled={Boolean(busy)}
 						type="button"
 						onClick={() => {
 							if (
 								!client.confirmDiscard(
-									"Discard pending Watch History from another account?",
+									historyText().discardQuestion,
 								)
 							)
 								return;
@@ -890,7 +890,7 @@ function WatchDrawer({
 							});
 						}}
 					>
-						Discard
+						{historyText().discard}
 					</button>
 				</div>
 			) : null}
@@ -938,9 +938,9 @@ function WatchDrawer({
 						const stream = browsing.providers[provider as keyof typeof browsing.providers];
 						if (!stream.nextCursor || !dates.ok) return null;
 						return <button key={provider} type="button" className="popup-watch-load-more"
-							aria-label={`Load more ${label} titles`} aria-busy={stream.loading}
+							aria-label={historyText().moreProvider(label)} aria-busy={stream.loading}
 							disabled={stream.loading} onClick={stream.loadMore}>
-							{stream.loading ? "Loading…" : groups.length === 1 || selected ? "Load more titles" : `Load more ${label} titles`}
+							{stream.loading ? historyText().loading : groups.length === 1 || selected ? historyText().moreTitles : historyText().moreProvider(label)}
 						</button>;
 					})}
 				</div>
@@ -950,8 +950,8 @@ function WatchDrawer({
 				dates.ok ? (
 				<div className="popup-empty">
 					{search.trim() || conditions.period !== "all-time"
-						? "No history matches these conditions."
-						: "Episodes you watch on supported sites will appear here."}
+						? historyText().noMatches
+						: historyText().empty}
 				</div>
 			) : null}
 			<footer className="popup-watch-footer">
@@ -962,7 +962,7 @@ function WatchDrawer({
 						openUrl(new URL("/account/watch-library", WEB_HTTP_BASE).toString())
 					}
 				>
-					Manage history
+					{historyText().manageHistory}
 				</button>
 			</footer>
 		</section>
@@ -1194,7 +1194,7 @@ function PopupWatchHistoryItem({
 		item.seasons;
 	const observedSeasons = matchingEpisodes.map((episode) => ({
 		seasonKey: episode.seasonKey ?? "__unseasoned__",
-		seasonTitle: episode.seasonTitle ?? "Other episodes",
+		seasonTitle: episode.seasonTitle ?? historyText().otherEpisodes,
 		seasonNumber: episode.seasonNumber,
 		order: Number.MAX_SAFE_INTEGER,
 		aggregate: {
@@ -1247,11 +1247,11 @@ function PopupWatchHistoryItem({
 		item.itemKind === "movie" && item.provider !== "youtube"
 			? {
 					label: item.latestActivity.completedAt
-						? "Watched"
-						: `${formatClock(item.latestActivity.currentTime)} watched`,
+						? historyText().watched
+						: historyText().watchedProgress(formatClock(item.latestActivity.currentTime)),
 					accessibleSuffix: item.latestActivity.completedAt
-						? ", Watched"
-						: `, ${formatProgressPercent(item.latestActivity.progress)} percent`,
+						? historyText().watchedSuffix
+						: historyText().percentSuffix(formatProgressPercent(item.latestActivity.progress)),
 					progress: item.latestActivity.progress,
 				}
 			: watchHistoryOverallProgress(
@@ -1401,7 +1401,7 @@ function PopupWatchHistoryItem({
 		>
 			<div className="popup-watch-row">
 				<button
-					aria-label={`Toggle ${item.title} history${overall.accessibleSuffix}`}
+					aria-label={historyText().toggle(item.title, overall.accessibleSuffix)}
 					aria-expanded={open}
 					aria-controls={bodyId}
 					className="popup-watch-title-toggle"
@@ -1423,12 +1423,11 @@ function PopupWatchHistoryItem({
 						</strong>
 						<span className="popup-watch-summary">
 							<span className="popup-watch-meta">
-								{showProvider && <>{providerLabel(item.provider)} · </>}{overall.label.split(" · ")[0]}
-								{specialAggregate && (specialAggregate.availableEpisodes ?? 0) > 0 ? (
+								{showProvider && <>{providerLabel(item.provider)} · </>}{overall.label}
+								{specialAggregate?.availableEpisodes != null && specialAggregate.availableEpisodes > 0 ? (
 									<span className="popup-watch-special-total">
 										{" "}
-										+ {specialAggregate.completedEpisodes} /{" "}
-										{specialAggregate.availableEpisodes} specials
+										{historyText().specialsCount(specialAggregate.completedEpisodes, specialAggregate.availableEpisodes)}
 									</span>
 								) : null}
 							</span>
@@ -1439,7 +1438,7 @@ function PopupWatchHistoryItem({
 								>
 									<span className="popup-watch-overall-label">
 										<span className="popup-watch-meta">
-											{isSeries ? "Series progress" : "Watch progress"}
+											{isSeries ? historyText().seriesProgress : historyText().watchProgress}
 										</span>
 										<span className="popup-watch-percent">
 											{formatProgressPercent(overall.progress)}%
@@ -1455,7 +1454,7 @@ function PopupWatchHistoryItem({
 							) : null}
 						</span>
 						{!matchingDate && [...queued.values()].some(event => event.provider === item.provider && event.titleKey === item.titleKey) ? (
-							<span className="popup-watch-pending">Pending sync</span>
+							<span className="popup-watch-pending">{historyText().pendingSync}</span>
 						) : null}
 					</span>
 					<ChevronDown
@@ -1478,14 +1477,14 @@ function PopupWatchHistoryItem({
 					>
 						{!isSeries && page.loading && !page.pages.length && !ownPending.length ? (
 							<p className="popup-watch-slice-note" role="status">
-								Loading matching episodes...
+								{historyText().matching}
 							</p>
 						) : null}
 						{page.error ? (
 							<p className="popup-watch-slice-note" role="alert">
-								Could not load episodes.{" "}
+								{historyText().episodesFailed}{" "}
 								<button type="button" onClick={page.reload}>
-									Retry episodes
+									{historyText().retryEpisodes}
 								</button>
 							</p>
 						) : null}
@@ -1500,7 +1499,7 @@ function PopupWatchHistoryItem({
 									/>
 									{selectedAggregate?.availableEpisodes != null && selectedAggregate.availableEpisodes > 0 ? (
 										<span className="popup-season-counter">
-											{selectedAggregate.completedEpisodes} / {selectedAggregate.availableEpisodes} watched
+											{historyText().watchedCount(selectedAggregate.completedEpisodes, selectedAggregate.availableEpisodes)}
 										</span>
 									) : null}
 								</div>
@@ -1569,21 +1568,21 @@ function PopupWatchHistoryItem({
 						)}
 						{isSeries && fullHistory && grid.error ? (
 							<p className="popup-watch-slice-note" role="alert">
-								Could not load the episode catalog.{" "}
+								{historyText().catalogFailed}{" "}
 								<button type="button" onClick={grid.reload}>
-									Retry catalog
+									{historyText().retryCatalog}
 								</button>
 							</p>
 						) : null}
 						{page.nextCursor && (!isSeries || !selectedSeason) ? (
 							<button
 								className="popup-watch-load-more"
-								aria-label={`Load more episodes for ${item.title}`}
+								aria-label={historyText().moreFor(item.title)}
 								type="button"
 								disabled={page.loading}
 								onClick={page.loadMore}
 							>
-								Load more episodes
+								{historyText().moreEpisodes}
 							</button>
 						) : null}
 						{!page.loading &&
@@ -1591,7 +1590,7 @@ function PopupWatchHistoryItem({
 						page.pages.length > 0 &&
 						!matchingEpisodes.length &&
 						!selectedSeason ? (
-							<p className="popup-watch-slice-note">No matching episodes.</p>
+							<p className="popup-watch-slice-note">{historyText().noEpisodes}</p>
 						) : null}
 					</div>
 				) : null}
@@ -1653,17 +1652,17 @@ function PopupEpisode({
 						<div className="popup-selected-episode-heading">
 							<span>
 								{item.itemKind === "movie"
-									? "Film"
+									? historyText().film
 									: episode.episodeNumber === null
-										? "Episode"
-										: `Episode ${episode.episodeNumber}`}
+										? historyText().episode
+										: historyText().episodeNumber(episode.episodeNumber)}
 							</span>
 							<span>
 								{completed
-									? "Watched"
+									? historyText().watched
 									: currentTime > 0
-										? "In progress"
-										: "Not watched"}
+										? historyText().inProgress
+										: historyText().unwatched}
 							</span>
 						</div>
 						{item.itemKind !== "movie" ? (
@@ -1680,8 +1679,8 @@ function PopupEpisode({
 									: "—"
 							}
 							progress={Math.min(progress, completed ? 1 : 0.999)}
-							action={`${completed ? "Watch again" : currentTime > 0 ? "Resume" : "Watch"}${!completed && item.itemKind !== "movie" && episode.episodeNumber !== null ? ` E${episode.episodeNumber}` : ""}`}
-							actionLabel={`Resume ${episode.episodeTitle}`}
+							action={`${completed ? historyText().again : currentTime > 0 ? historyText().resume : historyText().watch}${!completed && item.itemKind !== "movie" && episode.episodeNumber !== null ? historyText().episodeSuffix(episode.episodeNumber) : ""}`}
+							actionLabel={historyText().resumeTitle(episode.episodeTitle)}
 							disabled={busy === "open"}
 							onOpen={() => onOpen(pending?.sourceUrl ?? episode.sourceUrl, resumeTime,episode.primeNavigation)}
 						/>
@@ -1691,7 +1690,7 @@ function PopupEpisode({
 						<div className="popup-episode-header">
 							<span className="popup-episode-number">
 								{episode.episodeNumber === null
-									? "Video"
+									? historyText().video
 									: `E${episode.episodeNumber}`}
 							</span>
 							<span className="popup-episode-title" dir="auto">
@@ -1700,8 +1699,8 @@ function PopupEpisode({
 							<button
 								className="popup-episode-resume"
 								type="button"
-								aria-label={`Resume ${episode.episodeTitle}`}
-								title="Resume"
+								aria-label={historyText().resumeTitle(episode.episodeTitle)}
+								title={historyText().resume}
 								disabled={busy === "open"}
 								onClick={() => onOpen(pending?.sourceUrl ?? episode.sourceUrl, resumeTime,episode.primeNavigation)}
 							>
@@ -1720,7 +1719,7 @@ function PopupEpisode({
 								{completed ? (
 									<span className="popup-episode-complete">
 										<Check size={12} aria-hidden="true" />
-										<span className="popup-sr-only">Completed</span>
+										<span className="popup-sr-only">{historyText().completed}</span>
 									</span>
 								) : null}
 								{formatClock(currentTime)}
@@ -1730,7 +1729,7 @@ function PopupEpisode({
 				)}
 				<div className="popup-episode-actions">
 					{syncPending ? (
-						<span className="popup-watch-pending">Pending sync</span>
+						<span className="popup-watch-pending">{historyText().pendingSync}</span>
 					) : null}
 				</div>
 			</div>

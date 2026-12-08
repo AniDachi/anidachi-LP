@@ -1,7 +1,8 @@
+import { mediaText } from "./i18n/media";
 export const GHOST_CAM_SIZE_STEPS = [
-	{ label: "Small", sizePx: 60, step: 0 },
-	{ label: "Medium", sizePx: 74, step: 1 },
-	{ label: "Large", sizePx: 90, step: 2 },
+	{ label: mediaText().small, sizePx: 60, step: 0 },
+	{ label: mediaText().medium, sizePx: 74, step: 1 },
+	{ label: mediaText().large, sizePx: 90, step: 2 },
 	{ label: "XL", sizePx: 108, step: 3 },
 	{ label: "XXL", sizePx: 128, step: 4 },
 ] as const;
@@ -87,7 +88,7 @@ export function getResponsiveGhostCamSizePx(
 
 export function getGhostCamSizeLabel(step: GhostCamSizeStep): string {
 	return (
-		GHOST_CAM_SIZE_STEPS.find((item) => item.step === step)?.label ?? "Medium"
+		GHOST_CAM_SIZE_STEPS.find((item) => item.step === step)?.label ?? mediaText().medium
 	);
 }
 

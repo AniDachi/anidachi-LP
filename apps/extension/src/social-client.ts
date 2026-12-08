@@ -1,3 +1,4 @@
+import { errorsText } from "./i18n/errors";
 import {
   RoomCodeResponseSchema,
   type AcceptedRoomInviteResponse,
@@ -30,7 +31,7 @@ export type { FriendInviteLink } from "./friend-invite-link";
 
 const SOCIAL_HTTP_MESSAGE_TYPE = "ANIDACHI_SOCIAL_HTTP";
 const INVALID_ACCOUNT_RESPONSE_MESSAGE =
-  "Account data is temporarily unavailable. Try again.";
+  errorsText().accountData;
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -459,10 +460,10 @@ export async function listInviteTargetsFromApi(accessToken: string): Promise<Inv
   ]);
 
   if (!friendsResponse.ok) {
-    throw await socialHttpError(friendsResponse, "Failed to load friends");
+    throw await socialHttpError(friendsResponse, errorsText().loadFriends);
   }
   if (!groupsResponse.ok) {
-    throw await socialHttpError(groupsResponse, "Failed to load groups");
+    throw await socialHttpError(groupsResponse, errorsText().loadGroups);
   }
 
   const friendsBody = parseSocialContract(
@@ -500,13 +501,13 @@ export async function listSocialDirectoryFromApi(accessToken: string): Promise<S
   ]);
 
   if (!friendsResponse.ok) {
-    throw await socialHttpError(friendsResponse, "Failed to load friends");
+    throw await socialHttpError(friendsResponse, errorsText().loadFriends);
   }
   if (!groupsResponse.ok) {
-    throw await socialHttpError(groupsResponse, "Failed to load groups");
+    throw await socialHttpError(groupsResponse, errorsText().loadGroups);
   }
   if (!recentPeopleResponse.ok) {
-    throw await socialHttpError(recentPeopleResponse, "Failed to load recent people");
+    throw await socialHttpError(recentPeopleResponse, errorsText().recentPeople);
   }
 
   const [friendsBody, groupsBody, recentPeopleBody] = [
@@ -551,7 +552,7 @@ export async function listRoomInvitesFromApi(
   });
 
   if (!response.ok) {
-    throw await socialHttpError(response, "Failed to load invites");
+    throw await socialHttpError(response, errorsText().loadInvites);
   }
 
   return parseSocialContract(RoomInvitesResponseSchema, await response.json(), "invites");
@@ -575,7 +576,7 @@ export async function createRoomInviteFromApi(
   });
 
   if (!response.ok) {
-    throw await socialHttpError(response, "Failed to create invite");
+    throw await socialHttpError(response, errorsText().createInvite);
   }
 
   return parseSocialContract(
@@ -597,7 +598,7 @@ export async function createFriendGroupFromApi(
   });
 
   if (!response.ok) {
-    throw await socialHttpError(response, "Failed to create group");
+    throw await socialHttpError(response, errorsText().createGroup);
   }
 
   return parseSocialContract(
@@ -625,7 +626,7 @@ export async function updateFriendGroupFromApi(
   );
 
   if (!response.ok) {
-    throw await socialHttpError(response, "Failed to update group");
+    throw await socialHttpError(response, errorsText().updateGroup);
   }
 
   return parseSocialContract(
@@ -649,7 +650,7 @@ export async function archiveFriendGroupFromApi(
   );
 
   if (!response.ok) {
-    throw await socialHttpError(response, "Failed to archive group");
+    throw await socialHttpError(response, errorsText().archiveGroup);
   }
 }
 
@@ -671,7 +672,7 @@ export async function addFriendGroupMemberFromApi(
   );
 
   if (!response.ok) {
-    throw await socialHttpError(response, "Failed to add group member");
+    throw await socialHttpError(response, errorsText().addMember);
   }
 
   return parseSocialContract(
@@ -702,7 +703,7 @@ export async function removeFriendGroupMemberFromApi(
   );
 
   if (!response.ok) {
-    throw await socialHttpError(response, "Failed to remove group member");
+    throw await socialHttpError(response, errorsText().removeMember);
   }
 
   return parseSocialContract(
@@ -726,7 +727,7 @@ export async function acceptRoomInviteFromApi(
   );
 
   if (!response.ok) {
-    throw await socialHttpError(response, "Failed to accept invite");
+    throw await socialHttpError(response, errorsText().acceptInvite);
   }
 
   return parseSocialContract(
@@ -750,7 +751,7 @@ export async function declineRoomInviteFromApi(
   );
 
   if (!response.ok) {
-    throw await socialHttpError(response, "Failed to decline invite");
+    throw await socialHttpError(response, errorsText().declineInvite);
   }
 
   return parseSocialContract(
@@ -772,7 +773,7 @@ export async function sendFriendRequestFromApi(
   });
 
   if (!response.ok) {
-    throw await socialHttpError(response, "Failed to send friend request");
+    throw await socialHttpError(response, errorsText().sendRequest);
   }
 
   return parseSocialContract(
@@ -796,7 +797,7 @@ export async function acceptFriendRequestFromApi(
   );
 
   if (!response.ok) {
-    throw await socialHttpError(response, "Failed to accept friend request");
+    throw await socialHttpError(response, errorsText().acceptRequest);
   }
 
   return parseSocialContract(
@@ -820,7 +821,7 @@ export async function declineFriendRequestFromApi(
   );
 
   if (!response.ok) {
-    throw await socialHttpError(response, "Failed to decline friend request");
+    throw await socialHttpError(response, errorsText().declineRequest);
   }
 
   return parseSocialContract(
@@ -924,7 +925,7 @@ export async function handleSocialHttpMessage(
     }
     return {
       ok: false,
-      error: error instanceof Error ? error.message : "Social request failed",
+      error: error instanceof Error ? error.message : errorsText().social,
     };
   }
 }
@@ -954,7 +955,7 @@ export async function fetchRoomCodeFromApi(accessToken: string, roomId: string):
     method: "POST", headers: createWebsiteRoomHeaders(accessToken),
     credentials: "omit", redirect: "error", cache: "no-store", signal: AbortSignal.timeout(6000),
   });
-  if (!response.ok) throw new Error("Room code unavailable");
+  if (!response.ok) throw new Error(errorsText().roomCode);
   return RoomCodeResponseSchema.parse(await response.json()).code;
 }
 
@@ -1156,7 +1157,7 @@ export function isSaveFriendGroupInput(value: unknown): value is SaveFriendGroup
 }
 
 function ownerHeaders(accessToken: string, ownerUserId: string): Headers {
-  if (!isUuid(ownerUserId)) throw new Error("Reload this account before saving.");
+  if (!isUuid(ownerUserId)) throw new Error(errorsText().reloadAccount);
   const headers = new Headers(createWebsiteRoomHeaders(accessToken));
   headers.set("x-anidachi-social-owner", ownerUserId);
   return headers;
@@ -1176,11 +1177,11 @@ function parseFriendInviteLink(value: unknown): FriendInviteLink {
 }
 
 export async function saveFriendGroupFromApi(accessToken: string, ownerUserId: string, input: SaveFriendGroupInput): Promise<FriendGroup> {
-  if (!isSaveFriendGroupInput(input)) throw new Error("Check the group name and selected friends.");
+  if (!isSaveFriendGroupInput(input)) throw new Error(errorsText().checkGroup);
   const response = await fetch(new URL("/api/groups/editor", WEB_HTTP_BASE), {
     method: "POST", headers: ownerHeaders(accessToken, ownerUserId), body: JSON.stringify(input),
   });
-  if (!response.ok) throw await socialHttpError(response, "Could not save group");
+  if (!response.ok) throw await socialHttpError(response, errorsText().saveGroup);
   const group = parseSocialContract(FriendGroupSchema, responseField(await decodeSocialAccountResponse(response, "saved group"), "group"), "saved group");
   if (group.id !== input.groupId) throw new RoomApiError(INVALID_ACCOUNT_RESPONSE_MESSAGE, "INVALID_ACCOUNT_RESPONSE");
   return group;
@@ -1190,7 +1191,7 @@ export async function createFriendInviteLinkFromApi(accessToken: string, ownerUs
   const response = await fetch(new URL("/api/friends/invite-links", WEB_HTTP_BASE), {
     method: "POST", headers: ownerHeaders(accessToken, ownerUserId),
   });
-  if (!response.ok) throw await socialHttpError(response, "Could not create invitation link");
+  if (!response.ok) throw await socialHttpError(response, errorsText().createLink);
   return parseFriendInviteLink(responseField(await decodeSocialAccountResponse(response, "friend link"), "inviteLink"));
 }
 
@@ -1199,7 +1200,7 @@ export async function removeFriendFromApi(accessToken: string, ownerUserId: stri
   const response = await fetch(new URL(`/api/friends/${encodeURIComponent(userId)}`, WEB_HTTP_BASE), {
     method: "DELETE", headers: ownerHeaders(accessToken, ownerUserId),
   });
-  if (!response.ok) throw await socialHttpError(response, "Could not remove friend");
+  if (!response.ok) throw await socialHttpError(response, errorsText().removeFriend);
 }
 
 export async function saveFriendGroup(accessToken: string, ownerUserId: string, input: SaveFriendGroupInput): Promise<FriendGroup> {

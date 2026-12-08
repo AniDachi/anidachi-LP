@@ -1,3 +1,4 @@
+import { roomText } from "./i18n/room";
 import {
 	ActiveRoomRecoveryRequestSchema,
 	MAX_PARTICIPANT_ID_CHARS,
@@ -212,7 +213,7 @@ function confirmedRuntimeDeparture(
     throw new Error(
       typeof response.error === "string"
         ? response.error
-        : "Could not leave the room. Please try again.",
+        : roomText().leaveFailed,
     );
   }
 	const acknowledgement = RoomDepartureAcknowledgementSchema.safeParse(response);
@@ -611,20 +612,20 @@ function normalizeTimeout(timeoutMs: number | undefined): number {
 function explicitDepartureError(outcome: RoomTabDepartureOutcome): string {
   switch (outcome) {
     case "no-session":
-      return "The active room session is no longer available.";
+      return roomText().sessionMissing;
     case "no-auth":
     case "account-changed":
-      return "Sign in again before leaving the room.";
+      return roomText().signInAgain;
     case "timed-out":
-      return "Leaving the room timed out. Please try again.";
+      return roomText().leaveTimeout;
 		case "active-room-changed":
-			return "Your active room changed. Nothing was removed.";
+			return roomText().changedBeforeLeave;
 		case "retryable":
-			return "Could not leave right now. Please try again.";
+			return roomText().leaveNowFailed;
     case "failed":
-      return "Could not leave the room. Please try again.";
+      return roomText().leaveFailed;
     default:
-      return "Could not leave the room. Please try again.";
+      return roomText().leaveFailed;
   }
 }
 

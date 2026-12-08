@@ -1,3 +1,4 @@
+import { roomText } from "./i18n/room";
 import { RoomCodeSchema } from "@anidachi/protocol";
 import { Check, Copy, Hash, Link2 } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
@@ -28,7 +29,7 @@ export function RoomShareMenu({
 	const [fetched, setDigits] = useState<string | null | undefined>();
 	const cached = RoomCodeSchema.safeParse(initialCode).data;
 	const digits = cached ?? fetched;
-	const formatted = digits && `${digits.slice(0, 3)} ${digits.slice(3)}`;
+	const formatted = digits ? `${digits.slice(0, 3)} ${digits.slice(3)}` : "";
 
 	useEffect(() => {
 		if (disabled) setOpen(false);
@@ -114,8 +115,8 @@ export function RoomShareMenu({
 				ref={trigger}
 				disabled={disabled}
 				className="panel-icon-action reveal-action room-share-trigger"
-				title="Room code and invite link"
-				aria-label="Room code and invite link"
+				title={roomText().shareTitle}
+				aria-label={roomText().shareTitle}
 				aria-expanded={open}
 				aria-controls={open ? id : undefined}
 				onClick={() => {
@@ -138,7 +139,7 @@ export function RoomShareMenu({
 					className="room-share-menu"
 					id={id}
 					role="group"
-					aria-label="Share room"
+					aria-label={roomText().share}
 				>
 					<button
 						type="button"
@@ -146,20 +147,20 @@ export function RoomShareMenu({
 						aria-disabled={pending || !digits}
 						aria-label={
 							digits
-								? `Copy room code ${formatted}`
+								? roomText().copyDigits(formatted)
 								: digits === null
-									? "Room code unavailable"
-									: "Loading room code"
+									? roomText().codeUnavailable
+									: roomText().loadingCode
 						}
 						data-copied={result === "code"}
 						onClick={() => void copy("code")}
 					>
 						<Hash size={17} aria-hidden />
-						{result === "code" ? "Copied" : "Room code"}
+						{result === "code" ? roomText().copied : roomText().code}
 						{formatted ? (
 							<strong>{formatted}</strong>
 						) : (
-							<span>{digits === null ? "Unavailable" : "Loading…"}</span>
+							<span>{digits === null ? roomText().unavailableLabel : roomText().loading}</span>
 						)}
 						{digits &&
 							(result === "code" ? (
@@ -170,13 +171,13 @@ export function RoomShareMenu({
 					</button>
 					<button
 						type="button"
-						aria-label="Copy invite link"
+						aria-label={roomText().copyLink}
 						aria-disabled={pending}
 						data-copied={result === "link"}
 						onClick={() => void copy("link")}
 					>
 						<Link2 className="room-share-link" size={17} aria-hidden />
-						{result === "link" ? "Link copied" : "Copy invite link"}
+						{result === "link" ? roomText().linkCopied : roomText().copyLink}
 						{result === "link" ? (
 							<Check size={15} aria-hidden />
 						) : (
@@ -188,11 +189,11 @@ export function RoomShareMenu({
 						className={result === "error" ? "room-share-error" : "sr-only"}
 					>
 						{result === "error"
-							? "Could not copy. Try again."
+							? roomText().copyFailed
 							: result === "code"
-								? "Room code copied"
+								? roomText().codeCopied
 								: result === "link"
-									? "Invite link copied"
+									? roomText().inviteCopied
 									: ""}
 					</div>
 				</div>

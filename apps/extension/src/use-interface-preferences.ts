@@ -1,3 +1,4 @@
+import { settingsText } from "./i18n/settings";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { storage } from "wxt/utils/storage";
 import {
@@ -69,7 +70,7 @@ export function useInterfacePreferences(
         appliedRef.current = defaults;
         setPreferences(defaults);
         setReady(true);
-        setError("Couldn't load interface settings.");
+        setError(settingsText().loadInterface);
       });
 
     return () => {
@@ -102,7 +103,7 @@ export function useInterfacePreferences(
               preferencesRef.current = appliedRef.current;
               setPreferences(appliedRef.current);
               setSaving(false);
-              setError("Couldn't save interface settings.");
+              setError(settingsText().saveInterface);
             }
           }
         });

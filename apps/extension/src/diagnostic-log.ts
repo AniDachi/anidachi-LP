@@ -1,3 +1,4 @@
+import { errorsText } from "./i18n/errors";
 import { ANIDACHI_BUILD_ID, API_HTTP_BASE, API_WS_BASE, WEB_HTTP_BASE } from "./constants";
 import { AUTH_TOKENS_STORAGE_KEY } from "./auth-tokens";
 import {
@@ -118,7 +119,7 @@ export async function handleDiagnosticMessage(
   } catch (error) {
     return {
       ok: false,
-      error: error instanceof Error ? error.message : "Failed to save diagnostics",
+      error: error instanceof Error ? error.message : errorsText().diagnostics,
     };
   }
 }
@@ -404,7 +405,7 @@ function isWithinPageDebugExportWindow(value: unknown, mode: DiagnosticMode): bo
 
 async function downloadTextFile(text: string, filename: string): Promise<number> {
   if (!chrome.downloads?.download) {
-    throw new Error("Chrome downloads permission is unavailable");
+    throw new Error(errorsText().downloads);
   }
 
   return chrome.downloads.download({

@@ -1,3 +1,4 @@
+import { roomText } from "./i18n/room";
 import {
 	RoomCodeSchema,
 	roomCodeDigits,
@@ -43,11 +44,11 @@ export function PopupRoomCode({ onFocus }: { onFocus?: () => void }) {
 				signal: controller.signal,
 			});
 			if (response.status === 404 || response.status === 400) {
-				setError("Check the code. The room may have closed.");
+				setError(roomText().checkCode);
 				return;
 			}
 			if (response.status === 429) {
-				setError("Too many attempts. Please try again later.");
+				setError(roomText().tooMany);
 				return;
 			}
 			if (!response.ok) throw new Error("Unavailable");
@@ -56,7 +57,7 @@ export function PopupRoomCode({ onFocus }: { onFocus?: () => void }) {
 			await chrome.tabs.create({ url: new URL(path, WEB_HTTP_BASE).href });
 			window.close();
 		} catch {
-			setError("Could not open the invitation. Please try again.");
+			setError(roomText().inviteFailed);
 		} finally {
 			clearTimeout(timeout);
 			request.current = null;
@@ -71,7 +72,7 @@ export function PopupRoomCode({ onFocus }: { onFocus?: () => void }) {
 					<Ticket size={23} aria-hidden />
 					{!focused && !digits && (
 						<span className="room-code-placeholder" aria-hidden>
-							Enter room code
+							{roomText().enterCode}
 						</span>
 					)}
 					<input
@@ -80,9 +81,9 @@ export function PopupRoomCode({ onFocus }: { onFocus?: () => void }) {
 						spellCheck={false}
 						inputMode="numeric"
 						autoComplete="off"
-						aria-label="Six-digit room code"
+						aria-label={roomText().sixDigits}
 						aria-describedby={error ? "room-code-error" : undefined}
-						title="Enter room code"
+						title={roomText().enterCode}
 						aria-invalid={!!error}
 						readOnly={busy}
 						value={digits}
@@ -111,7 +112,7 @@ export function PopupRoomCode({ onFocus }: { onFocus?: () => void }) {
 							if (value === null) {
 								setDigits("");
 								select([0, 0]);
-								setError("Enter exactly six digits.");
+								setError(roomText().exactDigits);
 								return;
 							}
 							setDigits(value);
@@ -157,8 +158,8 @@ export function PopupRoomCode({ onFocus }: { onFocus?: () => void }) {
 				</label>
 				<button
 					type="submit"
-					aria-label={busy ? "Opening invitation" : "Open invite"}
-					title="Open invite"
+					aria-label={busy ? roomText().openingInvite : roomText().openInvite}
+					title={roomText().openInvite}
 					disabled={busy || digits.length !== 6}
 				>
 					{busy ? (
@@ -234,17 +235,17 @@ export function PopupRoomShare({
 		}
 	}
 
-	const formatted = digits && `${digits.slice(0, 3)} ${digits.slice(3)}`;
+	const formatted = digits ? `${digits.slice(0, 3)} ${digits.slice(3)}` : "";
 	return (
 		<>
 			<div className="room-code-share">
-				<span>Your room code</span>
+				<span>{roomText().yourCode}</span>
 				{digits ? (
 					<button
 						className="room-code-copy"
 						type="button"
-						title="Copy room code"
-						aria-label={`Copy room code ${formatted}`}
+						title={roomText().copyCode}
+						aria-label={roomText().copyDigits(formatted)}
 						onClick={() => void copy("code", digits)}
 					>
 						{formatted}
@@ -260,11 +261,11 @@ export function PopupRoomShare({
 						type="button"
 						onClick={() => retry((value) => value + 1)}
 					>
-						Code unavailable · Try again
+						{roomText().codeRetry}
 					</button>
 				) : (
 					<span className="room-code-loading" role="status">
-						Loading…
+						{roomText().loading}
 					</span>
 				)}
 			</div>
@@ -276,12 +277,12 @@ export function PopupRoomShare({
 				{result === "link" ? (
 					<>
 						<Check size={17} aria-hidden />
-						Link copied
+						{roomText().linkCopied}
 					</>
 				) : (
 					<>
 						<Link2 size={17} aria-hidden />
-						Copy invite link
+						{roomText().copyLink}
 					</>
 				)}
 			</button>
@@ -290,11 +291,11 @@ export function PopupRoomShare({
 				className={result === "error" ? "room-copy-error" : "popup-sr-only"}
 			>
 				{result === "error"
-					? "Could not copy. Try again."
+					? roomText().copyFailed
 					: result === "code"
-						? "Room code copied"
+						? roomText().codeCopied
 						: result === "link"
-							? "Invite link copied"
+							? roomText().inviteCopied
 							: ""}
 			</div>
 		</>

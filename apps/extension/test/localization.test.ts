@@ -1,0 +1,63 @@
+import { describe, expect, it, vi } from "vitest";
+import { defineMessages, resolveLocale } from "../src/i18n/locale";
+import { friendsText } from "../src/i18n/friends";
+import { historyText } from "../src/i18n/history";
+import { notificationsText } from "../src/i18n/notifications";
+import { popupText } from "../src/i18n/popup";
+import { roomText } from "../src/i18n/room";
+
+describe("extension language", () => {
+	const both = ["en", "pt-BR"] as const;
+
+	it("keeps English until a second language is enabled", () => {
+		expect(resolveLocale("auto", "pt-BR")).toBe("en");
+		expect(resolveLocale("pt-BR", "en")).toBe("en");
+	});
+
+	it("recognizes Chrome locale spellings and respects an explicit choice", () => {
+		expect(resolveLocale("auto", "PT_br", both)).toBe("pt-BR");
+		expect(resolveLocale("auto", "pt-BR", both)).toBe("pt-BR");
+		expect(resolveLocale("en", "pt-BR", both)).toBe("en");
+		expect(resolveLocale("pt-BR", "en-US", both)).toBe("pt-BR");
+		for (const language of ["pt-PT", "de", "", "en-US"]) {
+			expect(resolveLocale("auto", language, both)).toBe("en");
+		}
+	});
+
+	it("loads even when the browser API is unavailable during extension preparation", async () => {
+		vi.resetModules();
+		vi.stubGlobal("chrome", { i18n: { getUILanguage() { throw new Error("Unavailable"); } } });
+		try {
+			expect((await import("../src/i18n/locale")).currentLocale()).toBe("en");
+		} finally {
+			vi.unstubAllGlobals();
+			vi.resetModules();
+		}
+	});
+
+	it("checks translated keys and parameters and keeps a runtime fallback", () => {
+		const en = { join: "Join", count: (n: number) => `${n} people` };
+		const messages = defineMessages(en, {
+			"pt-BR": { join: "Entrar", count: (n) => `Pessoas: ${n}` },
+		});
+		expect(messages("pt-BR").count(2)).toBe("Pessoas: 2");
+		expect(messages().join).toBe("Join");
+		expect(defineMessages(en, {})("pt-BR")).toBe(en);
+		// @ts-expect-error A shipped translation must supply every English key.
+		const incomplete = defineMessages(en, { "pt-BR": { join: "Entrar" } });
+		expect(incomplete("pt-BR").count(3)).toBe("3 people");
+		// @ts-expect-error Formatters must accept the same arguments.
+		defineMessages(en, { "pt-BR": { join: "Entrar", count: (n: string) => n } });
+	});
+
+	it("preserves names, leading zeroes, and English count and time labels", () => {
+		expect(notificationsText().together("João & 李")).toBe("João & 李 invited you to watch together");
+		expect(roomText().copyDigits("001 023")).toBe("Copy room code 001 023");
+		expect(popupText().unread("Inbox", 1)).toBe("Inbox, 1 unread invitation");
+		expect(popupText().unread("Inbox", 2)).toBe("Inbox, 2 unread invitations");
+		expect(friendsText().memberCount(1)).toBe("1 member");
+		expect(historyText().duration(0)).toBe("<1 min");
+		expect(historyText().duration(60)).toBe("1 h");
+		expect(historyText().duration(98)).toBe("1 h 38 min");
+	});
+});

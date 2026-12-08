@@ -1,0 +1,14 @@
+import { defineMessages } from "./locale";
+
+const en = {
+	cameraPermission: "AniDachi camera permission",
+	microphonePermission: "AniDachi microphone permission",
+	launchTitle: "Open Prime Video · AniDachi",
+	camera: "AniDachi camera",
+	launchExpired: "Launch expired",
+	verifyFailed: "Could not verify the invitation. Try again.",
+	opening: "Opening Prime Video…",
+	expired: "This launch expired. Open the invitation or Resume again.",
+};
+
+export const primeText = defineMessages(en, {});

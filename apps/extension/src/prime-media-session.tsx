@@ -1,3 +1,4 @@
+import { primeText } from "./i18n/prime";
 import {useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState} from "react";
 import type {VoiceMode} from "@anidachi/protocol";
 import type {GhostCamOptions, GhostCamSession} from "./ghost-cam";
@@ -14,7 +15,7 @@ export interface PrimeGhostVideo {
 }
 
 export function PrimeDevicePermissionPrompt({device, ticket}: PrimeDevicePrompt) {
-  return <iframe hidden tabIndex={-1} title={`AniDachi ${device} permission`} allow={device}
+  return <iframe hidden tabIndex={-1} title={device === "camera" ? primeText().cameraPermission : primeText().microphonePermission} allow={device}
     src={chrome.runtime.getURL(permissionPage) + "#" + ticket} />;
 }
 
@@ -47,7 +48,7 @@ export function PrimeCameraTile({participantId, fallback}: {participantId: strin
 
   return <>
     <span className="prime-camera-fallback" aria-hidden="true">{fallback}</span>
-    <iframe ref={ref} className="prime-camera-frame" title="AniDachi camera" src={chrome.runtime.getURL(tilePage)} tabIndex={-1} aria-hidden="true"
+    <iframe ref={ref} className="prime-camera-frame" title={primeText().camera} src={chrome.runtime.getURL(tilePage)} tabIndex={-1} aria-hidden="true"
       onLoad={event => event.currentTarget.removeAttribute("data-prime-camera-playing")} />
   </>;
 }
