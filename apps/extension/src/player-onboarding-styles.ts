@@ -47,12 +47,25 @@ export const playerOnboardingStyles = `
 .tour-invite-actions { display:flex; gap:inherit; }
 /* Keep one shared ring; keyboard focus uses a fill within the paired controls. */
 .player-introduction .tour-invite-actions button:focus-visible { outline:none; box-shadow:none; background:#ffcc9a26; color:#fff1df; }
-.tour-invite-options { display:grid; gap:22px; max-width:470px; }
+.tour-invite-options { display:grid; gap:22px; max-width:560px; }
+.tour-tip .tour-room-ready { margin-bottom:clamp(18px,3cqh,30px); color:#e2d8cb; text-wrap:balance; }
+@container(min-width:950px) and (min-height:601px) {
+  .tour-room-ready span { display:block; }
+}
 .tour-invite-option { display:flex; align-items:flex-start; gap:14px; }
 .tour-invite-option > svg { flex:0 0 auto; margin-top:2px; color:#ffba88; }
 .tour-invite-option h3 { margin:0 0 6px; font-size:clamp(16px,1.5cqw,22px); line-height:1.3; color:#f0e7db; font-weight:600; }
-.tour-invite-option p { font-size:clamp(15px,1.3cqw,20px); line-height:1.45; }
-.tour-invite-option strong { color:#ddd2c5; font-weight:500; }
+.tour-invite-option p { font-size:clamp(15px,1.3cqw,20px); line-height:1.45; text-wrap:balance; }
+@container(max-height:600px) {
+  .tour-step-invite h2 { font-size:clamp(28px,8cqh,48px); margin-bottom:14px; }
+  .tour-tip .tour-room-ready { font-size:16px; margin-bottom:16px; }
+  .tour-invite-options { gap:12px; }
+  .tour-invite-option h3 { font-size:16px; margin-bottom:3px; }
+  .tour-step-invite .tour-invite-option p { font-size:14px; }
+}
+@container(max-height:430px) {
+  .tour-tip .tour-room-ready { font-size:13px; margin-bottom:7px; }
+}
 .tour-settings-ring { border-radius:999px; }
 .player-introduction [data-tour-target="settings"] { padding-inline:9px; }
 /* Reserve the finish action even when a short player constrains the copy.
