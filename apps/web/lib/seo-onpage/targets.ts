@@ -131,14 +131,17 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
       g(480, "crunchyroll party"),
       g(390, "teleparty crunchyroll", "crunchyroll teleparty"),
       g(320, "how to watch crunchyroll with friends"),
+      // Added 8 Dec 2026 (ANI-38 v3, same set-up as the HBO Max hub): Keyword Planner exact, worldwide; 170 US.
+      g(320, "crunchyroll shareplay", "shareplay crunchyroll"),
     ],
     questions: [
-      { id: "has", label: "Does Crunchyroll have a watch party", headingPhrases: ["does crunchyroll have a watch party"] },
+      { id: "has", label: "Does Crunchyroll have a watch party (SharePlay)", headingPhrases: ["does crunchyroll have a watch party"] },
       { id: "howto", label: "How to watch Crunchyroll together", headingPhrases: ["how to watch crunchyroll together"] },
       { id: "friends", label: "How to watch Crunchyroll with friends online", headingPhrases: ["watch crunchyroll with friends online"] },
-      { id: "teleparty", label: "Teleparty on Crunchyroll", headingPhrases: ["teleparty"] },
       { id: "party", label: "What happened to Crunchyroll Party", headingPhrases: ["crunchyroll party"] },
-      { id: "group", label: "Group watch tips", headingPhrases: ["group watch"] },
+      { id: "teleparty", label: "Teleparty on Crunchyroll", headingPhrases: ["teleparty"] },
+      { id: "account", label: "Does everyone need Crunchyroll", headingPhrases: ["everyone need crunchyroll"] },
+      { id: "discord", label: "Crunchyroll on Discord", headingPhrases: ["discord"] },
     ],
     ownedElsewhere: [
       { phrases: ["how to stream crunchyroll on discord"], owner: "/guides/crunchyroll-watch-party-with-discord" },
