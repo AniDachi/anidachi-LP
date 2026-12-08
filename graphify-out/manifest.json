@@ -342,9 +342,9 @@
     "semantic_hash": ""
   },
   "apps/extension/src/overlay-app.tsx": {
-    "mtime": 1796718708.1090527,
-    "seen": 1796718760.9194748,
-    "ast_hash": "16388bf31ac596d725d888fe9b12cf37",
+    "mtime": 1796729804.0340643,
+    "seen": 1796730018.971343,
+    "ast_hash": "eb681d787b3acb80121503baf9783d12",
     "semantic_hash": ""
   },
   "apps/extension/src/overlay-layout.ts": {
@@ -390,9 +390,9 @@
     "semantic_hash": "36308950ab5526f30362d99a6ae2826f"
   },
   "apps/extension/src/popup-app.tsx": {
-    "mtime": 1796724276.3913486,
-    "seen": 1796724355.659937,
-    "ast_hash": "0f6878e8e5059597c7c23e19ce761dd6",
+    "mtime": 1796728618.5395088,
+    "seen": 1796730018.971346,
+    "ast_hash": "06ed3887f244dcc0f438c8b0ba47094c",
     "semantic_hash": ""
   },
   "apps/extension/src/popup-styles.ts": {
@@ -408,9 +408,9 @@
     "semantic_hash": ""
   },
   "apps/extension/src/room-client.ts": {
-    "mtime": 1793704577.1276414,
-    "seen": 1793706992.320939,
-    "ast_hash": "5a7cd6a43f187e82bd5d595051150f23",
+    "mtime": 1796729774.6138349,
+    "seen": 1796730018.9713511,
+    "ast_hash": "781845d8b30fbe0f1c426f6011776761",
     "semantic_hash": ""
   },
   "apps/extension/src/room-quota-display.ts": {
@@ -450,9 +450,9 @@
     "semantic_hash": "c0512c914b34023f94a02fcb98cb161f"
   },
   "apps/extension/src/social-client.ts": {
-    "mtime": 1796717737.1476007,
-    "seen": 1796718760.919491,
-    "ast_hash": "30e3cd88974d359c9c26fd816a9ff393",
+    "mtime": 1796728516.0516312,
+    "seen": 1796730018.971352,
+    "ast_hash": "1b476601f3d4a179f869af35ca4966e6",
     "semantic_hash": ""
   },
   "apps/extension/src/styles.ts": {
@@ -564,9 +564,9 @@
     "semantic_hash": "6880c590956fc235cf8f9b0915dbef78"
   },
   "apps/extension/test/room-client-auth.test.ts": {
-    "mtime": 1793605080.8604283,
-    "seen": 1793605624.1298702,
-    "ast_hash": "b20822098ed342de9ad31f1eee6f54e0",
+    "mtime": 1796729839.323241,
+    "seen": 1796730018.971355,
+    "ast_hash": "e30ec6f72a5559445d7da971e531403a",
     "semantic_hash": ""
   },
   "apps/extension/test/room-quota-display.test.ts": {
@@ -1092,9 +1092,9 @@
     "semantic_hash": "d89d27795dc099f928113dcf071eee2b"
   },
   "apps/web/app/api/rooms/route.ts": {
-    "mtime": 1793701942.0783877,
-    "seen": 1793706992.320947,
-    "ast_hash": "7d8ce1d08d160f879c04f75bfaa5c5b0",
+    "mtime": 1796729774.5930047,
+    "seen": 1796730018.971356,
+    "ast_hash": "df1f9906515b410170d77d949b1931d5",
     "semantic_hash": ""
   },
   "apps/web/app/api/save-discord-credentials/route.ts": {
@@ -11202,9 +11202,9 @@
     "semantic_hash": ""
   },
   "apps/extension/src/panel-room-actions.tsx": {
-    "mtime": 1796718464.4223952,
-    "seen": 1796718760.9194822,
-    "ast_hash": "2e628ce7d0dd128472ecb78e7f9bf6bb",
+    "mtime": 1796729804.0545065,
+    "seen": 1796730018.9713438,
+    "ast_hash": "fe56a3d3e88887c89691a7e94cb68ac6",
     "semantic_hash": ""
   },
   "apps/extension/src/panel-room-start-motion.ts": {
@@ -11214,9 +11214,9 @@
     "semantic_hash": ""
   },
   "apps/extension/test/panel-room-actions.test.tsx": {
-    "mtime": 1796718640.5730493,
-    "seen": 1796718760.9194932,
-    "ast_hash": "6b14e790d287484bb3d98787122d8be8",
+    "mtime": 1796729839.3050177,
+    "seen": 1796730018.971353,
+    "ast_hash": "a8c02559ef9f56528e7a1883a795cb00",
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-11-01-free20-overlay-design-staging.md": {
@@ -12444,21 +12444,21 @@
     "semantic_hash": ""
   },
   "apps/extension/src/popup-room-code.tsx": {
-    "mtime": 1796724276.7318442,
-    "seen": 1796724355.659942,
-    "ast_hash": "ea4559985397bf416b287e23c7678973",
+    "mtime": 1796728958.0272715,
+    "seen": 1796730018.971346,
+    "ast_hash": "8b3fa1d22805d3e5305592dd0ffaf610",
     "semantic_hash": ""
   },
   "apps/extension/src/popup-rooms.tsx": {
-    "mtime": 1796724276.731002,
-    "seen": 1796724355.659945,
-    "ast_hash": "e5639ef8a8600b68a22fe83bf15239e8",
+    "mtime": 1796728618.5409067,
+    "seen": 1796730018.971348,
+    "ast_hash": "0f00e6e5177ab0d3e884167ac6c11036",
     "semantic_hash": ""
   },
   "apps/extension/src/room-share-menu.tsx": {
-    "mtime": 1796718624.859533,
-    "seen": 1796718760.91949,
-    "ast_hash": "9dffd6d20175d2a4127a5a529861eb2f",
+    "mtime": 1796729804.0715957,
+    "seen": 1796730018.9713511,
+    "ast_hash": "d314917a7588e621e83f12ce5feea812",
     "semantic_hash": ""
   },
   "apps/extension/src/room-share-styles.ts": {
@@ -12468,9 +12468,9 @@
     "semantic_hash": ""
   },
   "apps/extension/test/popup-room-code.test.tsx": {
-    "mtime": 1796724276.7307577,
-    "seen": 1796724355.659946,
-    "ast_hash": "153593383d1e81fed11eb07a529f0e80",
+    "mtime": 1796728672.8077385,
+    "seen": 1796730018.971354,
+    "ast_hash": "47d052f0f925d06e9a478df8dfe7e552",
     "semantic_hash": ""
   },
   "apps/web/app/api/room-code/route.ts": {
@@ -12498,15 +12498,15 @@
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/room-code.test.ts": {
-    "mtime": 1796718168.9879487,
-    "seen": 1796718760.919504,
-    "ast_hash": "69313294058c950be36918ac28c06502",
+    "mtime": 1796729839.3396308,
+    "seen": 1796730018.971356,
+    "ast_hash": "92026b991c47ee23d63f9d86350b00f9",
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/room-code.ts": {
-    "mtime": 1796718168.9887383,
-    "seen": 1796718760.919504,
-    "ast_hash": "954d887abbb500a58bb3e0c8b505b7e2",
+    "mtime": 1796729774.5706491,
+    "seen": 1796730018.9713569,
+    "ast_hash": "5cdcfe4c2ad805436c045026a6b52a55",
     "semantic_hash": ""
   },
   "apps/web/supabase/migrations/20261208090000_room_join_codes.sql": {
@@ -12516,9 +12516,9 @@
     "semantic_hash": ""
   },
   "apps/web/supabase/tests/room_join_codes.test.sql": {
-    "mtime": 1796721887.2066581,
-    "seen": 1796721914.906025,
-    "ast_hash": "2a7867a4f452daa675d5ca48f3d8252c",
+    "mtime": 1796729691.0185585,
+    "seen": 1796730018.971358,
+    "ast_hash": "95a9e976b8fe527e8fceafba1ac5ad44",
     "semantic_hash": ""
   },
   "packages/protocol/src/room-code.test.ts": {
@@ -12534,10 +12534,10 @@
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-12-08-room-join-code.md": {
-    "mtime": 1796724170.486307,
-    "seen": 1796724355.735635,
+    "mtime": 1796729882.2068472,
+    "seen": 1796730019.045537,
     "ast_hash": "",
-    "semantic_hash": "59e12c20f56a295587c637f3966ab4fe"
+    "semantic_hash": "c0dd05058bcb2835fde429f56d5c9b06"
   },
   "apps/web/app/room-code/room-code-form.tsx": {
     "mtime": 1796719085.6459675,
@@ -12546,21 +12546,63 @@
     "semantic_hash": ""
   },
   "apps/extension/src/popup-room-launch-background.ts": {
-    "mtime": 1796724213.1375735,
-    "seen": 1796724355.6599438,
-    "ast_hash": "1b6ae24321e372cc23b2bcdd663020b2",
+    "mtime": 1796728516.0565944,
+    "seen": 1796730018.9713469,
+    "ast_hash": "f254a00e37bddb408750feddabff22ad",
     "semantic_hash": ""
   },
   "apps/extension/test/popup-room-history.test.tsx": {
-    "mtime": 1796724276.3930893,
-    "seen": 1796724355.659947,
-    "ast_hash": "ad42b066a03fd3b1dbe018ba620fcefc",
+    "mtime": 1796728618.5483277,
+    "seen": 1796730018.971355,
+    "ast_hash": "10f347047cfe5f97780641271b0916b9",
     "semantic_hash": ""
   },
   "apps/extension/test/popup-room-launch-background.test.ts": {
     "mtime": 1796724276.393522,
     "seen": 1796724355.659947,
     "ast_hash": "960ef00f0e7ad0686fd490a9d819c6ba",
+    "semantic_hash": ""
+  },
+  "apps/extension/src/live-room-code-background.ts": {
+    "mtime": 1796728958.0474846,
+    "seen": 1796730018.971338,
+    "ast_hash": "6c4fc5d736796309552a17b13dc9ec5d",
+    "semantic_hash": ""
+  },
+  "apps/extension/src/live-room-code.ts": {
+    "mtime": 1796729774.6530616,
+    "seen": 1796730018.9713411,
+    "ast_hash": "0026986c6f6a3ac83404b757b20ff7aa",
+    "semantic_hash": ""
+  },
+  "apps/extension/src/prime-room-background.ts": {
+    "mtime": 1796728516.0535245,
+    "seen": 1796730018.971348,
+    "ast_hash": "5179ec807e33c68c8096f6309660629b",
+    "semantic_hash": ""
+  },
+  "apps/extension/src/prime-room-contract.ts": {
+    "mtime": 1796729774.6348445,
+    "seen": 1796730018.971349,
+    "ast_hash": "1e00e0a90cc4b1325e099597b6a9e3ae",
+    "semantic_hash": ""
+  },
+  "apps/extension/src/prime-room-offscreen.ts": {
+    "mtime": 1796729774.6717696,
+    "seen": 1796730018.97135,
+    "ast_hash": "632318e04615c7ce05e79f8b8b6e9cd5",
+    "semantic_hash": ""
+  },
+  "apps/extension/test/live-room-code.test.ts": {
+    "mtime": 1796729839.283648,
+    "seen": 1796730018.971352,
+    "ast_hash": "69a6b7120bd7b2baed3d5a44f0afd2a1",
+    "semantic_hash": ""
+  },
+  "apps/web/supabase/migrations/20261208120000_reserve_host_room_code.sql": {
+    "mtime": 1796729691.018142,
+    "seen": 1796730018.971358,
+    "ast_hash": "155ea161e6dda204a875db8e97d6a479",
     "semantic_hash": ""
   }
 }

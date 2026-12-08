@@ -20,7 +20,10 @@ import {
 
 import type { CatalogRoomProvider } from "./catalog-room-routes";
 
+import { createLiveRoomCode, LIVE_ROOM_CODE } from "./live-room-code";
+
 type Ticket = {
+	loginId: string | null;
 	provider: CatalogRoomProvider;
 	ticket: string;
 	attempt: string;
@@ -31,6 +34,8 @@ type Ticket = {
 	expiresAt: number;
 };
 type Owner = {
+	loginId: string | null;
+	code: ReturnType<typeof createLiveRoomCode>;
 	provider: CatalogRoomProvider;
 	tabId: number;
 	detachTimer: ReturnType<typeof setTimeout> | null;
@@ -129,8 +134,18 @@ export function registerPrimeRoomOffscreen() {
 		options: PrimeConnect,
 	) {
 		const identity = ticket.identity;
+		const { roomCode, ...transportOptions } = options;
 		const client = new RoomClient();
 		const owner: Owner = {
+			loginId: ticket.loginId,
+			code: createLiveRoomCode(
+				() => chrome.runtime.sendMessage({
+					type: LIVE_ROOM_CODE, action: "issue", tabId, loginId: ticket.loginId,
+					roomId: identity.roomId, participantSessionId: identity.participantSessionId,
+				}),
+				() => owners.get(tabId) === owner && owner.status === "connected" && !!owner.ready,
+				roomCode,
+			),
 			provider: ticket.provider,
 			tabId,
 			detachTimer: null,
@@ -157,7 +172,7 @@ export function registerPrimeRoomOffscreen() {
 		};
 		owners.set(tabId, owner);
 		client.connect({
-			...options,
+			...transportOptions,
 			acknowledgeAdmissionHandoff: (handoff) =>
 				chrome.runtime.sendMessage({
 					type: PRIME_ROOM_INTERNAL,
@@ -226,6 +241,7 @@ export function registerPrimeRoomOffscreen() {
 			},
 			onTransportReady(ready) {
 				owner.ready = ready;
+				void owner.code.read();
 				owner.media.onTransportReady(ready);
 				notify(owner, { kind: "ready", ready });
 			},
@@ -243,12 +259,16 @@ export function registerPrimeRoomOffscreen() {
 			sender.url !== workerUrl
 		)
 			return false;
-    if (message.action === "popup-room") {
-      const connected = [...owners.values()].find(candidate => candidate.identity.ownerUserId === message.owner &&
-        candidate.status === "connected" && candidate.ready);
-      respond(connected ? {tabId:connected.tabId, roomId:connected.identity.roomId, provider:connected.provider} : null);
-      return false;
-    }
+		if (message.action === "popup-room") {
+			const connected = [...owners.values()].find(candidate =>
+				candidate.identity.ownerUserId === message.owner && candidate.loginId === message.loginId &&
+				candidate.status === "connected" && candidate.ready);
+			respond(connected ? {
+				tabId: connected.tabId, roomId: connected.identity.roomId, provider: connected.provider,
+				participantSessionId: connected.identity.participantSessionId, code: connected.code.peek(),
+			} : null);
+			return false;
+		}
 		const tabId = message.tabId;
 		const owner = owners.get(tabId);
 		const live =
@@ -258,12 +278,26 @@ export function registerPrimeRoomOffscreen() {
 			(!message.provider || message.provider === owner.provider) &&
 			samePrimeRoom(owner.identity, message.identity);
 		switch (message.action) {
+			case "read-code": {
+				if (!live || owner.loginId !== message.loginId) {
+					respond(null);
+					return false;
+				}
+				const attached = () => !message.documentId || (owner.port && owner.documentId === message.documentId);
+				if (!attached()) {
+					respond(null);
+					return false;
+				}
+				void owner.code.read().then(code => respond(attached() && owner.code.peek() === code ? code : null));
+				return true;
+			}
 			case "lookup":
 				respond(live ? { browsingBaseline: owner.projection.baseline } : null);
 				break;
 			case "authorize":
 				if ((!owner || owner.provider === message.provider) && (!message.resumeOnly || live)) {
 					tickets.set(tabId, {
+						loginId: message.loginId,
 						provider: message.provider,
 						identity: message.identity,
 						documentId: message.documentId,
@@ -397,7 +431,7 @@ export function registerPrimeRoomOffscreen() {
 					return;
 				}
 				tickets.delete(tabId);
-				if (owner && owner.provider === ticket.provider && samePrimeRoom(owner.identity, ticket.identity)) {
+				if (owner && owner.loginId === ticket.loginId && owner.provider === ticket.provider && samePrimeRoom(owner.identity, ticket.identity)) {
 					const previous = owner.port;
 					if (previous && previous !== port) detach(owner);
 					if (ticket.browsing && ticket.documentId !== owner.documentId) {

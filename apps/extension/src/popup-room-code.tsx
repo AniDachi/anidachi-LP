@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { WEB_HTTP_BASE } from "./constants";
-import { requestRoomCode } from "./social-client";
+import { readLiveRoomCode } from "./live-room-code";
 
 export function PopupRoomCode() {
 	const [digits, setDigits] = useState("");
@@ -177,25 +177,28 @@ export function PopupRoomCode() {
 export function PopupRoomShare({
 	roomId,
 	invite,
-	accessToken,
+	participantSessionId,
+	tabId,
+	initialCode,
 }: {
 	roomId: string;
 	invite: string;
-	accessToken: string | null;
+	participantSessionId: string;
+	tabId: number;
+	initialCode: string | null;
 }) {
-	const [digits, setDigits] = useState<string | null>();
+	const cached = RoomCodeSchema.safeParse(initialCode).data;
+	const [fetched, setDigits] = useState<string | null | undefined>();
+	const digits = cached ?? fetched;
 	const [attempt, retry] = useState(0);
 	const [result, setResult] = useState<"code" | "link" | "error" | null>(null);
 	const latestCopy = useRef(0);
 
 	useEffect(() => {
+		if (cached) return;
 		let current = true;
 		setDigits(undefined);
-		if (!accessToken) {
-			setDigits(null);
-			return;
-		}
-		void requestRoomCode(accessToken, roomId).then(
+		void readLiveRoomCode(roomId, participantSessionId, tabId).then(
 			(code) => {
 				if (current) setDigits(code);
 			},
@@ -206,7 +209,7 @@ export function PopupRoomShare({
 		return () => {
 			current = false;
 		};
-	}, [accessToken, roomId, attempt]);
+	}, [cached, roomId, participantSessionId, tabId, attempt]);
 
 	useEffect(() => {
 		if (!result) return;

@@ -87,7 +87,6 @@ it("opens the selector, selects a platform without creating a room, and restores
 			view.render(
 				<RoomsCard
 					state={{ here: "netflix", room: null }}
-					accessToken={null}
 					selected="netflix"
 					onSelect={select}
 					onAction={create}
@@ -116,10 +115,10 @@ it("opens the selector, selects a platform without creating a room, and restores
 it("keeps the active platform and room status in the shared heading above the invite action", async () => {
 	vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
 	const view = root();
-	const state = { here: null, room: { roomId: "test", provider: "crunchyroll", here: true, tabId: 7, invite: "test-invite" } };
+	const state = { here: null, room: { roomId: "test", participantSessionId: "session", code: "001234", provider: "crunchyroll", here: true, tabId: 7, invite: "test-invite" } };
 	try {
 		await act(async () => view.render(
-			<RoomsCard state={state} accessToken={null} selected={null} onSelect={vi.fn()} onAction={vi.fn()}
+			<RoomsCard state={state} selected={null} onSelect={vi.fn()} onAction={vi.fn()}
 				label="Return to room" disabled={false} error="" />,
 		));
 		const heading = container.querySelector(".rooms-card > .rooms-heading");

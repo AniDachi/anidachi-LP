@@ -11,6 +11,8 @@ export type RoomsState = {
 	here: RoomLobbyProvider | null;
 	room: {
 		roomId: string;
+		participantSessionId: string;
+		code: string | null;
 		provider: string;
 		here: boolean;
 		tabId: number;
@@ -28,7 +30,6 @@ export const platformLabels: Record<string, string> = {
 
 export function RoomsCard({
 	state,
-	accessToken,
 	selected,
 	onSelect,
 	onAction,
@@ -37,7 +38,6 @@ export function RoomsCard({
 	error,
 }: {
 	state: RoomsState | null;
-	accessToken: string | null;
 	selected: RoomLobbyProvider | null;
 	onSelect: (provider: RoomLobbyProvider) => void;
 	onAction: () => void;
@@ -151,10 +151,12 @@ export function RoomsCard({
 
 			{state?.room && (
 				<PopupRoomShare
-					key={state.room.roomId}
+					key={JSON.stringify([state.room.roomId, state.room.participantSessionId])}
 					roomId={state.room.roomId}
 					invite={state.room.invite}
-					accessToken={accessToken}
+					participantSessionId={state.room.participantSessionId}
+					tabId={state.room.tabId}
+					initialCode={state.room.code}
 				/>
 			)}
 			{!state?.room?.here && (
@@ -174,11 +176,9 @@ export function RoomsCard({
 
 export function PopupRooms({
 	owner,
-	accessToken,
 	onSignIn,
 }: {
 	owner: string | null;
-	accessToken: string | null;
 	onSignIn: () => void;
 }) {
 	const [state, setState] = useState<RoomsState | null>(null);
@@ -242,7 +242,6 @@ export function PopupRooms({
 		<>
 			<RoomsCard
 				state={state}
-				accessToken={accessToken}
 				selected={selected}
 				onSelect={select}
 				onAction={() => void act()}
