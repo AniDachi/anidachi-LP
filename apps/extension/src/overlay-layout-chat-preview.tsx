@@ -2,14 +2,14 @@ import { settingsText } from "./i18n/settings";
 import type { CSSProperties } from "react";
 
 const CHAT_PREVIEW_MESSAGES = [
-  { color: "#c4a7ff", name: "Mika", text: settingsText().scene },
-  { color: "#8bd5ca", name: "Ren", text: settingsText().nextPart },
-  { color: "#f5bde6", name: settingsText().you, text: settingsText().surprise },
-  { color: "#91d7e3", name: "Ari", text: settingsText().timing },
-  { color: "#f0c6c6", name: "Niko", text: settingsText().knewIt },
-  { color: "#c4a7ff", name: "Mika", text: settingsText().anotherEpisode },
-  { color: "#8bd5ca", name: "Ren", text: settingsText().watchScene },
-  { color: "#f5bde6", name: settingsText().you, text: settingsText().closeCall },
+  { color: "#c4a7ff", name: "Mika", get text() { return settingsText().scene; } },
+  { color: "#8bd5ca", name: "Ren", get text() { return settingsText().nextPart; } },
+  { color: "#f5bde6", get name() { return settingsText().you; }, get text() { return settingsText().surprise; } },
+  { color: "#91d7e3", name: "Ari", get text() { return settingsText().timing; } },
+  { color: "#f0c6c6", name: "Niko", get text() { return settingsText().knewIt; } },
+  { color: "#c4a7ff", name: "Mika", get text() { return settingsText().anotherEpisode; } },
+  { color: "#8bd5ca", name: "Ren", get text() { return settingsText().watchScene; } },
+  { color: "#f5bde6", get name() { return settingsText().you; }, get text() { return settingsText().closeCall; } },
 ] as const;
 
 export function OverlayLayoutChatPreview({ messageCount }: { messageCount: number }) {

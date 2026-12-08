@@ -60,16 +60,16 @@ const MAIN_CONTROL_OPTIONS: ReadonlyArray<{
 	label: string;
 	value: MainControlVisibility;
 }> = [
-	{ label: settingsText().autoHide, value: "auto-hide" },
-	{ label: settingsText().alwaysVisible, value: "always-visible" },
+	{ get label() { return settingsText().autoHide; }, value: "auto-hide" },
+	{ get label() { return settingsText().alwaysVisible; }, value: "always-visible" },
 ];
 
 const PARTICIPANT_PILL_OPTIONS: ReadonlyArray<{
 	label: string;
 	value: ParticipantPillVisibility;
 }> = [
-	{ label: settingsText().smart, value: "smart" },
-	{ label: settingsText().alwaysVisible, value: "always-visible" },
+	{ get label() { return settingsText().smart; }, value: "smart" },
+	{ get label() { return settingsText().alwaysVisible; }, value: "always-visible" },
 ];
 
 export interface InterfaceSettingsPanelProps {

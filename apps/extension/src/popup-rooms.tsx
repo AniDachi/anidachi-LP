@@ -1,3 +1,4 @@
+import { failureText, systemNotice } from "./i18n/feedback";
 import { roomText } from "./i18n/room";
 import {
 	RoomLobbyProviderSchema,
@@ -170,7 +171,7 @@ export function RoomsCard({
 					{label}
 				</button>
 			)}
-			{error && <p role="alert">{error}</p>}
+			{error && <p role="alert">{systemNotice(error)}</p>}
 		</section>
 	);
 }
@@ -208,7 +209,7 @@ export function PopupRooms({
 				setError("");
 			})
 			.catch((e: Error) => {
-				if (current) setError(e.message);
+				if (current) setError(failureText(e, roomText().detailsFailed));
 			});
 		return () => {
 			current = false;
@@ -235,7 +236,7 @@ export function PopupRooms({
 				throw new Error(result?.error || roomText().openError);
 			window.close();
 		} catch (e) {
-			setError(e instanceof Error ? e.message : roomText().tryAgainHint);
+			setError(failureText(e, roomText().openFailed));
 		} finally {
 			setBusy(false);
 		}
@@ -258,7 +259,7 @@ export function PopupRooms({
 					busy ||
 					Boolean(owner && !state?.room && !selected && (state || !error))
 				}
-				error={error}
+				error={systemNotice(error)}
 			/>
 			{!state?.room && (editingCode || !owner || state || error) && (
 				<PopupRoomCode onFocus={() => {

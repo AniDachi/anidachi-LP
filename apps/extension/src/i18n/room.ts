@@ -1,3 +1,4 @@
+import { ptBR } from "./pt-BR/room";
 import { defineMessages } from "./locale";
 
 const en = {
@@ -99,6 +100,8 @@ const en = {
 	signInToHost: "Sign in to create Anidachi rooms.",
 	otherTab: "A watch room is already open in another tab.",
 	pageChanged: "The page changed. Open Room and choose the platform again.",
+	maxLoading: "HBO Max is loading. Try again in a moment.",
+	primeLoading: "Prime Video is loading. Try again in a moment.",
 	startVideo: "Start the video, or create a room from the catalog.",
 	signInToJoin: "Sign in to join Anidachi rooms.",
 	joinFailed: "Failed to join room",
@@ -148,4 +151,4 @@ const en = {
 	currentResource: "Current resource",
 };
 
-export const roomText = defineMessages(en, {});
+export const roomText = defineMessages(en, { "pt-BR": ptBR });

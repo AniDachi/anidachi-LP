@@ -1,3 +1,4 @@
+import { systemNotice } from "./i18n/feedback";
 import { friendsText } from "./i18n/friends";
 import type { SocialDirectory } from "@anidachi/protocol";
 import {
@@ -191,7 +192,7 @@ export function PopupPeoplePanel(props: PopupPeoplePanelProps) {
         )}
         {state.status === "error" && (
           <div className="popup-people-state" data-state="error">
-            <span>{state.errorMessage}</span>
+            <span>{systemNotice(state.errorMessage)}</span>
             <button className="people-secondary" onClick={props.onRefresh}>
               {friendsText().retry}
             </button>
@@ -204,7 +205,7 @@ export function PopupPeoplePanel(props: PopupPeoplePanelProps) {
             data-state={state.status === "stale-error" ? "error" : "stale"}
           >
             {state.status === "stale-error"
-              ? state.errorMessage
+              ? systemNotice(state.errorMessage)
               : friendsText().savedPeople}
             {state.status === "stale-error" && (
               <button
@@ -538,7 +539,7 @@ function GroupEditor({
             notice.tone === "error" && <Notice notice={notice} />}
           {localError && (
             <p className="people-error" role="alert">
-              {localError}
+              {systemNotice(localError)}
             </p>
           )}
         </div>
@@ -869,7 +870,7 @@ function Notice({ notice }: { notice: PopupPeopleActionNotice }) {
       data-tone={notice.tone}
       role={notice.tone === "error" ? "alert" : "status"}
     >
-      {notice.text}
+      {systemNotice(notice.text)}
     </div>
   );
 }

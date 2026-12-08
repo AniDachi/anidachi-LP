@@ -1,3 +1,4 @@
+import { systemNotice } from "./i18n/feedback";
 import { roomText } from "./i18n/room";
 import {
 	RoomCodeSchema,
@@ -171,7 +172,7 @@ export function PopupRoomCode({ onFocus }: { onFocus?: () => void }) {
 			</div>
 			{error && (
 				<p id="room-code-error" role="alert">
-					{error}
+					{systemNotice(error)}
 				</p>
 			)}
 		</form>

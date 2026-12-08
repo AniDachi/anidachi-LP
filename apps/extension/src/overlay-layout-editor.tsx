@@ -89,9 +89,9 @@ const CHAT_TEXT_SCALE_OPTIONS: ReadonlyArray<{
 	label: string;
 	value: OverlayLayoutTextScale;
 }> = [
-	{ label: settingsText().small, value: "compact" },
-	{ label: settingsText().medium, value: "normal" },
-	{ label: settingsText().large, value: "large" },
+	{ get label() { return settingsText().small; }, value: "compact" },
+	{ get label() { return settingsText().medium; }, value: "normal" },
+	{ get label() { return settingsText().large; }, value: "large" },
 	{ label: "XL", value: "xlarge" },
 ];
 

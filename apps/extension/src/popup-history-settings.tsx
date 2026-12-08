@@ -1,3 +1,4 @@
+import { systemNotice } from "./i18n/feedback";
 import { historyText } from "./i18n/history";
 import { PopupSettingRow } from "./popup-setting-row";
 import { WatchHistoryPreferencesResponseSchema } from "@anidachi/protocol";
@@ -109,7 +110,7 @@ function HistoryConsent({
                 checked={enabled} busy={busy} onChange={() => void update()} />
 			{error ? (
 				<p className="popup-local-settings-error" role="alert">
-					{error}
+					{systemNotice(error)}
 				</p>
 			) : null}
 		</>

@@ -1,13 +1,19 @@
+import { ptBR } from "./pt-BR/popup";
 import { defineMessages } from "./locale";
 
 const en = {
+	english: "English",
+	portuguese: "Português (Brasil)",
+	language: "Language",
+	automatic: "Automatic (Chrome)",
+	languageFailed: "Could not save the language. Try again.",
 	rooms: "Rooms",
 	afterCheck: (section: string) => `${section} will appear once your account is checked.`,
 	loadingIntro: "Loading introduction",
 	welcome: "Welcome to AniDachi",
 	threeSteps: "Watch together in three steps.",
 	openVideo: "Open a video",
-	platforms: "YouTube, Crunchyroll or Netflix",
+	platforms: "On a supported streaming platform",
 	clickCapsule: "Click the capsule",
 	location: "Top-right of the player",
 	createRoom: "Create a room",
@@ -78,4 +84,4 @@ const en = {
 	settings: "Settings",
 };
 
-export const popupText = defineMessages(en, {});
+export const popupText = defineMessages(en, { "pt-BR": ptBR });

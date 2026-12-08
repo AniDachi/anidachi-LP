@@ -49,6 +49,11 @@ export const playerOnboardingStyles = `
 .player-introduction .tour-invite-actions button:focus-visible { outline:none; box-shadow:none; background:#ffcc9a26; color:#fff1df; }
 .tour-invite-options { display:grid; gap:22px; max-width:560px; }
 .tour-tip .tour-room-ready { margin-bottom:clamp(18px,3cqh,30px); color:#e2d8cb; text-wrap:balance; }
+/* The Portuguese greeting needs two lines even in wide, short players. */
+@container(min-height:601px) {
+  .tour-step-invite:lang(pt-BR) h2 { font-size:clamp(36px,min(5.4cqw,9cqh),86px); margin-bottom:2.5cqh; }
+  .tour-step-invite:lang(pt-BR) .tour-room-ready { font-size:clamp(16px,min(1.55cqw,2.8cqh),26px); }
+}
 @container(min-width:950px) and (min-height:601px) {
   .tour-room-ready span { display:block; }
 }

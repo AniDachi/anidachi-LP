@@ -1,0 +1,15 @@
+export const ptBR = {
+	sample: "Bora assistir? 🍿",
+	add: (emoji: string) => `Adicionar ${emoji}`,
+	continueSend: "Enviar e continuar o tour",
+	clickSend: "Clique em Enviar!",
+	closeHint: "Fechar sem enviar",
+	reopen: "Reabrir chat",
+	chooseEmoji: "Escolher emoji",
+	message: "Mensagem do AniDachi",
+	placeholder: "Escreva uma mensagem",
+	send: "Enviar mensagem",
+	close: "Fechar mensagem",
+	closeMac: "Fechar sem enviar (⌥ Option + C)",
+	closeOther: "Fechar sem enviar (Alt + C)",
+};

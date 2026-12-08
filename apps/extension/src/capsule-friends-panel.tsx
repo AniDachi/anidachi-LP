@@ -1,3 +1,4 @@
+import { systemNotice } from "./i18n/feedback";
 import { friendsText } from "./i18n/friends";
 import {
 	useEffect,
@@ -520,7 +521,7 @@ export function CapsuleFriendsPanel({
 								)}
 								{linkError && (
 									<p className="cf-error" role="alert">
-										{linkError}
+										{systemNotice(linkError)}
 									</p>
 								)}
 								<div className="cf-link-footer">
@@ -539,7 +540,7 @@ export function CapsuleFriendsPanel({
 							<>
 								{notice?.tone === "error" && (
 									<div className="cf-list-notice" role="alert">
-										<span>{notice.message}</span>
+										<span>{systemNotice(notice.message)}</span>
 										<button
 											type="button"
 											disabled={loading}
@@ -701,7 +702,7 @@ export function CapsuleFriendsPanel({
 							</>
 						)}
 						<span className="cf-sr" role="status" aria-live="polite">
-							{status || (notice?.tone !== "error" ? notice?.message : "")}
+							{systemNotice(status || (notice?.tone !== "error" ? notice?.message : ""))}
 						</span>
 					</div>
 				</section>

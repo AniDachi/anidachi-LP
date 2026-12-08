@@ -1,3 +1,4 @@
+import { systemNotice } from "./i18n/feedback";
 import { historyText } from "./i18n/history";
 import { PopupSettingRow } from "./popup-setting-row";
 import { useEffect, useRef, useState } from "react";
@@ -52,7 +53,7 @@ export function PopupHistoryRecordingChoice({ ownerUserId }: { ownerUserId: stri
     <>
       <PopupSettingRow label={historyText().save} description={historyText().recordingHelp}
         checked={loaded.enabled} busy={busy} onChange={() => void update()} />
-      {error && <p role="alert" className="popup-local-settings-error">{error}</p>}
+      {error && <p role="alert" className="popup-local-settings-error">{systemNotice(error)}</p>}
     </>
   );
 }

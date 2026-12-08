@@ -21,7 +21,8 @@ export function PracticeChat({
 	onContinue: () => void;
 }) {
 	const [open, setOpen] = useState(true);
-	const [text, setText] = useState(chatText().sample);
+	const [draft, setText] = useState<string | null>(null);
+	const text = draft ?? chatText().sample;
 	const [emojiOpen, setEmojiOpen] = useState(false);
 	const input = useRef<HTMLInputElement>(null);
 	const trigger = useRef<HTMLButtonElement>(null);
@@ -76,7 +77,7 @@ export function PracticeChat({
 										type="button"
 										aria-label={chatText().add(emoji)}
 										onClick={() => {
-											setText((value) => `${value}${emoji}`.slice(0, 140));
+											setText((value) => `${value ?? chatText().sample}${emoji}`.slice(0, 140));
 											setEmojiOpen(false);
 											input.current?.focus({ preventScroll: true });
 										}}

@@ -11,7 +11,6 @@ import { withInvitationHttpDeadline } from "./invitation-http-deadline";
 import { createWebsiteRoomHeaders, RoomApiError } from "./room-client";
 
 const ACCOUNT_INBOX_HTTP_MESSAGE_TYPE = "ANIDACHI_ACCOUNT_INBOX_HTTP";
-const INVALID_ACCOUNT_RESPONSE_MESSAGE = errorsText().accountData;
 
 export class AccountInboxUnauthorizedError extends RoomApiError {}
 
@@ -156,14 +155,14 @@ function parseAccountInboxResponse(value: unknown): AccountInboxResponse {
       path: issue.path.join("."),
     })),
   });
-  throw new RoomApiError(INVALID_ACCOUNT_RESPONSE_MESSAGE, "INVALID_ACCOUNT_RESPONSE");
+  throw new RoomApiError(errorsText().accountData, "INVALID_ACCOUNT_RESPONSE");
 }
 
 async function decodeAccountInboxResponse(response: Response): Promise<unknown> {
   try {
     return await response.json();
   } catch {
-    throw new RoomApiError(INVALID_ACCOUNT_RESPONSE_MESSAGE, "INVALID_ACCOUNT_RESPONSE");
+    throw new RoomApiError(errorsText().accountData, "INVALID_ACCOUNT_RESPONSE");
   }
 }
 

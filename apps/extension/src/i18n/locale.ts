@@ -1,7 +1,7 @@
 /** Only enable a locale once all of its domains have shipped. */
 export type Locale = "en" | "pt-BR";
 export type LanguagePreference = "auto" | Locale;
-const available = ["en"] as const satisfies readonly Locale[];
+const available = ["en", "pt-BR"] as const satisfies readonly Locale[];
 
 // Adding a language to available makes it required in every domain at compile time.
 // Draft languages can be translated one domain at a time without exposing them.
@@ -20,11 +20,6 @@ export function resolveLocale(
 	return supported.find((locale) => locale.toLowerCase() === language) ?? "en";
 }
 
-// The English-only release needs no asynchronous storage read on first paint.
-// Keep the UI locale independent of streaming-site metadata and document.lang.
-// Chrome applies a UI language change on restart. All modules, including
-// background notifications, use the same choice for the life of this context.
-// The offscreen document only has chrome.runtime, and tests may have no chrome.
 function readBrowserLanguage(): string {
 	try {
 		// The website also renders extension components. Its previews have no
@@ -39,9 +34,32 @@ function readBrowserLanguage(): string {
 	}
 }
 
-const activeLocale = resolveLocale("auto", readBrowserLanguage());
+// One store per extension context. Website previews stay on the default and
+// never subscribe to extension storage. The streaming page language is unrelated.
+const browserLanguage = readBrowserLanguage();
+let preference: LanguagePreference = "auto";
+let activeLocale = resolveLocale(preference, browserLanguage);
+const listeners = new Set<() => void>();
+
 export function currentLocale(): Locale {
 	return activeLocale;
+}
+
+export function languagePreference(): LanguagePreference {
+	return preference;
+}
+
+export function subscribeLanguage(listener: () => void) {
+	listeners.add(listener);
+	return () => { listeners.delete(listener); };
+}
+
+export function applyLanguage(value: unknown) {
+	const next = value === "pt-BR" || value === "en" ? value : "auto";
+	if (next === preference) return;
+	preference = next;
+	activeLocale = resolveLocale(next, browserLanguage);
+	for (const listener of listeners) listener();
 }
 
 /**

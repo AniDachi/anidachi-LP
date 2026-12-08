@@ -1,6 +1,8 @@
 import { primeText } from "../../src/i18n/prime";
+import { startLanguageSync } from "../../src/i18n/storage";
 import { currentLocale } from "../../src/i18n/locale";
 
+await startLanguageSync();
 document.documentElement.lang = currentLocale();
 document.title = primeText().launchTitle;
 

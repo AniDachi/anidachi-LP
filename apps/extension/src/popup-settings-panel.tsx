@@ -1,9 +1,51 @@
+import { systemNotice } from "./i18n/feedback";
 import { popupText } from "./i18n/popup";
-import { Bell, History, X } from "lucide-react";
+import { useId, useState } from "react";
+import { useLanguage } from "./i18n/use-language";
+import { saveLanguage } from "./i18n/storage";
+import { Bell, ChevronDown, Globe2, History, X } from "lucide-react";
 import { PopupHistoryRecordingChoice } from "./popup-history-recording-choice";
 import { PopupHistorySettings } from "./popup-history-settings";
 import { PopupSettingRow } from "./popup-setting-row";
 import type { RoomInviteNotificationStatus } from "./room-invite-notifications";
+
+function LanguageSetting() {
+  const id = useId();
+  const preference = useLanguage();
+  const [saving, setSaving] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  async function choose(value: string) {
+    if (saving || (value !== "auto" && value !== "en" && value !== "pt-BR")) return;
+    setSaving(true);
+    setFailed(false);
+    try {
+      await saveLanguage(value);
+    } catch {
+      setFailed(true);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <section className="popup-settings-group popup-language">
+      <h3><Globe2 size={18} strokeWidth={1.7} aria-hidden="true" />
+        <label htmlFor={id}>{popupText().language}</label>
+      </h3>
+      <div className="popup-language-field">
+        <select id={id} value={preference} disabled={saving} aria-busy={saving}
+          onChange={(event) => void choose(event.currentTarget.value)}>
+          <option value="auto">{popupText().automatic}</option>
+          <option value="en" lang="en">{popupText().english}</option>
+          <option value="pt-BR" lang="pt-BR">{popupText().portuguese}</option>
+        </select>
+        <ChevronDown size={16} aria-hidden="true" />
+      </div>
+      {failed && <p className="popup-local-settings-error" role="alert">{popupText().languageFailed}</p>}
+    </section>
+  );
+}
 
 export function PopupSettingsPanel({ ownerUserId, checking, notifications, notificationsBusy, notificationsError, onToggleNotifications, onClose }: {
   ownerUserId: string | null;
@@ -27,6 +69,7 @@ export function PopupSettingsPanel({ ownerUserId, checking, notifications, notif
           <X size={18} strokeWidth={1.7} aria-hidden="true" />
         </button>
       </header>
+      <LanguageSetting />
       <section className="popup-settings-group" aria-label={popupText().history}>
         <h3><History size={18} strokeWidth={1.7} aria-hidden="true" />{popupText().history}</h3>
         {ownerUserId ? <>
@@ -40,7 +83,7 @@ export function PopupSettingsPanel({ ownerUserId, checking, notifications, notif
         <PopupSettingRow label={popupText().invitationNotifications} description={notificationDescription}
           checked={notifications?.enabled ?? false} busy={notificationsBusy}
           disabled={!notifications?.supported || !notifications.configured} onChange={onToggleNotifications} />
-        {notificationsError && <p className="popup-local-settings-error" role="alert">{notificationsError}</p>}
+        {notificationsError && <p className="popup-local-settings-error" role="alert">{systemNotice(notificationsError)}</p>}
       </section>
     </section>
   );

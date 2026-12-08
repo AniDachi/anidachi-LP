@@ -1,6 +1,8 @@
+import { ptBR } from "./pt-BR/errors";
 import { defineMessages } from "./locale";
 
 const en = {
+	signInAgain: "Sign in again and try again.",
 	updated: "Anidachi was updated. Reload this page to reconnect the extension.",
 	loadFriends: "Failed to load friends",
 	loadGroups: "Failed to load groups",
@@ -43,4 +45,4 @@ const en = {
 	hostingTime: "Hosting time unavailable",
 };
 
-export const errorsText = defineMessages(en, {});
+export const errorsText = defineMessages(en, { "pt-BR": ptBR });

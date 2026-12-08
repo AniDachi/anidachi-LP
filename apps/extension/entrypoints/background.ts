@@ -1,3 +1,4 @@
+import { startLanguageSync } from "../src/i18n/storage";
 import { handleHboMaxSavedMetadata } from "../src/source-adapters/hbomax/history-metadata";
 import { ROOMS_PILOT } from "../src/popup-room-launch";
 import { registerPopupRoomLaunch } from "../src/popup-room-launch-background";
@@ -309,6 +310,7 @@ async function waitForAdmissionCompletion(
 }
 
 export default defineBackground(() => {
+  void startLanguageSync();
   if (ROOMS_PILOT) registerPopupRoomLaunch();
   void registerUninstallUrl();
   const installation = createInstallationSigners({

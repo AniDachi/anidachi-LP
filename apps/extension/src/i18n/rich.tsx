@@ -1,5 +1,6 @@
 // The website also loads these JSX values through its classic JSX test runner.
 import * as React from "react";
+import { ptBR } from "./pt-BR/rich";
 import { defineMessages } from "./locale";
 
 const steps = {
@@ -69,4 +70,4 @@ const en = {
 	pushToTalk: <>Hold <kbd>V</kbd> to talk</>,
 };
 
-export const richText = defineMessages(en, {});
+export const richText = defineMessages(en, { "pt-BR": ptBR });
