@@ -42,7 +42,7 @@ export const ptBR = {
 	hideCapsule: "Você pode ocultar a cápsula",
 	settings: "Configurações",
 	interface: "Interface",
-	autoHide: "Ocultar automaticamente",
+	autoHide: "Auto-ocultar",
 	step: (current: number, total: number) => `Etapa ${current} de ${total}`,
 	skip: "Pular tour",
 	you: "Você",
