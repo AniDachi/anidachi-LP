@@ -5298,8 +5298,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
         if (reason === "popup" && !fromCatalog && !source) throw new Error(roomText().startVideo);
 				if (!lobbyProvider && !source && requiresPlayableRoomSource(adapter.provider)) {
 					setPlayerSourcePending(true);
-					const provider = adapter.provider === "hbomax" ? "HBO Max" : "Prime Video";
-					throw new Error(provider + " is loading. Try again in a moment.");
+					throw new Error(adapter.provider === "hbomax" ? roomText().maxLoading : roomText().primeLoading);
 				}
 				created = await createRoom(activeAccessToken, preparedRoomSession, lobbyProvider ? {
 					lobbyProvider,

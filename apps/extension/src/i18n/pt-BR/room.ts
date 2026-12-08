@@ -97,6 +97,8 @@ export const ptBR = {
 	signInToHost: "Entre na sua conta para criar salas no AniDachi.",
 	otherTab: "Já há uma sala aberta em outra aba.",
 	pageChanged: "A página mudou. Abra Sala e escolha a plataforma de novo.",
+	maxLoading: "HBO Max está carregando. Tente de novo em instantes.",
+	primeLoading: "Prime Video está carregando. Tente de novo em instantes.",
 	startVideo: "Inicie o vídeo ou crie uma sala pelo catálogo.",
 	signInToJoin: "Entre na sua conta para participar de salas no AniDachi.",
 	joinFailed: "Não foi possível entrar na sala",

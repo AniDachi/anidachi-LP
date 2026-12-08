@@ -1,5 +1,5 @@
 import { systemNotice } from "./i18n/feedback";
-import { historyText } from "./i18n/history";
+import { episodeLabel, historyText } from "./i18n/history";
 import type {PrimeNavigation} from "@anidachi/protocol";
 import {startPrimeResume,findPrimeNavigation} from "./prime-launch-client";
 import { PopupPlatformCarousel } from "./popup-platform-carousel";
@@ -1668,11 +1668,11 @@ function PopupEpisode({
 						</div>
 						{item.itemKind !== "movie" ? (
 							<strong className="popup-selected-episode-title" dir="auto">
-								{episode.episodeTitle}
+								{episodeLabel(episode.episodeTitle)}
 							</strong>
 						) : null}
 						<PopupEpisodeProgress
-							title={episode.episodeTitle}
+							title={episodeLabel(episode.episodeTitle)}
 							elapsed={formatClock(currentTime)}
 							duration={
 								(pending?.duration ?? episode.duration) > 0
@@ -1681,7 +1681,7 @@ function PopupEpisode({
 							}
 							progress={Math.min(progress, completed ? 1 : 0.999)}
 							action={`${completed ? historyText().again : currentTime > 0 ? historyText().resume : historyText().watch}${!completed && item.itemKind !== "movie" && episode.episodeNumber !== null ? historyText().episodeSuffix(episode.episodeNumber) : ""}`}
-							actionLabel={historyText().resumeTitle(episode.episodeTitle)}
+							actionLabel={historyText().resumeTitle(episodeLabel(episode.episodeTitle))}
 							disabled={busy === "open"}
 							onOpen={() => onOpen(pending?.sourceUrl ?? episode.sourceUrl, resumeTime,episode.primeNavigation)}
 						/>
@@ -1695,12 +1695,12 @@ function PopupEpisode({
 									: `E${episode.episodeNumber}`}
 							</span>
 							<span className="popup-episode-title" dir="auto">
-								{episode.episodeTitle}
+								{episodeLabel(episode.episodeTitle)}
 							</span>
 							<button
 								className="popup-episode-resume"
 								type="button"
-								aria-label={historyText().resumeTitle(episode.episodeTitle)}
+								aria-label={historyText().resumeTitle(episodeLabel(episode.episodeTitle))}
 								title={historyText().resume}
 								disabled={busy === "open"}
 								onClick={() => onOpen(pending?.sourceUrl ?? episode.sourceUrl, resumeTime,episode.primeNavigation)}

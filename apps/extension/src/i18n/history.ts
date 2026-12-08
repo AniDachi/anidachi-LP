@@ -25,6 +25,8 @@ const en = {
 	futureDate: "Choose today or an earlier date.",
 	dateOrder: "End date must be on or after start date.",
 	invalidDates: "Choose a valid start and end date.",
+	seasonNumber: (number: string) => `Season ${number}`,
+	specials: "Specials",
 	seasonFor: (title: string, season: string) => `Season for ${title}: ${season}`,
 	episodes: "Episodes",
 	seasonsFor: (title: string) => `Seasons and specials for ${title}`,
@@ -145,3 +147,17 @@ const en = {
 };
 
 export const historyText = defineMessages(en, { "pt-BR": ptBR });
+
+// Providers and older history entries can supply generic English labels.
+// Format only these exact placeholders for display. Keep titles, identifiers,
+// navigation metadata and stored observations untouched.
+export function seasonLabel(title: string) {
+	const number = /^Season ([0-9]+)$/.exec(title)?.[1];
+	if (number) return historyText().seasonNumber(number);
+	return title === "Specials" ? historyText().specials : title;
+}
+
+export function episodeLabel(title: string) {
+	if (title === "Episode") return historyText().episode;
+	return title.replace(/^Episode (?=[0-9]+$)/, () => historyText().episode + " ");
+}

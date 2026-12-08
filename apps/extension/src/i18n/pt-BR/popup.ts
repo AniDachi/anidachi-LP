@@ -10,7 +10,7 @@ export const ptBR = {
 	welcome: "Boas-vindas ao AniDachi",
 	threeSteps: "Assista com amigos em três passos.",
 	openVideo: "Abra um vídeo",
-	platforms: "YouTube, Crunchyroll ou Netflix",
+	platforms: "Em uma plataforma compatível",
 	clickCapsule: "Clique na cápsula",
 	location: "No canto superior direito do player",
 	createRoom: "Crie uma sala",

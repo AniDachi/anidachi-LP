@@ -13,7 +13,7 @@ const en = {
 	welcome: "Welcome to AniDachi",
 	threeSteps: "Watch together in three steps.",
 	openVideo: "Open a video",
-	platforms: "YouTube, Crunchyroll or Netflix",
+	platforms: "On a supported streaming platform",
 	clickCapsule: "Click the capsule",
 	location: "Top-right of the player",
 	createRoom: "Create a room",

@@ -22,6 +22,8 @@ export const ptBR = {
 	futureDate: "Escolha hoje ou uma data anterior.",
 	dateOrder: "A data final deve ser igual ou posterior à inicial.",
 	invalidDates: "Escolha datas de início e fim válidas.",
+	seasonNumber: (number: string) => `Temporada ${number}`,
+	specials: "Especiais",
 	seasonFor: (title: string, season: string) => `Temporada de ${title}: ${season}`,
 	episodes: "Episódios",
 	seasonsFor: (title: string) => `Temporadas e especiais de ${title}`,
