@@ -727,6 +727,11 @@ function TierCardBody({
 	const selectedPrice = paidTier && prices ? prices[paidTier] : null;
 	const reference = paidTier && selectedPrice ? comparisonPrice(period, paidTier, selectedPrice) : null;
 	const regularPrice = reference ? formatMonthlyPrice(reference, locale) : null;
+	const comparisonLabel = regularPrice
+		? yearly
+			? tr("{0} for 12 months at the regular monthly rate", regularPrice)
+			: tr("Regular price {0}", regularPrice)
+		: undefined;
 	const annualPrice = yearly ? selectedPrice : null;
 	const amount =
 		yearly && annualPrice
@@ -789,10 +794,10 @@ function TierCardBody({
 					aria-live="polite"
 					aria-atomic="true"
 				>
-					<div className="pricing-plans__price-line" lang={locale}>
+					<div className="pricing-plans__price-line" lang={locale} data-period={period}>
 						{regularPrice ? (
 							<div className="pricing-plans__sale-price">
-								<del aria-label={tr("Regular price {0}", regularPrice)}>{regularPrice}</del>
+								<del aria-label={comparisonLabel} title={comparisonLabel}>{regularPrice}</del>
 								<span className="pricing-plans__amount">{price}</span>
 							</div>
 						) : (
@@ -808,7 +813,7 @@ function TierCardBody({
 						<p className="pricing-plans__billing">
 							{yearly ? (
 								<>
-									<strong>{amount && formatMonthlyPrice(amount, locale)}</strong> {locale === "pt-BR" ? tr("per month, approx.") : tr("per month")}
+									<strong>{amount && formatMonthlyPrice(amount, locale)}</strong> {tr("per month, approx.")}
 								</>
 							) : (
 								tr("No card needed.")

@@ -3575,6 +3575,10 @@
     "Recomendado",
     "Empfohlen"
   ],
+  "{0} for 12 months at the regular monthly rate": [
+    "{0} por 12 meses pelo valor mensal normal",
+    "{0} für 12 Monate zum regulären Monatspreis"
+  ],
   "Regular price {0}": [
     "Preço normal {0}",
     "Regulär {0}"

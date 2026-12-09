@@ -110,7 +110,7 @@ test("native preview shows monthly, annual and unaccepted states without billing
 	);
 	for (const [label, amount, yearly] of [
 		["Native monthly", "4.79", true],
-		["Native annual", "59.88", false],
+		["Native annual", "49.90", false],
 		["Native pending", "4.99", true],
 	] as const) {
 		const button = [...container.querySelectorAll("button")].find(
