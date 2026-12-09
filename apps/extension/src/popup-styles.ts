@@ -1,3 +1,4 @@
+import { popupRoomCodeStyles } from "./popup-room-code-styles";
 import { popupInboxStyles } from "./popup-inbox-styles";
 import { profilePlansLinkStyles } from "./panel-room-actions-styles";
 import { popupPeopleStyles } from "./popup-people-styles";
@@ -47,7 +48,9 @@ ${popupSettingsStyles}
   }
 
   [data-popup-tab][hidden] { display: none !important; }
-  .popup-shell[data-starting="true"] > :not(style) { visibility: hidden; }
+  @media (prefers-reduced-motion: no-preference) {
+    .popup-profile-button[aria-busy="true"] svg { animation: popup-spin 900ms linear infinite; }
+  }
 
   .popup-shell {
     position: relative;
@@ -3985,4 +3988,5 @@ ${popupWatchHistoryStyles}
   }
   .rooms-history p {font-size:12px;color:#bbb}
   .rooms-card p {font-size:12px;margin:10px 0 0;color:#ffc79f}
+${popupRoomCodeStyles}
 `;

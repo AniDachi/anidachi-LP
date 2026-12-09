@@ -1,4 +1,5 @@
 import {
+  RoomCodeResponseSchema,
   type AcceptedRoomInviteResponse,
   AcceptedRoomInviteResponseSchema,
   type CreateRoomInviteResponse,
@@ -95,6 +96,7 @@ export type SocialHttpMessage =
       command: "list-social-directory";
       accessToken: string;
     }
+  | { type: typeof SOCIAL_HTTP_MESSAGE_TYPE; command: "room-code"; accessToken: string; roomId: string }
   | {
       type: typeof SOCIAL_HTTP_MESSAGE_TYPE;
       command: "list-invite-targets";
@@ -156,6 +158,7 @@ export type SocialHttpMessage =
     };
 
 export type SocialHttpMessageResponse =
+  | { ok: true; code: string }
   | { ok: true; inviteLink: FriendInviteLink }
   | { ok: true; removedUserId: string }
   | { ok: true; directory: SocialDirectory }
@@ -337,6 +340,9 @@ export function isSocialHttpMessage(value: unknown): value is SocialHttpMessage 
     if (message.command === "save-group") return isSaveFriendGroupInput(message.input);
     if (message.command === "remove-friend") return isUuid(message.userId);
     return true;
+  }
+  if (message.command === "room-code") {
+    return !!message.accessToken.trim() && typeof message.roomId === "string" && /^[a-zA-Z0-9_-]{1,128}$/.test(message.roomId);
   }
   if (message.command === "list-social-directory" || message.command === "list-invite-targets") {
     return true;
@@ -841,6 +847,9 @@ export async function handleSocialHttpMessage(
     if (message.command === "list-social-directory") {
       return { ok: true, directory: await listSocialDirectoryFromApi(message.accessToken) };
     }
+    if (message.command === "room-code") {
+      return { ok: true, code: await fetchRoomCodeFromApi(message.accessToken, message.roomId) };
+    }
     if (message.command === "list-invite-targets") {
       return { ok: true, targets: await listInviteTargetsFromApi(message.accessToken) };
     }
@@ -937,6 +946,24 @@ function assertSocialHttpResponse(
 
 function socialBridgeError(response: Extract<SocialHttpMessageResponse, { ok: false }>): Error {
   return new RoomApiError(response.error, response.code, undefined, response.status);
+}
+
+export async function fetchRoomCodeFromApi(accessToken: string, roomId: string): Promise<string> {
+  if (!/^[a-zA-Z0-9_-]{1,128}$/.test(roomId)) throw new Error("Invalid room");
+  const response = await fetch(new URL(`/api/rooms/${encodeURIComponent(roomId)}/code`, WEB_HTTP_BASE), {
+    method: "POST", headers: createWebsiteRoomHeaders(accessToken),
+    credentials: "omit", redirect: "error", cache: "no-store", signal: AbortSignal.timeout(6000),
+  });
+  if (!response.ok) throw new Error("Room code unavailable");
+  return RoomCodeResponseSchema.parse(await response.json()).code;
+}
+
+export async function requestRoomCode(accessToken: string, roomId: string): Promise<string> {
+  const response = assertSocialHttpResponse(await sendSocialHttpMessage({
+    type: SOCIAL_HTTP_MESSAGE_TYPE, command: "room-code", accessToken, roomId,
+  }));
+  if (!response.ok) throw socialBridgeError(response);
+  return RoomCodeResponseSchema.parse(response).code;
 }
 
 export async function listInviteTargets(accessToken: string): Promise<InviteTargets> {

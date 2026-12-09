@@ -7,6 +7,7 @@ import { takePersonalHistoryResume, applyPersonalHistoryResume } from "./watch-h
 import { canonicalizeRoomSourceUrl, primeDomainFamily } from "@anidachi/protocol";
 import type { PrimeLaunchHandoff } from "./prime-launch-capture";
 import { hasLivePrimeRoomSession, PrimeRoomClient, retireUnattachedPrimeRoom } from "./prime-room-client";
+import { readLiveRoomCode } from "./live-room-code";
 import type { LivePrimeRoomSession } from "./prime-room-contract";
 import { useSyncExternalStore } from "react";
 import { type captureHboLobbyInvite, ROOMS_PILOT, popupRoomProvider, lobbyRoomFromUrl, getPopupCreate, popupRoomInvite, setPopupCreate, subscribePopupCreate } from "./popup-room-launch";
@@ -265,6 +266,7 @@ import {
 	rememberRoomSessionRecoveryHint,
 	roomSessionIdentityMatches,
 	setRoomFollowing,
+	type RoomSessionIdentity,
 	type RoomSessionRecord,
 	updateRoomSessionCameraEnabled,
 	updateRoomSessionVoiceMode,
@@ -285,6 +287,7 @@ import {
 	type FriendListItem,
 	type InviteTargets,
 	listInviteTargets,
+	requestRoomCode,
 	listRoomInvites,
 } from "./social-client";
 import type { HistoryObservation } from "./source-adapters/core/history-policy";
@@ -675,6 +678,12 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 		useState(false);
 	const [storedRoomSession, setStoredRoomSession] =
 		useState<RoomSessionRecord | null>(null);
+	// Keep the creation response in this attachment only, outside persisted tab state.
+	const reservedCode = useRef<{
+		login: string | null;
+		session: RoomSessionIdentity;
+		code: string;
+	} | null>(null);
 	const [roomSessionLoadedForUserId, setRoomSessionLoadedForUserId] = useState<
 		string | null | undefined
 	>(undefined);
@@ -1674,6 +1683,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 			return false;
 		}
 		storedRoomSessionRef.current = null;
+		reservedCode.current = null;
 		setStoredRoomSession(null);
 		clearRoomSessionRecoveryHint();
 		const clear = expected
@@ -1963,14 +1973,6 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 			participant: result.participant,
 		};
 	}, [syncAuthUserScopedState]);
-
-	const getFreshAuthAccessToken = useCallback(
-		async (reason: string): Promise<string | null> => {
-			const refreshed = await refreshRoomActionIdentity(reason);
-			return refreshed.accessToken;
-		},
-		[refreshRoomActionIdentity],
-	);
 
 	const setMessageComposerDomGuard = useCallback(
 		(mode: "true" | "quiet" | null) => {
@@ -4322,6 +4324,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 			admissionHandoff: RoomAdmissionHandoff | null,
 			isCurrentJoin: () => boolean,
 			createdRoomProvider: SourceProvider | null = null,
+			createdRoomCode?: string,
 		): Promise<boolean> => {
 			if (!isCurrentJoin()) {
 				return false;
@@ -4380,6 +4383,11 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 				}),
 			);
 			storedRoomSessionRef.current = nextStoredRoomSession;
+			const login = roomAuthSessionKeyRef.current;
+			const priorCode = reservedCode.current;
+			const code = createdRoomCode ?? (priorCode && priorCode.login === login &&
+				roomSessionIdentityMatches(nextStoredRoomSession, priorCode.session) ? priorCode.code : undefined);
+			reservedCode.current = code ? { login, session: nextStoredRoomSession, code } : null;
 			setStoredRoomSession(nextStoredRoomSession);
 			setRoomSessionLoadedForUserId(activeParticipant.id);
 			setRoomSessionLoadError(null);
@@ -4421,6 +4429,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 					roomIdRef.current === nextRoomId && participantRef.current?.id === activeParticipant.id;
 			};
 			clientRef.current.connect({
+				...(code && clientRef.current instanceof PrimeRoomClient ? { roomCode: code } : {}),
 				...(admissionHandoff ? { admissionHandoff } : {}),
 				lastSeenP2PServerSeq: sameRoomReconnect
 					? lastSeenP2PServerSeqRef.current
@@ -5363,6 +5372,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 					isCurrentCreate() &&
 					participantRef.current?.id === activeParticipant.id,
 				adapter.provider,
+				created.roomCode,
 			);
 			if (connected && reason === "popup" && isCurrentCreate() && participantRef.current?.id === activeParticipant.id) {
 				void chrome.runtime.sendMessage({
@@ -5869,7 +5879,36 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 		window.location.reload();
 	}, []);
 
-	const copyInvite = async () => {
+	const reservation = reservedCode.current;
+	const initialRoomCode = isConnected && roomSnapshotReady && storedRoomSession && reservation &&
+		reservation.login === roomAuthSessionKeyRef.current && roomId === reservation.session.roomId &&
+		roomSessionIdentityMatches(storedRoomSession, reservation.session) ? reservation.code : undefined;
+	const loadRoomCode = useCallback(async () => {
+		const owner = authUserIdRef.current;
+		const generation = authGenerationRef.current;
+		const current = () => owner && roomId && roomIdRef.current === roomId &&
+			authUserIdRef.current === owner && authGenerationRef.current === generation;
+		if (!current() || !roomId) throw new Error("No active room");
+		if (clientRef.current instanceof PrimeRoomClient) {
+			const session = storedRoomSessionRef.current;
+			if (!session || session.roomId !== roomId || session.ownerUserId !== owner) throw new Error("Room changed");
+			const code = await readLiveRoomCode(roomId, session.participantSessionId);
+			if (!current() || storedRoomSessionRef.current?.participantSessionId !== session.participantSessionId)
+				throw new Error("Room changed");
+			return code;
+		}
+		// Reading a code must never reset the room or clear its existing link.
+		const { tokens } = await createCurrentParticipant({ requireVerified: true });
+		if (!tokens || !current() || tokens.user.id !== owner ||
+			roomAuthSessionKey(tokens) !== roomAuthSessionKeyRef.current) {
+			throw new Error("Room changed");
+		}
+		const code = await requestRoomCode(tokens.accessToken, roomId);
+		if (!current()) throw new Error("Room changed");
+		return code;
+	}, [roomId]);
+
+	const copyInvite = async (code?: string) => {
 		if (!roomId) {
 			logDebug("overlay.invite", "copy skipped without room");
 			return false;
@@ -5878,7 +5917,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 		const invite = ROOMS_PILOT && popupRoomProvider(location.href) === adapter.provider ? popupRoomInvite(roomId, popupRoomProvider(location.href)) :
 			roomShareableLinkRef.current ?? buildRoomShareableUrl(roomId);
 		const copied = await copyRoomInviteText(
-			invite,
+			code ?? invite,
 			async (text) => {
 				if (!navigator.clipboard) {
 					throw new Error("Clipboard API unavailable");
@@ -5892,7 +5931,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 			return false;
 		}
 
-		logDebug("overlay.invite", "copied", { roomId, invite });
+		logDebug("overlay.invite", "copied", { roomId, kind: code ? "code" : "link" });
 		return true;
 	};
 
@@ -7290,7 +7329,8 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 						awaitingHostingTime={isHost && !legacyQuotaEnabled && hasFreeTimePresentation && (!liveHostingTime || liveHostingTime.snapshot.access.kind === "unknown")}
 						retainIdleTimeWhileConnecting={accountHostingTime.mode === "legacy" && !hostingTimeClock.observed}
 						onPrimaryAction={primaryRoomActionKind === "leave" ? handleLeaveRoom : primaryRoomActionKind === "end" ? handleRequestEndRoom : () => handleCreateRoom()}
-						onCopyInvite={copyInvite} onSync={() => playbackSyncController.broadcastHostState()}
+						initialRoomCode={initialRoomCode} preloadRoomCode={roomClient instanceof PrimeRoomClient && isConnected && roomSnapshotReady}
+						loadRoomCode={loadRoomCode} onCopyInvite={copyInvite} onSync={() => playbackSyncController.broadcastHostState()}
 						onToggleInvite={toggleInvitePanel} inviteOpen={invitePanelOpen} inviteDisabled={!authAuthenticated}
 						syncDisabled={!isConnected || !roomSnapshotReady || extensionContextInvalidated || playerSourcePending}
 					/>}

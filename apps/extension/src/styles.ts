@@ -1,3 +1,4 @@
+import { roomShareStyles } from "./room-share-styles";
 import { panelRoomActionsStyles } from "./panel-room-actions-styles";
 import { catalogPillStyles } from "./catalog-pill-styles";
 import { panelMatteGrain } from "./panel-matte-texture";
@@ -4937,4 +4938,5 @@ ${hostingNoticeStyles}
     .reaction-shortcut-grid { flex-wrap: wrap; gap: 2px; padding-block: 4px; }
   }
 ${panelRoomActionsStyles}
+${roomShareStyles}
 `;

@@ -126,6 +126,10 @@ export function Hero({ locale = "en" }: { locale?: PageLocale } = {}) {
           </div>
 
           <StoreRatingLine className="mb-3" locale={locale} />
+          <a href={de ? "/room-code?lang=de" : "/room-code"}
+            className="mb-2 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-ani-text underline decoration-ani-line underline-offset-4 hover:text-ani-progress">
+            {de ? "Mit Raumcode beitreten" : "Join with a room code"}
+          </a>
           <p className="mb-4 max-w-md text-sm text-ani-muted md:hidden">
             {de
               ? UI_STRINGS.de.mobileInstallNote

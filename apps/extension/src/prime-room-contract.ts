@@ -40,6 +40,7 @@ export function samePrimeRoom(
 
 export type PrimeConnect = Pick<
 	RoomClientOptions,
+	| "roomCode"
 	| "roomToken"
 	| "participant"
 	| "participantSessionId"

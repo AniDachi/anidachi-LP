@@ -79,8 +79,7 @@ export const panelRoomActionsStyles = `
   .panel-primary-action .panel-start-label { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; }
   .panel-room-actions[data-room-motion=true] .panel-primary-action:not([data-show-action=true]) ~ .panel-action-timer { opacity:1; }
   .panel-action-feedback { right:0; white-space:nowrap; }
-  .panel-action-feedback[data-action=copy]::before { right:98px; }
-  .panel-action-feedback[data-action=sync]::before { right:14px; }
+  .panel-action-feedback::before { right:14px; }
   .panel-action-feedback[data-visible=true] { opacity:1; visibility:visible; transform:translateY(0); transition-delay:0s; }
   .panel-action-feedback .panel-media-tooltip-icon { color:#83d6a2; }
   .panel-action-feedback[data-error=true] .panel-media-tooltip-icon { color:#f0c4bc; }

@@ -47,6 +47,7 @@ describe("real room action feedback", () => {
 			confirming: false,
 			remainingSeconds: 754,
 			onPrimaryAction: vi.fn(),
+			loadRoomCode: async () => "012345",
 			onCopyInvite: async () => true,
 			onSync: () => true,
 			onToggleInvite: vi.fn(),
@@ -54,6 +55,27 @@ describe("real room action feedback", () => {
 			inviteDisabled: false,
 			syncDisabled: false,
 		};
+	});
+	it("keeps both share choices usable inside the player's closed shadow root", async () => {
+		const wrapper = document.createElement("div");
+		document.body.append(wrapper);
+		wrapper.attachShadow({ mode: "closed" }).append(host);
+		const copy = vi.fn().mockResolvedValue(true);
+		try {
+			await render({ onCopyInvite: copy });
+			await click("Room code and invite link");
+			await act(async () => button("Copy room code 012 345").focus());
+			await click("Copy room code 012 345");
+			await click("Copy invite link");
+			expect(copy.mock.calls).toEqual([["012345"], []]);
+			await click("Invite friends and groups");
+			expect(host.querySelector(".room-share-menu")).toBeNull();
+			await click("Room code and invite link");
+			await act(async () => document.body.click());
+			expect(host.querySelector(".room-share-menu")).toBeNull();
+		} finally {
+			wrapper.remove();
+		}
 	});
 	afterEach(async () => {
 		await act(async () => root.unmount());
@@ -110,9 +132,72 @@ describe("real room action feedback", () => {
 		await render({ confirming: true, label: "Press again to end" });
 		expect(button("Press again to end").dataset.showAction).toBe("true");
 	});
+	it("shows the reserved code immediately and forgets it for a different room", async () => {
+		const loadRoomCode = vi.fn(async () => "345678");
+		const copy = vi.fn().mockResolvedValue(true);
+		await render({ initialRoomCode: "000121", preloadRoomCode: true, loadRoomCode, onCopyInvite: copy });
+		await click("Room code and invite link");
+		await click("Copy room code 000 121");
+		expect(copy).toHaveBeenCalledWith("000121");
+		expect(loadRoomCode).not.toHaveBeenCalled();
+		await render({ roomId: "room-b", initialRoomCode: undefined });
+		await click("Room code and invite link");
+		expect(button("Copy room code 345 678")).toBeDefined();
+		expect(loadRoomCode).toHaveBeenCalledTimes(1);
+	});
+	it("has the code on the first open and keeps it when the share menu reopens", async () => {
+		const loadRoomCode = vi.fn(async () => "000121");
+		await render({ preloadRoomCode: true, loadRoomCode });
+		expect(loadRoomCode).toHaveBeenCalledTimes(1);
+		for (let n = 0; n < 3; n++) {
+			await click("Room code and invite link");
+			expect(button("Copy room code 000 121")).toBeDefined();
+			expect(host.textContent).not.toContain("Loading…");
+			await click("Room code and invite link");
+		}
+		expect(loadRoomCode).toHaveBeenCalledTimes(1);
+	});
+	it("loads only on demand, copies raw digits or the original link and dismisses on Escape", async () => {
+		const loadRoomCode = vi.fn(async () => "012345");
+		const onCopyInvite = vi.fn(async () => true);
+		await render({ loadRoomCode, onCopyInvite });
+		expect(loadRoomCode).not.toHaveBeenCalled();
+		await click("Room code and invite link");
+		expect(button("Copy room code 012 345").textContent).toContain("012 345");
+		await click("Copy room code 012 345");
+		expect(onCopyInvite).toHaveBeenLastCalledWith("012345");
+		await click("Copy invite link");
+		expect(onCopyInvite).toHaveBeenLastCalledWith();
+		expect(host.textContent).toContain("Invite link copied");
+		await act(async () => {
+			button("Copy invite link").dispatchEvent(new KeyboardEvent("keydown", { key:"Escape", bubbles:true }));
+		});
+		expect(host.querySelector(".room-share-menu")).toBeNull();
+		expect(document.activeElement).toBe(button("Room code and invite link"));
+	});
+	it("keeps the original link usable if code issuance fails", async () => {
+		const onCopyInvite = vi.fn(async () => true);
+		await render({ loadRoomCode: async () => { throw Error("offline"); }, onCopyInvite });
+		await click("Room code and invite link");
+		expect(button("Room code unavailable").disabled).toBe(true);
+		await click("Copy invite link");
+		expect(onCopyInvite).toHaveBeenCalledWith();
+		await act(async () => { document.body.dispatchEvent(new Event("pointerdown", { bubbles:true })); });
+		expect(host.querySelector(".room-share-menu")).toBeNull();
+	});
+	it("discards late code responses after switching rooms", async () => {
+		let resolve!: (code:string) => void;
+		await render({ loadRoomCode: () => new Promise(done => { resolve = done; }) });
+		await click("Room code and invite link");
+		await render({ roomId:"another", loadRoomCode:async () => "000002" });
+		await click("Room code and invite link");
+		await act(async () => resolve("000001"));
+		expect(button("Copy room code 000 002")).toBeDefined();
+	});
 	it("shows a copy failure and does not claim success", async () => {
 		await render({ onCopyInvite: async () => false });
-		await click("Copy invite");
+		await click("Room code and invite link");
+		await click("Copy invite link");
 		expect(host.querySelector('[role="status"]')?.textContent).toContain(
 			"Could not copy",
 		);
@@ -126,7 +211,8 @@ describe("real room action feedback", () => {
 					complete = resolve;
 				}),
 		});
-		await click("Copy invite");
+		await click("Room code and invite link");
+		await click("Copy invite link");
 		await render({ scopeKey: "login-b:connection-1", roomId: "room-b" });
 		await act(async () => complete(true));
 		expect(host.textContent).not.toContain("Invite link copied");
@@ -139,7 +225,8 @@ describe("real room action feedback", () => {
 					complete = resolve;
 				}),
 		});
-		await click("Copy invite");
+		await click("Room code and invite link");
+		await click("Copy invite link");
 		await click("Sync now");
 		await act(async () => complete(true));
 		await advance(650);
@@ -305,7 +392,7 @@ describe("real room action feedback", () => {
 		await render({ roomId: "room-a", roomReady: false, busy: true, remainingSeconds: null });
 		await render({ roomReady: true, busy: false, label: "End room", awaitingHostingTime: true });
 		expect(button("End room").disabled).toBe(false);
-		expect(button("Copy invite")).toBeDefined();
+		expect(button("Room code and invite link")).toBeDefined();
 		expect(host.querySelector(".panel-flying-counter")).toBeNull();
 		await render({ remainingSeconds: 742, awaitingHostingTime: false });
 		const flight = host.querySelector(".panel-time-counter");

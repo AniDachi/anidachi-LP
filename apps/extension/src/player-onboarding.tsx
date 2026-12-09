@@ -1,7 +1,7 @@
 import {
 	ArrowUpRight,
 	ChevronRight,
-	Copy,
+	Link2,
 	Eye,
 	EyeOff,
 	PanelsTopLeft,
@@ -611,6 +611,7 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 		(!props.roomId || (item !== "launcher" && item !== "create"))
 	);
 	const details = step ? copy[step] : null;
+	const welcomeHost = step === "invite" && Boolean(props.roomId);
 	const progress = step ? steps.indexOf(step) + 1 : 0;
 	const afterInvite = () => setStep(props.showCatalogTip ? "return" : "chat");
 	const offer = getPlayerIntroductionOffer(
@@ -766,7 +767,7 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 										: step === "create"
 											? "Click to create"
 											: step === "invite"
-												? "Try either one"
+												? "Invite a friend here"
 												: step === "camera"
 													? "Click either to continue"
 													: step === "return" ? "Try it here" : "Explore the settings"
@@ -795,25 +796,31 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 									{step === "settings" && (
 										<div className="tour-eyebrow">Explore the tabs</div>
 									)}
-									<h2>{details.title}</h2>
+									<h2>
+										{welcomeHost ? (
+											<>Welcome to <br /><em>AniDachi!</em></>
+										) : details.title}
+									</h2>
+									{welcomeHost && (
+										<p className="tour-room-ready">
+											<span>Your room is ready.</span>{" "}
+											Let’s take a quick tour and invite your first friend.
+										</p>
+									)}
 									{step === "invite" ? (
 										<div className="tour-invite-options">
 											<div className="tour-invite-option">
-												<Copy size={21} aria-hidden />
+												<Link2 size={21} className="room-share-link" aria-hidden />
 												<div>
-													<h3>Copy invite</h3>
-													<p>Share the link anywhere.</p>
+													<h3>Share your room</h3>
+													<p>Copy your room code or invite link and send it to a friend.</p>
 												</div>
 											</div>
 											<div className="tour-invite-option">
 												<UserPlus size={21} aria-hidden />
 												<div>
 													<h3>Invite friends</h3>
-													<p>
-														Add friends in your account →{" "}
-														<strong>Friends &amp; Groups</strong>, then invite
-														them here.
-													</p>
+													<p>Invite someone directly from your AniDachi friends list.</p>
 												</div>
 											</div>
 										</div>

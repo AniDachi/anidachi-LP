@@ -20,6 +20,7 @@ describe("sitemap", () => {
       assert.ok(!urlPath.startsWith("/dev"), urlPath);
       assert.ok(!urlPath.startsWith("/account"), urlPath);
     }
+    assert.ok(!paths.includes("/room-code"));
     assert.ok(!paths.includes("/checkout"));
     assert.ok(!paths.includes("/login/name"));
   });
