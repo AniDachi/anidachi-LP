@@ -35115,7 +35115,7 @@
       "community_name": "react",
       "file_type": "code",
       "source_file": "apps/web/app/account/help/page.tsx",
-      "source_location": "L14"
+      "source_location": "L16"
     },
     {
       "id": "apps_web_app_blou_manager_connect_client_connectclient",
@@ -101588,7 +101588,7 @@
       "community_name": "react",
       "file_type": "code",
       "source_file": "apps/web/app/account/help/page.tsx",
-      "source_location": "L9"
+      "source_location": "L11"
     },
     {
       "id": "apps_web_app_blou_manager_connect_client",
@@ -162202,7 +162202,7 @@
       "file_type": "code",
       "norm_label": "crunchyroll_url",
       "source_file": "apps/web/components/watch-platform-links.tsx",
-      "source_location": "L3"
+      "source_location": "L4"
     },
     {
       "id": "apps_web_components_watch_platform_links_watchplatformlinks",
@@ -162214,7 +162214,7 @@
       "file_type": "code",
       "norm_label": "watchplatformlinks()",
       "source_file": "apps/web/components/watch-platform-links.tsx",
-      "source_location": "L6"
+      "source_location": "L7"
     },
     {
       "id": "apps_web_components_watch_platform_links_youtube_url",
@@ -162225,7 +162225,7 @@
       "file_type": "code",
       "norm_label": "youtube_url",
       "source_file": "apps/web/components/watch-platform-links.tsx",
-      "source_location": "L4"
+      "source_location": "L5"
     },
     {
       "id": "apps_web_lib_amplitude_amplitudeuserprofile",
@@ -248463,6 +248463,24 @@
       "source_file": "apps/web/components/invite-ticket-dust.tsx",
       "source_location": "L114",
       "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_lib_locale_de_copy",
+      "label": "apps_web_lib_locale_de_copy",
+      "file_type": "concept",
+      "type": "external",
+      "external": true,
+      "source_file": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_lib_locale_de_copy_de_pricing_free20_summary",
+      "label": "apps_web_lib_locale_de_copy_de_pricing_free20_summary",
+      "file_type": "concept",
+      "type": "external",
+      "external": true,
+      "source_file": "",
       "_origin": "ast"
     }
   ],
@@ -384534,7 +384552,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/help/page.tsx",
-      "source_location": "L4",
+      "source_location": "L6",
       "type_only": true,
       "weight": 1.0
     },
@@ -446510,7 +446528,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/help/page.tsx",
-      "source_location": "L14",
+      "source_location": "L16",
       "weight": 1.0
     },
     {
@@ -446520,7 +446538,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/help/page.tsx",
-      "source_location": "L9",
+      "source_location": "L11",
       "weight": 1.0
     },
     {
@@ -546539,7 +546557,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/help/page.tsx",
-      "source_location": "L6",
+      "source_location": "L8",
       "weight": 1.0
     },
     {
@@ -546550,7 +546568,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/help/page.tsx",
-      "source_location": "L6",
+      "source_location": "L8",
       "weight": 1.0
     },
     {
@@ -553803,7 +553821,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/watch-platform-links.tsx",
-      "source_location": "L1",
+      "source_location": "L2",
       "weight": 1.0
     },
     {
@@ -553814,7 +553832,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/watch-platform-links.tsx",
-      "source_location": "L1",
+      "source_location": "L2",
       "weight": 1.0
     },
     {
@@ -553824,7 +553842,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/watch-platform-links.tsx",
-      "source_location": "L3",
+      "source_location": "L4",
       "weight": 1.0
     },
     {
@@ -553834,7 +553852,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/watch-platform-links.tsx",
-      "source_location": "L6",
+      "source_location": "L7",
       "weight": 1.0
     },
     {
@@ -553844,7 +553862,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/watch-platform-links.tsx",
-      "source_location": "L4",
+      "source_location": "L5",
       "weight": 1.0
     },
     {
@@ -589915,7 +589933,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/help/page.tsx",
-      "source_location": "L5",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -589926,7 +589944,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/help/page.tsx",
-      "source_location": "L7",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -679289,7 +679307,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/account/help/page.tsx",
-      "source_location": "L38",
+      "source_location": "L44",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -709034,7 +709052,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/help/page.tsx",
-      "source_location": "L3",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -709045,7 +709063,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/help/page.tsx",
-      "source_location": "L3",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -792496,7 +792514,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/account/help/page.tsx",
-      "source_location": "L18",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -792640,7 +792658,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/account/profile/profile-client.tsx",
-      "source_location": "L208",
+      "source_location": "L291",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -794118,6 +794136,84 @@
       "confidence": "EXTRACTED",
       "source_file": "scripts/smoke-staging-web.mjs",
       "source_location": "L85",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_help_page",
+      "target": "apps_web_lib_locale_account",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/help/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_help_page",
+      "target": "apps_web_lib_locale_account_accountlanguage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/help/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_help_page",
+      "target": "apps_web_lib_locale_de_copy",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/help/page.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_help_page",
+      "target": "apps_web_lib_locale_de_copy_de_pricing_free20_summary",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/help/page.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_watch_platform_links",
+      "target": "ref_next",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/watch-platform-links.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_help_page_accounthelppage",
+      "target": "apps_web_lib_locale_account_accountlanguage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/help/page.tsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_watch_platform_links_watchplatformlinks",
+      "target": "apps_web_components_ui_button_button",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/components/watch-platform-links.tsx",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast"
     }

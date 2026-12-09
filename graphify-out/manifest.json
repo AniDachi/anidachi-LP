@@ -7224,9 +7224,9 @@
     "semantic_hash": ""
   },
   "apps/web/app/account/billing/billing-client.tsx": {
-    "mtime": 1796805451.1281636,
-    "seen": 1796805659.724458,
-    "ast_hash": "f3cabb802199cff4825bbf9674726243",
+    "mtime": 1796806736.554153,
+    "seen": 1796806753.290272,
+    "ast_hash": "67dca0312bd2bc248085c594bbc382cf",
     "semantic_hash": ""
   },
   "apps/web/app/account/billing/page.tsx": {
@@ -7458,9 +7458,9 @@
     "semantic_hash": ""
   },
   "apps/web/app/account/help/page.tsx": {
-    "mtime": 1796804690.3796449,
-    "seen": 1796805659.724463,
-    "ast_hash": "2cd4884a7dab4ba81f8ac0e9ca1382c6",
+    "mtime": 1796806736.5566065,
+    "seen": 1796806753.290276,
+    "ast_hash": "6e4bb1c42bb154b6b22b9b6cb83369ff",
     "semantic_hash": ""
   },
   "apps/web/app/account/profile/page.tsx": {
@@ -7470,9 +7470,9 @@
     "semantic_hash": ""
   },
   "apps/web/app/account/profile/profile-client.tsx": {
-    "mtime": 1796805380.7380037,
-    "seen": 1796805659.7244658,
-    "ast_hash": "e48b67a0750a30c77502176c0e3bd7e5",
+    "mtime": 1796806736.5525396,
+    "seen": 1796806753.290278,
+    "ast_hash": "b04f8800e93f57305221694f86e7fda7",
     "semantic_hash": ""
   },
   "apps/web/app/friends/friends-client.test.tsx": {
@@ -8592,15 +8592,15 @@
     "semantic_hash": ""
   },
   "apps/web/components/overlay-using-guide.tsx": {
-    "mtime": 1796804114.4439995,
-    "seen": 1796805659.72452,
-    "ast_hash": "4de8d4f0d5e475eaba2722cfe56e6458",
+    "mtime": 1796806736.5570283,
+    "seen": 1796806753.290279,
+    "ast_hash": "40597c14357325b15f493980c5175d48",
     "semantic_hash": ""
   },
   "apps/web/components/watch-platform-links.tsx": {
-    "mtime": 1791473521.9666357,
-    "seen": 1791473766.329589,
-    "ast_hash": "9a55d6a4ff5eba0cf8cd997ab1e85311",
+    "mtime": 1796806736.5598211,
+    "seen": 1796806753.2902799,
+    "ast_hash": "589e37781d12c1f7ef53a8f015b8f00b",
     "semantic_hash": ""
   },
   "apps/web/lib/analytics-events.test.ts": {

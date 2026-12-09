@@ -130,7 +130,7 @@ export function OverlayUsingGuide({
         <p className="mt-3 text-sm text-ani-muted">
           {pt ? "Experimente os controles do player nos exemplos abaixo." : de ? "Probiere die Steuerung im Player aus." : "Meet the controls in your player. Try the examples below."}
         </p>
-        <WatchPlatformLinks className="mt-4 flex flex-wrap gap-2" />
+        <WatchPlatformLinks locale={locale} className="mt-4 flex flex-wrap gap-2" />
       </header>}
       {!compact ? (
         <>
