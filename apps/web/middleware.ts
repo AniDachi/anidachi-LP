@@ -176,11 +176,17 @@ function nextPage(request: NextRequest): NextResponse {
   if (!lang || !sharedPage(request.nextUrl.pathname) || request.method !== "GET" ||
       request.headers.has("next-router-prefetch") || request.headers.has("rsc") ||
       request.headers.get("purpose") === "prefetch") return NextResponse.next();
-  // Consume the hint before strict OAuth validation. A copied room URL must
-  // never carry the sender's language into another visitor's browser.
-  const clean=request.nextUrl.clone();
-  clean.searchParams.delete("lang");
-  const response = NextResponse.redirect(clean);
+  // The code entry form reads its own language parameter and has historically
+  // served these bookmarked links directly. Only the subsequent invite is shared.
+  let response: NextResponse;
+  if (request.nextUrl.pathname === "/room-code") {
+    response = NextResponse.next();
+  } else {
+    // Consume the hint before strict OAuth validation or copying a room URL.
+    const clean = request.nextUrl.clone();
+    clean.searchParams.delete("lang");
+    response = NextResponse.redirect(clean);
+  }
   response.cookies.set(visitCookie, lang, {path: "/", sameSite:"lax", secure: request.nextUrl.protocol==="https:"});
   response.headers.set("Cache-Control","private, no-store");
   return response;

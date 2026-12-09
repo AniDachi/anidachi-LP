@@ -2910,9 +2910,9 @@
     "semantic_hash": "770d4ee1fc72b122d4c38edde6705a8a"
   },
   "apps/web/middleware.ts": {
-    "mtime": 1796805023.7087712,
-    "seen": 1796805659.724541,
-    "ast_hash": "054dad0a230e89ebf5cb9979ed634a5f",
+    "mtime": 1796806561.4565375,
+    "seen": 1796806587.298312,
+    "ast_hash": "7b2df99802eba3917e78433a42669fe5",
     "semantic_hash": ""
   },
   "apps/web/next.config.ts": {
@@ -3222,9 +3222,9 @@
     "semantic_hash": "7111f1819b7d5f6bb54f14e194520847"
   },
   "scripts/smoke-staging-web.mjs": {
-    "mtime": 1796721087.57119,
-    "seen": 1796721112.181844,
-    "ast_hash": "63df7b81d9b468310682f1418d0e7843",
+    "mtime": 1796806579.0251014,
+    "seen": 1796806587.298314,
+    "ast_hash": "daf70951f4071a6a1a65eff135f84146",
     "semantic_hash": ""
   },
   "scripts/smoke-worker.mjs": {
@@ -7806,10 +7806,10 @@
     "semantic_hash": "c10a63afd2fa0bab8f51a93a458ee47e"
   },
   "apps/web/lib/maintenance-middleware.test.ts": {
-    "mtime": 1789490458.978425,
-    "seen": 1789807056.437242,
-    "ast_hash": "ebf2c19d1c8bf6cd4a300fbf5aae7f0d",
-    "semantic_hash": "ebf2c19d1c8bf6cd4a300fbf5aae7f0d"
+    "mtime": 1796806561.458561,
+    "seen": 1796806587.298309,
+    "ast_hash": "c1a4df35431197a41f84f4417eb35da3",
+    "semantic_hash": ""
   },
   "packages/protocol/src/maintenance.ts": {
     "mtime": 1793355774.7184927,
