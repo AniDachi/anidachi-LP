@@ -1,99 +1,80 @@
-# Chrome Web Store Listing — AniDachi Extension
+# AniDachi on the Chrome Web Store
 
-Use this copy when submitting or updating the AniDachi extension on the Chrome Web Store.
+Use these listings for the release with six-digit invitations. Keep the current store item and the Entertainment category. Confirm that the production room-code page works before submitting for review.
 
-## Extension Name
+Chrome reads the title and summary from the package. The source files are [English](../../extension/public/_locales/en/messages.json) and [Português (Brasil)](../../extension/public/_locales/pt_BR/messages.json). Keep the approved English wording. The browser controls the store and toolbar language. The in-app preference changes the extension interface independently.
 
-AniDachi: Watch Anime Together — Watchrooms & Chat
+In the [store listing editor](https://developer.chrome.com/docs/webstore/cws-dashboard-listing), select each language and paste only its detailed description below. Localized screenshots are optional. Use the matching interface language, sample accounts and expired invitations. Keep existing global artwork unless replacing it deliberately. Select deferred publication when submitting.
 
-## Short Description (132 chars max)
+## English
 
-Watch anime together with friends! Auto-detect anime on Crunchyroll, create watchrooms, sync playback, and chat — even asynchronously.
+**Title**
 
-## Detailed Description
+AniDachi: Watch Party & Watch Together for Movies, Shows & Anime
 
-### Watch Anime Together with AniDachi
+**Summary**
 
-AniDachi is a Chrome extension for anime fans who want to watch Crunchyroll together with friends. Create shared watchrooms, sync playback, and chat in real-time — or watch at your own pace with async group watching.
+Ambient watch-party overlay for watching online video together.
 
-**Why AniDachi?**
+### Detailed description
 
-- **Auto Anime Detection:** Navigate to any anime on Crunchyroll and AniDachi instantly identifies the show, season, and episode. No manual URL sharing.
-- **One-Click Watchrooms:** Create a shared watchroom and invite friends with a single link. Everyone watches in sync.
-- **Asynchronous Watching:** Friends don't need to be online at the same time. Watch at your own pace, mark episodes, and leave reactions for friends to see later.
-- **Real-Time Chat:** Discuss plot twists, share theories, and react to every moment with built-in episode chat.
-- **Progress Tracking:** Track which episodes everyone has watched. No more "wait, which episode are you on?" confusion.
+```text
+Watch a movie, follow a series or share a video with friends, even when you’re in different places. AniDachi keeps playback in sync and puts chat, reactions and optional voice and video calls right in the player.
 
-**How It Works:**
+How to watch together
 
-1. Install AniDachi from the Chrome Web Store.
-2. Navigate to any anime on Crunchyroll.
-3. Click "Detect Anime" — AniDachi identifies the show automatically.
-4. Create a watchroom and share the invite link with friends.
-5. Watch together with synced playback, or watch asynchronously and leave reactions.
+1. Open AniDachi in Chrome and choose a streaming service, or open the AniDachi controls on a supported video. Select Create room.
+2. Send your friends the invite link or the six-digit room code. They can enter the code in the extension or at https://www.anidachi.app/room-code.
+3. Pick a video and press play. When you pause or skip ahead, playback stays in sync for the room.
 
-**Perfect for:**
+You can save your watch history and pick up where you left off. To change the extension language, open Settings and choose English, Português (Brasil) or Automatic.
 
-- Long-distance anime watch parties
-- Friend groups across different time zones
-- Ongoing series where everyone watches at different speeds
-- Anime clubs and community watchalongs
+AniDachi works with Netflix, Prime Video, Disney+, HBO Max, YouTube and Crunchyroll. You can also watch Hulu titles available through Disney+.
 
-**Supported Platforms:** Crunchyroll (more platforms coming soon)
+Each person needs the extension and their own access to the video. Availability varies by region and subscription. AniDachi does not provide streaming subscriptions or share anyone’s screen.
 
-**Requirements:** Each person needs their own Crunchyroll account. AniDachi has a Free tier for joining rooms; Plus starts at $7.99/month and Pro at $14.99/month for hosts, with a full refund guarantee.
+Joining a room is free. The Free plan includes 30 minutes of hosting per day for up to four people, including the host. Plus and Pro remove the daily hosting limit.
 
-AniDachi (アニ友) means "anime friend" in Japanese. Built by anime fans, for anime fans.
+AniDachi is independent of the streaming services listed above.
+```
 
-**Not affiliated with Crunchyroll, Sony, or any streaming platform.**
+## Português (Brasil)
 
-Website: https://anidachi.app
+**Título**
 
-## Privacy And Permissions Notes
+AniDachi: Assista a filmes, séries e animes com amigos
 
-Use these notes to keep the Chrome Web Store privacy form aligned with the
-extension behavior:
+**Resumo**
 
-- Extension-scoped auth tokens are stored in `chrome.storage.local`.
-- Source URL and video metadata are sent to Anidachi when creating a room.
-- Chat, reactions, and playback sync events are sent through the Anidachi room
-  server for the active watchroom.
-- Ghost Cam, mic, and camera features use WebRTC between room participants only
-  when the user enables them.
-- Clipboard permission is used to copy invite links.
-- The Notifications permission supports default-on room-invite and friend-request
-  alerts and can be disabled for the current browser in extension settings. Web
-  Push wakes the extension to refresh the authenticated inbox; push payloads
-  contain no room, sender, group, title, or message data.
-- The Alarms permission runs one daily subscription and inbox recovery check;
-  it is not used for frequent polling.
-- Service-role keys, OAuth secrets, JWT secrets, Stripe secrets, and TURN secrets
-  are not shipped in the extension.
+Assista com amigos em sincronia. Convide por link ou código, converse no chat e faça chamadas de voz ou vídeo.
 
-## Category
+### Descrição detalhada
 
-Entertainment
+```text
+Assista a um filme, acompanhe uma série ou veja um vídeo com seus amigos, mesmo que cada um esteja em um lugar diferente. O AniDachi mantém o vídeo em sincronia para todo mundo. Vocês podem conversar pelo chat, reagir com emojis e fazer chamadas de voz ou vídeo sem sair do player.
 
-## Language
+Como assistir com amigos
 
-English
+1. Abra o AniDachi no Chrome e escolha uma plataforma ou abra os controles do AniDachi em um vídeo compatível. Clique em Criar sala.
+2. Envie o link do convite ou o código de seis dígitos. Seus amigos podem digitar o código na extensão ou em https://www.anidachi.app/room-code.
+3. Escolha um vídeo e dê o play. Quando você pausa ou avança, o vídeo acompanha a mudança para todos na sala.
 
-## Keywords (for internal reference, not shown on store)
+Você pode salvar o histórico e continuar de onde parou. Para mudar o idioma da extensão, abra Configurações e escolha Português (Brasil), English ou Automático.
 
-watch anime together, crunchyroll watch party, anime watchroom, crunchyroll sync extension, watch crunchyroll with friends, anime chat, asynchronous anime watching, anime watch party chrome extension
+O AniDachi funciona com Netflix, Prime Video, Disney+, HBO Max, YouTube e Crunchyroll. Também dá para assistir aos títulos do Hulu disponíveis no Disney+.
 
-## Screenshots (guidance)
+Cada pessoa precisa instalar a extensão e ter acesso ao vídeo. O catálogo varia conforme a região e a assinatura. O AniDachi não inclui assinaturas de streaming nem compartilha a tela dos participantes.
 
-1. **Hero shot:** Extension popup over a Crunchyroll page showing "Anime Detected: Attack on Titan S4E16"
-2. **Watchroom:** The watchroom interface with episode list and progress bars
-3. **Chat:** Real-time chat with friend messages and reactions
-4. **Async progress:** View showing different users at different episodes
-5. **One-click setup:** The "Create Watchroom" button highlighted
+Entrar em uma sala é grátis. No plano Free, você pode criar salas para até quatro pessoas, contando com você, e assistir com o grupo por 30 minutos por dia como anfitrião. Os planos Plus e Pro não têm limite diário para quem cria a sala.
 
-## Promo Tile (440x280)
+O AniDachi é independente das plataformas de streaming mencionadas.
+```
 
-Purple gradient background with "Watch Anime Together" headline and AniDachi logo.
+## Submission checks
 
-## Small Promo Tile (96x96)
-
-AniDachi logo on purple background.
+- Verify the public ZIP uses the existing Store ID, production endpoints, the production Web Push public key and a version higher than any previous upload. Never upload a staging or automated test archive.
+- Check both languages in Chrome and the listing preview. Check the default English fallback and verify that the package adds no permissions. The website and streaming services have their own language settings.
+- Review the privacy form against actual behavior. Sign-in tokens stay in extension storage. Creating a room sends its source and video metadata to AniDachi. Room servers carry chat, reactions and sync events. Voice and camera use WebRTC when enabled. Watch history can sync to the account. The language preference stays in the browser profile.
+- Invitations can be copied with clipboard access. Codes are sent to AniDachi to open the usual invitation. Check both code and link flows. Avoid putting real codes, tokens or private room URLs in screenshots.
+- Keep the existing permission explanations, including offscreen support for Prime Video calls. Notifications can be disabled for the browser. Push wakes the extension to refresh the authenticated inbox without including sender, room or message content in the push. Alarms support subscription and inbox recovery.
+- Never include service credentials, signing secrets, private push keys or TURN secrets in the package.
