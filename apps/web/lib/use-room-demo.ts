@@ -70,7 +70,7 @@ const DELAY: Record<RoomDemoPhase, number> = {
 	open: 1700,
 	creating: 450,
 	ready: 650,
-	"copy-link": 750,
+	"copy-link": 2050,
 	"link-copied": 900,
 	"open-invites": 650,
 	friends: 1500,
@@ -121,7 +121,7 @@ export function getRoomDemoScene(phase: RoomDemoPhase): 1 | 2 | 3 | 4 {
 export const DEMO_MESSAGE = "That was amazing!";
 
 /** Typing belongs to the visible illustration, never the real composer. */
-export function useDemoTyping(phase: RoomDemoPhase, playing: boolean) {
+export function useDemoTyping(phase: RoomDemoPhase, playing: boolean, message = DEMO_MESSAGE) {
 	const [length, setLength] = useState(0);
 	useEffect(() => {
 		if (phase !== "typing") {
@@ -130,15 +130,15 @@ export function useDemoTyping(phase: RoomDemoPhase, playing: boolean) {
 		}
 		if (!playing) return;
 		const timer = setInterval(
-			() => setLength((value) => Math.min(value + 1, DEMO_MESSAGE.length)),
+			() => setLength((value) => Math.min(value + 1, message.length)),
 			75,
 		);
 		return () => clearInterval(timer);
-	}, [phase, playing]);
+	}, [phase, playing, message]);
 	return phase === "send"
-		? DEMO_MESSAGE
+		? message
 		: phase === "typing"
-			? DEMO_MESSAGE.slice(0, length)
+			? message.slice(0, length)
 			: "";
 }
 

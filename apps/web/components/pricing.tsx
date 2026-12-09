@@ -785,7 +785,7 @@ function TierCardBody({
 					aria-live="polite"
 					aria-atomic="true"
 				>
-					<div className="pricing-plans__price-line">
+					<div className="pricing-plans__price-line" lang={locale}>
 						{regularPrice ? (
 							<div className="pricing-plans__sale-price">
 								<del aria-label={tr("Regular price {0}", regularPrice)}>{regularPrice}</del>

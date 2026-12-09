@@ -15,7 +15,7 @@ import { useHomeScrollAssist } from "@/lib/use-home-scroll-assist";
 import { UI_STRINGS, type PageLocale } from "@/lib/locale/ui-strings";
 import styles from "./home-sections.module.css";
 
-/** The homepage sections. German (/de) passes locale="de"; the demo and review quotes stay English. */
+/** Original review quotes keep their language. */
 export function HomeClient({
 	locale = "en",
 }: { locale?: PageLocale } = {}) {

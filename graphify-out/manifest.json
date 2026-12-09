@@ -2016,9 +2016,9 @@
     "semantic_hash": ""
   },
   "apps/web/components/chrome-extension-demo.tsx": {
-    "mtime": 1789769774.5426362,
-    "seen": 1789807056.436934,
-    "ast_hash": "5b678bf8f1472956745eafadd3406364",
+    "mtime": 1796813240.935194,
+    "seen": 1796813333.3767512,
+    "ast_hash": "ec69c32ae94726ae2bb0ec144f317c5c",
     "semantic_hash": ""
   },
   "apps/web/components/chrome-extension-features.tsx": {
@@ -2082,15 +2082,15 @@
     "semantic_hash": ""
   },
   "apps/web/components/home/home-client.tsx": {
-    "mtime": 1796804085.723515,
-    "seen": 1796805659.72451,
-    "ast_hash": "88d8fb7f1ef3cbcf57751aade3fee96a",
+    "mtime": 1796812890.586713,
+    "seen": 1796813333.376758,
+    "ast_hash": "cca345ec26a15a82ab18b094006a92cb",
     "semantic_hash": ""
   },
   "apps/web/components/how-it-works.tsx": {
-    "mtime": 1796804085.721755,
-    "seen": 1796805659.724511,
-    "ast_hash": "b717eab7a2e3f8dd33817f65156fe539",
+    "mtime": 1796812967.0213325,
+    "seen": 1796813333.376758,
+    "ast_hash": "5c18a89a39a84496c4ef568ed091a4e8",
     "semantic_hash": ""
   },
   "apps/web/components/join-discord-button.tsx": {
@@ -2136,9 +2136,9 @@
     "semantic_hash": ""
   },
   "apps/web/components/pricing.tsx": {
-    "mtime": 1796805451.1863103,
-    "seen": 1796805659.72452,
-    "ast_hash": "ebf3f72d113283b57e60160a0a3e8582",
+    "mtime": 1796813178.7825148,
+    "seen": 1796813333.3767622,
+    "ast_hash": "dbfd08264ef6ed15c7ea3fd469c6f199",
     "semantic_hash": ""
   },
   "apps/web/components/primary-checkout-cta.tsx": {
@@ -8130,33 +8130,33 @@
     "semantic_hash": ""
   },
   "apps/web/components/chrome-extension-async-demo.tsx": {
-    "mtime": 1789794704.615305,
-    "seen": 1789807056.4369311,
-    "ast_hash": "b2bfc30280d8417dc30c142e032f4fc2",
+    "mtime": 1796812890.5885963,
+    "seen": 1796813333.376744,
+    "ast_hash": "609883ca3fbaba2c07908ee912b31029",
     "semantic_hash": ""
   },
   "apps/web/components/chrome-extension-async-scene.tsx": {
-    "mtime": 1789794704.615191,
-    "seen": 1789807056.436933,
-    "ast_hash": "d987a680a19db1caa26edd4243ccb2dc",
+    "mtime": 1796812933.4297464,
+    "seen": 1796813333.376749,
+    "ast_hash": "a32c1706a1859df57f7410a16e2c38c9",
     "semantic_hash": ""
   },
   "apps/web/components/chrome-extension-history-demo.tsx": {
-    "mtime": 1789795403.3524058,
-    "seen": 1789807056.436936,
-    "ast_hash": "83f5c9a4ffc939b073ec733766850e66",
+    "mtime": 1796812933.4271007,
+    "seen": 1796813333.3767521,
+    "ast_hash": "65ba9ab707c84bde642d3ce9364e8451",
     "semantic_hash": ""
   },
   "apps/web/components/chrome-extension-room-demo.tsx": {
-    "mtime": 1796805238.8576903,
-    "seen": 1796805659.724504,
-    "ast_hash": "43f0968a9092c71382b0ef94dc2bd6ef",
+    "mtime": 1796813240.9348836,
+    "seen": 1796813333.3767529,
+    "ast_hash": "e0cb71de0058dd3a44178083132e22b9",
     "semantic_hash": ""
   },
   "apps/web/components/extension-example-frame.tsx": {
-    "mtime": 1793355774.507044,
-    "seen": 1793424347.672343,
-    "ast_hash": "f9eba02f2e6c33c814a8a56e64440db8",
+    "mtime": 1796812967.0203867,
+    "seen": 1796813333.3767538,
+    "ast_hash": "6bc0b95bf349adf0b9313223e1751944",
     "semantic_hash": ""
   },
   "apps/web/components/extension-install-hub.tsx": {
@@ -8178,9 +8178,9 @@
     "semantic_hash": "df4201728fa735f5b53ab513d61d523f"
   },
   "apps/web/components/overlay-using-mocks.tsx": {
-    "mtime": 1793355774.5099154,
-    "seen": 1793424347.672354,
-    "ast_hash": "8f340e110180933950cd6c9b1a778c3c",
+    "mtime": 1796813251.4496353,
+    "seen": 1796813333.3767622,
+    "ast_hash": "82c771800857223df55ae8ca46c3a21a",
     "semantic_hash": ""
   },
   "apps/web/components/watching-together-count.tsx": {
@@ -8232,15 +8232,15 @@
     "semantic_hash": ""
   },
   "apps/web/lib/extension-install-compatibility.test.ts": {
-    "mtime": 1793355774.5368032,
-    "seen": 1793424347.6723998,
-    "ast_hash": "b086d4248f637fbf4c9cb8de5be494f4",
+    "mtime": 1796813172.8549356,
+    "seen": 1796813333.3767638,
+    "ast_hash": "05dbe6ee4d465ce1b536ef1e54bcf13a",
     "semantic_hash": ""
   },
   "apps/web/lib/extension-install-faq.ts": {
-    "mtime": 1793948024.9168215,
-    "seen": 1793948110.617891,
-    "ast_hash": "4c42e1740a3caf6b8cf92b9574f67fc1",
+    "mtime": 1796812967.0233302,
+    "seen": 1796813333.376765,
+    "ast_hash": "04f00e18d4d1ef0e9d1715d63fc0e0f5",
     "semantic_hash": ""
   },
   "apps/web/lib/extension-using-examples.test.ts": {
@@ -8250,9 +8250,9 @@
     "semantic_hash": ""
   },
   "apps/web/lib/extension-using-guide.ts": {
-    "mtime": 1793948024.8953948,
-    "seen": 1793948110.6178932,
-    "ast_hash": "d5608890e4e78704e4161ddd13bbf8d2",
+    "mtime": 1796812967.0223782,
+    "seen": 1796813333.376766,
+    "ast_hash": "4dafdf60b577089507111f6ddd34e1e2",
     "semantic_hash": ""
   },
   "apps/web/lib/home-scroll-assist.test.ts": {
@@ -8298,15 +8298,15 @@
     "semantic_hash": ""
   },
   "apps/web/lib/use-async-demo.test.ts": {
-    "mtime": 1789795109.5575764,
-    "seen": 1789807056.437284,
-    "ast_hash": "ccfaf6d75586a111ebb13ce012937f36",
+    "mtime": 1796813251.4517536,
+    "seen": 1796813333.376769,
+    "ast_hash": "7e2bfbf213e7b5c37efd29e92b25722c",
     "semantic_hash": ""
   },
   "apps/web/lib/use-async-demo.ts": {
-    "mtime": 1789795109.557463,
-    "seen": 1789807056.4372852,
-    "ast_hash": "d6f9259c6d77f1b0f9ed87bacdf6eca7",
+    "mtime": 1796812890.5903454,
+    "seen": 1796813333.37677,
+    "ast_hash": "392e924316583381b8007483a75b7102",
     "semantic_hash": ""
   },
   "apps/web/lib/use-history-demo.test.ts": {
@@ -8340,15 +8340,15 @@
     "semantic_hash": ""
   },
   "apps/web/lib/use-room-demo.test.ts": {
-    "mtime": 1793975132.8662002,
-    "seen": 1793975501.835451,
-    "ast_hash": "7c8cba913bdffb5c9fc72090a06b1882",
+    "mtime": 1796813240.9406178,
+    "seen": 1796813333.376771,
+    "ast_hash": "c0477a110964e8fd85acee53c69b2500",
     "semantic_hash": ""
   },
   "apps/web/lib/use-room-demo.ts": {
-    "mtime": 1793975132.8658803,
-    "seen": 1793975501.8354518,
-    "ast_hash": "7c61c0d68b50f762dcfa701c3552eeeb",
+    "mtime": 1796813172.8464813,
+    "seen": 1796813333.3767722,
+    "ast_hash": "93999da03da270769d822e0d8186ac05",
     "semantic_hash": ""
   },
   "apps/web/types/extension-preview.d.ts": {
@@ -8592,9 +8592,9 @@
     "semantic_hash": ""
   },
   "apps/web/components/overlay-using-guide.tsx": {
-    "mtime": 1796806736.5570283,
-    "seen": 1796806753.290279,
-    "ast_hash": "40597c14357325b15f493980c5175d48",
+    "mtime": 1796813240.9353383,
+    "seen": 1796813333.3767612,
+    "ast_hash": "d71c128851bbff97a5920101db4bcbc4",
     "semantic_hash": ""
   },
   "apps/web/components/watch-platform-links.tsx": {
@@ -10572,9 +10572,9 @@
     "semantic_hash": ""
   },
   "apps/web/components/extension-settings-preview.tsx": {
-    "mtime": 1793355774.507357,
-    "seen": 1793424347.6723452,
-    "ast_hash": "2e56c1cd6930f070c6a6832c59fdea9a",
+    "mtime": 1796813179.0549402,
+    "seen": 1796813333.376757,
+    "ast_hash": "630eb5235af369c54b0d6b3c49389efe",
     "semantic_hash": ""
   },
   "apps/web/components/extension-welcome-hero.tsx": {
@@ -12918,9 +12918,9 @@
     "semantic_hash": ""
   },
   "apps/web/lib/install-room-guide.ts": {
-    "mtime": 1796804114.4396558,
-    "seen": 1796805659.724534,
-    "ast_hash": "b3ea853ac80433628656feb5c596ec7a",
+    "mtime": 1796813179.0555193,
+    "seen": 1796813333.376767,
+    "ast_hash": "5a14d69c49150cb1e9c25f44bd2ad7b0",
     "semantic_hash": ""
   },
   "apps/web/lib/locale/account.ts": {
@@ -12981,6 +12981,36 @@
     "mtime": 1796805690.2591603,
     "seen": 1796805717.600884,
     "ast_hash": "fd01f5d6abf681bf91ceaf702b09925b",
+    "semantic_hash": ""
+  },
+  "apps/web/components/extension-preview-language.tsx": {
+    "mtime": 1796813179.0555568,
+    "seen": 1796813333.376755,
+    "ast_hash": "6d2def6716d111370154a8db65448878",
+    "semantic_hash": ""
+  },
+  "apps/web/components/install-room-guide.tsx": {
+    "mtime": 1796812834.985385,
+    "seen": 1796813333.376759,
+    "ast_hash": "989682a012ce7518d4c0e5ee73c696ab",
+    "semantic_hash": ""
+  },
+  "apps/web/components/room-picker-example.tsx": {
+    "mtime": 1796813179.0555727,
+    "seen": 1796813333.3767629,
+    "ast_hash": "8ac1481892f772a94f26e2f0f7d07752",
+    "semantic_hash": ""
+  },
+  "apps/web/components/room-share-example.tsx": {
+    "mtime": 1796813179.0549402,
+    "seen": 1796813333.3767638,
+    "ast_hash": "b9f92821ae102c0c3b4e03d81681bb8f",
+    "semantic_hash": ""
+  },
+  "apps/web/lib/locale/de-extension.ts": {
+    "mtime": 1796812967.0228956,
+    "seen": 1796813333.376768,
+    "ast_hash": "7af5a81a5850b38fc4d7a5154caaed2a",
     "semantic_hash": ""
   }
 }

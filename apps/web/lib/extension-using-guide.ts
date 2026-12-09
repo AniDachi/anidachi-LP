@@ -28,7 +28,7 @@ export const extensionUsingSteps = [
   },
   {
     name: "Invite a friend",
-    text: "Click Invite friends to open Friends & groups, then choose Invite beside a friend or group. Or copy the room link and share it.",
+    text: "Use the green link button to share the six-digit code or invite link. The person button lets you invite friends and groups directly.",
   },
   {
     name: "Media seats",

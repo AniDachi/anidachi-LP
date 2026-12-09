@@ -25,17 +25,17 @@ export function getAsyncDemoScene(phase: AsyncDemoPhase): 1 | 2 | 3 | 4 {
 export const ASYNC_DEMO_MESSAGE = "That little cat!";
 
 /** Uses the same visible typing pattern as Live, without a real message client. */
-export function useAsyncDemoTyping(phase: AsyncDemoPhase, playing: boolean) {
+export function useAsyncDemoTyping(phase: AsyncDemoPhase, playing: boolean, message = ASYNC_DEMO_MESSAGE) {
   const [length, setLength] = useState(0);
   useEffect(() => {
     if (phase !== "writing") { setLength(0); return; }
     if (!playing) return;
-    const timer = setInterval(() => setLength(value => Math.min(value + 1, ASYNC_DEMO_MESSAGE.length)), 65);
+    const timer = setInterval(() => setLength(value => Math.min(value + 1, message.length)), 65);
     return () => clearInterval(timer);
-  }, [phase, playing]);
-  if (phase === "send") return `${ASYNC_DEMO_MESSAGE} 🥹`;
-  if (phase === "emoji") return ASYNC_DEMO_MESSAGE;
-  return phase === "writing" ? ASYNC_DEMO_MESSAGE.slice(0, length) : "";
+  }, [phase, playing, message]);
+  if (phase === "send") return `${message} 🥹`;
+  if (phase === "emoji") return message;
+  return phase === "writing" ? message.slice(0, length) : "";
 }
 
 /** A preview of a planned feature. It never saves or replays real reactions. */

@@ -52,7 +52,7 @@ test("demonstrates creation, both invites, cameras, voice, chat and reaction and
 		[1700, "creating"],
 		[450, "ready"],
 		[650, "copy-link"],
-		[750, "link-copied"],
+		[2050, "link-copied"],
 		[900, "open-invites"],
 		[650, "friends"],
 		[1500, "inviting"],
@@ -164,7 +164,7 @@ test("switching away during creation cancels the old scene on unmount", async (c
 test("switching modes during a pending invitation cannot join a friend in a fresh demo", async (context) => {
 	context.mock.timers.enable({ apis: ["setTimeout"] });
 	await render();
-	for (const delay of [1200, 1700, 450, 650, 750, 900, 650, 1500, 300]) {
+	for (const delay of [1200, 1700, 450, 650, 2050, 900, 650, 1500, 300]) {
 		await act(async () => context.mock.timers.tick(delay));
 	}
 	assert.equal(phase(), "invited");
@@ -176,4 +176,21 @@ test("switching modes during a pending invitation cannot join a friend in a fres
 	await render();
 	await act(async () => context.mock.timers.tick(1500));
 	assert.equal(phase(), "open");
+});
+
+test("the localized live message is typed and sent in the same language", async (context) => {
+	context.mock.timers.enable({ apis: ["setInterval"] });
+	function LocalMessage({ phase }: { phase: RoomDemoPhase }) {
+		return React.createElement("output", null, useDemoTyping(phase, true, "Que demais!"));
+	}
+	container = document.createElement("div");
+	document.body.append(container);
+	root = createRoot(container);
+	await act(async () => root!.render(React.createElement(LocalMessage, { phase: "typing" })));
+	await act(async () => context.mock.timers.tick(225));
+	assert.equal(phase(), "Que");
+	await act(async () => context.mock.timers.tick(1200));
+	assert.equal(phase(), "Que demais!");
+	await act(async () => root!.render(React.createElement(LocalMessage, { phase: "send" })));
+	assert.equal(phase(), "Que demais!");
 });

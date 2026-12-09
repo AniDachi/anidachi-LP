@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslate } from "./message";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { getAsyncDemoScene, useAsyncDemo } from "../lib/use-async-demo";
 import { AsyncScene } from "./chrome-extension-async-scene";
@@ -11,18 +12,20 @@ const COPY = [
   { title: "Leave a message", text: "Type, react and send. Saved at 12:34." },
   { title: "Catch up later", text: "Alex watches two days later. Reactions stay hidden." },
   { title: "Share the same moment", text: "At 12:34, Emma’s reaction appears. No spoilers." },
-];
+] as const;
 
 function Caption({ scene, className }: { scene: number; className: string }) {
+  const tr = useTranslate();
   return <div className={`${frame.copyStack} ${styles.caption} ${className}`}>
     {COPY.map((copy, index) => <div key={copy.title} className={frame.sceneCopy} data-active={scene === index + 1} aria-hidden={scene !== index + 1}>
-      <h3 className={frame.chapterHeading}><span className={frame.chapterCount}><span className="sr-only">Step </span>{index + 1}</span><span>{copy.title}</span></h3>
-      <p>{copy.text}</p>
+      <h3 className={frame.chapterHeading}><span className={frame.chapterCount}><span className="sr-only">{tr("Step")} </span>{index + 1}</span><span>{tr(copy.title)}</span></h3>
+      <p>{tr(copy.text)}</p>
     </div>)}
   </div>;
 }
 
-export function ChromeExtensionAsyncDemo({ controls }: { controls: ReactNode }) {
+export function ChromeExtensionAsyncDemo({ controls, title }: { controls: ReactNode; title: string }) {
+  const tr = useTranslate();
   const ref = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [visible, setVisible] = useState(false);
@@ -65,9 +68,9 @@ export function ChromeExtensionAsyncDemo({ controls }: { controls: ReactNode }) 
     return () => video.pause();
   }, [playing, phase, scene]);
 
-  return <div ref={ref} className={frame.demo} aria-label="Async catch-up preview — coming soon">
+  return <div ref={ref} className={frame.demo} aria-label={tr("Async catch-up preview — coming soon")}>
     <div className={frame.presentationHeader}>
-      <h2 className={frame.presentationTitle}>See it in action</h2>{controls}
+      <h2 className={frame.presentationTitle}>{title}</h2>{controls}
     </div>
     <div className={frame.stage} data-async-phase={phase} data-paused={!playing}>
       <div className={frame.backdrop} aria-hidden="true"><video ref={videoRef} src={visible && reducedMotion === false ? "/demo/anidachi-demo-background.mp4" : undefined} poster="/demo/anidachi-demo-background-poster.jpg" muted playsInline loop preload="none" tabIndex={-1} /></div>
@@ -75,7 +78,7 @@ export function ChromeExtensionAsyncDemo({ controls }: { controls: ReactNode }) 
       <Caption scene={scene} className={`${frame.narrative} ${styles.narrative}`} />
       <AsyncScene phase={phase} playing={playing} />
     </div>
-    <span className={frame.comingSoon} aria-hidden="true">Coming soon</span>
+    <span className={frame.comingSoon} aria-hidden="true">{tr("Coming soon")}</span>
     <Caption scene={scene} className={frame.mobileCaption} />
   </div>;
 }
