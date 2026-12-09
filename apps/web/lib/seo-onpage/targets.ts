@@ -64,8 +64,6 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     secondary: [
       g(3600, "watch party"),
       g(390, "assistir junto"),
-      g(320, "app para assistir filme junto", "app para assistir filmes juntos"),
-      g(260, "assistir filme junto online", "assistir filmes juntos online"),
     ],
     questions: [
       { id: "what", label: "Como funciona", headingPhrases: ["como funciona"] },
@@ -77,11 +75,67 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
       { phrases: ["watch party netflix", "netflix watch party"], owner: "/pt-br/netflix-watch-party" },
       { phrases: ["watch party prime video"], owner: "/pt-br/prime-video-watch-party" },
       { phrases: ["watch party youtube"], owner: "/pt-br/youtube-watch-party" },
+      { phrases: ["app para assistir filme junto", "assistir filme junto online"], owner: "/pt-br/app-para-assistir-filme-junto" },
     ],
     parentLinks: [],
     exceptions: [
       { rule: "h1-primary", reason: "The H1 translates the owner-fixed English homepage H1 (movies, shows and anime together, in sync); the title and first paragraph carry the primary search.", ref: "ANI-36" },
     ],
+  },
+  // Brazilian guide, hub and directory (9 Dec 2026). Keyword Planner exact, Portuguese, Brazil.
+  {
+    path: "/pt-br/como-transmitir-netflix-no-discord",
+    kind: "guide",
+    ticket: "PR (pt-BR Discord and app pages)",
+    primary: g(1300, "como transmitir netflix no discord"),
+    secondary: [],
+    questions: [
+      { id: "steps", label: "Passo a passo", headingPhrases: ["passo a passo"] },
+      { id: "black", label: "Por que a tela fica preta, e o que tentar", headingPhrases: ["tela preta"] },
+      { id: "mobile", label: "Pelo celular", headingPhrases: ["celular"] },
+    ],
+    ownedElsewhere: [{ phrases: ["discord tela preta"], owner: "/pt-br/discord-watch-party" }],
+    parentLinks: ["/pt-br/netflix-watch-party", "/pt-br/discord-watch-party"],
+  },
+  {
+    path: "/pt-br/discord-watch-party",
+    kind: "hub",
+    ticket: "PR (pt-BR Discord and app pages)",
+    primary: g(720, "discord tela preta"),
+    secondary: [
+      g(260, "como transmitir crunchyroll no discord"),
+      g(170, "como transmitir prime video no discord"),
+      g(140, "como transmitir hbo max no discord"),
+      g(90, "como transmitir filme no discord"),
+      g(70, "como transmitir disney plus no discord"),
+    ],
+    questions: [
+      { id: "howto", label: "Passo a passo", headingPhrases: ["passo a passo"] },
+      { id: "fix", label: "Como resolver a tela preta", headingPhrases: ["resolver"] },
+      { id: "activity", label: "Discord Watch Together", headingPhrases: ["watch together"] },
+      { id: "price", label: "É grátis?", headingPhrases: ["grátis", "planos"] },
+      { id: "phone", label: "Celular", headingPhrases: ["celular"] },
+    ],
+    ownedElsewhere: [{ phrases: ["como transmitir netflix no discord"], owner: "/pt-br/como-transmitir-netflix-no-discord" }],
+    parentLinks: ["/pt-br"],
+  },
+  {
+    path: "/pt-br/app-para-assistir-filme-junto",
+    kind: "directory",
+    ticket: "PR (pt-BR Discord and app pages)",
+    primary: g(320, "app para assistir filme junto", "app para assistir filmes juntos"),
+    secondary: [
+      g(260, "assistir filme junto online", "assistir filmes juntos online"),
+      g(70, "site para assistir filme junto"),
+    ],
+    questions: [
+      { id: "services", label: "Em quais serviços funciona", headingPhrases: ["serviços"] },
+      { id: "compare", label: "Comparação com outros apps", headingPhrases: ["comparação"] },
+      { id: "price", label: "É grátis?", headingPhrases: ["grátis", "planos"] },
+      { id: "phone", label: "Celular", headingPhrases: ["celular"] },
+    ],
+    ownedElsewhere: [{ phrases: ["assistir filmes juntos a distância"], owner: "/pt-br" }],
+    parentLinks: ["/pt-br"],
   },
   {
     path: "/pt-br/netflix-watch-party",

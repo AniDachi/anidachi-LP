@@ -64,4 +64,9 @@ export const brazilPaths: Record<string, string> = {
 	"/prime-video-watch-party": "/pt-br/prime-video-watch-party",
 	"/disney-plus-watch-party": "/pt-br/disney-plus-watch-party",
 	"/hbo-max-watch-party": "/pt-br/hbo-max-watch-party",
+	// Keyword Planner, Brazil, 9 Dec 2026: "como transmitir netflix no discord" 1,300, "discord tela
+	// preta" 720, "app para assistir filme junto" 320.
+	"/guides/how-to-screen-share-netflix-on-discord": "/pt-br/como-transmitir-netflix-no-discord",
+	"/discord-watch-party": "/pt-br/discord-watch-party",
+	"/watch-party-app": "/pt-br/app-para-assistir-filme-junto",
 };
