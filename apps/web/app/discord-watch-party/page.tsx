@@ -1,6 +1,7 @@
 import { SUPPORTED_PLATFORM_LIST, SUPPORTED_PLATFORMS } from "@/lib/product-facts";
 import { PRICING_FREE20_SUMMARY } from "@/lib/pricing-copy";
 import type { Metadata } from "next";
+import { languageAlternates } from "@/lib/hreflang";
 import Link from "next/link";
 import { getPlanPolicy } from "@anidachi/protocol";
 import { HubCtaBand } from "@/components/hub-cta-band";
@@ -99,7 +100,7 @@ export const metadata: Metadata = {
 	title: { absolute: PAGE_TITLE },
 	description:
 		"Host a Discord watch party: Watch Together for YouTube, Go Live screen share, or Discord voice with each person watching in sync on their own streaming account.",
-	alternates: { canonical: PAGE_PATH },
+	alternates: languageAlternates({ en: PAGE_PATH }, "en"),
 	openGraph: {
 		title: PAGE_TITLE,
 		description:
