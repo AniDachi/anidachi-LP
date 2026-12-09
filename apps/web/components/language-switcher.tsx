@@ -139,6 +139,12 @@ export function LanguageSwitcher({
 		<div
 			ref={root}
 			className="relative shrink-0 text-ani-text"
+			onPointerEnter={(e) => {
+				if (e.pointerType === "mouse") setOpen(true);
+			}}
+			onPointerLeave={(e) => {
+				if (e.pointerType === "mouse") setOpen(false);
+			}}
 			onBlur={(e) => {
 				if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false);
 			}}
@@ -162,14 +168,16 @@ export function LanguageSwitcher({
 				<ChevronDown size={13} aria-hidden />
 			</button>
 			{open && (
-				<nav
-					aria-label={labels[current]}
-					aria-busy={busy}
-					className="fixed inset-x-3 top-16 z-[110] sm:absolute sm:left-auto sm:right-0 sm:top-full mt-1 sm:w-52 rounded-2xl border border-white/15 bg-[#19191e] p-1.5 shadow-xl"
-				>
-					{links()}
-					{message}
-				</nav>
+				<div className="fixed inset-x-3 top-16 z-[110] sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:w-52 sm:pt-1">
+					<nav
+						aria-label={labels[current]}
+						aria-busy={busy}
+						className="rounded-2xl border border-white/15 bg-[#19191e] p-1.5 shadow-xl"
+					>
+						{links()}
+						{message}
+					</nav>
+				</div>
 			)}
 			{!open && hint && (
 				<div className="fixed left-3 top-16 z-[100] sm:absolute sm:left-auto sm:right-0 sm:top-full mt-1 flex w-max items-center rounded-xl border border-white/15 bg-[#19191e] px-2 shadow-xl">

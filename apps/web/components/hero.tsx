@@ -33,7 +33,7 @@ const COPY = {
   "pt-BR": {
     h1:"Assista a filmes, séries e animes com amigos,",
     h1Accent:"em sincronia",
-    lead:<>Curtam Netflix, Prime Video, Disney+, Crunchyroll e muito mais, mesmo a distância.<br className="hidden md:inline" /> Você cria a sala e seus amigos entram de graça.</>,
+    lead:<>Assistir filmes juntos a distância, com séries e animes: Netflix, Prime Video, Disney+, Crunchyroll e muito mais.<br className="hidden md:inline" /> Crie uma watch party e seus amigos entram de graça.</>,
     howItWorks:"Como funciona",
   },
   de: {

@@ -17,9 +17,12 @@ export type CompareTableRow = {
 const LABELS = {
   en: { feature: "Feature", yes: "Yes", no: "No", partial: "Partial" },
   de: { feature: "Funktion", yes: "Ja", no: "Nein", partial: "Teilweise" },
+  "pt-BR": { feature: "Recurso", yes: "Sim", no: "Não", partial: "Em parte" },
 } as const;
 
-function CellIcon({ value, locale = "en" }: { value: CompareCellValue; locale?: "en" | "de" }) {
+type TableLocale = keyof typeof LABELS;
+
+function CellIcon({ value, locale = "en" }: { value: CompareCellValue; locale?: TableLocale }) {
   const t = LABELS[locale];
   if (value === "yes")
     return <Check className="h-5 w-5 shrink-0 text-ani-progress" aria-label={t.yes} />;
@@ -45,7 +48,7 @@ export function ResponsiveCompareTable({
   rows: CompareTableRow[];
   className?: string;
   /** Page language for the header cell and icon labels. */
-  locale?: "en" | "de";
+  locale?: TableLocale;
 }) {
   return (
     <div className={className}>

@@ -1,12 +1,10 @@
 import { BrazilPlatform } from "@/components/brazil-platform";
 import { brazilMetadata } from "@/lib/locale/pt-metadata";
-import { platforms } from "@/lib/locale/pt";
+import { ptHubs } from "@/lib/locale/pt-hubs";
 
-export const metadata = brazilMetadata(
-	"/netflix-watch-party",
-	"Como assistir Netflix com amigos online | AniDachi",
-	platforms["netflix"][1],
-);
+const hub = ptHubs["netflix"];
+export const metadata = brazilMetadata(hub.en, hub.title, hub.description);
+
 export default function Page() {
 	return <BrazilPlatform platform="netflix" />;
 }

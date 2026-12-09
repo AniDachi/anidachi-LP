@@ -38,6 +38,18 @@ function Wordmark({ name }: { name: string }) {
 }
 
 /**
+ * The page a platform logo links to. Brazilian pages link only to Brazilian hubs; a platform
+ * without one (Hulu, which isn't sold in Brazil) shows its logo without a link.
+ */
+function platformHub(name: string, de: boolean, pt: boolean): string | undefined {
+  if (de) return germanGuides[name];
+  const hub = SUPPORTED_PLATFORMS.find(p => p.name === name)?.hubPath;
+  if (!pt || !hub) return hub;
+  const localized = localizedPath(hub, "pt-BR");
+  return localized === hub ? undefined : localized;
+}
+
+/**
  * Small static row of supported platforms for pages where the strip is supporting detail, not the
  * focus (the install page, owner 30 Nov 2026): one line of small logos, each linking its hub.
  */
@@ -46,8 +58,8 @@ function CompactPlatforms({ de,pt }: { de: boolean;pt:boolean }) {
     <h2 id="supported-platforms-title">{pt ? "Funciona em" : de ? "Funktioniert auf" : "Works on"}</h2>
     <ul>
       {homePlatforms.map(name => {
-        const hub = de ? germanGuides[name] : SUPPORTED_PLATFORMS.find(p => p.name === name)?.hubPath;
-        return <li key={name}>{hub ? <Link href={pt ? localizedPath(hub,"pt-BR") : hub}><Wordmark name={name} /></Link> : <Wordmark name={name} />}</li>;
+        const hub = platformHub(name, de, pt);
+        return <li key={name}>{hub ? <Link href={hub}><Wordmark name={name} /></Link> : <Wordmark name={name} />}</li>;
       })}
     </ul>
     {de || pt ? null : <Link href="/watch-party-app" className={styles.compactLink}>All supported services <span aria-hidden="true">→</span></Link>}
@@ -64,9 +76,9 @@ export function UpcomingPlatforms({ locale = "en", compact = false }: { locale?:
       {rows.map((row, i) => <div key={i} className={styles.track} style={{ "--row-size": row.length } as CSSProperties}>
         {[0, 1, 2].map(copy => <ul key={copy} aria-hidden={copy > 0 || undefined} className={styles.group}>
           {row.map(name => {
-            const hub = de ? germanGuides[name] : SUPPORTED_PLATFORMS.find(p => p.name === name)?.hubPath;
+            const hub = platformHub(name, de, pt);
             return <li key={name}>{hub
-              ? <Link href={pt ? localizedPath(hub,"pt-BR") : hub} tabIndex={copy ? -1 : undefined}><Wordmark name={name} /></Link>
+              ? <Link href={hub} tabIndex={copy ? -1 : undefined}><Wordmark name={name} /></Link>
               : <Wordmark name={name} />}</li>;
           })}
         </ul>)}

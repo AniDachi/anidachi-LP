@@ -128,7 +128,7 @@ function expectStoreLocales(directory: string, manifest: Manifest) {
   for (const [locale, [name, description]] of Object.entries({
     en: ["AniDachi: Watch Party & Watch Together for Movies, Shows & Anime",
       "Ambient watch-party overlay for watching online video together."],
-    pt_BR: ["AniDachi: Assista a filmes, séries e animes com amigos",
+    pt_BR: ["AniDachi: Watch Party para assistir filmes, séries e animes juntos",
       "Assista com amigos em sincronia. Convide por link ou código, converse no chat e faça chamadas de voz ou vídeo."],
   })) {
     const messages = JSON.parse(readFileSync(join(locales, locale, "messages.json"), "utf8"));
