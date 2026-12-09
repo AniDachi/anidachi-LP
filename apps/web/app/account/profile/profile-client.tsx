@@ -204,9 +204,6 @@ export function ProfileClient({
         </p>
       </header>
       <div className="ac-detail-layout profile-grid">
-        <div className="mb-5 flex items-center justify-between gap-4">
-          <span>{tr("Language")}</span><LanguageSwitcher compact owner={ownerUserId} />
-        </div>
         <form className="profile-form" onSubmit={saveProfile}>
           <fieldset className="profile-fields" disabled={saving}>
             <div className="profile-avatar-preview" aria-label={tr("Avatar preview")}>
@@ -289,6 +286,10 @@ export function ProfileClient({
           </button>
         </form>
         <aside className="ac-context profile-context">
+          <div className="mb-6 flex items-center justify-between gap-4">
+            <span>{tr("Language")}</span>
+            <LanguageSwitcher compact owner={ownerUserId} />
+          </div>
           <h2>{tr("Public profile")}</h2>
           <p>
             {tr("Your display name, handle, and avatar can appear in social and room surfaces. Your email stays private.")}

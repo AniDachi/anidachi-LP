@@ -923,7 +923,7 @@ export function BillingView({
 					{owned.pendingTrialActivation && (
 						<section aria-label={tr("Access request status")}>
 							<BillingSummaryCard
-								status="Access setup pending"
+								status={tr("Access setup pending")}
 								plan={PLAN_NAMES[owned.pendingTrialActivation.planCode]}
 								primary="Your access is being prepared"
 								secondary={tr("Current account access: {0}.", PLAN_NAMES[owned.planCode])}
@@ -978,7 +978,7 @@ export function BillingView({
 						current.length === 0 && (
 							<section className="billing-access" aria-label={tr("Current access")}>
 								<BillingSummaryCard
-									status="Current plan"
+									status={tr("Current plan")}
 									plan={PLAN_NAMES[owned.planCode]}
 									primary={
 										owned.planCode === "free"

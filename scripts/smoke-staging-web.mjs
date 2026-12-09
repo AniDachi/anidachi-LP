@@ -72,14 +72,21 @@ async function fetchManual(pathname, init = {}) {
 
 async function verifyRoomCodeEntry(stagingCookie) {
   const headers = { cookie: stagingCookie };
-  for (const [home, path] of [["/", "/room-code"], ["/de", "/room-code?lang=de"]]) {
+  for (const [home, path] of [["/", "/room-code"], ["/de", "/room-code?lang=de"], ["/pt-br", "/room-code?lang=pt-BR"]]) {
     const landing = await fetchManual(home, { headers });
     assertStatus(landing, 200, home);
     await assertTextIncludes(landing, `href="${path}"`, home);
     const form = await fetchManual(path, { headers });
     assertStatus(form, 200, path);
     assertHeaderIncludes(form, "x-robots-tag", "noindex", path);
-    await assertTextIncludes(form, 'id="room-digits"', path);
+    const html = await assertTextIncludes(form, 'id="room-digits"', path);
+    if (home !== "/") {
+      const locale = home === "/de" ? "de" : "pt-BR";
+      if (!getSetCookies(form).some(cookie => cookie.includes("ani_visit_language=" + locale))) {
+        throw new Error(path + " did not remember the visitor language");
+      }
+      if (!html.includes('lang="' + locale + '"')) throw new Error(path + " has no localized form");
+    }
   }
 
   // Never guess a real room code or spend the shared lookup budget in CI.

@@ -2910,9 +2910,9 @@
     "semantic_hash": "770d4ee1fc72b122d4c38edde6705a8a"
   },
   "apps/web/middleware.ts": {
-    "mtime": 1796805023.7087712,
-    "seen": 1796805659.724541,
-    "ast_hash": "054dad0a230e89ebf5cb9979ed634a5f",
+    "mtime": 1796806561.4565375,
+    "seen": 1796806587.298312,
+    "ast_hash": "7b2df99802eba3917e78433a42669fe5",
     "semantic_hash": ""
   },
   "apps/web/next.config.ts": {
@@ -3222,9 +3222,9 @@
     "semantic_hash": "7111f1819b7d5f6bb54f14e194520847"
   },
   "scripts/smoke-staging-web.mjs": {
-    "mtime": 1796721087.57119,
-    "seen": 1796721112.181844,
-    "ast_hash": "63df7b81d9b468310682f1418d0e7843",
+    "mtime": 1796806579.0251014,
+    "seen": 1796806587.298314,
+    "ast_hash": "daf70951f4071a6a1a65eff135f84146",
     "semantic_hash": ""
   },
   "scripts/smoke-worker.mjs": {
@@ -7224,9 +7224,9 @@
     "semantic_hash": ""
   },
   "apps/web/app/account/billing/billing-client.tsx": {
-    "mtime": 1796805451.1281636,
-    "seen": 1796805659.724458,
-    "ast_hash": "f3cabb802199cff4825bbf9674726243",
+    "mtime": 1796806736.554153,
+    "seen": 1796806753.290272,
+    "ast_hash": "67dca0312bd2bc248085c594bbc382cf",
     "semantic_hash": ""
   },
   "apps/web/app/account/billing/page.tsx": {
@@ -7458,9 +7458,9 @@
     "semantic_hash": ""
   },
   "apps/web/app/account/help/page.tsx": {
-    "mtime": 1796804690.3796449,
-    "seen": 1796805659.724463,
-    "ast_hash": "2cd4884a7dab4ba81f8ac0e9ca1382c6",
+    "mtime": 1796806736.5566065,
+    "seen": 1796806753.290276,
+    "ast_hash": "6e4bb1c42bb154b6b22b9b6cb83369ff",
     "semantic_hash": ""
   },
   "apps/web/app/account/profile/page.tsx": {
@@ -7470,9 +7470,9 @@
     "semantic_hash": ""
   },
   "apps/web/app/account/profile/profile-client.tsx": {
-    "mtime": 1796805380.7380037,
-    "seen": 1796805659.7244658,
-    "ast_hash": "e48b67a0750a30c77502176c0e3bd7e5",
+    "mtime": 1796806736.5525396,
+    "seen": 1796806753.290278,
+    "ast_hash": "b04f8800e93f57305221694f86e7fda7",
     "semantic_hash": ""
   },
   "apps/web/app/friends/friends-client.test.tsx": {
@@ -7806,10 +7806,10 @@
     "semantic_hash": "c10a63afd2fa0bab8f51a93a458ee47e"
   },
   "apps/web/lib/maintenance-middleware.test.ts": {
-    "mtime": 1789490458.978425,
-    "seen": 1789807056.437242,
-    "ast_hash": "ebf2c19d1c8bf6cd4a300fbf5aae7f0d",
-    "semantic_hash": "ebf2c19d1c8bf6cd4a300fbf5aae7f0d"
+    "mtime": 1796806561.458561,
+    "seen": 1796806587.298309,
+    "ast_hash": "c1a4df35431197a41f84f4417eb35da3",
+    "semantic_hash": ""
   },
   "packages/protocol/src/maintenance.ts": {
     "mtime": 1793355774.7184927,
@@ -8592,15 +8592,15 @@
     "semantic_hash": ""
   },
   "apps/web/components/overlay-using-guide.tsx": {
-    "mtime": 1796804114.4439995,
-    "seen": 1796805659.72452,
-    "ast_hash": "4de8d4f0d5e475eaba2722cfe56e6458",
+    "mtime": 1796806736.5570283,
+    "seen": 1796806753.290279,
+    "ast_hash": "40597c14357325b15f493980c5175d48",
     "semantic_hash": ""
   },
   "apps/web/components/watch-platform-links.tsx": {
-    "mtime": 1791473521.9666357,
-    "seen": 1791473766.329589,
-    "ast_hash": "9a55d6a4ff5eba0cf8cd997ab1e85311",
+    "mtime": 1796806736.5598211,
+    "seen": 1796806753.2902799,
+    "ast_hash": "589e37781d12c1f7ef53a8f015b8f00b",
     "semantic_hash": ""
   },
   "apps/web/lib/analytics-events.test.ts": {

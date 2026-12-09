@@ -95,3 +95,25 @@ test("open modes preserve marketing, session refresh and staging gate behavior",
     assert.equal(staged.headers.get("X-Robots-Tag"), "noindex, nofollow");
   }
 });
+
+test("language hints keep bookmarked code forms direct and shared invitation URLs neutral", async () => {
+  process.env = { NODE_ENV: "test", ANIDACHI_MAINTENANCE_MODE: "open" };
+  const visit = (path: string, headers?: Record<string,string>) =>
+    middleware(new NextRequest("https://example.org"+path,{headers}));
+  for (const lang of ["de", "pt-BR"]) {
+    const form=await visit("/room-code?lang="+lang);
+    assert.equal(form.status,200);
+    assert.equal(form.headers.get("location"),null);
+    assert.equal(form.cookies.get("ani_visit_language")?.value,lang);
+    assert.match(form.headers.get("cache-control")??"",/no-store/);
+  }
+  const invite=await visit("/room/example?lang=en&ref=one");
+  assert.equal(invite.status,307);
+  assert.equal(invite.headers.get("location"),"https://example.org/room/example?ref=one");
+  assert.equal(invite.cookies.get("ani_visit_language")?.value,"en");
+  const auth=await visit("/extension/connect?state=a%2Bb&lang=pt-BR&code_challenge=test");
+  assert.equal(auth.headers.get("location"),"https://example.org/extension/connect?state=a%2Bb&code_challenge=test");
+  for(const response of [await visit("/room-code?lang=de",{"next-router-prefetch":"1"}),await visit("/room-code?lang=invalid"),await visit("/api/me?lang=de")]){
+    assert.equal(response.cookies.get("ani_visit_language"),undefined);
+  }
+});

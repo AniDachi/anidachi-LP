@@ -1,5 +1,7 @@
 
 import { Message } from "@/components/message";
+import { accountLanguage } from "@/lib/locale/account";
+import { DE_PRICING_FREE20_SUMMARY } from "@/lib/locale/de-copy";
 import { PRICING_FREE20_SUMMARY } from "@/lib/pricing-copy";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -11,7 +13,11 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function AccountHelpPage() {
+export default async function AccountHelpPage() {
+  const locale = await accountLanguage();
+  const allowance = locale === "pt-BR"
+    ? "No Free, você pode criar salas para até 4 pessoas, incluindo você, e assistir por 30 minutos por dia. Plus e Pro não têm limite diário."
+    : locale === "de" ? DE_PRICING_FREE20_SUMMARY : PRICING_FREE20_SUMMARY;
   return (
     <div className="ac-page profile-page help-page">
       <header className="ac-page-header profile-heading">
@@ -25,9 +31,9 @@ export default function AccountHelpPage() {
         <h2><Message id={"Before the room starts"} /></h2>
         <ul className="help-facts">
           <li><Message id={"Sign in to the streaming service with your own account. AniDachi does not share logins."} /></li>
-          <li><Message id={"Open the same on-demand title on a"} /> <Link href="/watch-party-app"><Message id={"supported streaming service"} /></Link><Message id={". On YouTube, open the full watch page. Shorts, embeds, and browse/homepage previews do not sync."} /></li>
+          <li><Message id={"Open the same on-demand title on a"} /> <Link href={locale==="pt-BR"?"/pt-br#platforms":locale==="de"?"/de#platforms":"/watch-party-app"}><Message id={"supported streaming service"} /></Link><Message id={". On YouTube, open the full watch page. Shorts, embeds, and browse/homepage previews do not sync."} /></li>
           <li><Message id={"Sync resumes automatically after ads. If your browser blocks playback, click Resume sync in the player."} /></li>
-          <li><Message id={"Join a Free, Plus, or Pro host for free."} /> {PRICING_FREE20_SUMMARY}</li>
+          <li><Message id={"Join a Free, Plus, or Pro host for free."} /> {allowance}</li>
         </ul>
         <div className="help-links">
           <Link href="/account/friends"><Message id={"Friends & Groups"} /></Link>
@@ -35,7 +41,7 @@ export default function AccountHelpPage() {
           <Link href="/account/watch-library"><Message id={"Watch Library"} /></Link>
         </div>
       </section>
-      <OverlayUsingGuide compact />
+      <OverlayUsingGuide compact locale={locale} />
       <section className="help-support">
         <div>
           <h2><Message id={"Still need help?"} /></h2>
