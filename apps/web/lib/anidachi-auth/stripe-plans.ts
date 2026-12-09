@@ -21,7 +21,13 @@ export type SubscriptionPlanSnapshot = {
 export function stripePriceIdForPlanCode(
 	planCode: PaidPlanCode,
 	billingPeriod: BillingPeriod = "monthly",
+	currency: "usd" | "brl" = "usd",
 ): string | null {
+	if (currency === "brl") {
+		return stripeEnvForMode(
+			`STRIPE_PRICE_ID_${planCode.toUpperCase()}_BRL_${billingPeriod.toUpperCase()}`,
+		) ?? null;
+	}
 	if (billingPeriod === "yearly") {
 		// An unavailable annual price must never fall back to monthly billing.
 		return (
@@ -75,6 +81,8 @@ export function stripePlanCodeForPriceId(
 	// Match against every known plus/pro price id (both modes + legacy) so the
 	// webhook resolves the plan regardless of which env mode produced the event.
 	const plusIds = [
+		stripePriceIdForPlanCode("plus", "monthly", "brl"),
+		stripePriceIdForPlanCode("plus", "yearly", "brl"),
 		...legacyYearlyPriceIds("PLUS"),
 		process.env.STRIPE_PRICE_ID_PLUS_BLACK_FRIDAY_TEST,
 		process.env.STRIPE_PRICE_ID_PLUS_BLACK_FRIDAY_LIVE,
@@ -92,6 +100,8 @@ export function stripePlanCodeForPriceId(
 	if (plusIds.includes(priceId)) return "plus";
 
 	const proIds = [
+		stripePriceIdForPlanCode("pro", "monthly", "brl"),
+		stripePriceIdForPlanCode("pro", "yearly", "brl"),
 		...legacyYearlyPriceIds("PRO"),
 		process.env.STRIPE_PRICE_ID_PRO_BLACK_FRIDAY_TEST,
 		process.env.STRIPE_PRICE_ID_PRO_BLACK_FRIDAY_LIVE,

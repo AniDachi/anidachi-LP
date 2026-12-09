@@ -70,6 +70,29 @@ async function fetchManual(pathname, init = {}) {
   return fetch(url(pathname), { redirect: "manual", ...init });
 }
 
+async function verifySubscriptionPrices(stagingCookie) {
+  for (const [currency, monthly, yearly] of [
+    ["usd", [499, 799], [5988, 9588]],
+    ["brl", [2900, 4900], [29000, 49000]],
+  ]) {
+    const path = currency === "usd" ? "/api/billing/offer" : "/api/billing/offer?currency=brl";
+    const response = await fetchManual(path, { headers: { cookie: stagingCookie } });
+    assertStatus(response, 200, path);
+    const offer = await response.json();
+    for (const [period, prices, expected] of [
+      ["monthly", offer.prices, monthly],
+      ["yearly", offer.yearlyPrices, yearly],
+    ]) {
+      for (const [i, plan] of ["plus", "pro"].entries()) {
+        const price = prices?.[plan];
+        if (price?.currency !== currency || price.unitAmount !== expected[i] || price.billingPeriod !== period)
+          throw new Error("Incorrect staging Stripe offer for " + [currency, plan, period].join(" "));
+      }
+    }
+    console.log("Verified monthly and yearly Stripe offers in " + currency);
+  }
+}
+
 async function verifyRoomCodeEntry(stagingCookie) {
   const headers = { cookie: stagingCookie };
   for (const [home, path] of [["/", "/room-code"], ["/de", "/room-code?lang=de"], ["/pt-br", "/room-code?lang=pt-BR"]]) {
@@ -209,6 +232,7 @@ async function main() {
 
   await verifyPlatformCopy(stagingCookie);
   await verifyRoomCodeEntry(stagingCookie);
+  await verifySubscriptionPrices(stagingCookie);
 
   const connect = await fetchManual(extensionNext, {
     headers: { cookie: stagingCookie },

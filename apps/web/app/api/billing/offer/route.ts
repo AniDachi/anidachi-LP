@@ -9,7 +9,8 @@ export async function GET(request: NextRequest) {
 		const user = await resolveWebsiteSession(
 			request.cookies.get(REFRESH_TOKEN_COOKIE)?.value,
 		);
-		return NextResponse.json(await getPricingOffer(user?.id ?? null), {
+		const currency = request.nextUrl?.searchParams.get("currency") === "brl" ? "brl" : "usd";
+		return NextResponse.json(await getPricingOffer(user?.id ?? null, undefined, currency), {
 			headers,
 		});
 	} catch {

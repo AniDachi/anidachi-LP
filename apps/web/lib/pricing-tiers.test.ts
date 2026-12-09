@@ -96,3 +96,17 @@ test("explicit Free20 matrix is separate from legacy and unknown offers stay neu
 	);
 	assert.equal(getPlanPolicy("free").dailyHostSeconds, 1800);
 });
+
+test("localized prices use full yearly totals and keep the previous USD prices for display", async () => {
+	const {publishedPricing, PREVIOUS_YEARLY_USD_CENTS} = await import("./pricing-tiers");
+	const usd = publishedPricing("en");
+	const br = publishedPricing("pt-BR");
+	assert.deepEqual(publishedPricing("de"), usd);
+	assert.deepEqual(PREVIOUS_YEARLY_USD_CENTS, {plus: 7670, pro: 14390});
+	for (const tier of ["plus", "pro"] as const) {
+		assert.equal(usd.yearly[tier].unitAmount, 12 * usd.monthly[tier].unitAmount);
+		assert.equal(usd.yearly[tier].currency, "usd");
+		assert.deepEqual(br.monthly[tier], {currency: "brl", unitAmount: tier === "plus" ? 2900 : 4900});
+		assert.deepEqual(br.yearly[tier], {currency: "brl", unitAmount: tier === "plus" ? 29000 : 49000});
+	}
+});

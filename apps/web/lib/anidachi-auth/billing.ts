@@ -448,7 +448,7 @@ export function createBillingService(deps: BillingDeps = defaultDeps) {
 								!cardlessTrial &&
 								price?.billingPeriod === "monthly" &&
 								row.plan_code !== "free" &&
-								!!stripePriceIdForPlanCode(row.plan_code, "yearly") &&
+								!!stripePriceIdForPlanCode(row.plan_code, "yearly", price.currency === "brl" ? "brl" : "usd") &&
 								!row.cancel_at_period_end &&
 								((row.status === "trialing" && trial?.stage === "trial") ||
 									(row.status === "active" &&

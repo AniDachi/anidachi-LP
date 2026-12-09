@@ -15,10 +15,27 @@ export const PUBLISHED_PRICING: Record<BillingPeriod, PricingPrices> = {
     pro: { unitAmount: 799, currency: "usd" },
   },
   yearly: {
-    plus: { unitAmount: 7670, currency: "usd" },
-    pro: { unitAmount: 14390, currency: "usd" },
+    plus: { unitAmount: 5988, currency: "usd" },
+    pro: { unitAmount: 9588, currency: "usd" },
   },
 };
+
+export const PREVIOUS_YEARLY_USD_CENTS = { plus: 7670, pro: 14390 } as const;
+
+const brazilPrices: Record<BillingPeriod, PricingPrices> = {
+  monthly: {
+    plus: { unitAmount: 2900, currency: "brl" },
+    pro: { unitAmount: 4900, currency: "brl" },
+  },
+  yearly: {
+    plus: { unitAmount: 29000, currency: "brl" },
+    pro: { unitAmount: 49000, currency: "brl" },
+  },
+};
+
+export function publishedPricing(locale: string) {
+  return locale === "pt-BR" ? brazilPrices : PUBLISHED_PRICING;
+}
 
 export const PRICING_PLUS_MONTHLY = PUBLISHED_PRICING.monthly.plus.unitAmount / 100;
 export const PRICING_PRO_MONTHLY = PUBLISHED_PRICING.monthly.pro.unitAmount / 100;

@@ -9,8 +9,8 @@ import { Pricing } from "../components/pricing";
 let root: Root | null = null;
 const originalFetch = globalThis.fetch;
 const yearlyPrices = {
-	plus: { unitAmount: 7670, currency: "usd" },
-	pro: { unitAmount: 14390, currency: "usd" },
+	plus: { unitAmount: 5988, currency: "usd" },
+	pro: { unitAmount: 9588, currency: "usd" },
 };
 const offer = {
 	ownerUserId: "owner",
@@ -700,14 +700,15 @@ test("explicit annual selection stays yearly and submits the verified full yearl
 	assert.equal(periodButton(el, "Yearly").getAttribute("aria-pressed"), "true");
 	assert.doesNotMatch(el.textContent!, /−20%|months free|BLACK FRIDAY/);
 	assert.equal(el.querySelector(".pricing-plans__savings"), null);
-	assert.match(el.textContent!, /\$6\.39/);
-	assert.match(el.textContent!, /\$11\.99/);
-	assert.match(el.textContent!, /\$76\.70 \/ year/);
+	assert.match(el.textContent!, /\$4\.99/);
+	assert.match(el.textContent!, /\$7\.99/);
+	assert.deepEqual(Array.from(el.querySelectorAll(".pricing-plans__sale-price del"), e => e.textContent), ["$76.70", "$143.90"]);
+	assert.equal(el.querySelector(".pricing-plans__sale-price .pricing-plans__amount")?.textContent, "$59.88");
 	assert.match(
 		el.textContent!,
-		/3 days free, then \$76\.70\/year automatically/,
+		/3 days free, then \$59\.88\/year automatically/,
 	);
-	assert.match(el.textContent!, /\$143\.90\/year/);
+	assert.match(el.textContent!, /\$95\.88\/year/);
 	assert.doesNotMatch(el.textContent!, /preview|coming soon/i);
 	await act(async () => plusButton(el).click());
 	assert.equal(requests.length, 1);

@@ -6,6 +6,9 @@ import {
 
 const EVENTS = [
   "checkout.session.completed",
+  "checkout.session.async_payment_succeeded",
+  "checkout.session.async_payment_failed",
+  "invoice.created",
   "customer.subscription.created",
   "customer.subscription.updated",
   "customer.subscription.deleted",

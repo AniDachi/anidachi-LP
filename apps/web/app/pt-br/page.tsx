@@ -18,7 +18,7 @@ export default function Home() {
 	return (
 		<>
 			<HomeClient locale="pt-BR" />
-			<SoftwareApplicationJsonLd />
+			<SoftwareApplicationJsonLd locale="pt-BR" />
 			<FAQPageJsonLd questions={ptFAQ} />
 			<HowToJsonLd
 				name="Como assistir com amigos pelo AniDachi"

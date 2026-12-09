@@ -42,7 +42,7 @@ const PLAN_LABELS: Record<string, string> = {
 };
 
 /** GA4 purchase for a completed paid checkout. Once per Stripe session; revenue lives in Amplitude. */
-function reportGaPurchaseOnce(sessionId: string, plan: string): void {
+function reportGaPurchaseOnce(sessionId: string, plan: string, currency?: string): void {
 	try {
 		const key = `anidachi_ga_purchase_${sessionId}`;
 		if (window.sessionStorage.getItem(key)) return;
@@ -50,7 +50,7 @@ function reportGaPurchaseOnce(sessionId: string, plan: string): void {
 		if (typeof window.gtag === "function")
 			window.gtag("event", "purchase", {
 				transaction_id: sessionId,
-				currency: "USD",
+				currency: currency?.toUpperCase(),
 				plan,
 			});
 	} catch {
@@ -187,7 +187,7 @@ export function CheckoutSessionSync({
 				}
 				const hasPaidAccess =
 					payload.planCode === "plus" || payload.planCode === "pro";
-				if (hasPaidAccess && sessionId) reportGaPurchaseOnce(sessionId, payload.planCode ?? "");
+				if (hasPaidAccess && sessionId) reportGaPurchaseOnce(sessionId, payload.planCode ?? "", payload.checkoutSubscription?.price?.currency);
 				setState({
 					status: hasPaidAccess ? "synced" : "inactive",
 					onboardingReady: onboardingReady && hasPaidAccess,
