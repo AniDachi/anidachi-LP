@@ -4,6 +4,7 @@ import type { BillingPeriod, MonthlyPrice } from "../billing-view";
 import type { PaidPlanCode } from "./plan-entitlements";
 import { CHECKOUT_PROMOTION_POLICY } from "./product-hunt-promo";
 import { stripeObjectId, UNINSTALL_CHECKOUT_POLICY } from "./uninstall-stripe";
+import { resolveStripeMode } from "./stripe-env";
 
 export type CheckoutReservation = {
 	user_id: string;
@@ -69,6 +70,7 @@ export type CheckoutResult = {
 	trialOffered: boolean;
 };
 export type CheckoutDeps = {
+	readVerifiedEmail?: (userId: string) => Promise<string | null>;
 	checkoutPolicy?: string;
 	frozenPromotion?: (
 		reservation: CheckoutReservation,
@@ -380,6 +382,28 @@ export function createSubscriptionCheckoutService(deps: CheckoutDeps) {
 		await deps.saveCustomer(r.user_id, created.id);
 		return { user_id: r.user_id, stripe_customer_id: created.id };
 	}
+	// Stripe locks a saved billing email in Checkout. Preserve it even when the
+	// sign-in email differs. Keep mutable contact data out of idempotent creates.
+	async function prefillEmail(userId: string, customerId: string) {
+		if (!deps.readVerifiedEmail) return;
+		const customer = await stripe.customers.retrieve(customerId, {}, REQUEST);
+		if (
+			customer.deleted ||
+			customer.id !== customerId ||
+			customer.livemode !== (resolveStripeMode() === "live") ||
+			(customer.metadata.userId && customer.metadata.userId !== userId)
+		)
+			throw new SubscriptionCheckoutError("Customer owner mismatch.");
+		if (customer.email?.trim() || customer.metadata.userId !== userId) return;
+		try {
+			const email = (await deps.readVerifiedEmail(userId))?.trim();
+			if (email && email.length <= 512)
+				await stripe.customers.update(customerId, { email }, { ...REQUEST, timeout: 4000 });
+		} catch {
+			// Checkout can still collect the email. Never log contact or Stripe data.
+			console.warn("[checkout] Email prefill unavailable");
+		}
+	}
 	async function recoverReservationSession(
 		r: CheckoutReservation,
 		customerId: string,
@@ -440,6 +464,10 @@ export function createSubscriptionCheckoutService(deps: CheckoutDeps) {
 					checkoutReservationId: r.id,
 					...(r.trial_offered ? { anidachiTrial: "72h_v1" } : {}),
 				};
+				// A retry of a pre-upgrade reservation must replay the original
+				// parameters under its existing Stripe idempotency key.
+				const minimal = r.attribution.checkoutForm === "minimal_v1";
+				if (minimal) await prefillEmail(r.user_id, customerId);
 				session = await stripe.checkout.sessions.create(
 					{
 						mode: "subscription",
@@ -465,7 +493,7 @@ export function createSubscriptionCheckoutService(deps: CheckoutDeps) {
 										(r.attribution.checkoutPromotionPolicy !== CHECKOUT_PROMOTION_POLICY ||
 											(!r.trial_offered && r.attribution.billingPeriod === "monthly")),
 								}),
-						billing_address_collection: "required",
+						billing_address_collection: minimal ? "auto" : "required",
 						metadata,
 						subscription_data: {
 							metadata,
@@ -644,7 +672,10 @@ export function createSubscriptionCheckoutService(deps: CheckoutDeps) {
 						return portal(customerId, input);
 					}
 				}
-				const r = await deps.reserve(input);
+				const r = await deps.reserve({
+					...input,
+					attribution: { ...input.attribution, checkoutForm: "minimal_v1" },
+				});
 				if (r.user_id !== input.userId)
 					throw new SubscriptionCheckoutError("Reservation owner mismatch.");
 				customer = await customerForReservation(r, customer);

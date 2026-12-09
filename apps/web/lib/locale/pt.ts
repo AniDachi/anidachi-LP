@@ -5,7 +5,7 @@ export const ptFAQ = [
 	],
 	[
 		"Como assistir com amigos a distância?",
-		"Instale o AniDachi no Chrome do computador, entre na sua conta e crie uma sala. Envie o link ou o código de seis dígitos. Quando alguém der o play, pausar ou avançar, o vídeo fica no mesmo ponto para todos.",
+		"Instale o AniDachi no Chrome do computador, entre na sua conta e crie uma sala. Envie o link ou o código de seis dígitos. Quando o anfitrião der o play, pausar ou avançar, o vídeo fica no mesmo ponto para todos.",
 	],
 	[
 		"Onde digito o código da sala?",
@@ -100,33 +100,3 @@ export const ptControls = [
 	],
 ].map(([name, text]) => ({ name, text }));
 
-export const platforms = {
-	netflix: [
-		"Netflix",
-		"Escolham o mesmo filme ou episódio nos dois catálogos. Cada pessoa abre a Netflix com seu próprio acesso e o AniDachi mantém a reprodução em sincronia.",
-	],
-	youtube: [
-		"YouTube",
-		"Crie a sala antes mesmo de escolher o vídeo. Quando abrir um vídeo no YouTube, seus amigos poderão acompanhar sem precisar procurar o mesmo link.",
-	],
-	crunchyroll: [
-		"Crunchyroll",
-		"Combinem a temporada e o episódio do anime. Cada pessoa escolhe o áudio e as legendas disponíveis na sua região.",
-	],
-	"prime-video": [
-		"Prime Video",
-		"Confiram se todos têm acesso ao título. Alguns filmes exigem aluguel ou compra, mesmo para quem assina o Prime Video.",
-	],
-	"disney-plus": [
-		"Disney+",
-		"Escolham um título disponível para todos. Também é possível assistir aos títulos do Hulu que aparecem no catálogo do Disney+.",
-	],
-	"hbo-max": [
-		"HBO Max",
-		"Abram o mesmo filme ou episódio no HBO Max. Durante a sessão, vocês podem pausar para conversar e retomar juntos.",
-	],
-	hulu: [
-		"Hulu no Disney+",
-		"O AniDachi funciona com os títulos do Hulu disponíveis dentro do Disney+. Abra o Disney+ para criar a sala. O catálogo depende da região e da assinatura.",
-	],
-} as const;

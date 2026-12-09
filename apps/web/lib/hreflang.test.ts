@@ -16,7 +16,7 @@ describe("hreflang pairs", () => {
     const pair = { en: "/netflix-watch-party", de: "/de/netflix-watchparty" };
     assert.deepEqual(languageAlternates(pair, "de"), {
       canonical: "/de/netflix-watchparty",
-      languages: { en: "/netflix-watch-party", de: "/de/netflix-watchparty", "pt-BR": "/pt-br/netflix", "x-default": "/netflix-watch-party" },
+      languages: { en: "/netflix-watch-party", de: "/de/netflix-watchparty", "pt-BR": "/pt-br/netflix-watch-party", "x-default": "/netflix-watch-party" },
     });
     assert.equal(languageAlternates(pair, "en").canonical, "/netflix-watch-party");
   });

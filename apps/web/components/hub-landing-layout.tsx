@@ -157,6 +157,7 @@ export function HubLandingLayout({
 }: HubLandingLayoutProps) {
   const t = UI_STRINGS[locale];
   const de = locale === "de";
+  const pt = locale === "pt-BR";
   return (
     <>
       <main id="main-content" className="min-h-screen bg-ani-canvas text-ani-text">
@@ -173,8 +174,8 @@ export function HubLandingLayout({
               finePrint={heroFinePrint}
               demoHref="#product-demo"
               align="center"
-              ctaLabel={heroCtaLabel ?? (de ? DE_INSTALL_CTA_LABEL : undefined)}
-              ctaHref={de ? DE_INSTALL_HUB_PATH : undefined}
+              ctaLabel={heroCtaLabel ?? (de ? DE_INSTALL_CTA_LABEL : pt ? "Adicionar ao Chrome" : undefined)}
+              ctaHref={de ? DE_INSTALL_HUB_PATH : pt ? "/pt-br/extensao" : undefined}
               worksOn={heroWorksOn}
               worksOnLabel={heroWorksOnLabel}
               locale={locale}
@@ -271,7 +272,7 @@ export function HubLandingLayout({
         datePublished={datePublished}
         dateModified={dateModified}
         image={articleImage}
-        inLanguage={de ? "de" : undefined}
+        inLanguage={locale === "en" ? undefined : locale}
       />
       {faq && faq.length > 0 && <FAQPageJsonLd questions={faq} />}
       {itemList && itemList.length > 0 && <ItemListJsonLd name={title} items={itemList} />}

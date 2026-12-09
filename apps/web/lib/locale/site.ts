@@ -54,11 +54,14 @@ export const brazilPaths: Record<string, string> = {
 	"/": "/pt-br",
 	"/pricing": "/pt-br/planos",
 	"/extension": "/pt-br/extensao",
-	"/netflix-watch-party": "/pt-br/netflix",
-	"/watch-youtube-together": "/pt-br/youtube",
-	"/watch-crunchyroll-together": "/pt-br/crunchyroll",
-	"/prime-video-watch-party": "/pt-br/prime-video",
-	"/disney-plus-watch-party": "/pt-br/disney-plus",
-	"/hbo-max-watch-party": "/pt-br/hbo-max",
-	"/hulu-watch-party": "/pt-br/hulu",
+	// Hub slugs follow the "<platform>-watch-party" pattern: Brazilians search the English
+	// "watch party" / "party" phrasing (Keyword Planner, Brazil, 9 Dec 2026: "netflix party"
+	// 1,900, "watch party netflix" 210, "watch party prime video" 110). Hulu isn't sold in
+	// Brazil and had no Brazilian searches, so it has no Brazilian page.
+	"/netflix-watch-party": "/pt-br/netflix-watch-party",
+	"/watch-youtube-together": "/pt-br/youtube-watch-party",
+	"/watch-crunchyroll-together": "/pt-br/crunchyroll-watch-party",
+	"/prime-video-watch-party": "/pt-br/prime-video-watch-party",
+	"/disney-plus-watch-party": "/pt-br/disney-plus-watch-party",
+	"/hbo-max-watch-party": "/pt-br/hbo-max-watch-party",
 };
