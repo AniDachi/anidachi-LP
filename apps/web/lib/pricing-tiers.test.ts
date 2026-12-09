@@ -97,16 +97,21 @@ test("explicit Free20 matrix is separate from legacy and unknown offers stay neu
 	assert.equal(getPlanPolicy("free").dailyHostSeconds, 1800);
 });
 
-test("localized prices use full yearly totals and keep the previous USD prices for display", async () => {
-	const {publishedPricing, PREVIOUS_YEARLY_USD_CENTS} = await import("./pricing-tiers");
-	const usd = publishedPricing("en");
-	const br = publishedPricing("pt-BR");
-	assert.deepEqual(publishedPricing("de"), usd);
-	assert.deepEqual(PREVIOUS_YEARLY_USD_CENTS, {plus: 7670, pro: 14390});
-	for (const tier of ["plus", "pro"] as const) {
-		assert.equal(usd.yearly[tier].unitAmount, 12 * usd.monthly[tier].unitAmount);
-		assert.equal(usd.yearly[tier].currency, "usd");
-		assert.deepEqual(br.monthly[tier], {currency: "brl", unitAmount: tier === "plus" ? 2900 : 4900});
-		assert.deepEqual(br.yearly[tier], {currency: "brl", unitAmount: tier === "plus" ? 29000 : 49000});
+test("yearly offers charge ten promotional months and compare with twelve regular months", async () => {
+	const { publishedPricing, comparisonPrice } = await import("./pricing-tiers");
+	assert.deepEqual(publishedPricing("de"), publishedPricing("en"));
+	for (const [locale, currency, tier, monthly, annual, regular, comparison] of [
+		["en", "usd", "plus", 499, 4990, 799, 9588],
+		["en", "usd", "pro", 799, 7990, 1499, 17988],
+		["pt-BR", "brl", "plus", 2900, 29000, 4900, 58800],
+		["pt-BR", "brl", "pro", 4900, 49000, 8900, 106800],
+	] as const) {
+		const prices = publishedPricing(locale);
+		assert.deepEqual(prices.monthly[tier], { currency, unitAmount: monthly });
+		assert.deepEqual(prices.yearly[tier], { currency, unitAmount: annual });
+		assert.deepEqual(comparisonPrice("monthly", tier, prices.monthly[tier]), { currency, unitAmount: regular });
+		assert.deepEqual(comparisonPrice("yearly", tier, prices.yearly[tier]), { currency, unitAmount: comparison });
+		assert.equal(annual, monthly * 10);
+		assert.equal(comparison, regular * 12);
 	}
 });

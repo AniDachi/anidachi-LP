@@ -1887,13 +1887,15 @@
           "docs_social_pricing_model_brazil_brl",
           "docs_social_pricing_model_pix_automatico",
           "docs_social_pricing_model_async_checkout",
-          "docs_social_pricing_model_staging_stripe_prices"
+          "docs_social_pricing_model_staging_stripe_prices",
+          "docs_social_pricing_model_annual_comparison",
+          "docs_social_pricing_model_legacy_price_recognition"
         ],
         "relation": "participate_in",
         "confidence": "EXTRACTED",
         "confidence_score": 1.0,
         "source_file": "docs/social-pricing-model.md",
-        "source_location": "L3-L39",
+        "source_location": "L3-L46",
         "_origin": "semantic"
       }
     ]
@@ -6410,7 +6412,7 @@
       "community_name": "react",
       "file_type": "code",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L70"
+      "source_location": "L56"
     },
     {
       "id": "apps_web_lib_pricing_tiers_pricingtiermarketing",
@@ -6422,7 +6424,7 @@
       "community_name": "react",
       "file_type": "code",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L72"
+      "source_location": "L58"
     },
     {
       "id": "apps_web_app_kreatli_email_crm_actions_crmactionstate",
@@ -35735,7 +35737,7 @@
       "community_name": "react",
       "file_type": "code",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L63"
+      "source_location": "L49"
     },
     {
       "id": "apps_web_lib_pricing_tiers_pricingtierbyid",
@@ -35746,7 +35748,7 @@
       "community_name": "react",
       "file_type": "code",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L252"
+      "source_location": "L238"
     },
     {
       "id": "apps_web_lib_pricing_tiers_test_valuesfor",
@@ -87440,7 +87442,7 @@
       "community_name": "PrimaryCheckoutCta",
       "file_type": "code",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L67"
+      "source_location": "L53"
     },
     {
       "id": "apps_web_lib_seo_navigation_client_test",
@@ -102330,7 +102332,7 @@
       "community_name": "react",
       "file_type": "code",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L82"
+      "source_location": "L68"
     },
     {
       "id": "apps_web_lib_pricing_tiers_pluspolicy",
@@ -102340,7 +102342,7 @@
       "community_name": "react",
       "file_type": "code",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L83"
+      "source_location": "L69"
     },
     {
       "id": "apps_web_lib_pricing_tiers_pricing_plan_matrix_columns",
@@ -102350,7 +102352,7 @@
       "community_name": "react",
       "file_type": "code",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L92"
+      "source_location": "L78"
     },
     {
       "id": "apps_web_lib_pricing_tiers_pricing_plan_matrix_rows",
@@ -102360,7 +102362,7 @@
       "community_name": "react",
       "file_type": "code",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L98"
+      "source_location": "L84"
     },
     {
       "id": "apps_web_lib_pricing_tiers_pricing_plus_label",
@@ -102370,7 +102372,7 @@
       "community_name": "react",
       "file_type": "code",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L59"
+      "source_location": "L45"
     },
     {
       "id": "apps_web_lib_pricing_tiers_pricing_plus_monthly",
@@ -102380,7 +102382,7 @@
       "community_name": "react",
       "file_type": "code",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L56"
+      "source_location": "L42"
     },
     {
       "id": "apps_web_lib_pricing_tiers_pricing_pro_label",
@@ -102390,7 +102392,7 @@
       "community_name": "react",
       "file_type": "code",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L60"
+      "source_location": "L46"
     },
     {
       "id": "apps_web_lib_pricing_tiers_pricing_pro_monthly",
@@ -102400,7 +102402,7 @@
       "community_name": "react",
       "file_type": "code",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L57"
+      "source_location": "L43"
     },
     {
       "id": "apps_web_lib_pricing_tiers_pricing_tiers",
@@ -102410,7 +102412,7 @@
       "community_name": "react",
       "file_type": "code",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L197"
+      "source_location": "L183"
     },
     {
       "id": "apps_web_lib_pricing_tiers_propolicy",
@@ -102420,7 +102422,7 @@
       "community_name": "react",
       "file_type": "code",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L84"
+      "source_location": "L70"
     },
     {
       "id": "apps_web_lib_pricing_tiers_test",
@@ -129797,7 +129799,7 @@
       "community_name": "getGuideLinks",
       "file_type": "code",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L68"
+      "source_location": "L54"
     },
     {
       "id": "apps_web_lib_pricing_tiers_pricing_starting_at",
@@ -129807,7 +129809,7 @@
       "community_name": "getGuideLinks",
       "file_type": "code",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L61"
+      "source_location": "L47"
     },
     {
       "id": "tests_e2e_media_seats_harness_case",
@@ -177078,7 +177080,7 @@
       "label": "periodButton()",
       "file_type": "code",
       "source_file": "apps/web/lib/pricing-client.test.ts",
-      "source_location": "L702",
+      "source_location": "L706",
       "_callable": true,
       "_origin": "ast",
       "metadata": {
@@ -177087,7 +177089,7 @@
             "callee": "querySelectorAll",
             "receiver_type": "HTMLElement",
             "lang": "typescript",
-            "line": "L704",
+            "line": "L708",
             "file": "apps/web/lib/pricing-client.test.ts"
           }
         ]
@@ -177098,7 +177100,7 @@
       "label": "PUBLISHED_PRICING",
       "file_type": "code",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L12",
+      "source_location": "L27",
       "_origin": "ast"
     },
     {
@@ -181069,7 +181071,7 @@
             "callee": "querySelectorAll",
             "receiver_type": "HTMLElement",
             "lang": "typescript",
-            "line": "L846",
+            "line": "L847",
             "file": "apps/web/lib/checkout-continuation.test.ts"
           }
         ]
@@ -201606,7 +201608,7 @@
       "label": "sendMessage()",
       "file_type": "code",
       "source_file": "apps/web/lib/pricing-client.test.ts",
-      "source_location": "L961",
+      "source_location": "L965",
       "_callable": true,
       "_origin": "ast"
     },
@@ -211665,7 +211667,7 @@
       "label": "November 1 authorized Free20 staging candidate",
       "file_type": "rationale",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L79-L95",
+      "source_location": "L86-L102",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -211713,7 +211715,7 @@
       "label": "Trial cutover preserves accepted obligations",
       "file_type": "rationale",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L88-L95",
+      "source_location": "L95-L102",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -214862,7 +214864,7 @@
       "label": "pricingFreeTier()",
       "file_type": "code",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L259",
+      "source_location": "L245",
       "_callable": true,
       "_origin": "ast"
     },
@@ -214871,7 +214873,7 @@
       "label": "pricingMatrixRows()",
       "file_type": "code",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L292",
+      "source_location": "L278",
       "_callable": true,
       "_origin": "ast"
     },
@@ -223919,7 +223921,7 @@
       "label": "Предложение после удаления расширения: 4 ноября 2026",
       "file_type": "document",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L41",
+      "source_location": "L48",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -223933,7 +223935,7 @@
       "label": "Месячные тарифы по умолчанию: 4 ноября 2026",
       "file_type": "document",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L68",
+      "source_location": "L75",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -223947,7 +223949,7 @@
       "label": "Переход на Free20: кандидат staging от 1 ноября 2026",
       "file_type": "document",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L79",
+      "source_location": "L86",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -223961,7 +223963,7 @@
       "label": "Cardless trial: локальный кандидат от 11 октября 2026",
       "file_type": "document",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L97",
+      "source_location": "L104",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -223975,7 +223977,7 @@
       "label": "Экран подписки: локальное обновление от 18 октября 2026",
       "file_type": "document",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L130",
+      "source_location": "L137",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -223989,7 +223991,7 @@
       "label": "Исторический срез цен и Free-модели",
       "file_type": "document",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L177",
+      "source_location": "L184",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -224003,7 +224005,7 @@
       "label": "Согласованная сетка",
       "file_type": "document",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L201",
+      "source_location": "L208",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -224017,7 +224019,7 @@
       "label": "Время Free-комнаты",
       "file_type": "document",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L233",
+      "source_location": "L240",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -224031,7 +224033,7 @@
       "label": "Личная история",
       "file_type": "document",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L245",
+      "source_location": "L252",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -224045,7 +224047,7 @@
       "label": "Примеры",
       "file_type": "document",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L273",
+      "source_location": "L280",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -224059,7 +224061,7 @@
       "label": "Границы внедрения",
       "file_type": "document",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L284",
+      "source_location": "L291",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -224073,7 +224075,7 @@
       "label": "Cardless trial abuse guard candidate, 2026-10-15",
       "file_type": "document",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L297",
+      "source_location": "L304",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -224087,7 +224089,7 @@
       "label": "Trial offer preflight candidate, 2026-10-16",
       "file_type": "document",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L307",
+      "source_location": "L314",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -226339,7 +226341,7 @@
       "label": "Shared lifetime uninstall 40 percent allowance",
       "file_type": "rationale",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L41",
+      "source_location": "L48",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -226354,7 +226356,7 @@
       "label": "Exact next renewal only with unchanged subscription",
       "file_type": "rationale",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L51",
+      "source_location": "L58",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -226369,7 +226371,7 @@
       "label": "Monthly default with explicit yearly link preserved",
       "file_type": "rationale",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L68",
+      "source_location": "L75",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -226383,7 +226385,7 @@
       "label": "November Free20 staging model with 20 host minutes per UTC day",
       "file_type": "rationale",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L79",
+      "source_location": "L86",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -226397,7 +226399,7 @@
       "label": "Historical 72-hour cardless trial and explicit renewal",
       "file_type": "rationale",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L97",
+      "source_location": "L104",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -226411,7 +226413,7 @@
       "label": "Read-only card preview plus fresh owner subscription consent",
       "file_type": "rationale",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L130",
+      "source_location": "L137",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -226425,7 +226427,7 @@
       "label": "Historical September annual prices and immediate Stripe proration",
       "file_type": "rationale",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L179",
+      "source_location": "L186",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -226439,7 +226441,7 @@
       "label": "Historical Free30 Plus7.99 Pro14.99 plan matrix",
       "file_type": "rationale",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L201",
+      "source_location": "L208",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -226453,7 +226455,7 @@
       "label": "Paid recording and retained Free history access",
       "file_type": "rationale",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L245",
+      "source_location": "L252",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -226467,7 +226469,7 @@
       "label": "100 YouTube videos and 200 Crunchyroll titles per account, without automatic eviction",
       "file_type": "rationale",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L261",
+      "source_location": "L268",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -226481,7 +226483,7 @@
       "label": "Historical trial marker preflight final atomic start",
       "file_type": "rationale",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L297",
+      "source_location": "L304",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -226495,7 +226497,7 @@
       "label": "Publish only agreed implemented accepted media capabilities",
       "file_type": "rationale",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L284",
+      "source_location": "L291",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -228680,7 +228682,7 @@
       "label": "Returning subscriber first month with unused discount",
       "file_type": "rationale",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L56-L60",
+      "source_location": "L63-L67",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -250699,7 +250701,7 @@
       "rationale": "New purchases use the displayed regional catalog. Changing language preserves existing subscription currency and amount. Production requires separate preparation after Store approval.",
       "file_type": "document",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L3-L39",
+      "source_location": "L3-L46",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -250709,10 +250711,10 @@
     {
       "id": "docs_social_pricing_model_usd_sale",
       "label": "English and German USD prices",
-      "rationale": "Plus $4.99 monthly or $59.88 annually. Pro $7.99 monthly or $95.88 annually. Display previous annual prices $76.70 and $143.90 struck through without discount percentages.",
+      "rationale": "English and German Plus costs $4.99 per month or $49.90 per year. Pro costs $7.99 per month or $79.90 per year. Regular monthly rates of $7.99 and $14.99 give twelve-month comparisons of $95.88 and $179.88.",
       "file_type": "concept",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L5",
+      "source_location": "L9-L12",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -250722,10 +250724,10 @@
     {
       "id": "docs_social_pricing_model_brazil_brl",
       "label": "Brazil BRL catalog",
-      "rationale": "Brazilian promotional prices are R$29 per month or R$290 per year for Plus and R$49 per month or R$490 per year for Pro. Checkout and renewals apply these amounts. Changing language preserves existing subscriptions and their currencies.",
+      "rationale": "Brazilian Plus costs R$29 per month or R$290 per year. Pro costs R$49 per month or R$490 per year. Regular monthly rates are R$49 and R$89.",
       "file_type": "concept",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L8-L12",
+      "source_location": "L9-L14",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -250738,7 +250740,7 @@
       "rationale": "Only BRL accepts both cards and Pix. A monthly Pix mandate cannot cover the annual amount, so immediate Portal conversion requires a card. USD coupons use separate products.",
       "file_type": "concept",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L20",
+      "source_location": "L27",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -250751,7 +250753,7 @@
       "rationale": "An unpaid first purchase confers no access. Renewal follows current Stripe subscription state. Preserve webhook subscriptions and handle checkout.session.async_payment_succeeded and checkout.session.async_payment_failed.",
       "file_type": "concept",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L21",
+      "source_location": "L28",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -250764,7 +250766,7 @@
       "rationale": "Use _TEST only on staging. STRIPE_PRICE_ID_{PLUS,PRO}_BRL_{MONTHLY,YEARLY} selects Brazilian prices. Reuse USD annual keys, retain STRIPE_PRICE_IDS_{PLUS,PRO}_YEARLY_LEGACY and allow new prices in STRIPE_YEARLY_PORTAL_CONFIGURATION_ID.",
       "file_type": "concept",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L26",
+      "source_location": "L33",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -250777,7 +250779,7 @@
       "rationale": "Prepare LIVE Stripe catalog, Portal, Pix, webhook and environment. Verify currency, totals, delivery and prior subscriptions. On rollback stop affected sales, retain sold IDs and delayed events, preserve subscriptions.",
       "file_type": "concept",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L35",
+      "source_location": "L42",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -250790,7 +250792,7 @@
       "rationale": "Survey requires neither login nor purchase. Uninstalling does not cancel a subscription. ANIHUNT40 is unchanged. URL parameters do not grant discount eligibility.",
       "file_type": "concept",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L41",
+      "source_location": "L48",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -250803,7 +250805,7 @@
       "rationale": "Validate trial.renewalQuoteId before showing accepted terms again. Changed, expired or replaced quotes require review. A running setup remains protected across refresh and requires separate cancellation.",
       "file_type": "concept",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L122",
+      "source_location": "L129",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -250816,7 +250818,7 @@
       "rationale": "Verify card ownership and prior use. Preview is read-only. Renewal requires confirmed dates and amount. Migration 20261018223354_trial_renewal_preview_and_saved_card.sql precedes deployment.",
       "file_type": "concept",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L154",
+      "source_location": "L161",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -250829,7 +250831,7 @@
       "rationale": "A single 72-hour Schedule ends without charging unless SetupIntent and explicit renewal consent are verified. A balance-paid regular invoice preserves access. Zero initial or update invoices do not count as cash conversion. Retain activation recovery.",
       "file_type": "concept",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L99",
+      "source_location": "L106",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -250842,7 +250844,7 @@
       "rationale": "Free, Plus and Pro permit 4, 6 and 15 people, four cameras, 4, 6 and 8 microphones, and 1, 5 and 15 groups respectively. Count devices separately. All supported platforms are available to all plans, subject to source rights.",
       "file_type": "concept",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L201",
+      "source_location": "L208",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -250855,7 +250857,7 @@
       "rationale": "Host plus guest consumes shared daily UTC allowance even while paused. Rejoining does not reset the meter. Free guest viewing does not spend hosting time. The historical 30-minute example predates Free20.",
       "file_type": "concept",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L233",
+      "source_location": "L240",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -250868,7 +250870,7 @@
       "rationale": "A viewer’s own paid plan controls recording across solo and group playback. On downgrade existing data remains readable, resumable and deletable. Free periods are not backfilled. Recent People stores no playback position.",
       "file_type": "concept",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L245",
+      "source_location": "L252",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -250881,7 +250883,7 @@
       "rationale": "Account, signed browser marker and optional installation ledger govern offers. Keep consumed markers for 365 days. Allow same-operation recovery and retry unresolved checks. Never substitute paid Checkout silently. Expire offers locally and revalidate on focus or action.",
       "file_type": "concept",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L307",
+      "source_location": "L314",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -250894,7 +250896,7 @@
       "rationale": "Referenced design document.",
       "file_type": "document",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L304",
+      "source_location": "L311",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -250907,7 +250909,7 @@
       "rationale": "Referenced design document.",
       "file_type": "document",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L318",
+      "source_location": "L325",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -251018,27 +251020,11 @@
       "_origin": "ast"
     },
     {
-      "id": "apps_web_lib_pricing_tiers_regular_monthly_usd_cents_ast_980919520c",
-      "label": "REGULAR_MONTHLY_USD_CENTS",
-      "file_type": "code",
-      "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L10",
-      "_origin": "ast"
-    },
-    {
-      "id": "apps_web_lib_pricing_tiers_previous_yearly_usd_cents",
-      "label": "PREVIOUS_YEARLY_USD_CENTS",
-      "file_type": "code",
-      "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L23",
-      "_origin": "ast"
-    },
-    {
       "id": "apps_web_lib_pricing_tiers_brazilprices",
       "label": "brazilPrices",
       "file_type": "code",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L41",
+      "source_location": "L28",
       "_origin": "ast"
     },
     {
@@ -251046,7 +251032,7 @@
       "label": "publishedPricing()",
       "file_type": "code",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L52",
+      "source_location": "L38",
       "_callable": true,
       "_origin": "ast"
     },
@@ -251079,11 +251065,11 @@
     },
     {
       "id": "docs_social_pricing_model_brazil_oferta",
-      "label": "OFERTA display for monthly and annual plans",
-      "rationale": "The Brazilian home and pricing pages show OFERTA with struck-through regular comparison prices for both periods. Checkout and renewals charge the displayed promotional amount.",
+      "label": "Brazilian regular monthly rates and annual price comparison",
+      "rationale": "For Brazilian Plus and Pro the amounts struck through on yearly plans are R$588 and R$1,068, respectively. These are twelve regular monthly payments. The annual offer still costs R$290 and R$490.",
       "file_type": "concept",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L8-L12",
+      "source_location": "L5-L14",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -251091,19 +251077,11 @@
       "_origin": "semantic"
     },
     {
-      "id": "apps_web_lib_pricing_tiers_comparisoncents",
-      "label": "comparisonCents",
-      "file_type": "code",
-      "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L26",
-      "_origin": "ast"
-    },
-    {
       "id": "apps_web_lib_pricing_tiers_comparisonprice",
       "label": "comparisonPrice()",
       "file_type": "code",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L34",
+      "source_location": "L31",
       "_callable": true,
       "_origin": "ast"
     },
@@ -251113,7 +251091,7 @@
       "rationale": "For new purchases Stripe determines the necessary billing address fields from the country, payment method and tax requirements.",
       "file_type": "concept",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L14-L15",
+      "source_location": "L21-L22",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -251126,7 +251104,7 @@
       "rationale": "Preserve an existing Stripe billing email. If it is missing, prefill only the verified email of the same AniDachi account before creating Checkout. Without a verified email the customer may enter it in the form.",
       "file_type": "concept",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L15-L18",
+      "source_location": "L22-L25",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -251139,7 +251117,7 @@
       "rationale": "Resuming an existing purchase reuses its original form settings, including when new checkouts now collect fewer fields.",
       "file_type": "concept",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L18",
+      "source_location": "L25",
       "source_url": null,
       "captured_at": null,
       "author": null,
@@ -251161,6 +251139,49 @@
       "file_type": "code",
       "source_file": "apps/web/lib/anidachi-auth/verified-email.ts",
       "source_location": "L22",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_social_pricing_model_annual_comparison",
+      "file_type": "concept",
+      "source_file": "docs/social-pricing-model.md",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "source_location": "L5-L14",
+      "rationale": "In both currencies the yearly offer costs ten promotional months. The crossed-out total compares twelve regular monthly payments. A tooltip explains the comparison. Round only the displayed monthly equivalent and show no discount percentage.",
+      "label": "Annual offer and monthly comparison",
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_social_pricing_model_legacy_price_recognition",
+      "file_type": "concept",
+      "source_file": "docs/social-pricing-model.md",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "source_location": "L16-L19",
+      "rationale": "New subscriptions renew at the selected promotional rate. Existing subscriptions retain their Stripe Price and currency through language changes. Continue recognizing older yearly IDs, including the former test prices of $59.88 for Plus and $95.88 for Pro.",
+      "label": "Existing Stripe Price IDs and renewal terms",
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_lib_pricing_tiers_regularmonthlycents",
+      "label": "regularMonthlyCents",
+      "file_type": "code",
+      "source_file": "apps/web/lib/pricing-tiers.ts",
+      "source_location": "L10",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_lib_pricing_tiers_promotionalprices",
+      "label": "promotionalPrices()",
+      "file_type": "code",
+      "source_file": "apps/web/lib/pricing-tiers.ts",
+      "source_location": "L15",
       "_callable": true,
       "_origin": "ast"
     }
@@ -478863,7 +478884,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L60",
+      "source_location": "L46",
       "weight": 1.0
     },
     {
@@ -478873,7 +478894,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L61",
+      "source_location": "L47",
       "weight": 1.0
     },
     {
@@ -478883,7 +478904,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L63",
+      "source_location": "L49",
       "weight": 1.0
     },
     {
@@ -478893,7 +478914,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L197",
+      "source_location": "L183",
       "weight": 1.0
     },
     {
@@ -478903,7 +478924,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L67",
+      "source_location": "L53",
       "weight": 1.0
     },
     {
@@ -478913,7 +478934,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L68",
+      "source_location": "L54",
       "weight": 1.0
     },
     {
@@ -478923,7 +478944,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L70",
+      "source_location": "L56",
       "weight": 1.0
     },
     {
@@ -478933,7 +478954,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L252",
+      "source_location": "L238",
       "weight": 1.0
     },
     {
@@ -478943,7 +478964,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L72",
+      "source_location": "L58",
       "weight": 1.0
     },
     {
@@ -478953,7 +478974,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L82",
+      "source_location": "L68",
       "weight": 1.0
     },
     {
@@ -478963,7 +478984,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L83",
+      "source_location": "L69",
       "weight": 1.0
     },
     {
@@ -478973,7 +478994,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L84",
+      "source_location": "L70",
       "weight": 1.0
     },
     {
@@ -478993,7 +479014,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L92",
+      "source_location": "L78",
       "weight": 1.0
     },
     {
@@ -479003,7 +479024,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L98",
+      "source_location": "L84",
       "weight": 1.0
     },
     {
@@ -479013,7 +479034,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L56",
+      "source_location": "L42",
       "weight": 1.0
     },
     {
@@ -479023,7 +479044,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L57",
+      "source_location": "L43",
       "weight": 1.0
     },
     {
@@ -479033,7 +479054,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L59",
+      "source_location": "L45",
       "weight": 1.0
     },
     {
@@ -590860,7 +590881,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-client.test.ts",
-      "source_location": "L702",
+      "source_location": "L706",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_lib_pricing_client_test",
@@ -590926,7 +590947,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L12",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_lib_pricing_tiers",
@@ -604269,7 +604290,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.85,
       "source_file": "apps/web/lib/checkout-continuation.test.ts",
-      "source_location": "L639",
+      "source_location": "L640",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -608419,7 +608440,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/pricing.tsx",
-      "source_location": "L736",
+      "source_location": "L741",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -665126,7 +665147,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/pricing.tsx",
-      "source_location": "L892",
+      "source_location": "L897",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -670746,7 +670767,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-client.test.ts",
-      "source_location": "L961",
+      "source_location": "L965",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -691376,7 +691397,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/pricing.tsx",
-      "source_location": "L821",
+      "source_location": "L826",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -691388,7 +691409,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/pricing.tsx",
-      "source_location": "L857",
+      "source_location": "L862",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -691880,7 +691901,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.85,
       "source_file": "apps/web/lib/pricing-client.test.ts",
-      "source_location": "L489",
+      "source_location": "L493",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -713621,7 +713642,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L259",
+      "source_location": "L245",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -713631,7 +713652,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L292",
+      "source_location": "L278",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -731500,7 +731521,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L41",
+      "source_location": "L48",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -731511,7 +731532,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L68",
+      "source_location": "L75",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -731522,7 +731543,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L79",
+      "source_location": "L86",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -731533,7 +731554,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L97",
+      "source_location": "L104",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -731544,7 +731565,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L130",
+      "source_location": "L137",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -731555,7 +731576,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L177",
+      "source_location": "L184",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -731566,7 +731587,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L201",
+      "source_location": "L208",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -731577,7 +731598,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L233",
+      "source_location": "L240",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -731588,7 +731609,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L245",
+      "source_location": "L252",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -731599,7 +731620,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L273",
+      "source_location": "L280",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -731610,7 +731631,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L284",
+      "source_location": "L291",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -731621,7 +731642,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L297",
+      "source_location": "L304",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -731632,7 +731653,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L307",
+      "source_location": "L314",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -733117,7 +733138,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L41",
+      "source_location": "L48",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -733128,7 +733149,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L51",
+      "source_location": "L58",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -733139,7 +733160,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L68",
+      "source_location": "L75",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -733150,7 +733171,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L79",
+      "source_location": "L86",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -733161,7 +733182,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L97",
+      "source_location": "L104",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -733172,7 +733193,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L130",
+      "source_location": "L137",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -733183,7 +733204,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L179",
+      "source_location": "L186",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -733194,7 +733215,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L201",
+      "source_location": "L208",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -733205,7 +733226,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L245",
+      "source_location": "L252",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -733216,7 +733237,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L261",
+      "source_location": "L268",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -733227,7 +733248,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L297",
+      "source_location": "L304",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -733238,7 +733259,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L284",
+      "source_location": "L291",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -733711,7 +733732,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L41",
+      "source_location": "L48",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -734030,7 +734051,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L79",
+      "source_location": "L86",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -734470,7 +734491,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L41",
+      "source_location": "L48",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -734481,7 +734502,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L261",
+      "source_location": "L268",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -734492,7 +734513,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L97",
+      "source_location": "L104",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -734833,7 +734854,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L79-L95",
+      "source_location": "L86-L102",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -734844,7 +734865,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L79-L95",
+      "source_location": "L86-L102",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -734855,7 +734876,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L88-L95",
+      "source_location": "L95-L102",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -734866,7 +734887,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L88-L95",
+      "source_location": "L95-L102",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -741548,7 +741569,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L56-L60",
+      "source_location": "L63-L67",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -741559,7 +741580,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L56-L60",
+      "source_location": "L63-L67",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -802548,7 +802569,7 @@
       "source": "docs_social_pricing_model_staging_prices_december_2026",
       "target": "docs_social_pricing_model_usd_sale",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L5",
+      "source_location": "L9-L12",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802559,7 +802580,7 @@
       "source": "docs_social_pricing_model_staging_prices_december_2026",
       "target": "docs_social_pricing_model_brazil_brl",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L8",
+      "source_location": "L9-L14",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802570,7 +802591,7 @@
       "source": "docs_social_pricing_model_staging_prices_december_2026",
       "target": "docs_social_pricing_model_pix_automatico",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L20",
+      "source_location": "L27",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802581,7 +802602,7 @@
       "source": "docs_social_pricing_model_staging_prices_december_2026",
       "target": "docs_social_pricing_model_async_checkout",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L21",
+      "source_location": "L28",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802592,7 +802613,7 @@
       "source": "docs_social_pricing_model_staging_prices_december_2026",
       "target": "docs_social_pricing_model_staging_stripe_prices",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L26",
+      "source_location": "L33",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802603,18 +802624,7 @@
       "source": "docs_social_pricing_model_staging_prices_december_2026",
       "target": "docs_social_pricing_model_release_after_store",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L35",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "weight": 1.0,
-      "_origin": "semantic"
-    },
-    {
-      "source": "docs_social_pricing_model_usd_sale",
-      "target": "docs_social_pricing_model_annual",
-      "source_file": "docs/social-pricing-model.md",
-      "source_location": "L7",
+      "source_location": "L42",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802625,7 +802635,7 @@
       "source": "docs_social_pricing_model_brazil_brl",
       "target": "docs_social_pricing_model_pix_automatico",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L20",
+      "source_location": "L27",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802636,7 +802646,7 @@
       "source": "docs_social_pricing_model_pix_automatico",
       "target": "docs_social_pricing_model_async_checkout",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L21",
+      "source_location": "L28",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802647,7 +802657,7 @@
       "source": "docs_social_pricing_model_staging_stripe_prices",
       "target": "docs_social_pricing_model_async_checkout",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L32",
+      "source_location": "L39",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802658,7 +802668,7 @@
       "source": "docs_social_pricing_model_release_after_store",
       "target": "docs_social_pricing_model_staging_stripe_prices",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L35",
+      "source_location": "L42",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802669,7 +802679,7 @@
       "source": "docs_social_pricing_model_lifetime",
       "target": "docs_social_pricing_model_survey",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L41",
+      "source_location": "L48",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802680,7 +802690,7 @@
       "source": "docs_social_pricing_model_billing",
       "target": "docs_social_pricing_model_quote",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L122",
+      "source_location": "L129",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802691,7 +802701,7 @@
       "source": "docs_social_pricing_model_billing",
       "target": "docs_social_pricing_model_saved_card",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L154",
+      "source_location": "L161",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802702,7 +802712,7 @@
       "source": "docs_social_pricing_model_cardless",
       "target": "docs_social_pricing_model_schedule",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L99",
+      "source_location": "L106",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802713,7 +802723,7 @@
       "source": "docs_social_pricing_model_matrix",
       "target": "docs_social_pricing_model_media_seats",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L201",
+      "source_location": "L208",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802724,7 +802734,7 @@
       "source": "docs_social_pricing_model_matrix",
       "target": "docs_social_pricing_model_historical_meter",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L233",
+      "source_location": "L240",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802735,7 +802745,7 @@
       "source": "docs_social_pricing_model_history",
       "target": "docs_social_pricing_model_history_entitlement",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L245",
+      "source_location": "L252",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802746,7 +802756,7 @@
       "source": "docs_social_pricing_model_trial_markers",
       "target": "docs_social_pricing_model_preflight",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L307",
+      "source_location": "L314",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802757,7 +802767,7 @@
       "source": "docs_social_pricing_model_free20",
       "target": "docs_daily_free20_contract_free20_contract_and_disabled_runtime",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L93",
+      "source_location": "L100",
       "relation": "cites",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802768,7 +802778,7 @@
       "source": "docs_social_pricing_model_free20",
       "target": "docs_superpowers_plans_2026_11_01_free20_staging_readiness_plan",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L94",
+      "source_location": "L101",
       "relation": "cites",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802779,7 +802789,7 @@
       "source": "docs_social_pricing_model_cardless",
       "target": "docs_superpowers_specs_2026_10_11_cardless_trial_design_cardless_trial_design",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L111",
+      "source_location": "L118",
       "relation": "cites",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802790,7 +802800,7 @@
       "source": "docs_social_pricing_model_cardless",
       "target": "docs_superpowers_plans_2026_10_11_cardless_trial_acceptance_cardless_trial_acceptance_evidence",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L112",
+      "source_location": "L119",
       "relation": "cites",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802801,7 +802811,7 @@
       "source": "docs_social_pricing_model_cardless",
       "target": "docs_releases_cardless_trial_staging_runbook_cardless_trial_staging_runbook",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L113",
+      "source_location": "L120",
       "relation": "cites",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802812,7 +802822,7 @@
       "source": "docs_social_pricing_model_annual",
       "target": "docs_releases_paid_hosting_trial_annual_billing_2026_09_30_annual_billing_receipt",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L183",
+      "source_location": "L190",
       "relation": "cites",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802823,7 +802833,7 @@
       "source": "docs_social_pricing_model_annual",
       "target": "docs_releases_paid_hosting_trial_transition_master_plan_ru_master_plan",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L185",
+      "source_location": "L192",
       "relation": "cites",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802834,7 +802844,7 @@
       "source": "docs_social_pricing_model_matrix",
       "target": "docs_releases_personal_history_mvp_readme_personal_history_mvp_staging_delivery_packet",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L189",
+      "source_location": "L196",
       "relation": "cites",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802845,7 +802855,7 @@
       "source": "docs_social_pricing_model_matrix",
       "target": "docs_superpowers_specs_2026_09_08_personal_history_and_plans_mvp_design_personal_history_and_plans_mvp_specification",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L198",
+      "source_location": "L205",
       "relation": "cites",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802856,7 +802866,7 @@
       "source": "docs_social_pricing_model_matrix",
       "target": "docs_superpowers_plans_2026_09_08_personal_history_and_plans_mvp_personal_history_and_plans_mvp",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L199",
+      "source_location": "L206",
       "relation": "cites",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802867,7 +802877,7 @@
       "source": "docs_social_pricing_model_capacity",
       "target": "docs_watch_history_capacity_watch_history_capacity",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L268",
+      "source_location": "L275",
       "relation": "cites",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802878,7 +802888,7 @@
       "source": "docs_social_pricing_model_trial_markers",
       "target": "docs_social_pricing_model_citation_2026_10_15_cardless_trial_abuse_design",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L304",
+      "source_location": "L311",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802889,7 +802899,7 @@
       "source": "docs_social_pricing_model_preflight",
       "target": "docs_social_pricing_model_citation_2026_10_16_trial_offer_preflight_design",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L318",
+      "source_location": "L325",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802900,7 +802910,7 @@
       "source": "docs_social_pricing_model_section_predlozhenie_posle_udaleniya_rasshireniya__4_noyabrya_2026",
       "target": "docs_social_pricing_model_lifetime",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L41",
+      "source_location": "L48",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802911,7 +802921,7 @@
       "source": "docs_social_pricing_model_section_predlozhenie_posle_udaleniya_rasshireniya__4_noyabrya_2026",
       "target": "docs_social_pricing_model_renewal",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L41",
+      "source_location": "L48",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802922,7 +802932,7 @@
       "source": "docs_social_pricing_model_section_mesyachnye_tarify_po_umolchaniyu__4_noyabrya_2026",
       "target": "docs_social_pricing_model_monthly",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L68",
+      "source_location": "L75",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802933,7 +802943,7 @@
       "source": "docs_social_pricing_model_section_perekhod_na_free20__kandidat_staging_ot_1_noyabrya_2026",
       "target": "docs_social_pricing_model_free20_staging_candidate",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L79",
+      "source_location": "L86",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802944,7 +802954,7 @@
       "source": "docs_social_pricing_model_section_perekhod_na_free20__kandidat_staging_ot_1_noyabrya_2026",
       "target": "docs_social_pricing_model_free20_trial_cutover_preserves_accepted_operations",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L79",
+      "source_location": "L86",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802955,7 +802965,7 @@
       "source": "docs_social_pricing_model_section_cardless_trial__lokalnyi_kandidat_ot_11_oktyabrya_2026",
       "target": "docs_social_pricing_model_cardless",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L97",
+      "source_location": "L104",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802966,7 +802976,7 @@
       "source": "docs_social_pricing_model_section_ekran_podpiski__lokalnoe_obnovlenie_ot_18_oktyabrya_2026",
       "target": "docs_social_pricing_model_billing",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L130",
+      "source_location": "L137",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802977,7 +802987,7 @@
       "source": "docs_social_pricing_model_section_istoricheskii_srez_tsen_i_free_modeli",
       "target": "docs_social_pricing_model_annual",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L177",
+      "source_location": "L184",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802988,7 +802998,7 @@
       "source": "docs_social_pricing_model_section_soglasovannaya_setka",
       "target": "docs_social_pricing_model_matrix",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L201",
+      "source_location": "L208",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -802999,7 +803009,7 @@
       "source": "docs_social_pricing_model_section_vremya_free_komnaty",
       "target": "docs_social_pricing_model_historical_meter",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L233",
+      "source_location": "L240",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -803010,7 +803020,7 @@
       "source": "docs_social_pricing_model_section_lichnaya_istoriya",
       "target": "docs_social_pricing_model_history",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L245",
+      "source_location": "L252",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -803021,7 +803031,7 @@
       "source": "docs_social_pricing_model_section_primery",
       "target": "docs_social_pricing_model_media_seats",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L273",
+      "source_location": "L280",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -803032,7 +803042,7 @@
       "source": "docs_social_pricing_model_section_primery",
       "target": "docs_social_pricing_model_history_entitlement",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L273",
+      "source_location": "L280",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -803043,7 +803053,7 @@
       "source": "docs_social_pricing_model_section_granitsy_vnedreniya",
       "target": "docs_social_pricing_model_acceptance",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L284",
+      "source_location": "L291",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -803054,7 +803064,7 @@
       "source": "docs_social_pricing_model_section_cardless_trial_abuse_guard_candidate__2026_10_15",
       "target": "docs_social_pricing_model_trial_markers",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L297",
+      "source_location": "L304",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -803065,7 +803075,7 @@
       "source": "docs_social_pricing_model_section_trial_offer_preflight_candidate__2026_10_16",
       "target": "docs_social_pricing_model_preflight",
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L307",
+      "source_location": "L314",
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -803493,28 +803503,6 @@
     },
     {
       "source": "apps_web_components_pricing_section_de_ast_b5b75b29b4",
-      "target": "apps_web_lib_pricing_tiers_previous_yearly_usd_cents",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/web/components/pricing-section-de.tsx",
-      "source_location": "L15",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_web_components_pricing_section_de_ast_b5b75b29b4",
-      "target": "apps_web_lib_pricing_tiers_regular_monthly_usd_cents_ast_980919520c",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/web/components/pricing-section-de.tsx",
-      "source_location": "L15",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_web_components_pricing_section_de_ast_b5b75b29b4",
       "target": "apps_web_lib_pricing_tiers_checkouttier",
       "relation": "imports",
       "context": "import",
@@ -803634,7 +803622,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/pricing-section-de.tsx",
-      "source_location": "L290",
+      "source_location": "L294",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -803748,31 +803736,11 @@
     },
     {
       "source": "apps_web_lib_pricing_tiers",
-      "target": "apps_web_lib_pricing_tiers_regular_monthly_usd_cents_ast_980919520c",
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L10",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_web_lib_pricing_tiers",
-      "target": "apps_web_lib_pricing_tiers_previous_yearly_usd_cents",
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L23",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_web_lib_pricing_tiers",
       "target": "apps_web_lib_pricing_tiers_brazilprices",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L41",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -803782,7 +803750,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L52",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -803926,7 +803894,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/pricing-section-de.tsx",
-      "source_location": "L210",
+      "source_location": "L214",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -803938,7 +803906,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/pricing-section-de.tsx",
-      "source_location": "L234",
+      "source_location": "L238",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -803950,7 +803918,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/pricing-section-de.tsx",
-      "source_location": "L283",
+      "source_location": "L287",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -803973,7 +803941,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L8-L12",
+      "source_location": "L5-L14",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -804023,21 +803991,11 @@
     },
     {
       "source": "apps_web_lib_pricing_tiers",
-      "target": "apps_web_lib_pricing_tiers_comparisoncents",
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L26",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_web_lib_pricing_tiers",
       "target": "apps_web_lib_pricing_tiers_comparisonprice",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-tiers.ts",
-      "source_location": "L34",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -804082,7 +804040,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L14-L15",
+      "source_location": "L21-L22",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -804093,7 +804051,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L15-L18",
+      "source_location": "L22-L25",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -804104,7 +804062,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L18",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -804248,6 +804206,137 @@
       "confidence_score": 1.0,
       "source_file": "apps/web/lib/anidachi-auth/subscription-trial.ts",
       "source_location": "L393",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "docs_social_pricing_model_legacy_price_recognition",
+      "target": "docs_social_pricing_model_annual",
+      "source_file": "docs/social-pricing-model.md",
+      "source_location": "L16-L18",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_social_pricing_model_staging_prices_december_2026",
+      "target": "docs_social_pricing_model_annual_comparison",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "source_file": "docs/social-pricing-model.md",
+      "source_location": "L5-L14",
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_social_pricing_model_annual_comparison",
+      "target": "docs_social_pricing_model_usd_sale",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "source_file": "docs/social-pricing-model.md",
+      "source_location": "L11-L12",
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_social_pricing_model_annual_comparison",
+      "target": "docs_social_pricing_model_brazil_oferta",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "source_file": "docs/social-pricing-model.md",
+      "source_location": "L13-L14",
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_social_pricing_model_staging_prices_december_2026",
+      "target": "docs_social_pricing_model_legacy_price_recognition",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "source_file": "docs/social-pricing-model.md",
+      "source_location": "L16-L19",
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_social_pricing_model_staging_stripe_prices",
+      "target": "docs_social_pricing_model_legacy_price_recognition",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "source_file": "docs/social-pricing-model.md",
+      "source_location": "L35-L38",
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_social_pricing_model_release_after_store",
+      "target": "docs_social_pricing_model_legacy_price_recognition",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "weight": 1.0,
+      "source_file": "docs/social-pricing-model.md",
+      "source_location": "L42-L46",
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_components_pricing_section_de_ast_b5b75b29b4",
+      "target": "apps_web_lib_pricing_tiers_comparisonprice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/pricing-section-de.tsx",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_pricing_tiers",
+      "target": "apps_web_lib_pricing_tiers_regularmonthlycents",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/pricing-tiers.ts",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_pricing_tiers",
+      "target": "apps_web_lib_pricing_tiers_promotionalprices",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/pricing-tiers.ts",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_pricing_section_de_pricingsectionde_ast_b5b75b29b4",
+      "target": "apps_web_lib_pricing_tiers_comparisonprice",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/pricing-section-de.tsx",
+      "source_location": "L171",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_pricing_tiers_test",
+      "target": "apps_web_lib_pricing_tiers_comparisonprice",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/lib/pricing-tiers.test.ts",
+      "source_location": "L112",
       "weight": 1.0,
       "_origin": "ast"
     }
@@ -806137,13 +806226,15 @@
         "docs_social_pricing_model_brazil_brl",
         "docs_social_pricing_model_pix_automatico",
         "docs_social_pricing_model_async_checkout",
-        "docs_social_pricing_model_staging_stripe_prices"
+        "docs_social_pricing_model_staging_stripe_prices",
+        "docs_social_pricing_model_annual_comparison",
+        "docs_social_pricing_model_legacy_price_recognition"
       ],
       "relation": "participate_in",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/social-pricing-model.md",
-      "source_location": "L3-L39",
+      "source_location": "L3-L46",
       "_origin": "semantic"
     }
   ],
