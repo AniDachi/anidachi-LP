@@ -3222,9 +3222,9 @@
     "semantic_hash": "7111f1819b7d5f6bb54f14e194520847"
   },
   "scripts/smoke-staging-web.mjs": {
-    "mtime": 1796806579.0251014,
-    "seen": 1796806587.298314,
-    "ast_hash": "daf70951f4071a6a1a65eff135f84146",
+    "mtime": 1796814146.517011,
+    "seen": 1796814160.1463401,
+    "ast_hash": "65a974a328bf80c106b5c847d137e02e",
     "semantic_hash": ""
   },
   "scripts/smoke-worker.mjs": {

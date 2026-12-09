@@ -119,16 +119,6 @@ async function verifyPlatformCopy(stagingCookie) {
     if (!answers.some(answer => platforms.every(name => answer.includes(name)))) {
       throw new Error(`${path}: missing supported service in the published FAQ`);
     }
-    if (path === "/extension" || path === "/de/erweiterung") {
-      const entryPoints = path === "/extension"
-        ? ["From the Chrome extension", "From the AniDachi capsule"]
-        : ["Über die Chrome-Erweiterung", "Über die AniDachi-Kapsel"];
-      const guides = schemas.filter(schema => schema["@type"] === "HowTo");
-      const published = guides.some(({ step }) =>
-        Array.isArray(step) && entryPoints.every(label => step[0]?.text?.includes(label)) &&
-        step.some(item => item.text?.includes("Back to video")));
-      if (!published) throw new Error(`${path}: the room creation and return guide is missing`);
-    }
   }
   for (const [path, allowance] of [
     ["/pricing", "Free includes 30 minutes a day"],
@@ -329,33 +319,38 @@ async function main() {
     console.warn(`Community count unavailable (HTTP ${community.status}); counter remains hidden`);
   }
 
-  // The guest return control and the Chrome popup example must ship alongside the capsule guide.
-  for (const [path, heading, inviteAction] of [
-    ["/extension", "From the Chrome extension", "Invite friends and groups"],
-    ["/de/erweiterung", "Über die Chrome-Erweiterung", "Freunde und Gruppen einladen"],
+  // All locales publish the steps as HowTo data, even when the examples hydrate later.
+  for (const [path, toolbar, capsule, friends, join, back] of [
+    ["/extension", "From the Chrome extension", "From the AniDachi capsule",
+      "Invite friends and groups", "Join with a code or link", "Back to video"],
+    ["/de/erweiterung", "Über die Chrome-Erweiterung", "Über die AniDachi-Kapsel",
+      "Freunde und Gruppen einladen", "Mit Code oder Link beitreten", "Back to video"],
+    ["/pt-br/extensao", "Pela extensão do Chrome", "Pela cápsula do AniDachi",
+      "Convide amigos e grupos", "Entre com um código ou link", "Voltar ao vídeo"],
   ]) {
     const page = await fetchManual(path, { headers: { cookie: stagingCookie } });
     assertStatus(page, 200, path);
     const html = await page.text();
-    // Both locales publish the walkthrough as HowTo data, including on prerendered pages.
     const howTos = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
       .map((match) => JSON.parse(match[1])).filter((item) => item["@type"] === "HowTo");
-    if (!howTos.some((item) => item.step.some((step) => step.text.includes(heading))
-      && item.step.some((step) => step.text.includes(inviteAction))
-      && item.step.some((step) => step.text.includes("Back to video")))) {
+    if (!howTos.some(({ step }) => Array.isArray(step)
+      && step[0]?.text?.includes(toolbar) && step[0].text.includes(capsule)
+      && step.some((item) => item.text?.includes(friends))
+      && step.some((item) => item.name === join && item.text?.trim())
+      && step.some((item) => item.text?.includes(back)))) {
       throw new Error(path + ": missing localized room walkthrough");
     }
+    // The English route server-renders both popup examples. Check the empty field,
+    // filled example and real entry link instead of relying on a static screenshot.
     if (path === "/extension") {
-      for (const marker of ['id="using-create-from-extension"', 'src="/demo/room-picker.webp"',
-        'id="using-open-the-capsule"', 'id="using-invite-a-friend"', 'id="return-to-video"']) {
+      for (const marker of ['id="using-create-from-extension"', 'id="using-open-the-capsule"',
+        'id="using-invite-a-friend"', 'id="join-with-code"', 'id="return-to-video"',
+        'data-filled="false"', 'Enter room code', 'data-filled="true"', 'href="/room-code?lang=en"']) {
         if (!html.includes(marker)) throw new Error(path + ": missing " + marker);
       }
     }
   }
-  const picker = await fetchManual("/demo/room-picker.webp", { headers: { cookie: stagingCookie } });
-  assertStatus(picker, 200, "Room tab screenshot");
-  assertHeaderIncludes(picker, "content-type", "image/webp", "Room tab screenshot");
-  console.log("English and German install walkthroughs and Chrome room picker passed");
+  console.log("English, German and Brazilian Portuguese room walkthroughs and Chrome room picker passed");
 
   const apiRooms = await fetchManual("/api/rooms", { method: "POST" });
   assertStatus(apiRooms, 401, "POST /api/rooms without access");
