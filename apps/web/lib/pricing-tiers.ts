@@ -1,7 +1,7 @@
 import { getPlanPolicy } from "@anidachi/protocol";
 import type { CompareTableRow } from "@/components/responsive-compare-table";
 import type { PricingPrices } from "./pricing-offer";
-import type { BillingPeriod } from "./billing-view";
+import type { BillingPeriod, MonthlyPrice } from "./billing-view";
 
 export type CheckoutTier = "plus" | "pro";
 
@@ -21,6 +21,22 @@ export const PUBLISHED_PRICING: Record<BillingPeriod, PricingPrices> = {
 };
 
 export const PREVIOUS_YEARLY_USD_CENTS = { plus: 7670, pro: 14390 } as const;
+
+// Display only. Checkout always uses the current published offer.
+const comparisonCents = {
+  usd: { monthly: REGULAR_MONTHLY_USD_CENTS, yearly: PREVIOUS_YEARLY_USD_CENTS },
+  brl: {
+    monthly: { plus: 4900, pro: 8900 },
+    yearly: { plus: 49000, pro: 89000 },
+  },
+};
+
+export function comparisonPrice(period: BillingPeriod, tier: CheckoutTier, price: MonthlyPrice) {
+  const { currency } = price;
+  if (currency !== "usd" && currency !== "brl") return null;
+  const unitAmount = comparisonCents[currency][period][tier];
+  return unitAmount > price.unitAmount ? { currency, unitAmount } : null;
+}
 
 const brazilPrices: Record<BillingPeriod, PricingPrices> = {
   monthly: {
