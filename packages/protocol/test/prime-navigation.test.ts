@@ -153,3 +153,43 @@ it("bounds hints, binds compact routes and treats timestamps as observation meta
 		}),
 	).toBe(true);
 });
+
+describe("language-first regional Prime pages", () => {
+	const origin = "https://www.primevideo.com";
+	const observedAt = "2026-12-09T00:00:00Z";
+	it.each(["/-/pt", "/-/pt_BR", "/-/de-DE", "/pt_BR"])(
+		"reads the observed %s path and shares a compatible regional title",
+		(language) => {
+			const path = `/region/na/detail/Canga%C3%A7o-Novo/${id}`;
+			const observed = origin + language + path;
+			expect(protocol.parsePrimePageUrl(observed)?.token).toBe(id);
+			expect(protocol.primeObservedLink(observed + "/ref=from?tr=br#private", origin)).toBe(observed);
+			const url = protocol.primeSharedTitleUrl(observed);
+			expect(url).toBe(origin + path);
+			const hint = (url: string) => ({ contentId: id, routes: [{ url, observedAt }] });
+			expect(protocol.PrimeNavigationSchema.safeParse(hint(observed)).success).toBe(false);
+			const descriptor = protocol.RoomSourceDescriptorSchema.parse({
+				...source, primeNavigation: hint(url),
+			});
+			expect(protocol.resolvePrimeLaunch({
+				contentId: id, navigation: protocol.PrimeNavigationSchema.parse(descriptor.primeNavigation),
+			}).url).toBe(url);
+		},
+	);
+	it.each(["/-/pt", "/region/na", "/region/na/-/pt_BR", ""])(
+		"leaves previously shared paths unchanged (%s)", (prefix) => {
+			const url = origin + prefix + "/detail/" + id;
+			expect(protocol.primeSharedTitleUrl(url)).toBe(url);
+		},
+	);
+	it.each([
+		"/-/pt/region/na/-/en", "/-/pt/region/na/region/eu", "/-/pt/-/pt/region/na",
+		"/-/pt/region/n", "/-/pt/region/na/%2e%2e", "/-/pt/region/na%2Fother",
+	])("rejects malformed or repeated prefixes %s", prefix => {
+		expect(protocol.parsePrimePageUrl(origin + prefix + "/detail/" + id)).toBeNull();
+	});
+	it("does not extend retail paths or cross origins", () => {
+		expect(protocol.parsePrimePageUrl("https://www.amazon.com/-/pt/region/na/dp/B0FX2ZCPFK")).toBeNull();
+		expect(protocol.primeObservedLink("https://other.primevideo.com/-/pt/region/na/detail/" + id, origin)).toBeNull();
+	});
+});
