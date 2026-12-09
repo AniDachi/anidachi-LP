@@ -168,9 +168,28 @@ test("a timed-out operation discards its connection exactly once", async (t) => 
 	t.mock.timers.enable({ apis: ["setTimeout"] });
 	const f = fixture(() => new Promise(() => {}));
 	const pending = poolQuery("context", ["id", null, null], f.pool);
-	await Promise.resolve();
+	await new Promise<void>((resolve) => setImmediate(resolve));
 	t.mock.timers.tick(2001);
 	assert.equal((await pending).error?.message, "Database unavailable");
 	assert.deepEqual(f.releases, [true]);
 	assert.equal(f.calls.length, 1);
+});
+
+test("a late checkout returns its client once without executing a write", async (t) => {
+	t.mock.timers.enable({ apis: ["setTimeout"] });
+	const f = fixture(() => ({ rows: [{ value: true }] }));
+	let finish!: () => void;
+	const pool = {
+		connect: () =>
+			new Promise((resolve) => {
+				finish = () => resolve(f.client);
+			}),
+	} as unknown as Pool;
+	const pending = poolQuery("limit", ["owner", "action"], pool);
+	t.mock.timers.tick(1501);
+	assert.equal((await pending).error?.message, "Database unavailable");
+	finish();
+	await Promise.resolve();
+	assert.deepEqual(f.calls, []);
+	assert.deepEqual(f.releases, [undefined]);
 });
