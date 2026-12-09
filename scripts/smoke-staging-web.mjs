@@ -72,7 +72,7 @@ async function fetchManual(pathname, init = {}) {
 
 async function verifySubscriptionPrices(stagingCookie) {
   for (const [currency, monthly, yearly] of [
-    ["usd", [499, 799], [5988, 9588]],
+    ["usd", [499, 799], [4990, 7990]],
     ["brl", [2900, 4900], [29000, 49000]],
   ]) {
     const path = currency === "usd" ? "/api/billing/offer" : "/api/billing/offer?currency=brl";
