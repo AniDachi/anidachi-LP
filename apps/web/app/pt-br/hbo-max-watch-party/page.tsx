@@ -1,12 +1,10 @@
 import { BrazilPlatform } from "@/components/brazil-platform";
 import { brazilMetadata } from "@/lib/locale/pt-metadata";
-import { platforms } from "@/lib/locale/pt";
+import { ptHubs } from "@/lib/locale/pt-hubs";
 
-export const metadata = brazilMetadata(
-	"/hbo-max-watch-party",
-	"Como assistir HBO Max com amigos online | AniDachi",
-	platforms["hbo-max"][1],
-);
+const hub = ptHubs["hbo-max"];
+export const metadata = brazilMetadata(hub.en, hub.title, hub.description);
+
 export default function Page() {
 	return <BrazilPlatform platform="hbo-max" />;
 }

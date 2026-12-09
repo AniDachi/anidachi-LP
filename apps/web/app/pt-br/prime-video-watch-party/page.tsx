@@ -1,12 +1,10 @@
 import { BrazilPlatform } from "@/components/brazil-platform";
 import { brazilMetadata } from "@/lib/locale/pt-metadata";
-import { platforms } from "@/lib/locale/pt";
+import { ptHubs } from "@/lib/locale/pt-hubs";
 
-export const metadata = brazilMetadata(
-	"/prime-video-watch-party",
-	"Como assistir Prime Video com amigos online | AniDachi",
-	platforms["prime-video"][1],
-);
+const hub = ptHubs["prime-video"];
+export const metadata = brazilMetadata(hub.en, hub.title, hub.description);
+
 export default function Page() {
 	return <BrazilPlatform platform="prime-video" />;
 }

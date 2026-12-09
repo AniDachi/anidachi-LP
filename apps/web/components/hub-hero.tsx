@@ -8,6 +8,7 @@ import { StoreRatingLine } from "@/components/store-rating-line";
 import { inferPageTemplateFromPath, trackConversion } from "@/lib/conversion-events";
 import { INSTALL_CTA_LABEL, INSTALL_HUB_PATH } from "@/lib/install-cta";
 import { DE_PLATFORM_HUBS, UI_STRINGS, type PageLocale } from "@/lib/locale/ui-strings";
+import { localizedPath } from "@/lib/hreflang";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 
@@ -67,7 +68,17 @@ export function HubHero({
 }) {
   const centered = align === "center";
   const t = UI_STRINGS[locale];
-  const hubs = locale === "de" ? DE_PLATFORM_HUBS : PLATFORM_HUBS;
+  const hubs =
+    locale === "de"
+      ? DE_PLATFORM_HUBS
+      : locale === "pt-BR"
+        ? // Brazilian pages link only to Brazilian hubs; a platform without one stays plain text.
+          Object.fromEntries(
+            Object.entries(PLATFORM_HUBS)
+              .map(([name, path]) => [name, localizedPath(path, "pt-BR")] as const)
+              .filter(([, path]) => path.startsWith("/pt-br")),
+          )
+        : PLATFORM_HUBS;
   const pageTemplate = inferPageTemplateFromPath(pagePath);
 
   useEffect(() => {

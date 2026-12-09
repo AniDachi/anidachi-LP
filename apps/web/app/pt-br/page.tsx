@@ -11,8 +11,8 @@ import { brazilMetadata } from "@/lib/locale/pt-metadata";
 export const revalidate = 300;
 export const metadata = brazilMetadata(
 	"/",
-	"Assistir a filmes, séries e animes com amigos online | AniDachi",
-	"Assista a Netflix, Prime Video, Disney+, YouTube e muito mais com amigos a distância. Sincronize o vídeo, converse no chat e faça chamadas pelo Chrome.",
+	"Watch Party: assistir filmes juntos a distância",
+	"Assistir filmes juntos a distância com uma watch party no Chrome: Netflix, Prime Video, Disney+, YouTube e muito mais, em sincronia. Amigos entram de graça.",
 );
 export default function Home() {
 	return (

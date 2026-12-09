@@ -1,12 +1,10 @@
 import { BrazilPlatform } from "@/components/brazil-platform";
 import { brazilMetadata } from "@/lib/locale/pt-metadata";
-import { platforms } from "@/lib/locale/pt";
+import { ptHubs } from "@/lib/locale/pt-hubs";
 
-export const metadata = brazilMetadata(
-	"/disney-plus-watch-party",
-	"Como assistir Disney+ com amigos online | AniDachi",
-	platforms["disney-plus"][1],
-);
+const hub = ptHubs["disney-plus"];
+export const metadata = brazilMetadata(hub.en, hub.title, hub.description);
+
 export default function Page() {
 	return <BrazilPlatform platform="disney-plus" />;
 }

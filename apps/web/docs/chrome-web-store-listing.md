@@ -2,6 +2,8 @@
 
 Use these listings for the release with six-digit invitations. Keep the current store item and the Entertainment category. Confirm that the production room-code page works before submitting for review.
 
+Name at most four streaming brands in each description, once each, plus "and more" and the directory link. The Store rejected the listing twice on 29 Nov 2026 for naming more (Keyword Spam: at most five sites or brands). Show the other logos in screenshots.
+
 Chrome reads the title and summary from the package. The source files are [English](../../extension/public/_locales/en/messages.json) and [Português (Brasil)](../../extension/public/_locales/pt_BR/messages.json). Keep the approved English wording. The browser controls the store and toolbar language. The in-app preference changes the extension interface independently.
 
 In the [store listing editor](https://developer.chrome.com/docs/webstore/cws-dashboard-listing), select each language and paste only its detailed description below. Localized screenshots are optional. Use the matching interface language, sample accounts and expired invitations. Keep existing global artwork unless replacing it deliberately. Select deferred publication when submitting.
@@ -29,7 +31,7 @@ How to watch together
 
 You can save your watch history and pick up where you left off. To change the extension language, open Settings and choose English, Português (Brasil) or Automatic.
 
-AniDachi works with Netflix, Prime Video, Disney+, HBO Max, YouTube and Crunchyroll. You can also watch Hulu titles available through Disney+.
+AniDachi works with Netflix, Prime Video, Disney+, YouTube and more. See every supported service at https://www.anidachi.app/watch-party-app
 
 Each person needs the extension and their own access to the video. Availability varies by region and subscription. AniDachi does not provide streaming subscriptions or share anyone’s screen.
 
@@ -42,7 +44,7 @@ AniDachi is independent of the streaming services listed above.
 
 **Título**
 
-AniDachi: Assista a filmes, séries e animes com amigos
+AniDachi: Watch Party para assistir filmes, séries e animes juntos
 
 **Resumo**
 
@@ -61,7 +63,7 @@ Como assistir com amigos
 
 Você pode salvar o histórico e continuar de onde parou. Para mudar o idioma da extensão, abra Configurações e escolha Português (Brasil), English ou Automático.
 
-O AniDachi funciona com Netflix, Prime Video, Disney+, HBO Max, YouTube e Crunchyroll. Também dá para assistir aos títulos do Hulu disponíveis no Disney+.
+O AniDachi funciona com Netflix, Prime Video, Disney+, YouTube e muito mais. Veja todos os serviços em https://www.anidachi.app/watch-party-app
 
 Cada pessoa precisa instalar a extensão e ter acesso ao vídeo. O catálogo varia conforme a região e a assinatura. O AniDachi não inclui assinaturas de streaming nem compartilha a tela dos participantes.
 
