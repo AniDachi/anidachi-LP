@@ -12438,9 +12438,9 @@
     "semantic_hash": ""
   },
   "apps/extension/src/popup-room-code-styles.ts": {
-    "mtime": 1796724241.3544881,
-    "seen": 1796724355.65994,
-    "ast_hash": "f972b5073aa366c9bdc9f385a4d5f933",
+    "mtime": 1796818667.7641203,
+    "seen": 1796818728.633964,
+    "ast_hash": "b2dba8b1e1498b84640ac8badccbafd2",
     "semantic_hash": ""
   },
   "apps/extension/src/popup-room-code.tsx": {
@@ -12468,9 +12468,9 @@
     "semantic_hash": ""
   },
   "apps/extension/test/popup-room-code.test.tsx": {
-    "mtime": 1796728672.8077385,
-    "seen": 1796730018.971354,
-    "ast_hash": "47d052f0f925d06e9a478df8dfe7e552",
+    "mtime": 1796818655.9592896,
+    "seen": 1796818728.6339672,
+    "ast_hash": "975edeb69fe852c16931ec61b933cd76",
     "semantic_hash": ""
   },
   "apps/web/app/api/room-code/route.ts": {

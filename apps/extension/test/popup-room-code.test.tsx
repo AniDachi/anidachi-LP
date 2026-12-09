@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { PopupRoomCode } from "../src/popup-room-code";
 import { PopupRooms } from "../src/popup-rooms";
+import { popupStyles } from "../src/popup-styles";
 import { WEB_HTTP_BASE } from "../src/constants";
 
 const host = document.createElement("div");
@@ -39,6 +40,26 @@ const submit = () =>
 	act(async () => {
 		host.querySelector("button")!.click();
 	});
+it("keeps the transparent code input in a layer below the platform picker", async () => {
+	const style = document.createElement("style");
+	style.textContent = popupStyles;
+	document.head.append(style);
+	try {
+		const sendMessage = vi.fn().mockResolvedValue({ here: "netflix", room: null });
+		vi.stubGlobal("chrome", { runtime: { sendMessage } });
+		await act(async () =>
+			root.render(<PopupRooms owner="owner" onSignIn={vi.fn()} />),
+		);
+		await click(".rooms-trigger");
+		const picker = host.querySelector('.rooms-picker[data-open="true"]')!;
+		const ticket = host.querySelector("input")!.closest(".room-code-ticket")!;
+		expect(Number(getComputedStyle(picker).zIndex)).toBeGreaterThan(0);
+		expect(getComputedStyle(ticket).getPropertyValue("isolation")).toBe("isolate");
+	} finally {
+		style.remove();
+	}
+});
+
 it("accepts grouped paste with leading zero and opens only the site's ordinary invite", async () => {
 	request.mockResolvedValueOnce(
 		Response.json({ roomId: "test", lobby: "netflix" }),
