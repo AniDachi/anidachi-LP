@@ -3222,9 +3222,9 @@
     "semantic_hash": "7111f1819b7d5f6bb54f14e194520847"
   },
   "scripts/smoke-staging-web.mjs": {
-    "mtime": 1796806579.0251014,
-    "seen": 1796806587.298314,
-    "ast_hash": "daf70951f4071a6a1a65eff135f84146",
+    "mtime": 1796814146.517011,
+    "seen": 1796814160.1463401,
+    "ast_hash": "65a974a328bf80c106b5c847d137e02e",
     "semantic_hash": ""
   },
   "scripts/smoke-worker.mjs": {
@@ -8232,9 +8232,9 @@
     "semantic_hash": ""
   },
   "apps/web/lib/extension-install-compatibility.test.ts": {
-    "mtime": 1796813172.8549356,
-    "seen": 1796813333.3767638,
-    "ast_hash": "05dbe6ee4d465ce1b536ef1e54bcf13a",
+    "mtime": 1796814332.5440173,
+    "seen": 1796814362.760396,
+    "ast_hash": "d4aa0cee0e267cd9270c147142bf6024",
     "semantic_hash": ""
   },
   "apps/web/lib/extension-install-faq.ts": {
@@ -12990,9 +12990,9 @@
     "semantic_hash": ""
   },
   "apps/web/components/install-room-guide.tsx": {
-    "mtime": 1796812834.985385,
-    "seen": 1796813333.376759,
-    "ast_hash": "989682a012ce7518d4c0e5ee73c696ab",
+    "mtime": 1796814309.1722624,
+    "seen": 1796814362.760391,
+    "ast_hash": "c713259f7766d64d6eff56badf3a496d",
     "semantic_hash": ""
   },
   "apps/web/components/room-picker-example.tsx": {
