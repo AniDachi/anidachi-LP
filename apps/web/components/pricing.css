@@ -210,7 +210,7 @@
   width: 1px;
   background: repeating-linear-gradient(to bottom, #72431c 0 2px, transparent 2px 5px);
 }
-.pricing-plans__sale-price { display: inline-flex; align-items: baseline; justify-content: center; gap: 10px; }
+.pricing-plans__sale-price { display: inline-flex; max-width: 100%; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 3px 10px; }
 .pricing-plans__sale-price del { color: var(--ani-muted); font-size: clamp(16px, 1.6vw, 22px); font-weight: 450; text-decoration-thickness: 1px; }
 
 /* Size Brazilian currency pairs to the space inside each card. The narrowest

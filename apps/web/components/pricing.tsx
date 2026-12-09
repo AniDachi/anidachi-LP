@@ -22,7 +22,8 @@ import {
 import {
 	PRICING_PLAN_MATRIX_COLUMNS,
 	PRICING_TIERS,
-	PUBLISHED_PRICING,
+	publishedPricing,
+	PREVIOUS_YEARLY_USD_CENTS,
 	REGULAR_MONTHLY_USD_CENTS,
 	type CheckoutTier,
 	type PricingTierId,
@@ -102,7 +103,7 @@ export function Pricing({
 	const departures = useRef(0);
 	const lifetime = useRef<AbortController | null>(null);
 	const lastAttemptedTier = useRef<CheckoutTier | null>(null);
-	const displayPrices = PUBLISHED_PRICING[period];
+	const displayPrices = publishedPricing(locale)[period];
 	const showTrialTerms = hasConfirmedTrialOffer(offer);
 	// The legacy allowance can end at the activation boundary carried by the
 	// offer deadline. Never keep that old promise past its confirmed lifetime.
@@ -145,7 +146,7 @@ export function Pricing({
 				setOfferFresh(false);
 			}
 			try {
-				const response = await fetch("/api/billing/offer", {
+				const response = await fetch(locale === "pt-BR" ? "/api/billing/offer?currency=brl" : "/api/billing/offer", {
 					cache: "no-store",
 					signal: AbortSignal.any([abort.signal, AbortSignal.timeout(15_000)]),
 				});
@@ -253,7 +254,7 @@ export function Pricing({
 			window.removeEventListener("blur", onBlur);
 			document.removeEventListener("visibilitychange", onVisibilityChange);
 		};
-	}, [tr, reload]);
+	}, [tr, reload, locale]);
 
 	useEffect(() => {
 		const el = sectionRef.current;
@@ -365,7 +366,7 @@ export function Pricing({
 					plan: tier,
 					billing: period,
 					onboarding: returnToken,
-				});
+				}) + "&lang=" + locale;
 				return;
 			}
 			if (!offer && currentOffer.action === "subscribe") {
@@ -565,7 +566,9 @@ export function Pricing({
 						</button>
 					))}
 				</div>
-				{period === "monthly" && (
+				{locale === "pt-BR" ? (
+					<p className="pricing-plans__yearly-benefit">Pague com cartão ou Pix Automático.</p>
+				) : period === "monthly" && (
 					<p className="pricing-plans__yearly-benefit">
 						<span className="pricing-plans__sale">BLACK FRIDAY</span>
 					</p>
@@ -719,8 +722,8 @@ function TierCardBody({
 			]
 		: tier.features.map(label=>tr(label as MessageId));
 	const yearly = period === "yearly" && !!paidTier;
-	const regularPrice = !yearly && paidTier
-		? formatMonthlyPrice({ unitAmount: REGULAR_MONTHLY_USD_CENTS[paidTier], currency: "usd" },locale)
+	const regularPrice = locale !== "pt-BR" && paidTier
+		? formatMonthlyPrice({ unitAmount: (yearly ? PREVIOUS_YEARLY_USD_CENTS : REGULAR_MONTHLY_USD_CENTS)[paidTier], currency: "usd" },locale)
 		: null;
 	const selectedPrice = paidTier && prices ? prices[paidTier] : null;
 	const annualPrice = yearly ? selectedPrice : null;
@@ -728,7 +731,7 @@ function TierCardBody({
 		yearly && annualPrice
 			? { ...annualPrice, unitAmount: annualPrice.unitAmount / 12 }
 			: selectedPrice;
-	const price = amount ? formatMonthlyPrice(amount,locale) : paidTier ? "—" : locale==="pt-BR"?"US$ 0":"$0";
+	const price = selectedPrice ? formatMonthlyPrice(selectedPrice,locale) : paidTier ? "—" : locale==="pt-BR"?"R$ 0":"$0";
 	const trialOffered = hasConfirmedTrialOffer(offer);
 	const ctaLabel =
 		offer?.action === "trial"
@@ -796,7 +799,7 @@ function TierCardBody({
 						)}
 						{paidTier ? (
 							<span className="pricing-plans__suffix">
-								{yearly ? tr("per month, approx.") : tr("per month")}
+								{yearly ? tr("/ year") : tr("per month")}
 							</span>
 						) : null}
 					</div>
@@ -804,7 +807,7 @@ function TierCardBody({
 						<p className="pricing-plans__billing">
 							{yearly ? (
 								<>
-									{tr("Billed")} <strong>{recurringAmount} {tr("/ year")}</strong>
+									<strong>{amount && formatMonthlyPrice(amount, locale)}</strong> {locale === "pt-BR" ? tr("per month, approx.") : tr("per month")}
 								</>
 							) : (
 								tr("No card needed.")

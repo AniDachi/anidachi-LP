@@ -31,6 +31,35 @@ export type CheckoutInput = {
 	requestId: string;
 	attribution: Record<string, string>;
 };
+// Persist the authorized amount and cadence on the reservation. Recovery must
+// send exactly the same parameters, even after a later price change.
+function checkoutPaymentOptions(
+	attribution: Record<string, string>,
+): Partial<Stripe.Checkout.SessionCreateParams> {
+	if (attribution.billingCurrency !== "brl")
+		return { payment_method_types: ["card"] };
+	const amount = Number(attribution.billingAmount);
+	const period = attribution.billingPeriod;
+	if (!Number.isSafeInteger(amount) || amount <= 0 || !["monthly", "yearly"].includes(period))
+		throw new SubscriptionCheckoutError("Invalid Pix authorization.");
+	// Dynamic methods omitted Pix in subscription Checkout on the pinned API.
+	// The SDK predates mandate_options but passes the nested fields through.
+	const pix = {
+		mandate_options: {
+			amount,
+			payment_schedule: period,
+			amount_includes_iof: "always",
+		},
+	};
+
+	return {
+		currency: "brl",
+		adaptive_pricing: { enabled: false },
+		payment_method_types: ["card", "pix"],
+		payment_method_options: { pix } as Stripe.Checkout.SessionCreateParams.PaymentMethodOptions,
+	};
+}
+
 export type CheckoutResult = {
 	/** Returned only for the concrete Checkout, never for Billing Portal. */
 	sessionId?: string;
@@ -215,6 +244,9 @@ export function createSubscriptionCheckoutService(deps: CheckoutDeps) {
 			throw new SubscriptionCheckoutError(
 				"Checkout owner or reservation identity mismatch.",
 			);
+		if (r.attribution.billingCurrency === "brl" &&
+			(session.currency !== "brl" || session.amount_total !== Number(r.attribution.billingAmount)))
+			throw new SubscriptionCheckoutError("Brazil checkout amount mismatch.");
 		if (
 			r.attribution.checkoutPromotionPolicy === UNINSTALL_CHECKOUT_POLICY &&
 			(session.metadata?.checkoutPromotionPolicy !==
@@ -414,15 +446,14 @@ export function createSubscriptionCheckoutService(deps: CheckoutDeps) {
                         ...(language(r.attribution.siteLocale) ? {locale:language(r.attribution.siteLocale)} : {}),
 						customer: customerId,
 						client_reference_id: r.user_id,
-						// Recover the frozen legacy reservation with its original card-required terms.
-						payment_method_types: ["card"],
+						...checkoutPaymentOptions(r.attribution),
 						payment_method_collection: "always",
 						line_items: [{ price: r.price_id, quantity: 1 }],
 						success_url: r.origin + "/success?session_id={CHECKOUT_SESSION_ID}",
 						cancel_url: uninstall
 							? r.origin + "/uninstall?plan=" + r.plan_code
 							: r.origin +
-								"/pricing" +
+								(r.attribution.billingCurrency === "brl" ? "/pt-br/planos" : "/pricing") +
 								(["monthly", "yearly"].includes(r.attribution.billingPeriod)
 									? `?billing=${r.attribution.billingPeriod}`
 									: ""),
@@ -430,11 +461,9 @@ export function createSubscriptionCheckoutService(deps: CheckoutDeps) {
 							? { discounts: [{ promotion_code: promotionId }] }
 							: {
 									allow_promotion_codes:
-										r.attribution.checkoutPromotionPolicy ===
-										CHECKOUT_PROMOTION_POLICY
-											? !r.trial_offered &&
-												r.attribution.billingPeriod === "monthly"
-											: true,
+										r.attribution.billingCurrency !== "brl" &&
+										(r.attribution.checkoutPromotionPolicy !== CHECKOUT_PROMOTION_POLICY ||
+											(!r.trial_offered && r.attribution.billingPeriod === "monthly")),
 								}),
 						billing_address_collection: "required",
 						metadata,
@@ -566,7 +595,7 @@ export function createSubscriptionCheckoutService(deps: CheckoutDeps) {
 					typeof shown !== "object" ||
 					!Number.isSafeInteger(shown.unitAmount) ||
 					shown.unitAmount! < 0 ||
-					shown.currency !== "usd"
+					shown.currency !== (input.attribution.billingCurrency === "brl" ? "brl" : "usd")
 				) {
 					throw new SubscriptionCheckoutError(
 						"Invalid displayed checkout offer.",
@@ -583,12 +612,19 @@ export function createSubscriptionCheckoutService(deps: CheckoutDeps) {
 				if (
 					current.action !== (trial ? "trial" : "subscribe") ||
 					current.price.unitAmount !== shown.unitAmount ||
-					current.price.currency !== shown.currency
+					current.price.currency !== shown.currency ||
+					(shown.currency === "brl" && trial)
 				) {
 					throw new SubscriptionCheckoutError(
 						"Displayed checkout offer changed.",
 						409,
 					);
+				}
+				if (current.price.currency === "brl") {
+					input = {
+						...input,
+						attribution: { ...input.attribution, billingAmount: String(current.price.unitAmount) },
+					};
 				}
 			}
 			// All values in input are supplied by the authenticated route, never arbitrary Stripe IDs from a client.
@@ -682,6 +718,7 @@ export function createSubscriptionCheckoutService(deps: CheckoutDeps) {
 					);
 				}
 				if (
+					r.attribution.billingCurrency !== "brl" &&
 					deps.ensurePromotion &&
 					r.attribution.checkoutPromotionPolicy !== UNINSTALL_CHECKOUT_POLICY &&
 					!r.trial_offered &&

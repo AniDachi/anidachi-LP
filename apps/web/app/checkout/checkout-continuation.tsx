@@ -15,7 +15,8 @@ import {
 	checkoutPlansPath,
 	type CheckoutSelection,
 } from "@/lib/checkout-selection";
-import { PUBLISHED_PRICING } from "@/lib/pricing-tiers";
+import { useSiteLanguage, useSiteHref } from "@/components/site-language";
+import { publishedPricing } from "@/lib/pricing-tiers";
 import type { PricingOffer } from "@/lib/pricing-offer";
 import { getSeoAttributionFields } from "@/lib/seo-landing-path";
 import { trackConversion } from "@/lib/conversion-events";
@@ -61,12 +62,14 @@ export function CheckoutContinuation({
 	const { plan, billing, confirmTrial, onboarding } = selection;
 	const [completedOwner, setCompletedOwner] = useState<string | null>(null);
 	const label = plan === "plus" ? "Plus" : "Pro";
-	const price = PUBLISHED_PRICING[billing][plan];
-	const amount = new Intl.NumberFormat("en-US", {
+	const locale = useSiteLanguage();
+	const href = useSiteHref();
+	const price = publishedPricing(locale)[billing][plan];
+	const amount = new Intl.NumberFormat(locale, {
 		style: "currency",
 		currency: price.currency,
 	}).format(price.unitAmount / 100);
-	const period = billing === "yearly" ? "year" : "month";
+	const period = billing === "yearly" ? tr("year") : tr("month");
 	const [stage, setStage] = useState<Stage>("checking");
 	const [message, setMessage] = useState("");
 	const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
@@ -165,7 +168,7 @@ export function CheckoutContinuation({
 			};
 			try {
 				const started = Date.now();
-				const response = await fetch("/api/billing/offer", {
+				const response = await fetch(price.currency === "brl" ? "/api/billing/offer?currency=brl" : "/api/billing/offer", {
 					cache: "no-store",
 					signal: AbortSignal.any([abort.signal, AbortSignal.timeout(15_000)]),
 				});
@@ -630,7 +633,7 @@ export function CheckoutContinuation({
 					</div>
 				)}
 				<Link
-					href={checkoutPlansPath(selection)}
+					href={href(checkoutPlansPath(selection))}
 					className="mt-7 inline-block text-sm text-ani-muted underline underline-offset-4 hover:text-ani-text"
 				>
 					{tr("Back to plans")}

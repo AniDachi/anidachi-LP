@@ -271,6 +271,10 @@
     "A data final do acesso atual continua a mesma. Confira o total anual antes de confirmar.",
     "Das Zugangsende bleibt gleich. Prüfe den Jahresbetrag."
   ],
+  "Switching to yearly billing requires a card.": [
+    "Para mudar para o plano anual, é necessário pagar com cartão.",
+    "Für den Wechsel zur jährlichen Abrechnung ist eine Karte erforderlich."
+  ],
   "Switch to yearly billing": [
     "Mudar para cobrança anual",
     "Zur jährlichen Zahlung wechseln"

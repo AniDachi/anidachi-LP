@@ -1111,6 +1111,9 @@ export function BillingView({
 										<div className="ac-renewal-action billing-management-action">
 											<div className="billing-action-description">
 												<h3>{tr("Yearly billing")}</h3>
+												{subscription.price?.currency === "brl" && (
+													<p>{tr("Switching to yearly billing requires a card.")}</p>
+												)}
 												{subscription.canChangeTrialPlan && (
 													<p>{tr("Keep your access end date. Review the yearly total before confirming.")}</p>
 												)}

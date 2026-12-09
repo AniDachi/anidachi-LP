@@ -34,7 +34,11 @@ export async function processSubscriptionWebhookEvent(
 		const subscriptionId = invoiceSubscriptionId(event.data.object);
 		if (subscriptionId) await reconcile(subscriptionId);
 		await deps.retentionInvoice(event.data.object);
-	} else if (event.type === "checkout.session.completed") {
+	} else if (event.type === "checkout.session.async_payment_failed") {
+		const session = event.data.object;
+		const id = stripeSubscriptionIdFromUnknown(session.subscription);
+		if (session.mode === "subscription" && id) await sync(id);
+	} else if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
 		const session = event.data.object;
 		if (session.mode === "setup" && session.metadata?.trialRenewalId) {
 			if (!deps.completeSetup)

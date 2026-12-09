@@ -12,7 +12,7 @@ import { trackConversion } from "@/lib/conversion-events";
 import { DE_INSTALL_CTA_LABEL, DE_INSTALL_HUB_PATH } from "@/lib/install-cta";
 import { DE_HERO_FINE_PRINT } from "@/lib/locale/de-copy";
 import type { BillingPeriod } from "@/lib/billing-view";
-import { PUBLISHED_PRICING, REGULAR_MONTHLY_USD_CENTS, type CheckoutTier } from "@/lib/pricing-tiers";
+import { PUBLISHED_PRICING, PREVIOUS_YEARLY_USD_CENTS, REGULAR_MONTHLY_USD_CENTS, type CheckoutTier } from "@/lib/pricing-tiers";
 import "./pricing.css";
 
 /**
@@ -166,9 +166,9 @@ export function PricingSectionDe({
             const selected = paid ? PUBLISHED_PRICING[period][paid] : null;
             const yearly = period === "yearly" && !!paid;
             const shown = selected
-              ? formatPriceDe(yearly ? selected.unitAmount / 12 : selected.unitAmount, selected.currency)
+              ? formatPriceDe(selected.unitAmount, selected.currency)
               : "0 $";
-            const regularPrice = paid && !yearly ? formatPriceDe(REGULAR_MONTHLY_USD_CENTS[paid], "usd") : null;
+            const regularPrice = paid ? formatPriceDe((yearly ? PREVIOUS_YEARLY_USD_CENTS : REGULAR_MONTHLY_USD_CENTS)[paid], "usd") : null;
             return (
               <article
                 key={tier.id}
@@ -190,14 +190,14 @@ export function PricingSectionDe({
                         </div>
                       ) : <span className="pricing-plans__amount">{shown}</span>}
                       {paid ? (
-                        <span className="pricing-plans__suffix">{yearly ? "pro Monat, ca." : "pro Monat"}</span>
+                        <span className="pricing-plans__suffix">{yearly ? "pro Jahr" : "pro Monat"}</span>
                       ) : null}
                     </div>
                     {yearly || !paid ? (
                       <p className="pricing-plans__billing">
                         {yearly && selected ? (
                           <>
-                            Abgerechnet: <strong>{formatPriceDe(selected.unitAmount, selected.currency)} / Jahr</strong>
+                            <strong>{formatPriceDe(selected.unitAmount / 12, selected.currency)}</strong> pro Monat
                           </>
                         ) : (
                           "Keine Karte nötig."

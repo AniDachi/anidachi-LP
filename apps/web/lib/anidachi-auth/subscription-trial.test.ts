@@ -106,6 +106,7 @@ function fixture(
 					o: Stripe.RequestOptions,
 				) => {
 					params = p;
+					if (p.currency === "brl") Object.assign(session, {currency: p.currency, amount_total: Number(p.metadata?.billingAmount)});
 					options = o;
 					createCalls++;
 					createdRequests.push({
@@ -822,4 +823,32 @@ test("legacy reserved annual sessions are recovered with original terms then exp
 	await f.service.prepareSubscriptionCheckout(input);
 	assert.ok(f.expiredSessions.includes("cs_new"));
 	assert.equal(f.params?.allow_promotion_codes, true);
+});
+
+test("Brazil Checkout freezes the Pix limit and cadence, includes IOF, and keeps cards", async () => {
+	for (const billingPeriod of ["monthly", "yearly"] as const) {
+		const unitAmount = billingPeriod === "monthly" ? 2900 : 29000;
+		const price = { currency: "brl", unitAmount };
+		const f = fixture(false, async () => ({ action: "subscribe", price }), { ensurePromotion: async () => assert.fail("USD promotion") });
+		const request = {
+			...input, billingPeriod,
+			attribution: { billingCurrency: "brl", billingPeriod, siteLocale: "pt-BR" },
+			displayedOffer: { trial: false, price },
+		};
+		await assert.rejects(f.service.prepareSubscriptionCheckout({
+			...request, displayedOffer: { trial: false, price: { ...price, unitAmount: 1 } },
+		}));
+		assert.equal(f.createdRequests.length, 0);
+		await f.service.prepareSubscriptionCheckout(request);
+		const params = f.params;
+		assert.ok(params);
+		assert.deepEqual(params.payment_method_types, ["card", "pix"]);
+		assert.deepEqual(params.payment_method_options, { pix: { mandate_options: {
+			amount: unitAmount, payment_schedule: billingPeriod, amount_includes_iof: "always",
+		} } });
+		assert.equal(params.currency, "brl");
+		assert.equal(params.locale, "pt-BR");
+		assert.equal(params.allow_promotion_codes, false);
+		assert.equal(params.cancel_url, input.origin + "/pt-br/planos?billing=" + billingPeriod);
+	}
 });

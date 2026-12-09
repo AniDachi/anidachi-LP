@@ -377,3 +377,27 @@ test("annual renewal and cancellation sync use Stripe's actual end date, never a
 	});
 	assert.equal(result?.currentPeriodEnd, "2032-10-01T00:00:00.000Z");
 });
+
+test("Pix waits for first invoice payment, keeps existing access during renewal, and checks ownership", async () => {
+	const sub = subscriptionFixture({ priceId: "price_br", planCode: "plus" });
+	sub.metadata.billingCurrency = "brl";
+	sub.latest_invoice = "in_br";
+	const stripe = fakeStripe(sub);
+	const invoice = { id: "in_br", customer: "cus_test", status: "open", billing_reason: "subscription_create",
+		parent: {subscription_details: {subscription: sub.id}} };
+	Object.assign(stripe, { invoices: { retrieve: async () => invoice } });
+	const sync = () => syncStripeSubscriptionById(stripe, sub.id, {
+		...deps, resolveUserId: async () => "owner",
+		commit: async p => p.status === "active" ? "plus" : "free",
+	});
+	assert.equal((await sync())?.effectivePlan, "free");
+	invoice.status = "paid";
+	assert.equal((await sync())?.effectivePlan, "plus");
+	invoice.billing_reason = "subscription_cycle";
+	invoice.status = "open";
+	assert.equal((await sync())?.effectivePlan, "plus");
+	invoice.customer = "cus_other";
+	await assert.rejects(sync(), /ownership/);
+	sub.status = "canceled";
+	assert.equal((await sync())?.effectivePlan, "free");
+});

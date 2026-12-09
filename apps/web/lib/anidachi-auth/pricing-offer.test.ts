@@ -402,3 +402,17 @@ test("Free20 mode needs exact server flag and SQL policy, without changing paid 
 		else process.env.ANIDACHI_FREE20_ACCOUNTING_ENABLED = previous;
 	}
 });
+
+test("Brazil loads both BRL periods independently of the dollar catalog", async () => {
+	const offer = await getPricingOffer(null, {
+		...deps,
+		priceId: (plan, period, currency) => [plan, period, currency].join("_"),
+		readPrice: async (id, active, billingPeriod = "monthly") => {
+			assert.equal(active, true);
+			assert.ok(id.endsWith("_" + billingPeriod + "_brl"));
+			return { billingPeriod, currency: "brl", unitAmount: (id.startsWith("plus") ? 2900 : 4900) * (billingPeriod === "yearly" ? 10 : 1) };
+		},
+	}, "brl");
+	assert.equal(offer.prices.plus.unitAmount, 2900);
+	assert.equal(offer.yearlyPrices?.pro.unitAmount, 49000);
+});

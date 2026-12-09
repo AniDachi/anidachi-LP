@@ -840,9 +840,9 @@
     "semantic_hash": "9e1777df77b03e145eaa0522d3c7c00b"
   },
   "apps/web/app/api/create-checkout-session/route.ts": {
-    "mtime": 1796805073.93083,
-    "seen": 1796805659.72447,
-    "ast_hash": "09fce5230644304d004970a24226d799",
+    "mtime": 1796821762.7989626,
+    "seen": 1796821941.7923741,
+    "ast_hash": "d88a408cfb6517f841154c5b21139312",
     "semantic_hash": ""
   },
   "apps/web/app/api/extension/auth/exchange/route.ts": {
@@ -1818,9 +1818,9 @@
     "semantic_hash": ""
   },
   "apps/web/app/success/checkout-session-sync.tsx": {
-    "mtime": 1796805451.1666307,
-    "seen": 1796805659.724496,
-    "ast_hash": "c599f5f155c4c3bf35c6a451042071c7",
+    "mtime": 1796821251.368856,
+    "seen": 1796821941.792377,
+    "ast_hash": "da7323799f708f392d08f29725097c27",
     "semantic_hash": ""
   },
   "apps/web/app/success/page.tsx": {
@@ -2100,9 +2100,9 @@
     "semantic_hash": ""
   },
   "apps/web/components/json-ld.tsx": {
-    "mtime": 1793532534.2602973,
-    "seen": 1793533463.160949,
-    "ast_hash": "771b4413864c7c8720ce4b94e7a71d17",
+    "mtime": 1796821251.3672988,
+    "seen": 1796821941.7923782,
+    "ast_hash": "76d2c96873b5e7cfe0a9d464d2ea13e0",
     "semantic_hash": ""
   },
   "apps/web/components/main-app-features.tsx": {
@@ -2136,9 +2136,9 @@
     "semantic_hash": ""
   },
   "apps/web/components/pricing.tsx": {
-    "mtime": 1796813178.7825148,
-    "seen": 1796813333.3767622,
-    "ast_hash": "dbfd08264ef6ed15c7ea3fd469c6f199",
+    "mtime": 1796821824.517883,
+    "seen": 1796821941.792379,
+    "ast_hash": "8c051bdfa5b3f13fea71968f67892841",
     "semantic_hash": ""
   },
   "apps/web/components/primary-checkout-cta.tsx": {
@@ -2388,21 +2388,21 @@
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/stripe-plans.ts": {
-    "mtime": 1793875364.9222088,
-    "seen": 1793879025.7492852,
-    "ast_hash": "c5dc1be62fff9e2e6bb46476f100ff9d",
+    "mtime": 1796821201.5944612,
+    "seen": 1796821941.792383,
+    "ast_hash": "d0b7a899673cfc98099fb064b8d0fcce",
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/stripe-subscription-sync.test.ts": {
-    "mtime": 1791727357.1726122,
-    "seen": 1791729394.750763,
-    "ast_hash": "893320ffdf9d9b43fd99e73ae03bef46",
+    "mtime": 1796821526.98858,
+    "seen": 1796821941.792384,
+    "ast_hash": "10e9e14423aac9b6711ce295e8e8fdf1",
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/stripe-subscription-sync.ts": {
-    "mtime": 1793521833.5967205,
-    "seen": 1793522091.866969,
-    "ast_hash": "3629d87f5a831fdd6d6df92bb75dcd4d",
+    "mtime": 1796821436.269881,
+    "seen": 1796821941.792384,
+    "ast_hash": "c66ffbfc6a4ebbe2e8d2d86f5d997455",
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/token-policy.ts": {
@@ -2736,9 +2736,9 @@
     "semantic_hash": ""
   },
   "apps/web/lib/pricing-tiers.ts": {
-    "mtime": 1793893235.710762,
-    "seen": 1793894883.226702,
-    "ast_hash": "b5184c9332e0d64c12641584b84b92cd",
+    "mtime": 1796821201.5933151,
+    "seen": 1796821941.792393,
+    "ast_hash": "a2f0ea79b31c6cdec174bf634e532d1e",
     "semantic_hash": ""
   },
   "apps/web/lib/pseo-new-guides.tsx": {
@@ -2982,9 +2982,9 @@
     "semantic_hash": "3c4ad33ec2a376c9badb6e3843716c61"
   },
   "apps/web/scripts/stripe/register-subscription-webhook.ts": {
-    "mtime": 1790519779.5434709,
-    "seen": 1790527610.087606,
-    "ast_hash": "10793b818a17466c5cc377ae851c33ab",
+    "mtime": 1796821350.4918978,
+    "seen": 1796821941.792393,
+    "ast_hash": "c467801528016ab50bf8cfa7ba765723",
     "semantic_hash": ""
   },
   "apps/web/skills.ts": {
@@ -3222,9 +3222,9 @@
     "semantic_hash": "7111f1819b7d5f6bb54f14e194520847"
   },
   "scripts/smoke-staging-web.mjs": {
-    "mtime": 1796814146.517011,
-    "seen": 1796814160.1463401,
-    "ast_hash": "65a974a328bf80c106b5c847d137e02e",
+    "mtime": 1796821762.8003795,
+    "seen": 1796821941.792394,
+    "ast_hash": "37a028de29a20d73dcf2bdd070843d18",
     "semantic_hash": ""
   },
   "scripts/smoke-worker.mjs": {
@@ -3576,10 +3576,10 @@
     "semantic_hash": "297535b2a1e217a5aec894d4937eeb74"
   },
   "docs/social-pricing-model.md": {
-    "mtime": 1793862562.4910357,
-    "seen": 1793862955.931726,
+    "mtime": 1796821655.8561857,
+    "seen": 1796821941.889617,
     "ast_hash": "24a8c5405395a7a64e8aec2f8b7dfe11",
-    "semantic_hash": "f650e4833dfa92d4700ff43012a73dcd"
+    "semantic_hash": "e102ec7ad613ec849271409ede86f6ae"
   },
   "docs/staging-acceptance-checklist.md": {
     "mtime": 1789490459.0094938,
@@ -7224,9 +7224,9 @@
     "semantic_hash": ""
   },
   "apps/web/app/account/billing/billing-client.tsx": {
-    "mtime": 1796806736.554153,
-    "seen": 1796806753.290272,
-    "ast_hash": "67dca0312bd2bc248085c594bbc382cf",
+    "mtime": 1796821436.2682831,
+    "seen": 1796821941.792372,
+    "ast_hash": "2314f91df483bad5285280704b94584f",
     "semantic_hash": ""
   },
   "apps/web/app/account/billing/page.tsx": {
@@ -7284,9 +7284,9 @@
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/billing.ts": {
-    "mtime": 1796805144.0497723,
-    "seen": 1796805659.7245262,
-    "ast_hash": "ffbb7e8be5de859e67fdfab688b629db",
+    "mtime": 1796821436.2664611,
+    "seen": 1796821941.7923808,
+    "ast_hash": "7fb51b8a2af8645490449b7e4cd4277b",
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/watch-history-capacity.test.ts": {
@@ -8286,9 +8286,9 @@
     "semantic_hash": ""
   },
   "apps/web/lib/pricing-tiers.test.ts": {
-    "mtime": 1793893587.7434452,
-    "seen": 1793894883.226702,
-    "ast_hash": "bdc011ff3bd5b7483f1917ab930c5aa9",
+    "mtime": 1796821526.9936068,
+    "seen": 1796821941.792392,
+    "ast_hash": "27711157f50a38522b98017a0ca11513",
     "semantic_hash": ""
   },
   "apps/web/lib/test-helpers/account-client-dom.ts": {
@@ -8424,8 +8424,8 @@
     "semantic_hash": "f677c26135e1276d603f9232d01e19fe"
   },
   ".serena/project.yml": {
-    "mtime": 1796451779.8765323,
-    "seen": 1796453735.971307,
+    "mtime": 1796811722.8543658,
+    "seen": 1796821941.7923682,
     "ast_hash": "4f7c34f29361e687da2759bd5adf05fd",
     "semantic_hash": ""
   },
@@ -8646,33 +8646,33 @@
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/stripe-webhook-events.test.ts": {
-    "mtime": 1793979154.9171267,
-    "seen": 1793981050.9495392,
-    "ast_hash": "beee41b5048e88a8cf2d4658aa8323d2",
+    "mtime": 1796821526.991279,
+    "seen": 1796821941.792385,
+    "ast_hash": "0345b76c03b50807b28ebec3a378f128",
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/stripe-webhook-events.ts": {
-    "mtime": 1793979154.9186985,
-    "seen": 1793981050.9495392,
-    "ast_hash": "59ec3e5fb7c48f6d90fb56a01bcbce02",
+    "mtime": 1796821350.4913573,
+    "seen": 1796821941.792385,
+    "ast_hash": "b32b5a55a725a238cf9f399867159e19",
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/subscription-checkout-server.ts": {
-    "mtime": 1793800404.295802,
-    "seen": 1793804855.4327621,
-    "ast_hash": "c12440650339ddea389dde3158c929f4",
+    "mtime": 1796821201.5991592,
+    "seen": 1796821941.792386,
+    "ast_hash": "94d5c10544b93022a6590beebec5fb8f",
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/subscription-trial.test.ts": {
-    "mtime": 1796805300.4168503,
-    "seen": 1796805659.72453,
-    "ast_hash": "ccc13279ceb057772e32b2adb44f0d5b",
+    "mtime": 1796821762.7996259,
+    "seen": 1796821941.792387,
+    "ast_hash": "d07a155cc7491c42e1d2d80540f60cfa",
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/subscription-trial.ts": {
-    "mtime": 1796805073.9316185,
-    "seen": 1796805659.72453,
-    "ast_hash": "5e747d34ba9da28a80af004339c855b0",
+    "mtime": 1796821835.6949265,
+    "seen": 1796821941.792387,
+    "ast_hash": "7df205899e309a13bb307d356cc56c29",
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/trial-plan-change.test.ts": {
@@ -8862,9 +8862,9 @@
     "semantic_hash": "8b4c5bb61dbcb54a10e1ebd651cf72eb"
   },
   "apps/web/app/api/billing/offer/route.ts": {
-    "mtime": 1790604875.2621882,
-    "seen": 1790606404.279201,
-    "ast_hash": "6f648b47a93455c43c468594e0558172",
+    "mtime": 1796821201.5973692,
+    "seen": 1796821941.792373,
+    "ast_hash": "eb977cb2c3922df3d8a200a987825837",
     "semantic_hash": ""
   },
   "apps/web/app/api/billing/payment-link/route.ts": {
@@ -8874,9 +8874,9 @@
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/billing-price.ts": {
-    "mtime": 1790758381.8544958,
-    "seen": 1790844799.913151,
-    "ast_hash": "ce5b03aebe7fd96a356ebd7daa2aa60c",
+    "mtime": 1796821201.5954647,
+    "seen": 1796821941.7923799,
+    "ast_hash": "1079263d8907271c1dea71911fb3fa11",
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/payment-recovery.test.ts": {
@@ -8892,21 +8892,21 @@
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/pricing-offer.test.ts": {
-    "mtime": 1793530411.852455,
-    "seen": 1793533463.160959,
-    "ast_hash": "dcc104dd4dbd38d335f884ba905d8d11",
+    "mtime": 1796821775.857637,
+    "seen": 1796821941.792382,
+    "ast_hash": "9dacf41bdf6fd94d3f14896ead6c834a",
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/pricing-offer.ts": {
-    "mtime": 1793530477.464583,
-    "seen": 1793533463.16096,
-    "ast_hash": "ee0b7fed461c1b9a0aa91ddf4f7c61b6",
+    "mtime": 1796821201.5959668,
+    "seen": 1796821941.792382,
+    "ast_hash": "6597ca6f593b9a0923d781d161e9e2c0",
     "semantic_hash": ""
   },
   "apps/web/lib/pricing-client.test.ts": {
-    "mtime": 1793939987.8322067,
-    "seen": 1793940125.928535,
-    "ast_hash": "6556bd894d69d1034de4c52bf78d80ab",
+    "mtime": 1796821762.7987618,
+    "seen": 1796821941.7923908,
+    "ast_hash": "3a3fb92b21414a871d9768042109f8d2",
     "semantic_hash": ""
   },
   "apps/web/lib/pricing-offer.ts": {
@@ -9138,21 +9138,21 @@
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/yearly-billing.test.ts": {
-    "mtime": 1793875404.829924,
-    "seen": 1793879025.74929,
-    "ast_hash": "671bf854690a47aea4c974973771ac56",
+    "mtime": 1796821775.8558517,
+    "seen": 1796821941.7923882,
+    "ast_hash": "c758c22d5280dc19fa66d6378122af21",
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/yearly-billing.ts": {
-    "mtime": 1796805144.0508797,
-    "seen": 1796805659.724531,
-    "ast_hash": "878c3d97b056e41f9f91d38627a72fef",
+    "mtime": 1796821436.2659788,
+    "seen": 1796821941.7923882,
+    "ast_hash": "a31364cdeba3a20eba410e8642643926",
     "semantic_hash": ""
   },
   "apps/web/lib/billing-preview.test.ts": {
-    "mtime": 1793878110.0897768,
-    "seen": 1793879025.749291,
-    "ast_hash": "86c0650e65ed512d6a6d46f8402ff4bc",
+    "mtime": 1796821613.5786161,
+    "seen": 1796821941.7923892,
+    "ast_hash": "95e60451b84b5615e08f7cfa191a3d07",
     "semantic_hash": ""
   },
   "apps/web/lib/checkout-success-preview.test.ts": {
@@ -9258,9 +9258,9 @@
     "semantic_hash": "7c15d4424b4e9a87f59d715116e875e7"
   },
   "apps/web/app/checkout/checkout-continuation.tsx": {
-    "mtime": 1796805380.7419088,
-    "seen": 1796805659.724471,
-    "ast_hash": "44e0b724ed714bac058a67354d582641",
+    "mtime": 1796821251.3662524,
+    "seen": 1796821941.792375,
+    "ast_hash": "07e1e25891093ac266ce979e7db6ff22",
     "semantic_hash": ""
   },
   "apps/web/app/checkout/page.tsx": {
@@ -9270,9 +9270,9 @@
     "semantic_hash": ""
   },
   "apps/web/lib/checkout-continuation.test.ts": {
-    "mtime": 1793940066.875491,
-    "seen": 1793940125.928532,
-    "ast_hash": "4ccd19edc00539470c247cf541a4feb7",
+    "mtime": 1796821613.57812,
+    "seen": 1796821941.7923899,
+    "ast_hash": "fcec6aaf0191212f026eab94b8a4665f",
     "semantic_hash": ""
   },
   "apps/web/lib/checkout-selection.ts": {
@@ -12768,9 +12768,9 @@
     "semantic_hash": ""
   },
   "apps/web/app/pt-br/page.tsx": {
-    "mtime": 1796805458.9790933,
-    "seen": 1796805659.724489,
-    "ast_hash": "93fc3014423e7fea508ed35231490f73",
+    "mtime": 1796821251.367992,
+    "seen": 1796821941.792376,
+    "ast_hash": "9834bb564fe483a33ba8f9b79c2ef6ab",
     "semantic_hash": ""
   },
   "apps/web/app/pt-br/planos/page.tsx": {
@@ -13072,5 +13072,17 @@
     "seen": 1796816572.7387881,
     "ast_hash": "",
     "semantic_hash": "dd5e8500994d240081cee1b28fccabc1"
+  },
+  "apps/web/components/pricing-section-de.tsx": {
+    "mtime": 1796821824.5184531,
+    "seen": 1796821941.792379,
+    "ast_hash": "a52ba0713e024f9e9fe1180667fdc1f1",
+    "semantic_hash": ""
+  },
+  "apps/web/lib/locale/catalog.json": {
+    "mtime": 1796821436.2692714,
+    "seen": 1796821941.7923908,
+    "ast_hash": "db2c3bec98a57c1afc8b68e0f8c0ae7c",
+    "semantic_hash": ""
   }
 }
