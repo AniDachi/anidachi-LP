@@ -1,6 +1,8 @@
 export const popupRoomCodeStyles = `
   .room-code-entry { margin:14px 2px 0; }
   .room-code-ticket {
+    /* Keep the transparent input's z-index below the open platform picker. */
+    isolation:isolate;
     position:relative; display:flex; align-items:center; height:58px; padding:9px;
     border:1px solid #ffffff20; border-radius:16px; background:linear-gradient(115deg,#242429,#1b1b21);
   }
