@@ -89,6 +89,21 @@ function GuestPreview({ locale }: { locale: PageLocale }) {
 
 export function InstallRoomGuide({ locale }: { locale: PageLocale }) {
   const c = installRoomGuide[locale];
+  // On prerendered routes the guide can mount after Chrome looks for the fragment.
+  // Leave native scrolling, history restoration and links outside the guide alone.
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash) return;
+    const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    if (navigation?.type === "back_forward") return;
+    const frame = window.requestAnimationFrame(() => {
+      if (window.location.hash !== hash || window.scrollY !== 0) return;
+      const target = document.getElementById(hash.slice(1));
+      if (target?.closest("#start-room")) target.scrollIntoView({ behavior: "instant" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [locale]);
+
   return (
     <section id="start-room" aria-labelledby="start-room-title" className={styles.guide}>
       <h2 id="start-room-title">{c.title}</h2>

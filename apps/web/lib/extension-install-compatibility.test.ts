@@ -76,6 +76,31 @@ function storeLink() {
   return container.querySelector<HTMLAnchorElement>(`a[href="${CHROME_WEB_STORE_URL}"]`);
 }
 
+test("a direct link finds the code step when the localized guide mounts late", async (t) => {
+  const scrolled: string[] = [];
+  t.mock.method(window.HTMLElement.prototype, "scrollIntoView", function (this: HTMLElement) {
+    scrolled.push(this.id);
+  });
+  try {
+    window.history.replaceState(null, "", "/pt-br/extensao#join-with-code");
+    await renderHub(artifact, "", "pt-BR");
+    const nextFrame = () => act(async () => {
+      await new Promise(resolve => window.requestAnimationFrame(resolve));
+    });
+    await nextFrame();
+    assert.deepEqual(scrolled, ["join-with-code"]);
+
+    // A locale change must not move the reader to a fragment outside this guide.
+    container.id = "elsewhere";
+    window.history.replaceState(null, "", "/de/erweiterung#elsewhere");
+    await renderHub(artifact, "", "de");
+    await nextFrame();
+    assert.deepEqual(scrolled, ["join-with-code"]);
+  } finally {
+    window.history.replaceState(null, "", "/room/test-room");
+  }
+});
+
 test("the public install guide shows both room entry points, invitation and return in each language", async () => {
   for (const [locale, toolbar, capsule, invite] of [
     ["en", "From the Chrome extension", "From the AniDachi capsule", "Invite a friend"],

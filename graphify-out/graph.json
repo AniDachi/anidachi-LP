@@ -107537,7 +107537,7 @@
             "callee": "preventDefault",
             "receiver_type": "Event",
             "lang": "typescript",
-            "line": "L238",
+            "line": "L263",
             "file": "apps/web/lib/extension-install-compatibility.test.ts"
           }
         ]
@@ -248634,7 +248634,7 @@
       "label": "RoomCodeLink()",
       "file_type": "code",
       "source_file": "apps/web/components/install-room-guide.tsx",
-      "source_location": "L158",
+      "source_location": "L173",
       "_callable": true,
       "_origin": "ast"
     },
@@ -365510,7 +365510,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L290",
+      "source_location": "L315",
       "weight": 1.0
     },
     {
@@ -619896,7 +619896,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L85",
+      "source_location": "L86",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -619907,7 +619907,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L119",
+      "source_location": "L144",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -619918,7 +619918,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L263",
+      "source_location": "L288",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -795059,7 +795059,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/install-room-guide.tsx",
-      "source_location": "L158",
+      "source_location": "L173",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -795092,7 +795092,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/install-room-guide.tsx",
-      "source_location": "L141",
+      "source_location": "L156",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -795103,7 +795103,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/install-room-guide.tsx",
-      "source_location": "L151",
+      "source_location": "L166",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -795919,7 +795919,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/install-room-guide.tsx",
-      "source_location": "L96",
+      "source_location": "L111",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -796149,7 +796149,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/install-room-guide.tsx",
-      "source_location": "L104",
+      "source_location": "L119",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -796161,7 +796161,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/install-room-guide.tsx",
-      "source_location": "L111",
+      "source_location": "L126",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -796173,7 +796173,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/install-room-guide.tsx",
-      "source_location": "L134",
+      "source_location": "L149",
       "weight": 1.0,
       "_origin": "ast"
     },
