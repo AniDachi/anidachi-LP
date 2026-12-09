@@ -23,8 +23,7 @@ import {
 	PRICING_PLAN_MATRIX_COLUMNS,
 	PRICING_TIERS,
 	publishedPricing,
-	PREVIOUS_YEARLY_USD_CENTS,
-	REGULAR_MONTHLY_USD_CENTS,
+	comparisonPrice,
 	type CheckoutTier,
 	type PricingTierId,
 } from "@/lib/pricing-tiers";
@@ -567,7 +566,10 @@ export function Pricing({
 					))}
 				</div>
 				{locale === "pt-BR" ? (
-					<p className="pricing-plans__yearly-benefit">Pague com cartão ou Pix Automático.</p>
+					<p className="pricing-plans__yearly-benefit">
+						<span className="pricing-plans__sale">OFERTA</span>
+						<span className="pricing-plans__payment-methods">Pague com cartão ou Pix Automático.</span>
+					</p>
 				) : period === "monthly" && (
 					<p className="pricing-plans__yearly-benefit">
 						<span className="pricing-plans__sale">BLACK FRIDAY</span>
@@ -722,10 +724,9 @@ function TierCardBody({
 			]
 		: tier.features.map(label=>tr(label as MessageId));
 	const yearly = period === "yearly" && !!paidTier;
-	const regularPrice = locale !== "pt-BR" && paidTier
-		? formatMonthlyPrice({ unitAmount: (yearly ? PREVIOUS_YEARLY_USD_CENTS : REGULAR_MONTHLY_USD_CENTS)[paidTier], currency: "usd" },locale)
-		: null;
 	const selectedPrice = paidTier && prices ? prices[paidTier] : null;
+	const reference = paidTier && selectedPrice ? comparisonPrice(period, paidTier, selectedPrice) : null;
+	const regularPrice = reference ? formatMonthlyPrice(reference, locale) : null;
 	const annualPrice = yearly ? selectedPrice : null;
 	const amount =
 		yearly && annualPrice

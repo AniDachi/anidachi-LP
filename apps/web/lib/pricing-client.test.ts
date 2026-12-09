@@ -6,6 +6,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Pricing } from "../components/pricing";
+import { RequestLanguage } from "../components/site-language";
 let root: Root | null = null;
 const originalFetch = globalThis.fetch;
 const yearlyPrices = {
@@ -413,6 +414,28 @@ test("server-rendered pricing shows published prices before the account request"
 	assert.match(html, /BLACK FRIDAY/);
 	assert.match(html, /class="pricing-plans__amount">\$4\.99</);
 	assert.match(html, /class="pricing-plans__amount">\$7\.99</);
+});
+
+test("Brazilian cards show the regular and promotional totals before account data loads", () => {
+	for (const initialPeriod of ["monthly", "yearly"] as const) {
+		const html = renderToStaticMarkup(React.createElement(RequestLanguage, {
+			value: "pt-BR",
+			children: React.createElement<NonNullable<Parameters<typeof Pricing>[0]>>(Pricing, { initialPeriod }),
+		}));
+		const page = document.createElement("div");
+		page.innerHTML = html;
+		assert.equal(page.querySelector(".pricing-plans__sale")?.textContent, "OFERTA");
+		assert.match(page.textContent!, /Pix Automático/);
+		const pairs = Array.from(page.querySelectorAll(".pricing-plans__sale-price"), pair => {
+			const regular = pair.querySelector("del")!;
+			assert.equal(regular.getAttribute("aria-label"), `Preço normal ${regular.textContent}`);
+			return [regular, pair.querySelector(".pricing-plans__amount")!]
+				.map(node => node.textContent!.replace(/\s/g, " "));
+		});
+		assert.deepEqual(pairs, initialPeriod === "monthly"
+			? [["R$ 49,00", "R$ 29,00"], ["R$ 89,00", "R$ 49,00"]]
+			: [["R$ 490,00", "R$ 290,00"], ["R$ 890,00", "R$ 490,00"]]);
+	}
 });
 
 test("published yearly pricing is present in server HTML before account availability loads", () => {

@@ -2136,9 +2136,9 @@
     "semantic_hash": ""
   },
   "apps/web/components/pricing.tsx": {
-    "mtime": 1796821824.517883,
-    "seen": 1796821941.792379,
-    "ast_hash": "8c051bdfa5b3f13fea71968f67892841",
+    "mtime": 1796824101.9525745,
+    "seen": 1796824230.362854,
+    "ast_hash": "8f0ae6222967da255ee918b4c905f27c",
     "semantic_hash": ""
   },
   "apps/web/components/primary-checkout-cta.tsx": {
@@ -2736,9 +2736,9 @@
     "semantic_hash": ""
   },
   "apps/web/lib/pricing-tiers.ts": {
-    "mtime": 1796821201.5933151,
-    "seen": 1796821941.792393,
-    "ast_hash": "a2f0ea79b31c6cdec174bf634e532d1e",
+    "mtime": 1796824110.7454534,
+    "seen": 1796824230.3628569,
+    "ast_hash": "b2fe7a9fe6c87dbdafeceaee54dab958",
     "semantic_hash": ""
   },
   "apps/web/lib/pseo-new-guides.tsx": {
@@ -3576,10 +3576,10 @@
     "semantic_hash": "297535b2a1e217a5aec894d4937eeb74"
   },
   "docs/social-pricing-model.md": {
-    "mtime": 1796821655.8561857,
-    "seen": 1796821941.889617,
+    "mtime": 1796824177.8646033,
+    "seen": 1796824230.462375,
     "ast_hash": "24a8c5405395a7a64e8aec2f8b7dfe11",
-    "semantic_hash": "e102ec7ad613ec849271409ede86f6ae"
+    "semantic_hash": "01bd596cb8a76bc94c9ba85ef8a7eb83"
   },
   "docs/staging-acceptance-checklist.md": {
     "mtime": 1789490459.0094938,
@@ -8904,9 +8904,9 @@
     "semantic_hash": ""
   },
   "apps/web/lib/pricing-client.test.ts": {
-    "mtime": 1796821762.7987618,
-    "seen": 1796821941.7923908,
-    "ast_hash": "3a3fb92b21414a871d9768042109f8d2",
+    "mtime": 1796824101.989683,
+    "seen": 1796824230.362856,
+    "ast_hash": "1cc2a25327848168c1551d057c13328e",
     "semantic_hash": ""
   },
   "apps/web/lib/pricing-offer.ts": {
