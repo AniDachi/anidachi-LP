@@ -47001,7 +47001,7 @@
       "file_type": "code",
       "norm_label": "main()",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L186"
+      "source_location": "L177"
     },
     {
       "id": "scripts_smoke_staging_web_normalizebaseurl",
@@ -317335,7 +317335,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L196",
+      "source_location": "L187",
       "weight": 1.0
     },
     {
@@ -317346,7 +317346,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L197",
+      "source_location": "L188",
       "weight": 1.0
     },
     {
@@ -317357,7 +317357,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L198",
+      "source_location": "L189",
       "weight": 1.0
     },
     {
@@ -317368,7 +317368,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L199",
+      "source_location": "L190",
       "weight": 1.0
     },
     {
@@ -317379,7 +317379,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L204",
+      "source_location": "L195",
       "weight": 1.0
     },
     {
@@ -317390,7 +317390,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L212",
+      "source_location": "L203",
       "weight": 1.0
     },
     {
@@ -507818,7 +507818,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L186",
+      "source_location": "L177",
       "weight": 1.0
     },
     {
@@ -774902,7 +774902,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L233",
+      "source_location": "L224",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -774913,7 +774913,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L234",
+      "source_location": "L225",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -774924,7 +774924,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L290",
+      "source_location": "L281",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -803773,7 +803773,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L235",
+      "source_location": "L226",
       "weight": 1.0,
       "_origin": "ast"
     },

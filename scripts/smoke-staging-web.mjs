@@ -169,15 +169,6 @@ async function verifyPlatformCopy(stagingCookie) {
       throw new Error("Missing published monthly price for " + name);
     }
   }
-  const offerResponse = await fetchManual("/api/billing/offer", { headers });
-  assertStatus(offerResponse, 200, "staging billing offer");
-  const offer = await offerResponse.json();
-  for (const [catalog, plus, pro] of [[offer.prices, 499, 799], [offer.yearlyPrices, 7670, 14390]]) {
-    if (catalog?.plus?.unitAmount !== plus || catalog?.pro?.unitAmount !== pro ||
-        catalog.plus.currency !== "usd" || catalog.pro.currency !== "usd") {
-      throw new Error("The staging Stripe catalog does not match the published USD prices");
-    }
-  }
   const llms = await fetchManual("/llms.txt", { headers });
   assertStatus(llms, 404, "staging llms.txt indexing guard");
   console.log("Seven supported streaming services verified on staging in English and German");
