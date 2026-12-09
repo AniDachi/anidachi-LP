@@ -6,7 +6,7 @@ AST uses no LLM. Codex semantic token usage is unavailable.
 # Graph Report - release-room-codes-pt-br  (2026-12-09)
 
 ## Corpus Check
-- Large corpus: 2480 files · ~2,272,321 words. Semantic extraction will be expensive (many Claude tokens). Consider running on a subfolder.
+- Large corpus: 2480 files · ~2,272,258 words. Semantic extraction will be expensive (many Claude tokens). Consider running on a subfolder.
 
 ## Summary
 - 20693 nodes · 48232 edges · 1469 communities (795 shown, 674 thin omitted)
