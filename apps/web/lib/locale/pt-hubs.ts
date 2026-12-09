@@ -17,6 +17,12 @@ export type PtBlock = {
 	toc: string;
 	paras?: readonly string[];
 	bullets?: readonly { title: string; body: string }[];
+	/** Numbered steps (SeoGuideSteps). */
+	steps?: readonly { name: string; text: string }[];
+	/** A boxed note after the steps. */
+	note?: string;
+	/** H3 subsections. */
+	subs?: readonly { id: string; heading: string; paras: readonly string[] }[];
 	grid?: readonly { title: string; body: string }[];
 	compare?: {
 		columns: readonly { id: string; label: string; highlight?: boolean }[];
@@ -45,6 +51,20 @@ export type PtHub = {
 	checked: string;
 	/** Anchor text other hubs use to link here: this page's primary search. */
 	anchor: string;
+	/** Pages that aren't platform hubs (guides, directory). */
+	breadcrumbParent?: { name: string; url: string };
+	breadcrumbName?: string;
+	/** Defaults to true: the shared price and phone sections. */
+	price?: boolean;
+	phone?: boolean;
+	worksOn?: readonly string[];
+	worksOnLabel?: string;
+	/** "Mais guias" heading, intro and links; defaults to the other platform hubs. */
+	more?: { heading: string; intro: string; links: readonly { href: string; label: string }[] };
+	/** Defaults to "ao {name} nem ao Teleparty". */
+	notAffiliated?: string;
+	published?: string;
+	itemList?: readonly { name: string; url: string }[];
 };
 
 const install = {
@@ -65,7 +85,7 @@ const teleparty = (service: string, guide: string, anchor = `Teleparty no ${serv
 	`O Teleparty, que começou como Netflix Party, faz sessões de ${service} na versão grátis, com reprodução sincronizada e chat de texto. As chamadas de voz e vídeo exigem o Teleparty Premium: US$ 6,59 por mês ou US$ 47,88 por ano, segundo a FAQ de suporte em 30 de novembro de 2026. Escolha o Teleparty se o grupo precisa de celular ou de uma sessão muito grande. Escolha o AniDachi se quer as chamadas incluídas. Configuração e soluções: [${anchor}](${guide}).`;
 const discord = (service: string, guide: string) => [
 	`Compartilhar o ${service} em uma chamada do Discord costuma mostrar uma tela preta para os amigos, com o som ainda tocando. A causa é o DRM que protege o vídeo. Deixe o Discord aberto para a voz e deixe cada pessoa reproduzir o título na própria conta, em sincronia.`,
-	`O passo a passo está em [como transmitir ${service} no Discord (em inglês)](${guide}), e a configuração para todos os serviços em [Discord watch party (em inglês)](/discord-watch-party).`,
+	`O passo a passo está em [como transmitir ${service} no Discord](${guide}), e o que fazer com a tela preta em qualquer serviço em [Discord tela preta](/pt-br/discord-watch-party).`,
 ];
 const discordBlock = (service: string, guide: string): PtBlock => ({
 	id: "discord",
@@ -209,7 +229,7 @@ export const ptHubs: Record<PtHubKey, PtHub> = {
 				paras: [teleparty("Netflix", "/guides/is-teleparty-free", "o Teleparty é grátis e seguro? (em inglês)")],
 			},
 		],
-		after: [discordBlock("Netflix", "/guides/how-to-screen-share-netflix-on-discord")],
+		after: [discordBlock("Netflix", "/pt-br/como-transmitir-netflix-no-discord")],
 		ctaBand: {
 			heading: "Assistam juntos ao próximo filme da Netflix",
 			body: "Abra a sala no filme ou episódio escolhido e envie o convite para os amigos.",
@@ -320,7 +340,7 @@ export const ptHubs: Record<PtHubKey, PtHub> = {
 				],
 			},
 		],
-		after: [discordBlock("Prime Video", "/guides/how-to-stream-prime-video-on-discord")],
+		after: [discordBlock("Prime Video", "/pt-br/discord-watch-party#prime-video")],
 		ctaBand: {
 			heading: "Assistam juntos ao próximo título do Prime Video",
 			body: "Abra a sala no filme ou episódio escolhido e envie o convite para os amigos.",
@@ -441,7 +461,7 @@ export const ptHubs: Record<PtHubKey, PtHub> = {
 				heading: "YouTube no Discord",
 				toc: "YouTube no Discord",
 				paras: [
-					"Se o grupo já está no Discord, dá para usar a chamada para a voz e o AniDachi para o vídeo. Cada pessoa abre o vídeo na própria aba, e a sala mantém todos no mesmo ponto. A comparação entre Watch Together, Go Live e uma extensão está em [Discord watch party (em inglês)](/discord-watch-party).",
+					"Se o grupo já está no Discord, dá para usar a chamada para a voz e o AniDachi para o vídeo. Cada pessoa abre o vídeo na própria aba, e a sala mantém todos no mesmo ponto. A comparação entre Watch Together, Go Live e uma extensão está em [watch party no Discord](/pt-br/discord-watch-party).",
 				],
 			},
 		],
@@ -551,7 +571,7 @@ export const ptHubs: Record<PtHubKey, PtHub> = {
 				],
 			},
 		],
-		after: [discordBlock("Crunchyroll", "/guides/can-you-screen-share-crunchyroll-on-discord")],
+		after: [discordBlock("Crunchyroll", "/pt-br/discord-watch-party#crunchyroll")],
 		ctaBand: {
 			heading: "Assistam juntos ao próximo episódio",
 			body: "Abra a sala no episódio escolhido e envie o convite para os amigos.",
@@ -660,7 +680,7 @@ export const ptHubs: Record<PtHubKey, PtHub> = {
 				],
 			},
 		],
-		after: [discordBlock("Disney+", "/guides/how-to-stream-disney-plus-on-discord")],
+		after: [discordBlock("Disney Plus", "/pt-br/discord-watch-party#disney-plus")],
 		ctaBand: {
 			heading: "Assistam juntos ao próximo filme do Disney+",
 			body: "Abra a sala no filme ou episódio escolhido e envie o convite para os amigos.",
@@ -754,7 +774,7 @@ export const ptHubs: Record<PtHubKey, PtHub> = {
 				],
 			},
 		],
-		after: [discordBlock("HBO Max", "/guides/how-to-stream-hbo-max-on-discord")],
+		after: [discordBlock("HBO Max", "/pt-br/discord-watch-party#hbo-max")],
 		ctaBand: {
 			heading: "Assistam juntos ao próximo episódio do HBO Max",
 			body: "Abra a sala no filme ou episódio escolhido e envie o convite para os amigos.",

@@ -4,10 +4,15 @@ import { HubCtaBand } from "@/components/hub-cta-band";
 import { HubFeatureGrid, HubLandingLayout } from "@/components/hub-landing-layout";
 import { HowToJsonLd } from "@/components/json-ld";
 import { ResponsiveCompareTable } from "@/components/responsive-compare-table";
-import { SeoGuideBulletList, SeoGuideRelated } from "@/components/seo-guide-blocks";
+import {
+	SeoGuideBulletList,
+	SeoGuideNote,
+	SeoGuideRelated,
+	SeoGuideSteps,
+} from "@/components/seo-guide-blocks";
 import type { TocHeading } from "@/components/table-of-contents";
 import { ptFAQ } from "@/lib/locale/pt";
-import { ptHubOrder, ptHubs, type PtBlock, type PtHubKey } from "@/lib/locale/pt-hubs";
+import { ptHubOrder, ptHubs, type PtBlock, type PtHub, type PtHubKey } from "@/lib/locale/pt-hubs";
 import { brazilPaths } from "@/lib/locale/site";
 import { SUPPORTED_PLATFORMS } from "@/lib/product-facts";
 import { getSeoSiteOrigin } from "@/lib/site-url";
@@ -55,7 +60,17 @@ function Block({ block }: { block: PtBlock }) {
 					<Rich text={p} />
 				</p>
 			))}
-			{block.bullets ? <SeoGuideBulletList items={[...block.bullets]} /> : null}
+			{block.steps ? <SeoGuideSteps steps={[...block.steps]} /> : null}
+			{block.note ? (
+				<SeoGuideNote>
+					<Rich text={block.note} />
+				</SeoGuideNote>
+			) : null}
+			{block.bullets ? (
+				<SeoGuideBulletList
+					items={block.bullets.map((b) => ({ title: b.title, body: <Rich text={b.body} /> }))}
+				/>
+			) : null}
 			{block.compare ? (
 				<ResponsiveCompareTable
 					locale="pt-BR"
@@ -67,6 +82,18 @@ function Block({ block }: { block: PtBlock }) {
 				/>
 			) : null}
 			{block.grid ? <HubFeatureGrid columns={3} items={[...block.grid]} /> : null}
+			{block.subs?.map((sub) => (
+				<div key={sub.id}>
+					<h3 id={sub.id} className="scroll-mt-24">
+						{sub.heading}
+					</h3>
+					{sub.paras.map((p) => (
+						<p key={p.slice(0, 40)} className={pClass}>
+							<Rich text={p} />
+						</p>
+					))}
+				</div>
+			))}
 		</>
 	);
 }
@@ -88,94 +115,103 @@ const phoneBlock: PtBlock = {
 	],
 };
 
+const otherHubLinks = (except?: PtHubKey) =>
+	ptHubOrder
+		.filter((key) => key !== except)
+		.map((key) => ({ href: brazilPaths[ptHubs[key].en], label: ptHubs[key].anchor }));
+
 /**
- * Brazilian platform hub on the same layout and blocks as the English hubs (ANI-43): hero,
- * short answer, demo, reviews, steps, the platform's own feature, comparison, Teleparty,
- * account, CTA band, price, phone, Discord, more guides, sources and FAQ. Copy lives in
- * lib/locale/pt-hubs.ts.
+ * A Brazilian page on the English hub layout and blocks (ANI-43): hero, short answer, demo,
+ * reviews, steps, content blocks, CTA band, price, phone, more blocks, more guides, sources and
+ * FAQ. Copy lives in lib/locale/pt-hubs.ts (platform hubs) and lib/locale/pt-pages.ts.
  */
-export function BrazilPlatform({ platform }: { platform: PtHubKey }) {
-	const hub = ptHubs[platform];
-	const path = brazilPaths[hub.en];
-	const blocks = [...hub.before, priceBlock, phoneBlock, ...hub.after];
+export function BrazilLanding({ page, platform }: { page: PtHub; platform?: PtHubKey }) {
+	const path = brazilPaths[page.en];
+	const price = page.price ?? true;
+	const phone = page.phone ?? true;
+	const blocks = [...page.before, ...(price ? [priceBlock] : []), ...(phone ? [phoneBlock] : []), ...page.after];
 	const headings: TocHeading[] = [
-		{ id: "how-to-watch", label: hub.howto.toc, level: 2 },
+		{ id: "how-to-watch", label: page.howto.toc, level: 2 },
 		...blocks.map((b) => ({ id: b.id, label: b.toc, level: 2 as const })),
 		{ id: "faq", label: "Perguntas frequentes", level: 2 },
 	];
-	const faq = [...hub.faq, ptFAQ[2], ptFAQ[5], ptFAQ[6]];
-	const others = ptHubOrder.filter((key) => key !== platform);
-	const worksOn = [
-		hub.name,
-		...SUPPORTED_PLATFORMS.filter((p) => p.name !== hub.name).map((p) =>
+	const faq = [...page.faq, ptFAQ[2], ptFAQ[5], ptFAQ[6]];
+	const more = page.more ?? {
+		heading: "Watch party em outras plataformas",
+		intro:
+			"O AniDachi funciona com Netflix, Prime Video, Disney+, HBO Max, YouTube e Crunchyroll, além dos títulos do Hulu no Disney+. Para começar pelo básico, veja como [assistir filmes juntos a distância](/pt-br).",
+		links: otherHubLinks(platform),
+	};
+	const worksOn = page.worksOn ?? [
+		page.name,
+		...SUPPORTED_PLATFORMS.filter((p) => p.name !== page.name).map((p) =>
 			(p.displayName ?? p.name).replace("Hulu via Disney+", "Hulu no Disney+"),
 		),
 	];
+	const itemList =
+		page.itemList ??
+		ptHubOrder
+			.filter((key) => key !== platform)
+			.slice(0, 3)
+			.map((key) => ({ name: ptHubs[key].anchor, url: brazilPaths[ptHubs[key].en] }));
 	return (
 		<HubLandingLayout
 			locale="pt-BR"
 			breadcrumbs={[
 				{ name: "Início", url: "/pt-br" },
-				{ name: hub.h1, url: path },
+				...(page.breadcrumbParent ? [page.breadcrumbParent] : []),
+				{ name: page.breadcrumbName ?? page.h1, url: path },
 			]}
-			title={hub.title}
-			description={hub.description}
+			title={page.title}
+			description={page.description}
 			url={path}
-			datePublished={DATE}
+			datePublished={page.published ?? DATE}
 			dateModified={DATE}
 			faq={faq}
 			headings={headings}
 			articleImage={`${getSeoSiteOrigin()}/opengraph-image.png`}
-			itemList={others.slice(0, 3).map((key, i) => ({
-				name: ptHubs[key].anchor,
-				url: brazilPaths[ptHubs[key].en],
-				position: i + 1,
-			}))}
-			h1={hub.h1}
-			heroLead={hub.heroLead}
-			heroCtaLabel={hub.cta}
-			heroWorksOn={worksOn}
-			heroWorksOnLabel="Funciona hoje em"
+			itemList={itemList.map((item, i) => ({ ...item, position: i + 1 }))}
+			h1={page.h1}
+			heroLead={page.heroLead}
+			heroCtaLabel={page.cta}
+			heroWorksOn={[...worksOn]}
+			heroWorksOnLabel={page.worksOnLabel ?? "Funciona hoje em"}
 			answer={
 				<>
-					<strong>{hub.answer.strong}</strong> {hub.answer.rest}
+					<strong>{page.answer.strong}</strong> {page.answer.rest}
 				</>
 			}
-			steps={{ id: "how-to-watch", heading: hub.howto.heading, items: [...hub.howto.steps] }}
+			steps={{ id: "how-to-watch", heading: page.howto.heading, items: [...page.howto.steps] }}
 		>
-			<HowToJsonLd name={hub.howto.heading} description={hub.description} steps={[...hub.howto.steps]} />
-			{hub.before.map((block) => (
+			<HowToJsonLd name={page.howto.heading} description={page.description} steps={[...page.howto.steps]} />
+			{page.before.map((block) => (
 				<Block key={block.id} block={block} />
 			))}
 
 			<HubCtaBand
 				pagePath={path}
-				heading={hub.ctaBand.heading}
-				body={hub.ctaBand.body}
-				ctaLabel={hub.cta}
+				heading={page.ctaBand.heading}
+				body={page.ctaBand.body}
+				ctaLabel={page.cta}
 				href="/pt-br/extensao"
 			/>
 
-			<Block block={priceBlock} />
-			<Block block={phoneBlock} />
-			{hub.after.map((block) => (
+			{price ? <Block block={priceBlock} /> : null}
+			{phone ? <Block block={phoneBlock} /> : null}
+			{page.after.map((block) => (
 				<Block key={block.id} block={block} />
 			))}
 
 			<h2 id="more" className="scroll-mt-24">
-				Watch party em outras plataformas
+				{more.heading}
 			</h2>
 			<p className={pClass}>
-				O AniDachi funciona com Netflix, Prime Video, Disney+, HBO Max, YouTube e Crunchyroll, além dos
-				títulos do Hulu no Disney+. Para começar pelo básico, veja como{" "}
-				<Link href="/pt-br">assistir filmes juntos a distância</Link>.
+				<Rich text={more.intro} />
 			</p>
-			<SeoGuideRelated
-				links={others.map((key) => ({ href: brazilPaths[ptHubs[key].en], label: ptHubs[key].anchor }))}
-			/>
+			<SeoGuideRelated links={[...more.links]} />
 			<p className="mt-6 text-sm leading-relaxed text-ani-muted">
-				Fontes, conferidas em {hub.checked}:{" "}
-				{hub.sources.map((source, index) => (
+				Fontes, conferidas em {page.checked}:{" "}
+				{page.sources.map((source, index) => (
 					<span key={source.href}>
 						{index > 0 ? ", " : null}
 						<a href={source.href} target="_blank" rel="noopener noreferrer">
@@ -183,8 +219,13 @@ export function BrazilPlatform({ platform }: { platform: PtHubKey }) {
 						</a>
 					</span>
 				))}
-				. O AniDachi não é afiliado ao {hub.name} nem ao Teleparty.
+				. O AniDachi não é afiliado {page.notAffiliated ?? `ao ${page.name} nem ao Teleparty`}.
 			</p>
 		</HubLandingLayout>
 	);
+}
+
+/** A Brazilian platform hub. */
+export function BrazilPlatform({ platform }: { platform: PtHubKey }) {
+	return <BrazilLanding page={ptHubs[platform]} platform={platform} />;
 }

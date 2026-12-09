@@ -148,7 +148,7 @@ const COPY = {
 		plansHref: "/pricing",
 	},
   "pt-BR": {
-    title:"Apps para assistir filme junto online, comparados", compareWith:"Comparar o AniDachi com",comparing:(name:string)=>"Comparando o AniDachi com "+name+".",
+    title:"AniDachi e outros apps de watch party, comparados", compareWith:"Comparar o AniDachi com",comparing:(name:string)=>"Comparando o AniDachi com "+name+".",
     caption:"Recursos do AniDachi, Teleparty, Watch2Gether e Discord.",feature:"Recurso",sources:"Fontes e detalhes",
     note1:"Teleparty e Discord foram consultados em 30 de novembro de 2026 e Watch2Gether em 23 de novembro de 2026. Quando a documentação não menciona um recurso, indicamos que ele não foi informado. No Discord, consideramos o compartilhamento de tela.",
     note2:"O AniDachi salva seu progresso nos planos Plus e Pro. No Free, você ainda pode retomar vídeos já salvos. Cada pessoa precisa de acesso ao vídeo para assistir em sincronia.",
