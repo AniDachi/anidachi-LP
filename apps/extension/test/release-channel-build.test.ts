@@ -2,6 +2,7 @@ import { HBO_MAX_BROWSER_HOSTS } from "@anidachi/protocol";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import {
+  cpSync,
   mkdtempSync,
   mkdirSync,
   readFileSync,
@@ -119,6 +120,23 @@ function manifestAt(relativePath: string): Manifest {
   return JSON.parse(readFileSync(`${repoRoot}/${relativePath}`, "utf8")) as Manifest;
 }
 
+function expectStoreLocales(directory: string, manifest: Manifest) {
+  expect(manifest.default_locale).toBe("en");
+  expect(manifest.description).toBe("__MSG_extensionDescription__");
+  const locales = join(repoRoot, directory, "_locales");
+  expect(readdirSync(locales).sort()).toEqual(["en", "pt_BR"]);
+  for (const [locale, [name, description]] of Object.entries({
+    en: ["AniDachi: Watch Party & Watch Together for Movies, Shows & Anime",
+      "Ambient watch-party overlay for watching online video together."],
+    pt_BR: ["AniDachi: Assista a filmes, séries e animes com amigos",
+      "Assista com amigos em sincronia. Convide por link ou código, converse no chat e faça chamadas de voz ou vídeo."],
+  })) {
+    const messages = JSON.parse(readFileSync(join(locales, locale, "messages.json"), "utf8"));
+    expect(messages.extensionName.message).toBe(name);
+    expect(messages.extensionDescription.message).toBe(description);
+  }
+}
+
 function deriveId(key: string): string {
   const digest = createHash("sha256")
     .update(Buffer.from(key, "base64"))
@@ -184,9 +202,13 @@ function expectCanonicalRuntime(
   expect(text).not.toContain("Static children should always be an array");
 }
 
-function validateFixture(manifest: Manifest, javascript?: string) {
+function validateFixture(manifest: Manifest, javascript?: string, portuguese?: object) {
   const fixture = mkdtempSync(join(tmpdir(), "anidachi-extension-validator-"));
   writeFileSync(join(fixture, "manifest.json"), JSON.stringify(manifest));
+  cpSync(join(repoRoot, "anidachi-extension-public/_locales"), join(fixture, "_locales"), { recursive: true });
+  if (portuguese) {
+    writeFileSync(join(fixture, "_locales/pt_BR/messages.json"), JSON.stringify(portuguese));
+  }
   if (javascript) {
     const contentScriptsDir = join(fixture, "content-scripts");
     mkdirSync(contentScriptsDir, { recursive: true });
@@ -246,8 +268,9 @@ describe.sequential("extension release channel builds", () => {
     expectSuccessfulBuild(result);
 
     const manifest = manifestAt("anidachi-extension-public/manifest.json");
-    expect(manifest.name).toBe("AniDachi: Watch Party & Watch Together for Movies, Shows & Anime");
-    expect(manifest.description).toBe("Ambient watch-party overlay for watching online video together.");
+    expect(manifest.name).toBe("__MSG_extensionName__");
+    expect(manifest.action).toMatchObject({ default_title: "__MSG_extensionName__" });
+    expectStoreLocales("anidachi-extension-public", manifest);
     expect(manifest.short_name).toBe("AniDachi");
     expect(manifest.version).toBe("0.1.2");
     expect(manifest.version_name).toBeUndefined();
@@ -276,6 +299,7 @@ describe.sequential("extension release channel builds", () => {
 
     const manifest = manifestAt("anidachi-extension-staging/manifest.json");
     expect(manifest.name).toBe("AniDachi Staging");
+    expectStoreLocales("anidachi-extension-staging", manifest);
     expect(manifest.version_name).toBeUndefined();
     expect(manifest.key).toBeTypeOf("string");
     expect(deriveId(manifest.key ?? "")).toBe(stagingId);
@@ -350,6 +374,13 @@ describe.sequential("extension release channel builds", () => {
       {},
     );
     expect(ignoreCheck.status, ignoreCheck.stderr).toBe(0);
+  });
+
+  it("rejects a missing Portuguese summary even though Chrome can fall back to English", () => {
+    const manifest = manifestAt("anidachi-extension-public/manifest.json");
+    const result = validateFixture(manifest, undefined, { extensionName: { message: "AniDachi" } });
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toContain("Invalid Chrome Web Store description for pt_BR");
   });
 
   it("rejects a production artifact without its approved public key", () => {

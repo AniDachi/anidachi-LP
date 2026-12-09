@@ -1815,6 +1815,20 @@
         "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
         "source_location": "L8",
         "_origin": "semantic"
+      },
+      {
+        "id": "apps_web_docs_chrome_web_store_listing_watch_together_flow",
+        "label": "Create a room, invite friends and start synchronized playback",
+        "nodes": [
+          "apps_web_docs_chrome_web_store_listing_create_room",
+          "apps_web_docs_chrome_web_store_listing_invitation",
+          "apps_web_docs_chrome_web_store_listing_playback_sync"
+        ],
+        "relation": "participate_in",
+        "confidence": "EXTRACTED",
+        "confidence_score": 1.0,
+        "source_file": "apps/web/docs/chrome-web-store-listing.md",
+        "_origin": "semantic"
       }
     ]
   },
@@ -6653,7 +6667,7 @@
       "file_type": "code",
       "norm_label": "manifest",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L53"
+      "source_location": "L100"
     },
     {
       "id": "apps_web_app_account_invites_invites_client_acceptinviteresponse",
@@ -36867,7 +36881,7 @@
       "file_type": "code",
       "norm_label": "artifacttext()",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L113"
+      "source_location": "L177"
     },
     {
       "id": "apps_extension_test_release_channel_build_test_contentmatches",
@@ -36879,7 +36893,7 @@
       "file_type": "code",
       "norm_label": "contentmatches()",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L105"
+      "source_location": "L169"
     },
     {
       "id": "apps_extension_test_release_channel_build_test_deriveid",
@@ -36891,7 +36905,7 @@
       "file_type": "code",
       "norm_label": "deriveid()",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L76"
+      "source_location": "L140"
     },
     {
       "id": "apps_extension_test_release_channel_build_test_expectcanonicalruntime",
@@ -36903,7 +36917,7 @@
       "file_type": "code",
       "norm_label": "expectcanonicalruntime()",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L127"
+      "source_location": "L191"
     },
     {
       "id": "apps_extension_test_release_channel_build_test_expectexact",
@@ -36915,7 +36929,7 @@
       "file_type": "code",
       "norm_label": "expectexact()",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L101"
+      "source_location": "L165"
     },
     {
       "id": "apps_extension_test_release_channel_build_test_expectnarrow",
@@ -36927,7 +36941,7 @@
       "file_type": "code",
       "norm_label": "expectnarrow()",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L91"
+      "source_location": "L155"
     },
     {
       "id": "apps_extension_test_release_channel_build_test_expectsuccessfulbuild",
@@ -36939,7 +36953,7 @@
       "file_type": "code",
       "norm_label": "expectsuccessfulbuild()",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L87"
+      "source_location": "L151"
     },
     {
       "id": "apps_extension_test_release_channel_build_test_manifestat",
@@ -36951,7 +36965,7 @@
       "file_type": "code",
       "norm_label": "manifestat()",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L72"
+      "source_location": "L119"
     },
     {
       "id": "apps_extension_test_release_channel_build_test_run",
@@ -36963,7 +36977,7 @@
       "file_type": "code",
       "norm_label": "run()",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L63"
+      "source_location": "L110"
     },
     {
       "id": "apps_extension_test_release_channel_build_test_validatefixture",
@@ -36975,7 +36989,7 @@
       "file_type": "code",
       "norm_label": "validatefixture()",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L141"
+      "source_location": "L205"
     },
     {
       "id": "apps_web_app_account_invites_invites_client_avatar",
@@ -42676,7 +42690,7 @@
       "file_type": "code",
       "norm_label": "assertexactallowlist()",
       "source_file": "scripts/validate-extension-artifact.mjs",
-      "source_location": "L168"
+      "source_location": "L284"
     },
     {
       "id": "scripts_validate_extension_artifact_assertproductionreactruntime",
@@ -42688,7 +42702,7 @@
       "file_type": "code",
       "norm_label": "assertproductionreactruntime()",
       "source_file": "scripts/validate-extension-artifact.mjs",
-      "source_location": "L33"
+      "source_location": "L47"
     },
     {
       "id": "scripts_validate_extension_artifact_derivechromiumextensionid",
@@ -42700,7 +42714,7 @@
       "file_type": "code",
       "norm_label": "derivechromiumextensionid()",
       "source_file": "scripts/validate-extension-artifact.mjs",
-      "source_location": "L73"
+      "source_location": "L137"
     },
     {
       "id": "scripts_validate_extension_artifact_parseargs",
@@ -44715,7 +44729,7 @@
       "file_type": "code",
       "norm_label": "gethttphostpermission()",
       "source_file": "apps/extension/wxt.config.ts",
-      "source_location": "L27"
+      "source_location": "L36"
     },
     {
       "id": "apps_extension_wxt_config_unique",
@@ -44727,7 +44741,7 @@
       "file_type": "code",
       "norm_label": "unique()",
       "source_file": "apps/extension/wxt.config.ts",
-      "source_location": "L46"
+      "source_location": "L55"
     },
     {
       "id": "apps_web_app_account_invites_invites_client_acknowledgeinboxpageseen",
@@ -102987,7 +103001,7 @@
       "file_type": "code",
       "norm_label": "broadpatterns",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L20"
+      "source_location": "L23"
     },
     {
       "id": "apps_extension_test_release_channel_build_test_hostileenvironment",
@@ -102998,7 +103012,7 @@
       "file_type": "code",
       "norm_label": "hostileenvironment",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L43"
+      "source_location": "L90"
     },
     {
       "id": "apps_extension_test_release_channel_build_test_localhostpermissions",
@@ -103009,7 +103023,7 @@
       "file_type": "code",
       "norm_label": "localhostpermissions",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L21"
+      "source_location": "L24"
     },
     {
       "id": "apps_extension_test_release_channel_build_test_productionhostpermissions",
@@ -103020,7 +103034,7 @@
       "file_type": "code",
       "norm_label": "productionhostpermissions",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L38"
+      "source_location": "L85"
     },
     {
       "id": "apps_extension_test_release_channel_build_test_reporoot",
@@ -103031,7 +103045,7 @@
       "file_type": "code",
       "norm_label": "reporoot",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L16"
+      "source_location": "L19"
     },
     {
       "id": "apps_extension_test_release_channel_build_test_videohosts",
@@ -103042,7 +103056,7 @@
       "file_type": "code",
       "norm_label": "videohosts",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L28"
+      "source_location": "L52"
     },
     {
       "id": "apps_web_app_account_invites_invites_client",
@@ -108884,7 +108898,7 @@
       "file_type": "code",
       "norm_label": "actualextensionid",
       "source_file": "scripts/validate-extension-artifact.mjs",
-      "source_location": "L155"
+      "source_location": "L271"
     },
     {
       "id": "scripts_validate_extension_artifact_args",
@@ -108906,7 +108920,7 @@
       "file_type": "code",
       "norm_label": "background",
       "source_file": "scripts/validate-extension-artifact.mjs",
-      "source_location": "L205"
+      "source_location": "L321"
     },
     {
       "id": "scripts_validate_extension_artifact_broadpatterns",
@@ -108917,7 +108931,7 @@
       "file_type": "code",
       "norm_label": "broadpatterns",
       "source_file": "scripts/validate-extension-artifact.mjs",
-      "source_location": "L85"
+      "source_location": "L149"
     },
     {
       "id": "scripts_validate_extension_artifact_channel",
@@ -108939,7 +108953,7 @@
       "file_type": "code",
       "norm_label": "contentmatches",
       "source_file": "scripts/validate-extension-artifact.mjs",
-      "source_location": "L27"
+      "source_location": "L36"
     },
     {
       "id": "scripts_validate_extension_artifact_expectedbychannel",
@@ -108950,7 +108964,7 @@
       "file_type": "code",
       "norm_label": "expectedbychannel",
       "source_file": "scripts/validate-extension-artifact.mjs",
-      "source_location": "L94"
+      "source_location": "L158"
     },
     {
       "id": "scripts_validate_extension_artifact_manifest",
@@ -108973,17 +108987,6 @@
       "norm_label": "manifestpath",
       "source_file": "scripts/validate-extension-artifact.mjs",
       "source_location": "L24"
-    },
-    {
-      "id": "scripts_validate_extension_artifact_videohosts",
-      "label": "videoHosts",
-      "_origin": "ast",
-      "community": 258,
-      "community_name": "validate-extension-artifact.mjs",
-      "file_type": "code",
-      "norm_label": "videohosts",
-      "source_file": "scripts/validate-extension-artifact.mjs",
-      "source_location": "L62"
     },
     {
       "id": "apps_api_src_telemetry",
@@ -110562,7 +110565,7 @@
       "file_type": "code",
       "norm_label": "apihttphostpermission",
       "source_file": "apps/extension/wxt.config.ts",
-      "source_location": "L77"
+      "source_location": "L84"
     },
     {
       "id": "apps_extension_wxt_config_apiwshostpermission",
@@ -110573,7 +110576,7 @@
       "file_type": "code",
       "norm_label": "apiwshostpermission",
       "source_file": "apps/extension/wxt.config.ts",
-      "source_location": "L78"
+      "source_location": "L85"
     },
     {
       "id": "apps_extension_wxt_config_extensionchannel",
@@ -110584,7 +110587,7 @@
       "file_type": "code",
       "norm_label": "extensionchannel",
       "source_file": "apps/extension/wxt.config.ts",
-      "source_location": "L50"
+      "source_location": "L21"
     },
     {
       "id": "apps_extension_wxt_config_extensionicons",
@@ -110595,7 +110598,7 @@
       "file_type": "code",
       "norm_label": "extensionicons",
       "source_file": "apps/extension/wxt.config.ts",
-      "source_location": "L92"
+      "source_location": "L99"
     },
     {
       "id": "apps_extension_wxt_config_extensionmanifestkey",
@@ -110606,7 +110609,7 @@
       "file_type": "code",
       "norm_label": "extensionmanifestkey",
       "source_file": "apps/extension/wxt.config.ts",
-      "source_location": "L51"
+      "source_location": "L59"
     },
     {
       "id": "apps_extension_wxt_config_local_host_permissions",
@@ -110617,18 +110620,7 @@
       "file_type": "code",
       "norm_label": "local_host_permissions",
       "source_file": "apps/extension/wxt.config.ts",
-      "source_location": "L8"
-    },
-    {
-      "id": "apps_extension_wxt_config_store_video_host_permissions",
-      "label": "STORE_VIDEO_HOST_PERMISSIONS",
-      "_origin": "ast",
-      "community": 273,
-      "community_name": "wxt.config.ts",
-      "file_type": "code",
-      "norm_label": "store_video_host_permissions",
-      "source_file": "apps/extension/wxt.config.ts",
-      "source_location": "L16"
+      "source_location": "L11"
     },
     {
       "id": "apps_extension_wxt_config_webhostpermission",
@@ -110639,7 +110631,7 @@
       "file_type": "code",
       "norm_label": "webhostpermission",
       "source_file": "apps/extension/wxt.config.ts",
-      "source_location": "L76"
+      "source_location": "L83"
     },
     {
       "id": "apps_web_components_account_account_notifications",
@@ -147956,7 +147948,7 @@
     },
     {
       "id": "apps_web_docs_chrome_web_store_listing_minimal_push_payload",
-      "label": "Minimal Push Payload Privacy Model",
+      "label": "Push wakes authenticated inbox refresh without sender, room or message content",
       "_origin": "semantic",
       "author": null,
       "captured_at": null,
@@ -147964,10 +147956,10 @@
       "community_name": "Chrome Web Store Listing — AniDachi Extension",
       "contributor": null,
       "file_type": "rationale",
-      "norm_label": "minimal push payload privacy model",
       "source_file": "apps/web/docs/chrome-web-store-listing.md",
-      "source_location": null,
-      "source_url": null
+      "source_location": "L79",
+      "source_url": null,
+      "rationale": "The extension refreshes the authenticated inbox instead of carrying private content in push notifications."
     },
     {
       "id": "docs_superpowers_plans_2026_08_22_safe_staging_main_foundation_promotion_frozen_staging_candidate",
@@ -148403,17 +148395,16 @@
     },
     {
       "id": "apps_web_docs_chrome_web_store_listing_notification_permission_disclosure",
-      "label": "Notification Permission Disclosure",
+      "label": "Browser notifications can be disabled",
       "_origin": "semantic",
       "author": null,
       "captured_at": null,
       "community": 277,
       "community_name": "Staging Release Repair Implementation Plan",
       "contributor": null,
-      "file_type": "rationale",
-      "norm_label": "notification permission disclosure",
+      "file_type": "concept",
       "source_file": "apps/web/docs/chrome-web-store-listing.md",
-      "source_location": null,
+      "source_location": "L79",
       "source_url": null
     },
     {
@@ -244371,6 +244362,718 @@
       "external": true,
       "source_file": "",
       "_origin": "ast"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_semantic",
+      "label": "chrome-web-store-listing.md",
+      "file_type": "document",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_chrome_web_store_listing_anidachi_extension_semantic",
+      "label": "AniDachi on the Chrome Web Store",
+      "file_type": "concept",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_category_semantic",
+      "label": "Keep the existing store item in Entertainment",
+      "file_type": "concept",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L3",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_language_semantic",
+      "label": "Browser language controls the listing and toolbar",
+      "file_type": "concept",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L5",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_extension_name_semantic",
+      "label": "Localized extension title from the package",
+      "file_type": "concept",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L5",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_short_description_132_chars_max_semantic",
+      "label": "Localized summary from the package",
+      "file_type": "concept",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L5",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_english",
+      "label": "English listing with approved title and summary preserved",
+      "file_type": "concept",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L9",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_portugues_brasil",
+      "label": "Português (Brasil) listing",
+      "file_type": "concept",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L41",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_english_messages",
+      "label": "apps/extension/public/_locales/en/messages.json",
+      "file_type": "document",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L5",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_portugues_brasil_messages",
+      "label": "apps/extension/public/_locales/pt_BR/messages.json",
+      "file_type": "document",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L5",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_store_listing_editor",
+      "label": "Chrome Web Store listing editor documentation",
+      "file_type": "document",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L7",
+      "source_url": "https://developer.chrome.com/docs/webstore/cws-dashboard-listing",
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_detailed_description_semantic",
+      "label": "Paste each detailed description in its own dashboard language",
+      "file_type": "concept",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L7",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_screenshots_guidance_semantic",
+      "label": "Optional localized screenshots with matching UI, sample accounts and expired invites",
+      "file_type": "rationale",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L7",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Avoid disclosing live codes, private invitation URLs or tokens. Preserve existing global artwork unless deliberately replacing it.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_deferred_publication",
+      "label": "Select deferred publication when submitting",
+      "file_type": "concept",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L7",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_create_room",
+      "label": "Create from the extension or supported video controls",
+      "file_type": "concept",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L26",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_invitation",
+      "label": "Invite by link or six-digit room code",
+      "file_type": "concept",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L27",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_room_code",
+      "label": "Enter the code in the extension or on the website",
+      "file_type": "concept",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L27",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_room_code_page",
+      "label": "Production room-code page",
+      "file_type": "document",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L27",
+      "source_url": "https://www.anidachi.app/room-code",
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_playback_sync",
+      "label": "Shared play, pause and seek with chat, reactions and optional calls",
+      "file_type": "concept",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L28",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_watch_history",
+      "label": "Save watch history and resume playback",
+      "file_type": "concept",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L30",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_interface_language",
+      "label": "Independent extension setting for English, Português (Brasil) or Automatic",
+      "file_type": "concept",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L30",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_supported_services",
+      "label": "Netflix, Prime Video, Disney+, HBO Max, YouTube and Crunchyroll",
+      "file_type": "concept",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L32",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_hulu",
+      "label": "Hulu titles available through Disney+",
+      "file_type": "concept",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L32",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_individual_access",
+      "label": "Each viewer needs the extension and regional video access. No screen sharing or bundled streaming subscription",
+      "file_type": "concept",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L34",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_independence",
+      "label": "AniDachi is independent of listed services",
+      "file_type": "concept",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L38",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_hosting",
+      "label": "Free joining. Free hosts get 30 minutes daily for up to four people including the host. Plus and Pro remove the daily hosting limit",
+      "file_type": "concept",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L36",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_submission_checks",
+      "label": "Submission checks",
+      "file_type": "concept",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L73",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_public_zip",
+      "label": "Existing Store ID, newer version, production endpoints and public Web Push key. Exclude staging and test archives",
+      "file_type": "concept",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L75",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_locale_checks",
+      "label": "Verify both languages in Chrome and store preview, English fallback and unchanged permissions",
+      "file_type": "concept",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L76",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_excluded_secrets",
+      "label": "Exclude service credentials, signing secrets, private push keys and TURN secrets",
+      "file_type": "concept",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L80",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_privacy_and_permissions_notes_semantic",
+      "label": "Review privacy disclosures and retain permission explanations",
+      "file_type": "concept",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L77",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_browser_storage",
+      "label": "Extension storage holds sign-in tokens and the browser profile retains language preference",
+      "file_type": "concept",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L77",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_room_servers",
+      "label": "AniDachi receives source and video metadata. Room servers relay chat, reactions and sync events",
+      "file_type": "concept",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L77",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_webrtc",
+      "label": "Optional voice and camera use WebRTC",
+      "file_type": "concept",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L77",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_history_sync",
+      "label": "Watch history can sync to the account",
+      "file_type": "concept",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L77",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_clipboard",
+      "label": "Clipboard copies invitations. AniDachi resolves codes to the standard invitation. Test both paths",
+      "file_type": "concept",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L78",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_offscreen",
+      "label": "Offscreen permission supports Prime Video calls",
+      "file_type": "concept",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L79",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_alarms",
+      "label": "Alarms recover subscriptions and inbox updates",
+      "file_type": "concept",
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L79",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_extension_test_release_channel_build_test_hboorigins",
+      "label": "hboOrigins",
+      "file_type": "code",
+      "source_file": "apps/extension/test/release-channel-build.test.ts",
+      "source_location": "L18",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_test_release_channel_build_test_amazonvideomatches",
+      "label": "amazonVideoMatches",
+      "file_type": "code",
+      "source_file": "apps/extension/test/release-channel-build.test.ts",
+      "source_location": "L31",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_test_release_channel_build_test_videoorigins",
+      "label": "videoOrigins",
+      "file_type": "code",
+      "source_file": "apps/extension/test/release-channel-build.test.ts",
+      "source_location": "L65",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_test_release_channel_build_test_expectstorelocales",
+      "label": "expectStoreLocales()",
+      "file_type": "code",
+      "source_file": "apps/extension/test/release-channel-build.test.ts",
+      "source_location": "L123",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_wxt_config_disneyandhboorigins",
+      "label": "disneyAndHboOrigins",
+      "file_type": "code",
+      "source_file": "apps/extension/wxt.config.ts",
+      "source_location": "L22",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_wxt_config_store_video_origins",
+      "label": "STORE_VIDEO_ORIGINS",
+      "file_type": "code",
+      "source_file": "apps/extension/wxt.config.ts",
+      "source_location": "L23",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_validate_extension_artifact_amazonvideomatches",
+      "label": "amazonVideoMatches",
+      "file_type": "code",
+      "source_file": "scripts/validate-extension-artifact.mjs",
+      "source_location": "L76",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_validate_extension_artifact_hboorigins",
+      "label": "hboOrigins",
+      "file_type": "code",
+      "source_file": "scripts/validate-extension-artifact.mjs",
+      "source_location": "L97",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_validate_extension_artifact_disneyandhboorigins",
+      "label": "disneyAndHboOrigins",
+      "file_type": "code",
+      "source_file": "scripts/validate-extension-artifact.mjs",
+      "source_location": "L99",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_validate_extension_artifact_videocontentmatches",
+      "label": "videoContentMatches",
+      "file_type": "code",
+      "source_file": "scripts/validate-extension-artifact.mjs",
+      "source_location": "L103",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_validate_extension_artifact_videoorigins",
+      "label": "videoOrigins",
+      "file_type": "code",
+      "source_file": "scripts/validate-extension-artifact.mjs",
+      "source_location": "L117",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_validate_extension_artifact_expectedprimematches",
+      "label": "expectedPrimeMatches",
+      "file_type": "code",
+      "source_file": "scripts/validate-extension-artifact.mjs",
+      "source_location": "L201",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_validate_extension_artifact_primemainscripts",
+      "label": "primeMainScripts",
+      "file_type": "code",
+      "source_file": "scripts/validate-extension-artifact.mjs",
+      "source_location": "L202",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_validate_extension_artifact_hbomain",
+      "label": "hboMain",
+      "file_type": "code",
+      "source_file": "scripts/validate-extension-artifact.mjs",
+      "source_location": "L211",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_validate_extension_artifact_overlayscripts",
+      "label": "overlayScripts",
+      "file_type": "code",
+      "source_file": "scripts/validate-extension-artifact.mjs",
+      "source_location": "L217",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_validate_extension_artifact_logo",
+      "label": "logo",
+      "file_type": "code",
+      "source_file": "scripts/validate-extension-artifact.mjs",
+      "source_location": "L226",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_validate_extension_artifact_tile",
+      "label": "tile",
+      "file_type": "code",
+      "source_file": "scripts/validate-extension-artifact.mjs",
+      "source_location": "L227",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_validate_extension_artifact_localesdir",
+      "label": "localesDir",
+      "file_type": "code",
+      "source_file": "scripts/validate-extension-artifact.mjs",
+      "source_location": "L245",
+      "_origin": "ast"
+    },
+    {
+      "id": "packages_protocol_src_index_hbo_max_browser_hosts",
+      "label": "packages_protocol_src_index_hbo_max_browser_hosts",
+      "file_type": "concept",
+      "type": "external",
+      "external": true,
+      "source_file": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_src_source_adapters_youtube_url_youtube_catalog_origins",
+      "label": "apps_extension_src_source_adapters_youtube_url_youtube_catalog_origins",
+      "file_type": "concept",
+      "type": "external",
+      "external": true,
+      "source_file": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_src_source_adapters_primevideo_url",
+      "label": "apps_extension_src_source_adapters_primevideo_url",
+      "file_type": "concept",
+      "type": "external",
+      "external": true,
+      "source_file": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_src_source_adapters_primevideo_url_prime_video_domain_roots",
+      "label": "apps_extension_src_source_adapters_primevideo_url_prime_video_domain_roots",
+      "file_type": "concept",
+      "type": "external",
+      "external": true,
+      "source_file": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_test_manifest_resource_matches_test",
+      "label": "manifest-resource-matches.test.ts",
+      "file_type": "code",
+      "source_file": "apps/extension/test/manifest-resource-matches.test.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_test_manifest_resource_matches_test_hboorigins",
+      "label": "hboOrigins",
+      "file_type": "code",
+      "source_file": "apps/extension/test/manifest-resource-matches.test.ts",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_test_manifest_resource_matches_test_root",
+      "label": "root",
+      "file_type": "code",
+      "source_file": "apps/extension/test/manifest-resource-matches.test.ts",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_test_manifest_resource_matches_test_amazonhosts",
+      "label": "amazonHosts",
+      "file_type": "code",
+      "source_file": "apps/extension/test/manifest-resource-matches.test.ts",
+      "source_location": "L10",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_test_manifest_resource_matches_test_primeroutes",
+      "label": "primeRoutes",
+      "file_type": "code",
+      "source_file": "apps/extension/test/manifest-resource-matches.test.ts",
+      "source_location": "L19",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_test_manifest_resource_matches_test_origins",
+      "label": "origins",
+      "file_type": "code",
+      "source_file": "apps/extension/test/manifest-resource-matches.test.ts",
+      "source_location": "L34",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_test_manifest_resource_matches_test_contentmatches",
+      "label": "contentMatches",
+      "file_type": "code",
+      "source_file": "apps/extension/test/manifest-resource-matches.test.ts",
+      "source_location": "L47",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_test_manifest_resource_matches_test_manifest",
+      "label": "manifest()",
+      "file_type": "code",
+      "source_file": "apps/extension/test/manifest-resource-matches.test.ts",
+      "source_location": "L50",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_test_manifest_resource_matches_test_validate",
+      "label": "validate()",
+      "file_type": "code",
+      "source_file": "apps/extension/test/manifest-resource-matches.test.ts",
+      "source_location": "L88",
+      "_callable": true,
+      "_origin": "ast"
     }
   ],
   "links": [
@@ -281464,7 +282167,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L131",
+      "source_location": "L195",
       "weight": 1.0
     },
     {
@@ -281475,7 +282178,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L150",
+      "source_location": "L218",
       "weight": 1.0
     },
     {
@@ -337517,7 +338220,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/wxt.config.ts",
-      "source_location": "L2",
+      "source_location": "L5",
       "weight": 1.0
     },
     {
@@ -337528,7 +338231,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/wxt.config.ts",
-      "source_location": "L2",
+      "source_location": "L5",
       "weight": 1.0
     },
     {
@@ -377629,7 +378332,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L1",
+      "source_location": "L2",
       "weight": 1.0
     },
     {
@@ -377640,7 +378343,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L13",
+      "source_location": "L15",
       "weight": 1.0
     },
     {
@@ -377651,7 +378354,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L14",
+      "source_location": "L16",
       "weight": 1.0
     },
     {
@@ -377662,7 +378365,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L2",
+      "source_location": "L3",
       "weight": 1.0
     },
     {
@@ -377673,7 +378376,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L3",
+      "source_location": "L4",
       "weight": 1.0
     },
     {
@@ -380330,7 +381033,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/wxt.config.ts",
-      "source_location": "L1",
+      "source_location": "L4",
       "weight": 1.0
     },
     {
@@ -380341,7 +381044,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/wxt.config.ts",
-      "source_location": "L2",
+      "source_location": "L5",
       "weight": 1.0
     },
     {
@@ -380352,7 +381055,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/wxt.config.ts",
-      "source_location": "L6",
+      "source_location": "L9",
       "weight": 1.0
     },
     {
@@ -439770,7 +440473,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L105",
+      "source_location": "L169",
       "weight": 1.0
     },
     {
@@ -439780,7 +440483,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L113",
+      "source_location": "L177",
       "weight": 1.0
     },
     {
@@ -439790,7 +440493,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L127",
+      "source_location": "L191",
       "weight": 1.0
     },
     {
@@ -439800,7 +440503,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L141",
+      "source_location": "L205",
       "weight": 1.0
     },
     {
@@ -439810,7 +440513,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L16",
+      "source_location": "L19",
       "weight": 1.0
     },
     {
@@ -439820,7 +440523,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L20",
+      "source_location": "L23",
       "weight": 1.0
     },
     {
@@ -439830,7 +440533,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L21",
+      "source_location": "L24",
       "weight": 1.0
     },
     {
@@ -439840,7 +440543,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L28",
+      "source_location": "L52",
       "weight": 1.0
     },
     {
@@ -439850,7 +440553,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L38",
+      "source_location": "L85",
       "weight": 1.0
     },
     {
@@ -439860,7 +440563,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L43",
+      "source_location": "L90",
       "weight": 1.0
     },
     {
@@ -439870,7 +440573,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L53",
+      "source_location": "L100",
       "weight": 1.0
     },
     {
@@ -439880,7 +440583,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L63",
+      "source_location": "L110",
       "weight": 1.0
     },
     {
@@ -439890,7 +440593,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L72",
+      "source_location": "L119",
       "weight": 1.0
     },
     {
@@ -439900,7 +440603,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L76",
+      "source_location": "L140",
       "weight": 1.0
     },
     {
@@ -439910,7 +440613,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L87",
+      "source_location": "L151",
       "weight": 1.0
     },
     {
@@ -439920,7 +440623,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L91",
+      "source_location": "L155",
       "weight": 1.0
     },
     {
@@ -439930,7 +440633,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L101",
+      "source_location": "L165",
       "weight": 1.0
     },
     {
@@ -442281,22 +442984,12 @@
     },
     {
       "source": "apps_extension_wxt_config",
-      "target": "apps_extension_wxt_config_store_video_host_permissions",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/extension/wxt.config.ts",
-      "source_location": "L16",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_extension_wxt_config",
       "target": "apps_extension_wxt_config_gethttphostpermission",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/wxt.config.ts",
-      "source_location": "L27",
+      "source_location": "L36",
       "weight": 1.0
     },
     {
@@ -442306,7 +442999,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/wxt.config.ts",
-      "source_location": "L46",
+      "source_location": "L55",
       "weight": 1.0
     },
     {
@@ -442316,7 +443009,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/wxt.config.ts",
-      "source_location": "L50",
+      "source_location": "L21",
       "weight": 1.0
     },
     {
@@ -442326,7 +443019,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/wxt.config.ts",
-      "source_location": "L51",
+      "source_location": "L59",
       "weight": 1.0
     },
     {
@@ -442336,7 +443029,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/wxt.config.ts",
-      "source_location": "L76",
+      "source_location": "L83",
       "weight": 1.0
     },
     {
@@ -442346,7 +443039,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/wxt.config.ts",
-      "source_location": "L77",
+      "source_location": "L84",
       "weight": 1.0
     },
     {
@@ -442356,7 +443049,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/wxt.config.ts",
-      "source_location": "L78",
+      "source_location": "L85",
       "weight": 1.0
     },
     {
@@ -442366,7 +443059,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/wxt.config.ts",
-      "source_location": "L8",
+      "source_location": "L11",
       "weight": 1.0
     },
     {
@@ -442376,7 +443069,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/wxt.config.ts",
-      "source_location": "L92",
+      "source_location": "L99",
       "weight": 1.0
     },
     {
@@ -501524,7 +502217,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "scripts/validate-extension-artifact.mjs",
-      "source_location": "L155",
+      "source_location": "L271",
       "weight": 1.0
     },
     {
@@ -501534,7 +502227,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "scripts/validate-extension-artifact.mjs",
-      "source_location": "L168",
+      "source_location": "L284",
       "weight": 1.0
     },
     {
@@ -501544,7 +502237,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "scripts/validate-extension-artifact.mjs",
-      "source_location": "L205",
+      "source_location": "L321",
       "weight": 1.0
     },
     {
@@ -501574,7 +502267,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "scripts/validate-extension-artifact.mjs",
-      "source_location": "L27",
+      "source_location": "L36",
       "weight": 1.0
     },
     {
@@ -501584,7 +502277,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "scripts/validate-extension-artifact.mjs",
-      "source_location": "L33",
+      "source_location": "L47",
       "weight": 1.0
     },
     {
@@ -501599,22 +502292,12 @@
     },
     {
       "source": "scripts_validate_extension_artifact",
-      "target": "scripts_validate_extension_artifact_videohosts",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "source_file": "scripts/validate-extension-artifact.mjs",
-      "source_location": "L62",
-      "weight": 1.0
-    },
-    {
-      "source": "scripts_validate_extension_artifact",
       "target": "scripts_validate_extension_artifact_derivechromiumextensionid",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "scripts/validate-extension-artifact.mjs",
-      "source_location": "L73",
+      "source_location": "L137",
       "weight": 1.0
     },
     {
@@ -501624,7 +502307,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "scripts/validate-extension-artifact.mjs",
-      "source_location": "L85",
+      "source_location": "L149",
       "weight": 1.0
     },
     {
@@ -501634,7 +502317,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "scripts/validate-extension-artifact.mjs",
-      "source_location": "L94",
+      "source_location": "L158",
       "weight": 1.0
     },
     {
@@ -522964,28 +523647,6 @@
       "weight": 1.0
     },
     {
-      "source": "apps_web_docs_chrome_web_store_listing_chrome_web_store_listing_anidachi_extension",
-      "target": "apps_web_docs_chrome_web_store_listing_minimal_push_payload",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "apps/web/docs/chrome-web-store-listing.md",
-      "source_location": null,
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_docs_chrome_web_store_listing_chrome_web_store_listing_anidachi_extension",
-      "target": "apps_web_docs_chrome_web_store_listing_notification_permission_disclosure",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "apps/web/docs/chrome-web-store-listing.md",
-      "source_location": null,
-      "weight": 1.0
-    },
-    {
       "source": "codex_skills_graphify_skill_graphify",
       "target": "_codex_skills_graphify_skill_github_and_multi_path_merge",
       "relation": "references",
@@ -541314,7 +541975,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L12",
+      "source_location": "L14",
       "weight": 1.0
     },
     {
@@ -601956,7 +602617,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L168",
+      "source_location": "L236",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -601967,7 +602628,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L200",
+      "source_location": "L268",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -601978,7 +602639,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L202",
+      "source_location": "L270",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -601989,7 +602650,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L208",
+      "source_location": "L278",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -602000,7 +602661,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L210",
+      "source_location": "L280",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -602011,7 +602672,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L211",
+      "source_location": "L281",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -602022,7 +602683,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L213",
+      "source_location": "L283",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -602033,7 +602694,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L214",
+      "source_location": "L284",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -602044,7 +602705,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L302",
+      "source_location": "L381",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -650027,7 +650688,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L93",
+      "source_location": "L157",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -650038,7 +650699,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/release-channel-build.test.ts",
-      "source_location": "L93",
+      "source_location": "L157",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -773342,6 +774003,1149 @@
       "source_location": "L39",
       "weight": 1.0,
       "_origin": "ast"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_semantic",
+      "target": "apps_web_docs_chrome_web_store_listing_chrome_web_store_listing_anidachi_extension_semantic",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_chrome_web_store_listing_anidachi_extension_semantic",
+      "target": "apps_web_docs_chrome_web_store_listing_category_semantic",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_chrome_web_store_listing_anidachi_extension_semantic",
+      "target": "apps_web_docs_chrome_web_store_listing_language_semantic",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_language_semantic",
+      "target": "apps_web_docs_chrome_web_store_listing_extension_name_semantic",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_language_semantic",
+      "target": "apps_web_docs_chrome_web_store_listing_short_description_132_chars_max_semantic",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_chrome_web_store_listing_anidachi_extension_semantic",
+      "target": "apps_web_docs_chrome_web_store_listing_english",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_chrome_web_store_listing_anidachi_extension_semantic",
+      "target": "apps_web_docs_chrome_web_store_listing_portugues_brasil",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_english",
+      "target": "apps_web_docs_chrome_web_store_listing_english_messages",
+      "relation": "cites",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_extension_name_semantic",
+      "target": "apps_web_docs_chrome_web_store_listing_english_messages",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_short_description_132_chars_max_semantic",
+      "target": "apps_web_docs_chrome_web_store_listing_english_messages",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_portugues_brasil",
+      "target": "apps_web_docs_chrome_web_store_listing_portugues_brasil_messages",
+      "relation": "cites",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_extension_name_semantic",
+      "target": "apps_web_docs_chrome_web_store_listing_portugues_brasil_messages",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_short_description_132_chars_max_semantic",
+      "target": "apps_web_docs_chrome_web_store_listing_portugues_brasil_messages",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_chrome_web_store_listing_anidachi_extension_semantic",
+      "target": "apps_web_docs_chrome_web_store_listing_store_listing_editor",
+      "relation": "cites",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_store_listing_editor",
+      "target": "apps_web_docs_chrome_web_store_listing_detailed_description_semantic",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_english",
+      "target": "apps_web_docs_chrome_web_store_listing_detailed_description_semantic",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_portugues_brasil",
+      "target": "apps_web_docs_chrome_web_store_listing_detailed_description_semantic",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L51",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_chrome_web_store_listing_anidachi_extension_semantic",
+      "target": "apps_web_docs_chrome_web_store_listing_screenshots_guidance_semantic",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_chrome_web_store_listing_anidachi_extension_semantic",
+      "target": "apps_web_docs_chrome_web_store_listing_deferred_publication",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_detailed_description_semantic",
+      "target": "apps_web_docs_chrome_web_store_listing_create_room",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_detailed_description_semantic",
+      "target": "apps_web_docs_chrome_web_store_listing_invitation",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_invitation",
+      "target": "apps_web_docs_chrome_web_store_listing_room_code",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_room_code",
+      "target": "apps_web_docs_chrome_web_store_listing_room_code_page",
+      "relation": "cites",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_detailed_description_semantic",
+      "target": "apps_web_docs_chrome_web_store_listing_playback_sync",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_detailed_description_semantic",
+      "target": "apps_web_docs_chrome_web_store_listing_watch_history",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_detailed_description_semantic",
+      "target": "apps_web_docs_chrome_web_store_listing_interface_language",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_language_semantic",
+      "target": "apps_web_docs_chrome_web_store_listing_interface_language",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_detailed_description_semantic",
+      "target": "apps_web_docs_chrome_web_store_listing_supported_services",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_supported_services",
+      "target": "apps_web_docs_chrome_web_store_listing_hulu",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_supported_services",
+      "target": "apps_web_docs_chrome_web_store_listing_individual_access",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_supported_services",
+      "target": "apps_web_docs_chrome_web_store_listing_independence",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L38",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_detailed_description_semantic",
+      "target": "apps_web_docs_chrome_web_store_listing_hosting",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_chrome_web_store_listing_anidachi_extension_semantic",
+      "target": "apps_web_docs_chrome_web_store_listing_submission_checks",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L73",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_submission_checks",
+      "target": "apps_web_docs_chrome_web_store_listing_room_code_page",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_submission_checks",
+      "target": "apps_web_docs_chrome_web_store_listing_deferred_publication",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_submission_checks",
+      "target": "apps_web_docs_chrome_web_store_listing_public_zip",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L75",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_submission_checks",
+      "target": "apps_web_docs_chrome_web_store_listing_locale_checks",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L76",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_locale_checks",
+      "target": "apps_web_docs_chrome_web_store_listing_language_semantic",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L76",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_public_zip",
+      "target": "apps_web_docs_chrome_web_store_listing_excluded_secrets",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L80",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_submission_checks",
+      "target": "apps_web_docs_chrome_web_store_listing_privacy_and_permissions_notes_semantic",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_privacy_and_permissions_notes_semantic",
+      "target": "apps_web_docs_chrome_web_store_listing_browser_storage",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_browser_storage",
+      "target": "apps_web_docs_chrome_web_store_listing_interface_language",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_privacy_and_permissions_notes_semantic",
+      "target": "apps_web_docs_chrome_web_store_listing_room_servers",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_room_servers",
+      "target": "apps_web_docs_chrome_web_store_listing_playback_sync",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_privacy_and_permissions_notes_semantic",
+      "target": "apps_web_docs_chrome_web_store_listing_webrtc",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_privacy_and_permissions_notes_semantic",
+      "target": "apps_web_docs_chrome_web_store_listing_history_sync",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_history_sync",
+      "target": "apps_web_docs_chrome_web_store_listing_watch_history",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_privacy_and_permissions_notes_semantic",
+      "target": "apps_web_docs_chrome_web_store_listing_clipboard",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L78",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_clipboard",
+      "target": "apps_web_docs_chrome_web_store_listing_invitation",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L78",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_submission_checks",
+      "target": "apps_web_docs_chrome_web_store_listing_screenshots_guidance_semantic",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L78",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_privacy_and_permissions_notes_semantic",
+      "target": "apps_web_docs_chrome_web_store_listing_offscreen",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L79",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_privacy_and_permissions_notes_semantic",
+      "target": "apps_web_docs_chrome_web_store_listing_notification_permission_disclosure",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L79",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_privacy_and_permissions_notes_semantic",
+      "target": "apps_web_docs_chrome_web_store_listing_minimal_push_payload",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L79",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_notification_permission_disclosure",
+      "target": "apps_web_docs_chrome_web_store_listing_minimal_push_payload",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L79",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_web_docs_chrome_web_store_listing_privacy_and_permissions_notes_semantic",
+      "target": "apps_web_docs_chrome_web_store_listing_alarms",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
+      "source_location": "L79",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_extension_test_release_channel_build_test",
+      "target": "packages_protocol_src_index",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/release-channel-build.test.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_release_channel_build_test",
+      "target": "packages_protocol_src_index_hbo_max_browser_hosts",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/release-channel-build.test.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_release_channel_build_test",
+      "target": "apps_extension_test_release_channel_build_test_hboorigins",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/release-channel-build.test.ts",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_release_channel_build_test",
+      "target": "apps_extension_test_release_channel_build_test_amazonvideomatches",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/release-channel-build.test.ts",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_release_channel_build_test",
+      "target": "apps_extension_test_release_channel_build_test_videoorigins",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/release-channel-build.test.ts",
+      "source_location": "L65",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_release_channel_build_test",
+      "target": "apps_extension_test_release_channel_build_test_expectstorelocales",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/release-channel-build.test.ts",
+      "source_location": "L123",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_release_channel_build_test_contentmatches",
+      "target": "apps_extension_test_release_channel_build_test_expectexact",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/release-channel-build.test.ts",
+      "source_location": "L173",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_release_channel_build_test",
+      "target": "apps_extension_test_release_channel_build_test_expectstorelocales",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/release-channel-build.test.ts",
+      "source_location": "L273",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_wxt_config",
+      "target": "packages_protocol_src_index",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/wxt.config.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_wxt_config",
+      "target": "packages_protocol_src_index_hbo_max_browser_hosts",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/wxt.config.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_wxt_config",
+      "target": "apps_extension_src_source_adapters_youtube_url",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/wxt.config.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_wxt_config",
+      "target": "apps_extension_src_source_adapters_youtube_url_youtube_catalog_origins",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/wxt.config.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_wxt_config",
+      "target": "apps_extension_src_source_adapters_primevideo_url",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/wxt.config.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_wxt_config",
+      "target": "apps_extension_src_source_adapters_primevideo_url_prime_video_domain_roots",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/wxt.config.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_wxt_config",
+      "target": "apps_extension_wxt_config_disneyandhboorigins",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/wxt.config.ts",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_wxt_config",
+      "target": "apps_extension_wxt_config_store_video_origins",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/wxt.config.ts",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_validate_extension_artifact",
+      "target": "scripts_validate_extension_artifact_amazonvideomatches",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/validate-extension-artifact.mjs",
+      "source_location": "L76",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_validate_extension_artifact",
+      "target": "scripts_validate_extension_artifact_hboorigins",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/validate-extension-artifact.mjs",
+      "source_location": "L97",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_validate_extension_artifact",
+      "target": "scripts_validate_extension_artifact_disneyandhboorigins",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/validate-extension-artifact.mjs",
+      "source_location": "L99",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_validate_extension_artifact",
+      "target": "scripts_validate_extension_artifact_videocontentmatches",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/validate-extension-artifact.mjs",
+      "source_location": "L103",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_validate_extension_artifact",
+      "target": "scripts_validate_extension_artifact_videoorigins",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/validate-extension-artifact.mjs",
+      "source_location": "L117",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_validate_extension_artifact",
+      "target": "scripts_validate_extension_artifact_expectedprimematches",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/validate-extension-artifact.mjs",
+      "source_location": "L201",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_validate_extension_artifact",
+      "target": "scripts_validate_extension_artifact_primemainscripts",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/validate-extension-artifact.mjs",
+      "source_location": "L202",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_validate_extension_artifact",
+      "target": "scripts_validate_extension_artifact_hbomain",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/validate-extension-artifact.mjs",
+      "source_location": "L211",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_validate_extension_artifact",
+      "target": "scripts_validate_extension_artifact_overlayscripts",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/validate-extension-artifact.mjs",
+      "source_location": "L217",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_validate_extension_artifact",
+      "target": "scripts_validate_extension_artifact_logo",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/validate-extension-artifact.mjs",
+      "source_location": "L226",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_validate_extension_artifact",
+      "target": "scripts_validate_extension_artifact_tile",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/validate-extension-artifact.mjs",
+      "source_location": "L227",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_validate_extension_artifact",
+      "target": "scripts_validate_extension_artifact_localesdir",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/validate-extension-artifact.mjs",
+      "source_location": "L245",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_validate_extension_artifact",
+      "target": "apps_extension_src_source_adapters_crunchyroll_catalog_locale",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "scripts/validate-extension-artifact.mjs",
+      "source_location": "L248",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_manifest_resource_matches_test",
+      "target": "packages_protocol_src_index",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/manifest-resource-matches.test.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_manifest_resource_matches_test",
+      "target": "packages_protocol_src_index_hbo_max_browser_hosts",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/manifest-resource-matches.test.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_manifest_resource_matches_test",
+      "target": "ref_node_fs",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/manifest-resource-matches.test.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_manifest_resource_matches_test",
+      "target": "ref_node_os",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/manifest-resource-matches.test.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_manifest_resource_matches_test",
+      "target": "ref_node_path",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/manifest-resource-matches.test.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_manifest_resource_matches_test",
+      "target": "ref_node_child_process",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/manifest-resource-matches.test.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_manifest_resource_matches_test",
+      "target": "ref_vitest",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/manifest-resource-matches.test.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_manifest_resource_matches_test",
+      "target": "apps_extension_src_extension_channel_identity",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/manifest-resource-matches.test.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_manifest_resource_matches_test",
+      "target": "apps_extension_src_extension_channel_identity_getextensionmanifestkey",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/manifest-resource-matches.test.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_manifest_resource_matches_test",
+      "target": "apps_extension_test_manifest_resource_matches_test_hboorigins",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/manifest-resource-matches.test.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_manifest_resource_matches_test",
+      "target": "apps_extension_test_manifest_resource_matches_test_root",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/manifest-resource-matches.test.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_manifest_resource_matches_test",
+      "target": "apps_extension_test_manifest_resource_matches_test_amazonhosts",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/manifest-resource-matches.test.ts",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_manifest_resource_matches_test",
+      "target": "apps_extension_test_manifest_resource_matches_test_primeroutes",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/manifest-resource-matches.test.ts",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_manifest_resource_matches_test",
+      "target": "apps_extension_test_manifest_resource_matches_test_origins",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/manifest-resource-matches.test.ts",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_manifest_resource_matches_test",
+      "target": "apps_extension_test_manifest_resource_matches_test_contentmatches",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/manifest-resource-matches.test.ts",
+      "source_location": "L47",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_manifest_resource_matches_test",
+      "target": "apps_extension_test_manifest_resource_matches_test_manifest",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/manifest-resource-matches.test.ts",
+      "source_location": "L50",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_manifest_resource_matches_test",
+      "target": "apps_extension_test_manifest_resource_matches_test_validate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/manifest-resource-matches.test.ts",
+      "source_location": "L88",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_manifest_resource_matches_test",
+      "target": "apps_extension_test_manifest_resource_matches_test_manifest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/manifest-resource-matches.test.ts",
+      "source_location": "L113",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_manifest_resource_matches_test",
+      "target": "apps_extension_test_manifest_resource_matches_test_validate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/manifest-resource-matches.test.ts",
+      "source_location": "L114",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_manifest_resource_matches_test",
+      "target": "apps_extension_wxt_config",
+      "relation": "imports_from",
+      "context": "import",
+      "deferred": true,
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/manifest-resource-matches.test.ts",
+      "source_location": "L143",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_manifest_resource_matches_test",
+      "target": "apps_extension_src_source_adapters_primevideo_url",
+      "relation": "imports_from",
+      "context": "import",
+      "deferred": true,
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/manifest-resource-matches.test.ts",
+      "source_location": "L144",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_manifest_resource_matches_test_manifest",
+      "target": "apps_extension_src_extension_channel_identity_getextensionmanifestkey",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/manifest-resource-matches.test.ts",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
     }
   ],
   "hyperedges": [
@@ -775156,6 +776960,20 @@
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-08-room-join-code.md",
       "source_location": "L8",
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_web_docs_chrome_web_store_listing_watch_together_flow",
+      "label": "Create a room, invite friends and start synchronized playback",
+      "nodes": [
+        "apps_web_docs_chrome_web_store_listing_create_room",
+        "apps_web_docs_chrome_web_store_listing_invitation",
+        "apps_web_docs_chrome_web_store_listing_playback_sync"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/docs/chrome-web-store-listing.md",
       "_origin": "semantic"
     }
   ],

@@ -630,9 +630,9 @@
     "semantic_hash": "4a0af81ea5bb0bd505592406c95384dd"
   },
   "apps/extension/wxt.config.ts": {
-    "mtime": 1793355774.43927,
-    "seen": 1793424347.6722062,
-    "ast_hash": "643833ac69bdc4e2eee39e5aa72a6578",
+    "mtime": 1796800979.3093956,
+    "seen": 1796801267.5972219,
+    "ast_hash": "26130c61706fe034e3223786209b1a76",
     "semantic_hash": ""
   },
   "apps/web/app/account/account-nav.tsx": {
@@ -3234,9 +3234,9 @@
     "semantic_hash": "99fc6112d536867ec761f1d05816fd24"
   },
   "scripts/validate-extension-artifact.mjs": {
-    "mtime": 1793355774.72644,
-    "seen": 1793424347.672447,
-    "ast_hash": "addfc656090471c4f472ff7351258323",
+    "mtime": 1796800599.6211555,
+    "seen": 1796801267.597224,
+    "ast_hash": "bd63c0d2cc3a34ec671323bb6e401e2c",
     "semantic_hash": ""
   },
   "tests/e2e/harness-entry.ts": {
@@ -3462,10 +3462,10 @@
     "semantic_hash": "be367770ed6d972422dab20771c7a770"
   },
   "apps/web/docs/chrome-web-store-listing.md": {
-    "mtime": 1789490458.960533,
-    "seen": 1789807056.43765,
+    "mtime": 1796800655.7392578,
+    "seen": 1796801267.6775942,
     "ast_hash": "6704b202aaa8bfaad7c5f55f20b80d80",
-    "semantic_hash": "6704b202aaa8bfaad7c5f55f20b80d80"
+    "semantic_hash": "50b6d42a4e7083676768817b9ec2ee16"
   },
   "apps/web/docs/seo-content-guidelines.md": {
     "mtime": 1794046642.52672,
@@ -5532,9 +5532,9 @@
     "semantic_hash": "5362da4b458d1c32c5ecfe6661e0a9d4"
   },
   "apps/extension/test/release-channel-build.test.ts": {
-    "mtime": 1793355774.4293482,
-    "seen": 1793424347.6721961,
-    "ast_hash": "f20ef1e812d9c5edbf3ad8124ee27d1a",
+    "mtime": 1796800599.6219976,
+    "seen": 1796801267.597219,
+    "ast_hash": "14a9ef63b05e827609508d1cbb6a1063",
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/extension-codes.test.ts": {
@@ -12609,6 +12609,12 @@
     "mtime": 1796741137.5500114,
     "seen": 1796741264.910264,
     "ast_hash": "11f5de3fb31a053192e509fde34d1a64",
+    "semantic_hash": ""
+  },
+  "apps/extension/test/manifest-resource-matches.test.ts": {
+    "mtime": 1796801300.6438496,
+    "seen": 1796801308.9749389,
+    "ast_hash": "71848f978bb0c13e0e899cae22850873",
     "semantic_hash": ""
   }
 }
