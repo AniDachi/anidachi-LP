@@ -1,4 +1,5 @@
 import {
+	primeLanguageFirstRegion,
 	primeVideoSourceUrl,
 	WATCH_CATALOG_MAX_EPISODES,
 	type WatchCatalogSnapshotInput,
@@ -154,7 +155,10 @@ export function episodeWidgetUrl(
 	token: string,
 ): string {
 	const url = new URL(seasonUrl);
-	const region = url.pathname.match(/^\/region\/[a-z0-9-]+(?=\/)/)?.[0] ?? "";
+	const region =
+		primeLanguageFirstRegion(url)?.region ??
+		url.pathname.match(/^\/region\/[a-z0-9-]+(?=\/)/)?.[0] ??
+		"";
 	const retail = !(
 		url.hostname === "primevideo.com" ||
 		url.hostname.endsWith(".primevideo.com")

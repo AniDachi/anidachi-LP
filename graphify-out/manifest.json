@@ -13012,5 +13012,65 @@
     "seen": 1796813333.376768,
     "ast_hash": "7af5a81a5850b38fc4d7a5154caaed2a",
     "semantic_hash": ""
+  },
+  "apps/extension/src/source-adapters/primevideo/catalog-episodes.ts": {
+    "mtime": 1796816429.4882512,
+    "seen": 1796816572.6333928,
+    "ast_hash": "fcd8887b439e7ebb994c710dc1a3b424",
+    "semantic_hash": ""
+  },
+  "apps/extension/src/source-adapters/primevideo/metadata.ts": {
+    "mtime": 1796816429.4877791,
+    "seen": 1796816572.633397,
+    "ast_hash": "6f5eb228f271ff3374c8c73eb994a95a",
+    "semantic_hash": ""
+  },
+  "apps/extension/src/source-adapters/primevideo/url.ts": {
+    "mtime": 1796816265.0819602,
+    "seen": 1796816572.633398,
+    "ast_hash": "2661a6064f0dfdc14ec03e54067a446d",
+    "semantic_hash": ""
+  },
+  "apps/extension/test/prime-launch-capture.test.tsx": {
+    "mtime": 1796816429.4855785,
+    "seen": 1796816572.633399,
+    "ast_hash": "02fb962d5e38ef77bba7284d6a157ce0",
+    "semantic_hash": ""
+  },
+  "apps/extension/test/source-adapters/primevideo/browsing-room.test.ts": {
+    "mtime": 1796816317.251424,
+    "seen": 1796816572.6334,
+    "ast_hash": "ba71bedfbbf6108d878b64277d60960f",
+    "semantic_hash": ""
+  },
+  "apps/extension/test/source-adapters/primevideo/lifecycle.test.tsx": {
+    "mtime": 1796816317.2523298,
+    "seen": 1796816572.6334012,
+    "ast_hash": "a011eee609b6ae2e0d5b476f8d741d76",
+    "semantic_hash": ""
+  },
+  "apps/extension/test/source-adapters/primevideo/regional-evidence.test.ts": {
+    "mtime": 1796816317.2528753,
+    "seen": 1796816572.633402,
+    "ast_hash": "eef0a5fa59b52e92d520e86b839044ea",
+    "semantic_hash": ""
+  },
+  "packages/protocol/src/prime-video-navigation.ts": {
+    "mtime": 1796816429.4895613,
+    "seen": 1796816572.6334028,
+    "ast_hash": "0e15e2dd7a3878a32ea95eb02ba3f4c1",
+    "semantic_hash": ""
+  },
+  "packages/protocol/test/prime-navigation.test.ts": {
+    "mtime": 1796816475.4813275,
+    "seen": 1796816572.6334028,
+    "ast_hash": "0292cfd74b1d63600b0edd7edc8b8de4",
+    "semantic_hash": ""
+  },
+  "docs/prime-video-adapter-notes.md": {
+    "mtime": 1796816281.2723906,
+    "seen": 1796816572.7387881,
+    "ast_hash": "",
+    "semantic_hash": "dd5e8500994d240081cee1b28fccabc1"
   }
 }

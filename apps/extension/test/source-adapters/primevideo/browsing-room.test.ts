@@ -55,6 +55,12 @@ it("restores a browsing guest's baseline and recognizes a deliberate same-title 
 });
 
 it.each([
+  ["https://www.primevideo.com/-/pt_BR/region/na/tv?language=pt_BR&tr=br", true],
+  ["https://www.primevideo.com/-/pt/region/na/", true],
+  ["https://www.primevideo.com/-/pt/region/na", true],
+  ["https://www.primevideo.com/-/pt/region/na/help", false],
+  ["https://www.primevideo.com/-/pt/region/na/-/de/tv", false],
+  ["https://www.amazon.com.br/-/pt/region/na/tv", false],
   ["https://www.primevideo.com/region/na/", true],
   ["https://www.primevideo.com/region/na/storefront?contentType=tv", true],
   ["https://www.primevideo.com/region/na/mystuff/watchlist", true],

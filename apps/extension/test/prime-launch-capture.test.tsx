@@ -100,6 +100,23 @@ it("hands off bounded canonical Resume after provider clears hash before adapter
 	});
 	expect(launch!.takeResume(location.href, fingerprint)).toBeNull();
 });
+it("keeps a room invitation when Prime adds language before the region", () => {
+	const page = delayedMount(sourceUrl.replace("/detail/", "/region/na/detail/") + "#anidachiRoom=room-br");
+	navigate(sourceUrl.replace("/detail/", "/-/pt_BR/region/na/detail/"));
+	const launch = page.mount();
+	expect(launch?.readRoom(location.href, fingerprint, historyOwner)).toBe("room-br");
+	launch!.consumeRoom();
+	expect(launch!.readRoom(location.href, fingerprint, historyOwner)).toBeNull();
+});
+
+it("restores the exact episode and position after a localized regional Resume", async () => {
+	const page = delayedMount((await resumeUrl()).replace("/detail/", "/-/pt/region/na/detail/"));
+	navigate(sourceUrl.replace("/detail/", "/-/pt/region/na/detail/"));
+	const launch = page.mount();
+	expect(launch?.takeResume(location.href, fingerprint)).toMatchObject({ sourceUrl, currentTime: 602 });
+	expect(launch!.takeResume(location.href, fingerprint)).toBeNull();
+});
+
 it("preserves room precedence over a simultaneous personal Resume", async () => {
 	const url = new URL(await resumeUrl());
 	url.hash += "&anidachiRoom=room-a";

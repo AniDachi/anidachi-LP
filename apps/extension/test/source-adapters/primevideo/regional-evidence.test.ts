@@ -1,6 +1,8 @@
 import { createPrimeLaunchCapture } from "../../../src/prime-launch-capture";
 import type { VideoAdapter } from "../../../src/source-adapters/core/types";
 import { afterEach, expect, it, vi } from "vitest";
+import { PrimeNavigationSchema, resolvePrimeLaunch } from "@anidachi/protocol";
+import { episodeWidgetUrl } from "../../../src/source-adapters/primevideo/catalog-episodes";
 import amazon from "./amazon-movie-public.json";
 import sor from "./regional-sor-public.json";
 import { readPrimePage } from "../../../src/source-adapters/primevideo/metadata";
@@ -269,3 +271,34 @@ it('retains the exact public-record ASIN route for a canonical movie, never its 
  const result = readPrimePage(document, {titleId:'amzn1.dv.gti.3e561ae5-0185-4a0d-a821-0163dadcf753',title:'Hunting Season',type:'MOVIE'}, amazon.territory, amazon.locale);
  expect((result?.metadata as any)?.primeNavigation).toEqual({contentId:'0IUGS56V361WRU60PCC5XH5D8Z',routes:[{url:'https://www.amazon.com/gp/video/detail/B0FX2ZCPFK',observedAt:expect.any(String)}]});
 });
+
+it("keeps the same episode across localized playback, room launch and history", () => {
+	const localized: typeof sor = JSON.parse(
+		JSON.stringify(sor).replaceAll("/region/na/", "/-/pt/region/na/"),
+	);
+	localized.canonical = sor.canonical.replace("/detail/", "/-/pt/detail/");
+	page(localized);
+	const result = readPrimePage(document, sor.titleInfo, "BR", "pt_BR");
+	expect(result?.contentId).toBe("0T3GCJX165LY69GGRPABT1WJ7S");
+	const navigation = PrimeNavigationSchema.parse(result?.metadata.primeNavigation);
+	const url = "https://www.primevideo.com/region/na/detail/" + result!.contentId;
+	expect(resolvePrimeLaunch({ contentId: result!.contentId, navigation }).url).toBe(url);
+	const variants = result!.catalog!.seasons.flatMap(season =>
+		season.episodes.flatMap(episode => episode.watchVariants));
+	expect(variants.length).toBeGreaterThan(1);
+	for (const variant of variants) {
+		const hint = PrimeNavigationSchema.parse(variant.primeNavigation);
+		expect(hint.routes[0]!.url).toBe(variant.sourceUrl.replace("/detail/", "/region/na/detail/"));
+	}
+	expect(readPrimePage(document, { ...sor.titleInfo, titleId: "unknown" }, "BR", "pt_BR")).toBeNull();
+});
+
+it.each(["/-/pt_BR/region/na", "/region/na/-/de_DE", "/region/na"])(
+	"loads more episodes from the original region for %s", prefix => {
+		const url = new URL(episodeWidgetUrl(
+			"https://www.primevideo.com" + prefix + "/detail/example", "title", "next",
+		));
+		expect(url.origin + url.pathname).toBe("https://www.primevideo.com/region/na/api/getDetailWidgets");
+		expect(url.searchParams.get("titleID")).toBe("title");
+	},
+);

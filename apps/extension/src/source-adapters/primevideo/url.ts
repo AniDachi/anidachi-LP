@@ -1,4 +1,4 @@
-import { parsePrimePageUrl, primeDomainFamily } from "@anidachi/protocol";
+import { parsePrimePageUrl, primeDomainFamily, primeLanguageFirstRegion } from "@anidachi/protocol";
 export { parsePrimePageUrl };
 export { PRIME_VIDEO_DOMAIN_ROOTS, PRIME_CONTENT_MATCHES, hasPrimeBrowserHost, primeObservedLink, primeRouteMatches } from "@anidachi/protocol";
 export type { PrimeRoute } from "@anidachi/protocol";
@@ -9,7 +9,7 @@ export function isPrimeRoomBrowsingPage(value: string): boolean {
     const url = new URL(value);
     const family = primeDomainFamily(url.hostname);
     if (!family || url.protocol !== "https:" || url.username || url.password || url.port) return false;
-    const path = url.pathname
+    const path = primeLanguageFirstRegion(url)?.path ?? url.pathname
       .replace(/^\/region\/[a-z0-9-]{2,16}(?=\/|$)/i, "")
       .replace(/^(?:\/-\/[a-z]{2,3}(?:[_-][a-z]{2})?|\/[a-z]{2,3}[_-][a-z]{2})(?=\/|$)/i, "");
     if (family === "primevideo.com")
