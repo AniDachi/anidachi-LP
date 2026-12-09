@@ -172193,21 +172193,21 @@
             "callee": "querySelectorAll",
             "receiver_type": "HTMLElement",
             "lang": "typescript",
-            "line": "L107",
+            "line": "L108",
             "file": "apps/web/lib/pricing-client.test.ts"
           },
           {
             "callee": "querySelector",
             "receiver_type": "HTMLElement",
             "lang": "typescript",
-            "line": "L128",
+            "line": "L129",
             "file": "apps/web/lib/pricing-client.test.ts"
           },
           {
             "callee": "remove",
             "receiver_type": "HTMLElement",
             "lang": "typescript",
-            "line": "L181",
+            "line": "L182",
             "file": "apps/web/lib/pricing-client.test.ts"
           }
         ]
@@ -172218,7 +172218,7 @@
       "label": "mount()",
       "file_type": "code",
       "source_file": "apps/web/lib/pricing-client.test.ts",
-      "source_location": "L52",
+      "source_location": "L53",
       "_callable": true,
       "_origin": "ast",
       "community": 2,
@@ -172229,7 +172229,7 @@
       "label": "offer",
       "file_type": "code",
       "source_file": "apps/web/lib/pricing-client.test.ts",
-      "source_location": "L16",
+      "source_location": "L17",
       "_origin": "ast",
       "community": 2,
       "community_name": "react"
@@ -173084,7 +173084,7 @@
       "label": "deferred()",
       "file_type": "code",
       "source_file": "apps/web/lib/pricing-client.test.ts",
-      "source_location": "L197",
+      "source_location": "L198",
       "_callable": true,
       "_origin": "ast",
       "community": 2,
@@ -173095,7 +173095,7 @@
       "label": "plusButton()",
       "file_type": "code",
       "source_file": "apps/web/lib/pricing-client.test.ts",
-      "source_location": "L204",
+      "source_location": "L205",
       "_callable": true,
       "_origin": "ast",
       "community": 2,
@@ -173106,7 +173106,7 @@
             "callee": "querySelector",
             "receiver_type": "HTMLElement",
             "lang": "typescript",
-            "line": "L205",
+            "line": "L206",
             "file": "apps/web/lib/pricing-client.test.ts"
           }
         ]
@@ -177070,7 +177070,7 @@
       "label": "yearlyPrices",
       "file_type": "code",
       "source_file": "apps/web/lib/pricing-client.test.ts",
-      "source_location": "L12",
+      "source_location": "L13",
       "_origin": "ast"
     },
     {
@@ -177078,7 +177078,7 @@
       "label": "periodButton()",
       "file_type": "code",
       "source_file": "apps/web/lib/pricing-client.test.ts",
-      "source_location": "L701",
+      "source_location": "L702",
       "_callable": true,
       "_origin": "ast",
       "metadata": {
@@ -177087,7 +177087,7 @@
             "callee": "querySelectorAll",
             "receiver_type": "HTMLElement",
             "lang": "typescript",
-            "line": "L703",
+            "line": "L704",
             "file": "apps/web/lib/pricing-client.test.ts"
           }
         ]
@@ -201606,7 +201606,7 @@
       "label": "sendMessage()",
       "file_type": "code",
       "source_file": "apps/web/lib/pricing-client.test.ts",
-      "source_location": "L960",
+      "source_location": "L961",
       "_callable": true,
       "_origin": "ast"
     },
@@ -574371,7 +574371,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-client.test.ts",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_lib_pricing_client_test",
@@ -574382,7 +574382,7 @@
       "context": "argument",
       "confidence": "INFERRED",
       "source_file": "apps/web/lib/pricing-client.test.ts",
-      "source_location": "L213",
+      "source_location": "L214",
       "weight": 1.0,
       "_origin": "ast",
       "confidence_score": 0.85,
@@ -574393,7 +574393,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-client.test.ts",
-      "source_location": "L52",
+      "source_location": "L53",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_lib_pricing_client_test",
@@ -574403,7 +574403,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-client.test.ts",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_lib_pricing_client_test",
@@ -574448,7 +574448,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.85,
       "source_file": "apps/web/lib/pricing-client.test.ts",
-      "source_location": "L96",
+      "source_location": "L97",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_lib_pricing_client_test_mount",
@@ -575028,7 +575028,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-client.test.ts",
-      "source_location": "L197",
+      "source_location": "L198",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_lib_pricing_client_test",
@@ -575038,7 +575038,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-client.test.ts",
-      "source_location": "L204",
+      "source_location": "L205",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_lib_pricing_client_test",
@@ -590803,7 +590803,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-client.test.ts",
-      "source_location": "L701",
+      "source_location": "L702",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_lib_pricing_client_test",
@@ -590813,7 +590813,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-client.test.ts",
-      "source_location": "L12",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_lib_pricing_client_test",
@@ -597714,7 +597714,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-client.test.ts",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -597725,7 +597725,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-client.test.ts",
-      "source_location": "L46",
+      "source_location": "L47",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -597736,7 +597736,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-client.test.ts",
-      "source_location": "L139",
+      "source_location": "L140",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -597747,7 +597747,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-client.test.ts",
-      "source_location": "L227",
+      "source_location": "L228",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -597758,7 +597758,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-client.test.ts",
-      "source_location": "L270",
+      "source_location": "L271",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -670702,7 +670702,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-client.test.ts",
-      "source_location": "L960",
+      "source_location": "L961",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -691836,7 +691836,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.85,
       "source_file": "apps/web/lib/pricing-client.test.ts",
-      "source_location": "L488",
+      "source_location": "L489",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -803951,7 +803951,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-client.test.ts",
-      "source_location": "L9",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -803962,7 +803962,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/pricing-client.test.ts",
-      "source_location": "L9",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -804016,7 +804016,18 @@
       "confidence": "INFERRED",
       "confidence_score": 0.85,
       "source_file": "apps/web/lib/pricing-client.test.ts",
-      "source_location": "L421",
+      "source_location": "L422",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_pricing_client_test",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/pricing-client.test.ts",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     }

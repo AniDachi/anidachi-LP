@@ -5,6 +5,7 @@ import * as React from "react";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
+import { jsx } from "react/jsx-runtime";
 import { Pricing } from "../components/pricing";
 import { RequestLanguage } from "../components/site-language";
 let root: Root | null = null;
@@ -418,10 +419,10 @@ test("server-rendered pricing shows published prices before the account request"
 
 test("Brazilian cards show the regular and promotional totals before account data loads", () => {
 	for (const initialPeriod of ["monthly", "yearly"] as const) {
-		const html = renderToStaticMarkup(React.createElement(RequestLanguage, {
+		const html = renderToStaticMarkup(jsx(RequestLanguage, {
 			value: "pt-BR",
 			children: React.createElement<NonNullable<Parameters<typeof Pricing>[0]>>(Pricing, { initialPeriod }),
-		}));
+		} satisfies React.ComponentProps<typeof RequestLanguage>));
 		const page = document.createElement("div");
 		page.innerHTML = html;
 		assert.equal(page.querySelector(".pricing-plans__sale")?.textContent, "OFERTA");

@@ -8904,9 +8904,9 @@
     "semantic_hash": ""
   },
   "apps/web/lib/pricing-client.test.ts": {
-    "mtime": 1796824101.989683,
-    "seen": 1796824230.362856,
-    "ast_hash": "1cc2a25327848168c1551d057c13328e",
+    "mtime": 1796824643.9226136,
+    "seen": 1796824687.041357,
+    "ast_hash": "3f392e9729f8ababdec71a592ef40a16",
     "semantic_hash": ""
   },
   "apps/web/lib/pricing-offer.ts": {
