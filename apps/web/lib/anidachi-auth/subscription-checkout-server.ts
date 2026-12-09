@@ -14,6 +14,7 @@ import { readUninstallCatalog } from "./uninstall-config";
 import { ensureUninstallPromotion } from "./uninstall-promotion";
 import { claimUninstallFirst, readUninstallAccount } from "./uninstall-store";
 import { UNINSTALL_CHECKOUT_POLICY } from "./uninstall-stripe";
+import { readVerifiedAccountEmail } from "./verified-email";
 
 /** Server adapter; neither Stripe IDs nor trial eligibility come from a browser. */
 export function subscriptionCheckoutService(
@@ -26,6 +27,7 @@ export function subscriptionCheckoutService(
 ) {
 	return createSubscriptionCheckoutService({
 		stripe,
+		readVerifiedEmail: readVerifiedAccountEmail,
 		...(uninstallOffer ? { checkoutPolicy: UNINSTALL_CHECKOUT_POLICY } : {}),
 		async frozenPromotion(reservation, customerId) {
 			if (

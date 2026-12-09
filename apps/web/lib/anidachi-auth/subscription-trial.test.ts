@@ -28,6 +28,7 @@ function fixture(
 ) {
 	let clock = now;
 	let reserved = false;
+	let existingReservation = false;
 	const reservation: CheckoutReservation = {
 		user_id: input.userId,
 		id: input.requestId,
@@ -73,8 +74,25 @@ function fixture(
 		url: "https://checkout.stripe.com/c/pay/cs_new",
 		subscription: null,
 	};
+	const customer = {
+		id: "cus_owner",
+		livemode: false,
+		metadata: { userId: input.userId },
+		email: null as string | null,
+	};
+	const contactWrites: Stripe.CustomerUpdateParams[] = [];
 	const stripe = {
 		customers: {
+			retrieve: async (id: string) => {
+				assert.equal(id, customer.id);
+				return customer;
+			},
+			update: async (id: string, patch: Stripe.CustomerUpdateParams) => {
+				assert.equal(id, customer.id);
+				contactWrites.push(patch);
+				Object.assign(customer, patch);
+				return customer;
+			},
 			create: async () => {
 				throw Error("mapped customer exists");
 			},
@@ -137,8 +155,7 @@ function fixture(
 		now: () => clock,
 		reserve: async (next) => {
 			if (!reserved) {
-				if (promotionDeps.ensurePromotion)
-					reservation.attribution = next.attribution;
+				if (!existingReservation) reservation.attribution = next.attribution;
 				reservation.created_at = new Date(
 					Date.parse(reservation.created_at) + clock - now,
 				).toISOString();
@@ -198,6 +215,11 @@ function fixture(
 	});
 	return {
 		service,
+		customer,
+		contactWrites,
+		reuseReservation() {
+			existingReservation = true;
+		},
 		reservation,
 		session,
 		createdRequests,
@@ -816,6 +838,7 @@ test("legacy reserved annual sessions are recovered with original terms then exp
 		},
 	});
 	// Simulate an already reserved session from a pre-campaign deployment.
+	f.reuseReservation();
 	f.reservation.attribution = { billingPeriod: "yearly" };
 	f.reservation.price_id = "price_year";
 	f.reservation.stripe_session_id = "cs_new";
@@ -823,6 +846,66 @@ test("legacy reserved annual sessions are recovered with original terms then exp
 	await f.service.prepareSubscriptionCheckout(input);
 	assert.ok(f.expiredSessions.includes("cs_new"));
 	assert.equal(f.params?.allow_promotion_codes, true);
+});
+
+test("new Checkout uses automatic address collection and only the verified account email", async () => {
+	const f = fixture(false, undefined, {
+		ensurePromotion: async () => {},
+		readVerifiedEmail: async (id) => {
+			assert.equal(id, input.userId);
+			return "verified@example.test";
+		},
+	});
+	f.loseResponse();
+	const request = { ...input, attribution: { checkoutForm: "forged" } };
+	await assert.rejects(f.service.prepareSubscriptionCheckout(request));
+	await f.service.prepareSubscriptionCheckout(request);
+	assert.deepEqual(f.contactWrites, [{ email: "verified@example.test" }]);
+	assert.equal(f.params?.billing_address_collection, "auto");
+	assert.equal(JSON.stringify(f.params).includes("@example.test"), false);
+	assert.deepEqual(f.createdRequests[0], f.createdRequests[1]);
+});
+
+test("Checkout preserves billing email and permits manual entry without verified contact", async () => {
+	for (const mode of ["saved", "unverified", "unavailable", "legacy"]) {
+		let reads = 0;
+		const f = fixture(false, undefined, {
+			ensurePromotion: async () => {},
+			readVerifiedEmail: async () => {
+				reads++;
+				if (mode === "unavailable") throw Error("contact unavailable");
+				return mode === "unverified" ? null : "verified@example.test";
+			},
+		});
+		if (mode === "saved") f.customer.email = "billing@example.test";
+		if (mode === "legacy") f.customer.metadata.userId = "";
+		await f.service.prepareSubscriptionCheckout(input);
+		assert.equal(reads, mode === "saved" || mode === "legacy" ? 0 : 1);
+		assert.deepEqual(f.contactWrites, []);
+		assert.equal(f.params?.billing_address_collection, "auto");
+	}
+});
+
+test("Checkout never writes contact or exposes a session across customer owners or modes", async () => {
+	for (const mismatch of ["owner", "mode"]) {
+		const f = fixture(false, undefined, {
+			ensurePromotion: async () => {},
+			readVerifiedEmail: async () => "verified@example.test",
+		});
+		if (mismatch === "owner") f.customer.metadata.userId = "different";
+		else f.customer.livemode = true;
+		await assert.rejects(f.service.prepareSubscriptionCheckout(input), /owner mismatch/);
+		assert.deepEqual(f.contactWrites, []);
+		assert.equal(f.createCalls, 0);
+	}
+});
+
+test("a reservation without the form marker replays the original required address setting", async () => {
+	const f = fixture(false);
+	f.reuseReservation();
+	await f.service.prepareSubscriptionCheckout(input);
+	assert.equal(f.params?.billing_address_collection, "required");
+	assert.equal(f.params?.metadata?.checkoutForm, undefined);
 });
 
 test("Brazil Checkout freezes the Pix limit and cadence, includes IOF, and keeps cards", async () => {
@@ -843,6 +926,7 @@ test("Brazil Checkout freezes the Pix limit and cadence, includes IOF, and keeps
 		const params = f.params;
 		assert.ok(params);
 		assert.deepEqual(params.payment_method_types, ["card", "pix"]);
+		assert.equal(params.billing_address_collection, "auto");
 		assert.deepEqual(params.payment_method_options, { pix: { mandate_options: {
 			amount: unitAmount, payment_schedule: billingPeriod, amount_includes_iof: "always",
 		} } });

@@ -3576,10 +3576,10 @@
     "semantic_hash": "297535b2a1e217a5aec894d4937eeb74"
   },
   "docs/social-pricing-model.md": {
-    "mtime": 1796824177.8646033,
-    "seen": 1796824230.462375,
+    "mtime": 1796826936.173395,
+    "seen": 1796827036.994667,
     "ast_hash": "24a8c5405395a7a64e8aec2f8b7dfe11",
-    "semantic_hash": "01bd596cb8a76bc94c9ba85ef8a7eb83"
+    "semantic_hash": "977c41837e31a68b8b4278e5751b8cd5"
   },
   "docs/staging-acceptance-checklist.md": {
     "mtime": 1789490459.0094938,
@@ -8658,21 +8658,21 @@
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/subscription-checkout-server.ts": {
-    "mtime": 1796821201.5991592,
-    "seen": 1796821941.792386,
-    "ast_hash": "94d5c10544b93022a6590beebec5fb8f",
+    "mtime": 1796826936.1372092,
+    "seen": 1796827036.89776,
+    "ast_hash": "8ccb063922aaf9dcb8d84a71ef0e4da7",
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/subscription-trial.test.ts": {
-    "mtime": 1796821762.7996259,
-    "seen": 1796821941.792387,
-    "ast_hash": "d07a155cc7491c42e1d2d80540f60cfa",
+    "mtime": 1796827031.8642619,
+    "seen": 1796827036.897762,
+    "ast_hash": "e0d1ade76259966ba9e91c88d230b3f5",
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/subscription-trial.ts": {
-    "mtime": 1796821835.6949265,
-    "seen": 1796821941.792387,
-    "ast_hash": "7df205899e309a13bb307d356cc56c29",
+    "mtime": 1796826998.2580776,
+    "seen": 1796827036.897763,
+    "ast_hash": "1911d3502d42f47a7ab5004e57671112",
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/trial-plan-change.test.ts": {
@@ -9816,9 +9816,9 @@
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/verified-email.ts": {
-    "mtime": 1791725380.4252036,
-    "seen": 1791726008.867002,
-    "ast_hash": "9a40f3b49eb9773c8f164142601ab293",
+    "mtime": 1796826936.1033058,
+    "seen": 1796827036.8977642,
+    "ast_hash": "869ae024f6c6b62ae86a09576d062e32",
     "semantic_hash": ""
   },
   "apps/web/supabase/migrations/20261011132247_cardless_trial_launch_guards.sql": {
