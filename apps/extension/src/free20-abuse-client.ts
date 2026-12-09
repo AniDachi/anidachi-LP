@@ -1,3 +1,4 @@
+import { errorsText } from "./i18n/errors";
 import {
   ACCOUNT_HOSTING_OWNER_HEADER,
   FREE20_CONTEXT_HEADER,
@@ -107,7 +108,7 @@ export function createFree20AbuseClient(deps: Dependencies) {
       // diagnosed as exhausted allowance, and neither rotates installation keys.
       return response.status === 428 ? Response.json({
         code: "FREE20_CONTEXT_UNAVAILABLE", retryable: true,
-        message: "Browser verification is unavailable. Allow AniDachi cookies and try again.",
+        message: errorsText().verification,
       }, { status: 428 }) : bufferResponse(response, initial, signal);
     }
     const completed = Free20ContextResponseSchema.parse(await waitFor(response.json(), signal));

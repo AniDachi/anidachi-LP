@@ -1,14 +1,15 @@
+import { settingsText } from "./i18n/settings";
 import type { CSSProperties } from "react";
 
 const CHAT_PREVIEW_MESSAGES = [
-  { color: "#c4a7ff", name: "Mika", text: "That scene was perfect." },
-  { color: "#8bd5ca", name: "Ren", text: "Wait for the next part..." },
-  { color: "#f5bde6", name: "You", text: "No way." },
-  { color: "#91d7e3", name: "Ari", text: "The timing was perfect." },
-  { color: "#f0c6c6", name: "Niko", text: "I knew it." },
-  { color: "#c4a7ff", name: "Mika", text: "One more episode?" },
-  { color: "#8bd5ca", name: "Ren", text: "Watch this scene." },
-  { color: "#f5bde6", name: "You", text: "That was close." },
+  { color: "#c4a7ff", name: "Mika", get text() { return settingsText().scene; } },
+  { color: "#8bd5ca", name: "Ren", get text() { return settingsText().nextPart; } },
+  { color: "#f5bde6", get name() { return settingsText().you; }, get text() { return settingsText().surprise; } },
+  { color: "#91d7e3", name: "Ari", get text() { return settingsText().timing; } },
+  { color: "#f0c6c6", name: "Niko", get text() { return settingsText().knewIt; } },
+  { color: "#c4a7ff", name: "Mika", get text() { return settingsText().anotherEpisode; } },
+  { color: "#8bd5ca", name: "Ren", get text() { return settingsText().watchScene; } },
+  { color: "#f5bde6", get name() { return settingsText().you; }, get text() { return settingsText().closeCall; } },
 ] as const;
 
 export function OverlayLayoutChatPreview({ messageCount }: { messageCount: number }) {

@@ -1,3 +1,4 @@
+import { roomText } from "./i18n/room";
 import { ProviderLogo } from "./provider-logo";
 import type { CurrentResourceDisplay } from "./current-resource-display";
 
@@ -15,7 +16,7 @@ export function CurrentResourcePanel({ entry }: CurrentResourcePanelProps) {
 	)}`;
 
 	return (
-		<section className="current-resource-card" aria-label="Current resource">
+		<section className="current-resource-card" aria-label={roomText().currentResource}>
 			<div className="current-resource-topline">
 				<ProviderLogo provider={entry.provider} label={entry.providerLabel} />
 				<span>{entry.providerLabel}</span>

@@ -1,3 +1,5 @@
+import { currentLocale } from "./i18n/locale";
+import { historyText } from "./i18n/history";
 import { canReadWatchHistory, canCaptureWatchHistory } from "./watch-history-access";
 import { withoutWatchHistoryAttestation } from "./watch-history-storage";
 import {
@@ -240,7 +242,7 @@ function pendingWatchHistorySeason(
 ): WatchHistoryItem["seasons"][number] {
   return {
     seasonKey: event.seasonKey ?? event.episodeKey,
-    seasonTitle: event.seasonTitle ?? "Observed episodes",
+    seasonTitle: event.seasonTitle ?? historyText().observed,
     seasonNumber: event.seasonNumber,
     order: 0,
     aggregate: unknownWatchHistoryAggregate(),
@@ -297,14 +299,14 @@ export function watchHistoryOverallProgress(item: WatchHistoryItem): {
     const observed = item.observedEpisodeCount;
     return {
       accessibleSuffix: "",
-      label: `${observed} observed ${observed === 1 ? "episode" : "episodes"}`,
+      label: historyText().observedCount(observed),
       progress: null,
     };
   }
   const percent = formatProgressPercent(progress);
   return {
-    accessibleSuffix: `, ${item.aggregate.completedEpisodes} of ${available} episodes watched, ${percent} percent`,
-    label: `${item.aggregate.completedEpisodes} / ${available} episodes · ${percent}%`,
+    accessibleSuffix: historyText().watchedTotal(item.aggregate.completedEpisodes, available, percent),
+    label: historyText().summary(item.aggregate.completedEpisodes, available),
     progress,
   };
 }
@@ -328,7 +330,7 @@ export function groupWatchHistoryItems(items: WatchHistoryItem[]): PopupProvider
       items: [item],
     });
   }
-  return [...groups.values()].sort((a, b) => a.label.localeCompare(b.label, "en"));
+  return [...groups.values()].sort((a, b) => a.label.localeCompare(b.label, currentLocale()));
 }
 
 export function providerLabel(provider: WatchHistoryItem["provider"]): string {

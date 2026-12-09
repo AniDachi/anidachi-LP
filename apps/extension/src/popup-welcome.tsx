@@ -1,3 +1,5 @@
+import { richText } from "./i18n/rich";
+import { popupText } from "./i18n/popup";
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { WEB_HTTP_BASE } from "./constants";
@@ -42,36 +44,36 @@ export function PopupWelcome({ active, fullscreen = false, onDismiss }: {
 
   if (!active) return null;
   if (fullscreen && visible === null) {
-    return <div className="room-welcome" aria-busy="true" aria-label="Loading introduction" />;
+    return <div className="room-welcome" aria-busy="true" aria-label={popupText().loadingIntro} />;
   }
   if (!visible) return null;
   if (fullscreen) return <PopupFullscreenWelcome onAcknowledge={acknowledge} />;
   return (
-    <section className="popup-welcome" aria-label="Welcome to AniDachi">
+    <section className="popup-welcome" aria-label={popupText().welcome}>
       <style>{styles}</style>
-      <h2>Welcome to <span>AniDachi</span></h2>
-      <p className="popup-welcome-intro">Watch together in three steps.</p>
+      <h2>{richText().welcome}</h2>
+      <p className="popup-welcome-intro">{popupText().threeSteps}</p>
       <ol className="popup-welcome-steps">
         <li>
           <span className="popup-welcome-number" aria-hidden="true" />
-          <div className="popup-welcome-step-copy"><h3>Open a video</h3><p>YouTube, Crunchyroll or Netflix</p></div>
+          <div className="popup-welcome-step-copy"><h3>{popupText().openVideo}</h3><p>{popupText().platforms}</p></div>
           <span className="popup-welcome-art" aria-hidden="true" />
         </li>
         <li>
           <span className="popup-welcome-number" aria-hidden="true" />
-          <div className="popup-welcome-step-copy"><h3>Click the capsule</h3><p>Top-right of the player</p></div>
+          <div className="popup-welcome-step-copy"><h3>{popupText().clickCapsule}</h3><p>{popupText().location}</p></div>
           <span className="popup-welcome-art" aria-hidden="true" />
         </li>
         <li>
           <span className="popup-welcome-number" aria-hidden="true" />
-          <div className="popup-welcome-step-copy"><h3>Create a room</h3><p>Share the link with your friends</p></div>
+          <div className="popup-welcome-step-copy"><h3>{popupText().createRoom}</h3><p>{popupText().share}</p></div>
           <span className="popup-welcome-art" aria-hidden="true" />
         </li>
       </ol>
       <div className="popup-welcome-footer">
-        <button type="button" className="popup-welcome-done" onClick={acknowledge}>Got it</button>
+        <button type="button" className="popup-welcome-done" onClick={acknowledge}>{popupText().gotIt}</button>
         <a className="popup-welcome-guide" href={new URL("/extension#using", WEB_HTTP_BASE).toString()} target="_blank" rel="noopener noreferrer">
-          Guide <ArrowUpRight size={7} viewBox="6 6 12 12" strokeWidth={1.7} aria-hidden="true" />
+          {popupText().guide}<ArrowUpRight size={7} viewBox="6 6 12 12" strokeWidth={1.7} aria-hidden="true" />
         </a>
       </div>
     </section>

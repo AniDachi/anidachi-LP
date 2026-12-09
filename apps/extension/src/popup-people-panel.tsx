@@ -1,3 +1,5 @@
+import { systemNotice } from "./i18n/feedback";
+import { friendsText } from "./i18n/friends";
 import type { SocialDirectory } from "@anidachi/protocol";
 import {
   ArrowUpRight,
@@ -107,16 +109,16 @@ export function PopupPeoplePanel(props: PopupPeoplePanelProps) {
   const addButton = (
     <button className="people-primary people-add" disabled={!!pendingActionKey} onClick={beginAdd}>
       {mode === "friends" ? <UserPlus size={16} aria-hidden="true" /> : <Plus size={16} aria-hidden="true" />}
-      {mode === "friends" ? "Add friend" : "Create group"}
+      {mode === "friends" ? friendsText().add : friendsText().createGroup}
     </button>
   );
   const showNotice = actionNotice && !editor && !linkOpen && !removal;
 
   return (
-    <section className="popup-section popup-people-panel" aria-label="People">
+    <section className="popup-section popup-people-panel" aria-label={friendsText().people}>
       <div className="people-toolbar">
         <div
-          aria-label="People mode"
+          aria-label={friendsText().mode}
           className="people-modes"
           data-mode={mode}
           role="tablist"
@@ -151,14 +153,14 @@ export function PopupPeoplePanel(props: PopupPeoplePanelProps) {
                 document.getElementById(`${id}-${next}`)?.focus();
               }}
             >
-              {value === "friends" ? "Friends" : "Groups"}
+              {value === "friends" ? friendsText().friends : friendsText().groups}
             </button>
           ))}
         </div>
         <button
           className="people-icon-button"
-          aria-label="Refresh people"
-          title="Refresh people"
+          aria-label={friendsText().refresh}
+          title={friendsText().refresh}
           type="button"
           disabled={state.status === "loading" || !!pendingActionKey}
           onClick={props.onRefresh}
@@ -173,9 +175,9 @@ export function PopupPeoplePanel(props: PopupPeoplePanelProps) {
         {state.status === "signed-out" && (
           <div className="popup-people-state" data-state="signed-out">
             <Users size={22} />
-            <span>Sign in to see your people.</span>
+            <span>{friendsText().signInHelp}</span>
             <button className="people-primary" onClick={props.onSignIn}>
-              Sign in
+              {friendsText().signInButton}
             </button>
           </div>
         )}
@@ -185,14 +187,14 @@ export function PopupPeoplePanel(props: PopupPeoplePanelProps) {
             data-state="loading"
             role="status"
           >
-            Loading people...
+            {friendsText().loadingPeople}
           </div>
         )}
         {state.status === "error" && (
           <div className="popup-people-state" data-state="error">
-            <span>{state.errorMessage}</span>
+            <span>{systemNotice(state.errorMessage)}</span>
             <button className="people-secondary" onClick={props.onRefresh}>
-              Retry
+              {friendsText().retry}
             </button>
           </div>
         )}
@@ -203,15 +205,15 @@ export function PopupPeoplePanel(props: PopupPeoplePanelProps) {
             data-state={state.status === "stale-error" ? "error" : "stale"}
           >
             {state.status === "stale-error"
-              ? state.errorMessage
-              : "Showing saved people while we reconnect."}
+              ? systemNotice(state.errorMessage)
+              : friendsText().savedPeople}
             {state.status === "stale-error" && (
               <button
                 className="people-secondary"
                 disabled={!!pendingActionKey}
                 onClick={props.onRefresh}
               >
-                Retry
+                {friendsText().retry}
               </button>
             )}
           </div>
@@ -222,8 +224,8 @@ export function PopupPeoplePanel(props: PopupPeoplePanelProps) {
               <label className="people-search">
                 <Search size={16} aria-hidden="true" />
                 <input
-                  aria-label={`Search ${mode}`}
-                  placeholder={`Search ${mode}`}
+                  aria-label={mode === "friends" ? friendsText().searchFriends : friendsText().searchGroups}
+                  placeholder={mode === "friends" ? friendsText().searchFriends : friendsText().searchGroups}
                   value={queries[mode]}
                   onChange={(event) =>
                     setQueries({ ...queries, [mode]: event.target.value })
@@ -239,7 +241,7 @@ export function PopupPeoplePanel(props: PopupPeoplePanelProps) {
             >
               {hasItems && <div className="people-list-caption">
                 <span>
-                  {mode === "friends" ? "Your friends" : "Your groups"}
+                  {mode === "friends" ? friendsText().yourFriends : friendsText().yourGroups}
                 </span>
                 <span>
                   {mode === "friends"
@@ -271,10 +273,10 @@ export function PopupPeoplePanel(props: PopupPeoplePanelProps) {
                   ))}
                   {!friends.length && (
                     <EmptyState>
-                      {hasItems ? "No friends found." : <>
+                      {hasItems ? friendsText().noFriendsFound : <>
                         <span className="people-empty-icon"><UserPlus size={24} aria-hidden="true" /></span>
-                        <strong>No friends yet</strong>
-                        <p>Add a friend to start watching together.</p>
+                        <strong>{friendsText().noFriends}</strong>
+                        <p>{friendsText().addHelp}</p>
                         {addButton}
                       </>}
                     </EmptyState>
@@ -288,7 +290,7 @@ export function PopupPeoplePanel(props: PopupPeoplePanelProps) {
                       key={group.id}
                       disabled={!!pendingActionKey}
                       onClick={() => beginEditor(group)}
-                      aria-label={`Edit ${group.name}`}
+                      aria-label={friendsText().edit(group.name)}
                     >
                       <span className="people-group-avatar">
                         <Users size={20} />
@@ -296,8 +298,7 @@ export function PopupPeoplePanel(props: PopupPeoplePanelProps) {
                       <span className="people-row-copy">
                         <strong>{group.name}</strong>
                         <small>
-                          {group.members.length}{" "}
-                          {group.members.length === 1 ? "friend" : "friends"}
+                          {friendsText().friendCount(group.members.length)}
                         </small>
                       </span>
                       <span className="people-avatar-stack" aria-hidden="true">
@@ -310,10 +311,10 @@ export function PopupPeoplePanel(props: PopupPeoplePanelProps) {
                   ))}
                   {!groups.length && (
                     <EmptyState>
-                      {hasItems ? "No groups found." : <>
+                      {hasItems ? friendsText().noGroupsFound : <>
                         <span className="people-empty-icon"><Users size={24} aria-hidden="true" /></span>
-                        <strong>Watch with your group</strong>
-                        <p>Keep friends together for easy room invites.</p>
+                        <strong>{friendsText().watchGroup}</strong>
+                        <p>{friendsText().groupHelp}</p>
                         {addButton}
                       </>}
                     </EmptyState>
@@ -332,7 +333,7 @@ export function PopupPeoplePanel(props: PopupPeoplePanelProps) {
         type="button"
         onClick={props.onOpenDashboard}
       >
-        Manage on website <ArrowUpRight size={14} />
+        {friendsText().manageWebsite}<ArrowUpRight size={14} />
       </button>
       {editor && model && (
         <GroupEditor
@@ -443,7 +444,7 @@ function GroupEditor({
       if (mounted.current && saved) onClose();
     } catch {
       if (mounted.current)
-        setLocalError("Could not save group. Your changes are still here.");
+        setLocalError(friendsText().saveFailed);
     } finally {
       lock.current = false;
       if (mounted.current) setBusy(false);
@@ -451,7 +452,7 @@ function GroupEditor({
   };
   return (
     <PeopleDialog
-      title={editor.initial.create ? "Create group" : "Edit group"}
+      title={editor.initial.create ? friendsText().createGroup : friendsText().editGroup}
       onClose={requestClose}
       busy={busy}
     >
@@ -464,7 +465,7 @@ function GroupEditor({
       >
         <div className="people-dialog-body">
           <label className="people-field" htmlFor={nameId}>
-            Group name
+            {friendsText().groupName}
             <input
               id={nameId}
               name="group-name"
@@ -474,19 +475,19 @@ function GroupEditor({
               maxLength={80}
               required
               disabled={busy}
-              placeholder="e.g. Anime night"
+              placeholder={friendsText().example}
               onChange={(event) => setName(event.target.value)}
             />
           </label>
           <div className="people-list-caption">
-            <span>Choose friends</span>
-            <span>{selected.size} selected</span>
+            <span>{friendsText().choose}</span>
+            <span>{friendsText().selected(selected.size)}</span>
           </div>
           {candidates.length > 0 && <label className="people-search">
             <Search size={16} aria-hidden="true" />
             <input
-              aria-label="Search group friends"
-              placeholder="Search friends"
+              aria-label={friendsText().searchGroupFriends}
+              placeholder={friendsText().searchFriends}
               value={query}
               onChange={(event) => setQuery(event.target.value)}
             />
@@ -499,10 +500,10 @@ function GroupEditor({
                   <strong>{user.displayName}</strong>
                   <small>
                     {!friendIds.has(user.userId)
-                      ? "No longer a friend"
+                      ? friendsText().former
                       : user.handle
                         ? `@${user.handle}`
-                        : "Friend"}
+                        : friendsText().friend}
                   </small>
                 </span>
                 <input
@@ -527,34 +528,34 @@ function GroupEditor({
             ))}
             {!visible.length && (
               <EmptyState>
-                {query ? "No friends found." : "You can add friends later."}
+                {query ? friendsText().noFriendsFound : friendsText().addLater}
               </EmptyState>
             )}
           </div>
           <p className="people-hint">
-            {selected.size >= 100 ? "100-friend limit reached." : "Only you can see this group."}
+            {selected.size >= 100 ? friendsText().limit : friendsText().private}
           </p>
           {notice?.actionKey === `save-group:${editor.initial.groupId}` &&
             notice.tone === "error" && <Notice notice={notice} />}
           {localError && (
             <p className="people-error" role="alert">
-              {localError}
+              {systemNotice(localError)}
             </p>
           )}
         </div>
         {discard ? (
           <div className="people-discard" role="alert">
-            <span>Discard unsaved changes?</span>
+            <span>{friendsText().discardQuestion}</span>
             <div>
               <button
                 className="people-secondary"
                 type="button"
                 onClick={() => setDiscard(false)}
               >
-                Keep editing
+                {friendsText().keepEditing}
               </button>
               <button className="people-danger" type="button" onClick={onClose}>
-                Discard
+                {friendsText().discard}
               </button>
             </div>
           </div>
@@ -564,8 +565,8 @@ function GroupEditor({
               <button
                 className="people-icon-button people-delete"
                 type="button"
-                aria-label="Delete group"
-                title="Delete group"
+                aria-label={friendsText().deleteGroup}
+                title={friendsText().deleteGroup}
                 disabled={busy}
                 onClick={onDelete}
               >
@@ -579,7 +580,7 @@ function GroupEditor({
               disabled={busy}
               onClick={requestClose}
             >
-              Cancel
+              {friendsText().cancel}
             </button>
             <button
               className="people-primary"
@@ -591,7 +592,7 @@ function GroupEditor({
                 selected.size > 100
               }
             >
-              {busy ? "Saving..." : editor.initial.create ? "Create group" : "Save changes"}
+              {busy ? friendsText().saving : editor.initial.create ? friendsText().createGroup : friendsText().save}
             </button>
           </div>
         )}
@@ -642,35 +643,35 @@ function LinkDialog({
             setCopied(true);
           }
         } catch {
-          if (mounted.current) setFeedback("Select the link and copy it manually.");
+          if (mounted.current) setFeedback(friendsText().copyHint);
         }
       }
     } catch {
-      if (mounted.current) setFeedback("Could not create a link. Try again.");
+      if (mounted.current) setFeedback(friendsText().createFailed);
     } finally {
       lock.current = false;
       if (mounted.current) setBusy(false);
     }
   };
   return (
-    <PeopleDialog title="Add friend" busy={busy} onClose={() => { if (!lock.current) onClose(); }}>
+    <PeopleDialog title={friendsText().add} busy={busy} onClose={() => { if (!lock.current) onClose(); }}>
       <div className="people-dialog-body people-link-body">
-        <p className="people-link-intro">Only one person can use this link.</p>
+        <p className="people-link-intro">{friendsText().singleUse}</p>
         {activeLink && (
           <label className="people-link-url">
-            <input aria-label="Invitation link" readOnly value={activeLink.url}
+            <input aria-label={friendsText().inviteLink} readOnly value={activeLink.url}
               onFocus={(event) => event.currentTarget.select()} />
           </label>
         )}
         <button className="people-primary people-copy-link" disabled={busy} data-people-initial-focus
-          aria-label="Copy invite link" onClick={() => void prepareLink(false, true)}>
+          aria-label={friendsText().copyInvite} onClick={() => void prepareLink(false, true)}>
           {copied ? <Check size={17} aria-hidden="true" /> : <Copy size={17} aria-hidden="true" />}
-          <span role="status" aria-live="polite">{busy ? "Preparing link..." : copied ? "Copied" : "Copy link"}</span>
+          <span role="status" aria-live="polite">{busy ? friendsText().preparingLink : copied ? friendsText().copied : friendsText().copyLink}</span>
         </button>
         {activeLink && (
           <div className="people-link-more">
-            <button className="people-text-button" disabled={busy} title="Create a link for another friend" onClick={() => void prepareLink(true, false)}>
-              New link
+            <button className="people-text-button" disabled={busy} title={friendsText().another} onClick={() => void prepareLink(true, false)}>
+              {friendsText().newLink}
             </button>
           </div>
         )}
@@ -704,7 +705,7 @@ function RemovalDialog({
       await onConfirm();
     } catch {
       if (mounted.current)
-        setError("Could not complete this action. Try again.");
+        setError(friendsText().actionFailed);
     } finally {
       lock.current = false;
       if (mounted.current) setBusy(false);
@@ -713,7 +714,7 @@ function RemovalDialog({
   const actionKey = `${removal.kind === "friend" ? "remove-friend" : "delete-group"}:${removal.id}`;
   return (
     <PeopleDialog
-      title={removal.kind === "friend" ? "Remove friend?" : "Delete group?"}
+      title={removal.kind === "friend" ? friendsText().removeQuestion : friendsText().deleteQuestion}
       busy={busy}
       onClose={() => {
         if (!lock.current) onClose();
@@ -723,8 +724,8 @@ function RemovalDialog({
         <p className="people-removal-name">{removal.name}</p>
         <p className="people-hint">
           {removal.kind === "friend"
-            ? "They will leave your friends list. You can reconnect with a new invitation link."
-            : "This removes your private group. Everyone stays in your friends list."}
+            ? friendsText().removeHelp
+            : friendsText().deleteHelp}
         </p>
         {notice?.actionKey === actionKey && notice.tone === "error" && (
           <Notice notice={notice} />
@@ -733,7 +734,7 @@ function RemovalDialog({
       </div>
       <div className="people-dialog-footer">
         <button className="people-secondary" disabled={busy} onClick={onClose}>
-          Cancel
+          {friendsText().cancel}
         </button>
         <span className="people-footer-spacer" />
         <button
@@ -742,10 +743,10 @@ function RemovalDialog({
           onClick={() => void confirm()}
         >
           {busy
-            ? "Removing..."
+            ? friendsText().removing
             : removal.kind === "friend"
-              ? "Remove friend"
-              : "Delete group"}
+              ? friendsText().remove
+              : friendsText().deleteGroup}
         </button>
       </div>
     </PeopleDialog>
@@ -795,7 +796,7 @@ function PeopleDialog({
         <button
           className="people-icon-button"
           type="button"
-          aria-label="Close dialog"
+          aria-label={friendsText().closeDialog}
           disabled={busy}
           onClick={onClose}
         >
@@ -838,7 +839,7 @@ function FriendMenu({
       }}
     >
       <summary
-        aria-label={`Actions for ${name}`}
+        aria-label={friendsText().actions(name)}
         className="people-icon-button"
       >
         <MoreHorizontal size={18} />
@@ -855,7 +856,7 @@ function FriendMenu({
           }}
         >
           <Trash2 size={14} />
-          Remove friend
+          {friendsText().remove}
         </button>
       </div>
     </details>
@@ -869,7 +870,7 @@ function Notice({ notice }: { notice: PopupPeopleActionNotice }) {
       data-tone={notice.tone}
       role={notice.tone === "error" ? "alert" : "status"}
     >
-      {notice.text}
+      {systemNotice(notice.text)}
     </div>
   );
 }

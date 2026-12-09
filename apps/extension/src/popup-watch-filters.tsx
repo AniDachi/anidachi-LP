@@ -1,3 +1,4 @@
+import { historyText } from "./i18n/history";
 import { Funnel, X } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import {
@@ -18,11 +19,11 @@ export const emptyHistoryConditions: PopupHistoryConditions = {
 	throughDate: "",
 };
 const periods = {
-	"all-time": "All time",
-	today: "Today",
-	"last-7-days": "Last 7 days",
-	"this-month": "This month",
-	custom: "Custom range",
+	get "all-time"() { return historyText().allTime; },
+	get today() { return historyText().today; },
+	get "last-7-days"() { return historyText().lastWeek; },
+	get "this-month"() { return historyText().month; },
+	get custom() { return historyText().custom; },
 };
 export function PopupWatchFilters({
 	ownerUserId,
@@ -64,12 +65,12 @@ export function PopupWatchFilters({
 		<>
 			<button
 				ref={triggerRef}
-				aria-label="Filters"
+				aria-label={historyText().filters}
 				aria-haspopup="dialog"
 				aria-expanded={open}
 				aria-controls={panelId}
-				aria-description={filtersActive ? "Filters are active" : undefined}
-				title={filtersActive ? "Filters applied" : "Filters"}
+				aria-description={filtersActive ? historyText().activeFilters : undefined}
+				title={filtersActive ? historyText().applied : historyText().filters}
 				data-active={filtersActive}
 				className="popup-watch-filter-button"
 				type="button"
@@ -82,25 +83,25 @@ export function PopupWatchFilters({
 					ref={panelRef}
 					className="popup-watch-filters"
 					role="dialog"
-					aria-label="History filters"
+					aria-label={historyText().filterTitle}
 					id={panelId}
 				>
 					<div className="popup-watch-filter-heading">
-						<strong>Filters</strong>
+						<strong>{historyText().filters}</strong>
 						<div className="popup-watch-filter-actions">
 							<button
 								className="popup-watch-filter-reset"
 								type="button"
-								aria-label="Reset filters"
+								aria-label={historyText().resetFilters}
 								disabled={!filtersActive}
 								onClick={() => onChange(emptyHistoryConditions)}
 							>
-								Reset
+								{historyText().reset}
 							</button>
 							<button
 								className="popup-watch-filter-close"
 								type="button"
-								aria-label="Close filters"
+								aria-label={historyText().closeFilters}
 								onClick={closeFilters}
 							>
 								<X aria-hidden="true" size={15} />
@@ -108,7 +109,7 @@ export function PopupWatchFilters({
 						</div>
 					</div>
 					<fieldset className="popup-watch-period">
-						<legend>Period</legend>
+						<legend>{historyText().period}</legend>
 						<div className="popup-watch-period-options">
 							{Object.entries(periods).map(([key, label]) => (
 								<label className="popup-watch-period-option" key={key}>
@@ -132,9 +133,9 @@ export function PopupWatchFilters({
 					{conditions.period === "custom" ? (
 						<div className="popup-watch-filter-fields">
 							<label>
-								From
+								{historyText().from}
 								<input
-									aria-label="From date"
+									aria-label={historyText().fromDate}
 									aria-invalid={Boolean(dateError) || undefined}
 									aria-describedby={
 										dateError ? `${panelId}-date-error` : undefined
@@ -155,9 +156,9 @@ export function PopupWatchFilters({
 								/>
 							</label>
 							<label>
-								Through
+								{historyText().through}
 								<input
-									aria-label="Through date"
+									aria-label={historyText().throughDate}
 									aria-invalid={Boolean(dateError) || undefined}
 									aria-describedby={
 										dateError ? `${panelId}-date-error` : undefined
@@ -183,10 +184,10 @@ export function PopupWatchFilters({
 					{dateError ? (
 						<p role="alert" id={`${panelId}-date-error`}>
 							{dateError === "future-date"
-								? "Choose today or an earlier date."
+								? historyText().futureDate
 								: dateError === "reversed-range"
-									? "End date must be on or after start date."
-									: "Choose a valid start and end date."}
+									? historyText().dateOrder
+									: historyText().invalidDates}
 						</p>
 					) : null}
 				</div>

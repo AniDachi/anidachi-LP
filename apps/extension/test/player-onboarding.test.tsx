@@ -540,8 +540,11 @@ it.each([
 ])("discards a draft with %s without ending the tour", async (action) => {
 	await openPracticeChat();
 	await typePracticeMessage("Do not send this");
-	if (action === "Escape") await press("Escape");
-	else await click(action);
+	if (action === "Escape") {
+		// Keyboard handling must also work when the accessible name is translated.
+		host.querySelector('[data-close-practice-message]')!.setAttribute("aria-label", "Fechar mensagem");
+		await press("Escape");
+	} else await click(action);
 	expect(host.querySelector(".tour-practice-message")).toBeNull();
 	expect(host.textContent).toContain("Chat with Enter.");
 	expect(host.querySelector(".tour-practice-composer")).toBeNull();

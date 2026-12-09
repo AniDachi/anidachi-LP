@@ -1,3 +1,5 @@
+import { currentLocale, subscribeLanguage } from "../src/i18n/locale";
+import { startLanguageSync } from "../src/i18n/storage";
 import { ROOMS_PILOT, ROOM_LAUNCH_MESSAGE, captureHboLobbyInvite, popupRoomProvider, popupCreateProvider, hasCatalogNavigation, lobbyRoomFromUrl, netflixProfileGate, netflixProfileReturn, setPopupCreate } from "../src/popup-room-launch";
 import { hasPrimeBrowserHost, HBO_MAX_BROWSER_HOSTS, isHboMaxOrigin } from "@anidachi/protocol";
 import { HboMaxVideoAdapter } from "../src/source-adapters/hbomax/adapter";
@@ -145,6 +147,7 @@ export default defineContentScript({
   allFrames: true,
   runAt: "document_start",
   main(context) {
+    void startLanguageSync();
     if ((isDisneyPlusOrigin(location.href) || isHboMaxOrigin(location.origin)) && window.top !== window) return;
     const runtime = startContentLifecycle();
     context.onInvalidated(runtime.dispose);
@@ -812,6 +815,7 @@ export function mountOverlay(
 
   const shadow = host.attachShadow({ mode: "closed" });
   const appRoot = document.createElement("div");
+  appRoot.lang = currentLocale();
   shadow.append(appRoot);
   function placeHost(target: HTMLElement) {
     if (supportsCatalogRoom(adapter.provider) && target.moveBefore && target.isConnected && host.isConnected) {
@@ -1081,6 +1085,7 @@ export function mountOverlay(
 function createReactOverlayRenderer(appRoot: HTMLElement, options: MountOverlayOptions,
   onPrimeRoomChange: (room: string | null) => void, onPrimeClose: () => void, onPrimeRestoreLost: () => void): OverlayRenderer {
   const root: Root = createRoot(appRoot);
+  const stopLanguage = subscribeLanguage(() => { appRoot.lang = currentLocale(); });
   let leavingDocument = false;
   const preservePrimeRoomOnUnmount = () => leavingDocument;
   return {
@@ -1093,6 +1098,7 @@ function createReactOverlayRenderer(appRoot: HTMLElement, options: MountOverlayO
       });
     },
     unmount(pageHidden = false) {
+      stopLanguage();
       leavingDocument = pageHidden;
       root.unmount();
     },

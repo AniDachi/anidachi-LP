@@ -1,3 +1,4 @@
+import { mediaText } from "./i18n/media";
 import { Mic } from "lucide-react";
 import { useId } from "react";
 import type { VoiceMode } from "./media-types";
@@ -24,7 +25,7 @@ export function VoiceSettingsPanel({
 		>
 			<div
 				aria-describedby={hintId}
-				aria-label="Microphone mode"
+				aria-label={mediaText().micMode}
 				className="segmented-control voice-mode-control"
 				data-state={mode === "open-mic" ? "second" : "first"}
 				onKeyDown={(event) => {
@@ -44,13 +45,13 @@ export function VoiceSettingsPanel({
 			>
 				<VoiceModeButton
 					active={mode === "push-to-talk"}
-					label="Push to talk"
+					label={mediaText().pushToTalk}
 					mode="push-to-talk"
 					onSelect={() => onModeChange("push-to-talk")}
 				/>
 				<VoiceModeButton
 					active={mode === "open-mic"}
-					label="Open mic"
+					label={mediaText().openMic}
 					mode="open-mic"
 					onSelect={() => onModeChange("open-mic")}
 				/>
@@ -66,10 +67,10 @@ export function VoiceSettingsPanel({
 				)}
 				<div className="voice-mode-hint-copy">
 					<p className="voice-mode-hint-title">
-						{pushToTalk ? "Hold V to talk" : "Microphone stays on"}
+						{pushToTalk ? mediaText().holdToTalk : mediaText().micStaysOn}
 					</p>
 					{pushToTalk ? (
-						<p className="voice-mode-hint-description">Release to mute.</p>
+						<p className="voice-mode-hint-description">{mediaText().release}</p>
 					) : null}
 				</div>
 			</div>

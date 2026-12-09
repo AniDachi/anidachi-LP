@@ -1,3 +1,4 @@
+import { settingsText } from "./i18n/settings";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { storage } from "wxt/utils/storage";
 import {
@@ -92,7 +93,7 @@ export function useRoomJoinDefaults(
 					return;
 				}
 				setReady(true);
-				setError("Couldn't load room defaults.");
+				setError(settingsText().loadDefaults);
 			});
 
 		return () => {
@@ -138,7 +139,7 @@ export function useRoomJoinDefaults(
 							preferencesRef.current = appliedRef.current;
 							setPreferences(appliedRef.current);
 							setSaving(false);
-							setError("Couldn't save room defaults.");
+							setError(settingsText().saveDefaults);
 						}
 					}
 				});

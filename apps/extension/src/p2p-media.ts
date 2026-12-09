@@ -1,3 +1,4 @@
+import { mediaText } from "./i18n/media";
 import type {
   P2PIceCandidate,
   P2PSignal,
@@ -4811,15 +4812,15 @@ function formatCameraErrorMessage(error: unknown): string {
     name === "PermissionDeniedError" ||
     name === "SecurityError"
   ) {
-    return "Camera access is blocked. Allow camera permission and try again.";
+    return mediaText().cameraBlocked;
   }
   if (name === "NotFoundError" || name === "DevicesNotFoundError") {
-    return "Camera not found. Connect a camera and try again.";
+    return mediaText().cameraMissing;
   }
   if (name === "OverconstrainedError" || name === "ConstraintNotSatisfiedError") {
-    return "Camera settings are not supported by this device.";
+    return mediaText().cameraSettings;
   }
-  return "Camera is unavailable. Close other apps using it and try again.";
+  return mediaText().cameraBusy;
 }
 
 function microphoneErrorName(error: unknown): string {
@@ -4861,21 +4862,21 @@ function formatMicrophoneErrorMessage(error: unknown): string {
     name === "PermissionDeniedError" ||
     name === "SecurityError"
   ) {
-    return "Microphone access is blocked. Allow microphone access and try again.";
+    return mediaText().micBlocked;
   }
   if (name === "NotFoundError" || name === "DevicesNotFoundError") {
-    return "Microphone not found. Connect a microphone and try again.";
+    return mediaText().micMissing;
   }
   if (name === "NotReadableError" || name === "TrackStartError") {
-    return "Microphone is busy. Close other apps using it and try again.";
+    return mediaText().micBusy;
   }
   if (name === "OverconstrainedError" || name === "ConstraintNotSatisfiedError") {
-    return "Microphone settings are not supported by this device.";
+    return mediaText().micSettings;
   }
   if (name === "TypeError") {
-    return "Microphone settings are invalid. Reload the page and try again.";
+    return mediaText().micInvalid;
   }
-  return "Microphone is unavailable. Turn it off and try again.";
+  return mediaText().micFailed;
 }
 
 function toP2PIceCandidate(

@@ -8,7 +8,7 @@ export const capsuleFriendsStyles = `
 .cf-window { position: relative; padding: 0 13px 9px; border-radius: 15px; overflow: hidden; opacity: 0; transform: translateY(-3px); transition: opacity 110ms ease, transform 180ms ease; }
 .cf-reveal[data-open=true] .cf-window { opacity: 1; transform: none; transition: opacity 220ms ease 65ms, transform 300ms cubic-bezier(.22,1,.36,1) 65ms; }
 .cf-frame { position: absolute; left: 0; top: -14px; width: 100%; height: calc(100% + 14px); overflow: visible; pointer-events: none; filter: drop-shadow(0 8px 12px rgba(0,0,0,.22)); }
-.mini-panel:has(.capsule-friends-panel[data-open=true]) button[aria-label="Close friends and groups"] { border-color: rgba(255,173,99,.65); background: var(--ad-accent-soft); color: #ffad63; box-shadow: inset 0 1px 0 rgba(255,255,255,.045); }
+.mini-panel:has(.capsule-friends-panel[data-open=true]) button[data-friends-toggle][aria-expanded=true] { border-color: rgba(255,173,99,.65); background: var(--ad-accent-soft); color: #ffad63; box-shadow: inset 0 1px 0 rgba(255,255,255,.045); }
 .cf-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 49px; }
 .cf-tabs { display: flex; align-self: stretch; align-items: stretch; gap: 14px; flex-shrink: 0; }
 .capsule-friends-panel button { font-family: inherit; cursor: pointer; }

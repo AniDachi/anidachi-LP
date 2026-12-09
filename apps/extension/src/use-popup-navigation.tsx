@@ -1,3 +1,4 @@
+import { popupText } from "./i18n/popup";
 import { type ReactNode, type RefObject, useCallback, useLayoutEffect, useState } from "react";
 import type { PopupTab } from "./popup-app";
 import { DEFAULT_POPUP_TAB, readPopupView, writePopupNavigation } from "./popup-view-state";
@@ -6,9 +7,9 @@ export function PopupRetainedPanel({ active, tab, children, pending = false }: {
   const [visited, setVisited] = useState(active);
   if (active && !visited) setVisited(true);
   if (pending) {
-    const title = { resources: "Watch history", friends: "People", inbox: "Inbox", rooms: "Rooms" }[tab];
+    const title = { resources: popupText().history, friends: popupText().people, inbox: popupText().inbox, rooms: popupText().rooms }[tab];
     return <div data-popup-tab={tab} hidden={!active} aria-busy="true">
-      <p className="popup-empty">{title} will appear once your account is checked.</p>
+      <p className="popup-empty">{popupText().afterCheck(title)}</p>
     </div>;
   }
   return <div data-popup-tab={tab} hidden={!active}>{active || visited ? children : null}</div>;

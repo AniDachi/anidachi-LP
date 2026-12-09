@@ -911,6 +911,7 @@ function RoomScene({
 													type="button"
 													className="panel-icon-action reveal-action"
 													data-demo-target="invite-menu"
+													data-friends-toggle=""
 													aria-label={
 														invitePanelOpen
 															? "Close friends and groups"

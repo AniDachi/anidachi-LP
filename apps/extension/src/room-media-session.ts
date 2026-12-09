@@ -1,3 +1,4 @@
+import { mediaText } from "./i18n/media";
 import type {
 	MediaIntent,
 	ParticipantMediaState,
@@ -105,7 +106,7 @@ export class RoomMediaSession {
 
 	interruptSeatCommands(): void {
 		for (const userId of this.seatRequests.keys()) {
-			this.seatControls.set(userId, {pending: false, error: "Connection interrupted. Check the seat and try again."});
+			this.seatControls.set(userId, {pending: false, error: mediaText().interrupted});
 		}
 		this.seatRequests.clear();
 	}
@@ -219,10 +220,10 @@ export class RoomMediaSession {
 				if (command.requestId !== event.requestId || command.targetParticipantSessionId !== event.targetParticipantSessionId) continue;
 				this.seatRequests.delete(userId);
 				const error = event.code === "OK" ? undefined : event.code === "MEDIA_LIMIT_REACHED"
-					? "All media seats are in use. Free a seat first."
-					: event.code === "MEDIA_STALE_SESSION" ? "Participant reconnected. Try again."
-					: event.code === "MEDIA_STALE_SEAT_REVISION" ? "The seat changed. Check its state and try again."
-					: "Could not change the media seat. Try again.";
+					? mediaText().allSeatsUsed
+					: event.code === "MEDIA_STALE_SESSION" ? mediaText().reconnected
+					: event.code === "MEDIA_STALE_SEAT_REVISION" ? mediaText().seatChanged
+					: mediaText().seatFailed;
 				this.seatControls.set(userId, {pending: false, ...(error ? {error} : {})});
 				return true;
 			}
@@ -284,11 +285,11 @@ export class RoomMediaSession {
 			this.accepted.delete(event.media);
 			this.error =
 				event.code === "MEDIA_LIMIT_REACHED"
-					? event.media === "camera" ? "All 4 cameras are in use" : "All microphone places are occupied. Try again when one is free."
-					: event.code === "MEDIA_SEAT_REQUIRED" ? "Media seat required"
-					: event.code === "MEDIA_CAPABILITY_EXPIRED" ? "Media access expired. Rejoin the room."
-					: event.code === "MEDIA_STALE_INTENT" ? "Media state changed. Try again."
-					: "Could not update media. Try again.";
+					? event.media === "camera" ? mediaText().camerasFull : mediaText().micsFull
+					: event.code === "MEDIA_SEAT_REQUIRED" ? mediaText().seatRequired
+					: event.code === "MEDIA_CAPABILITY_EXPIRED" ? mediaText().expired
+					: event.code === "MEDIA_STALE_INTENT" ? mediaText().changed
+					: mediaText().updateFailed;
 		} else if (
 			intent.revocationEpoch === event.state[`${event.media}RevocationEpoch`] &&
 			event.state[`${event.media}IntentSequence`] === intent.intentSequence

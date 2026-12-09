@@ -1,3 +1,4 @@
+import { errorsText } from "./i18n/errors";
 import { RoomApiError } from "./room-client";
 
 // One deadline covers both response headers and body decoding. Abort alone is
@@ -13,7 +14,7 @@ export async function withInvitationHttpDeadline<T>(
       request(controller.signal),
       new Promise<never>((_, reject) => {
         timer = setTimeout(() => {
-          reject(new RoomApiError("Invitation request timed out. Try again.", code));
+          reject(new RoomApiError(errorsText().inviteTimeout, code));
           controller.abort();
         }, 10_000);
       }),

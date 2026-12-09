@@ -1,3 +1,4 @@
+import { historyText } from "./i18n/history";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLayoutEffect, useRef, useState } from "react";
 import type { PopupProviderGroup } from "./popup-watch-history";
@@ -58,7 +59,7 @@ export function PopupPlatformCarousel({ groups, selected, onSelect }: {
 		: groups.map((_, position) => position);
 
 	return (
-		<div className="popup-platform-carousel" role="group" aria-label="Filter history by platform"
+		<div className="popup-platform-carousel" role="group" aria-label={historyText().filterPlatform}
 			onKeyDown={event => {
 				if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
 				event.preventDefault();
@@ -72,7 +73,7 @@ export function PopupPlatformCarousel({ groups, selected, onSelect }: {
 				requestAnimationFrame(() => carousel.querySelector<HTMLButtonElement>('button[aria-pressed="true"]:not(:disabled)')?.focus());
 			}}>
 			<button type="button" className="popup-platform-all" aria-pressed={index < 0}
-				onClick={() => onSelect(null)}>All</button>
+				onClick={() => onSelect(null)}>{historyText().all}</button>
 			<div ref={space} className="popup-platform-choices">
 				<div ref={row} className="popup-platform-inline" aria-hidden={overflow || undefined} inert={overflow}>
 					{groups.map(group => (
@@ -84,7 +85,7 @@ export function PopupPlatformCarousel({ groups, selected, onSelect }: {
 					))}
 				</div>
 				{overflow && <div className="popup-platform-wheel">
-					<button type="button" className="popup-platform-arrow" aria-label="Previous platform"
+					<button type="button" className="popup-platform-arrow" aria-label={historyText().previousPlatform}
 						onClick={() => step(-1)}><ChevronLeft size={15} /></button>
 					<div className="popup-platform-slots">
 						{positions.map(position => {
@@ -102,7 +103,7 @@ export function PopupPlatformCarousel({ groups, selected, onSelect }: {
 							);
 						})}
 					</div>
-					<button type="button" className="popup-platform-arrow" aria-label="Next platform"
+					<button type="button" className="popup-platform-arrow" aria-label={historyText().nextPlatform}
 						onClick={() => step(1)}><ChevronRight size={15} /></button>
 				</div>}
 			</div>

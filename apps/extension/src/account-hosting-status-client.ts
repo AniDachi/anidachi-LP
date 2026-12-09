@@ -1,3 +1,4 @@
+import { errorsText } from "./i18n/errors";
 import type { Free20Request } from "./free20-abuse-client";
 import { ACCOUNT_HOSTING_OWNER_HEADER, acceptAccountHostingStatus, type AccountHostingStatus } from "@anidachi/protocol";
 import { getStoredAuthTokens, isSameExtensionAuthSession } from "./auth-tokens";
@@ -108,5 +109,5 @@ export async function requestAccountHostingStatus(ownerUserId: string, fresh = f
     const status = acceptAccountHostingStatus(ownerUserId, response.status);
     if (status) return { mode: "free20", status };
   }
-  throw new Error("Hosting time unavailable");
+  throw new Error(errorsText().hostingTime);
 }

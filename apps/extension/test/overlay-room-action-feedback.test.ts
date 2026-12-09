@@ -1,6 +1,6 @@
+import { roomText } from "../src/i18n/room";
 import { describe, expect, it } from "vitest";
 import {
-  ACTIVE_ROOM_CONFLICT_MESSAGE,
   copyRoomInviteText,
   getPrimaryRoomActionKind,
   getPrimaryRoomActionLabel,
@@ -10,7 +10,7 @@ import {
 
 describe("overlay room action feedback", () => {
   it("uses one stable message for an active-room conflict", () => {
-    expect(ACTIVE_ROOM_CONFLICT_MESSAGE).toBe("You already have an active watch room.");
+    expect(roomText().active).toBe("You already have an active watch room.");
   });
 
   it("keeps the create label stable during admission", () => {

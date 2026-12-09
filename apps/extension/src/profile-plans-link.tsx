@@ -1,3 +1,4 @@
+import { quotaText } from "./i18n/quota";
 import { ArrowUpRight } from "lucide-react";
 import { WEB_HTTP_BASE } from "./constants";
 
@@ -9,7 +10,7 @@ export function ProfilePlansLink() {
       target="_blank"
       rel="noopener noreferrer"
     >
-      View plans<ArrowUpRight size={11} aria-hidden="true" />
+      {quotaText().plans}<ArrowUpRight size={11} aria-hidden="true" />
     </a>
   );
 }
