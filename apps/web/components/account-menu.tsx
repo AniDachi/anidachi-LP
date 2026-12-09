@@ -1,4 +1,6 @@
 "use client";
+import { useTranslate } from "@/components/message";
+
 
 import { clearAccountPreloads } from "@/lib/account-navigation-preload";
 import { useEffect, useId, useRef, useState } from "react";
@@ -8,6 +10,7 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, ChevronRight, CircleHelp, Crown, Library, LogOut, User, Users } from "lucide-react";
 
 export type NavUser = {
+  siteLanguage?: string;
   displayName: string;
   avatarUrl: string | null;
   email: string;
@@ -19,13 +22,14 @@ const destinations = [
   { href: "/account/friends", label: "Friends & Groups", Icon: Users },
   { href: "/account/billing", label: "Subscription", Icon: Crown },
   { href: "/account/profile", label: "Profile", Icon: User },
-];
+] as const;
 
 export function UserMenu({ user, compact = false, onOpen }: {
   user: NavUser;
   compact?: boolean;
   onOpen?: () => void;
 }) {
+  const tr = useTranslate();
   const [open, setOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const signOutInFlight = useRef(false);
@@ -69,11 +73,11 @@ export function UserMenu({ user, compact = false, onOpen }: {
       try {
         clearAccountPreloads();
         const response = await fetch("/api/auth/logout", { method: "POST" });
-        if (!response.ok) throw new Error("Sign out failed");
+        if (!response.ok) throw new Error(tr("Sign out failed"));
         window.location.href = "/";
       } catch {
         setOpen(true);
-        setError("Could not sign out. Please try again.");
+        setError(tr("Could not sign out. Please try again."));
       } finally { signOutInFlight.current = false; setSigningOut(false); }
     };
     // Preserve the account editor's Save / Discard / Stay interception.
@@ -89,14 +93,14 @@ export function UserMenu({ user, compact = false, onOpen }: {
   return (
     <div ref={ref} className={`site-account-menu${compact ? " site-account-menu-compact" : ""}`}>
       <button ref={trigger} type="button" className="site-account-trigger"
-        aria-label="Account menu" aria-expanded={open} aria-controls={id}
+        aria-label={tr("Account menu")} aria-expanded={open} aria-controls={id}
         onClick={() => { if (!open) onOpen?.(); setOpen(!open); }}>
         {avatar(32)}
         <span className="site-account-trigger-name">{user.displayName}</span>
         <ChevronDown className="site-account-chevron" size={15} aria-hidden="true" />
       </button>
       {open && (
-        <nav id={id} aria-label="Account shortcuts" className="site-account-panel">
+        <nav id={id} aria-label={tr("Account shortcuts")} className="site-account-panel">
           <div className="site-account-summary">
             {avatar(44)}
             <div className="site-account-details">
@@ -113,7 +117,7 @@ export function UserMenu({ user, compact = false, onOpen }: {
                 aria-current={pathname === href ? "page" : undefined}
                 onClick={() => setOpen(false)}>
                 <Icon size={20} aria-hidden="true" />
-                <span>{label}</span>
+                <span>{tr(label)}</span>
                 <ChevronRight size={16} className="site-account-item-arrow" aria-hidden="true" />
               </Link>
             ))}
@@ -121,10 +125,10 @@ export function UserMenu({ user, compact = false, onOpen }: {
           <div className="site-account-footer">
             <Link href="/account/help" className="site-account-item" onClick={() => setOpen(false)}
               aria-current={pathname === "/account/help" ? "page" : undefined}>
-              <CircleHelp size={20} aria-hidden="true" /><span>Help</span>
+              <CircleHelp size={20} aria-hidden="true" /><span>{tr("Help")}</span>
             </Link>
             <button type="button" className="site-account-item" disabled={signingOut} onClick={handleSignOut}>
-              <LogOut size={20} aria-hidden="true" /><span>{signingOut ? "Signing out…" : "Sign out"}</span>
+              <LogOut size={20} aria-hidden="true" /><span>{signingOut ? tr("Signing out…") : tr("Sign out")}</span>
             </button>
             {error && <p role="alert" className="site-account-error">{error}</p>}
           </div>

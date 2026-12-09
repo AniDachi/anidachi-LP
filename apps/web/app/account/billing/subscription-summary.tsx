@@ -1,4 +1,8 @@
 "use client";
+import {useSiteHref} from "@/components/site-language";
+import {useSiteLanguage} from "@/components/site-language";
+import { useTranslate } from "@/components/message";
+
 
 import { ArrowLeft, ArrowRight, ExternalLink, RefreshCw } from "lucide-react";
 import Link from "next/link";
@@ -34,6 +38,7 @@ export function BillingSummaryCard({
 	children: ReactNode;
 	hidden?: boolean;
 }) {
+  const tr = useTranslate();
 	return (
 		<div className="billing-summary-card" hidden={hidden}>
 			<div className="billing-summary-details">
@@ -42,7 +47,7 @@ export function BillingSummaryCard({
 					className={`billing-summary-plan${plan === "Free" ? " billing-summary-plan-free" : ""}`}
 				>
 					{plan}
-					<span className="sr-only"> subscription</span>
+					<span className="sr-only"> {tr("subscription")}</span>
 				</h2>
 				<p className="billing-summary-primary">{primary}</p>
 				{secondary && <p className="billing-summary-secondary">{secondary}</p>}
@@ -74,6 +79,8 @@ export function SubscriptionSummary({
 	onPayment?: () => void;
 	hidden?: boolean;
 }) {
+ const displayLocale=useSiteLanguage();
+  const tr = useTranslate();
 	const timeZone = useBillingTimeZone();
 	const trial = s.trial?.stage === "trial" ? s.trial : undefined;
 	const paid = s.status === "active" && (!s.trial || s.trial.stage === "paid");
@@ -93,7 +100,7 @@ export function SubscriptionSummary({
 		? new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone }).format(
 				date,
 			)
-		: "Date unavailable";
+		: tr("Date unavailable");
 	const time = date
 		? new Intl.DateTimeFormat("en", {
 				hour: "numeric",
@@ -112,79 +119,79 @@ export function SubscriptionSummary({
 			? trial.renewalEnabled || trial.renewalState === "enabled"
 			: Boolean(trial && !off);
 	const status = trial
-		? "Access active"
+		? tr("Access active")
 		: paid
 			? off
-				? "Renewal off"
-				: "Active subscription"
+				? tr("Renewal off")
+				: tr("Active subscription")
 			: subscriptionStatusLabel(s);
 	const secondary = trial
-		? `${time} · Your local time`
+		? tr("{0} · Your local time", time)
 		: paid
-			? `${off ? "Paid until" : "Next payment"} · ${dateText}`
-			: `Current account access: ${names[accountPlan]}.`;
+			? `${off ? tr("Paid until") : tr("Next payment")} · ${dateText}`
+			: tr("Current account access: {0}.", names[accountPlan]);
 	const note = pending
-		? "A renewal change is being confirmed."
+		? tr("A renewal change is being confirmed.")
 		: trial
 			? enabled
-				? "Renewal is enabled. Your first payment is scheduled for the date shown."
-				: "No automatic charges."
+				? tr("Renewal is enabled. Your first payment is scheduled for the date shown.")
+				: tr("No automatic charges.")
 			: paid
 				? off
-					? `No further renewal payments. ${plan} stays active until this date.`
-					: "Renews automatically. Cancel anytime."
+					? tr("No further renewal payments. {0} stays active until this date.", plan)
+					: tr("Renews automatically. Cancel anytime.")
 				: processing
-					? "Your first payment is being confirmed."
+					? tr("Your first payment is being confirmed.")
 					: attention
-						? "Payment has not been completed."
+						? tr("Payment has not been completed.")
 						: s.trial?.stage === "ended"
-							? "Your access period has ended."
+							? tr("Your access period has ended.")
 							: s.status === "paused"
-								? "This subscription is paused."
-								: "Refresh your status or contact support for help.";
+								? tr("This subscription is paused.")
+								: tr("Refresh your status or contact support for help.");
 	const actionTitle = pending
-		? "Renewal pending"
+		? tr("Renewal pending")
 		: trial
 			? enabled
-				? "Manage your renewal"
-				: "Keep watching together"
+				? tr("Manage your renewal")
+				: tr("Keep watching together")
 			: paid
-				? "Manage your plan"
+				? tr("Manage your plan")
 				: processing
-					? "Confirming your payment"
+					? tr("Confirming your payment")
 					: onPayment
-						? "Complete your payment"
-						: "Check your subscription";
+						? tr("Complete your payment")
+						: tr("Check your subscription");
 	const actionDescription = pending
-		? "Review the pending change and check its status."
+		? tr("Review the pending change and check its status.")
 		: trial
 			? enabled
-				? "Review or cancel your renewal before the first payment."
-				: `Keep ${plan} after your current access period.`
+				? tr("Review or cancel your renewal before the first payment.")
+				: tr("Keep {0} after your current access period.", plan)
 			: paid
-				? "Manage renewal and billing preferences."
+				? tr("Manage renewal and billing preferences.")
 				: processing
-					? `Temporary access lasts at most until ${formatBillingTime(s.trial!.pendingUntil, timeZone)}. This is not yet a paid period.`
+					? tr("Temporary access lasts at most until {0}. This is not yet a paid period.", formatBillingTime(s.trial!.pendingUntil, timeZone,displayLocale))
 					: onPayment
-						? `Complete payment in Stripe to activate ${plan}.`
+						? tr("Complete payment in Stripe to activate {0}.", plan)
 						: accountPlan === "free"
-							? "You can still join friends for free."
-							: `Your current account access is ${names[accountPlan]}.`;
+							? tr("You can still join friends for free.")
+							: tr("Your current account access is {0}.", names[accountPlan]);
 	const manageFirst = pending || Boolean(trial) || paid;
 	const action = manageFirst ? onManage : (onPayment ?? onRefresh);
 	const actionLabel = pending
-		? "View renewal status"
+		? tr("View renewal status")
 		: trial
 			? enabled
-				? "Manage renewal"
+				? tr("Manage renewal")
 				: trial.mode === "cardless"
-					? "Set up renewal"
-					: "Manage access"
+					? tr("Set up renewal")
+					: tr("Manage access")
 			: paid
-				? "Manage subscription"
+				? tr("Manage subscription")
 				: onPayment
-					? "Complete payment in Stripe"
-					: "Refresh status";
+					? tr("Complete payment in Stripe")
+					: tr("Refresh status");
 	return (
 		<BillingSummaryCard
 			status={status}
@@ -192,17 +199,17 @@ export function SubscriptionSummary({
 			hidden={hidden}
 			primary={
 				trial ? (
-					`Active until ${dateText}`
+					tr("Active until {0}", dateText)
 				) : price ? (
 					<>
-						{formatMonthlyPrice(price)}
+						{formatMonthlyPrice(price,displayLocale)}
 						<span>
 							{" "}
-							/ {billingPeriodUnit(s.price?.billingPeriod ?? "monthly")}
+							/ {tr(billingPeriodUnit(s.price?.billingPeriod ?? "monthly"))}
 						</span>
 					</>
 				) : (
-					"Amount unavailable"
+					tr("Amount unavailable")
 				)
 			}
 			secondary={secondary}
@@ -213,31 +220,30 @@ export function SubscriptionSummary({
 						<span className="billing-summary-access">
 							{native
 								? s.promotion.nextPrice
-									? "40% off your next monthly renewal only."
-									: "This discount applies to monthly billing only."
-								: "40% off your first 3 months."}
+									? tr("40% off your next monthly renewal only.")
+									: tr("This discount applies to monthly billing only.")
+								: tr("40% off your first 3 months.")}
 							{(!native || s.promotion.nextPrice) &&
 							(s.price ?? s.monthlyPrice) ? (
 								<>
 									{" "}
-									Then {formatMonthlyPrice((s.price ?? s.monthlyPrice)!)} /
-									month.
+									{tr("Then")} {formatMonthlyPrice((s.price ?? s.monthlyPrice)!,displayLocale)} {tr("/ month.")}
 								</>
 							) : native ? (
 								""
 							) : (
-								" Then the regular monthly price."
+								tr(" Then the regular monthly price.")
 							)}
 						</span>
 					)}
 					{s.promotion?.state === "unavailable" && (
 						<span className="billing-summary-access">
-							Refresh to check your discount and next payment.
+							{tr("Refresh to check your discount and next payment.")}
 						</span>
 					)}
 					{(trial || paid) && accountPlan !== s.planCode && (
 						<span className="billing-summary-access">
-							Current account access: {names[accountPlan]}.
+							{tr("Current account access:")} {names[accountPlan]}.
 						</span>
 					)}
 				</>
@@ -269,7 +275,7 @@ export function SubscriptionSummary({
 					disabled={busy}
 					onClick={onManage}
 				>
-					View billing details <ArrowRight size={16} aria-hidden />
+					{tr("View billing details")} <ArrowRight size={16} aria-hidden />
 				</button>
 			)}
 		</BillingSummaryCard>
@@ -296,6 +302,7 @@ export function SubscriptionPresentation({
 	onRefresh: () => void;
 	onPayment?: () => void;
 }) {
+  const tr = useTranslate();
 	const details = useRef<HTMLDetailsElement>(null);
 	const wasOpen = useRef(open);
 	useEffect(() => {
@@ -331,7 +338,7 @@ export function SubscriptionPresentation({
 				onToggle={(event) => onOpenChange(event.currentTarget.open)}
 			>
 				<summary>
-					<ArrowLeft size={18} aria-hidden /> Subscription
+					<ArrowLeft size={18} aria-hidden /> {tr("Subscription")}
 				</summary>
 				<div
 					className={`billing-summary-management-body${cardless ? "" : " billing-paid-management"}`}
@@ -347,13 +354,13 @@ export function SubscriptionPresentation({
 									: subscription.planCode === "plus"
 										? "Plus"
 										: "Free"}{" "}
-								subscription
+								{tr("subscription")}
 							</h2>
 						</header>
 					)}
 					{accountPlan !== subscription.planCode && (
 						<p className="billing-management-access">
-							Current account access:{" "}
+							{tr("Current account access:")}{" "}
 							{accountPlan === "pro"
 								? "Pro"
 								: accountPlan === "plus"
@@ -375,31 +382,33 @@ export function EndedTrialSummary({
 }: {
 	hostingMode?: "unknown" | "legacy" | "free20";
 }) {
+ const siteHref=useSiteHref();
+  const tr = useTranslate();
 	return (
-		<section className="billing-ended" aria-label="Access ended">
+		<section className="billing-ended" aria-label={tr("Access ended")}>
 			<div className="billing-ended-message">
 				<h2>
-					Your <span>access period</span> has ended.
+					{tr("Your")} <span>{tr("access period")}</span> {tr("has ended.")}
 				</h2>
 				<p>
 					{hostingMode === "free20"
-						? "Free includes daily host time. Choose Plus or Pro for hosting without a daily time limit."
+						? tr("Free includes daily host time. Choose Plus or Pro for hosting without a daily time limit.")
 						: hostingMode === "legacy"
-							? "Choose Plus or Pro to create rooms again."
-							: "Check your current hosting access, or explore Plus and Pro."}
+							? tr("Choose Plus or Pro to create rooms again.")
+							: tr("Check your current hosting access, or explore Plus and Pro.")}
 				</p>
 				<Link
 					className="billing-summary-button billing-ended-button"
-					href="/pricing"
+					href={siteHref("/pricing")}
 				>
-					Choose a plan <ArrowRight size={22} aria-hidden />
+					{tr("Choose a plan")} <ArrowRight size={22} aria-hidden />
 				</Link>
 			</div>
 			<div className="billing-ended-access">
-				<p className="billing-ended-label">Current plan</p>
+				<p className="billing-ended-label">{tr("Current plan")}</p>
 				<h3>Free</h3>
 				<p className="billing-ended-note">
-					You can still join friends for free.
+					{tr("You can still join friends for free.")}
 				</p>
 			</div>
 		</section>

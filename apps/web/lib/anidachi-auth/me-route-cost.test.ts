@@ -104,7 +104,7 @@ test("account response uses one user read and preserves custom public profile", 
     });
     assert.equal(calls.filter(call => call.table === "users").length, 1);
     assert.equal(calls.length, 2);
-    assert.equal(calls[0].select, "id,email,display_name,avatar_url,plan");
+    assert.equal(calls[0].select, "id,email,display_name,avatar_url,plan,site_locale");
     assert.equal(calls[1].select, "user_id,handle,display_name,avatar_url");
   });
 });
@@ -152,7 +152,7 @@ test("account render reuses its user read and preserves the public profile", asy
     assert.equal(result.profile?.display_name, profile.display_name);
     assert.equal(calls.filter(call => call.table === "users").length, 1);
     assert.equal(calls.length, 2);
-    assert.equal(calls[0].select, "id,email,display_name,avatar_url,plan");
+    assert.equal(calls[0].select, "id,email,display_name,avatar_url,plan,site_locale");
   });
 });
 
@@ -272,7 +272,7 @@ test("two failures use the same HTTP owner and columns for this request only", a
     assert.equal(fallback.status, 200);
     assert.deepEqual(await fallback.json(), await normal.json());
     assert.deepEqual(calls.map(c => c.select), [
-      "id,email,display_name,avatar_url,plan", "user_id,handle,display_name,avatar_url",
+      "id,email,display_name,avatar_url,plan,site_locale", "user_id,handle,display_name,avatar_url",
     ]);
   }));
 });

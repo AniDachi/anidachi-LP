@@ -29,14 +29,14 @@ export type BillingTrial = {
 	stage: "trial" | "processing" | "payment_required" | "ended" | "paid";
 	pendingUntil: string;
 };
-export function formatMonthlyPrice(price: MonthlyPrice): string {
-	return new Intl.NumberFormat("en-US", {
+export function formatMonthlyPrice(price: MonthlyPrice, locale = "en-US"): string {
+	return new Intl.NumberFormat(locale, {
 		style: "currency",
 		currency: price.currency,
 	}).format(price.unitAmount / 100);
 }
-export function formatBillingTime(value: string, timeZone?: string): string {
-	return new Date(value).toLocaleString("en-US", {
+export function formatBillingTime(value: string, timeZone?: string, locale="en-US"): string {
+	return new Date(value).toLocaleString(locale, {
 		year: "numeric",
 		month: "short",
 		day: "numeric",

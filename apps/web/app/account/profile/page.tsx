@@ -1,3 +1,6 @@
+
+import { translator } from "@/lib/locale/messages";
+import { accountLanguage } from "@/lib/locale/account";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getAccountIdentity } from "@/lib/anidachi-auth/account-identity";
@@ -12,6 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ProfilePage() {
+  const tr = translator(await accountLanguage());
   const session = await getSession();
   if (!session) redirect("/login?next=%2Faccount%2Fprofile");
   const { user, profile } = await getAccountIdentity(session.userId);
@@ -22,7 +26,7 @@ export default async function ProfilePage() {
       email={session.email}
       initialProfile={{
         displayName:
-          profile?.display_name ?? user?.display_name ?? "AniDachi user",
+          profile?.display_name ?? user?.display_name ?? tr("AniDachi user"),
         handle: profile?.handle ?? null,
         avatarUrl: profile?.avatar_url ?? user?.avatar_url ?? null,
       }}

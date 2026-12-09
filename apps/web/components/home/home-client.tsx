@@ -29,7 +29,7 @@ export function HomeClient({
 			className={`${styles.page} min-h-screen bg-ani-canvas`}
 		>
 			<Hero locale={locale} />
-			<ChromeExtensionDemo title={de ? "So sieht es aus" : "Watch movies and shows together online"} />
+			<ChromeExtensionDemo title={locale==="pt-BR" ? "Veja como é assistir com amigos" : de ? "So sieht es aus" : "Watch movies and shows together online"} />
 			<HowItWorks locale={locale} />
 			<UpcomingPlatforms locale={locale} />
 			<CompareTable locale={locale} />
@@ -39,7 +39,7 @@ export function HomeClient({
 			) : (
 				<PricingSelection />
 			)}
-			<StoreReviews title={de ? UI_STRINGS.de.reviewsTitle : undefined} />
+			<StoreReviews title={locale==="en" ? undefined : UI_STRINGS[locale].reviewsTitle} />
 			<HomeFAQ locale={locale} />
 		</main>
 	);

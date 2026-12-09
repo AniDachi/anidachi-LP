@@ -1,4 +1,6 @@
 "use client";
+import { useTranslate } from "@/components/message";
+
 
 import { useEffect, useState, type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
@@ -12,6 +14,7 @@ export function RoomInviteExtensionStep({ extensionId, initialMobile, children }
   initialMobile: boolean;
   children?: ReactNode;
 }) {
+  const tr = useTranslate();
   const [available, setAvailable] = useState<boolean | null>(null);
 
   useEffect(() => {
@@ -43,18 +46,19 @@ export function RoomInviteExtensionStep({ extensionId, initialMobile, children }
   }, [extensionId, initialMobile]);
 
   if (!extensionId || initialMobile || available) return children;
-  if (available === null) return <><span role="status" className={styles.note}>Checking extension…</span><noscript>{children}</noscript></>;
+  if (available === null) return <><span role="status" className={styles.note}>{tr("Checking extension…")}</span><noscript>{children}</noscript></>;
   return <InviteInstallPrompt />;
 }
 
 export function InviteInstallPrompt() {
+  const tr = useTranslate();
   return (
     <a className={styles.primary} href={CHROME_WEB_STORE_URL} target="_blank" rel="noopener noreferrer"
       aria-labelledby="ticket-install-label" aria-describedby="ticket-install-note">
       <span className={styles.installLabel} id="ticket-install-label">
-        <span>Install extension</span><ArrowRight aria-hidden="true" />
+        <span>{tr("Install extension")}</span><ArrowRight aria-hidden="true" />
       </span>
-      <span className={styles.installNote} id="ticket-install-note">Then return to this tab to watch together.</span>
+      <span className={styles.installNote} id="ticket-install-note">{tr("Then return to this tab to watch together.")}</span>
     </a>
   );
 }

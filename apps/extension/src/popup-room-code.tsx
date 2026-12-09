@@ -1,3 +1,4 @@
+import { websiteForViewer } from "./i18n/website";
 import { systemNotice } from "./i18n/feedback";
 import { roomText } from "./i18n/room";
 import {
@@ -55,7 +56,7 @@ export function PopupRoomCode({ onFocus }: { onFocus?: () => void }) {
 			if (!response.ok) throw new Error("Unavailable");
 			const path = roomCodeInvitePath(await response.json());
 			if (controller.signal.aborted) throw new Error("Cancelled");
-			await chrome.tabs.create({ url: new URL(path, WEB_HTTP_BASE).href });
+			await chrome.tabs.create({ url: websiteForViewer(new URL(path, WEB_HTTP_BASE)) });
 			window.close();
 		} catch {
 			setError(roomText().inviteFailed);

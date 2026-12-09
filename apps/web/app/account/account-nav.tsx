@@ -1,4 +1,6 @@
 "use client";
+import { useTranslate } from "@/components/message";
+
 
 import Link from "next/link";
 import { preloadAccountNavigation } from "@/lib/account-navigation-preload";
@@ -18,6 +20,7 @@ const SECONDARY = [
 ] as const;
 
 export function AccountNav({ ownerUserId }: { ownerUserId?: string }) {
+  const tr = useTranslate();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -25,8 +28,8 @@ export function AccountNav({ ownerUserId }: { ownerUserId?: string }) {
   const trigger = useRef<HTMLButtonElement>(null);
   const id = useId();
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
-  const currentLabel = [...PRIMARY, ...SECONDARY].find(item => isActive(item.href))?.label
-    ?? (isActive("/account/profile") ? "Profile" : "Your account");
+  const currentItem = [...PRIMARY, ...SECONDARY].find(item => isActive(item.href))?.label;
+  const currentLabel = currentItem ? tr(currentItem) : (isActive("/account/profile") ? tr("Profile") : tr("Your account"));
   const close = useCallback(() => {
     dialog.current?.close();
     setOpen(false);
@@ -53,29 +56,29 @@ export function AccountNav({ ownerUserId }: { ownerUserId?: string }) {
     return () => { desktopWidth.removeEventListener("change", update); element?.close(); };
   }, [close]);
 
-  const links = (items: ReadonlyArray<{ href: string; label: string; icon: typeof BookOpen }>, mobile = false) => items.map(item => {
+  const links = (items: ReadonlyArray<{ href: string; label: import("@/lib/locale/messages").MessageId; icon: typeof BookOpen }>, mobile = false) => items.map(item => {
     const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
     const Icon = item.icon;
     return <Link key={item.href} href={item.href} prefetch={false} aria-current={active ? "page" : undefined}
       onNavigate={() => { if (ownerUserId && !active) preloadAccountNavigation(ownerUserId, item.href); if (mobile) close(); }}>
-      <Icon size={18} aria-hidden /><span>{item.label}</span>
+      <Icon size={18} aria-hidden /><span>{tr(item.label)}</span>
     </Link>;
   });
   const navigation = (mobile = false) => <div className="account-navigation">
-      <nav className="account-primary-nav" aria-label="Account sections">{links(PRIMARY, mobile)}</nav>
-      <nav className="account-secondary-nav" aria-label="Help and feedback">{links(SECONDARY, mobile)}</nav>
+      <nav className="account-primary-nav" aria-label={tr("Account sections")}>{links(PRIMARY, mobile)}</nav>
+      <nav className="account-secondary-nav" aria-label={tr("Help and feedback")}>{links(SECONDARY, mobile)}</nav>
     </div>;
 
   return <>
     <div className="account-desktop-nav" ref={desktop}>
-      <p className="account-nav-label">YOUR SPACE</p>
+      <p className="account-nav-label">{tr("YOUR SPACE")}</p>
       {navigation()}
     </div>
     <div className="account-mobile-nav-bar">
       <button ref={trigger} type="button" className="account-nav-trigger"
-        aria-label="Open account navigation" aria-haspopup="dialog" aria-expanded={open} aria-controls={id}
+        aria-label={tr("Open account navigation")} aria-haspopup="dialog" aria-expanded={open} aria-controls={id}
         onClick={() => setOpen(true)}>
-        <Menu size={19} aria-hidden /><span>Menu</span>
+        <Menu size={19} aria-hidden /><span>{tr("Menu")}</span>
       </button>
       <span className="account-current-section">{currentLabel}</span>
     </div>
@@ -88,8 +91,8 @@ export function AccountNav({ ownerUserId }: { ownerUserId?: string }) {
         if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) close();
       }}>
       <div className="account-drawer-heading">
-        <h2 id={`${id}-title`}>Your account</h2>
-        <button type="button" className="account-drawer-close" aria-label="Close account navigation" onClick={close}>
+        <h2 id={`${id}-title`}>{tr("Your account")}</h2>
+        <button type="button" className="account-drawer-close" aria-label={tr("Close account navigation")} onClick={close}>
           <X size={20} aria-hidden />
         </button>
       </div>

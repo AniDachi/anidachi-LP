@@ -1,3 +1,4 @@
+import { requestLanguageFromHeaders } from "@/lib/locale/server";
 import { browserTrialDenied } from "@/lib/anidachi-auth/trial-abuse-offer";
 import { randomUUID } from "node:crypto";
 import { type NextRequest, NextResponse } from "next/server";
@@ -147,7 +148,9 @@ export async function POST(request: NextRequest) {
 			planCode,
 			billingPeriod,
 		};
-		if (seoLandingPath) attributionMeta.seoLandingPath = seoLandingPath;
+		// Persist the language alongside the reservation so retries keep identical Stripe parameters.
+        attributionMeta.siteLocale = requestLanguageFromHeaders(request.headers);
+        if (seoLandingPath) attributionMeta.seoLandingPath = seoLandingPath;
 		if (checkoutPagePath) attributionMeta.checkoutPagePath = checkoutPagePath;
 		if (seoReferrer) attributionMeta.seoReferrer = seoReferrer;
 		if (seoUtm) attributionMeta.seoUtm = seoUtm;

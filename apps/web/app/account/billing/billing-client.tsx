@@ -1,4 +1,8 @@
 "use client";
+import {useSiteHref} from "@/components/site-language";
+import {useSiteLanguage} from "@/components/site-language";
+import { useTranslate } from "@/components/message";
+
 
 import {
 	formatBillingTime,
@@ -112,6 +116,7 @@ function BillingWorkspace({
 	trialSetupReturn,
 	manageRequested = false,
 }: BillingClientProps) {
+  const tr = useTranslate();
 	const [snapshot] = useState(() =>
 		!returnedFromPortal && initial?.overview.ownerUserId === ownerUserId
 			? initial
@@ -209,14 +214,14 @@ function BillingWorkspace({
 					}
 					if (result.ownerUserId !== ownerUserId)
 						throw new ApiError(
-							"Your signed-in account changed. Reload this page.",
+							tr("Your signed-in account changed. Reload this page."),
 							"ACCOUNT_CHANGED",
 							409,
 						);
 					const remaining =
 						billingDisplayValidityMs(result) - (Date.now() - started);
 					if (!(remaining > 0))
-						throw new Error("Subscription status expired. Please refresh.");
+						throw new Error(tr("Subscription status expired. Please refresh."));
 					const receivedAt = Date.now();
 					const serverNow =
 						Date.parse(result.serverTime ?? "") + (receivedAt - started);
@@ -265,7 +270,7 @@ function BillingWorkspace({
 						if (!actionLock.current && document.visibilityState !== "hidden")
 							void load(false);
 					}, remaining);
-					if (refresh) setNotice("Subscription status updated.");
+					if (refresh) setNotice(tr("Subscription status updated."));
 					return true;
 				} catch (failure) {
 					if (current !== version.current) return false;
@@ -289,7 +294,7 @@ function BillingWorkspace({
 					setError(
 						failure instanceof Error
 							? failure.message
-							: "Could not load your subscription. Please try again.",
+							: tr("Could not load your subscription. Please try again."),
 					);
 					return false;
 				} finally {
@@ -303,7 +308,7 @@ function BillingWorkspace({
 			});
 			return promise;
 		},
-		[ownerUserId],
+		[tr, ownerUserId],
 	);
 	const retireAccountDisplay = useCallback(() => {
 		validUntil.current = 0;
@@ -458,7 +463,7 @@ function BillingWorkspace({
 						!Number.isFinite(Date.parse(result.expiresAt))
 					)
 						throw new Error(
-							"Renewal terms could not be confirmed. Please review them again.",
+							tr("Renewal terms could not be confirmed. Please review them again."),
 						);
 					const now = Date.now();
 					const remaining =
@@ -469,7 +474,7 @@ function BillingWorkspace({
 						Date.parse(result.firstChargeAt) !==
 							Date.parse(subscription.trial?.endsAt ?? "")
 					)
-						throw new Error("Renewal terms expired. Please review them again.");
+						throw new Error(tr("Renewal terms expired. Please review them again."));
 					setRenewalQuote({
 						expiresAtLocal: now + remaining,
 						quote: result,
@@ -485,7 +490,7 @@ function BillingWorkspace({
 							Date.parse(String(input.firstChargeAt))
 					) {
 						setNotice(
-							"The renewal terms changed. Review the updated price and date, then confirm again.",
+							tr("The renewal terms changed. Review the updated price and date, then confirm again."),
 						);
 						return;
 					}
@@ -529,9 +534,9 @@ function BillingWorkspace({
 						setRenewalPreviewRevision((n) => n + 1);
 						setNotice(
 							result.state === "active"
-								? "Renewal is confirmed. Your current access end date stays the same."
+								? tr("Renewal is confirmed. Your current access end date stays the same.")
 								: result.state === "canceled"
-									? "Renewal is off. Access continues until the date shown."
+									? tr("Renewal is off. Access continues until the date shown.")
 									: trialResultMessage(result.state),
 						);
 					}
@@ -544,7 +549,7 @@ function BillingWorkspace({
 					setError(
 						failure instanceof Error
 							? failure.message
-							: "Could not confirm renewal. Refresh its status.",
+							: tr("Could not confirm renewal. Refresh its status."),
 					);
 				}
 			} finally {
@@ -559,7 +564,7 @@ function BillingWorkspace({
 				}
 			}
 		},
-		[load, ownerUserId, retireAccountDisplay],
+		[tr, load, ownerUserId, retireAccountDisplay],
 	);
 	const previewRenewal = useCallback(async () => {
 		const signal = (lifetime.current ??= new AbortController()).signal;
@@ -587,13 +592,13 @@ function BillingWorkspace({
 				!Number.isFinite(Date.parse(result.firstChargeAt)) ||
 				!Number.isFinite(Date.parse(result.serverTime))
 			)
-				throw new Error("Renewal terms unavailable. Please try again.");
+				throw new Error(tr("Renewal terms unavailable. Please try again."));
 			return result;
 		} catch (e) {
 			if (e instanceof BillingOwnerChangedError) retireAccountDisplay();
 			throw e;
 		}
-	}, [ownerUserId, retireAccountDisplay]);
+	}, [tr, ownerUserId, retireAccountDisplay]);
 
 	const trialSetupOperationId = trialSetupReturn?.operationId;
 	useEffect(() => {
@@ -667,7 +672,7 @@ function BillingWorkspace({
 					requestId: crypto.randomUUID(),
 				});
 			} else
-				throw new Error("Could not review the plan change. Please try again.");
+				throw new Error(tr("Could not review the plan change. Please try again."));
 		} catch (failure) {
 			if (current === version.current) {
 				if (failure instanceof BillingOwnerChangedError) retireAccountDisplay();
@@ -675,7 +680,7 @@ function BillingWorkspace({
 				setError(
 					failure instanceof Error
 						? failure.message
-						: "Plan change unavailable. Please try again.",
+						: tr("Plan change unavailable. Please try again."),
 				);
 			}
 		} finally {
@@ -726,7 +731,7 @@ function BillingWorkspace({
 			setError(
 				failure instanceof Error
 					? failure.message
-					: "Could not open Stripe. Please try again.",
+					: tr("Could not open Stripe. Please try again."),
 			);
 			setBusy(false);
 		} finally {
@@ -825,6 +830,9 @@ export function BillingView({
 		onBack: () => void,
 	) => ReactNode;
 }) {
+ const siteHref=useSiteHref();
+ const displayLocale=useSiteLanguage();
+  const tr = useTranslate();
 	const [expanded, setExpanded] = useState<Record<string, boolean>>({});
 	const owned = overview?.ownerUserId === ownerUserId ? overview : null;
 	const current =
@@ -861,9 +869,9 @@ export function BillingView({
 	const editing = current.some(isExpanded);
 	return (
 		<div className={`ac-page ac-billing ac-billing-clean${editing ? " ac-billing-editing" : ""}`} aria-busy={busy}>
-			{editing && <h1 className="sr-only">Subscription</h1>}
+			{editing && <h1 className="sr-only">{tr("Subscription")}</h1>}
 			<header className="billing-header" hidden={editing}>
-				<h1>Subscription</h1>
+				<h1>{tr("Subscription")}</h1>
 				<button
 					type="button"
 					className="ac-button ac-button-quiet"
@@ -875,13 +883,13 @@ export function BillingView({
 						className={busy ? "ac-spinning" : ""}
 						aria-hidden
 					/>
-					Refresh status
+					{tr("Refresh status")}
 				</button>
 			</header>
 			{error && owned && (
 				<div role="alert" className="ac-notice ac-notice-error">
 					<p>{error}</p>
-					<a href="mailto:anidachi.app@gmail.com">Contact support</a>
+					<a href="mailto:anidachi.app@gmail.com">{tr("Contact support")}</a>
 				</div>
 			)}
 			{notice && (
@@ -896,16 +904,16 @@ export function BillingView({
 				>
 					<h2>
 						{error
-							? "Subscription status unavailable"
-							: "Loading your subscription…"}
+							? tr("Subscription status unavailable")
+							: tr("Loading your subscription…")}
 					</h2>
-					<p>{error ?? "Your plan and billing details will appear here."}</p>
+					<p>{error ?? tr("Your plan and billing details will appear here.")}</p>
 					{error && (
 						<a
 							className="billing-summary-secondary-action"
 							href="mailto:anidachi.app@gmail.com"
 						>
-							Contact support <ArrowRight size={16} aria-hidden />
+							{tr("Contact support")} <ArrowRight size={16} aria-hidden />
 						</a>
 					)}
 				</section>
@@ -913,14 +921,14 @@ export function BillingView({
 			{owned && (
 				<>
 					{owned.pendingTrialActivation && (
-						<section aria-label="Access request status">
+						<section aria-label={tr("Access request status")}>
 							<BillingSummaryCard
 								status="Access setup pending"
 								plan={PLAN_NAMES[owned.pendingTrialActivation.planCode]}
 								primary="Your access is being prepared"
-								secondary={`Current account access: ${PLAN_NAMES[owned.planCode]}.`}
+								secondary={tr("Current account access: {0}.", PLAN_NAMES[owned.planCode])}
 								actionTitle="Check your access"
-								actionDescription={`Your ${PLAN_NAMES[owned.pendingTrialActivation.planCode]} access is being prepared. Check this request before starting another checkout.`}
+								actionDescription={tr("Your {0} access is being prepared. Check this request before starting another checkout.", PLAN_NAMES[owned.pendingTrialActivation.planCode])}
 							>
 								<Link
 									className="billing-summary-button"
@@ -929,7 +937,7 @@ export function BillingView({
 										billing: owned.pendingTrialActivation.billingPeriod,
 									})}
 								>
-									Check access status <ArrowRight size={20} aria-hidden />
+									{tr("Check access status")} <ArrowRight size={20} aria-hidden />
 								</Link>
 							</BillingSummaryCard>
 						</section>
@@ -937,21 +945,21 @@ export function BillingView({
 					{owned.planCode === "free" && current.length === 0 && (
 						<section
 							className="billing-access"
-							aria-label="Current hosting time"
+							aria-label={tr("Current hosting time")}
 						>
-							<h2>Hosting time</h2>
+							<h2>{tr("Hosting time")}</h2>
 							<p aria-live="polite">
 								{hostingTime.status
 									? hostingTime.status.activeRoom
-										? "You’re already in a room. Return to it before creating another."
+										? tr("You’re already in a room. Return to it before creating another.")
 										: hostingTime.status.access.kind === "daily_free"
-											? `${Math.ceil((hostingTime.remainingSeconds ?? 0) / 60)} host minutes remaining today. Resets at 00:00 UTC.${hostingTime.remainingSeconds === 0 ? " Join friends free, or upgrade for no daily host limit." : " Up to 4 people, including you."}`
-											: "Your hosting access has no daily time limit."
+											? tr("{0} host minutes remaining today. Resets at 00:00 UTC.{1}", Math.ceil((hostingTime.remainingSeconds ?? 0) / 60), hostingTime.remainingSeconds === 0 ? " Join friends free, or upgrade for no daily host limit." : " Up to 4 people, including you.")
+											: tr("Your hosting access has no daily time limit.")
 									: hostingTime.mode === "legacy"
-										? "Your current plan’s hosting rules apply."
+										? tr("Your current plan’s hosting rules apply.")
 										: hostingTime.busy
-											? "Checking current hosting time…"
-											: "Hosting time is unavailable. Try again to check your access."}
+											? tr("Checking current hosting time…")
+											: tr("Hosting time is unavailable. Try again to check your access.")}
 							</p>
 							{hostingTime.mode !== "legacy" && (
 								<button
@@ -959,7 +967,7 @@ export function BillingView({
 									onClick={hostingTime.refresh}
 									disabled={hostingTime.busy}
 								>
-									Refresh hosting time
+									{tr("Refresh hosting time")}
 								</button>
 							)}
 						</section>
@@ -968,94 +976,83 @@ export function BillingView({
 					{!endedTrial &&
 						!owned.pendingTrialActivation &&
 						current.length === 0 && (
-							<section className="billing-access" aria-label="Current access">
+							<section className="billing-access" aria-label={tr("Current access")}>
 								<BillingSummaryCard
 									status="Current plan"
 									plan={PLAN_NAMES[owned.planCode]}
 									primary={
 										owned.planCode === "free"
-											? "Join friends for free"
-											: "Your account access"
+											? tr("Join friends for free")
+											: tr("Your account access")
 									}
 									note={
 										owned.planCode === "free"
-											? "Your saved history stays available."
-											: "No recurring subscription is linked to this account."
+											? tr("Your saved history stays available.")
+											: tr("No recurring subscription is linked to this account.")
 									}
 									actionTitle={
 										owned.planCode === "free"
-											? "Watch together"
-											: "Explore your plans"
+											? tr("Watch together")
+											: tr("Explore your plans")
 									}
 									actionDescription={
 										owned.planCode === "free"
 											? hostingTime.mode === "free20"
-												? "Explore Plus and Pro for hosting without a daily time limit and personal watch history."
+												? tr("Explore Plus and Pro for hosting without a daily time limit and personal watch history.")
 												: hostingTime.mode === "legacy"
-													? "Explore Plus and Pro for your own rooms and more."
-													: "Check your hosting access and explore plan options."
-											: "See available subscription options."
+													? tr("Explore Plus and Pro for your own rooms and more.")
+													: tr("Check your hosting access and explore plan options.")
+											: tr("See available subscription options.")
 									}
 								>
-									<Link href="/pricing" className="billing-summary-button">
-										View plans <ArrowRight size={20} aria-hidden />
+									<Link href={siteHref("/pricing")} className="billing-summary-button">
+										{tr("View plans")} <ArrowRight size={20} aria-hidden />
 									</Link>
 									<InstallLink
-										href={`${INSTALL_HUB_PATH}#${EXTENSION_USING_HASH}`}
+										href={siteHref(`${INSTALL_HUB_PATH}#${EXTENSION_USING_HASH}`)}
 										className="billing-summary-secondary-action"
 									>
-										How to watch <ArrowRight size={16} aria-hidden />
+										{tr("How to watch")} <ArrowRight size={16} aria-hidden />
 									</InstallLink>
 								</BillingSummaryCard>
 								{owned.planCode === "free" && (
 									<details className="billing-access-details">
 										<summary>
-											What’s included with Free{" "}
+											{tr("What’s included with Free")}{" "}
 											<ChevronDown size={16} aria-hidden />
 										</summary>
 										<ul className="ac-plan-limits">
 											{hostingTime.mode === "free20" ? (
 												<li>
-													Free includes 30 host minutes per UTC day for up to 4
-													people. Time counts with a guest present, including
-													while paused; waiting alone uses no time. Resets at
-													00:00 UTC with no carryover. Joining friends does not
-													spend your own hosting time.
+													{tr("Free includes 30 host minutes per UTC day for up to 4 people. Time counts with a guest present, including while paused; waiting alone uses no time. Resets at 00:00 UTC with no carryover. Joining friends does not spend your own hosting time.")}
 												</li>
 											) : hostingTime.mode !== "legacy" ? (
-												<li>Refresh to check your current hosting access.</li>
+												<li>{tr("Refresh to check your current hosting access.")}</li>
 											) : owned.hosting &&
 												owned.serverTime &&
 												owned.hosting.hostingActivationAt &&
 												Date.parse(owned.hosting.hostingActivationAt) <=
 													Date.parse(owned.serverTime) ? (
 												<li>
-													Join a Plus or Pro host for free. Creating your
-													own room needs Plus or Pro.
+													{tr("Join a Plus or Pro host for free. Creating your own room needs Plus or Pro.")}
 												</li>
 											) : owned.hosting && owned.serverTime ? (
 												<>
 													<li>
-														Host for 30 minutes a day once a guest joins.
-														Waiting alone does not use that time, and pausing
-														the video does not stop it. A warning appears with
-														five minutes left.
+														{tr("Host for 30 minutes a day once a guest joins. Waiting alone does not use that time, and pausing the video does not stop it. A warning appears with five minutes left.")}
 													</li>
-													<li>Up to 4 people in a room, including you.</li>
+													<li>{tr("Up to 4 people in a room, including you.")}</li>
 												</>
 											) : (
 												<li>
-													Join friends for free. Refresh to check your current
-													hosting access.
+													{tr("Join friends for free. Refresh to check your current hosting access.")}
 												</li>
 											)}
 											<li>
-												No new watch history. You can still view and delete
-												anything already saved.
+												{tr("No new watch history. You can still view and delete anything already saved.")}
 											</li>
 											<li>
-												Invite by link. Push invites, room names, and more than
-												one group need Plus or Pro.
+												{tr("Invite by link. Push invites, room names, and more than one group need Plus or Pro.")}
 											</li>
 										</ul>
 									</details>
@@ -1066,7 +1063,7 @@ export function BillingView({
 						<section
 							key={subscription.id}
 							className="billing-subscription billing-subscription-summary"
-							aria-label={`${PLAN_NAMES[subscription.planCode]} subscription`}
+							aria-label={tr("{0} subscription", PLAN_NAMES[subscription.planCode])}
 						>
 							<SubscriptionPresentation
 								key={subscription.id}
@@ -1098,7 +1095,7 @@ export function BillingView({
 										disabled={busy}
 										onClick={() => void openStripe(subscription.id, "payment")}
 									>
-										Complete payment in Stripe
+										{tr("Complete payment in Stripe")}
 										<ExternalLink size={15} aria-hidden />
 									</button>
 								)}
@@ -1106,16 +1103,16 @@ export function BillingView({
 									{subscription.promotion?.state === "active" &&
 									 subscription.promotion.campaign !== "cancellation_retention" && (
 										<p className="ac-muted">
-											Yearly billing is available after your discount ends.
+											{tr("Yearly billing is available after your discount ends.")}
 										</p>
 									)}
 									{subscription.canSwitchToYearly &&
 									subscription.planCode !== "free" ? (
 										<div className="ac-renewal-action billing-management-action">
 											<div className="billing-action-description">
-												<h3>Yearly billing</h3>
+												<h3>{tr("Yearly billing")}</h3>
 												{subscription.canChangeTrialPlan && (
-													<p>Keep your access end date. Review the yearly total before confirming.</p>
+													<p>{tr("Keep your access end date. Review the yearly total before confirming.")}</p>
 												)}
 											</div>
 											<button
@@ -1133,7 +1130,7 @@ export function BillingView({
 														: void openStripe(subscription.id, "yearly")
 												}
 											>
-												Switch to yearly billing
+												{tr("Switch to yearly billing")}
 											</button>
 										</div>
 									) : null}
@@ -1150,31 +1147,29 @@ export function BillingView({
 													)
 												}
 											>
-												Switch to{" "}
+												{tr("Switch to")}{" "}
 												{subscription.planCode === "plus" ? "Pro" : "Plus"}
 											</button>
 											{planQuote?.subscriptionId === subscription.id ? (
 												<div
 													className="ac-notice"
 													role="region"
-													aria-label="Review plan change"
+													aria-label={tr("Review plan change")}
 												>
 													<p>
 														{PLAN_NAMES[planQuote.quote.planCode]}:{" "}
-														{formatMonthlyPrice(planQuote.quote)}/
-														{billingPeriodUnit(
+														{formatMonthlyPrice(planQuote.quote,displayLocale)}/
+														{tr(billingPeriodUnit(
 															planQuote.quote.billingPeriod ?? "monthly",
-														)}{" "}
-														after your current access period. Taxes, discounts and credits may
-														change the final total.
+														))}{" "}
+														{tr("after your current access period. Taxes, discounts and credits may change the final total.")}
 													</p>
 													<p>
-														Your current access ends{" "}
-														{formatBillingTime(planQuote.quote.trialEndsAt)}. No
-														extension of this period.{" "}
+														{tr("Your current access ends")}{" "}
+														{formatBillingTime(planQuote.quote.trialEndsAt,undefined,displayLocale)}{tr(". No extension of this period.")}{" "}
 														{planQuote.quote.renewalCanceled
-															? "Your renewal stays canceled."
-															: "Your subscription renews automatically on that date."}
+															? tr("Your renewal stays canceled.")
+															: tr("Your subscription renews automatically on that date.")}
 													</p>
 													<button
 														type="button"
@@ -1188,7 +1183,7 @@ export function BillingView({
 															)
 														}
 													>
-														Confirm plan change
+														{tr("Confirm plan change")}
 													</button>
 													<button
 														type="button"
@@ -1196,7 +1191,7 @@ export function BillingView({
 														disabled={busy}
 														onClick={() => setPlanQuote(null)}
 													>
-														Keep current plan
+														{tr("Keep current plan")}
 													</button>
 												</div>
 											) : null}
@@ -1205,11 +1200,11 @@ export function BillingView({
 									{subscription.canCancel ? (
 										<div className="ac-renewal-action billing-management-action">
 											<div className="billing-action-description">
-												<h3>Renewal</h3>
+												<h3>{tr("Renewal")}</h3>
 												{subscription.trial?.stage === "trial" ? (
-													<p>Cancel before your first payment to avoid a charge. Access stays until the date shown.</p>
+													<p>{tr("Cancel before your first payment to avoid a charge. Access stays until the date shown.")}</p>
 												) : subscription.status !== "active" || (subscription.trial && subscription.trial.stage !== "paid") ? (
-													<p>Confirm cancellation in Stripe to stop future renewals.</p>
+													<p>{tr("Confirm cancellation in Stripe to stop future renewals.")}</p>
 												) : null}
 											</div>
 											<button
@@ -1220,14 +1215,14 @@ export function BillingView({
 												}
 												className="ac-button"
 											>
-												Cancel renewal <ExternalLink size={15} aria-hidden />
+												{tr("Cancel renewal")} <ExternalLink size={15} aria-hidden />
 											</button>
 										</div>
 									) : null}
 									{subscription.canRestoreRenewal ? (
 										<div className="ac-renewal-action billing-management-action">
 											<div className="billing-action-description">
-												<h3>Renewal</h3>
+												<h3>{tr("Renewal")}</h3>
 											</div>
 											<button
 												type="button"
@@ -1237,7 +1232,7 @@ export function BillingView({
 													void openStripe(subscription.id, "restore")
 												}
 											>
-												Restore renewal <ExternalLink size={15} aria-hidden />
+												{tr("Restore renewal")} <ExternalLink size={15} aria-hidden />
 											</button>
 										</div>
 									) : null}
@@ -1248,7 +1243,7 @@ export function BillingView({
 					{previous.length > 0 && (
 						<details className="billing-history">
 							<summary>
-								Subscription history{" "}
+								{tr("Subscription history")}{" "}
 								<span>
 									{previous.length}
 									<ChevronDown size={16} aria-hidden />
@@ -1258,10 +1253,10 @@ export function BillingView({
 								{previous.map((subscription) => (
 									<div key={subscription.id} className="billing-history-row">
 										<div>
-											<h3>{PLAN_NAMES[subscription.planCode]} subscription</h3>
+											<h3>{PLAN_NAMES[subscription.planCode]} {tr("subscription")}</h3>
 											<p>
 												{subscriptionPriceLabel(subscription) ??
-													"Price unavailable"}
+													tr("Price unavailable")}
 											</p>
 										</div>
 										<span>{subscriptionStatusLabel(subscription)}</span>
@@ -1280,15 +1275,15 @@ export function BillingView({
 									disabled={busy}
 								>
 									<RefreshCw size={15} aria-hidden />
-									Refresh status
+									{tr("Refresh status")}
 								</button>
 							)}
-							<Link href="/pricing">
-								Compare plans
+							<Link href={siteHref("/pricing")}>
+								{tr("Compare plans")}
 								<ArrowRight size={15} aria-hidden />
 							</Link>
 							<a href="mailto:anidachi.app@gmail.com">
-								Contact support
+								{tr("Contact support")}
 								<ArrowRight size={15} aria-hidden />
 							</a>
 						</footer>
@@ -1326,6 +1321,8 @@ function SubscriptionFacts({
 }: {
 	subscription: BillingSubscription;
 }) {
+ const displayLocale=useSiteLanguage();
+  const tr = useTranslate();
 	const timeZone = useBillingTimeZone();
 	const trial = subscription.trial;
 	const inTrial = trial?.stage === "trial";
@@ -1343,8 +1340,8 @@ function SubscriptionFacts({
 		(cardless
 			? trial.renewalState === "enabled"
 			: !subscription.cancelAtPeriodEnd)
-			? `First ${paymentPeriod} payment`
-			: "Plan price";
+			? tr("First {0} payment", paymentPeriod)
+			: tr("Plan price");
 	return (
 		<>
 			<dl className="billing-facts">
@@ -1352,22 +1349,22 @@ function SubscriptionFacts({
 					<dt>
 						{showTrialDeadline
 							? inTrial
-								? "Access ends"
-								: "Access ended"
+								? tr("Access ends")
+								: tr("Access ended")
 							: subscriptionDateLabel(subscription)}
 					</dt>
 					<dd>
 						{showTrialDeadline
-							? formatBillingTime(trial.endsAt, timeZone)
+							? formatBillingTime(trial.endsAt, timeZone,displayLocale)
 							: formatDate(subscription.currentPeriodEnd, timeZone)}
 					</dd>
 					{showTrialDeadline && (
-						<dd className="billing-timezone">Your local time</dd>
+						<dd className="billing-timezone">{tr("Your local time")}</dd>
 					)}
 				</div>
 				<div>
 					<dt>{priceTitle}</dt>
-					<dd>{price ?? "Amount unavailable"}</dd>
+					<dd>{price ?? tr("Amount unavailable")}</dd>
 				</div>
 			</dl>
 			<div className="billing-terms">
@@ -1376,25 +1373,22 @@ function SubscriptionFacts({
 						{subscription.promotion.campaign === "cancellation_retention" ? (
 							<>
 								{subscription.promotion.nextPrice
-									? "40% off your next monthly renewal only. Later renewals remain at the regular price. "
+									? tr("40% off your next monthly renewal only. Later renewals remain at the regular price. ")
 									: ""}
-								This discount applies to monthly billing only.
+								{tr("This discount applies to monthly billing only.")}
 							</>
 						) : subscription.promotion.campaign === "uninstall_renewal" ? (
 							<>
-								40% off your next eligible monthly renewal only. Later renewals
-								remain at the regular price.
+								{tr("40% off your next eligible monthly renewal only. Later renewals remain at the regular price.")}
 							</>
 						) : subscription.promotion.campaign === "uninstall_first" ? (
 							<>
-								Your one-time first-month discount is applied. Later renewals
-								remain at the regular price.
+								{tr("Your one-time first-month discount is applied. Later renewals remain at the regular price.")}
 							</>
 						) : (
 							<>
-								ANIHUNT40: 40% off until{" "}
-								{formatBillingTime(subscription.promotion.endsAt!, timeZone)}.
-								Monthly renewal continues at the regular price after that.
+								{tr("ANIHUNT40: 40% off until")}{" "}
+								{formatBillingTime(subscription.promotion.endsAt!, timeZone,displayLocale)}{tr(". Monthly renewal continues at the regular price after that.")}
 							</>
 						)}
 					</p>
@@ -1403,55 +1397,50 @@ function SubscriptionFacts({
 					<p>
 						{cardless
 							? trial.renewalState === "pending"
-								? "A renewal change is being confirmed. Check the controls below for its current status."
+								? tr("A renewal change is being confirmed. Check the controls below for its current status.")
 								: trial.renewalState === "enabled"
-									? "Renewal is enabled. Your first payment is scheduled for the date shown."
-									: "No automatic charge. Access ends after 3 days unless you choose to enable renewal."
+									? tr("Renewal is enabled. Your first payment is scheduled for the date shown.")
+									: tr("No automatic charge. Access ends after 3 days unless you choose to enable renewal.")
 							: subscription.cancelAtPeriodEnd
-								? "No payment scheduled. Access continues until the date shown."
-								: "Renews automatically after your current access period."}
+								? tr("No payment scheduled. Access continues until the date shown.")
+								: tr("Renews automatically after your current access period.")}
 					</p>
 				)}
 				{!inTrial &&
 					subscription.cancelAtPeriodEnd &&
 					(!cardless || trial?.stage === "paid") && (
-						<p>Renewal is canceled. Access continues until the date shown.</p>
+						<p>{tr("Renewal is canceled. Access continues until the date shown.")}</p>
 					)}
 				{!trial &&
 					subscription.status === "active" &&
-					!subscription.cancelAtPeriodEnd && <p>Renews automatically.</p>}
+					!subscription.cancelAtPeriodEnd && <p>{tr("Renews automatically.")}</p>}
 				{trial?.stage === "paid" &&
 					subscription.status === "active" &&
-					!subscription.cancelAtPeriodEnd && <p>Renews automatically.</p>}
+					!subscription.cancelAtPeriodEnd && <p>{tr("Renews automatically.")}</p>}
 				{trial?.stage === "processing" && (
 					<p className="billing-warning">
-						Your payment is being confirmed. Temporary access lasts at most
-						until {formatBillingTime(trial.pendingUntil, timeZone)} (your local
-						time).
+						{tr("Your payment is being confirmed. Temporary access lasts at most until")} {formatBillingTime(trial.pendingUntil, timeZone,displayLocale)} {tr("(your local time).")}
 					</p>
 				)}
 				{trial?.stage === "payment_required" && (
 					<p className="billing-warning">
-						Your first payment needs attention. Complete payment in Stripe to
-						activate this subscription.
+						{tr("Your first payment needs attention. Complete payment in Stripe to activate this subscription.")}
 					</p>
 				)}
 				{trial?.stage === "ended" && (
 					<p className="billing-warning">
-						Your access period has ended. Check your current account access before
-						creating a room.
+						{tr("Your access period has ended. Check your current account access before creating a room.")}
 					</p>
 				)}
 				{["past_due", "unpaid"].includes(subscription.status) &&
 					trial?.stage !== "payment_required" && (
 						<p className="billing-warning">
-							Your payment needs attention. Paid features may be unavailable;
-							contact support if you need help.
+							{tr("Your payment needs attention. Paid features may be unavailable; contact support if you need help.")}
 						</p>
 					)}
 				{price && (
 					<p className="billing-tax-note">
-						Taxes, discounts and credits may change the final total.
+						{tr("Taxes, discounts and credits may change the final total.")}
 					</p>
 				)}
 			</div>

@@ -1,4 +1,6 @@
 "use client";
+import { useTranslate } from "@/components/message";
+
 
 import Link from "next/link";
 import {
@@ -101,13 +103,14 @@ function Person({
   children?: ReactNode;
   meta?: string;
 }) {
+  const tr = useTranslate();
   return (
     <div className="people-person">
       <Avatar user={user} />
       <div className="people-identity">
         <strong>{user.displayName}</strong>
         <span>
-          {meta ?? (user.handle ? `@${user.handle}` : "AniDachi friend")}
+          {meta ?? (user.handle ? `@${user.handle}` : tr("AniDachi friend"))}
         </span>
       </div>
       {children}
@@ -187,6 +190,7 @@ export function FriendsClient({ currentUser, initial }: FriendsProps) {
   );
 }
 function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
+  const tr = useTranslate();
   const [initialDirectory] = useState(() => {
     if (initial?.ownerUserId !== currentUser.userId) return null;
     try { return parseFriendDirectory(initial.directory); } catch { return null; }
@@ -267,7 +271,7 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
             setDirectory(EMPTY); setGroups([]);
             setFriendsLoaded(false); setGroupsLoaded(false); setLoading(false);
           }
-          setNotice({ error: true, text: error instanceof Error ? error.message : "Could not load your people." });
+          setNotice({ error: true, text: error instanceof Error ? error.message : tr("Could not load your people.") });
         };
         const read = (path: string) => (useNavigationRequest ? takeAccountPreload(currentUser.userId, path)?.response : null) ?? request<unknown>(path);
         await Promise.all([
@@ -285,14 +289,14 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
             text:
               error instanceof Error
                 ? error.message
-                : "Could not load friends.",
+                : tr("Could not load friends."),
           });
       } finally {
         reads.current--;
         if (mounted.current && ticket === sequence.current) setLoading(false);
       }
     },
-    [request, initialDirectory, currentUser.userId],
+    [tr, request, initialDirectory, currentUser.userId],
   );
   useEffect(() => {
     // The RSC payload is request-scoped. Do not repeat its friend read on mount.
@@ -328,7 +332,7 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
   useEffect(() => {
     if (!dirty && !busy) return;
     const leave = () =>
-      !working.current && window.confirm("Discard your unsaved group changes?");
+      !working.current && window.confirm(tr("Discard your unsaved group changes?"));
     const beforeUnload = (event: BeforeUnloadEvent) => {
       event.preventDefault();
       event.returnValue = "";
@@ -356,7 +360,7 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
       window.removeEventListener("anidachi:before-sign-out", intent);
       document.removeEventListener("click", link, true);
     };
-  }, [dirty, busy]);
+  }, [tr, dirty, busy]);
   useEffect(() => {
     const dialog = dialogRef.current;
     if (modal && dialog && !dialog.open) dialog.showModal();
@@ -380,7 +384,7 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
   function closeModal() {
     if (
       working.current ||
-      (dirty && !window.confirm("Discard your unsaved group changes?"))
+      (dirty && !window.confirm(tr("Discard your unsaved group changes?")))
     )
       return;
     dismissModal();
@@ -444,7 +448,7 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
           text:
             error instanceof Error
               ? error.message
-              : "Could not complete the action. Try again.",
+              : tr("Could not complete the action. Try again."),
         });
     } finally {
       working.current = false;
@@ -483,7 +487,7 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
         setEditor(null);
         dismissModal();
       },
-      draft.original ? "Group saved." : "Group created.",
+      draft.original ? tr("Group saved.") : tr("Group created."),
       { modal: true, dismiss: true },
     );
   }
@@ -500,16 +504,16 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
           typeof link.url !== "string" ||
           !Number.isFinite(Date.parse(link.expiresAt))
         )
-          throw new Error("Could not create an invite link.");
+          throw new Error(tr("Could not create an invite link."));
         const url = new URL(link.url);
         if (
           url.origin !== window.location.origin ||
           !url.pathname.startsWith("/friend/invite/")
         )
-          throw new Error("Could not create an invite link.");
+          throw new Error(tr("Could not create an invite link."));
         if (mounted.current) setInviteLink(link);
       },
-      "Your link is ready to share.",
+      tr("Your link is ready to share."),
       { modal: true, broadcast: false },
     );
   }
@@ -517,12 +521,12 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
     if (!inviteLink) return;
     try {
       await navigator.clipboard.writeText(inviteLink.url);
-      if (mounted.current) setModalNotice({ text: "Link copied." });
+      if (mounted.current) setModalNotice({ text: tr("Link copied.") });
     } catch {
       if (mounted.current)
         setModalNotice({
           error: true,
-          text: "Select and copy the link below.",
+          text: tr("Select and copy the link below."),
         });
     }
   }
@@ -530,7 +534,7 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
     if (!inviteLink) return;
     try {
       await navigator.share({
-        title: "AniDachi friend invite",
+        title: tr("AniDachi friend invite"),
         url: inviteLink.url,
       });
     } catch (error) {
@@ -540,7 +544,7 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
       )
         setModalNotice({
           error: true,
-          text: "Could not share. Copy the link instead.",
+          text: tr("Could not share. Copy the link instead."),
         });
     }
   }
@@ -573,7 +577,7 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
   }
   const dismissButton = (
     <Button
-      label="Close dialog"
+      label={tr("Close dialog")}
       icon={<X size={20} />}
       disabled={busy}
       onClick={closeModal}
@@ -582,12 +586,12 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
   return (
     <div className="people-workspace">
       <AccountPageHeader
-        title="Friends & Groups"
-        description="Your people, ready for the next watch."
+        title={tr("Friends & Groups")}
+        description={tr("Your people, ready for the next watch.")}
         action={
           <>
             <Button
-              label="Refresh"
+              label={tr("Refresh")}
               icon={
                 <RefreshCw size={18} className={loading ? "ac-spinning" : ""} />
               }
@@ -609,7 +613,7 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
                   : openModal({ type: "invite" })
               }
             >
-              {view === "groups" ? "Create group" : "Invite a friend"}
+              {view === "groups" ? tr("Create group") : tr("Invite a friend")}
             </Button>
           </>
         }
@@ -623,18 +627,18 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
         </p>
       )}
       <AccountSectionSwitch
-        label="People view"
+        label={tr("People view")}
         value={view}
         onChange={setView}
         options={[
           {
             value: "friends",
-            label: "Friends",
+            label: tr("Friends"),
             count: friendsLoaded ? directory.friends.length : undefined,
           },
           {
             value: "groups",
-            label: "Groups",
+            label: tr("Groups"),
             count: groupsLoaded ? activeGroups.length : undefined,
           },
         ]}
@@ -644,18 +648,18 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
           <AccountEmptyState
             title={
               loading
-                ? "Loading your people…"
-                : "Your people could not be loaded"
+                ? tr("Loading your people…")
+                : tr("Your people could not be loaded")
             }
           >
-            <span>{loading ? "" : "Use Refresh to try again."}</span>
+            <span>{loading ? "" : tr("Use Refresh to try again.")}</span>
           </AccountEmptyState>
         ) : view === "friends" ? (
           <>
             {!!directory.incomingRequests.length && (
               <section className="people-requests">
                 <h2>
-                  Friend requests{" "}
+                  {tr("Friend requests")}{" "}
                   <span>{directory.incomingRequests.length}</span>
                 </h2>
                 {directory.incomingRequests.map((friend) => (
@@ -665,7 +669,7 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
                     meta="Wants to be your friend"
                   >
                     <Button
-                      label="Accept request"
+                      label={tr("Accept request")}
                       primary
                       icon={<Check size={18} />}
                       disabled={busy}
@@ -676,15 +680,15 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
                               `/api/friends/requests/${friend.friendshipId}/accept`,
                               { method: "POST" },
                             ),
-                          "Friend added.",
+                          tr("Friend added."),
                           { reload: true },
                         )
                       }
                     >
-                      Accept
+                      {tr("Accept")}
                     </Button>
                     <Button
-                      label="Decline request"
+                      label={tr("Decline request")}
                       icon={<X size={18} />}
                       disabled={busy}
                       onClick={() =>
@@ -694,7 +698,7 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
                               `/api/friends/requests/${friend.friendshipId}/decline`,
                               { method: "POST" },
                             ),
-                          "Request declined.",
+                          tr("Request declined."),
                           { reload: true },
                         )
                       }
@@ -705,13 +709,13 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
             )}
             <div className="people-list-heading">
               <h2>
-                Friends <span>{directory.friends.length}</span>
+                {tr("Friends")} <span>{directory.friends.length}</span>
               </h2>
               <label className="people-search">
                 <Search size={17} />
                 <input
-                  aria-label="Search friends"
-                  placeholder="Search friends"
+                  aria-label={tr("Search friends")}
+                  placeholder={tr("Search friends")}
                   value={search}
                   onInput={(event) => setSearch(event.currentTarget.value)}
                 />
@@ -719,13 +723,13 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
             </div>
             {visibleFriends.map((friend) => (
               <Person key={friend.user.userId} user={friend.user}>
-                <Options label={`Options for ${friend.user.displayName}`}>
+                <Options label={tr("Options for {0}", friend.user.displayName)}>
                   <button
                     disabled={busy}
                     onClick={() => openModal({ type: "remove", friend })}
                   >
                     <UserMinus size={16} />
-                    Remove friend
+                    {tr("Remove friend")}
                   </button>
                 </Options>
               </Person>
@@ -734,7 +738,7 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
               <AccountEmptyState
                 icon={<Users size={24} />}
                 title={
-                  query ? "No matching friends" : "Bring your people along"
+                  query ? tr("No matching friends") : tr("Bring your people along")
                 }
                 action={
                   query ? undefined : (
@@ -745,24 +749,24 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
                         icon={<Link2 size={18} />}
                         onClick={() => openModal({ type: "invite" })}
                       >
-                        Invite a friend
+                        {tr("Invite a friend")}
                       </Button>
                       <Link href="/account/help" className="people-button">
-                        How to start a room
+                        {tr("How to start a room")}
                       </Link>
                     </div>
                   )
                 }
               >
                 {query
-                  ? "Try another name or handle."
-                  : "Share a private invite link. Once accepted, you can invite your friend from the player. A room link from the player also works before anyone is a friend."}
+                  ? tr("Try another name or handle.")
+                  : tr("Share a private invite link. Once accepted, you can invite your friend from the player. A room link from the player also works before anyone is a friend.")}
               </AccountEmptyState>
             )}
             {!!directory.outgoingRequests.length && (
               <details className="people-legacy social-outgoing">
                 <summary>
-                  Sent requests <span>{directory.outgoingRequests.length}</span>
+                  {tr("Sent requests")} <span>{directory.outgoingRequests.length}</span>
                 </summary>
                 {directory.outgoingRequests.map((friend) => (
                   <Person
@@ -774,7 +778,7 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
                       disabled={busy}
                       onClick={() => openModal({ type: "remove", friend })}
                     >
-                      Cancel request
+                      {tr("Cancel request")}
                     </Button>
                   </Person>
                 ))}
@@ -784,8 +788,7 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
         ) : (
           <>
             <p className="people-hint">
-              Private lists, visible only to you. Choose a group in your player
-              to invite everyone at once.
+              {tr("Private lists, visible only to you. Choose a group in your player to invite everyone at once.")}
             </p>
             <div className="people-groups">
               {activeGroups.map((group) => (
@@ -793,7 +796,7 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
                   <button
                     className="people-group-open"
                     onClick={() => editGroup(group)}
-                    aria-label={`Edit ${group.name}`}
+                    aria-label={tr("Edit {0}", group.name)}
                   >
                     <span className="people-group-symbol">
                       <Users size={23} />
@@ -802,7 +805,7 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
                       <strong>{group.name}</strong>
                       <span>
                         {group.members.length}{" "}
-                        {group.members.length === 1 ? "friend" : "friends"}
+                        {group.members.length === 1 ? tr("friend") : tr("friends")}
                       </span>
                     </span>
                     <span className="people-avatar-stack" aria-hidden>
@@ -815,14 +818,14 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
                     </span>
                     <ChevronRight size={18} />
                   </button>
-                  <Options label={`Options for ${group.name}`}>
-                    <button onClick={() => editGroup(group)}>Edit group</button>
+                  <Options label={tr("Options for {0}", group.name)}>
+                    <button onClick={() => editGroup(group)}>{tr("Edit group")}</button>
                     <button
                       disabled={busy}
                       onClick={() => openModal({ type: "delete", group })}
                     >
                       <Trash2 size={16} />
-                      Delete group
+                      {tr("Delete group")}
                     </button>
                   </Options>
                 </div>
@@ -831,10 +834,9 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
             {!activeGroups.length && (
               <AccountEmptyState
                 icon={<Users size={24} />}
-                title="Keep your watch circle together"
+                title={tr("Keep your watch circle together")}
               >
-                Create a group from your friends, then invite it from the
-                player. Adding people here does not send invitations.
+                {tr("Create a group from your friends, then invite it from the player. Adding people here does not send invitations.")}
               </AccountEmptyState>
             )}
           </>
@@ -866,22 +868,22 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
             <div>
               <h2 id="people-dialog-title">
                 {modal.type === "invite"
-                  ? "Invite a friend"
+                  ? tr("Invite a friend")
                   : modal.type === "editor"
                     ? editor?.original
-                      ? "Edit group"
-                      : "Create group"
+                      ? tr("Edit group")
+                      : tr("Create group")
                     : modal.type === "delete"
-                      ? "Delete this group?"
+                      ? tr("Delete this group?")
                       : modal.friend.status === "pending"
-                        ? "Cancel this request?"
-                        : "Remove this friend?"}
+                        ? tr("Cancel this request?")
+                        : tr("Remove this friend?")}
               </h2>
               <p>
                 {modal.type === "invite"
-                  ? "One link. One friend. Ready to watch together."
+                  ? tr("One link. One friend. Ready to watch together.")
                   : modal.type === "editor"
-                    ? "Choose who you want to invite together."
+                    ? tr("Choose who you want to invite together.")
                     : ""}
               </p>
             </div>
@@ -901,22 +903,21 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
                 <Link2 size={30} />
               </span>
               <p>
-                Send this link to one person. After signing in and accepting,
-                you will appear in each other&apos;s friends list.
+                {tr("Send this link to one person. After signing in and accepting, you will appear in each other's friends list.")}
               </p>
               {inviteLink ? (
                 <>
                   <label className="people-link-label">
-                    Your private invite link
+                    {tr("Your private invite link")}
                     <input
-                      aria-label="Friend invite link"
+                      aria-label={tr("Friend invite link")}
                       readOnly
                       value={inviteLink.url}
                       onFocus={(e) => e.target.select()}
                     />
                   </label>
                   <p className="people-hint">
-                    One use · Expires{" "}
+                    {tr("One use · Expires")}{" "}
                     {new Date(inviteLink.expiresAt).toLocaleDateString(
                       undefined,
                       { month: "short", day: "numeric" },
@@ -929,7 +930,7 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
                       disabled={busy}
                       onClick={() => void copyLink()}
                     >
-                      Copy link
+                      {tr("Copy link")}
                     </Button>
                     {typeof navigator !== "undefined" &&
                       typeof navigator.share === "function" && (
@@ -937,7 +938,7 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
                           icon={<Share2 size={17} />}
                           onClick={() => void shareLink()}
                         >
-                          Share
+                          {tr("Share")}
                         </Button>
                       )}
                   </div>
@@ -952,10 +953,10 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
                       )
                     }
                   >
-                    Create another link
+                    {tr("Create another link")}
                   </Button>
                   <small>
-                    Inviting someone else? Create a separate link for them.
+                    {tr("Inviting someone else? Create a separate link for them.")}
                   </small>
                 </>
               ) : (
@@ -971,7 +972,7 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
                   }
                   onClick={() => void generateLink()}
                 >
-                  Create invite link
+                  {tr("Create invite link")}
                 </Button>
               )}
             </div>
@@ -983,12 +984,12 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
               }}
             >
               <div className="people-editor-name">
-                <label htmlFor="people-group-name">Group name</label>
+                <label htmlFor="people-group-name">{tr("Group name")}</label>
                 <input
                   autoFocus
                   id="people-group-name"
-                  aria-label="Group name"
-                  placeholder="e.g. Friday anime"
+                  aria-label={tr("Group name")}
+                  placeholder={tr("e.g. Friday anime")}
                   maxLength={80}
                   value={editor.name}
                   disabled={busy}
@@ -998,16 +999,16 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
                 />
               </div>
               <div className="people-member-heading">
-                <span>Friends</span>
+                <span>{tr("Friends")}</span>
                 <span aria-live="polite">
-                  {editor.memberIds.length} selected
+                  {editor.memberIds.length} {tr("selected")}
                 </span>
               </div>
               <label className="people-search">
                 <Search size={17} />
                 <input
-                  aria-label="Find friends for group"
-                  placeholder="Find a friend"
+                  aria-label={tr("Find friends for group")}
+                  placeholder={tr("Find a friend")}
                   value={memberSearch}
                   onInput={(event) =>
                     setMemberSearch(event.currentTarget.value)
@@ -1027,10 +1028,10 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
                       <strong>
                         {editor.original?.members.find(
                           (m) => m.user.userId === id,
-                        )?.user.displayName ?? "Unavailable friend"}
+                        )?.user.displayName ?? tr("Unavailable friend")}
                       </strong>
                       <span>
-                        No longer in your friends list. Unselect to save.
+                        {tr("No longer in your friends list. Unselect to save.")}
                       </span>
                     </span>
                   </label>
@@ -1053,7 +1054,7 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
                       <span>
                         {friend.user.handle
                           ? `@${friend.user.handle}`
-                          : "AniDachi friend"}
+                          : tr("AniDachi friend")}
                       </span>
                     </span>
                   </label>
@@ -1061,15 +1062,15 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
                 {!choices.length && !missingMembers.length && (
                   <p className="people-member-empty">
                     {memberQuery
-                      ? "No matching friends."
-                      : "No friends yet. You can save an empty group and add friends later."}
+                      ? tr("No matching friends.")
+                      : tr("No friends yet. You can save an empty group and add friends later.")}
                   </p>
                 )}
               </div>
               <footer>
-                <span>Only you can see this group.</span>
+                <span>{tr("Only you can see this group.")}</span>
                 <Button disabled={busy} onClick={closeModal}>
-                  Cancel
+                  {tr("Cancel")}
                 </Button>
                 <Button
                   primary
@@ -1087,10 +1088,10 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
                   }
                 >
                   {busy
-                    ? "Saving…"
+                    ? tr("Saving…")
                     : editor.original
-                      ? "Save changes"
-                      : "Create group"}
+                      ? tr("Save changes")
+                      : tr("Create group")}
                 </Button>
               </footer>
             </form>
@@ -1098,14 +1099,14 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
             <div className="people-confirm">
               <p>
                 {modal.type === "delete"
-                  ? `“${modal.group.name}” will no longer be available for invitations. Your friends will stay in your list.`
+                  ? tr("“{0}” will no longer be available for invitations. Your friends will stay in your list.", modal.group.name)
                   : modal.friend.status === "pending"
-                    ? `Your request to ${modal.friend.user.displayName} will be canceled.`
-                    : `${modal.friend.user.displayName} will be removed from your friends and your group lists. You can add each other again with a new link.`}
+                    ? tr("Your request to {0} will be canceled.", modal.friend.user.displayName)
+                    : tr("{0} will be removed from your friends and your group lists. You can add each other again with a new link.", modal.friend.user.displayName)}
               </p>
               <footer>
                 <Button disabled={busy} onClick={closeModal}>
-                  Cancel
+                  {tr("Cancel")}
                 </Button>
                 <Button
                   disabled={busy}
@@ -1122,19 +1123,19 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
                         if (mounted.current) dismissModal();
                       },
                       modal.type === "delete"
-                        ? "Group deleted."
-                        : "Friend list updated.",
+                        ? tr("Group deleted.")
+                        : tr("Friend list updated."),
                       { modal: true, reload: true, dismiss: true },
                     )
                   }
                 >
                   {busy
-                    ? "Saving…"
+                    ? tr("Saving…")
                     : modal.type === "delete"
-                      ? "Delete group"
+                      ? tr("Delete group")
                       : modal.friend.status === "pending"
-                        ? "Cancel request"
-                        : "Remove friend"}
+                        ? tr("Cancel request")
+                        : tr("Remove friend")}
                 </Button>
               </footer>
             </div>

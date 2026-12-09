@@ -1,3 +1,4 @@
+import { languageAlternates } from "@/lib/hreflang";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getPlanPolicy } from "@anidachi/protocol";
@@ -28,7 +29,7 @@ const PAGE_DESCRIPTION =
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
   description: PAGE_DESCRIPTION,
-  alternates: { canonical: PAGE_PATH },
+  alternates: languageAlternates({en: PAGE_PATH}, "en"),
   openGraph: {
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,

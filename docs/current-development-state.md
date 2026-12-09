@@ -1,5 +1,9 @@
 # Current Development State
 
+## Website localization candidate — December 9, 2026
+
+The [website language plan](superpowers/plans/2026-12-09-website-localization.md) covers Brazilian public pages, shared account and invitation screens, language handoff and rollout order. This candidate targets staging.
+
 ## HBO Max staging candidate — November 21, 2026
 
 The HBO Max candidate adds on-demand movies and episodes to rooms, catalog browsing and watch history. Movie catalog and playable IDs are distinct. The staging acceptance uses two signed-in profiles. See the [HBO Max adapter notes](hbomax-adapter.md).

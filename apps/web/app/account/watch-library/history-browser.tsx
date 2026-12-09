@@ -1,5 +1,8 @@
-import type {PrimeNavigation} from "@anidachi/protocol";
 "use client";
+import { useTranslate } from "@/components/message";
+
+import type {PrimeNavigation} from "@anidachi/protocol";
+
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Check, ChevronLeft, Ellipsis, Film, LockKeyhole, Pencil, Play, RotateCcw, Search, Trash2, Undo2, X } from "lucide-react";
@@ -25,6 +28,7 @@ type Props = {
 const providerName = (provider: WatchHistoryItem["provider"]) => ({ crunchyroll: "Crunchyroll", youtube: "YouTube", netflix: "Netflix", disneyplus: "Disney+", hbomax: "HBO Max", primevideo: "Prime Video", amazon: "Prime Video" })[provider];
 const itemId = (item: WatchHistoryItem) => `${item.provider}:${item.titleKey}`;
 export function HistoryBrowser(props: Props) {
+  const tr = useTranslate();
   useAccountScrollRestoration(`${props.owner}:library:scroll`);
   const [query, setQuery] = useAccountViewState(`${props.owner}:library:query`, "");
   const provider = props.provider;
@@ -53,37 +57,37 @@ export function HistoryBrowser(props: Props) {
     else action();
   };
   return <div className={`wh-browser ${selectedItem ? "wh-has-detail" : ""}`}>
-    <section className="wh-library" aria-label="Saved titles">
+    <section className="wh-library" aria-label={tr("Saved titles")}>
       <HistoryPlatformSwitch value={provider} onChange={value => { if (value !== provider) navigate(() => { setSelected(null); props.onProviderChange(value); }); }} />
       <div className="wh-toolbar">
-        <label className="wh-search"><Search size={17} aria-hidden /><span className="sr-only">Search your library</span>
-          <input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search your library" type="search" /></label>
-        <select aria-label="Filter by progress" value={status} onChange={event => setStatus(event.target.value)}>
-          <option value="all">All progress</option><option value="watching">Not finished</option><option value="watched">Watched</option>
+        <label className="wh-search"><Search size={17} aria-hidden /><span className="sr-only">{tr("Search your library")}</span>
+          <input value={query} onChange={event => setQuery(event.target.value)} placeholder={tr("Search your library")} type="search" /></label>
+        <select aria-label={tr("Filter by progress")} value={status} onChange={event => setStatus(event.target.value)}>
+          <option value="all">{tr("All progress")}</option><option value="watching">{tr("Not finished")}</option><option value="watched">{tr("Watched")}</option>
         </select>
       </div>
       {typeof props.capacity === "function" ? props.capacity(provider) : props.capacity}
       <div className="wh-covers">
         {filtered.map(item => <button key={itemId(item)} className={`wh-card ${selected === itemId(item) ? "wh-card-selected" : ""} ${item.provider === "youtube" ? "wh-video" : ""}`}
-          type="button" aria-label={`Manage ${item.title}`} aria-pressed={selected === itemId(item)} onClick={() => navigate(() => setSelected(itemId(item)))}>
-          <span className="wh-cover" data-provider={item.provider}><HistoryArtwork key={item.artworkUrl} item={item} />{isTitleWatched(item) && <span className="wh-cover-check"><Check size={14} /><span className="sr-only">Watched</span></span>}</span>
+          type="button" aria-label={tr("Manage {0}", item.title)} aria-pressed={selected === itemId(item)} onClick={() => navigate(() => setSelected(itemId(item)))}>
+          <span className="wh-cover" data-provider={item.provider}><HistoryArtwork key={item.artworkUrl} item={item} />{isTitleWatched(item) && <span className="wh-cover-check"><Check size={14} /><span className="sr-only">{tr("Watched")}</span></span>}</span>
           <span className="wh-card-title" dir="auto">{item.title}</span>
-          <span className="wh-card-progress">{titleProgress(item)}</span>
+          <span className="wh-card-progress">{titleProgress(item,tr)}</span>
           <span className={`wh-provider wh-provider-${item.provider}`}>{providerName(item.provider)}</span>
         </button>)}
       </div>
-      {!props.listReady && props.loading && <p className="wh-empty" role="status">Loading titles…</p>}
-      {props.listReady && !filtered.length && (props.nextCursor && (query || provider !== "all" || status !== "all") ? <p className="wh-empty" role="status">{props.loadingMore ? "Searching your library…" : "No matches in loaded titles. Load more to continue searching."}</p> : <p className="wh-empty" role="status">No titles match these filters.</p>)}
-      {props.nextCursor && <button className="wh-button wh-load-more" disabled={props.loadingMore || props.busy} onClick={props.onLoadMore} type="button">{props.loadingMore ? "Loading…" : "Load more titles"}</button>}
+      {!props.listReady && props.loading && <p className="wh-empty" role="status">{tr("Loading titles…")}</p>}
+      {props.listReady && !filtered.length && (props.nextCursor && (query || provider !== "all" || status !== "all") ? <p className="wh-empty" role="status">{props.loadingMore ? tr("Searching your library…") : tr("No matches in loaded titles. Load more to continue searching.")}</p> : <p className="wh-empty" role="status">{tr("No titles match these filters.")}</p>)}
+      {props.nextCursor && <button className="wh-button wh-load-more" disabled={props.loadingMore || props.busy} onClick={props.onLoadMore} type="button">{props.loadingMore ? tr("Loading…") : tr("Load more titles")}</button>}
     </section>
     {selectedItem && <TitleInspector key={`${props.owner}:${props.generation}:${selected}`} item={selectedItem} {...props}
       handle={inspector} onClose={() => navigate(() => setSelected(null))} onNavigate={action => navigate(action)} />}
-    {guard && <ConfirmDialog title="Save your changes?" onClose={() => { if (!guardSaving) setGuard(null); }}>
-      <p>Your progress edits have not been saved.</p>
+    {guard && <ConfirmDialog title={tr("Save your changes?")} onClose={() => { if (!guardSaving) setGuard(null); }}>
+      <p>{tr("Your progress edits have not been saved.")}</p>
       <div className="wh-dialog-actions">
-        <button className="wh-button" disabled={guardSaving} onClick={() => setGuard(null)}>Stay here</button>
-        <button className="wh-button" disabled={guardSaving} onClick={() => { inspector.current?.discard(); const action = guard; setGuard(null); action(); }}>Discard</button>
-        <button className="wh-primary" disabled={guardSaving} onClick={async () => { setGuardSaving(true); try { if (await inspector.current?.save()) { const action = guard; setGuard(null); action(); } } finally { setGuardSaving(false); } }}>{guardSaving ? "Saving…" : "Save & continue"}</button>
+        <button className="wh-button" disabled={guardSaving} onClick={() => setGuard(null)}>{tr("Stay here")}</button>
+        <button className="wh-button" disabled={guardSaving} onClick={() => { inspector.current?.discard(); const action = guard; setGuard(null); action(); }}>{tr("Discard")}</button>
+        <button className="wh-primary" disabled={guardSaving} onClick={async () => { setGuardSaving(true); try { if (await inspector.current?.save()) { const action = guard; setGuard(null); action(); } } finally { setGuardSaving(false); } }}>{guardSaving ? tr("Saving…") : tr("Save & continue")}</button>
       </div>
     </ConfirmDialog>}
   </div>;
@@ -101,9 +105,10 @@ const historyPlatforms = [
 ] as const;
 
 function HistoryPlatformSwitch({ value, onChange }: { value: HistoryPlatform; onChange(value: HistoryPlatform): void }) {
-  return <div className="wh-platforms" role="radiogroup" aria-label="Filter by platform" data-platform={value}>
+  const tr = useTranslate();
+  return <div className="wh-platforms" role="radiogroup" aria-label={tr("Filter by platform")} data-platform={value}>
     {historyPlatforms.map(platform => <button key={platform.value} type="button" role="radio"
-      aria-label={platform.name} aria-checked={value === platform.value} tabIndex={value === platform.value ? 0 : -1}
+      aria-label={platform.value==="all"?tr("All platforms"):platform.name} aria-checked={value === platform.value} tabIndex={value === platform.value ? 0 : -1}
       onClick={() => onChange(platform.value)} onKeyDown={event => {
         const index = historyPlatforms.indexOf(platform);
         const next = event.key === "ArrowRight" || event.key === "ArrowDown" ? (index + 1) % historyPlatforms.length
@@ -125,7 +130,7 @@ function HistoryPlatformSwitch({ value, onChange }: { value: HistoryPlatform; on
       {platform.value === "hbomax" && <img src="/platforms/hbomax.png" alt="" className="wh-platform-logo wh-platform-hbomax" aria-hidden="true" />}
       {platform.value === "disneyplus" && <img src="/platforms/disneyplus.svg" alt="" className="wh-platform-logo wh-platform-disneyplus" aria-hidden="true" />}
       {platform.value === "primevideo" && <img src="/platforms/primevideo-smile.svg" alt="" className="wh-platform-logo wh-platform-primevideo" aria-hidden="true" />}
-      <span>{platform.label}</span>
+      <span>{platform.value==="all"?tr("All"):platform.label}</span>
     </button>)}
   </div>;
 }
@@ -134,6 +139,7 @@ type InspectorHandle = { dirty(): boolean; discard(): void; save(): Promise<bool
 function TitleInspector({ item, owner, generation, canEdit, busy, onEdited, onDraftChange, onResume, onDelete, onClose, onNavigate, handle, captureAccessFailure }: Props & {
   item: WatchHistoryItem; handle: React.RefObject<InspectorHandle | null>; onClose(): void; onNavigate(action: () => void): void;
 }) {
+  const tr = useTranslate();
   const [data, setData] = useState<WatchHistoryEditorResponse | null>(null);
   const [season, setSeason] = useState<string | null>(null);
   const [episodeKey, setEpisodeKey] = useState<string | null>(null);
@@ -180,7 +186,7 @@ function TitleInspector({ item, owner, generation, canEdit, busy, onEdited, onDr
       const query = new URLSearchParams({ provider: item.provider, titleKey: item.titleKey, accountGeneration: String(generation) });
       const next = WatchHistoryEditorResponseSchema.parse(await api<unknown>(`/api/watch-history/v3/editor?${query}`, { headers: { "x-anidachi-prime-navigation":"1", [WATCH_HISTORY_OWNER_HEADER]: owner }, signal: controller.signal }));
       if (next.meta.ownerUserId !== owner || next.meta.accountGeneration !== generation || next.titleKey !== item.titleKey || next.provider !== item.provider)
-        throw new Error("The signed-in account or history changed. Reload this page.");
+        throw new Error(tr("The signed-in account or history changed. Reload this page."));
       if (!mounted.current || id !== requestId.current) return;
       setData(next);
       setUndo(null);
@@ -188,9 +194,9 @@ function TitleInspector({ item, owner, generation, canEdit, busy, onEdited, onDr
       setSeason(value => next.episodes.some(ep => ep.seasonKey === value) ? value : initial.seasonKey);
       setEpisodeKey(value => next.episodes.some(ep => ep.episodeKey === value) ? value : initial.episodeKey);
       return next;
-    } catch (cause) { if (mounted.current && id === requestId.current && !handleAccessError(cause)) setError(cause instanceof Error ? cause.message : "Could not load progress. Please retry."); }
+    } catch (cause) { if (mounted.current && id === requestId.current && !handleAccessError(cause)) setError(cause instanceof Error ? cause.message : tr("Could not load progress. Please retry.")); }
     finally { if (mounted.current && id === requestId.current) setLoading(false); }
-  }, [owner, generation, item.provider, item.titleKey, captureAccessFailure]);
+  }, [tr, owner, generation, item.provider, item.titleKey, captureAccessFailure]);
   useEffect(() => {
     mounted.current = true; void load();
     return () => { mounted.current = false; requestId.current++; readController.current?.abort(); onDraftChange(false); handle.current = null; };
@@ -259,14 +265,14 @@ function TitleInspector({ item, owner, generation, canEdit, busy, onEdited, onDr
         method: "POST", headers: { "x-anidachi-prime-navigation":"1", [WATCH_HISTORY_OWNER_HEADER]: owner }, body: JSON.stringify(body),
       }));
       if (ack.meta.ownerUserId !== owner || ack.meta.accountGeneration !== generation || ack.clientMutationId !== body.clientMutationId)
-        throw new Error("Could not confirm the saved progress. Retry to check the result.");
+        throw new Error(tr("Could not confirm the saved progress. Retry to check the result."));
       if (!mounted.current) return false;
       leaveGuard.current = false; setDraft({}); clearSelection(); setUndo(null); setEditing(false); retryRequest.current = null; setSaved(true); onDraftChange(false);
       await load(); await onEdited();
       return true;
     } catch (cause) {
       if (mounted.current) {
-        setError(cause instanceof Error ? cause.message : "Could not save progress. Your changes are still here.");
+        setError(cause instanceof Error ? cause.message : tr("Could not save progress. Your changes are still here."));
         if (cause instanceof ApiError && ["HISTORY_EDIT_CONFLICT", "HISTORY_EPISODE_UNAVAILABLE", "GENERATION_MISMATCH", "HISTORY_TITLE_NOT_FOUND"].includes(cause.code ?? "")) setConflict(true);
       }
       return false;
@@ -277,9 +283,9 @@ function TitleInspector({ item, owner, generation, canEdit, busy, onEdited, onDr
     const groups = new Map<string | null, { key: string | null; title: string; order: number }>();
     for (const ep of data?.episodes ?? []) if (!groups.has(ep.seasonKey))
       groups.set(ep.seasonKey, { key: ep.seasonKey, title: item.provider === "primevideo" && ep.seasonNumber !== null && (!ep.seasonTitle || ep.seasonTitle === item.title)
-        ? `Season ${ep.seasonNumber}` : ep.seasonTitle ?? "Saved episodes", order: ep.seasonOrder });
+        ? tr("Season {0}", ep.seasonNumber) : ep.seasonTitle ?? tr("Saved episodes"), order: ep.seasonOrder });
     return [...groups.values()].sort((a, b) => a.order - b.order);
-  }, [data, item.provider, item.title]);
+  }, [tr, data, item.provider, item.title]);
   const episodes = data?.episodes.filter(ep => single || ep.seasonKey === season) ?? [];
   const selected = episodes.find(ep => ep.episodeKey === episodeKey) ?? episodes[0];
   const watched = (ep: WatchHistoryEditorEpisode) => draft[ep.episodeKey] ?? ep.watched;
@@ -301,7 +307,7 @@ function TitleInspector({ item, owner, generation, canEdit, busy, onEdited, onDr
     const changed = values.filter(ep => draft[ep.episodeKey] !== next[ep.episodeKey]).length;
     if (!changed) return;
     retryRequest.current = null; setSaved(false); setError(null);
-    setUndo({ draft, message: value ? `${changed} marked watched` : `${changed} ${changed === 1 ? "entry" : "entries"} cleared` });
+    setUndo({ draft, message: value ? tr("{0} marked watched", changed) : tr("{0} {1} cleared", changed, changed === 1 ? "entry" : "entries") });
     setDraft(next); clearSelection();
   };
   const toggleSelection = (ep: WatchHistoryEditorEpisode, range: boolean) => {
@@ -325,72 +331,72 @@ function TitleInspector({ item, owner, generation, canEdit, busy, onEdited, onDr
   const changeCount = Object.keys(draft).length;
   const selectedLabel = selected ? episodeLabel(selected, episodes.indexOf(selected)) : "";
   return <>
-    <dialog ref={dialog} className="wh-inspector" aria-label={`${item.title} progress`} onCancel={event => { event.preventDefault(); onClose(); }}>
-      <div className="wh-inspector-top"><button className="wh-text" onClick={onClose}><ChevronLeft size={16} /> Library</button><button className="wh-icon" aria-label="Close title" onClick={onClose}><X size={18} /></button></div>
+    <dialog ref={dialog} className="wh-inspector" aria-label={tr("{0} progress", item.title)} onCancel={event => { event.preventDefault(); onClose(); }}>
+      <div className="wh-inspector-top"><button className="wh-text" onClick={onClose}><ChevronLeft size={16} /> {tr("Library")}</button><button className="wh-icon" aria-label={tr("Close title")} onClick={onClose}><X size={18} /></button></div>
       <div className="wh-identity"><div className={`wh-detail-cover ${single ? "wh-single-cover" : ""}`}><HistoryArtwork key={item.artworkUrl} item={item} /></div>
-        <div><span className={`wh-provider wh-provider-${item.provider}`}>{providerName(item.provider)}</span><h2 dir="auto">{item.title}</h2><p>{titleProgress(item)}</p></div>
+        <div><span className={`wh-provider wh-provider-${item.provider}`}>{providerName(item.provider)}</span><h2 dir="auto">{item.title}</h2><p>{titleProgress(item,tr)}</p></div>
       </div>
       <div className={`wh-editor-heading ${editing ? "wh-editor-active" : ""}`}>
-        <div><h3>{editing ? "Edit progress" : "Your progress"}</h3>{editing && <span className="wh-edit-count" role="status">{dirty ? `${changeCount} unsaved ${changeCount === 1 ? "change" : "changes"}` : "No changes yet"}</span>}</div>
-        {!editing && <button ref={editButton} className="wh-text" disabled={!canEdit || !data || loading || busy} onClick={() => { setEditing(true); setSaved(false); }}><Pencil size={14} /> Edit</button>}
-        {editing && <div className="wh-editor-buttons"><button ref={cancelButton} className="wh-text" disabled={saving} onClick={() => { discard(); setConflict(false); setError(null); }}>Cancel</button><button className="wh-primary" aria-label={saving ? "Saving changes" : `Save ${changeCount} ${changeCount === 1 ? "change" : "changes"}`} disabled={editLocked || !dirty} onClick={() => void save()}>{saving ? "Saving…" : "Save"}</button></div>}
+        <div><h3>{editing ? tr("Edit progress") : tr("Your progress")}</h3>{editing && <span className="wh-edit-count" role="status">{dirty ? tr("{0} unsaved {1}", changeCount, changeCount === 1 ? "change" : "changes") : tr("No changes yet")}</span>}</div>
+        {!editing && <button ref={editButton} className="wh-text" disabled={!canEdit || !data || loading || busy} onClick={() => { setEditing(true); setSaved(false); }}><Pencil size={14} /> {tr("Edit")}</button>}
+        {editing && <div className="wh-editor-buttons"><button ref={cancelButton} className="wh-text" disabled={saving} onClick={() => { discard(); setConflict(false); setError(null); }}>{tr("Cancel")}</button><button className="wh-primary" aria-label={saving ? tr("Saving changes") : tr("Save {0} {1}", changeCount, changeCount === 1 ? "change" : "changes")} disabled={editLocked || !dirty} onClick={() => void save()}>{saving ? tr("Saving…") : tr("Save")}</button></div>}
       </div>
-      {!canEdit && <p className="wh-hint"><LockKeyhole size={14} /> Plus or Pro unlocks recording and progress editing. Saved history stays available.</p>}
-      {loading && !data && <p className="wh-hint" role="status">Loading progress…</p>}
+      {!canEdit && <p className="wh-hint"><LockKeyhole size={14} /> {tr("Plus or Pro unlocks recording and progress editing. Saved history stays available.")}</p>}
+      {loading && !data && <p className="wh-hint" role="status">{tr("Loading progress…")}</p>}
       {error && <div className="wh-error" role="alert"><p>{error}</p>
         {conflict ? <button className="wh-text" disabled={saving} onClick={async () => {
           const latest = await load(); if (latest) {
             setDraft(current => Object.fromEntries(Object.entries(current).filter(([key, value]) => latest.episodes.some(ep => ep.episodeKey === key && ep.available && (ep.watched !== value || (!value && ep.currentTime > 0))))));
             retryRequest.current = null; setUndo(null); clearSelection(); setConflict(false);
           }
-        }}>Load latest & review my changes</button> : <button className="wh-text" disabled={saving} onClick={() => void (dirty ? save() : load())}>Retry</button>}
+        }}>{tr("Load latest & review my changes")}</button> : <button className="wh-text" disabled={saving} onClick={() => void (dirty ? save() : load())}>{tr("Retry")}</button>}
       </div>}
       {data && <>
-        {saved && <p className="wh-saved" role="status"><Check size={14} /> Progress saved</p>}
+        {saved && <p className="wh-saved" role="status"><Check size={14} /> {tr("Progress saved")}</p>}
         {!data.catalogComplete && !single && <p className="wh-hint">{(item.provider === "primevideo" || item.provider === "disneyplus" || item.provider === "hbomax") && item.catalogState === "partial"
-          ? `Showing known episodes. ${providerName(item.provider)} may have additional seasons or episodes.`
-          : <>Showing known episodes; the full catalog is unavailable. Open this title in {providerName(item.provider)} with the extension to load its full catalog.</>}</p>}
-        {!single && <div className="wh-season-row"><label><span className="sr-only">Season or specials</span><select value={season ?? ""} onChange={event => { setSeason(event.target.value || null); setEpisodeKey(null); clearSelection(); }}>
+          ? tr("Showing known episodes. {0} may have additional seasons or episodes.", providerName(item.provider))
+          : <>{tr("Showing known episodes; the full catalog is unavailable. Open this title in")} {providerName(item.provider)} {tr("with the extension to load its full catalog.")}</>}</p>}
+        {!single && <div className="wh-season-row"><label><span className="sr-only">{tr("Season or specials")}</span><select value={season ?? ""} onChange={event => { setSeason(event.target.value || null); setEpisodeKey(null); clearSelection(); }}>
           {seasons.map(value => <option value={value.key ?? ""} key={value.key ?? "saved"}>{value.title}</option>)}
-        </select></label><span>{countedEpisodes.length > 0 ? `${completed} / ${countedEpisodes.length} ${data.catalogComplete ? "watched" : "known"}` : `${episodes.filter(watched).length} watched`}</span></div>}
+        </select></label><span>{countedEpisodes.length > 0 ? `${completed} / ${countedEpisodes.length} ${data.catalogComplete ? "watched" : "known"}` : tr("{0} watched", episodes.filter(watched).length)}</span></div>}
         {editing && <div className={`wh-selection-tools ${single ? "wh-single-tools" : ""}`}>
           {!single && <div className="wh-selection-row">
-            <label className="wh-select-season"><input type="checkbox" checked={allSelected} ref={node => { if (node) node.indeterminate = targets.length > 0 && !allSelected; }} disabled={editLocked || !selectable.length} onChange={() => { setSelection(new Set(allSelected ? [] : selectable.map(ep => ep.episodeKey))); selectionAnchor.current = null; }} />{data.catalogComplete ? "Select season" : "Select all shown"}</label>
-            <div className="wh-selection-count"><span role="status">{targets.length} selected</span><button type="button" className="wh-icon" aria-label="Clear selection" disabled={editLocked || !targets.length} onClick={clearSelection}><X size={14} /></button></div>
+            <label className="wh-select-season"><input type="checkbox" checked={allSelected} ref={node => { if (node) node.indeterminate = targets.length > 0 && !allSelected; }} disabled={editLocked || !selectable.length} onChange={() => { setSelection(new Set(allSelected ? [] : selectable.map(ep => ep.episodeKey))); selectionAnchor.current = null; }} />{data.catalogComplete ? tr("Select season") : tr("Select all shown")}</label>
+            <div className="wh-selection-count"><span role="status">{targets.length} {tr("selected")}</span><button type="button" className="wh-icon" aria-label={tr("Clear selection")} disabled={editLocked || !targets.length} onClick={clearSelection}><X size={14} /></button></div>
           </div>}
-          <div className="wh-selection-actions" aria-label={single ? "Progress actions" : "Actions for selected episodes"}>
-            <button type="button" className="wh-button" title={targets.some(ep => !ep.available) ? "Unavailable episodes can only have their progress cleared." : undefined} disabled={editLocked || !canMark} onClick={() => changeEpisodes(targets, true)}><Check size={15} />Mark watched</button>
-            <button type="button" className="wh-button" disabled={editLocked || !canClear} onClick={() => changeEpisodes(targets, false)}><RotateCcw size={14} />Clear progress</button>
+          <div className="wh-selection-actions" aria-label={single ? tr("Progress actions") : tr("Actions for selected episodes")}>
+            <button type="button" className="wh-button" title={targets.some(ep => !ep.available) ? tr("Unavailable episodes can only have their progress cleared.") : undefined} disabled={editLocked || !canMark} onClick={() => changeEpisodes(targets, true)}><Check size={15} />{tr("Mark watched")}</button>
+            <button type="button" className="wh-button" disabled={editLocked || !canClear} onClick={() => changeEpisodes(targets, false)}><RotateCcw size={14} />{tr("Clear progress")}</button>
           </div>
           <div className="wh-selection-feedback">
-            {undo ? <><span role="status">{undo.message}</span><button type="button" className="wh-text" disabled={editLocked} onClick={() => { setDraft(undo.draft); setUndo(null); clearSelection(); retryRequest.current = null; setError(null); }}><Undo2 size={13} />Undo</button></>
-              : <span>{single ? "Changes apply when you save." : "Select episodes, then choose an action."}</span>}
+            {undo ? <><span role="status">{undo.message}</span><button type="button" className="wh-text" disabled={editLocked} onClick={() => { setDraft(undo.draft); setUndo(null); clearSelection(); retryRequest.current = null; setError(null); }}><Undo2 size={13} />{tr("Undo")}</button></>
+              : <span>{single ? tr("Changes apply when you save.") : tr("Select episodes, then choose an action.")}</span>}
           </div>
         </div>}
-        {!single && <div className={`wh-episodes ${editing ? "wh-episodes-editing" : ""}`} aria-label={editing ? "Select episodes" : "Episodes"} tabIndex={0}>
+        {!single && <div className={`wh-episodes ${editing ? "wh-episodes-editing" : ""}`} aria-label={editing ? tr("Select episodes") : tr("Episodes")} tabIndex={0}>
           {episodes.map((ep, index) => <button type="button" key={ep.episodeKey} disabled={saving || (editing && (editLocked || !selectable.includes(ep)))}
             className={`wh-episode ${watched(ep) ? "wh-watched" : ""} ${!editing && selected?.episodeKey === ep.episodeKey ? "wh-selected" : ""} ${editing && selection.has(ep.episodeKey) ? "wh-picked" : ""} ${ep.episodeKey in draft ? "wh-modified" : ""}`}
             role={editing ? "checkbox" : undefined} aria-checked={editing ? selection.has(ep.episodeKey) : undefined}
-            aria-label={`${episodeLabel(ep, index)}: ${ep.episodeTitle}${watched(ep) ? ", watched" : hasProgress(ep) ? ", in progress" : editing && !ep.available ? ", unavailable" : ", not watched"}${ep.episodeKey in draft ? ", unsaved change" : ""}`}
+            aria-label={`${episodeLabel(ep, index)}: ${ep.episodeTitle}${watched(ep) ? tr(", watched") : hasProgress(ep) ? tr(", in progress") : editing && !ep.available ? tr(", unavailable") : tr(", not watched")}${ep.episodeKey in draft ? tr(", unsaved change") : ""}`}
             aria-pressed={editing ? undefined : selected?.episodeKey === ep.episodeKey} title={ep.episodeTitle} onClick={event => { setEpisodeKey(ep.episodeKey); if (editing) toggleSelection(ep, event.shiftKey); }}>
             <span>{episodeLabel(ep, index)}</span>{editing ? <span className="wh-cell-check" aria-hidden>{selection.has(ep.episodeKey) && <Check size={9} />}</span> : watched(ep) ? <Check size={11} aria-hidden /> : null}
             {!watched(ep) && ep.progress > 0 && !(ep.episodeKey in draft) && <i style={{ width: `${ep.progress * 100}%` }} />}
           </button>)}
         </div>}
-        {editing && !single && selected && <div className="wh-edit-selection"><p><span>{selectedLabel}</span><span>{selected.episodeTitle}</span></p><span className="wh-range-hint">Shift + click selects a range.</span></div>}
+        {editing && !single && selected && <div className="wh-edit-selection"><p><span>{selectedLabel}</span><span>{selected.episodeTitle}</span></p><span className="wh-range-hint">{tr("Shift + click selects a range.")}</span></div>}
         {selected && (!editing || single) && <div className="wh-selected-episode">
-          <div className="wh-episode-name"><span>{single ? (item.provider === "youtube" ? "Video" : "Film") : episodeLabel(selected, episodes.indexOf(selected))}</span><h4>{single ? (watched(selected) ? "Watched" : progress > 0 ? "In progress" : "Not watched") : selected.episodeTitle}</h4></div>
-          <div className="wh-progress" role="progressbar" aria-label="Episode progress" aria-valuenow={Math.round(progress * 100)} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${progress * 100}%` }} /></div>
-          <div className="wh-playback"><span>{selected.duration > 0 ? `${clock(currentTime)} / ${clock(selected.duration)}` : watched(selected) ? "Marked as watched" : currentTime > 0 ? `${clock(currentTime)} watched` : "Not started"}</span>
-            {!editing && <button className="wh-primary" disabled={busy} onClick={() => onNavigate(() => onResume(item.provider, selected.sourceUrl, watched(selected) ? 0 : currentTime,selected.primeNavigation))}><Play size={14} fill="currentColor" />{watched(selected) ? "Watch again" : currentTime > 0 ? "Resume" : "Watch"}</button>}
+          <div className="wh-episode-name"><span>{single ? (item.provider === "youtube" ? tr("Video") : tr("Film")) : episodeLabel(selected, episodes.indexOf(selected))}</span><h4>{single ? (watched(selected) ? tr("Watched") : progress > 0 ? tr("In progress") : tr("Not watched")) : selected.episodeTitle}</h4></div>
+          <div className="wh-progress" role="progressbar" aria-label={tr("Episode progress")} aria-valuenow={Math.round(progress * 100)} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${progress * 100}%` }} /></div>
+          <div className="wh-playback"><span>{selected.duration > 0 ? `${clock(currentTime)} / ${clock(selected.duration)}` : watched(selected) ? tr("Marked as watched") : currentTime > 0 ? tr("{0} watched", clock(currentTime)) : tr("Not started")}</span>
+            {!editing && <button className="wh-primary" disabled={busy} onClick={() => onNavigate(() => onResume(item.provider, selected.sourceUrl, watched(selected) ? 0 : currentTime,selected.primeNavigation))}><Play size={14} fill="currentColor" />{watched(selected) ? tr("Watch again") : currentTime > 0 ? tr("Resume") : tr("Watch")}</button>}
           </div>
         </div>}
       </>}
-      {!editing && <div className="wh-detail-footer"><button className="wh-text wh-danger" disabled={busy || saving} onClick={() => onNavigate(() => onDelete({ scope: "title", provider: item.provider, titleKey: item.titleKey }))}><Trash2 size={14} /> Remove from history</button><p>Removing this title frees one history slot.</p></div>}
+      {!editing && <div className="wh-detail-footer"><button className="wh-text wh-danger" disabled={busy || saving} onClick={() => onNavigate(() => onDelete({ scope: "title", provider: item.provider, titleKey: item.titleKey }))}><Trash2 size={14} /> {tr("Remove from history")}</button><p>{tr("Removing this title frees one history slot.")}</p></div>}
     </dialog>
-    {(pendingLink || pendingSignOut) && <ConfirmDialog title="Save before leaving?" onClose={() => { if (!saving) { setPendingLink(null); setPendingSignOut(null); } }}><p>You have unsaved progress changes.</p><div className="wh-dialog-actions">
-      <button className="wh-button" disabled={saving} onClick={() => { setPendingLink(null); setPendingSignOut(null); }}>Stay</button><button className="wh-button" disabled={saving} onClick={() => { discard(); if (pendingSignOut) void pendingSignOut(); else window.location.assign(pendingLink!); setPendingLink(null); setPendingSignOut(null); }}>Discard</button>
-      <button className="wh-primary" disabled={saving} onClick={async () => { if (await save()) { if (pendingSignOut) await pendingSignOut(); else window.location.assign(pendingLink!); setPendingLink(null); setPendingSignOut(null); } }}>Save & leave</button>
+    {(pendingLink || pendingSignOut) && <ConfirmDialog title={tr("Save before leaving?")} onClose={() => { if (!saving) { setPendingLink(null); setPendingSignOut(null); } }}><p>{tr("You have unsaved progress changes.")}</p><div className="wh-dialog-actions">
+      <button className="wh-button" disabled={saving} onClick={() => { setPendingLink(null); setPendingSignOut(null); }}>{tr("Stay")}</button><button className="wh-button" disabled={saving} onClick={() => { discard(); if (pendingSignOut) void pendingSignOut(); else window.location.assign(pendingLink!); setPendingLink(null); setPendingSignOut(null); }}>{tr("Discard")}</button>
+      <button className="wh-primary" disabled={saving} onClick={async () => { if (await save()) { if (pendingSignOut) await pendingSignOut(); else window.location.assign(pendingLink!); setPendingLink(null); setPendingSignOut(null); } }}>{tr("Save & leave")}</button>
     </div></ConfirmDialog>}
   </>;
 }
@@ -443,9 +449,9 @@ function HistoryArtwork({ item }: { item: WatchHistoryItem }) {
     : <span className="wh-artwork-fallback"><Film size={30} aria-hidden /><span>{item.title}</span></span>;
 }
 function isTitleWatched(item: WatchHistoryItem) { return item.itemKind === "movie" || item.provider === "youtube" ? Boolean(item.latestActivity.completedAt) : item.aggregate.progress === 1; }
-function titleProgress(item: WatchHistoryItem) {
-  if (item.itemKind === "movie" || item.provider === "youtube") return item.latestActivity.completedAt ? "Watched" : `${clock(item.latestActivity.currentTime)} watched`;
-  return item.aggregate.availableEpisodes !== null && item.aggregate.availableEpisodes > 0 ? `${item.aggregate.completedEpisodes} / ${item.aggregate.availableEpisodes} episodes` : `${item.completedEpisodeCount} watched · ${item.observedEpisodeCount} saved`;
+function titleProgress(item: WatchHistoryItem,tr:import("@/lib/locale/messages").Translate) {
+ if(item.itemKind==="movie" || item.provider==="youtube") return item.latestActivity.completedAt ? tr("Watched") : tr("{0} watched",clock(item.latestActivity.currentTime));
+ return item.aggregate.availableEpisodes !== null && item.aggregate.availableEpisodes > 0 ? tr("{0} / {1} episodes",item.aggregate.completedEpisodes,item.aggregate.availableEpisodes) : tr("{0} watched · {1} saved",item.completedEpisodeCount,item.observedEpisodeCount);
 }
 function episodeLabel(ep: WatchHistoryEditorEpisode, index: number) { return ep.episodeNumber === null ? String(index + 1).padStart(2, "0") : ep.episodeNumber === 0 ? "E0" : String(ep.episodeNumber).padStart(2, "0"); }
 function clock(seconds: number) { const value = Math.max(0, Math.floor(seconds)); const hours = Math.floor(value / 3600); return `${hours ? `${hours}:` : ""}${hours ? String(Math.floor(value % 3600 / 60)).padStart(2, "0") : Math.floor(value / 60)}:${String(value % 60).padStart(2, "0")}`; }

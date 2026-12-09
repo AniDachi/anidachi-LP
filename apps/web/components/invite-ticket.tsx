@@ -1,3 +1,6 @@
+"use client";
+import { useTranslate } from "@/components/message";
+
 import Link from "next/link";
 import type { InviteTicketDetails } from "@/lib/room-ticket";
 import { useId, type ReactNode } from "react";
@@ -36,13 +39,14 @@ function WatchPlatform({ provider }: { provider: RoomSourceProvider }) {
 }
 
 function EpisodeDetails({ label }: { label: string }) {
+  const tr = useTranslate();
   const match = /^(?:S(?:eason)?\s*(\d+)\s*[,.:·–-]?\s*)?E(?:p(?:isode)?)?\.?\s*(\d+)(?:(?:\s*[·•:–—-]\s*|\s+)(.+))?$/iu.exec(label.trim());
   const name = match ? match[3] : label;
   return (
     <div className={styles.episode}>
       {match && <div className={styles.episodeNumbers}>
-        {match[1] && <span>Season {match[1]}</span>}
-        <span>Episode {match[2]}</span>
+        {match[1] && <span>{tr("Season")} {match[1]}</span>}
+        <span>{tr("Episode")} {match[2]}</span>
       </div>}
       {name && <em className={styles.episodeName}>{name}</em>}
     </div>
@@ -78,6 +82,7 @@ function GoldLeafPattern() {
 }
 
 export function InviteTicket({ details, children }: { details: InviteTicketDetails; children: ReactNode }) {
+  const tr = useTranslate();
   const { title, host, episode, provider } = details;
   return (
     <InviteTicketScene>
@@ -87,7 +92,7 @@ export function InviteTicket({ details, children }: { details: InviteTicketDetai
           <InviteTicketMotion face={<>
               <GoldLeafPattern />
               <p className={styles.host}>
-                {host ? <>Invited by <strong>{host}</strong></> : "You’re invited"}
+                {host ? <>{tr("Invited by")} <strong>{host}</strong></> : tr("You’re invited")}
               </p>
               <InviteTicketTitle title={title} />
               {(episode || provider) && <div className={styles.details}>

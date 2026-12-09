@@ -7,15 +7,18 @@ import {
 	roomCodeInvitePath,
 	RoomCodeSchema,
 } from "@anidachi/protocol";
+import { translator } from "@/lib/locale/messages";
+import type { SiteLanguage } from "@/lib/locale/site";
 import styles from "./room-code.module.css";
 
-export function RoomCodeForm({ de }: { de: boolean }) {
+export function RoomCodeForm({ locale }: { locale: SiteLanguage }) {
+	const tr = translator(locale);
 	const [digits, setDigits] = useState("");
 	const [selection, setSelection] = useState([0, 0]);
 	const [error, setError] = useState("");
 	const [busy, setBusy] = useState(false);
 	const pending = useRef(false);
-	const invalid = de ? "Bitte gib sechs Ziffern ein." : "Enter all six digits.";
+	const invalid = tr("Enter all six digits.");
 
 	async function submit(event: FormEvent) {
 		event.preventDefault();
@@ -37,28 +40,16 @@ export function RoomCodeForm({ de }: { de: boolean }) {
 				signal: AbortSignal.timeout(8000),
 			});
 			if (response.status === 404 || response.status === 400) {
-				setError(
-					de
-						? "Prüfe den Code. Der Raum ist möglicherweise geschlossen."
-						: "Check the code. The room may have closed.",
-				);
+				setError(tr("Check the code. The room may have closed."));
 			} else if (response.status === 429) {
-				setError(
-					de
-						? "Zu viele Versuche. Bitte versuche es später erneut."
-						: "Too many attempts. Please try again later.",
-				);
+				setError(tr("Too many attempts. Please try again later."));
 			} else if (response.ok) {
 				window.location.assign(roomCodeInvitePath(await response.json()));
 			} else {
 				throw new Error("Unavailable");
 			}
 		} catch {
-			setError(
-				de
-					? "Einladung konnte nicht geöffnet werden. Bitte erneut versuchen."
-					: "Could not open the invitation. Please try again.",
-			);
+			setError(tr("Could not open the invitation. Please try again."));
 		} finally {
 			pending.current = false;
 			setBusy(false);
@@ -66,13 +57,11 @@ export function RoomCodeForm({ de }: { de: boolean }) {
 	}
 
 	return (
-		<main id="main-content" className={styles.page} lang={de ? "de" : "en"}>
+		<main id="main-content" className={styles.page} lang={locale}>
 			<form className={styles.form} onSubmit={submit}>
-				<h1>{de ? "Raum beitreten" : "Join a room"}</h1>
+				<h1>{tr("Join a room")}</h1>
 				<label htmlFor="room-digits">
-					{de
-						? "Gib den sechsstelligen Code der Einladung ein."
-						: "Enter the 6-digit code your friend shared with you."}
+					{tr("Enter the 6-digit code your friend shared with you.")}
 				</label>
 				<div className={styles.field}>
 					<input
@@ -132,13 +121,7 @@ export function RoomCodeForm({ de }: { de: boolean }) {
 					))}
 				</div>
 				<button type="submit" disabled={busy || digits.length !== 6}>
-					{busy
-						? de
-							? "Wird geöffnet…"
-							: "Opening…"
-						: de
-							? "Einladung öffnen"
-							: "Open invite"}
+					{busy ? tr("Opening\u2026") : tr("Open invite")}
 					<ArrowRight size={20} aria-hidden />
 				</button>
 				<p id="room-error" role="alert">

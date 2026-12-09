@@ -36,6 +36,7 @@ export async function yearlyBillingPortal(
 	rowId: string,
 	returnUrl: string,
 	deps = defaults,
+    locale?:import("../locale/site").SiteLanguage,
 ): Promise<string> {
 	const [rows, customer] = await Promise.all([
 		deps.listSubscriptions(userId),
@@ -188,7 +189,8 @@ export async function yearlyBillingPortal(
 		);
 	const portal = await stripe.billingPortal.sessions.create(
 		{
-			configuration: configId,
+			...(locale && {locale}),
+            configuration: configId,
 			customer: customer.stripe_customer_id,
 			return_url: returnUrl,
 			flow_data: {

@@ -1,3 +1,4 @@
+import { requestLanguageFromHeaders } from "../locale/server";
 import { type NextRequest, NextResponse } from "next/server";
 import { BILLING_OWNER_HEADER } from "../billing-view";
 import {
@@ -137,14 +138,11 @@ export function createBillingHandlers(
 					"/account/billing?billing=return",
 					request.nextUrl.origin,
 				).toString();
-				const portal =
-					action === "yearly"
-						? (deps.yearlyPortal ?? yearlyBillingPortal)
-						: action === "restore"
-							? service.renewalPortal
-							: service.cancellationPortal;
-				const url = await portal(user.id, body.subscriptionId, returnUrl);
-				return NextResponse.json(
+				const locale=requestLanguageFromHeaders(request.headers);
+                const url=action==="yearly"
+                  ? await (deps.yearlyPortal ?? yearlyBillingPortal)(user.id,body.subscriptionId,returnUrl,undefined,locale)
+                  : await (action==="restore"?service.renewalPortal:service.cancellationPortal)(user.id,body.subscriptionId,returnUrl,locale);
+                return NextResponse.json(
 					{ url, ownerUserId: user.id },
 					{ headers: PRIVATE_HEADERS },
 				);

@@ -30,6 +30,12 @@ const COPY = {
     ),
     howItWorks: "See How It Works",
   },
+  "pt-BR": {
+    h1:"Assista a filmes, séries e animes com amigos,",
+    h1Accent:"em sincronia",
+    lead:<>Curtam Netflix, Prime Video, Disney+, Crunchyroll e muito mais, mesmo a distância.<br className="hidden md:inline" /> Você cria a sala e seus amigos entram de graça.</>,
+    howItWorks:"Como funciona",
+  },
   de: {
     // From md up the lines are fixed so each is shorter than the one above (the owner's
     // upside-down pyramid). On phones the breaks are hidden and text-balance wraps the H1.
@@ -54,8 +60,9 @@ const COPY = {
 
 export function Hero({ locale = "en" }: { locale?: PageLocale } = {}) {
   const copy = COPY[locale];
+  const pt = locale === "pt-BR";
   const de = locale === "de";
-  const pagePath = de ? "/de" : "/";
+  const pagePath = pt ? "/pt-br" : de ? "/de" : "/";
   const pageTemplate = de ? "de_pilot" : "home";
   useEffect(() => {
     trackConversion("cta_impression", {
@@ -93,7 +100,7 @@ export function Hero({ locale = "en" }: { locale?: PageLocale } = {}) {
               asChild
             >
               <InstallLink
-                href={de ? DE_INSTALL_HUB_PATH : INSTALL_HUB_PATH}
+                href={pt ? "/pt-br/extensao" : de ? DE_INSTALL_HUB_PATH : INSTALL_HUB_PATH}
                 storePlacement="hero"
                 onClick={() => {
                   trackConversion("cta_click", {
@@ -104,7 +111,7 @@ export function Hero({ locale = "en" }: { locale?: PageLocale } = {}) {
                   });
                 }}
               >
-                {de ? DE_INSTALL_CTA_LABEL : INSTALL_CTA_LABEL}
+                {pt ? "Adicionar ao Chrome" : de ? DE_INSTALL_CTA_LABEL : INSTALL_CTA_LABEL}
               </InstallLink>
             </Button>
             <Button
@@ -126,20 +133,20 @@ export function Hero({ locale = "en" }: { locale?: PageLocale } = {}) {
           </div>
 
           <StoreRatingLine className="mb-3" locale={locale} />
-          <a href={de ? "/room-code?lang=de" : "/room-code"}
+          <a href={pt ? "/room-code?lang=pt-BR" : de ? "/room-code?lang=de" : "/room-code"}
             className="mb-2 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-ani-text underline decoration-ani-line underline-offset-4 hover:text-ani-progress">
-            {de ? "Mit Raumcode beitreten" : "Join with a room code"}
+            {pt ? "Entrar com o código da sala" : de ? "Mit Raumcode beitreten" : "Join with a room code"}
           </a>
           <p className="mb-4 max-w-md text-sm text-ani-muted md:hidden">
-            {de
-              ? UI_STRINGS.de.mobileInstallNote
+            {de || pt
+              ? UI_STRINGS[locale].mobileInstallNote
               : `Watch parties run in ${EXTENSION_BROWSER_LABEL}. Open the install page on your computer, or copy the link to open it there.`}
           </p>
 
           <JoinDiscordButton
             variant="hero"
             placement="hero"
-            label={de ? "Zur Discord-Community" : undefined}
+            label={pt ? "Participe do nosso Discord" : de ? "Zur Discord-Community" : undefined}
             className="mt-1 h-auto min-h-0 border-0 bg-transparent px-0 py-2 text-sm font-medium text-ani-muted shadow-none hover:bg-transparent hover:text-ani-progress"
           />
         </div>

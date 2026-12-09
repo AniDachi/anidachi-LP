@@ -1,4 +1,6 @@
 "use client";
+import { useTranslate } from "@/components/message";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { BillingOwnerChangedError, guardBillingNavigation } from "@/lib/billing-navigation";
@@ -6,6 +8,7 @@ import { EXTENSION_WELCOME_PATH } from "@/lib/extension-welcome";
 
 /** Render only after the exact Checkout and its subscription were confirmed. */
 export function WebsiteCheckoutReturn({ owner }: { owner: string }) {
+  const tr = useTranslate();
   const [failed, setFailed] = useState<"account" | "network" | null>(null);
   useEffect(() => {
     const abort = new AbortController();
@@ -28,8 +31,8 @@ export function WebsiteCheckoutReturn({ owner }: { owner: string }) {
     };
   }, [owner]);
   return <p className="my-6 text-center text-sm text-ani-muted" role="status">
-    {failed === "account" ? "Your account changed. Open your account to check your subscription."
-      : failed === "network" ? <Link className="underline underline-offset-4" href={EXTENSION_WELCOME_PATH}>Continue to watching</Link>
-      : "Getting you ready to watch…"}
+    {failed === "account" ? tr("Your account changed. Open your account to check your subscription.")
+      : failed === "network" ? <Link className="underline underline-offset-4" href={EXTENSION_WELCOME_PATH}>{tr("Continue to watching")}</Link>
+      : tr("Getting you ready to watch…")}
   </p>;
 }

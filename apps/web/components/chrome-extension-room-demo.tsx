@@ -1,5 +1,6 @@
 "use client";
 
+import {useTranslate} from "./message";
 import {
 	useCallback,
 	useEffect,
@@ -971,7 +972,8 @@ function SceneNarrative({
 	scene: keyof typeof SCENES;
 	className: string;
 }) {
-	return (
+	const tr=useTranslate();
+ return (
 		<div className={`${styles.copyStack} ${className}`}>
 			{SCENE_NUMBERS.map((number) => (
 				<div
@@ -982,13 +984,13 @@ function SceneNarrative({
 				>
 					<h3 className={styles.chapterHeading}>
 						<span className={styles.chapterCount}>
-							<span className="sr-only">Step </span>
+							<span className="sr-only">{tr("Step")} </span>
 							{number}
 							<span className="sr-only"> of {SCENE_NUMBERS.length}</span>
 						</span>
-						<span>{SCENES[number].heading}</span>
+						<span>{tr(SCENES[number].heading)}</span>
 					</h3>
-					<p>{SCENES[number].text}</p>
+					<p>{tr(SCENES[number].text)}</p>
 				</div>
 			))}
 		</div>

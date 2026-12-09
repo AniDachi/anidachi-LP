@@ -1,3 +1,7 @@
+"use client";
+import {useSiteLanguage} from "@/components/site-language";
+import { useTranslate } from "@/components/message";
+
 import {
 	billingPeriodUnit,
 	formatBillingTime,
@@ -13,6 +17,8 @@ export function PaidSubscriptionFacts({
 	subscription: BillingSubscription;
 	timeZone: string;
 }) {
+ const displayLocale=useSiteLanguage();
+  const tr = useTranslate();
 	const regularPrice = s.price ?? s.monthlyPrice;
 	const promotion = s.promotion;
 	const renewing = !s.cancelAtPeriodEnd;
@@ -36,63 +42,63 @@ export function PaidSubscriptionFacts({
 	const dateText =
 		date && Number.isFinite(date.getTime())
 			? new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone }).format(date)
-			: "Date unavailable";
+			: tr("Date unavailable");
 	const regularLabel = regularPrice
-		? `${formatMonthlyPrice(regularPrice)}/${billingPeriodUnit(period)}`
-		: "the regular price";
+		? `${formatMonthlyPrice(regularPrice,displayLocale)}/${tr(billingPeriodUnit(period))}`
+		: tr("the regular price");
 	let offerNote: string | null = null;
 	if (renewing && promotion?.state === "active") {
 		if (promotion.campaign === "cancellation_retention") {
 			offerNote = discounted
-				? `Next month only. Then ${regularLabel}.`
+				? tr("Next month only. Then {0}.", regularLabel)
 				: null;
 		} else if (promotion.campaign === "uninstall_renewal") {
 			offerNote = discounted
-				? `Next month only. Then ${regularLabel}.`
-				: "Your next renewal is at the regular price.";
+				? tr("Next month only. Then {0}.", regularLabel)
+				: tr("Your next renewal is at the regular price.");
 		} else if (promotion.campaign === "uninstall_first") {
 			offerNote =
-				"First-month discount applied. Next renewal at the regular price.";
+				tr("First-month discount applied. Next renewal at the regular price.");
 		} else if (promotion.endsAt) {
-			offerNote = `Discount ends ${formatBillingTime(promotion.endsAt, timeZone)}. Then ${regularLabel}.`;
+			offerNote = tr("Discount ends {0}. Then {1}.", formatBillingTime(promotion.endsAt, timeZone,displayLocale), regularLabel);
 		}
 	}
 	return (
 		<div className="billing-payment-overview">
 			<dl className="billing-payment-facts">
 				<div>
-					<dt>{renewing ? "Next payment" : "Access until"}</dt>
+					<dt>{renewing ? tr("Next payment") : tr("Access until")}</dt>
 					<dd className="billing-payment-date">{dateText}</dd>
-					{!renewing && <dd className="billing-payment-caption">No renewal payments</dd>}
+					{!renewing && <dd className="billing-payment-caption">{tr("No renewal payments")}</dd>}
 				</div>
 				<div>
-					<dt>{renewing ? "Amount" : "Plan price"}</dt>
+					<dt>{renewing ? tr("Amount") : tr("Plan price")}</dt>
 					<dd
 						className={`billing-payment-amount${price ? "" : " billing-payment-unavailable"}`}
 					>
 						{price ? (
 							<>
-								{formatMonthlyPrice(price)}
-								{!renewing && <span> / {billingPeriodUnit(period)}</span>}
+								{formatMonthlyPrice(price,displayLocale)}
+								{!renewing && <span> / {tr(billingPeriodUnit(period))}</span>}
 							</>
 						) : (
-							"Amount unavailable"
+							tr("Amount unavailable")
 						)}
 						{discounted && promotion?.percentOff != null && (
 							<span className="billing-discount-label">
-								{promotion.percentOff}% off
+								{promotion.percentOff}{tr("% off")}
 							</span>
 						)}
 					</dd>
 					{offerNote && <dd className="billing-payment-caption">{offerNote}</dd>}
 					{renewing && price && !offerNote && (
 						<dd className="billing-payment-caption">
-							{period === "yearly" ? "Yearly billing" : "Monthly billing"}
+							{period === "yearly" ? tr("Yearly billing") : tr("Monthly billing")}
 						</dd>
 					)}
 					{renewing && !nextPrice && (
 						<dd className="billing-payment-caption">
-							Refresh status to check your next payment.
+							{tr("Refresh status to check your next payment.")}
 						</dd>
 					)}
 				</div>

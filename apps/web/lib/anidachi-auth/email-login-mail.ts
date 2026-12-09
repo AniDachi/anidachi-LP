@@ -1,19 +1,25 @@
+import type { SiteLanguage } from "../locale/site";
 import { sendTransactionalEmail } from "../transactional-email";
 
-export function emailCodeMessage(code: string) {
+export function emailCodeMessage(code: string, lang: SiteLanguage="en") {
 	if (!/^\d{6}$/.test(code)) throw new Error("Invalid email code");
-	return {
-		subject: "Your AniDachi sign-in code",
-		text: `Your AniDachi sign-in code is ${code}.\n\nEnter it in the window where you requested it. This code expires in 10 minutes.\n\nIf you didn’t request this code, you can ignore this email. Never share your code.\n\nAniDachi`,
+  const [subject,heading,lead,enter,expires,safety,plain] = {
+    en:["Your AniDachi sign-in code","Your sign-in code","Your AniDachi sign-in code is","Enter this code in the window where you requested it.","Expires in 10 minutes.","If you didn’t request this code, you can ignore this email. Never share your code.","Enter it in the window where you requested it. This code expires in 10 minutes."],
+    "pt-BR":["Seu código de acesso ao AniDachi","Seu código de acesso","Seu código de acesso ao AniDachi é","Digite o código na janela em que você o solicitou.","Expira em 10 minutos.","Se você não solicitou este código, ignore este e-mail. Nunca compartilhe seu código.","Digite o código na janela em que você o solicitou. Ele expira em 10 minutos."],
+    de:["Dein AniDachi-Anmeldecode","Dein Anmeldecode","Dein AniDachi-Anmeldecode lautet","Gib den Code in dem Fenster ein, in dem du ihn angefordert hast.","Gültig für 10 Minuten.","Falls du diesen Code nicht angefordert hast, kannst du diese E-Mail ignorieren. Gib deinen Code niemals weiter.","Gib ihn im Fenster ein, in dem du ihn angefordert hast. Der Code ist 10 Minuten gültig."]
+  }[lang];
+  return {
+    subject,
+    text:`${lead} ${code}.\n\n${plain}\n\n${safety}\n\nAniDachi`,
 		html: `<!doctype html>
-<html lang="en" dir="ltr">
+<html lang="${lang}" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your AniDachi sign-in code</title>
+<title>${subject}</title>
 </head>
 <body style="margin:0;padding:0;background-color:#f6f4f0">
-<table role="presentation" lang="en" dir="ltr" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f6f4f0" style="width:100%;background-color:#f6f4f0">
+<table role="presentation" lang="${lang}" dir="ltr" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f6f4f0" style="width:100%;background-color:#f6f4f0">
 <tr><td align="center" style="padding:32px 16px">
 <!--[if mso]><table role="presentation" width="480" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:100%;max-width:480px;background-color:#ffffff;border:1px solid #e8e4de;border-radius:20px;color:#202020;font-family:Arial,Helvetica,sans-serif">
@@ -24,8 +30,8 @@ export function emailCodeMessage(code: string) {
 <td valign="middle" style="padding-left:10px;font-size:22px;line-height:28px;font-weight:bold;color:#202020">AniDachi</td>
 </tr>
 </table>
-<h1 style="margin:24px 0 12px;font-size:24px;line-height:32px;font-weight:bold;color:#202020">Your sign-in code</h1>
-<p style="margin:0;font-size:15px;line-height:24px;color:#555555">Enter this code in the window where you requested it.</p>
+<h1 style="margin:24px 0 12px;font-size:24px;line-height:32px;font-weight:bold;color:#202020">${heading}</h1>
+<p style="margin:0;font-size:15px;line-height:24px;color:#555555">${enter}</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%">
 <tr><td style="padding:24px 0 0">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f6f4f0" style="width:100%;background-color:#f6f4f0;border-radius:12px">
@@ -33,8 +39,8 @@ export function emailCodeMessage(code: string) {
 </table>
 </td></tr>
 </table>
-<p style="margin:12px 0 24px;text-align:center;font-size:13px;line-height:20px;color:#666666">Expires in 10 minutes.</p>
-<p style="margin:0;font-size:13px;line-height:21px;color:#666666">If you didn’t request this code, you can ignore this email. Never share your code.</p>
+<p style="margin:12px 0 24px;text-align:center;font-size:13px;line-height:20px;color:#666666">${expires}</p>
+<p style="margin:0;font-size:13px;line-height:21px;color:#666666">${safety}</p>
 </td></tr>
 </table>
 <!--[if mso]></td></tr></table><![endif]-->
@@ -45,6 +51,6 @@ export function emailCodeMessage(code: string) {
 	};
 }
 
-export async function sendEmailLoginCode(email: string, code: string, challengeId: string): Promise<void> {
-	return sendTransactionalEmail(email, emailCodeMessage(code), `email-login/${challengeId}`);
+export async function sendEmailLoginCode(email: string, code: string, challengeId: string, lang?:SiteLanguage): Promise<void> {
+	return sendTransactionalEmail(email, emailCodeMessage(code,lang), `email-login/${challengeId}`);
 }

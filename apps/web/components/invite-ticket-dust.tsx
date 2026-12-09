@@ -18,7 +18,7 @@ type Grain = {
 export function InviteTicketDust() {
   useEffect(() => {
     const page = document.querySelector<HTMLElement>("main#main-content");
-    const ticket = page?.querySelector<HTMLElement>('article[aria-label="Room invitation"]');
+    const ticket = page?.querySelector<HTMLElement>('article[data-room-ticket]');
     const face = ticket?.querySelector("header");
     const surface = face?.parentElement;
     if (!page || !ticket || !face || !surface) return;

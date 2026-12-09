@@ -307,6 +307,16 @@ test("lost Stripe response keeps reservation and retries exact idempotency param
 	assert.deepEqual(f.params, firstParams);
 	assert.equal(f.options?.idempotencyKey, firstKey);
 });
+test("checkout language stays frozen even when the visitor switches before retry", async () => {
+ const f=fixture();
+ f.reservation.attribution={siteLocale:"pt-BR"};
+ f.loseResponse();
+ await assert.rejects(f.service.prepareSubscriptionCheckout({...input,attribution:{siteLocale:"pt-BR"}}));
+ const original=structuredClone(f.params);
+ assert.equal(original?.locale,"pt-BR");
+ await f.service.prepareSubscriptionCheckout({...input,attribution:{siteLocale:"de"}});
+ assert.deepEqual(f.params,original);
+});
 test("known open checkout is reused without another Stripe create", async () => {
 	const f = fixture();
 	await f.service.prepareSubscriptionCheckout(input);

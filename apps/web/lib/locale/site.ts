@@ -1,0 +1,64 @@
+export const languages = {
+	en: "English",
+	de: "Deutsch",
+	"pt-BR": "Português (Brasil)",
+} as const;
+export type SiteLanguage = keyof typeof languages;
+export const preferenceCookie = "ani_language";
+export const visitCookie = "ani_visit_language";
+
+export function language(value: unknown): SiteLanguage | undefined {
+	if (typeof value !== "string") return;
+	switch (value.toLowerCase()) {
+		case "en":
+			return "en";
+		case "de":
+			return "de";
+		case "pt-br":
+			return "pt-BR";
+	}
+}
+
+export function browserLanguage(header: string | null): SiteLanguage {
+	const candidates = (header ?? "").split(",").map((item) => {
+		const [tag, ...params] = item.trim().split(";");
+		const q = params.find((p) => /^\s*q=/i.test(p));
+		const weight = q ? Number(q.split("=")[1]) : 1;
+		const base = tag.toLowerCase().split("-")[0];
+		return {
+			lang: base === "pt" ? ("pt-BR" as const) : language(base),
+			weight,
+		};
+	});
+	return (
+		candidates
+			.filter((c) => c.lang && c.weight > 0 && c.weight <= 1)
+			.sort((a, b) => b.weight - a.weight)[0]?.lang ?? "en"
+	);
+}
+
+export function pathLanguage(path: string): SiteLanguage {
+	return /^\/pt-br(?:\/|$)/.test(path)
+		? "pt-BR"
+		: /^\/de(?:\/|$)/.test(path)
+			? "de"
+			: "en";
+}
+
+export const sharedPage = (path: string) =>
+	/^\/(account|login|room|room-code|friend|friends|checkout|success|uninstall|contact|feature-requests|extension\/(connect|logout))(\/|$)/.test(
+		path,
+	);
+
+export const brazilPaths: Record<string, string> = {
+	"/": "/pt-br",
+	"/pricing": "/pt-br/planos",
+	"/extension": "/pt-br/extensao",
+	"/netflix-watch-party": "/pt-br/netflix",
+	"/watch-youtube-together": "/pt-br/youtube",
+	"/watch-crunchyroll-together": "/pt-br/crunchyroll",
+	"/prime-video-watch-party": "/pt-br/prime-video",
+	"/disney-plus-watch-party": "/pt-br/disney-plus",
+	"/hbo-max-watch-party": "/pt-br/hbo-max",
+	"/hulu-watch-party": "/pt-br/hulu",
+};

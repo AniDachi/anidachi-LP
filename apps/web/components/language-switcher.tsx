@@ -1,37 +1,199 @@
 "use client";
 
-import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { hreflangPairFor } from "@/lib/hreflang";
+import { Check, ChevronDown, Globe } from "lucide-react";
+import { englishPath, localizedPaths, switchPath } from "@/lib/hreflang";
+import {
+	browserLanguage,
+	language,
+	languages,
+	preferenceCookie,
+	sharedPage,
+	type SiteLanguage,
+} from "@/lib/locale/site";
+import { remember, savedLanguage, useSiteLanguage } from "./site-language";
 
-/**
- * Footer language links (German pilot). Each language links to the matching page when the
- * current page has a translation, otherwise to that language's homepage. No automatic redirect.
- */
-export function LanguageSwitcher() {
-  const pathname = usePathname() || "/";
-  const pair = hreflangPairFor(pathname);
-  const onGerman = pathname === "/de" || pathname.startsWith("/de/");
-  const links = [
-    { lang: "en", label: "English", href: pair?.en ?? "/", active: !onGerman },
-    { lang: "de", label: "Deutsch", href: pair?.de ?? "/de", active: onGerman },
-  ];
-  return (
-    <nav aria-label="Language / Sprache" className="mb-3 flex justify-center gap-3">
-      {links.map((link, i) => (
-        <span key={link.lang} className="flex items-center gap-3">
-          {i > 0 ? <span aria-hidden="true">·</span> : null}
-          {link.active ? (
-            <span aria-current="page" className="text-ani-text">
-              {link.label}
-            </span>
-          ) : (
-            <Link href={link.href} hrefLang={link.lang} lang={link.lang} className="hover:text-ani-text transition-colors">
-              {link.label}
-            </Link>
-          )}
-        </span>
-      ))}
-    </nav>
-  );
+const codes = { en: "EN", de: "DE", "pt-BR": "PT" };
+const labels = { en: "Language", de: "Sprache", "pt-BR": "Idioma" };
+const errors = {
+	en: "Could not save your language. Try again.",
+	de: "Sprache konnte nicht gespeichert werden. Bitte erneut versuchen.",
+	"pt-BR": "Não foi possível salvar o idioma. Tente de novo.",
+};
+const choices = Object.keys(languages) as SiteLanguage[];
+
+export function LanguageSwitcher({
+	compact = false,
+	account,
+	owner,
+	suggest = false,
+}: {
+	compact?: boolean;
+	account?: unknown;
+	owner?: string;
+	suggest?: boolean;
+}) {
+	const path = usePathname() || "/";
+	const current = useSiteLanguage();
+	const root = useRef<HTMLDivElement>(null);
+	const trigger = useRef<HTMLButtonElement>(null);
+	const [open, setOpen] = useState(false);
+	const [error, setError] = useState(false);
+	const [busy, setBusy] = useState(false);
+	const [hint, setHint] = useState<SiteLanguage>();
+	const [suffix, setSuffix] = useState("");
+	useEffect(() => {
+		setSuffix(window.location.search + window.location.hash);
+		setOpen(false);
+		const preferred =
+			language(account) ??
+			savedLanguage(preferenceCookie) ??
+			browserLanguage(
+				window.navigator.languages?.join(",") ?? window.navigator.language,
+			);
+		setHint(
+			suggest &&
+				current === "en" &&
+				preferred !== current &&
+				localizedPaths(englishPath(path))[preferred] &&
+				!document.cookie.includes("ani_hide_language=1")
+				? preferred
+				: undefined,
+		);
+	}, [account, current, path, suggest]);
+	useEffect(() => {
+		if (!open) return;
+		const close = (e: PointerEvent) => {
+			if (!root.current?.contains(e.target as Node)) setOpen(false);
+		};
+		document.addEventListener("pointerdown", close);
+		return () => document.removeEventListener("pointerdown", close);
+	}, [open]);
+	async function choose(next: SiteLanguage) {
+		if (busy) return;
+		setBusy(true);
+		setError(false);
+		try {
+			const res = await fetch("/api/language", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ language: next, owner }),
+			});
+			if (!res.ok) throw Error();
+			remember(next, true);
+			window.location.assign(
+				switchPath(path, window.location.search, window.location.hash, next),
+			);
+		} catch {
+			setBusy(false);
+			setError(true);
+			setOpen(true);
+		}
+	}
+	function links() {
+		return choices.map((lang) => {
+			const homeOnly =
+				!sharedPage(path) && !localizedPaths(englishPath(path))[lang];
+			const url = new URL(suffix || "/", "https://local.invalid/");
+			return (
+				<a
+					key={lang}
+					lang={lang}
+					hrefLang={lang}
+					href={switchPath(path, url.search, url.hash, lang)}
+					aria-current={lang === current ? "page" : undefined}
+					className="flex min-h-10 items-center justify-between gap-2 rounded-xl px-3 py-2 text-sm text-ani-muted hover:bg-white/10 hover:text-ani-text focus-visible:outline aria-[current=page]:text-ani-text"
+					onClick={(e) => {
+						if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+							e.preventDefault();
+							void choose(lang);
+						}
+					}}
+				>
+					{languages[lang]}
+					{homeOnly
+						? " · " + { en: "Home", de: "Startseite", "pt-BR": "Início" }[lang]
+						: ""}
+					{compact && lang === current && <Check size={16} aria-hidden />}
+				</a>
+			);
+		});
+	}
+	const message = error && (
+		<p role="alert" className="p-2 text-sm text-red-300">
+			{errors[current]}
+		</p>
+	);
+	if (!compact)
+		return (
+			<nav
+				aria-label={labels[current]}
+				className="mb-3 flex flex-wrap justify-center"
+			>
+				{links()}
+				{message}
+			</nav>
+		);
+	return (
+		<div
+			ref={root}
+			className="relative shrink-0 text-ani-text"
+			onBlur={(e) => {
+				if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false);
+			}}
+			onKeyDown={(e) => {
+				if (e.key === "Escape") {
+					setOpen(false);
+					trigger.current?.focus();
+				}
+			}}
+		>
+			<button
+				ref={trigger}
+				type="button"
+				aria-label={labels[current] + ", " + languages[current]}
+				aria-expanded={open}
+				onClick={() => setOpen(!open)}
+				className="inline-flex min-h-10 items-center gap-1.5 rounded-full px-2 text-xs font-semibold hover:bg-white/10 focus-visible:outline"
+			>
+				<Globe size={16} aria-hidden />
+				{codes[current]}
+				<ChevronDown size={13} aria-hidden />
+			</button>
+			{open && (
+				<nav
+					aria-label={labels[current]}
+					aria-busy={busy}
+					className="fixed inset-x-3 top-16 z-[110] sm:absolute sm:left-auto sm:right-0 sm:top-full mt-1 sm:w-52 rounded-2xl border border-white/15 bg-[#19191e] p-1.5 shadow-xl"
+				>
+					{links()}
+					{message}
+				</nav>
+			)}
+			{!open && hint && (
+				<div className="fixed left-3 top-16 z-[100] sm:absolute sm:left-auto sm:right-0 sm:top-full mt-1 flex w-max items-center rounded-xl border border-white/15 bg-[#19191e] px-2 shadow-xl">
+					<button
+						type="button"
+						lang={hint}
+						className="p-2 text-sm"
+						onClick={() => void choose(hint)}
+					>
+						{hint === "de" ? "Auf Deutsch ansehen" : "Ver em português"}
+					</button>
+					<button
+						type="button"
+						aria-label="Dismiss"
+						className="p-2"
+						onClick={() => {
+							document.cookie = "ani_hide_language=1; Path=/; SameSite=Lax";
+							setHint(undefined);
+						}}
+					>
+						×
+					</button>
+				</div>
+			)}
+		</div>
+	);
 }

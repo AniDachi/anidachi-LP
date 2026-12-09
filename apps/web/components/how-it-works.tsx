@@ -42,14 +42,23 @@ const stepsDe = [
   { icon: MessageSquare, title: "Zusammen schauen", description: "Schaut synchron, chattet und reagiert gemeinsam." },
 ];
 
+const stepsPt = [
+  {icon:Chrome,title:"Instale o AniDachi",description:"Adicione a extensão ao Chrome pela Chrome Web Store."},
+  {icon:LogIn,title:"Entre na sua conta",description:"Clique no ícone do AniDachi na barra do Chrome e entre na sua conta."},
+  {icon:Users,title:"Crie uma sala",description:"Na aba Sala, escolha uma plataforma e clique em Criar sala. Você também pode criar a sala diretamente no vídeo."},
+  {icon:Play,title:"Convide seus amigos",description:"Compartilhe o link ou o código de seis dígitos e escolha o que assistir."},
+  {icon:MessageSquare,title:"Assistam juntos",description:"Dê o play para todos, converse no chat e reaja enquanto assiste."},
+];
+export const howToStepsPt = stepsPt.map(({title:name,description:text})=>({name,text}));
 const COPY = {
+  "pt-BR":{heading:"Como funciona o AniDachi",storeBefore:"Instale a extensão pela",asyncTitle:"Assista no seu tempo",soon:"Em breve",asyncBody:"Acompanhe seus amigos no seu ritmo."},
   en: { heading: "How AniDachi works", storeBefore: "Get the extension from the", asyncTitle: "Async catch-up", soon: "Coming soon", asyncBody: "Catch up with friends on your own schedule." },
   de: { heading: "So funktioniert AniDachi", storeBefore: "Hol dir die Erweiterung im", asyncTitle: "Zeitversetzt nachholen", soon: "Bald verfügbar", asyncBody: "Hol mit Freunden nach, wann es dir passt." },
 } as const;
 
 export function HowItWorks({ locale = "en" }: { locale?: PageLocale } = {}) {
   const copy = COPY[locale];
-  const list = locale === "de" ? stepsDe : steps;
+  const list = locale === "pt-BR" ? stepsPt : locale === "de" ? stepsDe : steps;
   return (
     <section id="how-it-works" className="bg-ani-canvas py-16 lg:py-24">
       <div className="container mx-auto px-4">

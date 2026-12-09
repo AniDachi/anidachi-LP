@@ -1,4 +1,6 @@
 "use client";
+import { useTranslate } from "@/components/message";
+
 
 import { useEffect, useRef, type FormEvent, type MouseEvent, type ReactNode } from "react";
 import { InviteTicketStamp } from "./invite-ticket-stamp";
@@ -12,6 +14,7 @@ function StubPaper() {
 }
 
 export function InviteTicketMotion({ face, children }: { face: ReactNode; children: ReactNode }) {
+  const tr = useTranslate();
   const stage = useRef<HTMLDivElement>(null);
   const turner = useRef<HTMLDivElement>(null);
   const faceArea = useRef<HTMLElement>(null);
@@ -177,15 +180,15 @@ export function InviteTicketMotion({ face, children }: { face: ReactNode; childr
 
   return (
     <div ref={stage} className={styles.stage}>
-      <article className={styles.ticket} aria-label="Room invitation">
+      <article data-room-ticket="" className={styles.ticket} aria-label={tr("Room invitation")}>
         <div ref={turner} className={styles.turner}>
           <div className={styles.front}>
             <header className={styles.face} ref={faceArea}>
               <span className={`noise-overlay ${styles.grain}`} aria-hidden="true" />
               {face}
-              <button className={styles.flip} type="button" aria-label="Spin ticket" onClick={spin} />
+              <button className={styles.flip} type="button" aria-label={tr("Spin ticket")} onClick={spin} />
             </header>
-            <section className={styles.stub} aria-label="Room access" onFocusCapture={event => { if (event.target.matches(":focus-visible")) steadyControls(); }} onClick={previewTear} onSubmit={joinAfterTear}>
+            <section className={styles.stub} aria-label={tr("Room access")} onFocusCapture={event => { if (event.target.matches(":focus-visible")) steadyControls(); }} onClick={previewTear} onSubmit={joinAfterTear}>
               <div className={styles.stubArt} aria-hidden="true">
                 <StubPaper />
                 <div className={styles.tearStart}><StubPaper /></div>

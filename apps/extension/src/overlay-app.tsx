@@ -1,3 +1,4 @@
+import { websiteForViewer } from "./i18n/website";
 import { failureText, systemNotice } from "./i18n/feedback";
 import { errorsText } from "./i18n/errors";
 import { useLanguage } from "./i18n/use-language";
@@ -7235,7 +7236,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 				>
 					<div className="panel-header">
 						<div className="panel-account">
-							<a className="mini-avatar panel-account-avatar panel-account-link" href={new URL("/account", WEB_HTTP_BASE).href} target="_blank" rel="noopener noreferrer" aria-label={roomText().accountNewTab} title={roomText().account}>
+							<a className="mini-avatar panel-account-avatar panel-account-link" href={websiteForViewer(new URL("/account", WEB_HTTP_BASE))} target="_blank" rel="noopener noreferrer" aria-label={roomText().accountNewTab} title={roomText().account}>
 								{identityLoaded ? initials(accountAvatarLabel) : null}
 							</a>
 							<div className="panel-account-copy">
@@ -7308,7 +7309,7 @@ export function OverlayApp({ adapter, adapterActive = true, initialPrimeLaunch, 
 					{quotaExhausted ? <>
 						<FreeQuotaNotice state={displayedQuotaNotice!} onRetry={refreshDisplayedQuota} compact
 							dailyFree={accountHostingTime.mode === "free20"} renewal={accountHostingTime.renewal} />
-						<div className="panel-actions room-empty"><a className="button primary panel-primary-action panel-limit-plans" href={new URL("/pricing", WEB_HTTP_BASE).href} target="_blank" rel="noopener noreferrer">{roomText().plans}<ArrowUpRight size={15} aria-hidden="true" /></a></div>
+						<div className="panel-actions room-empty"><a className="button primary panel-primary-action panel-limit-plans" href={websiteForViewer(new URL("/pricing", WEB_HTTP_BASE))} target="_blank" rel="noopener noreferrer">{roomText().plans}<ArrowUpRight size={15} aria-hidden="true" /></a></div>
 					</> : <PanelRoomActions key={roomAuthSessionKeyRef.current ?? "anonymous"}
 						scopeKey={`${roomAuthSessionKeyRef.current}:${roomGeneration}:${sourceGeneration}:${connectionGenerationRef.current}:${isConnected}`}
 						roomId={roomId} roomReady={isConnected && roomSnapshotReady} isHost={isHost} label={primaryRoomActionLabel}

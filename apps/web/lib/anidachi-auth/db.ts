@@ -77,11 +77,11 @@ export type UserRow = {
 };
 
 // Display/session reads do not need OAuth provider IDs or creation timestamps.
-export type UserIdentityRow = Pick<UserRow, "id" | "email" | "display_name" | "avatar_url" | "plan">;
+export type UserIdentityRow = Pick<UserRow, "id" | "email" | "display_name" | "avatar_url" | "plan"> & { site_locale?: string | null };
 
 export async function getUserIdentityById(userId: string, budget?: AccountReadBudget): Promise<UserIdentityRow | null> {
   const result = await readAccountRow("identity", userId, (signal) => {
-    const query = db().from("users").select("id,email,display_name,avatar_url,plan").eq("id", userId);
+    const query = db().from("users").select("id,email,display_name,avatar_url,plan,site_locale").eq("id", userId);
     return signal ? query.abortSignal(signal).maybeSingle().retry(false) : query.maybeSingle();
   }, budget);
   return databaseResultOrThrow("load user", {
