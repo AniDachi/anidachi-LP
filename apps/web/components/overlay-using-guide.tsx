@@ -13,7 +13,8 @@ import {
   OverlaySeatsMock,
   OverlayMediaMock,
 } from "@/components/overlay-using-mocks";
-import { InstallRoomGuide } from "./install-room-guide";
+import { ExtensionPreviewLanguage } from "./extension-preview-language";
+import { InstallRoomGuide, RoomCodeLink } from "./install-room-guide";
 import { installRoomGuide } from "@/lib/install-room-guide";
 import { WatchPlatformLinks } from "@/components/watch-platform-links";
 import {
@@ -97,7 +98,6 @@ export function OverlayUsingGuide({
   locale = "en",
 }: {
   compact?: boolean;
-  /** German text for /de/erweiterung; the animated examples stay as they are. */
   locale?: PageLocale;
 }) {
   const de = locale === "de";
@@ -116,31 +116,37 @@ export function OverlayUsingGuide({
               <p className={compact ? "mt-1 text-sm leading-relaxed text-ani-muted" : styles.guideDescription}>
                 {pt ? ptControls[index].text : de ? deExtensionUsingSteps[index].text : step.text}
               </p>
+              {compact && step.name === "Invite a friend" && <>
+                <p className="mt-2 text-sm text-ani-muted">{installRoomGuide[locale].join.text}</p>
+                <RoomCodeLink locale={locale}/>
+              </>}
             </InstallStep>
           );
         })}
       </ol>
   );
   return (
-    <section id={EXTENSION_USING_HASH} className={compact ? "help-using" : styles.guide} aria-labelledby={compact ? "using-title" : "start-room-title"}>
-      {compact && <header>
-        <h2 id="using-title" className="text-balance text-2xl font-semibold tracking-[-0.03em] text-ani-text">
-          {installRoomGuide[locale].title}
-        </h2>
-        <p className="mt-3 text-sm text-ani-muted">
-          {pt ? "Experimente os controles do player nos exemplos abaixo." : de ? "Probiere die Steuerung im Player aus." : "Meet the controls in your player. Try the examples below."}
-        </p>
-        <WatchPlatformLinks locale={locale} className="mt-4 flex flex-wrap gap-2" />
-      </header>}
-      {!compact ? (
-        <>
-          <InstallRoomGuide locale={locale} />
-          <section aria-labelledby="player-controls-title">
-            <h2 id="player-controls-title" className={styles.controlsTitle}>{installRoomGuide[locale].controls}</h2>
-            {controls}
-          </section>
-        </>
-      ) : controls}
-    </section>
+    <ExtensionPreviewLanguage locale={locale}>
+      <section id={EXTENSION_USING_HASH} className={compact ? "help-using" : styles.guide} aria-labelledby={compact ? "using-title" : "start-room-title"}>
+        {compact && <header>
+          <h2 id="using-title" className="text-balance text-2xl font-semibold tracking-[-0.03em] text-ani-text">
+            {installRoomGuide[locale].title}
+          </h2>
+          <p className="mt-3 text-sm text-ani-muted">
+            {pt ? "Experimente os controles do player nos exemplos abaixo." : de ? "Probiere die Steuerung im Player aus." : "Meet the controls in your player. Try the examples below."}
+          </p>
+          <WatchPlatformLinks locale={locale} className="mt-4 flex flex-wrap gap-2" />
+        </header>}
+        {!compact ? (
+          <>
+            <InstallRoomGuide locale={locale} />
+            <section aria-labelledby="player-controls-title">
+              <h2 id="player-controls-title" className={styles.controlsTitle}>{installRoomGuide[locale].controls}</h2>
+              {controls}
+            </section>
+          </>
+        ) : controls}
+      </section>
+    </ExtensionPreviewLanguage>
   );
 }

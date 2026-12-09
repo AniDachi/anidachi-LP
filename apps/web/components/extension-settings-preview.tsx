@@ -1,3 +1,4 @@
+import { usePreviewText } from "./extension-preview-language";
 import type { ReactNode } from "react";
 import { Settings2 } from "lucide-react";
 import {
@@ -15,6 +16,7 @@ export function ExtensionSettingsPreview({
 	children: ReactNode;
 	layoutTabTarget?: boolean;
 }) {
+	const t = usePreviewText();
 	return (
 		<div className="settings-surface">
 			<div className="section-title settings-section-title">
@@ -24,7 +26,7 @@ export function ExtensionSettingsPreview({
 					strokeWidth={1.8}
 					aria-hidden="true"
 				/>
-				<span className="settings-section-title-label">Settings</span>
+				<span className="settings-section-title-label">{t("Settings")}</span>
 			</div>
 			<div className="settings-shell">
 				<div className="settings-category-rail" aria-hidden="true">

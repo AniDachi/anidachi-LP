@@ -1,4 +1,5 @@
 "use client";
+import { usePreviewText } from "./extension-preview-language";
 
 import { useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -83,9 +84,11 @@ const SCENE_STYLES = `
 `;
 
 export function AsyncScene({ phase, playing }: { phase: AsyncDemoPhase; playing: boolean }) {
+  const t = usePreviewText();
   const hostRef = useRef<HTMLDivElement>(null);
   const [shadow, setShadow] = useState<ShadowRoot | null>(null);
-  const typed = useAsyncDemoTyping(phase, playing);
+  const message = t(ASYNC_DEMO_MESSAGE);
+  const typed = useAsyncDemoTyping(phase, playing, message);
   const composing = ["compose", "writing", "emoji", "send"].includes(phase);
   const friend = phase === "watching" || composing || phase === "saved";
   const sent = phase === "saved" || phase === "unlocked";
@@ -114,28 +117,28 @@ export function AsyncScene({ phase, playing }: { phase: AsyncDemoPhase; playing:
     {shadow && createPortal(<>
       <style>{overlayStyles + SCENE_STYLES}</style>
       <div className="anidachi-overlay" data-phase={phase} data-playing={playing}>
-        <div className="top-bubble-reveal bubble-visible"><button className="top-bubble" type="button" tabIndex={-1}><img src="/Anidachi_logo.webp" alt="" className="top-bubble-logo" /><Clock3 size={12} /><span className="async-label">Async</span></button></div>
-        <div className="async-viewer" key={friend ? "viewer-emma" : "viewer-alex"}><span className="async-avatar" data-friend={friend}>{friend ? "E" : "A"}</span><div><strong>{friend ? "Emma" : "Alex"}</strong><small>{friend ? "Watching now" : "Watching 2 days later"}</small></div></div>
+        <div className="top-bubble-reveal bubble-visible"><button className="top-bubble" type="button" tabIndex={-1}><img src="/Anidachi_logo.webp" alt="" className="top-bubble-logo" /><Clock3 size={12} /><span className="async-label">{t("Async")}</span></button></div>
+        <div className="async-viewer" key={friend ? "viewer-emma" : "viewer-alex"}><span className="async-avatar" data-friend={friend}>{friend ? "E" : "A"}</span><div><strong>{friend ? "Emma" : "Alex"}</strong><small>{friend ? t("Watching now") : t("Watching 2 days later")}</small></div></div>
         {sent && <div className="live-chat-column live" key={`chat-${phase}`}>
-          <div className="live-chat-message"><span className="async-message-heading"><span className="live-chat-name">Emma</span><span className="async-message-time"><Pin size={10} />12:34</span></span><span className="live-chat-text">{ASYNC_DEMO_MESSAGE} 🥹</span></div>
+          <div className="live-chat-message"><span className="async-message-heading"><span className="live-chat-name">Emma</span><span className="async-message-time"><Pin size={10} />12:34</span></span><span className="live-chat-text">{message} 🥹</span></div>
         </div>}
-        {locked && <div className="async-locked"><LockKeyhole size={14} /><span>Emma’s message · hidden until 12:34</span></div>}
+        {locked && <div className="async-locked"><LockKeyhole size={14} /><span>{t("Emma’s message · hidden until 12:34")}</span></div>}
         {composing && <>
-          <div className="async-compose-caption">{phase === "compose" ? <><kbd>Enter</kbd><span>Open chat</span></> : <><Pin size={12} /><span>Message at 12:34</span></>}</div>
+          <div className="async-compose-caption">{phase === "compose" ? <><kbd>Enter</kbd><span>{t("Open chat")}</span></> : <><Pin size={12} /><span>{t("Message at 12:34")}</span></>}</div>
           <div className="message-composer">
             <div className="message-composer-emoji"><button type="button" className="message-composer-emoji-button" tabIndex={-1} aria-expanded={phase === "emoji"}><SmilePlus size={17} /></button>
               {phase === "emoji" && <div className="message-composer-emoji-popover">{["❤️", "😂", "🥹", "🔥", "👏", "😮"].map(emoji => <button type="button" key={emoji} tabIndex={-1} data-selected={emoji === "🥹"} data-cursor-target={emoji === "🥹" ? "emoji" : undefined}>{emoji}</button>)}</div>}
             </div>
-            <input value={typed} readOnly placeholder="Type a quick reaction" aria-label="Demo message" tabIndex={-1} />
+            <input value={typed} readOnly placeholder={t("Type a quick reaction")} aria-label={t("Demo message")} tabIndex={-1} />
             <button type="button" className="message-composer-send" disabled={!typed} tabIndex={-1}><SendHorizontal size={15} /></button>
           </div>
         </>}
         <div className="async-playback">
-          <div className="async-playback-heading">{composing || phase === "saved" || phase === "later" ? <Pause size={12} /> : <Play size={12} fill="currentColor" />}<span>Episode 04</span><div className="async-time"><strong>{time}</strong><span>/ 24:30</span></div></div>
+          <div className="async-playback-heading">{composing || phase === "saved" || phase === "later" ? <Pause size={12} /> : <Play size={12} fill="currentColor" />}<span>{t("Episode 04")}</span><div className="async-time"><strong>{time}</strong><span>/ 24:30</span></div></div>
           <div className="async-track"><span className="async-track-fill" />{(sent || locked || phase === "later") && <span className="async-track-pin" data-unlocked={phase === "unlocked"} />}</div>
-          <div className="async-playback-status" data-visible={sent || locked}>{sent ? <><Check size={11} />{phase === "saved" ? "Message saved at 12:34" : "Emma’s moment, right on time"}</> : <><LockKeyhole size={11} />Reactions unlock as you watch</>}</div>
+          <div className="async-playback-status" data-visible={sent || locked}>{sent ? <><Check size={11} />{phase === "saved" ? t("Message saved at 12:34") : t("Emma’s moment, right on time")}</> : <><LockKeyhole size={11} />{t("Reactions unlock as you watch")}</>}</div>
         </div>
-        {phase === "later" && <div className="async-time-jump"><strong>2 days later</strong><span>Alex presses play</span></div>}
+        {phase === "later" && <div className="async-time-jump"><strong>{t("2 days later")}</strong><span>{t("Alex presses play")}</span></div>}
         {sent && <div key={`reaction-${phase}`} className="reaction-pop" data-ready="true">🥹</div>}
         <span className="async-cursor" data-visible={phase === "compose" || phase === "emoji" || phase === "send"}><MousePointer2 size={23} fill="white" stroke="#161318" strokeWidth={1.4} /></span>
       </div>

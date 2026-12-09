@@ -4066,5 +4066,373 @@
   "Access setup pending": [
     "Ativação em andamento",
     "Zugang wird eingerichtet"
+  ],
+  "Live": [
+    "Ao vivo",
+    "Live"
+  ],
+  "History": [
+    "Histórico",
+    "Verlauf"
+  ],
+  "Async": [
+    "Depois",
+    "Später"
+  ],
+  "Demo mode": [
+    "Modo da demonstração",
+    "Demo auswählen"
+  ],
+  "Coming soon": [
+    "Em breve",
+    "Demnächst"
+  ],
+  "See it in action": [
+    "Veja como funciona",
+    "So funktioniert es"
+  ],
+  "Share the six-digit code or link, or invite friends directly.": [
+    "Envie o código de seis dígitos ou o link. Você também pode convidar amigos pela lista.",
+    "Teile den sechsstelligen Code oder den Link. Du kannst Freunde auch direkt einladen."
+  ],
+  "of": [
+    "de",
+    "von"
+  ],
+  "Watch together walkthrough": [
+    "Como assistir com amigos",
+    "Gemeinsam schauen"
+  ],
+  "Watch history walkthrough": [
+    "Como retomar um vídeo",
+    "Wiedergabeverlauf"
+  ],
+  "Async catch-up preview — coming soon": [
+    "Prévia de como assistir depois, em breve",
+    "Vorschau zum späteren Anschauen, demnächst verfügbar"
+  ],
+  "Your place, saved": [
+    "Continue de onde parou",
+    "Weiterschauen"
+  ],
+  "Automatic tracking with Plus / Pro.": [
+    "O Plus e o Pro salvam seu progresso automaticamente.",
+    "Plus und Pro speichern deinen Fortschritt automatisch."
+  ],
+  "Open in Chrome": [
+    "Abra no Chrome",
+    "In Chrome öffnen"
+  ],
+  "Click AniDachi in Chrome’s extension toolbar.": [
+    "Clique no ícone do AniDachi na barra do Chrome.",
+    "Klicke in der Chrome-Symbolleiste auf AniDachi."
+  ],
+  "Continue watching": [
+    "Volte ao vídeo",
+    "Weiter ansehen"
+  ],
+  "One click. Back to 12:34.": [
+    "Com um clique, você volta a 12:34.",
+    "Mit einem Klick zurück zu 12:34."
+  ],
+  "Watch on your time": [
+    "Assista no seu ritmo",
+    "Schau in deinem Tempo"
+  ],
+  "Emma starts Episode 4. No schedules to match.": [
+    "Emma começa o episódio 4 sem precisar combinar um horário.",
+    "Emma startet Folge 4, ohne einen Termin abzusprechen."
+  ],
+  "Leave a message": [
+    "Deixe uma mensagem",
+    "Nachricht hinterlassen"
+  ],
+  "Type, react and send. Saved at 12:34.": [
+    "A mensagem e a reação ficam marcadas em 12:34.",
+    "Nachricht und Reaktion werden bei 12:34 gespeichert."
+  ],
+  "Catch up later": [
+    "Assista depois",
+    "Später nachholen"
+  ],
+  "Alex watches two days later. Reactions stay hidden.": [
+    "Alex assiste dois dias depois. As reações ainda estão ocultas.",
+    "Alex schaut zwei Tage später. Die Reaktionen bleiben verborgen."
+  ],
+  "Share the same moment": [
+    "Compartilhe o momento",
+    "Den Moment teilen"
+  ],
+  "At 12:34, Emma’s reaction appears. No spoilers.": [
+    "A reação da Emma só aparece em 12:34. Sem spoilers.",
+    "Emmas Reaktion erscheint erst bei 12:34. Keine Spoiler."
+  ],
+  "Settings": [
+    "Configurações",
+    "Einstellungen"
+  ],
+  "Quick reactions": [
+    "Reações rápidas",
+    "Schnellreaktionen"
+  ],
+  "Small": [
+    "Pequeno",
+    "Klein"
+  ],
+  "Layout settings preview": [
+    "Prévia dos ajustes de layout",
+    "Layoutvorschau"
+  ],
+  "Chat width": [
+    "Largura do chat",
+    "Chatbreite"
+  ],
+  "3 columns": [
+    "3 colunas",
+    "3 Spalten"
+  ],
+  "Narrow": [
+    "Estreito",
+    "Schmal"
+  ],
+  "Wide": [
+    "Largo",
+    "Breit"
+  ],
+  "Text scale": [
+    "Tamanho do texto",
+    "Textgröße"
+  ],
+  "Medium": [
+    "Médio",
+    "Mittel"
+  ],
+  "Visible messages": [
+    "Mensagens visíveis",
+    "Sichtbare Nachrichten"
+  ],
+  "Fill": [
+    "Preencher",
+    "Ausfüllen"
+  ],
+  "Text opacity": [
+    "Opacidade do texto",
+    "Textdeckkraft"
+  ],
+  "Camera size": [
+    "Tamanho da câmera",
+    "Kameragröße"
+  ],
+  "Revert": [
+    "Desfazer",
+    "Zurücksetzen"
+  ],
+  "Apply": [
+    "Aplicar",
+    "Übernehmen"
+  ],
+  "Here we go!": [
+    "Vamos lá!",
+    "Los geht’s!"
+  ],
+  "That was amazing!": [
+    "Que demais!",
+    "Das war toll!"
+  ],
+  "I know, right? 😂": [
+    "Né? 😂",
+    "Oder? 😂"
+  ],
+  "Open chat": [
+    "Abrir chat",
+    "Chat öffnen"
+  ],
+  "Demo message": [
+    "Mensagem de exemplo",
+    "Beispielnachricht"
+  ],
+  "Type a quick reaction": [
+    "Escreva uma reação",
+    "Schreib eine Reaktion"
+  ],
+  "AniDachi controls preview": [
+    "Prévia dos controles do AniDachi",
+    "Vorschau der AniDachi-Steuerung"
+  ],
+  "End room": [
+    "Encerrar sala",
+    "Raum beenden"
+  ],
+  "Creating…": [
+    "Criando…",
+    "Wird erstellt…"
+  ],
+  "Create room": [
+    "Criar sala",
+    "Raum erstellen"
+  ],
+  "Close friends and groups": [
+    "Fechar amigos e grupos",
+    "Freunde und Gruppen schließen"
+  ],
+  "Invite friends and groups": [
+    "Convidar amigos e grupos",
+    "Freunde und Gruppen einladen"
+  ],
+  "A Quiet Evening": [
+    "Uma noite tranquila",
+    "Ein ruhiger Abend"
+  ],
+  "E4 · Start Line": [
+    "E4 · A largada",
+    "F4 · Am Start"
+  ],
+  "E04 · Start Line": [
+    "E04 · A largada",
+    "F04 · Am Start"
+  ],
+  "Start Line": [
+    "A largada",
+    "Am Start"
+  ],
+  "{0}/6 in room": [
+    "{0}/6 na sala",
+    "{0}/6 im Raum"
+  ],
+  "Room": [
+    "Sala",
+    "Raum"
+  ],
+  "People": [
+    "Pessoas",
+    "Personen"
+  ],
+  "Inbox": [
+    "Convites",
+    "Posteingang"
+  ],
+  "Search": [
+    "Buscar",
+    "Suchen"
+  ],
+  "3 / 12 episodes": [
+    "3 / 12 episódios",
+    "3 / 12 Folgen"
+  ],
+  "Season 1": [
+    "Temporada 1",
+    "Staffel 1"
+  ],
+  "3 / 12 watched": [
+    "3 / 12 assistidos",
+    "3 / 12 angesehen"
+  ],
+  "Episode 04": [
+    "Episódio 04",
+    "Folge 04"
+  ],
+  "Manage history": [
+    "Gerenciar histórico",
+    "Verlauf verwalten"
+  ],
+  "Resumed from 12:34": [
+    "Continuando de 12:34",
+    "Weiter ab 12:34"
+  ],
+  "Watching now": [
+    "Assistindo agora",
+    "Schaut gerade"
+  ],
+  "Watching 2 days later": [
+    "Assistindo dois dias depois",
+    "Schaut zwei Tage später"
+  ],
+  "That little cat!": [
+    "Olha o gatinho!",
+    "Das Kätzchen!"
+  ],
+  "Emma’s message · hidden until 12:34": [
+    "Mensagem da Emma · oculta até 12:34",
+    "Emmas Nachricht · bis 12:34 verborgen"
+  ],
+  "Message at 12:34": [
+    "Mensagem em 12:34",
+    "Nachricht bei 12:34"
+  ],
+  "Message saved at 12:34": [
+    "Mensagem salva em 12:34",
+    "Nachricht bei 12:34 gespeichert"
+  ],
+  "Emma’s moment, right on time": [
+    "A reação da Emma na hora certa",
+    "Emmas Reaktion im richtigen Moment"
+  ],
+  "Reactions unlock as you watch": [
+    "As reações aparecem ao longo do vídeo",
+    "Reaktionen erscheinen beim Anschauen"
+  ],
+  "2 days later": [
+    "Dois dias depois",
+    "Zwei Tage später"
+  ],
+  "Alex presses play": [
+    "Alex dá o play",
+    "Alex startet das Video"
+  ],
+  "Sync now": [
+    "Sincronizar agora",
+    "Jetzt synchronisieren"
+  ],
+  "Player capsule example": [
+    "Exemplo da cápsula no player",
+    "Beispiel der Kapsel im Player"
+  ],
+  "Video player": [
+    "Player de vídeo",
+    "Videoplayer"
+  ],
+  "AniDachi capsule with Create room": [
+    "Cápsula do AniDachi com o botão Criar sala",
+    "AniDachi-Kapsel mit „Create room“"
+  ],
+  "Create room and copy invite example": [
+    "Como criar uma sala e compartilhar o convite",
+    "Raum erstellen und Einladung teilen"
+  ],
+  "Friends and groups invitation example": [
+    "Exemplo de convite por código, link ou lista de amigos",
+    "Beispiele für Einladungen per Code, Link oder Freundesliste"
+  ],
+  "Media seats example": [
+    "Exemplo de vagas de áudio e vídeo",
+    "Beispiel für Medienplätze"
+  ],
+  "Message field example": [
+    "Exemplo de mensagem",
+    "Beispielnachricht"
+  ],
+  "Choose emoji": [
+    "Escolher emoji",
+    "Emoji auswählen"
+  ],
+  "Anidachi message": [
+    "Mensagem do AniDachi",
+    "AniDachi-Nachricht"
+  ],
+  "That scene was amazing!": [
+    "Que cena incrível!",
+    "Was für eine Szene!"
+  ],
+  "to open ·": [
+    "para abrir ·",
+    "zum Öffnen ·"
+  ],
+  "to send": [
+    "para enviar",
+    "zum Senden"
+  ],
+  "Microphone and camera example": [
+    "Exemplo de microfone e câmera",
+    "Beispiel für Mikrofon und Kamera"
   ]
 }

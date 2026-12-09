@@ -1,14 +1,14 @@
 "use client";
+import { usePreviewText } from "./extension-preview-language";
 
+import { RoomShareExample } from "./room-share-example";
 import { useState } from "react";
-import {
-	Copy,
-	RefreshCw,
-	SendHorizontal,
-	SmilePlus,
-	UserPlus,
-} from "lucide-react";
-import type { InviteTargets, Participant, RoomMediaV3Snapshot } from "@anidachi/protocol";
+import { RefreshCw, SendHorizontal, SmilePlus, UserPlus } from "lucide-react";
+import type {
+	InviteTargets,
+	Participant,
+	RoomMediaV3Snapshot,
+} from "@anidachi/protocol";
 import { CapsuleFriendsPanel } from "../../extension/src/capsule-friends-panel";
 import { PanelMediaControls } from "../../extension/src/panel-media-controls";
 import { RoomDefaultsSettingsPanel } from "../../extension/src/overlay-room-defaults";
@@ -34,40 +34,47 @@ const noop = () => {};
 function RoomActions({
 	highlight,
 	friendsOpen = false,
+	onSelect,
 }: {
 	highlight: "copy" | "friends";
 	/** Matches the open state, so the friends panel can anchor its pointer to this button. */
 	friendsOpen?: boolean;
+	onSelect?: (friends: boolean) => void;
 }) {
+	const t = usePreviewText();
 	return (
 		<div className="panel-actions room-active">
 			<button
 				type="button"
 				className="button primary panel-primary-action room-exit"
+				inert
 			>
-				End room
+				{t("End room")}
 			</button>
 			<div className="panel-action-icons">
-				<button
-					type="button"
-					className={`panel-icon-action${highlight === "copy" ? " example-highlight" : ""}`}
-					aria-label="Copy invite"
-				>
-					<Copy size={14} />
-				</button>
+				<RoomShareExample
+					open={highlight === "copy" && !friendsOpen}
+					onShowCode={onSelect && (() => onSelect(false))}
+				/>
 				<button
 					type="button"
 					className={`panel-icon-action${highlight === "friends" ? " example-highlight" : ""}`}
 					data-friends-toggle=""
+					onClick={() => onSelect?.(true)}
 					aria-expanded={friendsOpen}
-					aria-label={friendsOpen ? "Close friends and groups" : "Invite friends and groups"}
+					aria-label={
+						friendsOpen
+							? t("Close friends and groups")
+							: t("Invite friends and groups")
+					}
 				>
 					<UserPlus size={14} />
 				</button>
 				<button
 					type="button"
 					className="panel-icon-action"
-					aria-label="Sync now"
+					inert
+					aria-label={t("Sync now")}
 				>
 					<RefreshCw size={14} />
 				</button>
@@ -80,7 +87,13 @@ function ExampleCapsule() {
 	return (
 		<div className="top-bubble-reveal bubble-visible">
 			<button type="button" className="top-bubble example-highlight">
-				<img src="/Anidachi_logo.webp" alt="" width={24} height={24} className="top-bubble-logo" />
+				<img
+					src="/Anidachi_logo.webp"
+					alt=""
+					width={24}
+					height={24}
+					className="top-bubble-logo"
+				/>
 				<span className="sync-dot connected" />
 				<span className="bubble-count">1</span>
 			</button>
@@ -89,19 +102,31 @@ function ExampleCapsule() {
 }
 
 export function OverlayBubbleMock() {
+	const t = usePreviewText();
 	return (
-		<ExtensionExampleFrame label="Player capsule example">
+		<ExtensionExampleFrame label={t("Player capsule example")}>
 			<div className="example-stage example-static" inert aria-hidden="true">
 				<ExampleCapsule />
-				<span className="example-player-label">Video player</span>
+				<span className="example-player-label">{t("Video player")}</span>
 			</div>
 		</ExtensionExampleFrame>
 	);
 }
 
-export function OverlayCreateRoomMock({ fromCapsule = false }: { fromCapsule?: boolean }) {
+export function OverlayCreateRoomMock({
+	fromCapsule = false,
+}: {
+	fromCapsule?: boolean;
+}) {
+	const t = usePreviewText();
 	return (
-		<ExtensionExampleFrame label={fromCapsule ? "AniDachi capsule with Create room" : "Create room and copy invite example"}>
+		<ExtensionExampleFrame
+			label={
+				fromCapsule
+					? t("AniDachi capsule with Create room")
+					: t("Create room and copy invite example")
+			}
+		>
 			<div className="example-stack example-static" inert aria-hidden="true">
 				{fromCapsule && <ExampleCapsule />}
 				<div className="mini-panel">
@@ -121,13 +146,15 @@ export function OverlayCreateRoomMock({ fromCapsule = false }: { fromCapsule?: b
 							type="button"
 							className="button primary panel-primary-action"
 						>
-							Create room
+							{t("Create room")}
 						</button>
 					</div>
 				</div>
-				{!fromCapsule && <div className="mini-panel">
-					<RoomActions highlight="copy" />
-				</div>}
+				{!fromCapsule && (
+					<div className="mini-panel example-code-open">
+						<RoomActions highlight="copy" />
+					</div>
+				)}
 			</div>
 		</ExtensionExampleFrame>
 	);
@@ -155,7 +182,7 @@ const exampleInviteTargets: InviteTargets = {
 	groups: [
 		{
 			id: "9d4a7b12-3e6c-4f0a-8b5d-1c2e3f4a5b6c",
-			name: "Weekend watch",
+			name: "Alex & Emma",
 			archivedAt: null,
 			createdAt: exampleTime,
 			updatedAt: exampleTime,
@@ -173,26 +200,36 @@ const exampleInviteTargets: InviteTargets = {
 };
 
 export function OverlayInviteMock() {
+	const t = usePreviewText();
+	const [friendsOpen, setFriendsOpen] = useState(false);
 	return (
-		<ExtensionExampleFrame label="Friends and groups invitation example">
-			<div className="mini-panel example-static" inert aria-hidden="true">
-				<RoomActions highlight="friends" friendsOpen />
-				<CapsuleFriendsPanel
-					open
-					targets={exampleInviteTargets}
-					loading={false}
-					statuses={new Map()}
-					participants={[]}
-					membershipReady
-					sending={new Map()}
-					failedTargets={new Set()}
-					notice={null}
-					onRefresh={noop}
-					onClose={noop}
-					onSendFriend={noop}
-					onSendGroup={noop}
-					onCreateLink={() => Promise.reject(new Error("Example only"))}
+		<ExtensionExampleFrame label={t("Friends and groups invitation example")}>
+			<div
+				className={friendsOpen ? "mini-panel" : "mini-panel example-code-open"}
+			>
+				<RoomActions
+					highlight={friendsOpen ? "friends" : "copy"}
+					friendsOpen={friendsOpen}
+					onSelect={setFriendsOpen}
 				/>
+				<div inert>
+					<CapsuleFriendsPanel
+						open={friendsOpen}
+						targets={exampleInviteTargets}
+						loading={false}
+						statuses={new Map()}
+						participants={[]}
+						membershipReady
+						sending={new Map()}
+						failedTargets={new Set()}
+						notice={null}
+						onRefresh={noop}
+						onClose={noop}
+						onSendFriend={noop}
+						onSendGroup={noop}
+						onCreateLink={() => Promise.reject(new Error("Example only"))}
+					/>
+				</div>
 			</div>
 		</ExtensionExampleFrame>
 	);
@@ -249,9 +286,10 @@ const initialMedia: RoomMediaV3Snapshot = {
 };
 
 export function OverlaySeatsMock() {
+	const t = usePreviewText();
 	const [snapshot, setSnapshot] = useState(initialMedia);
 	return (
-		<ExtensionExampleFrame label="Media seats example">
+		<ExtensionExampleFrame label={t("Media seats example")}>
 			<div className="mini-panel">
 				<RoomPeopleSection
 					expanded={false}
@@ -284,7 +322,7 @@ export function OverlaySeatsMock() {
 					onRequestMediaSeat={noop}
 					onRevokeMediaSeat={noop}
 					participants={participants}
-					roomPeopleCountText="2/6 in room"
+					roomPeopleCountText={t("{0}/6 in room", 2)}
 				/>
 			</div>
 		</ExtensionExampleFrame>
@@ -292,6 +330,7 @@ export function OverlaySeatsMock() {
 }
 
 export function OverlayReactionsMock() {
+	const t = usePreviewText();
 	const [enabled, setEnabled] = useState(true);
 	const [assignments, setAssignments] = useState<readonly string[]>(
 		DEFAULT_REACTION_SHORTCUTS,
@@ -300,11 +339,13 @@ export function OverlayReactionsMock() {
 		<ExtensionSettingsExample active="reactions">
 			<div className="settings-panel-stack reaction-settings-panel">
 				<div className="settings-toggle-row">
-					<span className="settings-toggle-switch-label">Quick reactions</span>
+					<span className="settings-toggle-switch-label">
+						{t("Quick reactions")}
+					</span>
 					<button
 						type="button"
 						role="switch"
-						aria-label="Quick reactions"
+						aria-label={t("Quick reactions")}
 						aria-checked={enabled}
 						className="settings-toggle-switch"
 						data-state={enabled ? "on" : "off"}
@@ -333,36 +374,37 @@ export function OverlayReactionsMock() {
 }
 
 export function OverlayMessageMock() {
+	const t = usePreviewText();
 	return (
-		<ExtensionExampleFrame label="Message field example" width="composer">
+		<ExtensionExampleFrame label={t("Message field example")} width="composer">
 			<div className="example-composer example-static" inert aria-hidden="true">
 				<div className="message-composer">
 					<div className="message-composer-emoji">
 						<button
 							type="button"
 							className="message-composer-emoji-button"
-							aria-label="Choose emoji"
+							aria-label={t("Choose emoji")}
 						>
 							<SmilePlus size={17} strokeWidth={2.2} />
 						</button>
 					</div>
 					<input
-						aria-label="Anidachi message"
+						aria-label={t("Anidachi message")}
 						type="text"
-						value="That scene was amazing!"
+						value={t("That scene was amazing!")}
 						readOnly
 						maxLength={140}
 					/>
 					<button
 						type="button"
 						className="message-composer-send"
-						aria-label="Send message"
+						aria-label={t("Send message")}
 					>
 						<SendHorizontal size={15} />
 					</button>
 				</div>
 				<p className="example-shortcut">
-					<kbd>Enter</kbd> to open · <kbd>Enter</kbd> to send
+					<kbd>Enter</kbd> {t("to open ·")} <kbd>Enter</kbd> {t("to send")}
 				</p>
 			</div>
 		</ExtensionExampleFrame>
@@ -379,10 +421,11 @@ export function OverlayLayoutMock() {
 
 /** Real media buttons, controlled only by local example state. No device capture. */
 export function OverlayMediaMock() {
+	const t = usePreviewText();
 	const [mode, setMode] = useState<VoiceMode>("push-to-talk");
 	const [cameraEnabled, setCameraEnabled] = useState(false);
 	return (
-		<ExtensionExampleFrame label="Microphone and camera example">
+		<ExtensionExampleFrame label={t("Microphone and camera example")}>
 			<div className="mini-panel example-media-panel">
 				<div className="panel-header">
 					<div className="panel-account">

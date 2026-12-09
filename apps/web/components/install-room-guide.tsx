@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
-import { Copy, RotateCcw, UserPlus } from "lucide-react";
+import { RoomPickerExample } from "./room-picker-example";
+import { ArrowRight, Link2, RotateCcw, UserPlus } from "lucide-react";
 import { WatchTogetherTab } from "../../extension/src/watch-together-tab";
 import { ExtensionExampleFrame } from "./extension-example-frame";
 import { AnidachiLogo } from "./anidachi-logo";
@@ -13,7 +13,7 @@ import type { PageLocale } from "@/lib/locale/ui-strings";
 import styles from "./install-room-guide.module.css";
 
 const poster = "/demo/anidachi-demo-background-poster.jpg";
-const inviteIcons = { copy: Copy, friends: UserPlus };
+const inviteIcons = { copy: Link2, friends: UserPlus };
 
 function GuestPreview({ locale }: { locale: PageLocale }) {
   const c = installRoomGuide[locale];
@@ -101,7 +101,7 @@ export function InstallRoomGuide({ locale }: { locale: PageLocale }) {
                 <h4 id="toolbar-path">{c.toolbar.title}</h4>
                 <p>{c.toolbar.text}</p>
               </div>
-              <Image className={styles.popupCapture} src="/demo/room-picker.webp" width={1176} height={498} alt={c.toolbar.alt} unoptimized />
+              <RoomPickerExample />
             </section>
             <section id={extensionUsingStepAnchor("Open the capsule")} className={styles.createPath} aria-labelledby="using-open-the-bubble">
               <div>
@@ -133,6 +133,15 @@ export function InstallRoomGuide({ locale }: { locale: PageLocale }) {
           </div>
           <OverlayInviteMock />
         </li>
+        <li id="join-with-code">
+          <div>
+            <h3>{c.join.title}</h3>
+            <p>{c.join.text}</p>
+            <p>{c.join.hint}</p>
+            <RoomCodeLink locale={locale}/>
+          </div>
+          <RoomPickerExample joining />
+        </li>
         <li id="return-to-video">
           <div>
             <h3>{c.guest.title}</h3>
@@ -144,4 +153,10 @@ export function InstallRoomGuide({ locale }: { locale: PageLocale }) {
       </ol>
     </section>
   );
+}
+
+export function RoomCodeLink({ locale }: { locale: PageLocale }) {
+  return <a className={styles.codeLink} href={`/room-code?lang=${locale}`}>
+    {installRoomGuide[locale].join.link}<ArrowRight size={16} aria-hidden="true"/>
+  </a>;
 }

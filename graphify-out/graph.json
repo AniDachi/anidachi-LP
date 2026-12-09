@@ -3775,7 +3775,7 @@
       "file_type": "code",
       "norm_label": "demomode",
       "source_file": "apps/web/components/chrome-extension-demo.tsx",
-      "source_location": "L10"
+      "source_location": "L13"
     },
     {
       "id": "apps_web_lib_gtag_window",
@@ -19500,7 +19500,7 @@
       "file_type": "code",
       "norm_label": "extensionexampleframe()",
       "source_file": "apps/web/components/extension-example-frame.tsx",
-      "source_location": "L36"
+      "source_location": "L45"
     },
     {
       "id": "apps_web_components_extension_example_frame_extensionsettingsexample",
@@ -19512,7 +19512,7 @@
       "file_type": "code",
       "norm_label": "extensionsettingsexample()",
       "source_file": "apps/web/components/extension-example-frame.tsx",
-      "source_location": "L72"
+      "source_location": "L81"
     },
     {
       "id": "apps_web_components_extension_install_hub_chromeextensionsmock",
@@ -19546,7 +19546,7 @@
       "file_type": "code",
       "norm_label": "noop()",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L29"
+      "source_location": "L30"
     },
     {
       "id": "apps_web_components_overlay_using_mocks_overlaybubblemock",
@@ -19558,7 +19558,7 @@
       "file_type": "code",
       "norm_label": "overlaybubblemock()",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L69"
+      "source_location": "L104"
     },
     {
       "id": "apps_web_components_overlay_using_mocks_overlaycreateroommock",
@@ -19570,7 +19570,7 @@
       "file_type": "code",
       "norm_label": "overlaycreateroommock()",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L92"
+      "source_location": "L116"
     },
     {
       "id": "apps_web_components_overlay_using_mocks_overlayinterfacemock",
@@ -19582,7 +19582,7 @@
       "file_type": "code",
       "norm_label": "overlayinterfacemock()",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L397"
+      "source_location": "L454"
     },
     {
       "id": "apps_web_components_overlay_using_mocks_overlayinvitemock",
@@ -19594,7 +19594,7 @@
       "file_type": "code",
       "norm_label": "overlayinvitemock()",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L125"
+      "source_location": "L202"
     },
     {
       "id": "apps_web_components_overlay_using_mocks_overlaylayoutmock",
@@ -19606,7 +19606,7 @@
       "file_type": "code",
       "norm_label": "overlaylayoutmock()",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L358"
+      "source_location": "L414"
     },
     {
       "id": "apps_web_components_overlay_using_mocks_overlaymessagemock",
@@ -19618,7 +19618,7 @@
       "file_type": "code",
       "norm_label": "overlaymessagemock()",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L321"
+      "source_location": "L376"
     },
     {
       "id": "apps_web_components_overlay_using_mocks_overlayreactionsmock",
@@ -19630,7 +19630,7 @@
       "file_type": "code",
       "norm_label": "overlayreactionsmock()",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L280"
+      "source_location": "L332"
     },
     {
       "id": "apps_web_components_overlay_using_mocks_overlayroommock",
@@ -19642,7 +19642,7 @@
       "file_type": "code",
       "norm_label": "overlayroommock()",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L405"
+      "source_location": "L462"
     },
     {
       "id": "apps_web_components_overlay_using_mocks_overlayseatsmock",
@@ -19654,7 +19654,7 @@
       "file_type": "code",
       "norm_label": "overlayseatsmock()",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L237"
+      "source_location": "L288"
     },
     {
       "id": "apps_web_components_overlay_using_mocks_roomactions",
@@ -19666,7 +19666,7 @@
       "file_type": "code",
       "norm_label": "roomactions()",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L33"
+      "source_location": "L34"
     },
     {
       "id": "apps_web_lib_extension_using_examples_test_exampleroot",
@@ -23846,7 +23846,7 @@
       "file_type": "code",
       "norm_label": "chromeextensiondemo()",
       "source_file": "apps/web/components/chrome-extension-demo.tsx",
-      "source_location": "L62"
+      "source_location": "L66"
     },
     {
       "id": "apps_web_components_chrome_extension_demo_demomodetoggle",
@@ -23858,7 +23858,7 @@
       "file_type": "code",
       "norm_label": "demomodetoggle()",
       "source_file": "apps/web/components/chrome-extension-demo.tsx",
-      "source_location": "L12"
+      "source_location": "L15"
     },
     {
       "id": "apps_web_lib_amplitude_ensureready",
@@ -25310,21 +25310,21 @@
       "file_type": "code",
       "norm_label": "chromeextensionroomdemo()",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L1000",
+      "source_location": "L1015",
       "metadata": {
         "unresolved_calls": [
           {
             "callee": "observe",
             "receiver_type": "IntersectionObserver",
             "lang": "typescript",
-            "line": "L1025",
+            "line": "L1041",
             "file": "apps/web/components/chrome-extension-room-demo.tsx"
           },
           {
             "callee": "disconnect",
             "receiver_type": "IntersectionObserver",
             "lang": "typescript",
-            "line": "L1029",
+            "line": "L1045",
             "file": "apps/web/components/chrome-extension-room-demo.tsx"
           }
         ]
@@ -25340,7 +25340,7 @@
       "file_type": "code",
       "norm_label": "democamera()",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L378"
+      "source_location": "L385"
     },
     {
       "id": "apps_web_components_chrome_extension_room_demo_demoslider",
@@ -25352,7 +25352,7 @@
       "file_type": "code",
       "norm_label": "demoslider()",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L432"
+      "source_location": "L439"
     },
     {
       "id": "apps_web_components_chrome_extension_room_demo_getdemolayout",
@@ -25364,7 +25364,7 @@
       "file_type": "code",
       "norm_label": "getdemolayout()",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L407"
+      "source_location": "L414"
     },
     {
       "id": "apps_web_components_chrome_extension_room_demo_layoutpreview",
@@ -25376,7 +25376,7 @@
       "file_type": "code",
       "norm_label": "layoutpreview()",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L472"
+      "source_location": "L480"
     },
     {
       "id": "apps_web_components_chrome_extension_room_demo_peoplepreview",
@@ -25388,7 +25388,7 @@
       "file_type": "code",
       "norm_label": "peoplepreview()",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L310"
+      "source_location": "L316"
     },
     {
       "id": "apps_web_components_chrome_extension_room_demo_roomscene",
@@ -25400,21 +25400,21 @@
       "file_type": "code",
       "norm_label": "roomscene()",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L714",
+      "source_location": "L729",
       "metadata": {
         "unresolved_calls": [
           {
             "callee": "observe",
             "receiver_type": "IntersectionObserver",
             "lang": "typescript",
-            "line": "L774",
+            "line": "L790",
             "file": "apps/web/components/chrome-extension-room-demo.tsx"
           },
           {
             "callee": "disconnect",
             "receiver_type": "IntersectionObserver",
             "lang": "typescript",
-            "line": "L775",
+            "line": "L791",
             "file": "apps/web/components/chrome-extension-room-demo.tsx"
           }
         ]
@@ -25430,7 +25430,7 @@
       "file_type": "code",
       "norm_label": "scenenarrative()",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L968"
+      "source_location": "L980"
     },
     {
       "id": "apps_web_components_chrome_extension_room_demo_settingspreview",
@@ -25442,7 +25442,7 @@
       "file_type": "code",
       "norm_label": "settingspreview()",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L178"
+      "source_location": "L183"
     },
     {
       "id": "apps_web_components_chrome_extension_room_demo_usedemocursor",
@@ -25454,21 +25454,21 @@
       "file_type": "code",
       "norm_label": "usedemocursor()",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L258",
+      "source_location": "L264",
       "metadata": {
         "unresolved_calls": [
           {
             "callee": "observe",
             "receiver_type": "IntersectionObserver",
             "lang": "typescript",
-            "line": "L298",
+            "line": "L304",
             "file": "apps/web/components/chrome-extension-room-demo.tsx"
           },
           {
             "callee": "disconnect",
             "receiver_type": "IntersectionObserver",
             "lang": "typescript",
-            "line": "L303",
+            "line": "L309",
             "file": "apps/web/components/chrome-extension-room-demo.tsx"
           }
         ]
@@ -25484,7 +25484,7 @@
       "file_type": "code",
       "norm_label": "watchingpreview()",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L601"
+      "source_location": "L614"
     },
     {
       "id": "apps_web_lib_use_room_demo_getroomdemoscene",
@@ -37933,7 +37933,7 @@
       "file_type": "code",
       "norm_label": "caption()",
       "source_file": "apps/web/components/chrome-extension-async-demo.tsx",
-      "source_location": "L16"
+      "source_location": "L17"
     },
     {
       "id": "apps_web_components_chrome_extension_async_demo_chromeextensionasyncdemo",
@@ -37945,7 +37945,25 @@
       "file_type": "code",
       "norm_label": "chromeextensionasyncdemo()",
       "source_file": "apps/web/components/chrome-extension-async-demo.tsx",
-      "source_location": "L25"
+      "source_location": "L27",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "observe",
+            "receiver_type": "ResizeObserver",
+            "lang": "typescript",
+            "line": "L42",
+            "file": "apps/web/components/chrome-extension-async-demo.tsx"
+          },
+          {
+            "callee": "disconnect",
+            "receiver_type": "ResizeObserver",
+            "lang": "typescript",
+            "line": "L43",
+            "file": "apps/web/components/chrome-extension-async-demo.tsx"
+          }
+        ]
+      }
     },
     {
       "id": "apps_web_components_chrome_extension_async_scene_asyncscene",
@@ -37957,7 +37975,25 @@
       "file_type": "code",
       "norm_label": "asyncscene()",
       "source_file": "apps/web/components/chrome-extension-async-scene.tsx",
-      "source_location": "L85"
+      "source_location": "L86",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "observe",
+            "receiver_type": "ResizeObserver",
+            "lang": "typescript",
+            "line": "L112",
+            "file": "apps/web/components/chrome-extension-async-scene.tsx"
+          },
+          {
+            "callee": "disconnect",
+            "receiver_type": "ResizeObserver",
+            "lang": "typescript",
+            "line": "L113",
+            "file": "apps/web/components/chrome-extension-async-scene.tsx"
+          }
+        ]
+      }
     },
     {
       "id": "apps_web_lib_use_async_demo_getasyncdemoscene",
@@ -40476,7 +40512,7 @@
       "file_type": "code",
       "norm_label": "caption()",
       "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
-      "source_location": "L113"
+      "source_location": "L116"
     },
     {
       "id": "apps_web_components_chrome_extension_history_demo_chromeextensionhistorydemo",
@@ -40488,7 +40524,25 @@
       "file_type": "code",
       "norm_label": "chromeextensionhistorydemo()",
       "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
-      "source_location": "L122"
+      "source_location": "L126",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "observe",
+            "receiver_type": "ResizeObserver",
+            "lang": "typescript",
+            "line": "L145",
+            "file": "apps/web/components/chrome-extension-history-demo.tsx"
+          },
+          {
+            "callee": "disconnect",
+            "receiver_type": "ResizeObserver",
+            "lang": "typescript",
+            "line": "L146",
+            "file": "apps/web/components/chrome-extension-history-demo.tsx"
+          }
+        ]
+      }
     },
     {
       "id": "apps_web_components_chrome_extension_history_demo_historydrawer",
@@ -40500,7 +40554,7 @@
       "file_type": "code",
       "norm_label": "historydrawer()",
       "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
-      "source_location": "L60"
+      "source_location": "L62"
     },
     {
       "id": "apps_web_lib_use_history_demo_gethistorydemoscene",
@@ -41704,7 +41758,7 @@
       "file_type": "code",
       "norm_label": "renderhub()",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L59"
+      "source_location": "L61"
     },
     {
       "id": "apps_web_lib_extension_install_compatibility_test_sendpresencereply",
@@ -41716,7 +41770,7 @@
       "file_type": "code",
       "norm_label": "sendpresencereply()",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L67"
+      "source_location": "L69"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_v3_test_ack",
@@ -88261,7 +88315,7 @@
       "file_type": "code",
       "norm_label": "initialmedia",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L209"
+      "source_location": "L260"
     },
     {
       "id": "apps_web_components_overlay_using_mocks_participants",
@@ -88272,7 +88326,7 @@
       "file_type": "code",
       "norm_label": "participants",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L187"
+      "source_location": "L238"
     },
     {
       "id": "apps_web_lib_extension_install_faq",
@@ -88292,7 +88346,7 @@
       "community_name": "overlay-using-mocks.tsx",
       "file_type": "code",
       "source_file": "apps/web/lib/extension-install-faq.ts",
-      "source_location": "L1"
+      "source_location": "L3"
     },
     {
       "id": "apps_web_lib_extension_using_examples_test",
@@ -92121,7 +92175,7 @@
       "file_type": "code",
       "norm_label": "cursor_target",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L235"
+      "source_location": "L241"
     },
     {
       "id": "apps_web_components_chrome_extension_room_demo_emojis",
@@ -92132,7 +92186,7 @@
       "file_type": "code",
       "norm_label": "emojis",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L69"
+      "source_location": "L70"
     },
     {
       "id": "apps_web_components_chrome_extension_room_demo_scene_numbers",
@@ -92143,7 +92197,7 @@
       "file_type": "code",
       "norm_label": "scene_numbers",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L67"
+      "source_location": "L68"
     },
     {
       "id": "apps_web_components_chrome_extension_room_demo_scenes",
@@ -92154,7 +92208,7 @@
       "file_type": "code",
       "norm_label": "scenes",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L49"
+      "source_location": "L50"
     },
     {
       "id": "apps_web_lib_use_room_demo",
@@ -103528,7 +103582,7 @@
       "file_type": "code",
       "norm_label": "copy",
       "source_file": "apps/web/components/chrome-extension-async-demo.tsx",
-      "source_location": "L9"
+      "source_location": "L10"
     },
     {
       "id": "apps_web_components_chrome_extension_async_scene",
@@ -106436,7 +106490,7 @@
       "file_type": "code",
       "norm_label": "copy",
       "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
-      "source_location": "L16"
+      "source_location": "L18"
     },
     {
       "id": "apps_web_lib_use_history_demo",
@@ -107483,7 +107537,7 @@
             "callee": "preventDefault",
             "receiver_type": "Event",
             "lang": "typescript",
-            "line": "L168",
+            "line": "L238",
             "file": "apps/web/lib/extension-install-compatibility.test.ts"
           }
         ]
@@ -107498,7 +107552,7 @@
       "file_type": "code",
       "norm_label": "analytics",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L23"
+      "source_location": "L25"
     },
     {
       "id": "apps_web_lib_extension_install_compatibility_test_artifact",
@@ -107509,7 +107563,7 @@
       "file_type": "code",
       "norm_label": "artifact",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L16"
+      "source_location": "L18"
     },
     {
       "id": "apps_web_lib_extension_install_compatibility_test_copied",
@@ -107520,7 +107574,7 @@
       "file_type": "code",
       "norm_label": "copied",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L24"
+      "source_location": "L26"
     },
     {
       "id": "apps_web_lib_extension_install_compatibility_test_messages",
@@ -107531,7 +107585,7 @@
       "file_type": "code",
       "norm_label": "messages",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L22"
+      "source_location": "L24"
     },
     {
       "id": "apps_web_lib_anidachi_auth_watch_history_v3_supabasewatchhistoryv3store",
@@ -162157,7 +162211,7 @@
       "community_name": "overlay-using-mocks.tsx",
       "file_type": "code",
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L30"
+      "source_location": "L31"
     },
     {
       "id": "apps_web_components_overlay_using_guide_overlayusingguide",
@@ -162168,7 +162222,7 @@
       "community_name": "overlay-using-mocks.tsx",
       "file_type": "code",
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L95"
+      "source_location": "L96"
     },
     {
       "id": "apps_web_components_seo_page_layout_tocheading",
@@ -163224,7 +163278,7 @@
       "file_type": "code",
       "norm_label": "storelink()",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L73"
+      "source_location": "L75"
     },
     {
       "id": "apps_web_lib_extension_using_guide_extensionusingstepanchor",
@@ -199841,7 +199895,7 @@
       "label": "noop()",
       "file_type": "code",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L68",
+      "source_location": "L69",
       "_callable": true,
       "_origin": "ast"
     },
@@ -199874,7 +199928,7 @@
       "label": "ExtensionSettingsPreview()",
       "file_type": "code",
       "source_file": "apps/web/components/extension-settings-preview.tsx",
-      "source_location": "L9",
+      "source_location": "L10",
       "_callable": true,
       "_origin": "ast"
     },
@@ -200030,7 +200084,7 @@
       "label": "examples",
       "file_type": "code",
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L82",
+      "source_location": "L83",
       "_origin": "ast"
     },
     {
@@ -200038,7 +200092,7 @@
       "label": "OverlayMediaMock()",
       "file_type": "code",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L367",
+      "source_location": "L423",
       "_callable": true,
       "_origin": "ast"
     },
@@ -247231,7 +247285,7 @@
       "label": "installRoomHowToSteps()",
       "file_type": "code",
       "source_file": "apps/web/lib/install-room-guide.ts",
-      "source_location": "L68",
+      "source_location": "L144",
       "_callable": true,
       "_origin": "ast"
     },
@@ -247989,21 +248043,19 @@
     },
     {
       "id": "apps_web_lib_locale_de_extension",
-      "label": "apps_web_lib_locale_de_extension",
-      "file_type": "concept",
-      "type": "external",
-      "external": true,
-      "source_file": "",
-      "_origin": "ast"
+      "label": "de-extension.ts",
+      "file_type": "code",
+      "source_file": "apps/web/lib/locale/de-extension.ts",
+      "_origin": "ast",
+      "source_location": "L1"
     },
     {
       "id": "apps_web_lib_locale_de_extension_deextensioninstallfaq",
-      "label": "apps_web_lib_locale_de_extension_deextensioninstallfaq",
-      "file_type": "concept",
-      "type": "external",
-      "external": true,
-      "source_file": "",
-      "_origin": "ast"
+      "label": "deExtensionInstallFaq",
+      "file_type": "code",
+      "source_file": "apps/web/lib/locale/de-extension.ts",
+      "_origin": "ast",
+      "source_location": "L52"
     },
     {
       "id": "apps_web_lib_install_cta_chrome_web_store_url_de",
@@ -248079,30 +248131,28 @@
     },
     {
       "id": "apps_web_components_install_room_guide",
-      "label": "apps_web_components_install_room_guide",
-      "file_type": "concept",
-      "type": "external",
-      "external": true,
-      "source_file": "",
-      "_origin": "ast"
+      "label": "install-room-guide.tsx",
+      "file_type": "code",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "_origin": "ast",
+      "source_location": "L1"
     },
     {
       "id": "apps_web_components_install_room_guide_installroomguide",
-      "label": "apps_web_components_install_room_guide_installroomguide",
-      "file_type": "concept",
-      "type": "external",
-      "external": true,
-      "source_file": "",
-      "_origin": "ast"
+      "label": "InstallRoomGuide()",
+      "file_type": "code",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "_origin": "ast",
+      "source_location": "L90",
+      "_callable": true
     },
     {
       "id": "apps_web_lib_locale_de_extension_deextensionusingsteps",
-      "label": "apps_web_lib_locale_de_extension_deextensionusingsteps",
-      "file_type": "concept",
-      "type": "external",
-      "external": true,
-      "source_file": "",
-      "_origin": "ast"
+      "label": "deExtensionUsingSteps",
+      "file_type": "code",
+      "source_file": "apps/web/lib/locale/de-extension.ts",
+      "_origin": "ast",
+      "source_location": "L9"
     },
     {
       "id": "apps_web_lib_pricing_tiers_regular_monthly_usd_cents",
@@ -248477,6 +248527,214 @@
     {
       "id": "apps_web_lib_locale_de_copy_de_pricing_free20_summary",
       "label": "apps_web_lib_locale_de_copy_de_pricing_free20_summary",
+      "file_type": "concept",
+      "type": "external",
+      "external": true,
+      "source_file": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_components_extension_preview_language",
+      "label": "extension-preview-language.tsx",
+      "file_type": "code",
+      "source_file": "apps/web/components/extension-preview-language.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_components_extension_preview_language_previewlanguage",
+      "label": "PreviewLanguage",
+      "file_type": "code",
+      "source_file": "apps/web/components/extension-preview-language.tsx",
+      "source_location": "L18",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_components_extension_preview_language_usepreviewlanguage",
+      "label": "usePreviewLanguage()",
+      "file_type": "code",
+      "source_file": "apps/web/components/extension-preview-language.tsx",
+      "source_location": "L19",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_components_extension_preview_language_usepreviewtext",
+      "label": "usePreviewText()",
+      "file_type": "code",
+      "source_file": "apps/web/components/extension-preview-language.tsx",
+      "source_location": "L20",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_components_extension_preview_language_extensionpreviewlanguage",
+      "label": "ExtensionPreviewLanguage()",
+      "file_type": "code",
+      "source_file": "apps/web/components/extension-preview-language.tsx",
+      "source_location": "L22",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_components_install_room_guide_inviteicons",
+      "label": "inviteIcons",
+      "file_type": "code",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L16",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_components_install_room_guide_guestpreview",
+      "label": "GuestPreview()",
+      "file_type": "code",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L18",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "disconnect",
+            "receiver_type": "IntersectionObserver",
+            "lang": "typescript",
+            "line": "L35",
+            "file": "apps/web/components/install-room-guide.tsx"
+          },
+          {
+            "callee": "observe",
+            "receiver_type": "IntersectionObserver",
+            "lang": "typescript",
+            "line": "L38",
+            "file": "apps/web/components/install-room-guide.tsx"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_components_install_room_guide_guestpreview_restart",
+      "label": "restart()",
+      "file_type": "code",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L42",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_components_install_room_guide_guestpreview_join",
+      "label": "join()",
+      "file_type": "code",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L49",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_components_install_room_guide_roomcodelink",
+      "label": "RoomCodeLink()",
+      "file_type": "code",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L158",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_components_overlay_using_mocks_examplecapsule",
+      "label": "ExampleCapsule()",
+      "file_type": "code",
+      "source_file": "apps/web/components/overlay-using-mocks.tsx",
+      "source_location": "L86",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_components_overlay_using_mocks_exampleinvitetargets",
+      "label": "exampleInviteTargets",
+      "file_type": "code",
+      "source_file": "apps/web/components/overlay-using-mocks.tsx",
+      "source_location": "L165",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_components_room_picker_example",
+      "label": "room-picker-example.tsx",
+      "file_type": "code",
+      "source_file": "apps/web/components/room-picker-example.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_components_room_picker_example_roompickerexample",
+      "label": "RoomPickerExample()",
+      "file_type": "code",
+      "source_file": "apps/web/components/room-picker-example.tsx",
+      "source_location": "L11",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_components_room_share_example",
+      "label": "room-share-example.tsx",
+      "file_type": "code",
+      "source_file": "apps/web/components/room-share-example.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_components_room_share_example_examplecode",
+      "label": "exampleCode",
+      "file_type": "code",
+      "source_file": "apps/web/components/room-share-example.tsx",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_components_room_share_example_roomshareexample",
+      "label": "RoomShareExample()",
+      "file_type": "code",
+      "source_file": "apps/web/components/room-share-example.tsx",
+      "source_location": "L11",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_lib_locale_de_extension_deextensionhowtosteps",
+      "label": "deExtensionHowToSteps",
+      "file_type": "code",
+      "source_file": "apps/web/lib/locale/de-extension.ts",
+      "source_location": "L93",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_lib_use_async_demo_test_message",
+      "label": "Message()",
+      "file_type": "code",
+      "source_file": "apps/web/lib/use-async-demo.test.ts",
+      "source_location": "L105",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_lib_use_room_demo_test_localmessage",
+      "label": "LocalMessage()",
+      "file_type": "code",
+      "source_file": "apps/web/lib/use-room-demo.test.ts",
+      "source_location": "L183",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_components_install_room_guide_module",
+      "label": "apps_web_components_install_room_guide_module",
+      "file_type": "concept",
+      "type": "external",
+      "external": true,
+      "source_file": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_lib_product_facts_supported_platform_list",
+      "label": "apps_web_lib_product_facts_supported_platform_list",
       "file_type": "concept",
       "type": "external",
       "external": true,
@@ -294024,10 +294282,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/components/chrome-extension-async-demo.tsx",
-      "source_location": "L57",
+      "source_location": "L60",
       "weight": 1.0
     },
     {
@@ -294036,10 +294293,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/components/chrome-extension-async-demo.tsx",
-      "source_location": "L58",
+      "source_location": "L61",
       "weight": 1.0
     },
     {
@@ -294048,10 +294304,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/components/chrome-extension-async-scene.tsx",
-      "source_location": "L88",
+      "source_location": "L91",
       "weight": 1.0
     },
     {
@@ -294060,10 +294315,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/components/chrome-extension-demo.tsx",
-      "source_location": "L40",
+      "source_location": "L44",
       "weight": 1.0
     },
     {
@@ -294072,10 +294326,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
-      "source_location": "L163",
+      "source_location": "L169",
       "weight": 1.0
     },
     {
@@ -294084,10 +294337,9 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
-      "source_location": "L164",
+      "source_location": "L170",
       "weight": 1.0
     },
     {
@@ -294098,7 +294350,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L1057",
+      "source_location": "L1073",
       "weight": 1.0
     },
     {
@@ -294109,7 +294361,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L1058",
+      "source_location": "L1074",
       "weight": 1.0
     },
     {
@@ -294120,7 +294372,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L408",
+      "source_location": "L415",
       "weight": 1.0
     },
     {
@@ -294131,7 +294383,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L473",
+      "source_location": "L482",
       "weight": 1.0
     },
     {
@@ -294142,7 +294394,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L729",
+      "source_location": "L745",
       "weight": 1.0
     },
     {
@@ -294153,7 +294405,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L732",
+      "source_location": "L748",
       "weight": 1.0
     },
     {
@@ -294164,7 +294416,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L609",
+      "source_location": "L623",
       "weight": 1.0
     },
     {
@@ -294175,7 +294427,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L611",
+      "source_location": "L626",
       "weight": 1.0
     },
     {
@@ -309114,7 +309366,6 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/lib/use-async-demo.test.ts",
       "source_location": "L12",
@@ -309126,7 +309377,6 @@
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "call",
       "source_file": "apps/web/lib/use-async-demo.test.ts",
       "source_location": "L13",
@@ -356380,10 +356630,9 @@
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-async-demo.tsx",
-      "source_location": "L4",
+      "source_location": "L5",
       "weight": 1.0
     },
     {
@@ -356392,10 +356641,9 @@
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-async-demo.tsx",
-      "source_location": "L4",
+      "source_location": "L5",
       "weight": 1.0
     },
     {
@@ -356404,10 +356652,9 @@
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-async-demo.tsx",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0
     },
     {
@@ -356416,10 +356663,9 @@
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-async-scene.tsx",
-      "source_location": "L7",
+      "source_location": "L8",
       "weight": 1.0
     },
     {
@@ -356428,10 +356674,9 @@
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-async-scene.tsx",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0
     },
     {
@@ -356440,10 +356685,9 @@
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-async-scene.tsx",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0
     },
     {
@@ -356452,10 +356696,9 @@
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-async-scene.tsx",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0
     },
     {
@@ -356464,10 +356707,9 @@
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-async-scene.tsx",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0
     },
     {
@@ -356476,10 +356718,9 @@
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-demo.tsx",
-      "source_location": "L4",
+      "source_location": "L7",
       "weight": 1.0
     },
     {
@@ -356488,10 +356729,9 @@
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-demo.tsx",
-      "source_location": "L5",
+      "source_location": "L8",
       "weight": 1.0
     },
     {
@@ -356500,10 +356740,9 @@
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-demo.tsx",
-      "source_location": "L6",
+      "source_location": "L9",
       "weight": 1.0
     },
     {
@@ -356512,10 +356751,9 @@
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-demo.tsx",
-      "source_location": "L8",
+      "source_location": "L11",
       "weight": 1.0
     },
     {
@@ -356584,10 +356822,9 @@
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
-      "source_location": "L10",
+      "source_location": "L12",
       "weight": 1.0
     },
     {
@@ -356596,10 +356833,9 @@
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
-      "source_location": "L11",
+      "source_location": "L13",
       "weight": 1.0
     },
     {
@@ -356608,10 +356844,9 @@
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
-      "source_location": "L11",
+      "source_location": "L13",
       "weight": 1.0
     },
     {
@@ -356620,10 +356855,9 @@
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
-      "source_location": "L11",
+      "source_location": "L13",
       "weight": 1.0
     },
     {
@@ -356632,10 +356866,9 @@
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
-      "source_location": "L8",
+      "source_location": "L10",
       "weight": 1.0
     },
     {
@@ -356644,10 +356877,9 @@
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
-      "source_location": "L9",
+      "source_location": "L11",
       "weight": 1.0
     },
     {
@@ -356658,7 +356890,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L30",
+      "source_location": "L31",
       "weight": 1.0
     },
     {
@@ -356669,7 +356901,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L39",
+      "source_location": "L40",
       "weight": 1.0
     },
     {
@@ -356680,7 +356912,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L39",
+      "source_location": "L40",
       "weight": 1.0
     },
     {
@@ -356691,7 +356923,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L39",
+      "source_location": "L40",
       "weight": 1.0
     },
     {
@@ -356702,7 +356934,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L39",
+      "source_location": "L40",
       "weight": 1.0
     },
     {
@@ -356713,7 +356945,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L39",
+      "source_location": "L40",
       "weight": 1.0
     },
     {
@@ -356826,7 +357058,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/extension-example-frame.tsx",
-      "source_location": "L7",
+      "source_location": "L8",
       "weight": 1.0
     },
     {
@@ -357592,7 +357824,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0
     },
     {
@@ -357603,7 +357835,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L14",
+      "source_location": "L15",
       "weight": 1.0
     },
     {
@@ -357614,7 +357846,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L15",
+      "source_location": "L16",
       "weight": 1.0
     },
     {
@@ -357625,7 +357857,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0
     },
     {
@@ -357636,7 +357868,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L17",
+      "source_location": "L18",
       "weight": 1.0
     },
     {
@@ -357647,7 +357879,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L17",
+      "source_location": "L18",
       "weight": 1.0
     },
     {
@@ -357658,7 +357890,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L21",
+      "source_location": "L22",
       "weight": 1.0
     },
     {
@@ -357669,7 +357901,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L22",
+      "source_location": "L23",
       "weight": 1.0
     },
     {
@@ -357680,7 +357912,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L22",
+      "source_location": "L23",
       "weight": 1.0
     },
     {
@@ -357691,7 +357923,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L26",
+      "source_location": "L27",
       "weight": 1.0
     },
     {
@@ -357702,7 +357934,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0
     },
     {
@@ -365255,7 +365487,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L11",
+      "source_location": "L13",
       "weight": 1.0
     },
     {
@@ -365266,7 +365498,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L8",
+      "source_location": "L10",
       "weight": 1.0
     },
     {
@@ -365278,7 +365510,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L220",
+      "source_location": "L290",
       "weight": 1.0
     },
     {
@@ -367750,7 +367982,6 @@
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/lib/use-async-demo.test.ts",
       "source_location": "L7",
@@ -367762,7 +367993,6 @@
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/lib/use-async-demo.test.ts",
       "source_location": "L7",
@@ -367774,7 +368004,6 @@
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/lib/use-async-demo.test.ts",
       "source_location": "L7",
@@ -367786,7 +368015,6 @@
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/lib/use-async-demo.test.ts",
       "source_location": "L7",
@@ -367798,7 +368026,6 @@
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/lib/use-async-demo.test.ts",
       "source_location": "L7",
@@ -397713,10 +397940,9 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-async-demo.tsx",
-      "source_location": "L3",
+      "source_location": "L4",
       "weight": 1.0
     },
     {
@@ -397725,10 +397951,9 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-async-demo.tsx",
-      "source_location": "L4",
+      "source_location": "L5",
       "weight": 1.0
     },
     {
@@ -397737,10 +397962,9 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-async-demo.tsx",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0
     },
     {
@@ -397749,10 +397973,9 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-async-scene.tsx",
-      "source_location": "L3",
+      "source_location": "L4",
       "weight": 1.0
     },
     {
@@ -397761,10 +397984,9 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-async-scene.tsx",
-      "source_location": "L7",
+      "source_location": "L8",
       "weight": 1.0
     },
     {
@@ -397773,10 +397995,9 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-async-scene.tsx",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0
     },
     {
@@ -397785,10 +398006,9 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-demo.tsx",
-      "source_location": "L3",
+      "source_location": "L6",
       "weight": 1.0
     },
     {
@@ -397797,10 +398017,9 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-demo.tsx",
-      "source_location": "L4",
+      "source_location": "L7",
       "weight": 1.0
     },
     {
@@ -397809,10 +398028,9 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-demo.tsx",
-      "source_location": "L5",
+      "source_location": "L8",
       "weight": 1.0
     },
     {
@@ -397821,10 +398039,9 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-demo.tsx",
-      "source_location": "L6",
+      "source_location": "L9",
       "weight": 1.0
     },
     {
@@ -397833,10 +398050,9 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-demo.tsx",
-      "source_location": "L8",
+      "source_location": "L11",
       "weight": 1.0
     },
     {
@@ -397857,10 +398073,9 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
-      "source_location": "L10",
+      "source_location": "L12",
       "weight": 1.0
     },
     {
@@ -397869,10 +398084,9 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
-      "source_location": "L11",
+      "source_location": "L13",
       "weight": 1.0
     },
     {
@@ -397881,10 +398095,9 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
-      "source_location": "L3",
+      "source_location": "L5",
       "weight": 1.0
     },
     {
@@ -397893,10 +398106,9 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
-      "source_location": "L8",
+      "source_location": "L10",
       "weight": 1.0
     },
     {
@@ -397905,10 +398117,9 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
-      "source_location": "L9",
+      "source_location": "L11",
       "weight": 1.0
     },
     {
@@ -397919,7 +398130,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L4",
+      "source_location": "L6",
       "weight": 1.0
     },
     {
@@ -397930,7 +398141,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L30",
+      "source_location": "L31",
       "weight": 1.0
     },
     {
@@ -397941,7 +398152,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L39",
+      "source_location": "L40",
       "weight": 1.0
     },
     {
@@ -398100,7 +398311,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/extension-example-frame.tsx",
-      "source_location": "L7",
+      "source_location": "L8",
       "weight": 1.0
     },
     {
@@ -398801,7 +399012,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L11",
+      "source_location": "L7",
       "type_only": true,
       "weight": 1.0
     },
@@ -398813,7 +399024,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0
     },
     {
@@ -398824,7 +399035,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L14",
+      "source_location": "L15",
       "weight": 1.0
     },
     {
@@ -398835,7 +399046,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L15",
+      "source_location": "L16",
       "weight": 1.0
     },
     {
@@ -398846,7 +399057,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0
     },
     {
@@ -398857,7 +399068,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L17",
+      "source_location": "L18",
       "weight": 1.0
     },
     {
@@ -398868,7 +399079,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L21",
+      "source_location": "L22",
       "type_only": true,
       "weight": 1.0
     },
@@ -398880,7 +399091,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L22",
+      "source_location": "L23",
       "weight": 1.0
     },
     {
@@ -398891,7 +399102,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L26",
+      "source_location": "L27",
       "weight": 1.0
     },
     {
@@ -398902,7 +399113,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0
     },
     {
@@ -398913,7 +399124,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L3",
+      "source_location": "L5",
       "weight": 1.0
     },
     {
@@ -404123,7 +404334,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L11",
+      "source_location": "L13",
       "type_only": true,
       "weight": 1.0
     },
@@ -404157,7 +404368,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L8",
+      "source_location": "L10",
       "weight": 1.0
     },
     {
@@ -404168,7 +404379,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L10",
+      "source_location": "L12",
       "weight": 1.0
     },
     {
@@ -406328,7 +406539,6 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/lib/use-async-demo.ts",
       "source_location": "L3",
@@ -406340,7 +406550,6 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/lib/use-async-demo.test.ts",
       "source_location": "L1",
@@ -406352,7 +406561,6 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/lib/use-async-demo.test.ts",
       "source_location": "L3",
@@ -406364,10 +406572,9 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/lib/use-async-demo.test.ts",
-      "source_location": "L5",
+      "source_location": "L4",
       "weight": 1.0
     },
     {
@@ -406376,7 +406583,6 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/lib/use-async-demo.test.ts",
       "source_location": "L7",
@@ -459836,9 +460042,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/components/chrome-extension-async-demo.tsx",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0
     },
     {
@@ -459847,9 +460052,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/components/chrome-extension-async-demo.tsx",
-      "source_location": "L25",
+      "source_location": "L27",
       "weight": 1.0
     },
     {
@@ -459858,9 +460062,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/components/chrome-extension-async-demo.tsx",
-      "source_location": "L9",
+      "source_location": "L10",
       "weight": 1.0
     },
     {
@@ -459869,9 +460072,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/components/chrome-extension-async-scene.tsx",
-      "source_location": "L85",
+      "source_location": "L86",
       "weight": 1.0
     },
     {
@@ -459880,9 +460082,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/components/chrome-extension-demo.tsx",
-      "source_location": "L10",
+      "source_location": "L13",
       "weight": 1.0
     },
     {
@@ -459891,9 +460092,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/components/chrome-extension-demo.tsx",
-      "source_location": "L12",
+      "source_location": "L15",
       "weight": 1.0
     },
     {
@@ -459902,9 +460102,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/components/chrome-extension-demo.tsx",
-      "source_location": "L62",
+      "source_location": "L66",
       "weight": 1.0
     },
     {
@@ -459924,9 +460123,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
-      "source_location": "L113",
+      "source_location": "L116",
       "weight": 1.0
     },
     {
@@ -459935,9 +460133,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
-      "source_location": "L122",
+      "source_location": "L126",
       "weight": 1.0
     },
     {
@@ -459946,9 +460143,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
-      "source_location": "L16",
+      "source_location": "L18",
       "weight": 1.0
     },
     {
@@ -459957,9 +460153,8 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
-      "source_location": "L60",
+      "source_location": "L62",
       "weight": 1.0
     },
     {
@@ -459969,7 +460164,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L968",
+      "source_location": "L980",
       "weight": 1.0
     },
     {
@@ -459979,7 +460174,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L1000",
+      "source_location": "L1015",
       "weight": 1.0
     },
     {
@@ -459989,7 +460184,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L178",
+      "source_location": "L183",
       "weight": 1.0
     },
     {
@@ -459999,7 +460194,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L235",
+      "source_location": "L241",
       "weight": 1.0
     },
     {
@@ -460009,7 +460204,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L258",
+      "source_location": "L264",
       "weight": 1.0
     },
     {
@@ -460019,7 +460214,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L310",
+      "source_location": "L316",
       "weight": 1.0
     },
     {
@@ -460029,7 +460224,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L378",
+      "source_location": "L385",
       "weight": 1.0
     },
     {
@@ -460039,7 +460234,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L49",
+      "source_location": "L50",
       "weight": 1.0
     },
     {
@@ -460049,7 +460244,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L407",
+      "source_location": "L414",
       "weight": 1.0
     },
     {
@@ -460059,7 +460254,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L432",
+      "source_location": "L439",
       "weight": 1.0
     },
     {
@@ -460069,7 +460264,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L472",
+      "source_location": "L480",
       "weight": 1.0
     },
     {
@@ -460079,7 +460274,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L67",
+      "source_location": "L68",
       "weight": 1.0
     },
     {
@@ -460089,7 +460284,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L69",
+      "source_location": "L70",
       "weight": 1.0
     },
     {
@@ -460099,7 +460294,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L601",
+      "source_location": "L614",
       "weight": 1.0
     },
     {
@@ -460109,7 +460304,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L714",
+      "source_location": "L729",
       "weight": 1.0
     },
     {
@@ -460262,7 +460457,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/extension-example-frame.tsx",
-      "source_location": "L36",
+      "source_location": "L45",
       "weight": 1.0
     },
     {
@@ -460272,7 +460467,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/extension-example-frame.tsx",
-      "source_location": "L72",
+      "source_location": "L81",
       "weight": 1.0
     },
     {
@@ -460712,7 +460907,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L125",
+      "source_location": "L202",
       "weight": 1.0
     },
     {
@@ -460722,7 +460917,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L187",
+      "source_location": "L238",
       "weight": 1.0
     },
     {
@@ -460732,7 +460927,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L209",
+      "source_location": "L260",
       "weight": 1.0
     },
     {
@@ -460742,7 +460937,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L237",
+      "source_location": "L288",
       "weight": 1.0
     },
     {
@@ -460752,7 +460947,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L280",
+      "source_location": "L332",
       "weight": 1.0
     },
     {
@@ -460762,7 +460957,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L29",
+      "source_location": "L30",
       "weight": 1.0
     },
     {
@@ -460772,7 +460967,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L321",
+      "source_location": "L376",
       "weight": 1.0
     },
     {
@@ -460782,7 +460977,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L33",
+      "source_location": "L34",
       "weight": 1.0
     },
     {
@@ -460792,7 +460987,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L358",
+      "source_location": "L414",
       "weight": 1.0
     },
     {
@@ -460802,7 +460997,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L397",
+      "source_location": "L454",
       "weight": 1.0
     },
     {
@@ -460812,7 +461007,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L405",
+      "source_location": "L462",
       "weight": 1.0
     },
     {
@@ -460822,7 +461017,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L69",
+      "source_location": "L104",
       "weight": 1.0
     },
     {
@@ -460832,7 +461027,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L92",
+      "source_location": "L116",
       "weight": 1.0
     },
     {
@@ -472029,7 +472224,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L16",
+      "source_location": "L18",
       "weight": 1.0
     },
     {
@@ -472039,7 +472234,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L22",
+      "source_location": "L24",
       "weight": 1.0
     },
     {
@@ -472049,7 +472244,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L23",
+      "source_location": "L25",
       "weight": 1.0
     },
     {
@@ -472059,7 +472254,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L24",
+      "source_location": "L26",
       "weight": 1.0
     },
     {
@@ -472069,7 +472264,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L59",
+      "source_location": "L61",
       "weight": 1.0
     },
     {
@@ -472079,7 +472274,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L67",
+      "source_location": "L69",
       "weight": 1.0
     },
     {
@@ -472089,7 +472284,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/extension-install-faq.ts",
-      "source_location": "L1",
+      "source_location": "L3",
       "weight": 1.0
     },
     {
@@ -478211,7 +478406,6 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/use-async-demo.ts",
       "source_location": "L13",
       "weight": 1.0
@@ -478222,7 +478416,6 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/use-async-demo.ts",
       "source_location": "L18",
       "weight": 1.0
@@ -478233,7 +478426,6 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/use-async-demo.ts",
       "source_location": "L25",
       "weight": 1.0
@@ -478244,7 +478436,6 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/use-async-demo.ts",
       "source_location": "L28",
       "weight": 1.0
@@ -478255,7 +478446,6 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/use-async-demo.ts",
       "source_location": "L42",
       "weight": 1.0
@@ -478266,7 +478456,6 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/use-async-demo.ts",
       "source_location": "L5",
       "weight": 1.0
@@ -478277,7 +478466,6 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/use-async-demo.ts",
       "source_location": "L7",
       "weight": 1.0
@@ -478288,7 +478476,6 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/use-async-demo.test.ts",
       "source_location": "L11",
       "weight": 1.0
@@ -478299,11 +478486,9 @@
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "apps/web/lib/use-async-demo.test.ts",
       "source_location": "L15",
-      "weight": 1.0,
-      "context": "call"
+      "weight": 1.0
     },
     {
       "source": "apps_web_lib_use_async_demo_test",
@@ -520025,7 +520210,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L63",
+      "source_location": "L65",
       "weight": 1.0
     },
     {
@@ -552914,10 +553099,9 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-async-demo.tsx",
-      "source_location": "L7",
+      "source_location": "L8",
       "weight": 1.0
     },
     {
@@ -552926,10 +553110,9 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-async-demo.tsx",
-      "source_location": "L6",
+      "source_location": "L7",
       "weight": 1.0
     },
     {
@@ -552938,10 +553121,9 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-async-scene.tsx",
-      "source_location": "L9",
+      "source_location": "L10",
       "weight": 1.0
     },
     {
@@ -552950,10 +553132,9 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-async-scene.tsx",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0
     },
     {
@@ -552962,10 +553143,9 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-async-scene.tsx",
-      "source_location": "L4",
+      "source_location": "L5",
       "weight": 1.0
     },
     {
@@ -552974,10 +553154,9 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-demo.tsx",
-      "source_location": "L7",
+      "source_location": "L10",
       "weight": 1.0
     },
     {
@@ -552998,10 +553177,9 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
-      "source_location": "L13",
+      "source_location": "L15",
       "weight": 1.0
     },
     {
@@ -553010,59 +553188,56 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
-      "source_location": "L12",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_components_chrome_extension_history_demo",
-      "target": "ref_lucide_react",
-      "relation": "imports_from",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
-      "source_location": "L5",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_components_chrome_extension_history_demo",
-      "target": "ref_react_dom",
-      "relation": "imports_from",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
-      "source_location": "L4",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_components_chrome_extension_room_demo",
-      "target": "apps_web_components_chrome_extension_room_demo_module",
-      "relation": "imports_from",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "context": "import",
-      "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L46",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_components_chrome_extension_room_demo",
-      "target": "ref_lucide_react",
-      "relation": "imports_from",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "context": "import",
-      "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
       "source_location": "L14",
       "weight": 1.0
     },
     {
+      "source": "apps_web_components_chrome_extension_history_demo",
+      "target": "ref_lucide_react",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "context": "import",
+      "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_components_chrome_extension_history_demo",
+      "target": "ref_react_dom",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "context": "import",
+      "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_components_chrome_extension_room_demo",
+      "target": "apps_web_components_chrome_extension_room_demo_module",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "context": "import",
+      "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
+      "source_location": "L47",
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_components_chrome_extension_room_demo",
+      "target": "ref_lucide_react",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "context": "import",
+      "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
       "source": "apps_web_components_chrome_extension_room_demo",
       "target": "ref_react_dom",
       "relation": "imports_from",
@@ -553070,7 +553245,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L13",
+      "source_location": "L15",
       "weight": 1.0
     },
     {
@@ -553394,7 +553569,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L30",
+      "source_location": "L31",
       "weight": 1.0
     },
     {
@@ -553404,7 +553579,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L95",
+      "source_location": "L96",
       "weight": 1.0
     },
     {
@@ -553525,7 +553700,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L18",
+      "source_location": "L19",
       "weight": 1.0
     },
     {
@@ -553536,7 +553711,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L18",
+      "source_location": "L19",
       "weight": 1.0
     },
     {
@@ -553547,7 +553722,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L19",
+      "source_location": "L20",
       "weight": 1.0
     },
     {
@@ -553558,7 +553733,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L19",
+      "source_location": "L20",
       "weight": 1.0
     },
     {
@@ -553569,7 +553744,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L19",
+      "source_location": "L20",
       "weight": 1.0
     },
     {
@@ -553592,7 +553767,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L51",
+      "source_location": "L52",
       "weight": 1.0
     },
     {
@@ -553603,7 +553778,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L11",
+      "source_location": "L7",
       "weight": 1.0
     },
     {
@@ -553614,29 +553789,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L11",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_components_overlay_using_mocks",
-      "target": "packages_protocol_src_room_media_roommediav3snapshot",
-      "relation": "imports",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "context": "import",
-      "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L11",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_components_overlay_using_mocks",
-      "target": "packages_protocol_src_types_participant",
-      "relation": "imports",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "context": "import",
-      "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L11",
+      "source_location": "L7",
       "weight": 1.0
     },
     {
@@ -553647,7 +553800,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L4",
+      "source_location": "L6",
       "weight": 1.0
     },
     {
@@ -553659,7 +553812,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L406",
+      "source_location": "L463",
       "weight": 1.0
     },
     {
@@ -553670,7 +553823,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L415",
+      "source_location": "L472",
       "weight": 1.0
     },
     {
@@ -560297,7 +560450,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L73",
+      "source_location": "L75",
       "weight": 1.0
     },
     {
@@ -560308,7 +560461,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L12",
+      "source_location": "L14",
       "weight": 1.0
     },
     {
@@ -560319,7 +560472,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L12",
+      "source_location": "L14",
       "weight": 1.0
     },
     {
@@ -561641,7 +561794,6 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/lib/use-async-demo.test.ts",
       "source_location": "L2",
@@ -561653,22 +561805,9 @@
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "context": "import",
       "source_file": "apps/web/lib/use-async-demo.test.ts",
       "source_location": "L6",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_lib_use_async_demo_test_render",
-      "target": "apps_web_lib_use_async_demo_test_render",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "apps/web/lib/use-async-demo.test.ts",
-      "source_location": "L21",
       "weight": 1.0
     },
     {
@@ -619746,7 +619885,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L10",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -619757,7 +619896,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L83",
+      "source_location": "L85",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -619768,7 +619907,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L85",
+      "source_location": "L119",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -619779,7 +619918,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L193",
+      "source_location": "L263",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -660637,7 +660776,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L31",
+      "source_location": "L32",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -660648,7 +660787,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L31",
+      "source_location": "L32",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -660659,7 +660798,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L32",
+      "source_location": "L33",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -660670,7 +660809,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L32",
+      "source_location": "L33",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -660681,7 +660820,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L33",
+      "source_location": "L34",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -660692,7 +660831,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L33",
+      "source_location": "L34",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -660703,7 +660842,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L34",
+      "source_location": "L35",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -660714,7 +660853,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L34",
+      "source_location": "L35",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -660725,7 +660864,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L35",
+      "source_location": "L36",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -660736,7 +660875,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L35",
+      "source_location": "L36",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -660747,7 +660886,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L36",
+      "source_location": "L37",
       "weight": 1.0,
       "type_only": true,
       "_origin": "ast"
@@ -660759,7 +660898,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L36",
+      "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -660770,7 +660909,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L36",
+      "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -660781,7 +660920,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L37",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -660792,7 +660931,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L37",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -660802,7 +660941,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L68",
+      "source_location": "L69",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -660813,7 +660952,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L551",
+      "source_location": "L560",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -660824,7 +660963,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L629",
+      "source_location": "L644",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -660835,7 +660974,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L851",
+      "source_location": "L867",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -660846,7 +660985,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L853",
+      "source_location": "L869",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -660857,7 +660996,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L955",
+      "source_location": "L967",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -660868,7 +661007,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L957",
+      "source_location": "L969",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -660879,7 +661018,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L1088",
+      "source_location": "L1104",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -660890,7 +661029,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L1089",
+      "source_location": "L1105",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -660901,7 +661040,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/extension-example-frame.tsx",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -660912,7 +661051,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/extension-example-frame.tsx",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -660923,7 +661062,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/extension-example-frame.tsx",
-      "source_location": "L6",
+      "source_location": "L7",
       "weight": 1.0,
       "type_only": true,
       "_origin": "ast"
@@ -660935,7 +661074,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/extension-example-frame.tsx",
-      "source_location": "L6",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -660946,7 +661085,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/extension-example-frame.tsx",
-      "source_location": "L80",
+      "source_location": "L90",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -661100,7 +661239,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/extension-settings-preview.tsx",
-      "source_location": "L1",
+      "source_location": "L2",
       "weight": 1.0,
       "type_only": true,
       "_origin": "ast"
@@ -661112,7 +661251,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/extension-settings-preview.tsx",
-      "source_location": "L2",
+      "source_location": "L3",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -661123,7 +661262,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/extension-settings-preview.tsx",
-      "source_location": "L3",
+      "source_location": "L4",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -661134,7 +661273,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/extension-settings-preview.tsx",
-      "source_location": "L3",
+      "source_location": "L4",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -661145,7 +661284,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/extension-settings-preview.tsx",
-      "source_location": "L3",
+      "source_location": "L4",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -661155,7 +661294,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/extension-settings-preview.tsx",
-      "source_location": "L9",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -662321,7 +662460,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L19",
+      "source_location": "L20",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -662332,7 +662471,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L28",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -662342,7 +662481,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L82",
+      "source_location": "L83",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -662364,7 +662503,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L12",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -662375,7 +662514,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L12",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -662385,7 +662524,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L367",
+      "source_location": "L423",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -662396,7 +662535,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L118",
+      "source_location": "L155",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -662407,7 +662546,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L129",
+      "source_location": "L210",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -667073,7 +667212,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L9",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -667084,7 +667223,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L9",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -687899,7 +688038,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L189",
+      "source_location": "L195",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -687911,7 +688050,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L357",
+      "source_location": "L364",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -687923,7 +688062,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L480",
+      "source_location": "L489",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -687935,7 +688074,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L518",
+      "source_location": "L527",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -687947,7 +688086,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L874",
+      "source_location": "L890",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -687959,7 +688098,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L941",
+      "source_location": "L953",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -687983,7 +688122,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/extension-example-frame.tsx",
-      "source_location": "L82",
+      "source_location": "L92",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -688511,7 +688650,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L133",
+      "source_location": "L138",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -688523,7 +688662,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.85,
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L83",
+      "source_location": "L84",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -688535,7 +688674,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.85,
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L84",
+      "source_location": "L85",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -688547,7 +688686,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.85,
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L85",
+      "source_location": "L86",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -688559,7 +688698,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.85,
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L86",
+      "source_location": "L87",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -688571,7 +688710,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.85,
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L87",
+      "source_location": "L88",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -688583,7 +688722,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.85,
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L88",
+      "source_location": "L89",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -688595,7 +688734,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.85,
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L89",
+      "source_location": "L90",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -688607,7 +688746,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.85,
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L90",
+      "source_location": "L91",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -688619,7 +688758,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.85,
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L91",
+      "source_location": "L92",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -688631,7 +688770,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.85,
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L92",
+      "source_location": "L93",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -688643,7 +688782,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L71",
+      "source_location": "L107",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -688655,7 +688794,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L94",
+      "source_location": "L123",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -688667,7 +688806,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L127",
+      "source_location": "L206",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -688679,7 +688818,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L240",
+      "source_location": "L292",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -688691,7 +688830,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L242",
+      "source_location": "L294",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -688703,7 +688842,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L286",
+      "source_location": "L339",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -688715,7 +688854,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L307",
+      "source_location": "L362",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -688727,7 +688866,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L323",
+      "source_location": "L379",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -688739,7 +688878,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L360",
+      "source_location": "L416",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -688751,7 +688890,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L361",
+      "source_location": "L417",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -688763,7 +688902,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L371",
+      "source_location": "L428",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -688775,7 +688914,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L384",
+      "source_location": "L441",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -688787,7 +688926,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L399",
+      "source_location": "L456",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -688799,7 +688938,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L400",
+      "source_location": "L457",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -688811,7 +688950,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L408",
+      "source_location": "L465",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -688823,7 +688962,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/overlay-using-mocks.tsx",
-      "source_location": "L409",
+      "source_location": "L466",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -689303,7 +689442,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.85,
       "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
-      "source_location": "L63",
+      "source_location": "L65",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -753310,7 +753449,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L38",
+      "source_location": "L39",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -753321,7 +753460,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L38",
+      "source_location": "L39",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -753586,7 +753725,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L936",
+      "source_location": "L948",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -784992,7 +785131,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L3",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -785003,7 +785142,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L3",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -786861,7 +787000,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -786872,7 +787011,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -786883,7 +787022,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L17",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -786894,7 +787033,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L17",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -786905,7 +787044,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L24",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -786916,7 +787055,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L24",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -786927,7 +787066,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L25",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -786938,7 +787077,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L25",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -786949,7 +787088,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L26",
+      "source_location": "L27",
       "weight": 1.0,
       "type_only": true,
       "_origin": "ast"
@@ -786961,7 +787100,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/overlay-using-guide.tsx",
-      "source_location": "L26",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -789406,7 +789545,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/install-room-guide.ts",
-      "source_location": "L68",
+      "source_location": "L144",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -791592,7 +791731,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
-      "source_location": "L975",
+      "source_location": "L987",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -794214,6 +794353,1923 @@
       "confidence_score": 1.0,
       "source_file": "apps/web/components/watch-platform-links.tsx",
       "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_async_demo",
+      "target": "apps_web_components_message",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-async-demo.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_async_demo",
+      "target": "apps_web_components_message_usetranslate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-async-demo.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_async_demo_chromeextensionasyncdemo",
+      "target": "apps_web_components_chrome_extension_async_demo_caption",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-async-demo.tsx",
+      "source_location": "L78",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_async_scene",
+      "target": "apps_web_components_extension_preview_language",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-async-scene.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_async_scene",
+      "target": "apps_web_components_extension_preview_language_usepreviewtext",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-async-scene.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_demo",
+      "target": "apps_web_components_extension_preview_language",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-demo.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_demo",
+      "target": "apps_web_components_extension_preview_language_extensionpreviewlanguage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-demo.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_demo",
+      "target": "apps_web_components_site_language",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-demo.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_demo",
+      "target": "apps_web_components_site_language_usesitelanguage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-demo.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_demo",
+      "target": "apps_web_components_message",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-demo.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_demo",
+      "target": "apps_web_components_message_usetranslate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-demo.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_demo_chromeextensiondemo",
+      "target": "apps_web_components_chrome_extension_demo_demomodetoggle",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-demo.tsx",
+      "source_location": "L82",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_history_demo",
+      "target": "apps_web_components_extension_preview_language",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_history_demo",
+      "target": "apps_web_components_extension_preview_language_usepreviewtext",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_history_demo",
+      "target": "apps_web_components_message",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_history_demo",
+      "target": "apps_web_components_message_usetranslate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_history_demo_chromeextensionhistorydemo",
+      "target": "apps_web_components_chrome_extension_history_demo_caption",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
+      "source_location": "L217",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_history_demo_chromeextensionhistorydemo",
+      "target": "apps_web_components_chrome_extension_history_demo_historydrawer",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
+      "source_location": "L233",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_room_demo",
+      "target": "apps_web_components_extension_preview_language",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_room_demo",
+      "target": "apps_web_components_extension_preview_language_usepreviewtext",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_room_demo",
+      "target": "apps_web_components_room_share_example",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_room_demo",
+      "target": "apps_web_components_room_share_example_roomshareexample",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_extension_example_frame",
+      "target": "apps_web_components_extension_preview_language",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/extension-example-frame.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_extension_example_frame",
+      "target": "apps_web_components_extension_preview_language_usepreviewtext",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/extension-example-frame.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_extension_preview_language",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/extension-preview-language.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_extension_preview_language",
+      "target": "apps_extension_src_i18n_locale",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/extension-preview-language.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_extension_preview_language",
+      "target": "apps_extension_src_i18n_locale_applylanguage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/extension-preview-language.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_extension_preview_language",
+      "target": "apps_extension_src_i18n_locale_languagepreference",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/extension-preview-language.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_extension_preview_language",
+      "target": "apps_web_lib_locale_ui_strings",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/extension-preview-language.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "type_only": true,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_extension_preview_language",
+      "target": "apps_web_lib_locale_ui_strings_pagelocale",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/extension-preview-language.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_extension_preview_language",
+      "target": "apps_web_lib_locale_messages",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/extension-preview-language.tsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_extension_preview_language",
+      "target": "apps_web_lib_locale_messages_translator",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/extension-preview-language.tsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_extension_preview_language",
+      "target": "apps_web_components_extension_preview_language_previewlanguage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/extension-preview-language.tsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_extension_preview_language",
+      "target": "apps_web_components_extension_preview_language_usepreviewlanguage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/extension-preview-language.tsx",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_extension_preview_language",
+      "target": "apps_web_components_extension_preview_language_usepreviewtext",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/extension-preview-language.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_extension_preview_language",
+      "target": "apps_web_components_extension_preview_language_extensionpreviewlanguage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/extension-preview-language.tsx",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_extension_preview_language_usepreviewtext",
+      "target": "apps_web_components_extension_preview_language_usepreviewlanguage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/extension-preview-language.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_extension_settings_preview",
+      "target": "apps_web_components_extension_preview_language",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/extension-settings-preview.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_extension_settings_preview",
+      "target": "apps_web_components_extension_preview_language_usepreviewtext",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/extension-settings-preview.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide",
+      "target": "apps_web_components_room_picker_example",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide",
+      "target": "apps_web_components_room_picker_example_roompickerexample",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide",
+      "target": "ref_lucide_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide",
+      "target": "apps_extension_src_watch_together_tab",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide",
+      "target": "apps_extension_src_watch_together_tab_watchtogethertab",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide",
+      "target": "apps_web_components_extension_example_frame",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide",
+      "target": "apps_web_components_extension_example_frame_extensionexampleframe",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide",
+      "target": "apps_web_components_anidachi_logo",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide",
+      "target": "apps_web_components_anidachi_logo_anidachilogo",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide",
+      "target": "apps_web_components_overlay_using_mocks",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide",
+      "target": "apps_web_components_overlay_using_mocks_overlaycreateroommock",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide",
+      "target": "apps_web_components_overlay_using_mocks_overlayinvitemock",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide",
+      "target": "apps_web_lib_extension_using_guide",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide",
+      "target": "apps_web_lib_extension_using_guide_extensionusingstepanchor",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide",
+      "target": "apps_web_lib_install_room_guide",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide",
+      "target": "apps_web_lib_install_room_guide_installroomguide",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide",
+      "target": "apps_web_lib_locale_ui_strings",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "type_only": true,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide",
+      "target": "apps_web_lib_locale_ui_strings_pagelocale",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide",
+      "target": "apps_web_components_install_room_guide_module",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide",
+      "target": "apps_web_components_install_room_guide_inviteicons",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide",
+      "target": "apps_web_components_install_room_guide_guestpreview",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide_guestpreview",
+      "target": "apps_web_components_install_room_guide_guestpreview_restart",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide_guestpreview",
+      "target": "apps_web_components_install_room_guide_guestpreview_join",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide",
+      "target": "apps_web_components_install_room_guide_installroomguide",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L90",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide",
+      "target": "apps_web_components_install_room_guide_roomcodelink",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L158",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide_guestpreview",
+      "target": "apps_web_components_install_room_guide_guestpreview_restart",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L82",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide_guestpreview_join",
+      "target": "apps_web_components_install_room_guide_guestpreview_restart",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L55",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide_installroomguide",
+      "target": "apps_web_components_install_room_guide_roomcodelink",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L141",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide_installroomguide",
+      "target": "apps_web_components_install_room_guide_guestpreview",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L151",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_overlay_using_guide",
+      "target": "apps_web_components_extension_preview_language",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/overlay-using-guide.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_overlay_using_guide",
+      "target": "apps_web_components_extension_preview_language_extensionpreviewlanguage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/overlay-using-guide.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_overlay_using_guide",
+      "target": "apps_web_components_install_room_guide_roomcodelink",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/overlay-using-guide.tsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_overlay_using_mocks",
+      "target": "apps_web_components_extension_preview_language",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/overlay-using-mocks.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_overlay_using_mocks",
+      "target": "apps_web_components_extension_preview_language_usepreviewtext",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/overlay-using-mocks.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_overlay_using_mocks",
+      "target": "apps_web_components_room_share_example",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/overlay-using-mocks.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_overlay_using_mocks",
+      "target": "apps_web_components_room_share_example_roomshareexample",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/overlay-using-mocks.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_overlay_using_mocks",
+      "target": "packages_protocol_src_index_invitetargets",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/overlay-using-mocks.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_overlay_using_mocks",
+      "target": "apps_extension_src_capsule_friends_panel",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/overlay-using-mocks.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_overlay_using_mocks",
+      "target": "apps_extension_src_capsule_friends_panel_capsulefriendspanel",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/overlay-using-mocks.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_overlay_using_mocks",
+      "target": "apps_web_components_overlay_using_mocks_examplecapsule",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/overlay-using-mocks.tsx",
+      "source_location": "L86",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_overlay_using_mocks",
+      "target": "apps_web_components_overlay_using_mocks_exampleinvitetargets",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/overlay-using-mocks.tsx",
+      "source_location": "L165",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_overlay_using_mocks_overlaybubblemock",
+      "target": "apps_web_components_overlay_using_mocks_examplecapsule",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/overlay-using-mocks.tsx",
+      "source_location": "L109",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_overlay_using_mocks_overlaycreateroommock",
+      "target": "apps_web_components_overlay_using_mocks_examplecapsule",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/overlay-using-mocks.tsx",
+      "source_location": "L131",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_room_picker_example",
+      "target": "ref_lucide_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/room-picker-example.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_room_picker_example",
+      "target": "apps_extension_src_i18n_popup",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/room-picker-example.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_room_picker_example",
+      "target": "apps_extension_src_i18n_popup_popuptext",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/room-picker-example.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_room_picker_example",
+      "target": "apps_extension_src_i18n_room",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/room-picker-example.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_room_picker_example",
+      "target": "apps_extension_src_i18n_room_roomtext",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/room-picker-example.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_room_picker_example",
+      "target": "apps_extension_src_provider_logo",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/room-picker-example.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_room_picker_example",
+      "target": "apps_extension_src_provider_logo_providerlogo",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/room-picker-example.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_room_picker_example",
+      "target": "apps_web_components_extension_preview_language",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/room-picker-example.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_room_picker_example",
+      "target": "apps_web_components_extension_preview_language_usepreviewlanguage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/room-picker-example.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_room_picker_example",
+      "target": "apps_web_components_room_share_example",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/room-picker-example.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_room_picker_example",
+      "target": "apps_web_components_room_share_example_examplecode",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/room-picker-example.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_room_picker_example",
+      "target": "apps_web_components_install_room_guide_module",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/room-picker-example.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_room_picker_example",
+      "target": "apps_web_components_room_picker_example_roompickerexample",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/room-picker-example.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_room_share_example",
+      "target": "ref_lucide_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/room-share-example.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_room_share_example",
+      "target": "apps_extension_src_i18n_room",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/room-share-example.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_room_share_example",
+      "target": "apps_extension_src_i18n_room_roomtext",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/room-share-example.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_room_share_example",
+      "target": "apps_web_components_extension_preview_language",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/room-share-example.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_room_share_example",
+      "target": "apps_web_components_extension_preview_language_usepreviewlanguage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/room-share-example.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_room_share_example",
+      "target": "apps_web_components_room_share_example_examplecode",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/room-share-example.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_room_share_example",
+      "target": "apps_web_components_room_share_example_roomshareexample",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/room-share-example.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_extension_install_compatibility_test",
+      "target": "apps_web_lib_install_room_guide",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_extension_install_compatibility_test",
+      "target": "apps_web_lib_install_room_guide_installroomhowtosteps",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_extension_install_compatibility_test",
+      "target": "apps_extension_src_i18n_locale",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_extension_install_compatibility_test",
+      "target": "apps_extension_src_i18n_locale_currentlocale",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/extension-install-compatibility.test.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_extension_install_faq",
+      "target": "apps_web_lib_product_facts",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/extension-install-faq.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_extension_install_faq",
+      "target": "apps_web_lib_product_facts_supported_platform_list",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/extension-install-faq.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_locale_de_extension",
+      "target": "apps_web_lib_home_platforms",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/locale/de-extension.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_locale_de_extension",
+      "target": "apps_web_lib_home_platforms_homeplatformlist",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/locale/de-extension.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_locale_de_extension",
+      "target": "apps_web_lib_locale_de_copy",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/locale/de-extension.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_locale_de_extension",
+      "target": "apps_web_lib_locale_de_copy_de_pricing_free20_summary",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/locale/de-extension.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_locale_de_extension",
+      "target": "apps_web_lib_locale_de_extension_deextensionusingsteps",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/locale/de-extension.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_locale_de_extension",
+      "target": "apps_web_lib_locale_de_extension_deextensioninstallfaq",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/locale/de-extension.ts",
+      "source_location": "L52",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_locale_de_extension",
+      "target": "apps_web_lib_locale_de_extension_deextensionhowtosteps",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/locale/de-extension.ts",
+      "source_location": "L93",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_use_async_demo_test",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/use-async-demo.test.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_use_async_demo_test",
+      "target": "apps_web_lib_use_async_demo_test_composer",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/use-async-demo.test.ts",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_use_async_demo_test",
+      "target": "apps_web_lib_use_async_demo_test_message",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/use-async-demo.test.ts",
+      "source_location": "L105",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_use_async_demo_test",
+      "target": "apps_web_lib_use_async_demo_test_render",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/use-async-demo.test.ts",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_use_async_demo_test",
+      "target": "apps_web_lib_use_async_demo_test_message",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "apps/web/lib/use-async-demo.test.ts",
+      "source_location": "L111",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_use_room_demo_test",
+      "target": "apps_web_lib_use_room_demo_test_localmessage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/use-room-demo.test.ts",
+      "source_location": "L183",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_use_room_demo_test",
+      "target": "apps_web_lib_use_room_demo_test_localmessage",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "apps/web/lib/use-room-demo.test.ts",
+      "source_location": "L189",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_async_demo_caption",
+      "target": "apps_web_components_message_usetranslate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-async-demo.tsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_async_demo_chromeextensionasyncdemo",
+      "target": "apps_web_components_message_usetranslate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-async-demo.tsx",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_async_scene_asyncscene",
+      "target": "apps_web_components_extension_preview_language_usepreviewtext",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-async-scene.tsx",
+      "source_location": "L87",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_demo_demomodetoggle",
+      "target": "apps_web_components_message_usetranslate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-demo.tsx",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_demo_chromeextensiondemo",
+      "target": "apps_web_components_site_language_usesitelanguage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-demo.tsx",
+      "source_location": "L67",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_demo_chromeextensiondemo",
+      "target": "apps_web_components_message_usetranslate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-demo.tsx",
+      "source_location": "L68",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_history_demo_historydrawer",
+      "target": "apps_web_components_extension_preview_language_usepreviewtext",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
+      "source_location": "L63",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_history_demo_caption",
+      "target": "apps_web_components_message_usetranslate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
+      "source_location": "L117",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_history_demo_chromeextensionhistorydemo",
+      "target": "apps_web_components_extension_preview_language_usepreviewtext",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
+      "source_location": "L127",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_history_demo_chromeextensionhistorydemo",
+      "target": "apps_web_components_message_usetranslate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
+      "source_location": "L128",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_room_demo_settingspreview",
+      "target": "apps_web_components_extension_preview_language_usepreviewtext",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
+      "source_location": "L188",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_room_demo_peoplepreview",
+      "target": "apps_web_components_extension_preview_language_usepreviewtext",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
+      "source_location": "L323",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_room_demo_demoslider",
+      "target": "apps_web_components_extension_preview_language_usepreviewtext",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
+      "source_location": "L454",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_room_demo_layoutpreview",
+      "target": "apps_web_components_extension_preview_language_usepreviewtext",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
+      "source_location": "L481",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_room_demo_watchingpreview",
+      "target": "apps_web_components_extension_preview_language_usepreviewtext",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
+      "source_location": "L621",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_room_demo_roomscene",
+      "target": "apps_web_components_extension_preview_language_usepreviewtext",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
+      "source_location": "L736",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_room_demo_chromeextensionroomdemo",
+      "target": "apps_web_components_message_usetranslate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
+      "source_location": "L1024",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_extension_example_frame_extensionsettingsexample",
+      "target": "apps_web_components_extension_preview_language_usepreviewtext",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/extension-example-frame.tsx",
+      "source_location": "L88",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_extension_preview_language_usepreviewtext",
+      "target": "apps_web_lib_locale_messages_translator",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/extension-preview-language.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_extension_settings_preview_extensionsettingspreview",
+      "target": "apps_web_components_extension_preview_language_usepreviewtext",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/extension-settings-preview.tsx",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide_installroomguide",
+      "target": "apps_web_lib_extension_using_guide_extensionusingstepanchor",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L96",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_overlay_using_mocks_roomactions",
+      "target": "apps_web_components_extension_preview_language_usepreviewtext",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/overlay-using-mocks.tsx",
+      "source_location": "L44",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_overlay_using_mocks_overlaybubblemock",
+      "target": "apps_web_components_extension_preview_language_usepreviewtext",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/overlay-using-mocks.tsx",
+      "source_location": "L105",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_overlay_using_mocks_overlaycreateroommock",
+      "target": "apps_web_components_extension_preview_language_usepreviewtext",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/overlay-using-mocks.tsx",
+      "source_location": "L121",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_overlay_using_mocks_overlayinvitemock",
+      "target": "apps_web_components_extension_preview_language_usepreviewtext",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/overlay-using-mocks.tsx",
+      "source_location": "L203",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_overlay_using_mocks_overlayseatsmock",
+      "target": "apps_web_components_extension_preview_language_usepreviewtext",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/overlay-using-mocks.tsx",
+      "source_location": "L289",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_overlay_using_mocks_overlayreactionsmock",
+      "target": "apps_web_components_extension_preview_language_usepreviewtext",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/overlay-using-mocks.tsx",
+      "source_location": "L333",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_overlay_using_mocks_overlaymessagemock",
+      "target": "apps_web_components_extension_preview_language_usepreviewtext",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/overlay-using-mocks.tsx",
+      "source_location": "L377",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_overlay_using_mocks_overlaymediamock",
+      "target": "apps_web_components_extension_preview_language_usepreviewtext",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/overlay-using-mocks.tsx",
+      "source_location": "L424",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_room_picker_example_roompickerexample",
+      "target": "apps_web_components_extension_preview_language_usepreviewlanguage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/room-picker-example.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_room_share_example_roomshareexample",
+      "target": "apps_web_components_extension_preview_language_usepreviewlanguage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/room-share-example.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_async_demo_chromeextensionasyncdemo",
+      "target": "apps_web_components_chrome_extension_async_scene_asyncscene",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/components/chrome-extension-async-demo.tsx",
+      "source_location": "L79",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_demo_chromeextensiondemo",
+      "target": "apps_web_components_extension_preview_language_extensionpreviewlanguage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/components/chrome-extension-demo.tsx",
+      "source_location": "L73",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_demo_chromeextensiondemo",
+      "target": "apps_web_components_chrome_extension_room_demo_chromeextensionroomdemo",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/components/chrome-extension-demo.tsx",
+      "source_location": "L80",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_demo_chromeextensiondemo",
+      "target": "apps_web_components_chrome_extension_history_demo_chromeextensionhistorydemo",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/components/chrome-extension-demo.tsx",
+      "source_location": "L85",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_demo_chromeextensiondemo",
+      "target": "apps_web_components_chrome_extension_async_demo_chromeextensionasyncdemo",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/components/chrome-extension-demo.tsx",
+      "source_location": "L87",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_history_demo_historydrawer",
+      "target": "apps_extension_src_popup_episode_progress_popupepisodeprogress",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/components/chrome-extension-history-demo.tsx",
+      "source_location": "L104",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_chrome_extension_room_demo_roomscene",
+      "target": "apps_web_components_room_share_example_roomshareexample",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/components/chrome-extension-room-demo.tsx",
+      "source_location": "L919",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide_guestpreview",
+      "target": "apps_web_components_extension_example_frame_extensionexampleframe",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L65",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide_guestpreview",
+      "target": "apps_web_components_anidachi_logo_anidachilogo",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L69",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide_installroomguide",
+      "target": "apps_web_components_room_picker_example_roompickerexample",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L104",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide_installroomguide",
+      "target": "apps_web_components_overlay_using_mocks_overlaycreateroommock",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L111",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_install_room_guide_installroomguide",
+      "target": "apps_web_components_overlay_using_mocks_overlayinvitemock",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/components/install-room-guide.tsx",
+      "source_location": "L134",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_overlay_using_guide_overlayusingguide",
+      "target": "apps_web_components_install_room_guide_roomcodelink",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/components/overlay-using-guide.tsx",
+      "source_location": "L121",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_overlay_using_guide_overlayusingguide",
+      "target": "apps_web_components_extension_preview_language_extensionpreviewlanguage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/components/overlay-using-guide.tsx",
+      "source_location": "L129",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_overlay_using_guide_overlayusingguide",
+      "target": "apps_web_components_install_room_guide_installroomguide",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/components/overlay-using-guide.tsx",
+      "source_location": "L142",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_overlay_using_mocks_roomactions",
+      "target": "apps_web_components_room_share_example_roomshareexample",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/components/overlay-using-mocks.tsx",
+      "source_location": "L55",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_overlay_using_mocks_overlayinvitemock",
+      "target": "apps_extension_src_capsule_friends_panel_capsulefriendspanel",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/components/overlay-using-mocks.tsx",
+      "source_location": "L216",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_room_picker_example_roompickerexample",
+      "target": "apps_extension_src_provider_logo_providerlogo",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/components/room-picker-example.tsx",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_use_async_demo_test_message",
+      "target": "apps_web_lib_use_async_demo_useasyncdemotyping",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/lib/use-async-demo.test.ts",
+      "source_location": "L106",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_use_room_demo_test_localmessage",
+      "target": "apps_web_lib_use_room_demo_usedemotyping",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/lib/use-room-demo.test.ts",
+      "source_location": "L184",
       "weight": 1.0,
       "_origin": "ast"
     }

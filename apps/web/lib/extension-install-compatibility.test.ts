@@ -5,6 +5,8 @@ import * as React from "react";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { SearchParamsContext } from "next/dist/shared/lib/hooks-client-context.shared-runtime";
+import { installRoomHowToSteps } from "./install-room-guide";
+import { currentLocale } from "../../extension/src/i18n/locale";
 import { ExtensionInstallHub } from "../components/extension-install-hub";
 import { MobileInstallProvider } from "../components/mobile-install-panel";
 import { ExtensionCheck } from "../app/room/[roomId]/extension-check";
@@ -56,7 +58,7 @@ afterEach(async () => {
   else process.env.NEXT_PUBLIC_AMPLITUDE_API_KEY = originalAmplitudeKey;
 });
 
-async function renderHub(value = artifact, next = "/room/test-room", locale: "en" | "de" = "en") {
+async function renderHub(value = artifact, next = "/room/test-room", locale: "en" | "de" | "pt-BR" = "en") {
   await act(async () => root!.render(React.createElement(
     SearchParamsContext.Provider,
     { value: new URLSearchParams({ next }) },
@@ -77,6 +79,7 @@ function storeLink() {
 test("the public install guide shows both room entry points, invitation and return in each language", async () => {
   for (const [locale, toolbar, capsule, invite] of [
     ["en", "From the Chrome extension", "From the AniDachi capsule", "Invite a friend"],
+    ["pt-BR", "Pela extensão do Chrome", "Pela cápsula do AniDachi", "Convide seus amigos"],
     ["de", "Über die Chrome-Erweiterung", "Über die AniDachi-Kapsel", "Freunde einladen"],
   ] as const) {
     await renderHub(artifact, "", locale);
@@ -84,7 +87,24 @@ test("the public install guide shows both room entry points, invitation and retu
     assert.equal(guide?.querySelector("#toolbar-path")?.textContent, toolbar);
     assert.equal(guide?.querySelector("#using-open-the-bubble")?.textContent, capsule);
     assert.equal(guide?.querySelector("#using-invite-a-friend h3")?.textContent, invite);
-    assert.match(guide?.querySelector("#return-to-video")?.textContent ?? "", /Back to video/);
+    const pt = locale === "pt-BR";
+    assert.match(guide?.querySelector("#return-to-video")?.textContent ?? "", pt ? /Voltar ao vídeo/ : /Back to video/);
+    assert.equal(currentLocale(), pt ? "pt-BR" : "en");
+    const join = guide!.querySelector("#join-with-code")!;
+    assert.equal(join.querySelector("a")?.getAttribute("href"), `/room-code?lang=${locale}`);
+    assert.match(join.textContent!, /234 556/);
+    assert.match(join.textContent!, pt ? /Criar sala/ : /Create room/);
+    const steps = installRoomHowToSteps(locale);
+    assert.equal(steps.length, 4);
+    assert.equal(steps[2].name, join.querySelector("h3")?.textContent);
+    const panel = guide!.querySelector("#using-invite-a-friend [data-extension-example]")!.shadowRoot!;
+    const menu = () => panel.querySelector(".room-share-menu");
+    assert.match(menu()!.textContent!, pt ? /Código da sala234 556Copiar link do convite/ : /Room code234 556Copy invite link/);
+    await act(async () => panel.querySelector<HTMLButtonElement>("[data-friends-toggle]")!.click());
+    assert.equal(menu(), null);
+    await act(async () => panel.querySelector<HTMLButtonElement>(".room-share-trigger")!.click());
+    assert.ok(menu());
+    assert.deepEqual(copied, []);
   }
 });
 

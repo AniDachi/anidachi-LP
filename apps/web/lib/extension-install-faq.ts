@@ -2,6 +2,10 @@ import { SUPPORTED_PLATFORM_LIST } from "@/lib/product-facts";
 
 export const extensionInstallFaq = [
   {
+    question: "Where do I enter a room code?",
+    answer: "Enter the six digits in the extension’s Room tab or on the AniDachi website. Follow the invitation to join. The code expires when the room closes.",
+  },
+  {
     question: "Which streaming services can I watch with friends?",
     answer: `AniDachi supports ${SUPPORTED_PLATFORM_LIST}. Everyone needs access to the same title on the same service.`,
   },
