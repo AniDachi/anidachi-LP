@@ -3,6 +3,7 @@ import type { NextRequest } from "next/server";
 import { db } from "./anidachi-auth/db";
 import { emailLoginHash, emailRequestIp, normalizeLoginEmail } from "./anidachi-auth/email-login";
 import { emailJson, guardEmailRequest, readEmailBody } from "./email-request";
+import { requestLanguageFromHeaders } from "./locale/server";
 import { installLinkEmail } from "./install-link-email";
 import { sendTransactionalEmail } from "./transactional-email";
 
@@ -43,7 +44,7 @@ export function createInstallLinkHandler(consume = consumeLimit, send = sendTran
           return response;
         }
       }
-      await send(email, installLinkEmail(), `install-link/${randomUUID()}`);
+      await send(email, installLinkEmail(requestLanguageFromHeaders(request.headers)), `install-link/${randomUUID()}`);
       return emailJson({ ok: true });
     } catch {
       return emailJson({ error: "unavailable" }, 503);

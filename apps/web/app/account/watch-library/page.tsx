@@ -1,3 +1,6 @@
+
+import { translator } from "@/lib/locale/messages";
+import { accountLanguage } from "@/lib/locale/account";
 import {readApprovedExtensionClientId} from "@/lib/anidachi-auth/extension-codes";
 import "./history-browser.css";
 import type { Metadata } from "next";
@@ -18,6 +21,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AccountWatchLibraryPage() {
+  const tr = translator(await accountLanguage());
 	const session = await getSession();
 	if (!session) redirect("/login?next=%2Faccount%2Fwatch-library");
 	try {
@@ -44,13 +48,13 @@ export default async function AccountWatchLibraryPage() {
 			error.message.includes("HISTORY_CLIENT_UPDATE_REQUIRED");
 		return (
 			<main>
-				<h1>Personal history</h1>
+				<h1>{tr("Personal history")}</h1>
 				<p>
 					{update
-						? "Update AniDachi to use personal history."
-						: "History access is temporarily unavailable. Please retry."}
+						? tr("Update AniDachi to use personal history.")
+						: tr("History access is temporarily unavailable. Please retry.")}
 				</p>
-				<a href="/account/watch-library">Retry history access</a>
+				<a href="/account/watch-library">{tr("Retry history access")}</a>
 			</main>
 		);
 	}

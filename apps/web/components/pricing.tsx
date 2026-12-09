@@ -1,4 +1,9 @@
 "use client";
+import {useSiteHref} from "@/components/site-language";
+import { useSiteLanguage } from "./site-language";
+import type { MessageId } from "@/lib/locale/messages";
+import { useTranslate } from "@/components/message";
+
 import { pricingFreeTier, pricingMatrixRows } from "@/lib/pricing-tiers";
 
 import { InstallLink } from "@/components/install-link";
@@ -70,6 +75,8 @@ export function Pricing({
 	initialPeriod?: BillingPeriod;
 	onboarding?: string;
 } = {}) {
+  const tr = useTranslate();
+  const locale=useSiteLanguage();
 	const [period, setPeriod] = useState<BillingPeriod>(initialPeriod);
 	const [checkoutError, setCheckoutError] = useState<string | null>(null);
 	const [isSubmitting, setIsSubmitting] = useState(false);
@@ -142,7 +149,7 @@ export function Pricing({
 					cache: "no-store",
 					signal: AbortSignal.any([abort.signal, AbortSignal.timeout(15_000)]),
 				});
-				if (!response.ok) throw new Error("Plans unavailable");
+				if (!response.ok) throw new Error(tr("Plans unavailable"));
 				const accountOffer = (await response.json()) as PricingOffer;
 				if (
 					version !== offerVersion.current ||
@@ -173,7 +180,7 @@ export function Pricing({
 				}
 				const remaining =
 					Math.min(60_000, next.validForMs) - (Date.now() - started);
-				if (!(remaining > 0)) throw new Error("Offer expired");
+				if (!(remaining > 0)) throw new Error(tr("Offer expired"));
 				setOffer(next);
 				setCatalogModel(next.hostingModel);
 				setOfferFresh(true);
@@ -246,7 +253,7 @@ export function Pricing({
 			window.removeEventListener("blur", onBlur);
 			document.removeEventListener("visibilitychange", onVisibilityChange);
 		};
-	}, [reload]);
+	}, [tr, reload]);
 
 	useEffect(() => {
 		const el = sectionRef.current;
@@ -321,13 +328,13 @@ export function Pricing({
 			const currentOffer = lookup ? await lookup : offer;
 			if (version !== offerVersion.current) {
 				setCheckoutError(
-					"Your account was refreshed. Please choose your plan again.",
+					tr("Your account was refreshed. Please choose your plan again."),
 				);
 				return;
 			}
 			if (!currentOffer || offerDeadline.current <= Date.now()) {
 				setCheckoutError(
-					"Checkout is temporarily unavailable. Please try again.",
+					tr("Checkout is temporarily unavailable. Please try again."),
 				);
 				return;
 			}
@@ -339,7 +346,7 @@ export function Pricing({
 					currentOffer.trialOfferRevision !== offer.trialOfferRevision)
 			) {
 				setCheckoutError(
-					"Your subscription options changed. Review the subscription terms before continuing.",
+					tr("Your subscription options changed. Review the subscription terms before continuing."),
 				);
 				return;
 			}
@@ -365,7 +372,7 @@ export function Pricing({
 				// An unconfirmed public choice is not consent to an immediate charge.
 				// Show the verified paid terms and require a new, explicit choice.
 				setCheckoutError(
-					"Review the subscription terms below before continuing.",
+					tr("Review the subscription terms below before continuing."),
 				);
 				return;
 			}
@@ -379,7 +386,7 @@ export function Pricing({
 				checkoutPrice.currency.toLowerCase() !== displayedPrice.currency
 			) {
 				setCheckoutError(
-					"Checkout for this price is temporarily unavailable. Please try again later.",
+					tr("Checkout for this price is temporarily unavailable. Please try again later."),
 				);
 				return;
 			}
@@ -430,7 +437,7 @@ export function Pricing({
 			if (currentOffer.ownerUserId) await guard(currentOffer.ownerUserId);
 			if (version !== offerVersion.current) {
 				setCheckoutError(
-					"Your account was refreshed. Please choose your plan again.",
+					tr("Your account was refreshed. Please choose your plan again."),
 				);
 				return;
 			}
@@ -445,7 +452,7 @@ export function Pricing({
 					return;
 				}
 				const message =
-					data.error ?? "Checkout could not start. Please try again.";
+					data.error ?? tr("Checkout could not start. Please try again.");
 				trackConversion("checkout_error", {
 					page_path: pagePath,
 					page_template: pageTemplate,
@@ -471,7 +478,7 @@ export function Pricing({
 					error_step: "missing_checkout_url",
 				});
 				setCheckoutError(
-					"We could not open Stripe. Refresh the page and try again.",
+					tr("We could not open Stripe. Refresh the page and try again."),
 				);
 				return;
 			}
@@ -512,7 +519,7 @@ export function Pricing({
 				message,
 			});
 			setCheckoutError(
-				"Network error while starting checkout. Check your connection and try again.",
+				tr("Network error while starting checkout. Check your connection and try again."),
 			);
 		} finally {
 			checkoutLock.current = false;
@@ -532,17 +539,17 @@ export function Pricing({
 			<div className="container relative mx-auto px-4">
 				<HomeSectionHeader
 					titleAs={headingLevel === 1 ? "h1" : "h2"}
-					title="Watch together. Choose your plan."
+					title={tr("Watch together. Choose your plan.")}
 					description={
 						hostingModel === "daily_free20"
-							? "30 free minutes every day. No daily time limit with Plus or Pro."
-							: "Watch together. Find the plan that fits your group."
+							? tr("30 free minutes every day. No daily time limit with Plus or Pro.")
+							: tr("Watch together. Find the plan that fits your group.")
 					}
 				/>
 				<div
 					className="pricing-plans__period"
 					role="group"
-					aria-label="Billing period"
+					aria-label={tr("Billing period")}
 				>
 					{(["monthly", "yearly"] as const).map((value) => (
 						<button
@@ -554,7 +561,7 @@ export function Pricing({
 								if (!checkoutLock.current) setPeriod(value);
 							}}
 						>
-							{value === "monthly" ? "Monthly" : "Yearly"}
+							{value === "monthly" ? tr("Monthly") : tr("Yearly")}
 						</button>
 					))}
 				</div>
@@ -579,7 +586,7 @@ export function Pricing({
 								void handleSubscribe(lastAttemptedTier.current)
 							}
 						>
-							Try again
+							{tr("Try again")}
 						</button>
 					</div>
 				) : null}
@@ -621,15 +628,14 @@ export function Pricing({
 					{showTrialTerms ? (
 						<p id="pricing-trial-terms" className="pricing-plans__trial-terms">
 							{offer?.trialMode === "cardless"
-								? "One offer per eligible account. Changing plans does not extend its duration."
-								: "Card required. One offer per account. Cancel before your first payment to avoid a charge."}
+								? tr("One offer per eligible account. Changing plans does not extend its duration.")
+								: tr("Card required. One offer per account. Cancel before your first payment to avoid a charge.")}
 						</p>
 					) : null}
 					<p className="pricing-plans__terms">
 						<Lock size={14} aria-hidden="true" />
 						<span>
-							Checkout is secured by Stripe. Final total, taxes and discounts
-							are shown before confirmation.
+							{tr("Checkout is secured by Stripe. Final total, taxes and discounts are shown before confirmation.")}
 						</span>
 					</p>
 				</div>
@@ -637,7 +643,7 @@ export function Pricing({
 				{showPlanMatrix ? (
 					<div className="mx-auto max-w-4xl">
 						<h3 className="mb-4 text-center text-lg font-semibold tracking-[-0.02em] text-ani-text">
-							Plan limits at a glance
+							{tr("Plan limits at a glance")}
 						</h3>
 						<ResponsiveCompareTable
 							columns={[...PRICING_PLAN_MATRIX_COLUMNS]}
@@ -649,13 +655,13 @@ export function Pricing({
 												...row.values,
 												plus: displayPrices
 													? period === "yearly"
-														? `${formatMonthlyPrice(displayPrices.plus)}/year`
-														: `${formatMonthlyPrice(displayPrices.plus)}/mo`
+														? tr("{0}/year", formatMonthlyPrice(displayPrices.plus,locale))
+														: tr("{0}/mo", formatMonthlyPrice(displayPrices.plus,locale))
 													: "—",
 												pro: displayPrices
 													? period === "yearly"
-														? `${formatMonthlyPrice(displayPrices.pro)}/year`
-														: `${formatMonthlyPrice(displayPrices.pro)}/mo`
+														? tr("{0}/year", formatMonthlyPrice(displayPrices.pro,locale))
+														: tr("{0}/mo", formatMonthlyPrice(displayPrices.pro,locale))
 													: "—",
 											},
 										}
@@ -696,22 +702,25 @@ function TierCardBody({
 	hostingModel: PricingOffer["hostingModel"];
 	offerLoading: boolean;
 }) {
+ const siteHref=useSiteHref();
+  const tr = useTranslate();
+  const locale=useSiteLanguage();
 	const Heading = headingLevel === 2 ? "h2" : "h3";
 	const policy = getPlanPolicy(tier.id);
 	const features = paidTier
 		? [
-				"No daily hosting limit",
-				"All supported platforms",
-				"Synced video, chat & reactions",
-				`Up to ${policy.maxCameras} cameras & ${policy.maxMicrophones} mics`,
-				"Save, edit & resume watch progress",
-				"Friend groups & direct invitations",
-				...(tier.id === "pro" ? ["Priority support"] : []),
+				tr("No daily hosting limit"),
+				tr("All supported platforms"),
+				tr("Synced video, chat & reactions"),
+				tr("Up to {0} cameras & {1} mics", policy.maxCameras, policy.maxMicrophones),
+				tr("Save, edit & resume watch progress"),
+				tr("Friend groups & direct invitations"),
+				...(tier.id === "pro" ? [tr("Priority support")] : []),
 			]
-		: tier.features;
+		: tier.features.map(label=>tr(label as MessageId));
 	const yearly = period === "yearly" && !!paidTier;
 	const regularPrice = !yearly && paidTier
-		? formatMonthlyPrice({ unitAmount: REGULAR_MONTHLY_USD_CENTS[paidTier], currency: "usd" })
+		? formatMonthlyPrice({ unitAmount: REGULAR_MONTHLY_USD_CENTS[paidTier], currency: "usd" },locale)
 		: null;
 	const selectedPrice = paidTier && prices ? prices[paidTier] : null;
 	const annualPrice = yearly ? selectedPrice : null;
@@ -719,52 +728,52 @@ function TierCardBody({
 		yearly && annualPrice
 			? { ...annualPrice, unitAmount: annualPrice.unitAmount / 12 }
 			: selectedPrice;
-	const price = amount ? formatMonthlyPrice(amount) : paidTier ? "—" : "$0";
+	const price = amount ? formatMonthlyPrice(amount,locale) : paidTier ? "—" : locale==="pt-BR"?"US$ 0":"$0";
 	const trialOffered = hasConfirmedTrialOffer(offer);
 	const ctaLabel =
 		offer?.action === "trial"
-			? `Continue with ${tier.label}`
+			? tr("Continue with {0}", tier.label)
 			: offer?.action === "manage"
-				? "Manage subscription"
+				? tr("Manage subscription")
 				: offer?.action === "subscribe"
-					? `Subscribe to ${tier.label}`
-					: `Choose ${tier.label}`;
-	const description = tier.audience;
+					? tr("Subscribe to {0}", tier.label)
+					: tr("Choose {0}", tier.label);
+	const description = tr(tier.audience as MessageId);
 	const recurringAmount = selectedPrice
-		? formatMonthlyPrice(selectedPrice)
+		? formatMonthlyPrice(selectedPrice,locale)
 		: "—";
-	const unit = yearly ? "year" : "month";
+	const unit = yearly ? tr("year") : tr("month");
 	const termsSummary = !offer
 		? null
 		: trialOffered && offer?.trialMode === "cardless"
-			? "No card required. No automatic charge."
+			? tr("No card required. No automatic charge.")
 			: offer?.action === "sign_in" && trialOffered
-				? `Then ${recurringAmount}/${unit} automatically.`
+				? tr("Then {0}/{1} automatically.", recurringAmount, unit)
 				: offer?.action === "trial"
-					? `3 days free, then ${recurringAmount}/${unit} automatically.`
+					? tr("3 days free, then {0}/{1} automatically.", recurringAmount, unit)
 					: offer?.action === "manage"
 						? null
 						: yearly ||
 							(offer.action === "sign_in" &&
 								offer.trialAvailable &&
 								offer.trialMode === "cardless")
-							? `Renews at ${recurringAmount}/${unit}.`
-							: `Renews automatically at ${recurringAmount}/${unit}. Cancel anytime.`;
+							? tr("Renews at {0}/{1}.", recurringAmount, unit)
+							: tr("Renews automatically at {0}/{1}. Cancel anytime.", recurringAmount, unit);
 	const termsDetail =
 		trialOffered && offer?.trialMode === "cardless"
-			? `Continue for ${recurringAmount}/${unit} only if you enable renewal.`
+			? tr("Continue for {0}/{1} only if you enable renewal.", recurringAmount, unit)
 			: !offer || offer.action === "sign_in" || offer.action === "trial"
 				? null
 				: offer.action === "manage"
-					? "Manage your current plan and renewal in Account → Subscription."
+					? tr("Manage your current plan and renewal in Account → Subscription.")
 					: yearly
-						? "Cancel renewal anytime in Account → Subscription."
+						? tr("Cancel renewal anytime in Account → Subscription.")
 						: null;
 
 	return (
 		<>
 			{highlighted ? (
-				<span className="pricing-plans__badge">Recommended</span>
+				<span className="pricing-plans__badge">{tr("Recommended")}</span>
 			) : null}
 			<div className="pricing-plans__top">
 				<header className="pricing-plans__card-header">
@@ -779,7 +788,7 @@ function TierCardBody({
 					<div className="pricing-plans__price-line">
 						{regularPrice ? (
 							<div className="pricing-plans__sale-price">
-								<del aria-label={`Regular price ${regularPrice}`}>{regularPrice}</del>
+								<del aria-label={tr("Regular price {0}", regularPrice)}>{regularPrice}</del>
 								<span className="pricing-plans__amount">{price}</span>
 							</div>
 						) : (
@@ -787,7 +796,7 @@ function TierCardBody({
 						)}
 						{paidTier ? (
 							<span className="pricing-plans__suffix">
-								{yearly ? "per month, approx." : "per month"}
+								{yearly ? tr("per month, approx.") : tr("per month")}
 							</span>
 						) : null}
 					</div>
@@ -795,10 +804,10 @@ function TierCardBody({
 						<p className="pricing-plans__billing">
 							{yearly ? (
 								<>
-									Billed <strong>{recurringAmount} / year</strong>
+									{tr("Billed")} <strong>{recurringAmount} {tr("/ year")}</strong>
 								</>
 							) : (
-								"No card needed."
+								tr("No card needed.")
 							)}
 						</p>
 					) : null}
@@ -824,7 +833,7 @@ function TierCardBody({
 									aria-hidden="true"
 								/>
 								<span className="sr-only">
-									Loading options for {tier.label}
+									{tr("Loading options for")} {tier.label}
 								</span>
 							</>
 						) : (
@@ -841,8 +850,8 @@ function TierCardBody({
 						size="control"
 						className="pricing-plans__button"
 					>
-						<InstallLink href={INSTALL_HUB_PATH}>
-							{INSTALL_CTA_LABEL}
+						<InstallLink href={siteHref(INSTALL_HUB_PATH)}>
+							{tr(INSTALL_CTA_LABEL)}
 							<ArrowRight size={17} aria-hidden="true" />
 						</InstallLink>
 					</Button>
@@ -857,7 +866,7 @@ function TierCardBody({
 							{termsDetail ? <span>{termsDetail}</span> : null}
 						</>
 					) : (
-						"Install the extension, then sign in."
+						tr("Install the extension, then sign in.")
 					)}
 				</p>
 			</div>
@@ -865,14 +874,13 @@ function TierCardBody({
 				<p className="pricing-plans__feature-heading">
 					{tier.id === "free" ? (
 						hostingModel === "daily_free20" ? (
-							"Included with Free"
+							tr("Included with Free")
 						) : (
-							"Everything you need to join"
+							tr("Everything you need to join")
 						)
 					) : (
 						<>
-							Up to <strong>{policy.maxParticipants - 1} friends</strong> join
-							free
+							{tr("Up to")} <strong>{policy.maxParticipants - 1} {tr("friends")}</strong> {tr("join free")}
 						</>
 					)}
 				</p>
@@ -882,8 +890,8 @@ function TierCardBody({
 					hostingModel === "paid_hosting" ? (
 						<p className="pricing-plans__free-note">
 							{offer
-								? "Creating rooms and saving new watch progress require Plus or Pro."
-								: "Create your own rooms and save watch progress with Plus or Pro."}
+								? tr("Creating rooms and saving new watch progress require Plus or Pro.")
+								: tr("Create your own rooms and save watch progress with Plus or Pro.")}
 						</p>
 					) : null}
 				</div>

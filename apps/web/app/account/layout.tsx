@@ -1,3 +1,8 @@
+
+import { translator } from "@/lib/locale/messages";
+import { LanguageSwitcher } from "@/components/language-switcher";
+import { RequestLanguage } from "@/components/site-language";
+import { requestLanguage } from "@/lib/locale/server";
 import type { ReactNode } from "react";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
@@ -30,17 +35,21 @@ export default async function AccountLayout({
   }
 
   const { user, profile } = await getAccountIdentity(session.userId);
+  const locale=await requestLanguage(user?.site_locale);
+  const tr=translator(locale);
   const displayName =
-    profile?.display_name ?? user?.display_name ?? "AniDachi user";
+    profile?.display_name ?? user?.display_name ?? tr("AniDachi user");
   const effectivePlan = user?.plan ?? session.plan;
   const planLabel = getPlanEntitlements(effectivePlan).label;
 
   return (
+    <RequestLanguage value={locale} account={Boolean(user?.site_locale)}>
     <AccountWorkspaceProvider key={session.userId}>
     <main id="main-content" className="account-workspace min-h-screen bg-background text-foreground/90">
       <header className="account-header">
         <AnidachiLogoLink size={28} />
         <div className="account-identity">
+          <LanguageSwitcher compact owner={session.userId} />
           <span className="account-plan">{planLabel}</span>
           <AccountNotifications key={session.userId} ownerUserId={session.userId} />
           <UserMenu user={{ displayName, email: session.email, plan: effectivePlan,
@@ -55,5 +64,6 @@ export default async function AccountLayout({
       </div>
     </main>
     </AccountWorkspaceProvider>
+    </RequestLanguage>
   );
 }

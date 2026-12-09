@@ -1,3 +1,4 @@
+import { requestLanguageFromHeaders } from "../locale/server";
 import { NextRequest, NextResponse } from "next/server";
 import { emailJson as json, guardEmailRequest, readEmailBody } from "../email-request";
 import {
@@ -78,7 +79,8 @@ export function createEmailLoginRoutes(overrides: Partial<Dependencies> = {}) {
 					response.headers.set("Retry-After", String(retryAfter));
 					return response;
 				}
-				await deps.send(email, challenge.code, challenge.id);
+				const lang=requestLanguageFromHeaders(request.headers);
+                await deps.send(email,challenge.code,challenge.id,...(lang==="en"?[]:[lang] as const));
 				await deps.sent(challenge.id);
 				const response = json({
 					challengeId: challenge.id,

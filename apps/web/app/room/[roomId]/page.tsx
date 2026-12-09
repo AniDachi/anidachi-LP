@@ -1,3 +1,6 @@
+
+import { translator } from "@/lib/locale/messages";
+import { requestLanguage } from "@/lib/locale/server";
 import { roomTicketDetails } from "@/lib/room-ticket";
 import { InviteTicket } from "@/components/invite-ticket";
 import ticket from "@/components/invite-ticket.module.css";
@@ -40,6 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function RoomPage({ params, searchParams }: Props) {
+  const tr = translator(await requestLanguage());
   const { roomId } = await params;
   const { joined, lobby } = await searchParams;
   const lobbyQuery = roomLobbyDestination(roomId, lobby) ? `?lobby=${lobby}` : "";
@@ -58,16 +62,15 @@ export default async function RoomPage({ params, searchParams }: Props) {
         <div className="mb-1 flex items-center gap-2">
           <span className="inline-block h-2 w-2 rounded-full bg-ani-muted" />
           <span className="text-xs font-medium tracking-[-0.01em] text-ani-muted">
-            Ended
+            {tr("Ended")}
           </span>
         </div>
-        <h1 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-ani-text">This watchroom has ended</h1>
+        <h1 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-ani-text">{tr("This watchroom has ended")}</h1>
         <p className="mt-2 text-sm text-ani-muted">
-          Ask the host for a fresh invite link, or start your own
-          watch party from the AniDachi extension on any supported video page.
+          {tr("Ask the host for a fresh invite link, or start your own watch party from the AniDachi extension on any supported video page.")}
         </p>
         <Button variant="cream" size="control" className="mt-6 w-full" asChild>
-          <a href="https://www.anidachi.app">Back to AniDachi</a>
+          <a href="https://www.anidachi.app">{tr("Back to AniDachi")}</a>
         </Button>
       </Shell>
     );
@@ -96,8 +99,8 @@ export default async function RoomPage({ params, searchParams }: Props) {
         <TrackOnView event="invite_viewed" params={{ state: "waiting_for_host", mobile: initialMobile }} />
         <InviteTicket details={details}>
           <RoomInviteExtensionStep extensionId={extensionId} initialMobile={initialMobile}>
-            <h2>{justJoined ? "You’re in!" : "Waiting for host"}</h2>
-            <p className={ticket.note}>Keep this tab open. It updates when the host opens a video.</p>
+            <h2>{justJoined ? tr("You’re in!") : tr("Waiting for host")}</h2>
+            <p className={ticket.note}>{tr("Keep this tab open. It updates when the host opens a video.")}</p>
             {!extensionId && <ExtensionCheck initialMobile={initialMobile} />}
             <RoomMobileHandoff variant="waiting" initialMobile={initialMobile} />
           </RoomInviteExtensionStep>

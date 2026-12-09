@@ -20,6 +20,13 @@ const COPY = {
 		free: "free",
 		caption: (plan: string, guests: number) => `${plan}: one host and up to ${guests} friends joining free.`,
 	},
+  "pt-BR": {
+    title:"30 minutos grátis por dia.",accent:"Seus amigos entram de graça.",
+    body:"Crie uma sala para até quatro pessoas, contando com você. Com Plus ou Pro, você pode chamar mais gente e assistir sem limite diário.",
+    planLink:"Escolha seu plano",access:"Cada pessoa precisa da extensão AniDachi e de acesso ao vídeo.",
+    figure:"Capacidade das salas nos planos pagos",selector:"Escolha um plano para ver a capacidade da sala",host:"Anfitrião",friendsJoin:"Amigos entram",free:"de graça",
+    caption:(plan:string,guests:number)=>plan+" permite um anfitrião e até "+guests+" convidados de graça."
+  },
 	de: {
 		title: "30 Minuten am Tag kostenlos.",
 		accent: "Freunde treten kostenlos bei.",

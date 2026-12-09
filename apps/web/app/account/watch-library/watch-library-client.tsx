@@ -1,4 +1,6 @@
 "use client";
+import { useTranslate } from "@/components/message";
+
 import {requestPrimeLaunch,primeResumeMessage} from "@/lib/prime-launch-client";
 import type {PrimeNavigation} from "@anidachi/protocol";
 
@@ -61,6 +63,7 @@ function WatchLibraryOwnerClient({
   initialAccess?: "allowed" | "plan_required";
   extensionId?:string|null;
 }) {
+  const tr = useTranslate();
   const [accessState, setAccessState] = useState<string>(initialAccess);
   const canRead = accessState === "allowed" || accessState === "plan_required";
   const [history, setHistory] = useState(initialHistory);
@@ -104,7 +107,7 @@ function WatchLibraryOwnerClient({
       );
       if (access.ownerUserId !== ownerUserId)
         throw new ApiError(
-          "History access changed during the request",
+          tr("History access changed during the request"),
           "HISTORY_ACCESS_CHANGED",
           409,
         );
@@ -112,12 +115,12 @@ function WatchLibraryOwnerClient({
     } catch (error) {
       if (historyAuthorityState(error)) throw error;
       throw new ApiError(
-        "History access is temporarily unavailable",
+        tr("History access is temporarily unavailable"),
         "HISTORY_ACCESS_UNAVAILABLE",
         503,
       );
     }
-  }, [ownerUserId]);
+  }, [tr, ownerUserId]);
   const hideInaccessible = useCallback((error: unknown) => {
     const state = historyAuthorityState(error);
     if (!state) return false;
@@ -153,9 +156,9 @@ function WatchLibraryOwnerClient({
       signal, headers: { "x-anidachi-prime-navigation":"1", [WATCH_HISTORY_OWNER_HEADER]: ownerUserId },
     });
     const page = parseOwnedHistory(filtered ? WatchHistoryBrowseResponseSchema.parse(value).history : value, ownerUserId);
-    if (filtered && page.items.some(item => item.provider !== provider)) throw new Error("History platform changed");
+    if (filtered && page.items.some(item => item.provider !== provider)) throw new Error(tr("History platform changed"));
     return page;
-  }, [provider, ownerUserId]);
+  }, [tr, provider, ownerUserId]);
 
   // A platform has its own cursor. Never drain the previous platform's pages to
   // find these titles, and never let an old response replace the new selection.
@@ -171,17 +174,17 @@ function WatchLibraryOwnerClient({
     setNotice(null);
     void readPage(null, controller.signal).then(page => {
       if (!current()) return;
-      if (page.meta.accountGeneration !== generation) throw new ApiError("History changed", "HISTORY_ACCESS_CHANGED", 409);
+      if (page.meta.accountGeneration !== generation) throw new ApiError(tr("History changed"), "HISTORY_ACCESS_CHANGED", 409);
       setHistory(page);
       setHistoryProvider(provider);
     }).catch(error => {
       if (current()) {
         hideInaccessible(error);
-        setNotice({ tone: "error", text: errorMessage(error, "Could not load titles. Refresh history to try again.") });
+        setNotice({ tone: "error", text: errorMessage(error, tr("Could not load titles. Refresh history to try again.")) });
       }
     }).finally(() => { if (current()) setLoading(false); });
     return () => { controller.abort(); };
-  }, [provider, readPage, hideInaccessible]);
+  }, [tr, provider, readPage, hideInaccessible]);
 
   const refresh = useCallback(async () => {
     if (mutationInFlight.current || editorActive.current) return;
@@ -213,7 +216,7 @@ function WatchLibraryOwnerClient({
           ownerUserId,
         );
         if (page.meta.accountGeneration !== nextHistory.meta.accountGeneration)
-          throw new Error("Watch history generation changed");
+          throw new Error(tr("Watch history generation changed"));
         nextHistory = mergeWatchHistoryPages(nextHistory, page);
       }
       const nextPreferences = parseOwnedPreferences(
@@ -224,7 +227,7 @@ function WatchLibraryOwnerClient({
         nextHistory.meta.accountGeneration !==
         nextPreferences.meta.accountGeneration
       ) {
-        throw new Error("Watch history generation changed");
+        throw new Error(tr("Watch history generation changed"));
       }
       const finalAccess = await readAccess();
       if (
@@ -233,7 +236,7 @@ function WatchLibraryOwnerClient({
         nextHistory.meta.accountGeneration !== finalAccess.accountGeneration
       )
         throw new ApiError(
-          "History access changed during the request",
+          tr("History access changed during the request"),
           "HISTORY_ACCESS_CHANGED",
           409,
         );
@@ -246,13 +249,13 @@ function WatchLibraryOwnerClient({
         hideInaccessible(error);
         setNotice({
           tone: "error",
-          text: errorMessage(error, "Could not refresh watch history"),
+          text: errorMessage(error, tr("Could not refresh watch history")),
         });
       }
     } finally {
       if (current()) setLoading(false);
     }
-  }, [ownerUserId, readAccess, hideInaccessible, readPage, provider]);
+  }, [tr, ownerUserId, readAccess, hideInaccessible, readPage, provider]);
 
   useEffect(() => bindWatchHistoryPageRefresh({ refresh }), [refresh]);
 
@@ -271,7 +274,7 @@ function WatchLibraryOwnerClient({
         ownerUserId,
       );
       if (page.meta.accountGeneration !== expectedGeneration) {
-        throw new Error("Watch history generation changed");
+        throw new Error(tr("Watch history generation changed"));
       }
       if (!current()) return;
       setHistory((currentHistory) =>
@@ -285,13 +288,13 @@ function WatchLibraryOwnerClient({
         hideInaccessible(error);
         setNotice({
           tone: "error",
-          text: errorMessage(error, "Could not load more history"),
+          text: errorMessage(error, tr("Could not load more history")),
         });
       }
     } finally {
       if (current()) setLoadingMore(false);
     }
-  }, [history, loadingMore, ownerUserId, hideInaccessible, readPage, provider, historyProvider]);
+  }, [tr, history, loadingMore, ownerUserId, hideInaccessible, readPage, provider, historyProvider]);
 
   const deleteHistory = useCallback(
     async (target: WatchHistoryDeleteScope) => {
@@ -299,7 +302,7 @@ function WatchLibraryOwnerClient({
         busyAction ||
         mutationInFlight.current ||
         provider !== historyProvider ||
-        !window.confirm(deleteConfirmation(target))
+        !window.confirm(tr(deleteConfirmation(target)))
       )
         return;
       mutationInFlight.current = true;
@@ -330,7 +333,7 @@ function WatchLibraryOwnerClient({
           acknowledgement.meta.ownerUserId !== ownerUserId ||
           acknowledgement.accountGeneration < expectedGeneration
         ) {
-          throw new Error("Watch history owner changed");
+          throw new Error(tr("Watch history owner changed"));
         }
         if (!current()) return;
         setHistory((currentHistory) =>
@@ -344,7 +347,7 @@ function WatchLibraryOwnerClient({
             : currentHistory,
         );
         setCapacityRevision(value => value + 1);
-        setNotice({ tone: "success", text: "Watch history updated." });
+        setNotice({ tone: "success", text: tr("Watch history updated.") });
 
         if (!canRead) return;
         const canonical = parseOwnedHistory(
@@ -354,7 +357,7 @@ function WatchLibraryOwnerClient({
         if (
           canonical.meta.accountGeneration < acknowledgement.accountGeneration
         ) {
-          throw new Error("Watch history generation changed");
+          throw new Error(tr("Watch history generation changed"));
         }
         if (current()) { setHistory(canonical); setHistoryProvider(provider); }
       } catch (error) {
@@ -362,7 +365,7 @@ function WatchLibraryOwnerClient({
           hideInaccessible(error);
           setNotice({
             tone: "error",
-            text: errorMessage(error, "Could not delete watch history"),
+            text: errorMessage(error, tr("Could not delete watch history")),
           });
         }
       } finally {
@@ -372,7 +375,7 @@ function WatchLibraryOwnerClient({
         }
       }
     },
-    [
+    [tr,
       busyAction,
       history.meta.accountGeneration,
       ownerUserId,
@@ -407,7 +410,7 @@ function WatchLibraryOwnerClient({
         if (!current()) return;
         if (access.accountGeneration !== generation)
           throw new ApiError(
-            "History access changed during the request",
+            tr("History access changed during the request"),
             "HISTORY_ACCESS_CHANGED",
             409,
           );
@@ -429,7 +432,7 @@ function WatchLibraryOwnerClient({
           hideInaccessible(error);
           setNotice({
             tone: "error",
-            text: errorMessage(error, "Could not resume playback"),
+            text: errorMessage(error, tr("Could not resume playback")),
           });
         }
       } finally {
@@ -437,7 +440,7 @@ function WatchLibraryOwnerClient({
           setBusyAction((value) => (value === "resume" ? null : value));
       }
     },
-    [
+    [tr,
       busyAction,
       canRead,
       history.meta.accountGeneration,
@@ -478,20 +481,20 @@ function WatchLibraryOwnerClient({
   return (
     <div className={`wh-page${emptyLibrary ? " wh-page-first-watch" : ""}`}>
       {primeFallback && <aside role="status" className="wh-notice">
-        <p>Update or enable the AniDachi extension to keep Resume through provider redirects. You can also open a known link below.</p>
-        <p><a href={primeFallback.url}>Open on Prime Video</a></p>
-        {primeFallback.navigation?.routes.map(route => { const url = new URL(route.url); url.hash = new URL(primeFallback.url).hash; return <p key={route.url}><a href={url.toString()}>Open on {url.hostname}</a></p>; })}
-        <button type="button" onClick={() => setPrimeFallback(null)}>Dismiss</button>
+        <p>{tr("Update or enable the AniDachi extension to keep Resume through provider redirects. You can also open a known link below.")}</p>
+        <p><a href={primeFallback.url}>{tr("Open on Prime Video")}</a></p>
+        {primeFallback.navigation?.routes.map(route => { const url = new URL(route.url); url.hash = new URL(primeFallback.url).hash; return <p key={route.url}><a href={url.toString()}>{tr("Open on")} {url.hostname}</a></p>; })}
+        <button type="button" onClick={() => setPrimeFallback(null)}>{tr("Dismiss")}</button>
       </aside>}
       <header className="wh-page-heading">
         <div>
-          <h1>Watch Library</h1>
-          {!emptyLibrary && <p>Your progress, all in one place.</p>}
+          <h1>{tr("Watch Library")}</h1>
+          {!emptyLibrary && <p>{tr("Your progress, all in one place.")}</p>}
         </div>
         {(!emptyLibrary || notice?.tone === "error") && <div className="wh-page-actions">
           <button
             className="wh-icon"
-            aria-label="Refresh history"
+            aria-label={tr("Refresh history")}
             disabled={loading || Boolean(busyAction) || editorDirty}
             onClick={() => void refresh()}
             type="button"
@@ -499,7 +502,7 @@ function WatchLibraryOwnerClient({
             <RefreshCw size={16} aria-hidden />
           </button>
           {!emptyLibrary && <HistoryActions
-            label="Library options"
+            label={tr("Library options")}
             disabled={Boolean(busyAction) || editorDirty || provider !== historyProvider}
           >
             <button
@@ -509,7 +512,7 @@ function WatchLibraryOwnerClient({
               type="button"
             >
               <Trash2 size={15} aria-hidden />
-              Clear all history
+              {tr("Clear all history")}
             </button>
           </HistoryActions>}
         </div>}
@@ -528,8 +531,8 @@ function WatchLibraryOwnerClient({
       {!canRead ? (
         <section className="wh-error" role="status">
           {accessState === "upgrade-required"
-            ? "Update AniDachi to use personal history."
-            : "History access is temporarily unavailable. Please retry."}
+            ? tr("Update AniDachi to use personal history.")
+            : tr("History access is temporarily unavailable. Please retry.")}
         </section>
       ) : !emptyLibrary && (
         <HistoryBrowser
@@ -888,7 +891,7 @@ function deleteScopeKey(target: WatchHistoryDeleteScope): string {
   return `delete:${target.provider}:${target.titleKey}:${target.episodeKey}`;
 }
 
-function deleteConfirmation(target: WatchHistoryDeleteScope): string {
+function deleteConfirmation(target: WatchHistoryDeleteScope): import("@/lib/locale/messages").MessageId {
   if (target.scope === "all")
     return "Clear your AniDachi watch history for all streaming services? This cannot be undone.";
   if (target.scope === "title")

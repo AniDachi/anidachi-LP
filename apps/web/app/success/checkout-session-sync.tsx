@@ -1,4 +1,7 @@
 "use client";
+import {useSiteHref} from "@/components/site-language";
+import { useTranslate } from "@/components/message";
+
 
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
@@ -68,6 +71,7 @@ export function CheckoutSessionSync({
 	ownerUserId?: string;
 	extensionId?: string | null;
 }) {
+  const tr = useTranslate();
 	const router = useRouter();
 	const [retry, setRetry] = useState(0);
 	const [returnToken, setReturnToken] = useState<string | null>(null);
@@ -77,8 +81,8 @@ export function CheckoutSessionSync({
 	const [state, setState] = useState<SyncState>({
 		status: sessionId ? "syncing" : "missing",
 		message: sessionId
-			? "Confirming your subscription with Stripe..."
-			: `Your current AniDachi plan is ${PLAN_LABELS[initialPlanCode] ?? initialPlanCode}.`,
+			? tr("Confirming your subscription with Stripe...")
+			: tr("Your current AniDachi plan is {0}.", PLAN_LABELS[initialPlanCode] ?? initialPlanCode),
 	});
 
 	useEffect(() => {
@@ -92,7 +96,7 @@ export function CheckoutSessionSync({
 			const started = Date.now();
 			setState({
 				status: "syncing",
-				message: "Confirming your subscription with Stripe...",
+				message: tr("Confirming your subscription with Stripe..."),
 			});
 			try {
 				const response = await fetch("/api/billing/sync-checkout-session", {
@@ -119,7 +123,7 @@ export function CheckoutSessionSync({
 					payload?.billing &&
 					payload.billing.ownerUserId !== ownerUserId
 				)
-					throw new Error("Account changed");
+					throw new Error(tr("Account changed"));
 
 				if (
 					!response.ok ||
@@ -130,7 +134,7 @@ export function CheckoutSessionSync({
 						status: "error",
 						message:
 							payload?.error ??
-							"We could not verify your subscription. Refresh this page or check Account → Subscription.",
+							tr("We could not verify your subscription. Refresh this page or check Account → Subscription."),
 					});
 					return;
 				}
@@ -151,7 +155,7 @@ export function CheckoutSessionSync({
 						})
 					: 60_000;
 				const remaining = validity - (Date.now() - started);
-				if (!(remaining > 0)) throw new Error("Subscription status expired");
+				if (!(remaining > 0)) throw new Error(tr("Subscription status expired"));
 				timer = setTimeout(onFocus, remaining);
 				const trial = payload.checkoutSubscription?.trial;
 				const onboardingReady = payload.checkoutComplete === true &&
@@ -159,10 +163,10 @@ export function CheckoutSessionSync({
 					(payload.checkoutSubscription?.planCode === "plus" || payload.checkoutSubscription?.planCode === "pro");
 				if (trial && trial.stage !== "paid") {
 					const headings = {
-						trial: "Your access is active",
-						processing: "First payment processing",
-						payment_required: "Payment needs attention",
-						ended: "Your access period has ended",
+						trial: tr("Your access is active"),
+						processing: tr("First payment processing"),
+						payment_required: tr("Payment needs attention"),
+						ended: tr("Your access period has ended"),
 					};
 					setState({
 						status: trial.stage === "trial" ? "synced" : "inactive",
@@ -171,12 +175,12 @@ export function CheckoutSessionSync({
 						onboardingReady: onboardingReady && trial.stage === "trial",
 						message:
 							trial.stage === "trial"
-								? `Your ${checkoutPlanLabel} access ends ${formatBillingTime(trial.endsAt)} (your local time).`
+								? tr("Your {0} access ends {1} (your local time).", checkoutPlanLabel, formatBillingTime(trial.endsAt))
 								: trial.stage === "processing"
-									? "We are waiting for your first payment to be confirmed. Check Account → Subscription for the current access and payment status."
+									? tr("We are waiting for your first payment to be confirmed. Check Account → Subscription for the current access and payment status.")
 									: trial.stage === "payment_required"
-										? "Complete your payment in Account → Subscription to restore paid access."
-										: "Open Account → Subscription to see your current access and payment options.",
+										? tr("Complete your payment in Account → Subscription to restore paid access.")
+										: tr("Open Account → Subscription to see your current access and payment options."),
 					});
 					router.refresh();
 					return;
@@ -188,8 +192,8 @@ export function CheckoutSessionSync({
 					status: hasPaidAccess ? "synced" : "inactive",
 					onboardingReady: onboardingReady && hasPaidAccess,
 					message: hasPaidAccess
-						? `Your AniDachi account is active on ${planLabel}.`
-						: "Your current AniDachi plan is Free. Check Account → Subscription for details.",
+						? tr("Your AniDachi account is active on {0}.", planLabel)
+						: tr("Your current AniDachi plan is Free. Check Account → Subscription for details."),
 				});
 				router.refresh();
 			} catch {
@@ -197,7 +201,7 @@ export function CheckoutSessionSync({
 					setState({
 						status: "error",
 						message:
-							"Network error while confirming your subscription. Refresh this page or open Account in a minute.",
+							tr("Network error while confirming your subscription. Refresh this page or open Account in a minute."),
 					});
 				}
 			}
@@ -209,7 +213,7 @@ export function CheckoutSessionSync({
 			window.removeEventListener("focus", onFocus);
 			cancelled = true;
 		};
-	}, [router, sessionId, ownerUserId, retry]);
+	}, [tr, router, sessionId, ownerUserId, retry]);
 
 	return (
 		<CheckoutSessionStatus
@@ -234,6 +238,8 @@ export function CheckoutSessionStatus({
 	children?: ReactNode;
 	onRetry?: () => void;
 }) {
+ const siteHref=useSiteHref();
+  const tr = useTranslate();
 	const isSynced = state.status === "synced";
 	const isError = state.status === "error";
 	const isSyncing = state.status === "syncing";
@@ -247,14 +253,14 @@ export function CheckoutSessionStatus({
 	const title =
 		state.heading ??
 		(isSynced
-			? "Subscription confirmed"
+			? tr("Subscription confirmed")
 			: isError
-				? "Could not confirm your subscription"
+				? tr("Could not confirm your subscription")
 				: isSyncing
-					? "Checking your subscription"
+					? tr("Checking your subscription")
 					: state.status === "missing"
-						? "Your subscription"
-						: "Subscription status");
+						? tr("Your subscription")
+						: tr("Subscription status"));
 	return (
 		<>
 			<header className={styles.header}>
@@ -291,7 +297,7 @@ export function CheckoutSessionStatus({
 						className={styles.primary}
 						onClick={onRetry}
 					>
-						Try again <ArrowRight aria-hidden="true" />
+						{tr("Try again")} <ArrowRight aria-hidden="true" />
 					</Button>
 				) : null}
 				<Button
@@ -301,11 +307,11 @@ export function CheckoutSessionStatus({
 					className={styles.primary}
 				>
 					<Link href="/account">
-						Open account <ArrowRight aria-hidden="true" />
+						{tr("Open account")} <ArrowRight aria-hidden="true" />
 					</Link>
 				</Button>
 				{isSynced ? (
-					<Link href="/extension" className={styles.secondary}>
+					<Link href={siteHref("/extension")} className={styles.secondary}>
 						{INSTALL_CTA_LABEL}
 					</Link>
 				) : null}
@@ -313,19 +319,18 @@ export function CheckoutSessionStatus({
 
 			{isSynced ? (
 				<p className={styles.nextStep}>
-					Ready to watch? Open a title on your streaming service and create a room from the
-					AniDachi extension.
+					{tr("Ready to watch? Open a title on your streaming service and create a room from the AniDachi extension.")}
 				</p>
 			) : null}
 			{isSynced && state.trialActive ? (
 				<p className={styles.trialNote}>
-					Manage renewal in{" "}
-					<Link href="/account/billing">your subscription settings</Link>.
+					{tr("Manage renewal in")}{" "}
+					<Link href="/account/billing">{tr("your subscription settings")}</Link>.
 				</p>
 			) : null}
 			{!isError && !isSyncing && !isSynced && onRetry ? (
 				<button type="button" onClick={onRetry} className={styles.secondary}>
-					Check status again
+					{tr("Check status again")}
 				</button>
 			) : null}
 			{children}

@@ -1,4 +1,6 @@
 "use client";
+import { useTranslate } from "@/components/message";
+
 import { useEffect, useState } from "react";
 import { Button } from "./ui/button";
 import {
@@ -20,6 +22,7 @@ export function OnboardingReturn({
 	owner: string;
 	extensionId?: string | null;
 }) {
+  const tr = useTranslate();
 	const [attempt, setAttempt] = useState(0);
 	const [state, setState] = useState<
 		"returning" | "returned" | "fallback" | "account-changed"
@@ -61,12 +64,12 @@ export function OnboardingReturn({
 		<div className="my-6 text-center" aria-live="polite">
 			<p className="text-sm text-ani-muted">
 				{state === "returning"
-					? "Returning to your video…"
+					? tr("Returning to your video…")
 					: state === "returned"
-						? "Continue the tour in your video tab."
+						? tr("Continue the tour in your video tab.")
 						: state === "account-changed"
-							? "Your account changed. Open your account to check your subscription."
-							: "Return to your video tab to continue. If it is closed, open a video and click the AniDachi capsule."}
+							? tr("Your account changed. Open your account to check your subscription.")
+							: tr("Return to your video tab to continue. If it is closed, open a video and click the AniDachi capsule.")}
 			</p>
 			{state === "fallback" && (
 				<Button
@@ -74,7 +77,7 @@ export function OnboardingReturn({
 					className="mt-5"
 					onClick={() => setAttempt((n) => n + 1)}
 				>
-					Back to onboarding
+					{tr("Back to onboarding")}
 				</Button>
 			)}
 		</div>

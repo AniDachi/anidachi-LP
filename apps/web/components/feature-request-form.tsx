@@ -1,4 +1,6 @@
 "use client";
+import { useTranslate } from "@/components/message";
+
 
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
@@ -7,7 +9,7 @@ import {
   type FeatureRequestCategory,
 } from "@/lib/kreatli-crm/feature-request-shared";
 
-const CATEGORY_LABELS: Record<FeatureRequestCategory, string> = {
+const CATEGORY_LABELS: Record<FeatureRequestCategory, import("@/lib/locale/messages").MessageId> = {
   watchrooms: "Watchrooms",
   sync: "Live sync",
   async: "Async catch-up",
@@ -26,6 +28,7 @@ export function FeatureRequestForm({
   variant?: "public" | "account";
   initialContact?: { name: string; email: string };
 }) {
+  const tr = useTranslate();
   const [name, setName] = useState(initialContact?.name ?? "");
   const [email, setEmail] = useState(initialContact?.email ?? "");
   const [title, setTitle] = useState("");
@@ -60,7 +63,7 @@ export function FeatureRequestForm({
       const data = (await response.json()) as { ok?: boolean; error?: string };
       if (!response.ok || !data.ok) {
         setStatus("error");
-        setError(data.error ?? "Something went wrong. Please try again.");
+        setError(data.error ?? tr("Something went wrong. Please try again."));
         return;
       }
       setStatus("success");
@@ -74,7 +77,7 @@ export function FeatureRequestForm({
       setHoneypot("");
     } catch {
       setStatus("error");
-      setError("Network error. Check your connection and try again.");
+      setError(tr("Network error. Check your connection and try again."));
     }
   }
 
@@ -89,11 +92,10 @@ export function FeatureRequestForm({
         role="status"
       >
         <p className="text-lg font-semibold tracking-[-0.01em] text-ani-text">
-          Thanks — we got your request.
+          {tr("Thanks — we got your request.")}
         </p>
         <p className="mt-2 text-sm leading-relaxed text-ani-muted">
-          We read every submission. If we need more detail, we will reply to the
-          email you shared.
+          {tr("We read every submission. If we need more detail, we will reply to the email you shared.")}
         </p>
         <Button
           type="button"
@@ -105,7 +107,7 @@ export function FeatureRequestForm({
           }
           onClick={() => setStatus("idle")}
         >
-          Submit another idea
+          {tr("Submit another idea")}
         </Button>
       </div>
     );
@@ -114,7 +116,7 @@ export function FeatureRequestForm({
   const contactFields = (
     <div className="grid gap-5 sm:grid-cols-2">
       <label className="block text-sm">
-        <span className="mb-1.5 block font-medium text-ani-text">Name</span>
+        <span className="mb-1.5 block font-medium text-ani-text">{tr("Name")}</span>
         <input
           required
           maxLength={120}
@@ -125,7 +127,7 @@ export function FeatureRequestForm({
         />
       </label>
       <label className="block text-sm">
-        <span className="mb-1.5 block font-medium text-ani-text">Email</span>
+        <span className="mb-1.5 block font-medium text-ani-text">{tr("Email")}</span>
         <input
           required
           type="email"
@@ -152,7 +154,7 @@ export function FeatureRequestForm({
       {variant !== "account" ? contactFields : null}
 
       <label className="block text-sm">
-        <span className="mb-1.5 block font-medium text-ani-text">Category</span>
+        <span className="mb-1.5 block font-medium text-ani-text">{tr("Category")}</span>
         <select
           value={category}
           onChange={(e) =>
@@ -162,7 +164,7 @@ export function FeatureRequestForm({
         >
           {FEATURE_REQUEST_CATEGORIES.map((value) => (
             <option key={value} value={value}>
-              {CATEGORY_LABELS[value]}
+              {tr(CATEGORY_LABELS[value])}
             </option>
           ))}
         </select>
@@ -170,21 +172,21 @@ export function FeatureRequestForm({
 
       <label className="block text-sm">
         <span className="mb-1.5 block font-medium text-ani-text">
-          Short title
+          {tr("Short title")}
         </span>
         <input
           required
           maxLength={160}
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder="e.g. Episode progress for YouTube playlists"
+          placeholder={tr("e.g. Episode progress for YouTube playlists")}
           className={fieldClassName}
         />
       </label>
 
       <label className="block text-sm">
         <span className="mb-1.5 block font-medium text-ani-text">
-          Describe the request
+          {tr("Describe the request")}
         </span>
         <textarea
           required
@@ -192,15 +194,15 @@ export function FeatureRequestForm({
           rows={6}
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          placeholder="What problem does this solve for your watch group?"
+          placeholder={tr("What problem does this solve for your watch group?")}
           className={fieldClassName + " resize-y"}
         />
       </label>
 
       {variant === "account" ? (
         <div className="ac-form-contact-heading">
-          <h2>Your contact details</h2>
-          <p>We will use this email if we need to follow up.</p>
+          <h2>{tr("Your contact details")}</h2>
+          <p>{tr("We will use this email if we need to follow up.")}</p>
         </div>
       ) : null}
       {variant === "account" ? contactFields : null}
@@ -211,7 +213,7 @@ export function FeatureRequestForm({
         aria-hidden
       >
         <label>
-          Company website
+          {tr("Company website")}
           <input
             tabIndex={-1}
             autoComplete="off"
@@ -236,7 +238,7 @@ export function FeatureRequestForm({
         variant={variant === "account" ? "default" : "cream"}
         size={variant === "account" ? "touch" : "control"}
       >
-        {status === "submitting" ? "Sending…" : "Submit feature request"}
+        {status === "submitting" ? tr("Sending…") : tr("Submit feature request")}
       </Button>
     </form>
   );

@@ -1,4 +1,6 @@
 "use client";
+import { useTranslate } from "@/components/message";
+
 
 import { Bell, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -8,6 +10,7 @@ import { parseOwnedAccountInboxResponse } from "@/lib/anidachi-auth/account-inbo
 import { api } from "@/lib/client-api";
 
 export function AccountNotifications({ ownerUserId }: { ownerUserId: string }) {
+  const tr = useTranslate();
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [joinError, setJoinError] = useState<string | null>(null);
@@ -106,7 +109,7 @@ export function AccountNotifications({ ownerUserId }: { ownerUserId: string }) {
 	return (
 		<>
     <button className="account-bell" type="button" ref={trigger}
-      aria-label={unread ? `Notifications, ${unread} unread` : "Notifications"}
+      aria-label={unread ? tr("Notifications, {0} unread", unread) : tr("Notifications")}
       aria-haspopup="dialog" aria-expanded={open}
       onClick={() => { ++generation.current; setJoinError(null); setMounted(true); setOpen(true); }}>
       <Bell size={20} aria-hidden />
@@ -130,9 +133,9 @@ export function AccountNotifications({ ownerUserId }: { ownerUserId: string }) {
 							setOpen(true);
 						}}
 					>
-						View invitations
+						{tr("View invitations")}
 					</button>
-					<button type="button" className="ac-button ac-button-icon ac-button-quiet" aria-label="Dismiss invitation error" onClick={() => setJoinError(null)}>
+					<button type="button" className="ac-button ac-button-icon ac-button-quiet" aria-label={tr("Dismiss invitation error")} onClick={() => setJoinError(null)}>
 						<X size={16} aria-hidden />
 					</button>
 				</div>
@@ -146,8 +149,8 @@ export function AccountNotifications({ ownerUserId }: { ownerUserId: string }) {
         if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) close();
       } }}>
 					<div className="account-notification-heading">
-						<h2 id="account-notification-title">Notifications</h2>
-						<button className="ac-button ac-button-icon ac-button-quiet" type="button" aria-label="Close notifications" onClick={close}>
+						<h2 id="account-notification-title">{tr("Notifications")}</h2>
+						<button className="ac-button ac-button-icon ac-button-quiet" type="button" aria-label={tr("Close notifications")} onClick={close}>
 							<X size={19} aria-hidden />
 						</button>
       </div>

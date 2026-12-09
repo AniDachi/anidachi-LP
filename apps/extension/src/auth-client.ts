@@ -1,3 +1,4 @@
+import { websiteForViewer } from "./i18n/website";
 import { errorsText } from "./i18n/errors";
 import {
   ExtensionAuthExchangeRequestSchema,
@@ -225,7 +226,7 @@ export function buildExtensionConnectUrl(input: ExtensionAuthInitiation): string
   url.searchParams.set("state", parsed.state);
   url.searchParams.set("code_challenge", parsed.codeChallenge);
   url.searchParams.set("code_challenge_method", parsed.codeChallengeMethod);
-  return url.toString();
+  return websiteForViewer(url);
 }
 
 export function buildExtensionLogoutUrl(input: {

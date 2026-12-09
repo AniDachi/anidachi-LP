@@ -1,4 +1,6 @@
 "use client";
+import { useTranslate } from "@/components/message";
+
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, Check, Mail, Monitor, Smartphone } from "lucide-react";
@@ -6,6 +8,7 @@ import { AnidachiLogo } from "./anidachi-logo";
 import styles from "./mobile-install-panel.module.css";
 
 export function MobileInstallEmail({ titleId, descriptionId }: { titleId: string; descriptionId: string }) {
+  const tr = useTranslate();
   const [accountEmail, setAccountEmail] = useState("");
   const [editedEmail, setEditedEmail] = useState<string | null>(null);
   const [sentTo, setSentTo] = useState("");
@@ -55,14 +58,14 @@ export function MobileInstallEmail({ titleId, descriptionId }: { titleId: string
         setSentTo(address);
       } else if (response.status === 429) {
         const minutes = Math.ceil(Number(response.headers.get("Retry-After")) / 60);
-        setError(minutes > 0 ? `Try again in ${minutes} ${minutes === 1 ? "minute" : "minutes"}, or use Share link.` : "Try again later, or use Share link.");
+        setError(minutes > 0 ? tr("Try again in {0} {1}, or use Share link.", minutes, minutes === 1 ? "minute" : "minutes") : tr("Try again later, or use Share link."));
       } else if (response.status === 400) {
-        setError("Enter a valid email address.");
+        setError(tr("Enter a valid email address."));
       } else {
-        setError("Couldn't send the link. Try again or use Share link.");
+        setError(tr("Couldn't send the link. Try again or use Share link."));
       }
     } catch {
-      setError("Couldn't confirm the email was sent. Check your inbox or use Share link.");
+      setError(tr("Couldn't confirm the email was sent. Check your inbox or use Share link."));
     } finally {
       clearTimeout(timeout);
       pending.current = null;
@@ -80,25 +83,25 @@ export function MobileInstallEmail({ titleId, descriptionId }: { titleId: string
       </span>
     </div>
     <div key={sentTo ? "sent" : "form"} className={styles.stage}>
-      <h2 id={titleId} ref={heading} tabIndex={-1} className={styles.title}>{sentTo ? "Check your inbox" : <>Install AniDachi on<br /> your computer</>}</h2>
+      <h2 id={titleId} ref={heading} tabIndex={-1} className={styles.title}>{sentTo ? tr("Check your inbox") : <>{tr("Install AniDachi on")}<br /> {tr("your computer")}</>}</h2>
       {sentTo ? <>
-        <p id={descriptionId} className={styles.description}>We sent the install link to<br /><strong>{sentTo}</strong></p>
-        <p className={styles.hint}>Open the email in Chrome on your computer to add AniDachi.</p>
+        <p id={descriptionId} className={styles.description}>{tr("We sent the install link to")}<br /><strong>{sentTo}</strong></p>
+        <p className={styles.hint}>{tr("Open the email in Chrome on your computer to add AniDachi.")}</p>
         <button type="button" className={styles.edit} onClick={() => {
           setEditedEmail(sentTo);
           setSentTo("");
           window.requestAnimationFrame(() => input.current?.focus());
-        }}>Change email</button>
+        }}>{tr("Change email")}</button>
       </> : <>
-        <p id={descriptionId} className={styles.description}>We’ll email you a link to install AniDachi in Chrome on your computer.</p>
+        <p id={descriptionId} className={styles.description}>{tr("We’ll email you a link to install AniDachi in Chrome on your computer.")}</p>
         <form className={styles.form} aria-busy={busy} onSubmit={submit}>
-          <label htmlFor={`${titleId}-email`}>Email address</label>
+          <label htmlFor={`${titleId}-email`}>{tr("Email address")}</label>
           <input id={`${titleId}-email`} ref={input} type="email" autoComplete="email" inputMode="email" required
-            maxLength={254} readOnly={busy} placeholder="you@example.com" value={email}
+            maxLength={254} readOnly={busy} placeholder={tr("you@example.com")} value={email}
             aria-describedby={error ? `${titleId}-error` : undefined}
             onChange={event => { setEditedEmail(event.target.value); setError(""); }} />
           {error && <p id={`${titleId}-error`} className={styles.error} role="alert">{error}</p>}
-          <button type="submit" className={styles.primary} disabled={busy}><Mail size={18} aria-hidden="true" />{busy ? "Sending…" : "Send install link"}</button>
+          <button type="submit" className={styles.primary} disabled={busy}><Mail size={18} aria-hidden="true" />{busy ? tr("Sending…") : tr("Send install link")}</button>
         </form>
       </>}
     </div>

@@ -26,6 +26,18 @@ export const installRoomGuide = {
     watching: "Watching with the host",
     replay: "Replay example",
   },
+  "pt-BR": {
+    title:"Como assistir com amigos",create:"Crie uma sala",
+    toolbar:{title:"Pela extensão do Chrome",text:"Em qualquer aba, abra o AniDachi pelo menu Extensões ou pelo ícone fixado. Na aba Sala, escolha a plataforma e clique em Criar sala.",alt:"Aba Sala do AniDachi com a Netflix selecionada e o botão Criar sala."},
+    site:{title:"Pela cápsula do AniDachi",text:"Abra a cápsula flutuante no catálogo ou no vídeo e clique em Criar sala."},
+    invite:{title:"Convide seus amigos",intro:"Com a sala aberta, clique na cápsula do AniDachi.",actions:[
+      {id:"copy",label:"Compartilhe o convite",text:"Clique no botão verde para copiar o código de seis dígitos ou o link da sala. Envie o convite a quem vai assistir com você."},
+      {id:"friends",label:"Convide amigos e grupos",text:"Escolha um amigo ou grupo da sua lista e clique em Convidar."}
+    ]},
+    guest:{title:"Volte ao vídeo do anfitrião",text:"Você pode sair do vídeo e continuar na sala. Para acompanhar o anfitrião de novo, clique em Voltar ao vídeo ao lado da cápsula."},
+    host:"Você criou a sala? Abra a cápsula e clique em Sincronizar agora para trazer todos ao mesmo ponto do vídeo.",
+    controls:"Controles do player",guestView:"Visão do convidado",returnHint:"Se aparecer só o ícone verde, passe o mouse sobre ele para ver Voltar ao vídeo.",watching:"Assistindo com o anfitrião",replay:"Rever exemplo"
+  },
   de: {
     title: "So schaut ihr zusammen",
     create: "Raum erstellen",

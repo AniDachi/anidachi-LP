@@ -1,4 +1,7 @@
 "use client";
+import {useSiteLanguage} from "@/components/site-language";
+import { useTranslate } from "@/components/message";
+
 
 import { useEffect, useRef, useState } from "react";
 import { useBillingTimeZone } from "./use-billing-time-zone";
@@ -55,6 +58,8 @@ export function CardlessTrialControls({
 	onPreview?: () => Promise<TrialRenewalPreview>;
 	previewRevision?: number;
 }) {
+ const displayLocale=useSiteLanguage();
+  const tr = useTranslate();
 	const timeZone = useBillingTimeZone();
 	const { planCode, billingPeriod } = selection;
 	const trial = subscription.trial;
@@ -105,7 +110,7 @@ export function CardlessTrialControls({
 				if (!disposed) {
 					if (Date.parse(value.firstChargeAt) !== Date.parse(trial.endsAt))
 						throw new Error(
-							"Your access changed. Refresh subscription status before continuing.",
+							tr("Your access changed. Refresh subscription status before continuing."),
 						);
 					previewCache.current = {
 						key,
@@ -124,7 +129,7 @@ export function CardlessTrialControls({
 					setPreviewError(
 						e instanceof Error
 							? e.message
-							: "Renewal terms unavailable. Please try again.",
+							: tr("Renewal terms unavailable. Please try again."),
 					);
 			})
 			.finally(() => {
@@ -133,7 +138,7 @@ export function CardlessTrialControls({
 		return () => {
 			disposed = true;
 		};
-	}, [
+	}, [tr,
 		active,
 		previewContext,
 		retry,
@@ -200,9 +205,9 @@ export function CardlessTrialControls({
 		return null;
 	if (trial.renewalState === "pending" && !pending)
 		return (
-			<section className="billing-trial-controls" aria-label="Renewal">
-				<h2>Confirming your renewal</h2>
-				<p>Refresh status to check this change before continuing.</p>
+			<section className="billing-trial-controls" aria-label={tr("Renewal")}>
+				<h2>{tr("Confirming your renewal")}</h2>
+				<p>{tr("Refresh status to check this change before continuing.")}</p>
 			</section>
 		);
 	const validQuote =
@@ -237,24 +242,24 @@ export function CardlessTrialControls({
 		});
 	};
 	return (
-		<section className="billing-trial-controls" aria-label="Renewal">
+		<section className="billing-trial-controls" aria-label={tr("Renewal")}>
 			<header className="billing-renewal-heading">
 				<h2>
 					{pending ? (
-						"Confirming your change"
+						tr("Confirming your change")
 					) : enabled ? (
-						"Manage renewal"
+						tr("Manage renewal")
 					) : (
 						<>
-							Keep <span>{planCode === "pro" ? "Pro" : "Plus"}</span> active
+							{tr("Keep")} <span>{planCode === "pro" ? "Pro" : "Plus"}</span> {tr("active")}
 						</>
 					)}
 				</h2>
 				{!pending && (
 					<p>
 						{enabled
-							? "Your access is active. Renewal is enabled."
-							: "Your access is active. Renewal is off."}
+							? tr("Your access is active. Renewal is enabled.")
+							: tr("Your access is active. Renewal is off.")}
 					</p>
 				)}
 			</header>
@@ -263,18 +268,16 @@ export function CardlessTrialControls({
 					<p className="ac-muted">
 						{pending.action === "cancel"
 							? trial.renewalEnabled
-								? "Renewal remains enabled until cancellation is confirmed. Check its status below."
-								: "Cancellation is still being confirmed. Check its status below."
-							: "Card setup or renewal confirmation is unfinished. Check its status, resume setup, or cancel this change."}
+								? tr("Renewal remains enabled until cancellation is confirmed. Check its status below.")
+								: tr("Cancellation is still being confirmed. Check its status below.")
+							: tr("Card setup or renewal confirmation is unfinished. Check its status, resume setup, or cancel this change.")}
 					</p>
 					{pending.terms && (
 						<p>
 							{pending.terms.planCode === "pro" ? "Pro" : "Plus"} ·{" "}
-							{formatMonthlyPrice(pending.terms.price)}/
-							{billingPeriodUnit(pending.terms.price.billingPeriod)}. First
-							payment:{" "}
-							{formatBillingTime(pending.terms.firstChargeAt, timeZone)}.
-							Completing setup enables automatic renewal from that date.
+							{formatMonthlyPrice(pending.terms.price,displayLocale)}/
+							{tr(billingPeriodUnit(pending.terms.price.billingPeriod))}{tr(". First payment:")}{" "}
+							{formatBillingTime(pending.terms.firstChargeAt, timeZone,displayLocale)}{tr(". Completing setup enables automatic renewal from that date.")}
 						</p>
 					)}
 					<div className="billing-actions">
@@ -286,7 +289,7 @@ export function CardlessTrialControls({
 								void onAction("complete", { operationId: pending.id })
 							}
 						>
-							Check renewal status
+							{tr("Check renewal status")}
 						</button>
 						{trial.stage === "trial" &&
 							pending.setupRequestId &&
@@ -302,7 +305,7 @@ export function CardlessTrialControls({
 										})
 									}
 								>
-									Resume card setup
+									{tr("Resume card setup")}
 								</button>
 							)}
 					</div>
@@ -310,8 +313,8 @@ export function CardlessTrialControls({
 			) : (
 				<>
 					<div className="billing-trial-selection">
-						<fieldset disabled={busy} aria-label="Renewal plan">
-							<legend>Plan</legend>
+						<fieldset disabled={busy} aria-label={tr("Renewal plan")}>
+							<legend>{tr("Plan")}</legend>
 							<div className="billing-segments">
 								{(["plus", "pro"] as const).map((value) => (
 									<label key={value}>
@@ -330,8 +333,8 @@ export function CardlessTrialControls({
 								))}
 							</div>
 						</fieldset>
-						<fieldset disabled={busy} aria-label="Renewal billing period">
-							<legend>Billing</legend>
+						<fieldset disabled={busy} aria-label={tr("Renewal billing period")}>
+							<legend>{tr("Billing")}</legend>
 							<div className="billing-segments">
 								{(["monthly", "yearly"] as const).map((value) => (
 									<label key={value}>
@@ -348,7 +351,7 @@ export function CardlessTrialControls({
 												onDismiss();
 											}}
 										/>
-										<span>{value === "monthly" ? "Monthly" : "Yearly"}</span>
+										<span>{value === "monthly" ? tr("Monthly") : tr("Yearly")}</span>
 									</label>
 								))}
 							</div>
@@ -358,8 +361,8 @@ export function CardlessTrialControls({
 						<div className="billing-renewal-unquoted">
 							<p className="ac-muted" role="status">
 								{previewLoading || busy
-									? "Loading renewal terms…"
-									: "Review the price and first payment date before continuing."}
+									? tr("Loading renewal terms…")
+									: tr("Review the price and first payment date before continuing.")}
 							</p>
 							{previewError && <p role="alert">{previewError}</p>}
 							<button
@@ -372,17 +375,17 @@ export function CardlessTrialControls({
 										: void onAction("quote", { planCode, billingPeriod })
 								}
 							>
-								{enabled ? "Review changes" : "Review renewal"}
+								{enabled ? tr("Review changes") : tr("Review renewal")}
 							</button>
 						</div>
 					) : (
 						<div
 							className="billing-trial-review"
-							aria-label="Review renewal terms"
+							aria-label={tr("Review renewal terms")}
 						>
 							<div className="billing-renewal-timeline">
 								<div>
-									<p className="billing-timeline-label">Today</p>
+									<p className="billing-timeline-label">{tr("Today")}</p>
 									<p className="billing-timeline-amount">
 										{new Intl.NumberFormat("en-US", {
 											style: "currency",
@@ -390,37 +393,37 @@ export function CardlessTrialControls({
 											maximumFractionDigits: 0,
 										}).format(0)}
 									</p>
-									<p className="ac-muted">Your access continues</p>
+									<p className="ac-muted">{tr("Your access continues")}</p>
 								</div>
 								<div>
-									<p className="billing-timeline-label">First payment</p>
+									<p className="billing-timeline-label">{tr("First payment")}</p>
 									<p className="billing-timeline-amount">
 										{formatMonthlyPrice({
 											unitAmount: displayed.amount,
 											currency: displayed.currency,
-										})}
-										<span> / {billingPeriodUnit(displayed.billingPeriod)}</span>
+										},displayLocale)}
+										<span> / {tr(billingPeriodUnit(displayed.billingPeriod))}</span>
 									</p>
 									<p className="ac-muted">
-										{formatBillingTime(displayed.firstChargeAt, timeZone)}
+										{formatBillingTime(displayed.firstChargeAt, timeZone,displayLocale)}
 									</p>
 								</div>
 							</div>
 							<p className="ac-muted">
 								{card
-									? "No payment today. Confirming enables "
-									: "No payment today. Completing card setup enables "}
-								{displayed.billingPeriod} automatic renewal after your current access period.
+									? tr("No payment today. Confirming enables ")
+									: tr("No payment today. Completing card setup enables ")}
+								{displayed.billingPeriod} {tr("automatic renewal after your current access period.")}
 								<br />
-								Cancel before the first payment to avoid a charge.
+								{tr("Cancel before the first payment to avoid a charge.")}
 							</p>
 							{card && (
 								<p className="ac-muted">
-									Card: {card.brand.toUpperCase()} •••• {card.last4}
+									{tr("Card:")} {card.brand.toUpperCase()} •••• {card.last4}
 								</p>
 							)}
 							<p className="billing-tax-note">
-								Taxes, discounts and credits may change the final total.
+								{tr("Taxes, discounts and credits may change the final total.")}
 							</p>
 							<div className="billing-actions">
 								<button
@@ -440,14 +443,14 @@ export function CardlessTrialControls({
 									{preview
 										? card
 											? unchanged
-												? "Renewal is enabled"
+												? tr("Renewal is enabled")
 												: enabled
-													? "Save changes"
-													: "Enable renewal"
-											: "Add card & enable renewal"
+													? tr("Save changes")
+													: tr("Enable renewal")
+											: tr("Add card & enable renewal")
 										: enabled
-											? "Confirm renewal changes"
-											: "Add card & enable renewal"}
+											? tr("Confirm renewal changes")
+											: tr("Add card & enable renewal")}
 								</button>
 								{card && (
 									<button
@@ -456,7 +459,7 @@ export function CardlessTrialControls({
 										disabled={busy}
 										onClick={() => void confirm(false)}
 									>
-										Use a different card
+										{tr("Use a different card")}
 									</button>
 								)}
 							</div>
@@ -472,8 +475,8 @@ export function CardlessTrialControls({
 					onClick={() => void onAction("cancel", {})}
 				>
 					{pending && !trial.renewalEnabled
-						? "Cancel renewal setup"
-						: "Cancel renewal"}
+						? tr("Cancel renewal setup")
+						: tr("Cancel renewal")}
 				</button>
 			)}
 			{onBack && (
@@ -483,7 +486,7 @@ export function CardlessTrialControls({
 					disabled={busy}
 					onClick={onBack}
 				>
-					Not now
+					{tr("Not now")}
 				</button>
 			)}
 		</section>

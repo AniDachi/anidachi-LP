@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteLanguage } from "./site-language";
+import { localizedHref } from "@/lib/hreflang";
 import { createContext, useContext, type ComponentProps } from "react";
 import Link from "next/link";
 import { trackStoreClick } from "@/lib/conversion-events";
@@ -18,9 +20,11 @@ export function InstallLink({
   storePlacement = "install_link",
   ...props
 }: ComponentProps<typeof Link> & { shareHref?: string; storePlacement?: string }) {
+  const lang = useSiteLanguage();
+  const href = typeof props.href==="string" ? localizedHref(props.href,lang) : props.href;
   const panel = useContext(MobileInstallContext);
 
-  return <Link {...props} onClick={(event) => {
+  return <Link {...props} href={href} onClick={(event) => {
     onClick?.(event);
     if (event.defaultPrevented) return;
 
@@ -30,7 +34,7 @@ export function InstallLink({
       typeof window.HTMLDialogElement?.prototype.showModal === "function";
     if (mobile) {
       event.preventDefault();
-      panel.open(shareHref ?? (typeof props.href === "string" ? props.href : INSTALL_HUB_PATH));
+      panel.open(shareHref ? localizedHref(shareHref,lang) : (typeof href === "string" ? href : INSTALL_HUB_PATH));
       return;
     }
     if (isChromeWebStoreUrl(props.href)) trackStoreClick(storePlacement);

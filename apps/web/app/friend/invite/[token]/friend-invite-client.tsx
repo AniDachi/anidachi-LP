@@ -1,4 +1,6 @@
 "use client";
+import { useTranslate } from "@/components/message";
+
 
 import { trackEvent } from "@/lib/gtag";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -32,6 +34,7 @@ function initials(name: string) {
 }
 
 export function FriendInviteClient({ sender, token, ownerUserId, alreadyFriends = false }: Props) {
+  const tr = useTranslate();
   const busyRef = useRef(false);
   const [busy, setBusy] = useState(false);
   const [accepted, setAccepted] = useState(alreadyFriends);
@@ -76,7 +79,7 @@ export function FriendInviteClient({ sender, token, ownerUserId, alreadyFriends 
         throw new Error(
           response.status < 500 && !response.ok && typeof body?.error === "string"
             ? body.error
-            : "Could not add friend. Please try again.",
+            : tr("Could not add friend. Please try again."),
         );
       }
       setAccepted(true);
@@ -85,13 +88,13 @@ export function FriendInviteClient({ sender, token, ownerUserId, alreadyFriends 
       setError(
         err instanceof Error && err.name !== "TypeError"
           ? err.message
-          : "Could not add friend. Please try again.",
+          : tr("Could not add friend. Please try again."),
       );
     } finally {
       busyRef.current = false;
       setBusy(false);
     }
-  }, [token, ownerUserId, accepted]);
+  }, [tr, token, ownerUserId, accepted]);
 
   return (
     <div className="rounded-[20px] border border-ani-line bg-ani-panel p-6 sm:p-8">
@@ -126,19 +129,19 @@ export function FriendInviteClient({ sender, token, ownerUserId, alreadyFriends 
             className="flex min-h-11 items-center gap-2.5 text-base font-medium text-ani-text outline-none"
           >
             <Check className="h-5 w-5 shrink-0 text-ani-progress" aria-hidden />
-            You’re now friends
+            {tr("You’re now friends")}
           </p>
         ) : (
           <>
             {!unavailable && (
               <p className="text-base leading-relaxed text-ani-muted">
-                {needsLogin ? "Sign in to accept this invitation." : "Invites you to be friends"}
+                {needsLogin ? tr("Sign in to accept this invitation.") : tr("Invites you to be friends")}
               </p>
             )}
             {unavailable ? null : needsLogin ? (
               <Button asChild className="mt-6 w-full" size="control" variant="cream">
                 <a href={`/login?next=${encodeURIComponent(`/friend/invite/${encodeURIComponent(token)}`)}`}>
-                  Sign in
+                  {tr("Sign in")}
                 </a>
               </Button>
             ) : (
@@ -156,7 +159,7 @@ export function FriendInviteClient({ sender, token, ownerUserId, alreadyFriends 
                 ) : (
                   <UserPlus className="h-4 w-4" aria-hidden />
                 )}
-                Add friend
+                {tr("Add friend")}
               </Button>
             )}
           </>

@@ -1,0 +1,4066 @@
+{
+  "Profile": [
+    "Perfil",
+    "Profil"
+  ],
+  "Your account": [
+    "Sua conta",
+    "Dein Konto"
+  ],
+  "Account sections": [
+    "Seções da conta",
+    "Kontobereiche"
+  ],
+  "Help and feedback": [
+    "Ajuda e feedback",
+    "Hilfe und Feedback"
+  ],
+  "YOUR SPACE": [
+    "SEU ESPAÇO",
+    "DEIN BEREICH"
+  ],
+  "Open account navigation": [
+    "Abrir menu da conta",
+    "Kontomenü öffnen"
+  ],
+  "Menu": [
+    "Menu",
+    "Menü"
+  ],
+  "Close account navigation": [
+    "Fechar menu da conta",
+    "Kontomenü schließen"
+  ],
+  "Your signed-in account changed. Reload this page.": [
+    "Sua conta mudou. Recarregue a página.",
+    "Konto gewechselt. Lade die Seite neu."
+  ],
+  "Subscription status expired. Please refresh.": [
+    "Status expirado. Atualize a página.",
+    "Abostatus abgelaufen. Bitte aktualisieren."
+  ],
+  "Subscription status updated.": [
+    "Assinatura atualizada.",
+    "Abostatus aktualisiert."
+  ],
+  "Could not load your subscription. Please try again.": [
+    "Não foi possível carregar sua assinatura. Tente de novo.",
+    "Abo konnte nicht geladen werden. Bitte erneut versuchen."
+  ],
+  "Renewal terms could not be confirmed. Please review them again.": [
+    "Confira novamente as condições de renovação.",
+    "Prüfe die Verlängerungsbedingungen erneut."
+  ],
+  "Renewal terms expired. Please review them again.": [
+    "As condições expiraram. Confira novamente.",
+    "Bedingungen abgelaufen. Bitte erneut prüfen."
+  ],
+  "The renewal terms changed. Review the updated price and date, then confirm again.": [
+    "As condições mudaram. Confira o preço e a data antes de confirmar.",
+    "Bedingungen geändert. Prüfe Preis und Datum vor der Bestätigung."
+  ],
+  "Renewal is confirmed. Your current access end date stays the same.": [
+    "Renovação confirmada. A data final do período atual continua a mesma.",
+    "Verlängerung bestätigt. Der laufende Zeitraum bleibt unverändert."
+  ],
+  "Renewal is off. Access continues until the date shown.": [
+    "Renovação desativada. O acesso continua até a data indicada.",
+    "Verlängerung aus. Zugang bis zum angezeigten Datum."
+  ],
+  "Could not confirm renewal. Refresh its status.": [
+    "Não foi possível confirmar a renovação. Atualize o status.",
+    "Verlängerung unbestätigt. Status aktualisieren."
+  ],
+  "Renewal terms unavailable. Please try again.": [
+    "Condições indisponíveis. Tente de novo.",
+    "Bedingungen nicht verfügbar. Bitte erneut versuchen."
+  ],
+  "Could not review the plan change. Please try again.": [
+    "Não foi possível consultar a mudança de plano. Tente de novo.",
+    "Tarifwechsel konnte nicht geprüft werden."
+  ],
+  "Plan change unavailable. Please try again.": [
+    "Mudança de plano indisponível. Tente de novo.",
+    "Tarifwechsel momentan nicht möglich."
+  ],
+  "Could not open Stripe. Please try again.": [
+    "Não foi possível abrir a Stripe. Tente de novo.",
+    "Stripe konnte nicht geöffnet werden."
+  ],
+  "Subscription": [
+    "Assinatura",
+    "Abo"
+  ],
+  "Refresh status": [
+    "Atualizar status",
+    "Status aktualisieren"
+  ],
+  "Contact support": [
+    "Falar com o suporte",
+    "Support kontaktieren"
+  ],
+  "Subscription status unavailable": [
+    "Status da assinatura indisponível",
+    "Abostatus nicht verfügbar"
+  ],
+  "Loading your subscription…": [
+    "Carregando assinatura…",
+    "Abo wird geladen…"
+  ],
+  "Your plan and billing details will appear here.": [
+    "Seu plano e os dados de cobrança aparecerão aqui.",
+    "Hier erscheinen Tarif und Abrechnung."
+  ],
+  "Access request status": [
+    "Status da solicitação de acesso",
+    "Status der Zugangsanfrage"
+  ],
+  "Current account access: {0}.": [
+    "Acesso atual da conta: {0}.",
+    "Aktueller Zugang: {0}."
+  ],
+  "Your {0} access is being prepared. Check this request before starting another checkout.": [
+    "Estamos preparando seu acesso ao {0}. Confira esta solicitação antes de iniciar outro pagamento.",
+    "Dein Zugang zu {0} wird vorbereitet. Prüfe diese Anfrage vor einer weiteren Zahlung."
+  ],
+  "Check access status": [
+    "Verificar acesso",
+    "Zugang prüfen"
+  ],
+  "Current hosting time": [
+    "Tempo disponível para criar salas",
+    "Verbleibende Gastgeberzeit"
+  ],
+  "Hosting time": [
+    "Tempo como anfitrião",
+    "Gastgeberzeit"
+  ],
+  "You’re already in a room. Return to it before creating another.": [
+    "Você já está em uma sala. Volte a ela antes de criar outra.",
+    "Du bist schon in einem Raum. Kehre zuerst dorthin zurück."
+  ],
+  "{0} host minutes remaining today. Resets at 00:00 UTC.{1}": [
+    "Hoje você ainda tem {0} min como anfitrião. O saldo é renovado às 00:00 UTC.{1}",
+    "Heute noch {0} Minuten als Gastgeber. Zurücksetzung um 00:00 UTC.{1}"
+  ],
+  "Your hosting access has no daily time limit.": [
+    "Você pode criar salas sem limite diário.",
+    "Du hast kein tägliches Zeitlimit."
+  ],
+  "Your current plan’s hosting rules apply.": [
+    "Valem as regras do plano atual.",
+    "Es gelten die Regeln deines Tarifs."
+  ],
+  "Checking current hosting time…": [
+    "Consultando tempo disponível…",
+    "Zeit wird geprüft…"
+  ],
+  "Hosting time is unavailable. Try again to check your access.": [
+    "Tempo indisponível. Tente de novo.",
+    "Zeit nicht verfügbar. Bitte erneut versuchen."
+  ],
+  "Refresh hosting time": [
+    "Atualizar tempo disponível",
+    "Zeit aktualisieren"
+  ],
+  "Current access": [
+    "Acesso atual",
+    "Aktueller Zugang"
+  ],
+  "Join friends for free": [
+    "Entre de graça nas salas de amigos",
+    "Freunden kostenlos beitreten"
+  ],
+  "Your account access": [
+    "Acesso da sua conta",
+    "Dein Kontozugang"
+  ],
+  "Your saved history stays available.": [
+    "Seu histórico salvo continua disponível.",
+    "Dein gespeicherter Verlauf bleibt verfügbar."
+  ],
+  "No recurring subscription is linked to this account.": [
+    "Esta conta não tem assinatura recorrente.",
+    "Für dieses Konto besteht kein laufendes Abo."
+  ],
+  "Watch together": [
+    "Assistam juntos",
+    "Gemeinsam schauen"
+  ],
+  "Explore your plans": [
+    "Conheça os planos",
+    "Tarife entdecken"
+  ],
+  "Explore Plus and Pro for hosting without a daily time limit and personal watch history.": [
+    "Com Plus e Pro, crie salas sem limite diário e salve seu histórico.",
+    "Plus und Pro bieten Räume ohne Tageslimit und einen persönlichen Verlauf."
+  ],
+  "Explore Plus and Pro for your own rooms and more.": [
+    "Conheça o Plus e o Pro para criar salas e muito mais.",
+    "Entdecke Plus und Pro für eigene Räume und mehr."
+  ],
+  "Check your hosting access and explore plan options.": [
+    "Confira seu acesso e compare os planos.",
+    "Prüfe deinen Zugang und vergleiche Tarife."
+  ],
+  "See available subscription options.": [
+    "Veja as opções de assinatura.",
+    "Abo-Optionen ansehen."
+  ],
+  "View plans": [
+    "Ver planos",
+    "Tarife ansehen"
+  ],
+  "How to watch": [
+    "Como assistir",
+    "So funktioniert es"
+  ],
+  "What’s included with Free": [
+    "O que o Free inclui",
+    "Das bietet Free"
+  ],
+  "Free includes 30 host minutes per UTC day for up to 4 people. Time counts with a guest present, including while paused; waiting alone uses no time. Resets at 00:00 UTC with no carryover. Joining friends does not spend your own hosting time.": [
+    "O Free inclui 30 minutos por dia para salas de até quatro pessoas. O tempo conta enquanto houver um convidado, mesmo em pausa. Esperar sozinho ou entrar em outra sala não consome tempo. O saldo é renovado às 00:00 UTC e não acumula.",
+    "Free bietet täglich 30 Minuten für bis zu vier Personen. Die Zeit läuft mit Gästen auch bei Pause. Allein warten und anderen beitreten kostet keine Zeit. Täglich um 00:00 UTC beginnt das Kontingent neu. Restzeit verfällt."
+  ],
+  "Refresh to check your current hosting access.": [
+    "Atualize para conferir se pode criar salas.",
+    "Aktualisiere die Seite, um deinen Zugang zu prüfen."
+  ],
+  "Join a Plus or Pro host for free. Creating your own room needs Plus or Pro.": [
+    "Entre de graça na sala de um assinante Plus ou Pro. Para criar sua sala, assine Plus ou Pro.",
+    "Tritt Plus- oder Pro-Räumen gratis bei. Für eigene Räume brauchst du Plus oder Pro."
+  ],
+  "Host for 30 minutes a day once a guest joins. Waiting alone does not use that time, and pausing the video does not stop it. A warning appears with five minutes left.": [
+    "Você tem 30 minutos por dia a partir da entrada de um convidado. A espera sozinho não conta. Pausar o vídeo não para o relógio. Avisamos quando faltarem cinco minutos.",
+    "Ab dem ersten Gast hast du täglich 30 Minuten. Allein warten zählt nicht, Pausen zählen mit. Fünf Minuten vor Schluss erhältst du einen Hinweis."
+  ],
+  "Up to 4 people in a room, including you.": [
+    "Até quatro pessoas, contando com você.",
+    "Bis zu vier Personen inklusive dir."
+  ],
+  "Join friends for free. Refresh to check your current hosting access.": [
+    "Entre de graça na sala de amigos. Atualize para conferir seu acesso.",
+    "Freunden gratis beitreten. Aktualisiere deinen Zugang."
+  ],
+  "No new watch history. You can still view and delete anything already saved.": [
+    "Novos vídeos não são salvos. Você ainda pode consultar e excluir o histórico existente.",
+    "Kein neuer Verlauf. Gespeicherte Einträge kannst du ansehen und löschen."
+  ],
+  "Invite by link. Push invites, room names, and more than one group need Plus or Pro.": [
+    "Convide por link. Convites por notificação, nomes de salas e vários grupos exigem Plus ou Pro.",
+    "Einladen per Link. Push-Einladungen, Raumnamen und mehrere Gruppen erfordern Plus oder Pro."
+  ],
+  "{0} subscription": [
+    "Assinatura {0}",
+    "{0}-Abo"
+  ],
+  "Complete payment in Stripe": [
+    "Concluir pagamento na Stripe",
+    "Zahlung bei Stripe abschließen"
+  ],
+  "Yearly billing is available after your discount ends.": [
+    "A cobrança anual estará disponível quando o desconto terminar.",
+    "Jährliche Zahlung ist nach Ablauf des Rabatts verfügbar."
+  ],
+  "Yearly billing": [
+    "Cobrança anual",
+    "Jährliche Zahlung"
+  ],
+  "Keep your access end date. Review the yearly total before confirming.": [
+    "A data final do acesso atual continua a mesma. Confira o total anual antes de confirmar.",
+    "Das Zugangsende bleibt gleich. Prüfe den Jahresbetrag."
+  ],
+  "Switch to yearly billing": [
+    "Mudar para cobrança anual",
+    "Zur jährlichen Zahlung wechseln"
+  ],
+  "Switch to": [
+    "Mudar para",
+    "Wechseln zu"
+  ],
+  "Review plan change": [
+    "Revisar mudança de plano",
+    "Tarifwechsel prüfen"
+  ],
+  "after your current access period. Taxes, discounts and credits may change the final total.": [
+    "após o período atual. Impostos, descontos e créditos podem alterar o total.",
+    "nach dem laufenden Zeitraum. Steuern, Rabatte und Guthaben können den Betrag ändern."
+  ],
+  "Your current access ends": [
+    "Seu acesso atual termina em",
+    "Dein Zugang endet am"
+  ],
+  ". No extension of this period.": [
+    ". Este período não será prorrogado.",
+    ". Dieser Zeitraum verlängert sich nicht."
+  ],
+  "Your renewal stays canceled.": [
+    "A renovação continua cancelada.",
+    "Die Verlängerung bleibt deaktiviert."
+  ],
+  "Your subscription renews automatically on that date.": [
+    "Sua assinatura será renovada automaticamente nessa data.",
+    "Dein Abo verlängert sich an diesem Tag automatisch."
+  ],
+  "Confirm plan change": [
+    "Confirmar mudança",
+    "Wechsel bestätigen"
+  ],
+  "Keep current plan": [
+    "Manter plano atual",
+    "Tarif behalten"
+  ],
+  "Renewal": [
+    "Renovação",
+    "Verlängerung"
+  ],
+  "Cancel before your first payment to avoid a charge. Access stays until the date shown.": [
+    "Cancele antes do primeiro pagamento para evitar cobranças. O acesso continua até a data indicada.",
+    "Vor der ersten Zahlung kündigen, um Kosten zu vermeiden. Zugang bis zum angegebenen Datum."
+  ],
+  "Confirm cancellation in Stripe to stop future renewals.": [
+    "Confirme o cancelamento na Stripe para interromper as renovações.",
+    "Bestätige die Kündigung bei Stripe."
+  ],
+  "Cancel renewal": [
+    "Cancelar renovação",
+    "Verlängerung kündigen"
+  ],
+  "Restore renewal": [
+    "Reativar renovação",
+    "Verlängerung reaktivieren"
+  ],
+  "Subscription history": [
+    "Histórico de assinaturas",
+    "Aboverlauf"
+  ],
+  "subscription": [
+    "assinatura",
+    "Abo"
+  ],
+  "Price unavailable": [
+    "Preço indisponível",
+    "Preis nicht verfügbar"
+  ],
+  "Compare plans": [
+    "Comparar planos",
+    "Tarife vergleichen"
+  ],
+  "First {0} payment": [
+    "Primeiro pagamento de {0}",
+    "Erste Zahlung für {0}"
+  ],
+  "Plan price": [
+    "Preço do plano",
+    "Tarifpreis"
+  ],
+  "Access ends": [
+    "Fim do acesso",
+    "Zugang endet"
+  ],
+  "Access ended": [
+    "Acesso encerrado",
+    "Zugang beendet"
+  ],
+  "Your local time": [
+    "Seu horário local",
+    "Deine Ortszeit"
+  ],
+  "Amount unavailable": [
+    "Valor indisponível",
+    "Betrag nicht verfügbar"
+  ],
+  "40% off your next monthly renewal only. Later renewals remain at the regular price. ": [
+    "40% de desconto só na próxima renovação mensal. Depois, vale o preço normal. ",
+    "40 % Rabatt nur auf die nächste monatliche Verlängerung. Danach gilt der reguläre Preis. "
+  ],
+  "This discount applies to monthly billing only.": [
+    "Desconto válido apenas na cobrança mensal.",
+    "Nur bei monatlicher Zahlung."
+  ],
+  "40% off your next eligible monthly renewal only. Later renewals remain at the regular price.": [
+    "40% de desconto só na próxima renovação mensal elegível. Depois, vale o preço normal.",
+    "40 % Rabatt nur auf die nächste berechtigte Monatsverlängerung. Danach regulärer Preis."
+  ],
+  "Your one-time first-month discount is applied. Later renewals remain at the regular price.": [
+    "Desconto aplicado ao primeiro mês. Depois, vale o preço normal.",
+    "Rabatt im ersten Monat angewendet. Danach regulärer Preis."
+  ],
+  "ANIHUNT40: 40% off until": [
+    "ANIHUNT40: 40% de desconto até",
+    "ANIHUNT40: 40 % Rabatt bis"
+  ],
+  ". Monthly renewal continues at the regular price after that.": [
+    ". Depois, a renovação mensal segue pelo preço normal.",
+    ". Danach monatlich zum regulären Preis."
+  ],
+  "A renewal change is being confirmed. Check the controls below for its current status.": [
+    "Confirmando alteração da renovação. Consulte o status abaixo.",
+    "Verlängerungsänderung wird bestätigt. Status siehe unten."
+  ],
+  "Renewal is enabled. Your first payment is scheduled for the date shown.": [
+    "Renovação ativa. Primeiro pagamento na data indicada.",
+    "Verlängerung aktiv. Erste Zahlung am angezeigten Datum."
+  ],
+  "No automatic charge. Access ends after 3 days unless you choose to enable renewal.": [
+    "Sem cobrança automática. O acesso termina em três dias se você não ativar a renovação.",
+    "Keine automatische Zahlung. Ohne Verlängerung endet der Zugang nach drei Tagen."
+  ],
+  "No payment scheduled. Access continues until the date shown.": [
+    "Sem pagamento agendado. Acesso até a data indicada.",
+    "Keine Zahlung geplant. Zugang bis zum angegebenen Datum."
+  ],
+  "Renews automatically after your current access period.": [
+    "Renovação automática após o período atual.",
+    "Automatische Verlängerung nach diesem Zeitraum."
+  ],
+  "Renewal is canceled. Access continues until the date shown.": [
+    "Renovação cancelada. Acesso até a data indicada.",
+    "Verlängerung gekündigt. Zugang bis zum angegebenen Datum."
+  ],
+  "Renews automatically.": [
+    "Renovação automática.",
+    "Automatische Verlängerung."
+  ],
+  "Your payment is being confirmed. Temporary access lasts at most until": [
+    "Confirmando pagamento. O acesso temporário vai, no máximo, até",
+    "Zahlung wird geprüft. Vorläufiger Zugang längstens bis"
+  ],
+  "(your local time).": [
+    "(horário local).",
+    "(Ortszeit)."
+  ],
+  "Your first payment needs attention. Complete payment in Stripe to activate this subscription.": [
+    "Conclua o primeiro pagamento na Stripe para ativar a assinatura.",
+    "Schließe die erste Zahlung bei Stripe ab, um das Abo zu aktivieren."
+  ],
+  "Your access period has ended. Check your current account access before creating a room.": [
+    "Seu acesso terminou. Confira sua conta antes de criar uma sala.",
+    "Zugang abgelaufen. Prüfe dein Konto, bevor du einen Raum erstellst."
+  ],
+  "Your payment needs attention. Paid features may be unavailable; contact support if you need help.": [
+    "Confira o pagamento. Recursos pagos podem estar indisponíveis. Se precisar, fale com o suporte.",
+    "Prüfe die Zahlung. Bezahlte Funktionen sind eventuell gesperrt. Der Support hilft dir weiter."
+  ],
+  "Taxes, discounts and credits may change the final total.": [
+    "Impostos, descontos e créditos podem alterar o total.",
+    "Steuern, Rabatte und Guthaben können den Betrag ändern."
+  ],
+  "Your access changed. Refresh subscription status before continuing.": [
+    "Seu acesso mudou. Atualize o status antes de continuar.",
+    "Zugang geändert. Bitte Status aktualisieren."
+  ],
+  "Confirming your renewal": [
+    "Confirmando renovação",
+    "Verlängerung wird bestätigt"
+  ],
+  "Refresh status to check this change before continuing.": [
+    "Atualize o status antes de continuar.",
+    "Aktualisiere zuerst den Status."
+  ],
+  "Confirming your change": [
+    "Confirmando alteração",
+    "Änderung wird bestätigt"
+  ],
+  "Manage renewal": [
+    "Gerenciar renovação",
+    "Verlängerung verwalten"
+  ],
+  "Keep": [
+    "Manter",
+    "Weiterhin"
+  ],
+  "active": [
+    "ativo",
+    "nutzen"
+  ],
+  "Your access is active. Renewal is enabled.": [
+    "Acesso ativo. Renovação ativada.",
+    "Zugang aktiv. Verlängerung an."
+  ],
+  "Your access is active. Renewal is off.": [
+    "Acesso ativo. Renovação desativada.",
+    "Zugang aktiv. Verlängerung aus."
+  ],
+  "Renewal remains enabled until cancellation is confirmed. Check its status below.": [
+    "A renovação continua ativa até a confirmação do cancelamento. Veja o status abaixo.",
+    "Bis zur Kündigungsbestätigung bleibt die Verlängerung aktiv. Status siehe unten."
+  ],
+  "Cancellation is still being confirmed. Check its status below.": [
+    "Aguardando confirmação do cancelamento. Confira abaixo.",
+    "Kündigung noch unbestätigt. Status siehe unten."
+  ],
+  "Card setup or renewal confirmation is unfinished. Check its status, resume setup, or cancel this change.": [
+    "Cadastro do cartão ou confirmação pendente. Confira o status, continue ou cancele.",
+    "Karte oder Verlängerung noch nicht bestätigt. Prüfe den Status, fahre fort oder brich ab."
+  ],
+  ". First payment:": [
+    ". Primeiro pagamento:",
+    ". Erste Zahlung:"
+  ],
+  ". Completing setup enables automatic renewal from that date.": [
+    ". Ao concluir, você ativa a renovação automática a partir dessa data.",
+    ". Mit Abschluss aktivierst du ab diesem Datum die automatische Verlängerung."
+  ],
+  "Check renewal status": [
+    "Verificar renovação",
+    "Verlängerung prüfen"
+  ],
+  "Resume card setup": [
+    "Continuar cadastro do cartão",
+    "Karteneinrichtung fortsetzen"
+  ],
+  "Renewal plan": [
+    "Plano de renovação",
+    "Verlängerungstarif"
+  ],
+  "Plan": [
+    "Plano",
+    "Tarif"
+  ],
+  "Renewal billing period": [
+    "Período da renovação",
+    "Verlängerungszeitraum"
+  ],
+  "Billing": [
+    "Cobrança",
+    "Abrechnung"
+  ],
+  "Monthly": [
+    "Mensal",
+    "Monatlich"
+  ],
+  "Yearly": [
+    "Anual",
+    "Jährlich"
+  ],
+  "Loading renewal terms…": [
+    "Carregando condições…",
+    "Bedingungen werden geladen…"
+  ],
+  "Review the price and first payment date before continuing.": [
+    "Confira o preço e a data do primeiro pagamento.",
+    "Prüfe Preis und erstes Zahlungsdatum."
+  ],
+  "Review changes": [
+    "Revisar alterações",
+    "Änderungen prüfen"
+  ],
+  "Review renewal": [
+    "Revisar renovação",
+    "Verlängerung prüfen"
+  ],
+  "Review renewal terms": [
+    "Conferir condições de renovação",
+    "Verlängerungsbedingungen prüfen"
+  ],
+  "Today": [
+    "Hoje",
+    "Heute"
+  ],
+  "Your access continues": [
+    "Seu acesso continua",
+    "Dein Zugang bleibt bestehen"
+  ],
+  "First payment": [
+    "Primeiro pagamento",
+    "Erste Zahlung"
+  ],
+  "No payment today. Confirming enables ": [
+    "Nada a pagar hoje. Ao confirmar, você ativa a ",
+    "Heute keine Zahlung. Mit der Bestätigung aktivierst du die "
+  ],
+  "No payment today. Completing card setup enables ": [
+    "Nada a pagar hoje. Ao cadastrar o cartão, você ativa a ",
+    "Heute keine Zahlung. Mit der Karte aktivierst du die "
+  ],
+  "automatic renewal after your current access period.": [
+    "renovação automática após o período atual.",
+    "automatische Verlängerung nach diesem Zeitraum."
+  ],
+  "Cancel before the first payment to avoid a charge.": [
+    "Cancele antes do primeiro pagamento para evitar a cobrança.",
+    "Vor der ersten Zahlung kündigen, um Kosten zu vermeiden."
+  ],
+  "Card:": [
+    "Cartão:",
+    "Karte:"
+  ],
+  "Renewal is enabled": [
+    "Renovação ativada",
+    "Verlängerung aktiv"
+  ],
+  "Save changes": [
+    "Salvar alterações",
+    "Änderungen speichern"
+  ],
+  "Enable renewal": [
+    "Ativar renovação",
+    "Verlängerung aktivieren"
+  ],
+  "Add card & enable renewal": [
+    "Adicionar cartão e ativar renovação",
+    "Karte hinzufügen und Verlängerung aktivieren"
+  ],
+  "Confirm renewal changes": [
+    "Confirmar alterações",
+    "Änderungen bestätigen"
+  ],
+  "Use a different card": [
+    "Usar outro cartão",
+    "Andere Karte verwenden"
+  ],
+  "Cancel renewal setup": [
+    "Cancelar configuração",
+    "Einrichtung abbrechen"
+  ],
+  "Not now": [
+    "Agora não",
+    "Jetzt nicht"
+  ],
+  "Date unavailable": [
+    "Data indisponível",
+    "Datum nicht verfügbar"
+  ],
+  "the regular price": [
+    "o preço normal",
+    "der reguläre Preis"
+  ],
+  "Next month only. Then {0}.": [
+    "Só no próximo mês. Depois, {0}.",
+    "Nur nächsten Monat. Danach {0}."
+  ],
+  "Your next renewal is at the regular price.": [
+    "Próxima renovação pelo preço normal.",
+    "Nächste Verlängerung zum regulären Preis."
+  ],
+  "First-month discount applied. Next renewal at the regular price.": [
+    "Desconto no primeiro mês aplicado. Próxima renovação pelo preço normal.",
+    "Erster Monat rabattiert. Danach regulärer Preis."
+  ],
+  "Discount ends {0}. Then {1}.": [
+    "Desconto até {0}. Depois, {1}.",
+    "Rabatt bis {0}. Danach {1}."
+  ],
+  "Next payment": [
+    "Próximo pagamento",
+    "Nächste Zahlung"
+  ],
+  "Access until": [
+    "Acesso até",
+    "Zugang bis"
+  ],
+  "No renewal payments": [
+    "Sem cobrança de renovação",
+    "Keine Verlängerungszahlung"
+  ],
+  "Amount": [
+    "Valor",
+    "Betrag"
+  ],
+  "% off": [
+    "% de desconto",
+    " % Rabatt"
+  ],
+  "Monthly billing": [
+    "Cobrança mensal",
+    "Monatliche Zahlung"
+  ],
+  "Refresh status to check your next payment.": [
+    "Atualize para consultar o próximo pagamento.",
+    "Aktualisieren, um die nächste Zahlung zu sehen."
+  ],
+  "Access active": [
+    "Acesso ativo",
+    "Zugang aktiv"
+  ],
+  "Renewal off": [
+    "Renovação desativada",
+    "Verlängerung aus"
+  ],
+  "Active subscription": [
+    "Assinatura ativa",
+    "Aktives Abo"
+  ],
+  "{0} · Your local time": [
+    "{0} · Horário local",
+    "{0} · Ortszeit"
+  ],
+  "Paid until": [
+    "Pago até",
+    "Bezahlt bis"
+  ],
+  "A renewal change is being confirmed.": [
+    "Confirmando alteração da renovação.",
+    "Verlängerungsänderung wird bestätigt."
+  ],
+  "No automatic charges.": [
+    "Sem cobrança automática.",
+    "Keine automatischen Zahlungen."
+  ],
+  "No further renewal payments. {0} stays active until this date.": [
+    "Sem novas cobranças. {0} continua ativo até esta data.",
+    "Keine weiteren Zahlungen. {0} bleibt bis dahin aktiv."
+  ],
+  "Renews automatically. Cancel anytime.": [
+    "Renovação automática. Cancele quando quiser.",
+    "Automatische Verlängerung. Jederzeit kündbar."
+  ],
+  "Your first payment is being confirmed.": [
+    "Confirmando o primeiro pagamento.",
+    "Erste Zahlung wird bestätigt."
+  ],
+  "Payment has not been completed.": [
+    "Pagamento pendente.",
+    "Zahlung offen."
+  ],
+  "Your access period has ended.": [
+    "Seu período de acesso terminou.",
+    "Dein Zugang ist abgelaufen."
+  ],
+  "This subscription is paused.": [
+    "Assinatura pausada.",
+    "Abo pausiert."
+  ],
+  "Refresh your status or contact support for help.": [
+    "Atualize o status ou fale com o suporte.",
+    "Status aktualisieren oder Support kontaktieren."
+  ],
+  "Renewal pending": [
+    "Renovação pendente",
+    "Verlängerung ausstehend"
+  ],
+  "Manage your renewal": [
+    "Gerencie sua renovação",
+    "Verlängerung verwalten"
+  ],
+  "Keep watching together": [
+    "Continue assistindo com amigos",
+    "Weiter zusammen schauen"
+  ],
+  "Manage your plan": [
+    "Gerencie seu plano",
+    "Tarif verwalten"
+  ],
+  "Confirming your payment": [
+    "Confirmando pagamento",
+    "Zahlung wird bestätigt"
+  ],
+  "Complete your payment": [
+    "Conclua o pagamento",
+    "Zahlung abschließen"
+  ],
+  "Check your subscription": [
+    "Confira sua assinatura",
+    "Abo prüfen"
+  ],
+  "Review the pending change and check its status.": [
+    "Confira a alteração pendente e o status.",
+    "Offene Änderung und Status prüfen."
+  ],
+  "Review or cancel your renewal before the first payment.": [
+    "Confira ou cancele a renovação antes do primeiro pagamento.",
+    "Verlängerung vor der ersten Zahlung prüfen oder kündigen."
+  ],
+  "Keep {0} after your current access period.": [
+    "Mantenha o {0} após o período atual.",
+    "{0} nach diesem Zeitraum behalten."
+  ],
+  "Manage renewal and billing preferences.": [
+    "Gerencie renovação e cobrança.",
+    "Verlängerung und Zahlung verwalten."
+  ],
+  "Temporary access lasts at most until {0}. This is not yet a paid period.": [
+    "Acesso temporário até, no máximo, {0}. O período pago ainda não começou.",
+    "Vorläufiger Zugang längstens bis {0}. Der bezahlte Zeitraum hat noch nicht begonnen."
+  ],
+  "Complete payment in Stripe to activate {0}.": [
+    "Conclua o pagamento na Stripe para ativar o {0}.",
+    "Zahlung bei Stripe abschließen, um {0} zu aktivieren."
+  ],
+  "You can still join friends for free.": [
+    "Você ainda pode entrar de graça na sala de amigos.",
+    "Du kannst Freunden weiterhin gratis beitreten."
+  ],
+  "Your current account access is {0}.": [
+    "Seu acesso atual é {0}.",
+    "Dein aktueller Zugang ist {0}."
+  ],
+  "View renewal status": [
+    "Ver status da renovação",
+    "Verlängerungsstatus"
+  ],
+  "Set up renewal": [
+    "Configurar renovação",
+    "Verlängerung einrichten"
+  ],
+  "Manage access": [
+    "Gerenciar acesso",
+    "Zugang verwalten"
+  ],
+  "Manage subscription": [
+    "Gerenciar assinatura",
+    "Abo verwalten"
+  ],
+  "Active until {0}": [
+    "Ativo até {0}",
+    "Aktiv bis {0}"
+  ],
+  "40% off your next monthly renewal only.": [
+    "40% de desconto só na próxima renovação mensal.",
+    "40 % Rabatt nur auf die nächste Monatsverlängerung."
+  ],
+  "40% off your first 3 months.": [
+    "40% de desconto nos três primeiros meses.",
+    "40 % Rabatt in den ersten drei Monaten."
+  ],
+  "Then": [
+    "Depois",
+    "Danach"
+  ],
+  "/ month.": [
+    "/ mês.",
+    "/ Monat."
+  ],
+  " Then the regular monthly price.": [
+    " Depois, vale o preço mensal normal.",
+    " Danach regulärer Monatspreis."
+  ],
+  "Refresh to check your discount and next payment.": [
+    "Atualize para consultar o desconto e o próximo pagamento.",
+    "Aktualisieren, um Rabatt und nächste Zahlung zu sehen."
+  ],
+  "Current account access:": [
+    "Acesso atual:",
+    "Aktueller Zugang:"
+  ],
+  "View billing details": [
+    "Ver detalhes da cobrança",
+    "Zahlungsdetails"
+  ],
+  "Your": [
+    "Seu",
+    "Dein"
+  ],
+  "access period": [
+    "período de acesso",
+    "Zugangszeitraum"
+  ],
+  "has ended.": [
+    "terminou.",
+    "ist abgelaufen."
+  ],
+  "Free includes daily host time. Choose Plus or Pro for hosting without a daily time limit.": [
+    "O Free inclui tempo diário para criar salas. Com Plus ou Pro, não há limite diário.",
+    "Free bietet täglich Gastgeberzeit. Plus und Pro haben kein Tageslimit."
+  ],
+  "Choose Plus or Pro to create rooms again.": [
+    "Escolha Plus ou Pro para voltar a criar salas.",
+    "Mit Plus oder Pro kannst du wieder Räume erstellen."
+  ],
+  "Check your current hosting access, or explore Plus and Pro.": [
+    "Confira seu acesso ou conheça o Plus e o Pro.",
+    "Prüfe deinen Zugang oder entdecke Plus und Pro."
+  ],
+  "Choose a plan": [
+    "Escolher plano",
+    "Tarif wählen"
+  ],
+  "Current plan": [
+    "Plano atual",
+    "Aktueller Tarif"
+  ],
+  "Report a bug": [
+    "Informar um erro",
+    "Fehler melden"
+  ],
+  "Something not working? Tell us what happened so we can fix it.": [
+    "Algo não funcionou? Conte o que aconteceu para podermos corrigir.",
+    "Etwas funktioniert nicht? Beschreibe das Problem, damit wir es beheben können."
+  ],
+  "Bug report tips": [
+    "Dicas para relatar erros",
+    "Tipps zur Fehlermeldung"
+  ],
+  "Help us reproduce it": [
+    "Ajude a reproduzir o erro",
+    "Hilf uns, den Fehler nachzustellen"
+  ],
+  "Include the steps that led to the problem. A page link, your browser and AniDachi extension version can help us find the cause.": [
+    "Descreva os passos até o erro. Inclua o link, o navegador e a versão da extensão se puder.",
+    "Beschreibe die Schritte bis zum Fehler. Link, Browser und Erweiterungsversion helfen uns."
+  ],
+  "Have an idea instead?": [
+    "Quer sugerir uma ideia?",
+    "Lieber eine Idee teilen?"
+  ],
+  "Suggest a new feature or an improvement to AniDachi.": [
+    "Sugira uma função ou melhoria para o AniDachi.",
+    "Schlage eine Funktion oder Verbesserung vor."
+  ],
+  "Share an idea": [
+    "Sugerir uma ideia",
+    "Idee teilen"
+  ],
+  "Other questions?": [
+    "Outras dúvidas?",
+    "Weitere Fragen?"
+  ],
+  "For account, billing or privacy questions, contact our support.": [
+    "Para dúvidas sobre conta, cobrança ou privacidade, fale com o suporte.",
+    "Bei Fragen zu Konto, Zahlung oder Datenschutz hilft der Support."
+  ],
+  "What would make AniDachi better for you? We read every suggestion.": [
+    "Como podemos melhorar o AniDachi? Lemos todas as sugestões.",
+    "Was würde AniDachi besser machen? Wir lesen jeden Vorschlag."
+  ],
+  "Suggestion tips": [
+    "Dicas para sugestões",
+    "Tipps für Vorschläge"
+  ],
+  "Start with the problem": [
+    "Comece pelo problema",
+    "Beschreibe zuerst das Problem"
+  ],
+  "Tell us what you were trying to do, what got in the way, and how you would like it to work.": [
+    "Conte o que tentou fazer, qual foi a dificuldade e como gostaria que funcionasse.",
+    "Was wolltest du tun, was hat dich daran gehindert und wie sollte es funktionieren?"
+  ],
+  "Something not working?": [
+    "Algo não funciona?",
+    "Etwas funktioniert nicht?"
+  ],
+  "Report a problem with AniDachi so we can investigate and fix it.": [
+    "Relate o problema para investigarmos e corrigirmos.",
+    "Melde das Problem, damit wir es prüfen und beheben können."
+  ],
+  "AniDachi user": [
+    "Usuário do AniDachi",
+    "AniDachi-Nutzer"
+  ],
+  "HELP": [
+    "AJUDA",
+    "HILFE"
+  ],
+  "Get started with AniDachi": [
+    "Primeiros passos no AniDachi",
+    "Erste Schritte mit AniDachi"
+  ],
+  "A watch party runs in the Chrome extension, in each person’s own streaming tab. Open a title, then use the same controls shown below.": [
+    "Cada pessoa assiste na própria aba com a extensão do Chrome. Abra um vídeo e experimente os controles abaixo.",
+    "Alle schauen mit der Chrome-Erweiterung im eigenen Tab. Öffne ein Video und probiere die folgenden Funktionen aus."
+  ],
+  "Before the room starts": [
+    "Antes de começar",
+    "Vor dem Start"
+  ],
+  "Sign in to the streaming service with your own account. AniDachi does not share logins.": [
+    "Entre na plataforma com sua conta. O AniDachi não compartilha dados de acesso.",
+    "Melde dich mit deinem eigenen Konto beim Streamingdienst an. AniDachi teilt keine Zugangsdaten."
+  ],
+  "Open the same on-demand title on a": [
+    "Abra o mesmo título sob demanda em uma",
+    "Öffnet denselben Titel bei einem"
+  ],
+  "supported streaming service": [
+    "plataforma compatível",
+    "unterstützten Streamingdienst"
+  ],
+  ". On YouTube, open the full watch page. Shorts, embeds, and browse/homepage previews do not sync.": [
+    ". No YouTube, abra a página do vídeo. Shorts, vídeos incorporados e prévias não sincronizam.",
+    ". Öffne auf YouTube die Videoseite. Shorts, Einbettungen und Vorschauen werden nicht synchronisiert."
+  ],
+  "Sync resumes automatically after ads. If your browser blocks playback, click Resume sync in the player.": [
+    "A sincronização volta após os anúncios. Se o navegador bloquear o vídeo, clique em Retomar sincronização.",
+    "Nach Werbung läuft die Synchronisierung weiter. Bei blockierter Wiedergabe klicke auf „Resume sync“."
+  ],
+  "Join a Free, Plus, or Pro host for free.": [
+    "Entre de graça em salas Free, Plus ou Pro.",
+    "Free-, Plus- und Pro-Räumen gratis beitreten."
+  ],
+  "Friends & Groups": [
+    "Amigos e grupos",
+    "Freunde und Gruppen"
+  ],
+  "Watch Library": [
+    "Biblioteca",
+    "Mediathek"
+  ],
+  "Still need help?": [
+    "Ainda precisa de ajuda?",
+    "Noch Fragen?"
+  ],
+  "Tell us what happened and include your browser and extension version when useful.": [
+    "Conte o que aconteceu e, se possível, informe o navegador e a versão da extensão.",
+    "Beschreibe das Problem und nenne möglichst Browser und Erweiterungsversion."
+  ],
+  "Invalid sent invitations": [
+    "Convites inválidos",
+    "Ungültige Einladungen"
+  ],
+  "Could not refresh sent invitations. Please retry.": [
+    "Não foi possível atualizar os convites enviados.",
+    "Gesendete Einladungen konnten nicht aktualisiert werden."
+  ],
+  "Inbox loaded, but read status could not be updated.": [
+    "Caixa de entrada carregada. Falha ao atualizar o status de leitura.",
+    "Postfach geladen. Lesestatus nicht aktualisiert."
+  ],
+  "Could not load invites": [
+    "Falha ao carregar convites",
+    "Einladungen nicht geladen"
+  ],
+  "Invites loaded, but read status could not be updated.": [
+    "Convites carregados. Falha ao atualizar o status de leitura.",
+    "Einladungen geladen. Lesestatus nicht aktualisiert."
+  ],
+  "Could not load more invites": [
+    "Falha ao carregar mais convites",
+    "Weitere Einladungen nicht geladen"
+  ],
+  "Action failed": [
+    "A ação falhou",
+    "Aktion fehlgeschlagen"
+  ],
+  "Invite declined.": [
+    "Convite recusado.",
+    "Einladung abgelehnt."
+  ],
+  "Notifications": [
+    "Notificações",
+    "Benachrichtigungen"
+  ],
+  "Room invitations and friend requests.": [
+    "Convites para salas e pedidos de amizade.",
+    "Raumeinladungen und Freundschaftsanfragen."
+  ],
+  "Refresh": [
+    "Atualizar",
+    "Aktualisieren"
+  ],
+  "Invitation view": [
+    "Convites",
+    "Einladungen"
+  ],
+  "Incoming": [
+    "Recebidos",
+    "Erhalten"
+  ],
+  "Sent": [
+    "Enviados",
+    "Gesendet"
+  ],
+  "Incoming invitations": [
+    "Convites recebidos",
+    "Erhaltene Einladungen"
+  ],
+  "Loading invitations…": [
+    "Carregando convites…",
+    "Einladungen werden geladen…"
+  ],
+  "Room invites": [
+    "Convites para salas",
+    "Raumeinladungen"
+  ],
+  "Friend requests": [
+    "Pedidos de amizade",
+    "Freundschaftsanfragen"
+  ],
+  "More invitations available": [
+    "Há mais convites",
+    "Weitere Einladungen verfügbar"
+  ],
+  "Nothing waiting for a reply": [
+    "Nenhuma resposta pendente",
+    "Keine offenen Anfragen"
+  ],
+  "Load more invitations to find the remaining requests.": [
+    "Carregue mais convites para ver os pedidos restantes.",
+    "Lade weitere Einladungen, um die übrigen Anfragen zu sehen."
+  ],
+  "New room invitations and friend requests will appear here.": [
+    "Novos convites e pedidos de amizade aparecerão aqui.",
+    "Neue Einladungen und Freundschaftsanfragen erscheinen hier."
+  ],
+  "Missed invitations": [
+    "Convites perdidos",
+    "Verpasste Einladungen"
+  ],
+  "Loading…": [
+    "Carregando…",
+    "Wird geladen…"
+  ],
+  "Load more invitations": [
+    "Carregar mais convites",
+    "Mehr Einladungen laden"
+  ],
+  "Sent invitations": [
+    "Convites enviados",
+    "Gesendete Einladungen"
+  ],
+  "Recent invitations and responses.": [
+    "Convites e respostas recentes.",
+    "Letzte Einladungen und Antworten."
+  ],
+  "No sent invitations yet": [
+    "Nenhum convite enviado",
+    "Noch keine Einladungen gesendet"
+  ],
+  "Open Help": [
+    "Abrir ajuda",
+    "Hilfe öffnen"
+  ],
+  "Copy a room link from the player and send it yourself. Push invites to a friend or a group need Plus or Pro. Help walks through install, creating a room, and copying that link.": [
+    "Copie o link no player e envie a quem quiser. Convites por notificação exigem Plus ou Pro. Veja na Ajuda como instalar a extensão, criar a sala e copiar o link.",
+    "Kopiere den Link im Player und teile ihn. Push-Einladungen erfordern Plus oder Pro. Die Hilfe erklärt Installation, Raumerstellung und Linkfreigabe."
+  ],
+  "Wants to be friends": [
+    "Quer sua amizade",
+    "Möchte mit dir befreundet sein"
+  ],
+  "Accept friend request": [
+    "Aceitar pedido de amizade",
+    "Freundschaftsanfrage annehmen"
+  ],
+  "Accept": [
+    "Aceitar",
+    "Annehmen"
+  ],
+  "Decline friend request": [
+    "Recusar pedido de amizade",
+    "Freundschaftsanfrage ablehnen"
+  ],
+  "Working": [
+    "Processando",
+    "In Bearbeitung"
+  ],
+  "Decline": [
+    "Recusar",
+    "Ablehnen"
+  ],
+  "Watch room invite": [
+    "Convite para sala",
+    "Raumeinladung"
+  ],
+  "From": [
+    "De",
+    "Von"
+  ],
+  "Return to room": [
+    "Voltar à sala",
+    "Zurück zum Raum"
+  ],
+  "Join room": [
+    "Entrar na sala",
+    "Raum beitreten"
+  ],
+  "Return": [
+    "Voltar",
+    "Zurück"
+  ],
+  "Join": [
+    "Entrar",
+    "Beitreten"
+  ],
+  "Decline invite": [
+    "Recusar convite",
+    "Einladung ablehnen"
+  ],
+  "Missed room invite": [
+    "Convite perdido",
+    "Verpasste Einladung"
+  ],
+  "missed": [
+    "perdido",
+    "verpasst"
+  ],
+  "Loading account section": [
+    "Carregando seção da conta",
+    "Kontobereich wird geladen"
+  ],
+  "Loading your account…": [
+    "Carregando sua conta…",
+    "Konto wird geladen…"
+  ],
+  "Discard your unsaved profile changes?": [
+    "Descartar alterações não salvas?",
+    "Ungespeicherte Änderungen verwerfen?"
+  ],
+  "Display name is required.": [
+    "Digite seu nome de exibição.",
+    "Anzeigename erforderlich."
+  ],
+  "Handle must be 3–24 lowercase letters, numbers, or underscores.": [
+    "Use de 3 a 24 letras minúsculas, números ou sublinhados.",
+    "Verwende 3 bis 24 Kleinbuchstaben, Ziffern oder Unterstriche."
+  ],
+  "Avatar URL must start with http:// or https://.": [
+    "O link do avatar deve começar com http:// ou https://.",
+    "Avatar-URL muss mit http:// oder https:// beginnen."
+  ],
+  "The saved profile response could not be verified.": [
+    "Não foi possível confirmar o perfil salvo.",
+    "Gespeichertes Profil nicht bestätigt."
+  ],
+  "Profile could not be saved.": [
+    "Não foi possível salvar o perfil.",
+    "Profil konnte nicht gespeichert werden."
+  ],
+  "PROFILE": [
+    "PERFIL",
+    "PROFIL"
+  ],
+  "Your profile": [
+    "Seu perfil",
+    "Dein Profil"
+  ],
+  "Choose how your name and avatar appear to friends and room members.": [
+    "Escolha como seus amigos e os participantes da sala veem seu nome e avatar.",
+    "So sehen Freunde und Teilnehmer deinen Namen und Avatar."
+  ],
+  "Avatar preview": [
+    "Prévia do avatar",
+    "Avatarvorschau"
+  ],
+  "Current avatar preview": [
+    "Avatar atual",
+    "Aktueller Avatar"
+  ],
+  "Display name": [
+    "Nome de exibição",
+    "Anzeigename"
+  ],
+  "Handle": [
+    "Nome de usuário",
+    "Benutzername"
+  ],
+  "Lowercase letters, numbers, and underscores.": [
+    "Letras minúsculas, números e sublinhados.",
+    "Kleinbuchstaben, Ziffern und Unterstriche."
+  ],
+  "Avatar URL": [
+    "Link do avatar",
+    "Avatar-URL"
+  ],
+  "Use a direct https image URL.": [
+    "Use o link HTTPS direto da imagem.",
+    "Direkte HTTPS-Bildadresse verwenden."
+  ],
+  "Email": [
+    "E-mail",
+    "E-Mail"
+  ],
+  "Your sign-in email cannot be changed here.": [
+    "Não é possível alterar seu e-mail de acesso aqui.",
+    "Die Anmeldeadresse lässt sich hier nicht ändern."
+  ],
+  "Profile saved.": [
+    "Perfil salvo.",
+    "Profil gespeichert."
+  ],
+  "Saving…": [
+    "Salvando…",
+    "Wird gespeichert…"
+  ],
+  "Save profile": [
+    "Salvar perfil",
+    "Profil speichern"
+  ],
+  "Public profile": [
+    "Perfil público",
+    "Öffentliches Profil"
+  ],
+  "Your display name, handle, and avatar can appear in social and room surfaces. Your email stays private.": [
+    "Seu nome, usuário e avatar podem aparecer nas salas e na lista de amigos. Seu e-mail é privado.",
+    "Name, Benutzername und Avatar sind in Räumen und Freundeslisten sichtbar. Deine E-Mail bleibt privat."
+  ],
+  "Saved titles": [
+    "Títulos salvos",
+    "Gespeicherte Titel"
+  ],
+  "Search your library": [
+    "Buscar na biblioteca",
+    "Mediathek durchsuchen"
+  ],
+  "Filter by progress": [
+    "Filtrar por progresso",
+    "Nach Fortschritt filtern"
+  ],
+  "All progress": [
+    "Todo o progresso",
+    "Alle"
+  ],
+  "Not finished": [
+    "Não concluídos",
+    "Nicht beendet"
+  ],
+  "Watched": [
+    "Assistido",
+    "Gesehen"
+  ],
+  "Manage {0}": [
+    "Gerenciar {0}",
+    "{0} verwalten"
+  ],
+  "Loading titles…": [
+    "Carregando títulos…",
+    "Titel werden geladen…"
+  ],
+  "Searching your library…": [
+    "Buscando na biblioteca…",
+    "Mediathek wird durchsucht…"
+  ],
+  "No matches in loaded titles. Load more to continue searching.": [
+    "Nenhum resultado entre os títulos carregados. Carregue mais para continuar.",
+    "Keine Treffer. Lade weitere Titel, um weiterzusuchen."
+  ],
+  "No titles match these filters.": [
+    "Nenhum título com esses filtros.",
+    "Keine passenden Titel."
+  ],
+  "Load more titles": [
+    "Carregar mais títulos",
+    "Weitere Titel laden"
+  ],
+  "Save your changes?": [
+    "Salvar alterações?",
+    "Änderungen speichern?"
+  ],
+  "Your progress edits have not been saved.": [
+    "Seu progresso ainda não foi salvo.",
+    "Deine Änderungen sind noch nicht gespeichert."
+  ],
+  "Stay here": [
+    "Ficar aqui",
+    "Hier bleiben"
+  ],
+  "Discard": [
+    "Descartar",
+    "Verwerfen"
+  ],
+  "Save & continue": [
+    "Salvar e continuar",
+    "Speichern und weiter"
+  ],
+  "Filter by platform": [
+    "Filtrar por plataforma",
+    "Nach Plattform filtern"
+  ],
+  "The signed-in account or history changed. Reload this page.": [
+    "A conta ou o histórico mudou. Recarregue a página.",
+    "Konto oder Verlauf geändert. Seite neu laden."
+  ],
+  "Could not load progress. Please retry.": [
+    "Falha ao carregar o progresso. Tente de novo.",
+    "Fortschritt nicht geladen. Erneut versuchen."
+  ],
+  "Could not confirm the saved progress. Retry to check the result.": [
+    "Não foi possível confirmar o progresso salvo. Tente de novo para conferir.",
+    "Speicherung nicht bestätigt. Zur Prüfung erneut versuchen."
+  ],
+  "Could not save progress. Your changes are still here.": [
+    "Falha ao salvar. Suas alterações continuam aqui.",
+    "Speichern fehlgeschlagen. Deine Änderungen sind noch da."
+  ],
+  "Season {0}": [
+    "Temporada {0}",
+    "Staffel {0}"
+  ],
+  "Saved episodes": [
+    "Episódios salvos",
+    "Gespeicherte Folgen"
+  ],
+  "{0} marked watched": [
+    "{0} marcados como assistidos",
+    "{0} als gesehen markiert"
+  ],
+  "{0} {1} cleared": [
+    "{0} {1} removidos",
+    "{0} {1} gelöscht"
+  ],
+  "{0} progress": [
+    "Progresso de {0}",
+    "Fortschritt bei {0}"
+  ],
+  "Library": [
+    "Biblioteca",
+    "Mediathek"
+  ],
+  "Close title": [
+    "Fechar título",
+    "Titel schließen"
+  ],
+  "Edit progress": [
+    "Editar progresso",
+    "Fortschritt bearbeiten"
+  ],
+  "Your progress": [
+    "Seu progresso",
+    "Dein Fortschritt"
+  ],
+  "{0} unsaved {1}": [
+    "{0} {1} sem salvar",
+    "{0} {1} ungespeichert"
+  ],
+  "No changes yet": [
+    "Nenhuma alteração",
+    "Keine Änderungen"
+  ],
+  "Edit": [
+    "Editar",
+    "Bearbeiten"
+  ],
+  "Cancel": [
+    "Cancelar",
+    "Abbrechen"
+  ],
+  "Saving changes": [
+    "Salvando alterações",
+    "Änderungen werden gespeichert"
+  ],
+  "Save {0} {1}": [
+    "Salvar {0} {1}",
+    "{0} {1} speichern"
+  ],
+  "Save": [
+    "Salvar",
+    "Speichern"
+  ],
+  "Plus or Pro unlocks recording and progress editing. Saved history stays available.": [
+    "Com Plus ou Pro, você pode registrar e editar o progresso. O histórico salvo continua disponível.",
+    "Mit Plus oder Pro kannst du Fortschritte speichern und bearbeiten. Der bisherige Verlauf bleibt verfügbar."
+  ],
+  "Loading progress…": [
+    "Carregando progresso…",
+    "Fortschritt wird geladen…"
+  ],
+  "Load latest & review my changes": [
+    "Atualizar e revisar alterações",
+    "Aktualisieren und Änderungen prüfen"
+  ],
+  "Retry": [
+    "Tentar novamente",
+    "Erneut versuchen"
+  ],
+  "Progress saved": [
+    "Progresso salvo",
+    "Fortschritt gespeichert"
+  ],
+  "Showing known episodes. {0} may have additional seasons or episodes.": [
+    "Mostrando os episódios conhecidos. Pode haver mais temporadas ou episódios em {0}.",
+    "Bekannte Folgen. Bei {0} kann es weitere Staffeln oder Folgen geben."
+  ],
+  "Showing known episodes; the full catalog is unavailable. Open this title in": [
+    "Exibindo episódios conhecidos. Para carregar o catálogo completo, abra o título em",
+    "Bekannte Folgen. Für den vollständigen Katalog öffne den Titel bei"
+  ],
+  "with the extension to load its full catalog.": [
+    "com a extensão ativa.",
+    "mit aktiver Erweiterung."
+  ],
+  "Season or specials": [
+    "Temporada ou especiais",
+    "Staffel oder Extras"
+  ],
+  "{0} watched": [
+    "{0} assistido",
+    "{0} angesehen"
+  ],
+  "Select season": [
+    "Escolher temporada",
+    "Staffel wählen"
+  ],
+  "Select all shown": [
+    "Selecionar todos os exibidos",
+    "Alle angezeigten auswählen"
+  ],
+  "selected": [
+    "selecionados",
+    "ausgewählt"
+  ],
+  "Clear selection": [
+    "Limpar seleção",
+    "Auswahl aufheben"
+  ],
+  "Progress actions": [
+    "Editar progresso",
+    "Fortschritt bearbeiten"
+  ],
+  "Actions for selected episodes": [
+    "Ações para episódios selecionados",
+    "Aktionen für ausgewählte Folgen"
+  ],
+  "Unavailable episodes can only have their progress cleared.": [
+    "Em episódios indisponíveis, só é possível apagar o progresso.",
+    "Bei nicht verfügbaren Folgen kannst du nur den Fortschritt löschen."
+  ],
+  "Mark watched": [
+    "Marcar como assistido",
+    "Als gesehen markieren"
+  ],
+  "Clear progress": [
+    "Apagar progresso",
+    "Fortschritt löschen"
+  ],
+  "Undo": [
+    "Desfazer",
+    "Rückgängig"
+  ],
+  "Changes apply when you save.": [
+    "As alterações entram em vigor ao salvar.",
+    "Änderungen werden beim Speichern übernommen."
+  ],
+  "Select episodes, then choose an action.": [
+    "Selecione os episódios e escolha uma ação.",
+    "Wähle Folgen und dann eine Aktion."
+  ],
+  "Select episodes": [
+    "Selecionar episódios",
+    "Folgen auswählen"
+  ],
+  "Episodes": [
+    "Episódios",
+    "Folgen"
+  ],
+  ", watched": [
+    ", assistido",
+    ", gesehen"
+  ],
+  ", in progress": [
+    ", em andamento",
+    ", begonnen"
+  ],
+  ", unavailable": [
+    ", indisponível",
+    ", nicht verfügbar"
+  ],
+  ", not watched": [
+    ", não assistido",
+    ", ungesehen"
+  ],
+  ", unsaved change": [
+    ", alteração não salva",
+    ", ungespeichert"
+  ],
+  "Shift + click selects a range.": [
+    "Shift + clique seleciona um intervalo.",
+    "Umschalt + Klick wählt einen Bereich."
+  ],
+  "Video": [
+    "Vídeo",
+    "Video"
+  ],
+  "Film": [
+    "Filme",
+    "Film"
+  ],
+  "In progress": [
+    "Em andamento",
+    "Begonnen"
+  ],
+  "Not watched": [
+    "Não assistido",
+    "Ungesehen"
+  ],
+  "Episode progress": [
+    "Progresso do episódio",
+    "Folgenfortschritt"
+  ],
+  "Marked as watched": [
+    "Marcado como assistido",
+    "Als gesehen markiert"
+  ],
+  "Not started": [
+    "Não iniciado",
+    "Nicht begonnen"
+  ],
+  "Watch again": [
+    "Assistir de novo",
+    "Erneut ansehen"
+  ],
+  "Resume": [
+    "Continuar",
+    "Fortsetzen"
+  ],
+  "Watch": [
+    "Assistir",
+    "Ansehen"
+  ],
+  "Remove from history": [
+    "Remover do histórico",
+    "Aus Verlauf entfernen"
+  ],
+  "Removing this title frees one history slot.": [
+    "Remover este título libera uma vaga no histórico.",
+    "Entfernen gibt einen Platz im Verlauf frei."
+  ],
+  "Save before leaving?": [
+    "Salvar antes de sair?",
+    "Vor dem Verlassen speichern?"
+  ],
+  "You have unsaved progress changes.": [
+    "Há alterações de progresso não salvas.",
+    "Ungespeicherte Änderungen am Fortschritt."
+  ],
+  "Stay": [
+    "Ficar",
+    "Bleiben"
+  ],
+  "Save & leave": [
+    "Salvar e sair",
+    "Speichern und verlassen"
+  ],
+  "Your saved titles and progress will appear here.": [
+    "Seus títulos e progresso aparecerão aqui.",
+    "Hier erscheinen deine Titel und Fortschritte."
+  ],
+  "Install the AniDachi extension to connect this browser to your watch library.": [
+    "Instale a extensão para conectar o navegador à sua biblioteca.",
+    "Installiere die Erweiterung, um diesen Browser mit deiner Mediathek zu verbinden."
+  ],
+  "Install AniDachi": [
+    "Instalar AniDachi",
+    "AniDachi installieren"
+  ],
+  "With Plus or Pro, AniDachi saves new titles and your watch progress automatically.": [
+    "Com Plus ou Pro, o AniDachi salva novos títulos e o progresso automaticamente.",
+    "Mit Plus oder Pro speichert AniDachi neue Titel und Fortschritte automatisch."
+  ],
+  "Turn on Allow recording in AniDachi, then start watching. Your progress will appear here.": [
+    "Ative o registro do histórico no AniDachi e comece a assistir. Seu progresso aparecerá aqui.",
+    "Aktiviere „Allow recording“ in AniDachi und starte ein Video. Dein Fortschritt erscheint hier."
+  ],
+  "Your watch library": [
+    "Sua biblioteca",
+    "Deine Mediathek"
+  ],
+  "starts here.": [
+    "começa aqui.",
+    "beginnt hier."
+  ],
+  "Personal history": [
+    "Histórico pessoal",
+    "Persönlicher Verlauf"
+  ],
+  "Update AniDachi to use personal history.": [
+    "Atualize o AniDachi para usar o histórico.",
+    "Aktualisiere AniDachi für den persönlichen Verlauf."
+  ],
+  "History access is temporarily unavailable. Please retry.": [
+    "Histórico temporariamente indisponível. Tente de novo.",
+    "Verlauf vorübergehend nicht verfügbar. Bitte erneut versuchen."
+  ],
+  "Retry history access": [
+    "Tentar acessar o histórico de novo",
+    "Verlauf erneut laden"
+  ],
+  "History storage": [
+    "Espaço no histórico",
+    "Verlaufsspeicher"
+  ],
+  "storage unavailable": [
+    "armazenamento indisponível",
+    "Speicher nicht verfügbar"
+  ],
+  " and ": [
+    " e ",
+    " und "
+  ],
+  "history is full. Delete saved titles to add new ones. Progress on saved titles keeps updating.": [
+    "está com o histórico cheio. Exclua títulos para adicionar outros. O progresso dos salvos continua sendo atualizado.",
+    "hat keinen Platz mehr. Lösche Titel, um neue hinzuzufügen. Gespeicherte Titel werden weiter aktualisiert."
+  ],
+  "History access changed during the request": [
+    "O acesso ao histórico mudou",
+    "Verlaufszugang geändert"
+  ],
+  "History access is temporarily unavailable": [
+    "Histórico temporariamente indisponível",
+    "Verlauf vorübergehend nicht verfügbar"
+  ],
+  "History platform changed": [
+    "A plataforma mudou",
+    "Plattform geändert"
+  ],
+  "History changed": [
+    "O histórico mudou",
+    "Verlauf geändert"
+  ],
+  "Could not load titles. Refresh history to try again.": [
+    "Falha ao carregar títulos. Atualize o histórico.",
+    "Titel nicht geladen. Verlauf aktualisieren."
+  ],
+  "Watch history generation changed": [
+    "O histórico mudou",
+    "Verlauf geändert"
+  ],
+  "Could not refresh watch history": [
+    "Falha ao atualizar o histórico",
+    "Verlauf nicht aktualisiert"
+  ],
+  "Could not load more history": [
+    "Falha ao carregar mais itens",
+    "Weitere Einträge nicht geladen"
+  ],
+  "Watch history owner changed": [
+    "A conta mudou",
+    "Konto gewechselt"
+  ],
+  "Watch history updated.": [
+    "Histórico atualizado.",
+    "Verlauf aktualisiert."
+  ],
+  "Could not delete watch history": [
+    "Falha ao excluir o histórico",
+    "Verlauf nicht gelöscht"
+  ],
+  "Could not resume playback": [
+    "Não foi possível continuar o vídeo",
+    "Wiedergabe nicht fortgesetzt"
+  ],
+  "Update or enable the AniDachi extension to keep Resume through provider redirects. You can also open a known link below.": [
+    "Atualize ou ative a extensão para continuar após redirecionamentos. Você também pode abrir um link abaixo.",
+    "Aktualisiere oder aktiviere die Erweiterung, um nach Weiterleitungen fortzusetzen. Alternativ nutze einen Link unten."
+  ],
+  "Open on Prime Video": [
+    "Abrir no Prime Video",
+    "Bei Prime Video öffnen"
+  ],
+  "Open on": [
+    "Abrir em",
+    "Öffnen bei"
+  ],
+  "Dismiss": [
+    "Fechar",
+    "Schließen"
+  ],
+  "Your progress, all in one place.": [
+    "Todo o seu progresso em um só lugar.",
+    "Dein Fortschritt an einem Ort."
+  ],
+  "Refresh history": [
+    "Atualizar histórico",
+    "Verlauf aktualisieren"
+  ],
+  "Library options": [
+    "Opções da biblioteca",
+    "Mediathekoptionen"
+  ],
+  "Clear all history": [
+    "Apagar todo o histórico",
+    "Gesamten Verlauf löschen"
+  ],
+  "Your access is being prepared. You can safely check its status here.": [
+    "Estamos preparando seu acesso. Acompanhe o status aqui.",
+    "Dein Zugang wird vorbereitet. Prüfe hier den Status."
+  ],
+  "This offer is no longer available. You can choose a subscription below.": [
+    "Oferta indisponível. Escolha uma assinatura abaixo.",
+    "Angebot abgelaufen. Wähle unten ein Abo."
+  ],
+  "We could not check your subscription. Please try again.": [
+    "Não foi possível verificar a assinatura. Tente de novo.",
+    "Abo nicht bestätigt. Bitte erneut versuchen."
+  ],
+  "Your offer expired. Please try again.": [
+    "Oferta expirada. Tente de novo.",
+    "Angebot abgelaufen. Bitte erneut versuchen."
+  ],
+  "We could not confirm your account. Please try again.": [
+    "Não foi possível confirmar sua conta. Tente de novo.",
+    "Konto nicht bestätigt. Bitte erneut versuchen."
+  ],
+  "Your account changed. Please check your subscription again.": [
+    "Sua conta mudou. Confira a assinatura de novo.",
+    "Konto gewechselt. Prüfe dein Abo erneut."
+  ],
+  "Please review the access confirmation again.": [
+    "Revise a confirmação de acesso.",
+    "Zugangsbestätigung erneut prüfen."
+  ],
+  "Your account changed. Please try again.": [
+    "Sua conta mudou. Tente de novo.",
+    "Konto gewechselt. Bitte erneut versuchen."
+  ],
+  "The offer changed. Please review the current terms again.": [
+    "A oferta mudou. Confira as condições atuais.",
+    "Angebot geändert. Prüfe die Bedingungen."
+  ],
+  "We could not confirm your subscription options.": [
+    "Não foi possível confirmar as opções de assinatura.",
+    "Abo-Optionen nicht bestätigt."
+  ],
+  "Checkout for this price is temporarily unavailable. Please try again later.": [
+    "Pagamento indisponível para este preço. Tente mais tarde.",
+    "Zahlung zu diesem Preis derzeit nicht möglich."
+  ],
+  "The offer changed. Review the plans before continuing.": [
+    "A oferta mudou. Confira os planos.",
+    "Angebot geändert. Prüfe die Tarife."
+  ],
+  "We could not open checkout. Please try again.": [
+    "Falha ao abrir o pagamento. Tente de novo.",
+    "Zahlungsseite nicht geöffnet. Bitte erneut versuchen."
+  ],
+  "We could not open secure checkout. Please try again.": [
+    "Falha ao abrir o pagamento seguro. Tente de novo.",
+    "Sichere Zahlung nicht geöffnet. Bitte erneut versuchen."
+  ],
+  "We could not open checkout. Check your connection and try again.": [
+    "Falha ao abrir o pagamento. Confira a conexão e tente de novo.",
+    "Zahlungsseite nicht geöffnet. Prüfe die Verbindung."
+  ],
+  "Your access is active": [
+    "Seu acesso está ativo",
+    "Dein Zugang ist aktiv"
+  ],
+  "Loading plans": [
+    "Carregando planos",
+    "Tarife werden geladen"
+  ],
+  "Continue with": [
+    "Continuar com",
+    "Weiter mit"
+  ],
+  "Confirming your access…": [
+    "Confirmando acesso…",
+    "Zugang wird bestätigt…"
+  ],
+  "Opening secure checkout…": [
+    "Abrindo pagamento seguro…",
+    "Sichere Zahlung wird geöffnet…"
+  ],
+  "Host watch parties with your friends.": [
+    "Crie salas para assistir com amigos.",
+    "Erstelle Räume für deine Freunde."
+  ],
+  "billed now. Renews automatically every": [
+    "com cobrança imediata. Renovação automática a cada",
+    "sofort fällig. Automatische Verlängerung pro"
+  ],
+  ". You can cancel renewal from your account.": [
+    ". Cancele a renovação pela sua conta.",
+    ". Kündigung in deinem Konto möglich."
+  ],
+  "Subscribe to": [
+    "Assinar",
+    "Abonnieren"
+  ],
+  "3 days of": [
+    "3 dias de",
+    "3 Tage"
+  ],
+  "A card is required. After 3 days,": [
+    "É preciso um cartão. Após três dias,",
+    "Karte erforderlich. Nach drei Tagen werden"
+  ],
+  "is charged every": [
+    "serão cobrados a cada",
+    "berechnet pro"
+  ],
+  "unless you cancel renewal.": [
+    "até você cancelar a renovação.",
+    "bis zur Kündigung."
+  ],
+  "Continue to card checkout": [
+    "Continuar para pagamento com cartão",
+    "Weiter zur Kartenzahlung"
+  ],
+  "Try again": [
+    "Tentar de novo",
+    "Erneut versuchen"
+  ],
+  "Back to plans": [
+    "Voltar aos planos",
+    "Zurück zu den Tarifen"
+  ],
+  "Confirm": [
+    "Confirmar",
+    "Bestätigen"
+  ],
+  "access": [
+    "acesso",
+    "Zugang"
+  ],
+  "Create a room, invite your friends,": [
+    "Crie uma sala, convide seus amigos",
+    "Erstelle einen Raum, lade Freunde ein"
+  ],
+  "and watch together.": [
+    "e assistam juntos.",
+    "und schaut zusammen."
+  ],
+  "No card required": [
+    "Sem cartão",
+    "Keine Karte nötig"
+  ],
+  "No automatic charge": [
+    "Sem cobrança automática",
+    "Keine automatische Zahlung"
+  ],
+  "Confirm access": [
+    "Confirmar acesso",
+    "Zugang bestätigen"
+  ],
+  "Your 72 hours start when you click.": [
+    "Suas 72 horas começam ao clicar.",
+    "Mit dem Klick beginnen deine 72 Stunden."
+  ],
+  "After that, you return to Free unless you choose to subscribe.": [
+    "Depois, você volta ao Free se não assinar.",
+    "Danach gilt ohne Abo wieder Free."
+  ],
+  "Contact": [
+    "Contato",
+    "Kontakt"
+  ],
+  "We are a small team. Send a message below — include the page URL, browser, and extension version when it helps.": [
+    "Somos uma equipe pequena. Envie sua mensagem e, se possível, inclua o link, o navegador e a versão da extensão.",
+    "Wir sind ein kleines Team. Schreib uns und nenne bei Bedarf Link, Browser und Erweiterungsversion."
+  ],
+  "Product ideas?": [
+    "Tem uma ideia?",
+    "Eine Idee?"
+  ],
+  "Submit a feature request": [
+    "Sugerir uma função",
+    "Funktion vorschlagen"
+  ],
+  "Privacy details:": [
+    "Privacidade:",
+    "Datenschutz:"
+  ],
+  "Privacy Policy": [
+    "Política de Privacidade",
+    "Datenschutzerklärung"
+  ],
+  ". Security notes:": [
+    ". Segurança:",
+    ". Sicherheit:"
+  ],
+  "Security & permissions": [
+    "Segurança e permissões",
+    "Sicherheit und Berechtigungen"
+  ],
+  ". Editorial process:": [
+    ". Processo editorial:",
+    ". Redaktion:"
+  ],
+  "Editorial Policy": [
+    "Política editorial",
+    "Redaktionsrichtlinien"
+  ],
+  "Switch to Chrome on your computer": [
+    "Abra o Chrome no computador",
+    "Öffne Chrome am Computer"
+  ],
+  "You're signed in on mobile. Open Chrome on your desktop and return to the extension connect flow to finish linking AniDachi.": [
+    "Você entrou pelo celular. Abra o Chrome no computador e volte à extensão para concluir a conexão.",
+    "Du bist am Handy angemeldet. Schließe die Verbindung in Chrome am Computer ab."
+  ],
+  "If you already have the extension open on desktop, tap continue there. This button is only for completing the link from a desktop browser session.": [
+    "Se a extensão já estiver aberta no computador, continue por lá. Use este botão apenas no computador.",
+    "Wenn die Erweiterung am Computer offen ist, fahre dort fort. Diese Schaltfläche ist nur für den Computer."
+  ],
+  "Continue extension connect": [
+    "Conectar extensão",
+    "Erweiterung verbinden"
+  ],
+  "On mobile, the extension install lives on desktop Chrome — not in this browser.": [
+    "Instale a extensão no Chrome do computador.",
+    "Installiere die Erweiterung in Chrome am Computer."
+  ],
+  "Feature requests": [
+    "Sugestões",
+    "Funktionswünsche"
+  ],
+  "Tell us what would make AniDachi watchrooms better for your group. We read every submission — this is not a support ticket queue.": [
+    "O que melhoraria as salas para o seu grupo? Lemos todas as sugestões. Para suporte, use o canal de atendimento.",
+    "Was würde eure Räume verbessern? Wir lesen jeden Vorschlag. Für Hilfefragen nutze den Support."
+  ],
+  "Need help with billing, install, or a bug? Use": [
+    "Precisa de ajuda com pagamentos, instalação ou erros? Use",
+    "Bei Fragen zu Zahlung, Installation oder Fehlern nutze"
+  ],
+  "instead.": [
+    "para falar conosco.",
+    "für Support."
+  ],
+  "Could not add friend. Please try again.": [
+    "Não foi possível adicionar. Tente de novo.",
+    "Hinzufügen fehlgeschlagen. Bitte erneut versuchen."
+  ],
+  "You’re now friends": [
+    "Agora vocês são amigos",
+    "Ihr seid jetzt befreundet"
+  ],
+  "Sign in to accept this invitation.": [
+    "Entre para aceitar o convite.",
+    "Melde dich an, um die Einladung anzunehmen."
+  ],
+  "Invites you to be friends": [
+    "Enviou um pedido de amizade",
+    "Möchte mit dir befreundet sein"
+  ],
+  "Sign in": [
+    "Entrar",
+    "Anmelden"
+  ],
+  "Add friend": [
+    "Adicionar amigo",
+    "Freund hinzufügen"
+  ],
+  "Friend invite": [
+    "Convite de amizade",
+    "Freundschaftseinladung"
+  ],
+  "This invite is no longer available. Ask for a new link.": [
+    "Convite indisponível. Peça outro link.",
+    "Einladung nicht mehr verfügbar. Bitte um einen neuen Link."
+  ],
+  "This friend invite could not be loaded.": [
+    "Não foi possível abrir o convite.",
+    "Einladung konnte nicht geöffnet werden."
+  ],
+  "This is your own friend invite link.": [
+    "Este é seu próprio link de amizade.",
+    "Das ist dein eigener Einladungslink."
+  ],
+  "AniDachi friend": [
+    "Amigo do AniDachi",
+    "AniDachi-Freund"
+  ],
+  "Could not load your people.": [
+    "Falha ao carregar contatos.",
+    "Kontakte nicht geladen."
+  ],
+  "Could not load friends.": [
+    "Falha ao carregar amigos.",
+    "Freunde nicht geladen."
+  ],
+  "Discard your unsaved group changes?": [
+    "Descartar alterações do grupo?",
+    "Gruppenänderungen verwerfen?"
+  ],
+  "Could not complete the action. Try again.": [
+    "Não foi possível concluir. Tente de novo.",
+    "Aktion fehlgeschlagen. Bitte erneut versuchen."
+  ],
+  "Group saved.": [
+    "Grupo salvo.",
+    "Gruppe gespeichert."
+  ],
+  "Group created.": [
+    "Grupo criado.",
+    "Gruppe erstellt."
+  ],
+  "Could not create an invite link.": [
+    "Falha ao criar link de convite.",
+    "Einladungslink nicht erstellt."
+  ],
+  "Your link is ready to share.": [
+    "Link pronto para compartilhar.",
+    "Link ist bereit zum Teilen."
+  ],
+  "Link copied.": [
+    "Link copiado.",
+    "Link kopiert."
+  ],
+  "Select and copy the link below.": [
+    "Selecione e copie o link abaixo.",
+    "Markiere und kopiere den Link unten."
+  ],
+  "AniDachi friend invite": [
+    "Convite de amizade do AniDachi",
+    "AniDachi-Freundschaftseinladung"
+  ],
+  "Could not share. Copy the link instead.": [
+    "Não foi possível compartilhar. Copie o link.",
+    "Teilen fehlgeschlagen. Kopiere den Link."
+  ],
+  "Close dialog": [
+    "Fechar janela",
+    "Dialog schließen"
+  ],
+  "Your people, ready for the next watch.": [
+    "Seus amigos, prontos para a próxima sessão.",
+    "Deine Freunde für die nächste Watchparty."
+  ],
+  "Create group": [
+    "Criar grupo",
+    "Gruppe erstellen"
+  ],
+  "Invite a friend": [
+    "Convidar um amigo",
+    "Freund einladen"
+  ],
+  "People view": [
+    "Contatos",
+    "Kontakte"
+  ],
+  "Friends": [
+    "Amigos",
+    "Freunde"
+  ],
+  "Groups": [
+    "Grupos",
+    "Gruppen"
+  ],
+  "Loading your people…": [
+    "Carregando contatos…",
+    "Kontakte werden geladen…"
+  ],
+  "Your people could not be loaded": [
+    "Falha ao carregar contatos",
+    "Kontakte nicht geladen"
+  ],
+  "Use Refresh to try again.": [
+    "Clique em Atualizar para tentar de novo.",
+    "Klicke auf Aktualisieren."
+  ],
+  "Accept request": [
+    "Aceitar pedido",
+    "Anfrage annehmen"
+  ],
+  "Friend added.": [
+    "Amigo adicionado.",
+    "Freund hinzugefügt."
+  ],
+  "Decline request": [
+    "Recusar pedido",
+    "Anfrage ablehnen"
+  ],
+  "Request declined.": [
+    "Pedido recusado.",
+    "Anfrage abgelehnt."
+  ],
+  "Search friends": [
+    "Buscar amigos",
+    "Freunde suchen"
+  ],
+  "Options for {0}": [
+    "Opções de {0}",
+    "Optionen für {0}"
+  ],
+  "Remove friend": [
+    "Remover amigo",
+    "Freund entfernen"
+  ],
+  "No matching friends": [
+    "Nenhum amigo encontrado",
+    "Keine passenden Freunde"
+  ],
+  "Bring your people along": [
+    "Chame seus amigos",
+    "Lade Freunde ein"
+  ],
+  "How to start a room": [
+    "Como criar uma sala",
+    "Raum erstellen"
+  ],
+  "Try another name or handle.": [
+    "Tente outro nome ou usuário.",
+    "Anderen Namen oder Benutzernamen versuchen."
+  ],
+  "Share a private invite link. Once accepted, you can invite your friend from the player. A room link from the player also works before anyone is a friend.": [
+    "Envie um link privado. Depois que seu amigo aceitar, você poderá convidá-lo pelo player. Também dá para compartilhar o link da sala antes de adicionar alguém.",
+    "Teile einen privaten Link. Nach Annahme kannst du Freunde im Player einladen. Raumlinks funktionieren auch ohne Freundschaft."
+  ],
+  "Sent requests": [
+    "Pedidos enviados",
+    "Gesendete Anfragen"
+  ],
+  "Cancel request": [
+    "Cancelar pedido",
+    "Anfrage zurückziehen"
+  ],
+  "Private lists, visible only to you. Choose a group in your player to invite everyone at once.": [
+    "Só você vê suas listas. Selecione um grupo no player para convidar todos de uma vez.",
+    "Nur du siehst deine Listen. Wähle im Player eine Gruppe, um alle einzuladen."
+  ],
+  "Edit {0}": [
+    "Editar {0}",
+    "{0} bearbeiten"
+  ],
+  "friend": [
+    "amigo",
+    "Freund"
+  ],
+  "Edit group": [
+    "Editar grupo",
+    "Gruppe bearbeiten"
+  ],
+  "Delete group": [
+    "Excluir grupo",
+    "Gruppe löschen"
+  ],
+  "Keep your watch circle together": [
+    "Reúna seus amigos",
+    "Deine Gruppe"
+  ],
+  "Create a group from your friends, then invite it from the player. Adding people here does not send invitations.": [
+    "Crie um grupo de amigos e convide todos pelo player. Adicionar pessoas aqui não envia convites.",
+    "Erstelle eine Gruppe und lade sie im Player ein. Hier werden noch keine Einladungen gesendet."
+  ],
+  "Delete this group?": [
+    "Excluir este grupo?",
+    "Gruppe löschen?"
+  ],
+  "Cancel this request?": [
+    "Cancelar este pedido?",
+    "Anfrage zurückziehen?"
+  ],
+  "Remove this friend?": [
+    "Remover este amigo?",
+    "Freund entfernen?"
+  ],
+  "One link. One friend. Ready to watch together.": [
+    "Um link para cada amigo. Depois é só assistir.",
+    "Ein Link pro Freund. Dann könnt ihr zusammen schauen."
+  ],
+  "Choose who you want to invite together.": [
+    "Escolha quem você quer convidar de uma vez.",
+    "Wähle, wen du gemeinsam einladen möchtest."
+  ],
+  "Send this link to one person. After signing in and accepting, you will appear in each other's friends list.": [
+    "Envie este link a uma pessoa. Quando ela entrar e aceitar, vocês aparecerão na lista de amigos um do outro.",
+    "Sende den Link einer Person. Nach Anmeldung und Annahme steht ihr gegenseitig auf euren Freundeslisten."
+  ],
+  "Your private invite link": [
+    "Seu link privado",
+    "Dein privater Link"
+  ],
+  "Friend invite link": [
+    "Link de amizade",
+    "Freundschaftslink"
+  ],
+  "One use · Expires": [
+    "Uso único · Expira em",
+    "Einmalig · Gültig bis"
+  ],
+  "Copy link": [
+    "Copiar link",
+    "Link kopieren"
+  ],
+  "Share": [
+    "Compartilhar",
+    "Teilen"
+  ],
+  "Create another link": [
+    "Criar outro link",
+    "Weiteren Link erstellen"
+  ],
+  "Inviting someone else? Create a separate link for them.": [
+    "Para convidar outra pessoa, crie um link separado.",
+    "Erstelle für jede weitere Person einen eigenen Link."
+  ],
+  "Create invite link": [
+    "Criar link de convite",
+    "Einladungslink erstellen"
+  ],
+  "Group name": [
+    "Nome do grupo",
+    "Gruppenname"
+  ],
+  "e.g. Friday anime": [
+    "Ex.: Anime de sexta",
+    "z. B. Anime-Freitag"
+  ],
+  "Find friends for group": [
+    "Buscar amigos para o grupo",
+    "Freunde für die Gruppe suchen"
+  ],
+  "Find a friend": [
+    "Buscar amigo",
+    "Freund suchen"
+  ],
+  "Unavailable friend": [
+    "Amigo indisponível",
+    "Freund nicht verfügbar"
+  ],
+  "No longer in your friends list. Unselect to save.": [
+    "Não está mais na sua lista. Desmarque para salvar.",
+    "Nicht mehr befreundet. Zum Speichern abwählen."
+  ],
+  "No matching friends.": [
+    "Nenhum amigo encontrado.",
+    "Keine passenden Freunde."
+  ],
+  "No friends yet. You can save an empty group and add friends later.": [
+    "Ainda não há amigos. Salve o grupo vazio e adicione amigos depois.",
+    "Noch keine Freunde. Du kannst die Gruppe leer speichern und später Freunde hinzufügen."
+  ],
+  "Only you can see this group.": [
+    "Só você vê este grupo.",
+    "Nur du siehst diese Gruppe."
+  ],
+  "“{0}” will no longer be available for invitations. Your friends will stay in your list.": [
+    "Você não poderá mais convidar “{0}”. Seus amigos continuarão na lista.",
+    "„{0}“ kann nicht mehr eingeladen werden. Deine Freunde bleiben in der Liste."
+  ],
+  "Your request to {0} will be canceled.": [
+    "Seu pedido para {0} será cancelado.",
+    "Deine Anfrage an {0} wird zurückgezogen."
+  ],
+  "{0} will be removed from your friends and your group lists. You can add each other again with a new link.": [
+    "{0} sairá da lista de amigos e dos grupos. Vocês poderão se adicionar de novo com outro link.",
+    "{0} wird aus deiner Liste und deinen Gruppen entfernt. Mit einem neuen Link könnt ihr euch wieder hinzufügen."
+  ],
+  "Group deleted.": [
+    "Grupo excluído.",
+    "Gruppe gelöscht."
+  ],
+  "Friend list updated.": [
+    "Lista de amigos atualizada.",
+    "Freundesliste aktualisiert."
+  ],
+  "or": [
+    "ou",
+    "oder"
+  ],
+  "Continue with email": [
+    "Continuar com e-mail",
+    "Mit E-Mail fortfahren"
+  ],
+  "Back to sign-in options": [
+    "Voltar às opções de acesso",
+    "Zurück zur Anmeldung"
+  ],
+  "Back": [
+    "Voltar",
+    "Zurück"
+  ],
+  "Enter the code from your email": [
+    "Digite o código que enviamos por e-mail",
+    "Gib den Code aus der E-Mail ein"
+  ],
+  "Email address": [
+    "E-mail",
+    "E-Mail-Adresse"
+  ],
+  "you@example.com": [
+    "voce@exemplo.com",
+    "name@beispiel.de"
+  ],
+  "Signing in…": [
+    "Entrando…",
+    "Anmeldung läuft…"
+  ],
+  "Sending…": [
+    "Enviando…",
+    "Wird gesendet…"
+  ],
+  "Send code in {0}s": [
+    "Enviar código em {0}s",
+    "Code in {0} s senden"
+  ],
+  "Send code": [
+    "Enviar código",
+    "Code senden"
+  ],
+  "Resend code in {0}s": [
+    "Reenviar código em {0}s",
+    "Erneut senden in {0} s"
+  ],
+  "Resend code": [
+    "Reenviar código",
+    "Code erneut senden"
+  ],
+  "Redirecting…": [
+    "Redirecionando…",
+    "Weiterleitung…"
+  ],
+  "Continue with Discord": [
+    "Continuar com Discord",
+    "Mit Discord fortfahren"
+  ],
+  "Continue with Google": [
+    "Continuar com Google",
+    "Mit Google fortfahren"
+  ],
+  "Enter your name or nickname.": [
+    "Digite seu nome ou apelido.",
+    "Gib deinen Namen oder Spitznamen ein."
+  ],
+  "Your account changed. Refresh this page and try again.": [
+    "Sua conta mudou. Atualize a página e tente de novo.",
+    "Dein Konto hat sich geändert. Lade die Seite neu."
+  ],
+  "Couldn't save your name. Please try again.": [
+    "Não foi possível salvar seu nome. Tente de novo.",
+    "Der Name konnte nicht gespeichert werden. Bitte erneut versuchen."
+  ],
+  "Choose your name": [
+    "Escolha seu nome",
+    "Wähle deinen Namen"
+  ],
+  "Name or nickname": [
+    "Nome ou apelido",
+    "Name oder Spitzname"
+  ],
+  "Continue": [
+    "Continuar",
+    "Weiter"
+  ],
+  "An error occurred. Please try again.": [
+    "Ocorreu um erro. Tente de novo.",
+    "Ein Fehler ist aufgetreten. Bitte erneut versuchen."
+  ],
+  "Room invitation details are temporarily unavailable": [
+    "Os detalhes do convite estão temporariamente indisponíveis",
+    "Einladungsdetails sind momentan nicht verfügbar"
+  ],
+  "Try again with Discord or Google below.": [
+    "Tente de novo com Discord ou Google abaixo.",
+    "Versuche es unten mit Discord oder Google."
+  ],
+  "Watch with friends on": [
+    "Assista com amigos nas",
+    "Schau mit Freunden auf"
+  ],
+  "supported streaming services": [
+    "plataformas compatíveis",
+    "unterstützten Plattformen"
+  ],
+  "By continuing you agree to our": [
+    "Ao continuar, você aceita nossos",
+    "Mit dem Fortfahren akzeptierst du unsere"
+  ],
+  "Terms": [
+    "Termos de Uso",
+    "Nutzungsbedingungen"
+  ],
+  "and": [
+    "e",
+    "und"
+  ],
+  "AniDachi watchroom": [
+    "Sala do AniDachi",
+    "AniDachi-Raum"
+  ],
+  "Open this watchroom on your desktop in Chrome": [
+    "Abra esta sala no Chrome do computador",
+    "Öffne diesen Raum in Chrome am Computer"
+  ],
+  "AniDachi extension information": [
+    "Sobre a extensão AniDachi",
+    "Infos zur AniDachi-Erweiterung"
+  ],
+  "You're on mobile. AniDachi playback requires the Chrome extension on a desktop. Copy this link and open it on your computer, then": [
+    "Você está no celular. Para assistir, abra este link no Chrome do computador e",
+    "Du bist am Handy. Öffne den Link in Chrome am Computer und"
+  ],
+  "install from the AniDachi install page": [
+    "instale a extensão AniDachi",
+    "installiere die AniDachi-Erweiterung"
+  ],
+  "if needed.": [
+    "se precisar.",
+    "falls nötig."
+  ],
+  "Watch together in desktop Chrome with the AniDachi extension.": [
+    "Assista com amigos usando a extensão AniDachi no Chrome do computador.",
+    "Schaut mit der AniDachi-Erweiterung in Chrome am Computer zusammen."
+  ],
+  "Add to Chrome": [
+    "Adicionar ao Chrome",
+    "Zu Chrome hinzufügen"
+  ],
+  "if you haven't installed it yet.": [
+    "se ainda não instalou.",
+    "falls noch nicht installiert."
+  ],
+  "Use desktop Chrome with the extension installed.": [
+    "Use o Chrome do computador com a extensão instalada.",
+    "Nutze Chrome am Computer mit installierter Erweiterung."
+  ],
+  "Sign in to the streaming service your host chose with your own account.": [
+    "Entre na plataforma escolhida pelo anfitrião com sua própria conta.",
+    "Melde dich beim gewählten Streamingdienst mit deinem Konto an."
+  ],
+  "Open the same episode the host is watching.": [
+    "Abra o mesmo episódio que o anfitrião está assistindo.",
+    "Öffne dieselbe Folge wie der Gastgeber."
+  ],
+  "Click the AniDachi capsule. If playback is blocked, click Resume sync.": [
+    "Clique na cápsula do AniDachi. Se o vídeo não começar, clique em Retomar sincronização.",
+    "Öffne die AniDachi-Kapsel. Wenn das Video nicht startet, klicke auf „Resume sync“."
+  ],
+  "Link shared": [
+    "Link compartilhado",
+    "Link geteilt"
+  ],
+  "Link copied": [
+    "Link copiado",
+    "Link kopiert"
+  ],
+  "Share link to desktop": [
+    "Enviar link ao computador",
+    "Link an den Computer senden"
+  ],
+  "Copy link for desktop": [
+    "Copiar link para o computador",
+    "Link für den Computer kopieren"
+  ],
+  "Open Prime Video": [
+    "Abrir Prime Video",
+    "Prime Video öffnen"
+  ],
+  "Update or enable the AniDachi extension to keep this invitation through provider redirects. You can also open the title below.": [
+    "Atualize ou ative a extensão para manter o convite durante os redirecionamentos. Você também pode abrir o título abaixo.",
+    "Aktualisiere oder aktiviere die Erweiterung, damit die Einladung bei Weiterleitungen erhalten bleibt. Du kannst den Titel auch unten öffnen."
+  ],
+  "Opening your watch party…": [
+    "Abrindo a sala…",
+    "Raum wird geöffnet…"
+  ],
+  "If the provider changes the link, return to this invitation after enabling the extension.": [
+    "Se a plataforma mudar o link, ative a extensão e volte a este convite.",
+    "Falls der Dienst den Link ändert, aktiviere die Erweiterung und öffne die Einladung erneut."
+  ],
+  "Ended": [
+    "Encerrada",
+    "Beendet"
+  ],
+  "This watchroom has ended": [
+    "Esta sala foi encerrada",
+    "Dieser Raum wurde geschlossen"
+  ],
+  "Ask the host for a fresh invite link, or start your own watch party from the AniDachi extension on any supported video page.": [
+    "Peça um novo convite ao anfitrião ou crie sua própria sala pela extensão AniDachi em uma plataforma compatível.",
+    "Bitte den Gastgeber um eine neue Einladung oder erstelle mit AniDachi selbst einen Raum."
+  ],
+  "Back to AniDachi": [
+    "Voltar ao AniDachi",
+    "Zurück zu AniDachi"
+  ],
+  "You’re in!": [
+    "Você entrou!",
+    "Du bist dabei!"
+  ],
+  "Waiting for host": [
+    "Aguardando o anfitrião",
+    "Warten auf den Gastgeber"
+  ],
+  "Keep this tab open. It updates when the host opens a video.": [
+    "Deixe esta aba aberta. Ela será atualizada quando o anfitrião abrir um vídeo.",
+    "Lass diesen Tab offen. Er aktualisiert sich, sobald der Gastgeber ein Video öffnet."
+  ],
+  "Open watchroom": [
+    "Abrir sala",
+    "Raum öffnen"
+  ],
+  "Join my AniDachi watchroom": [
+    "Entre na minha sala do AniDachi",
+    "Komm in meinen AniDachi-Raum"
+  ],
+  "Share room link": [
+    "Compartilhar link da sala",
+    "Raumlink teilen"
+  ],
+  "Copy room link": [
+    "Copiar link da sala",
+    "Raumlink kopieren"
+  ],
+  "Confirming your subscription with Stripe...": [
+    "Confirmando sua assinatura com a Stripe…",
+    "Abo wird bei Stripe bestätigt…"
+  ],
+  "Your current AniDachi plan is {0}.": [
+    "Seu plano atual é {0}.",
+    "Dein aktueller Tarif ist {0}."
+  ],
+  "Account changed": [
+    "A conta mudou",
+    "Konto gewechselt"
+  ],
+  "We could not verify your subscription. Refresh this page or check Account → Subscription.": [
+    "Não foi possível verificar a assinatura. Atualize a página ou acesse Conta → Assinatura.",
+    "Abo konnte nicht geprüft werden. Lade die Seite neu oder öffne Konto → Abo."
+  ],
+  "Subscription status expired": [
+    "Status da assinatura expirado",
+    "Abostatus abgelaufen"
+  ],
+  "First payment processing": [
+    "Primeiro pagamento em processamento",
+    "Erste Zahlung wird verarbeitet"
+  ],
+  "Payment needs attention": [
+    "Confira seu pagamento",
+    "Zahlung prüfen"
+  ],
+  "Your access period has ended": [
+    "Seu período de acesso terminou",
+    "Dein Zugang ist abgelaufen"
+  ],
+  "Your {0} access ends {1} (your local time).": [
+    "Seu acesso ao {0} termina em {1} (horário local).",
+    "Dein Zugang zu {0} endet am {1} (Ortszeit)."
+  ],
+  "We are waiting for your first payment to be confirmed. Check Account → Subscription for the current access and payment status.": [
+    "Aguardando a confirmação do primeiro pagamento. Consulte Conta → Assinatura.",
+    "Erste Zahlung noch nicht bestätigt. Details unter Konto → Abo."
+  ],
+  "Complete your payment in Account → Subscription to restore paid access.": [
+    "Conclua o pagamento em Conta → Assinatura para recuperar o acesso pago.",
+    "Schließe die Zahlung unter Konto → Abo ab, um den Zugang wiederherzustellen."
+  ],
+  "Open Account → Subscription to see your current access and payment options.": [
+    "Consulte seu acesso e as opções de pagamento em Conta → Assinatura.",
+    "Zugang und Zahlungsoptionen findest du unter Konto → Abo."
+  ],
+  "Your AniDachi account is active on {0}.": [
+    "Sua conta está ativa no plano {0}.",
+    "Dein Konto nutzt den Tarif {0}."
+  ],
+  "Your current AniDachi plan is Free. Check Account → Subscription for details.": [
+    "Seu plano atual é Free. Veja os detalhes em Conta → Assinatura.",
+    "Dein Tarif ist Free. Details unter Konto → Abo."
+  ],
+  "Network error while confirming your subscription. Refresh this page or open Account in a minute.": [
+    "Erro de conexão ao confirmar a assinatura. Atualize a página ou abra sua conta em um minuto.",
+    "Verbindungsfehler. Lade die Seite neu oder öffne dein Konto in einer Minute."
+  ],
+  "Subscription confirmed": [
+    "Assinatura confirmada",
+    "Abo bestätigt"
+  ],
+  "Could not confirm your subscription": [
+    "Não foi possível confirmar a assinatura",
+    "Abo konnte nicht bestätigt werden"
+  ],
+  "Checking your subscription": [
+    "Verificando sua assinatura",
+    "Abo wird geprüft"
+  ],
+  "Your subscription": [
+    "Sua assinatura",
+    "Dein Abo"
+  ],
+  "Subscription status": [
+    "Status da assinatura",
+    "Abostatus"
+  ],
+  "Open account": [
+    "Abrir conta",
+    "Konto öffnen"
+  ],
+  "Ready to watch? Open a title on your streaming service and create a room from the AniDachi extension.": [
+    "Tudo pronto? Abra um vídeo e crie uma sala pela extensão AniDachi.",
+    "Bereit? Öffne ein Video und erstelle über die Erweiterung einen Raum."
+  ],
+  "Manage renewal in": [
+    "Gerencie a renovação nas",
+    "Verwalte die Verlängerung in den"
+  ],
+  "your subscription settings": [
+    "configurações da assinatura",
+    "Abo-Einstellungen"
+  ],
+  "Check status again": [
+    "Verificar novamente",
+    "Erneut prüfen"
+  ],
+  "Need help?": [
+    "Precisa de ajuda?",
+    "Brauchst du Hilfe?"
+  ],
+  "Please review a monthly plan again.": [
+    "Confira o plano mensal novamente.",
+    "Prüfe den Monatstarif erneut."
+  ],
+  "We couldn’t confirm the result. Please retry.": [
+    "Não foi possível confirmar o resultado. Tente de novo.",
+    "Das Ergebnis konnte nicht bestätigt werden. Versuche es erneut."
+  ],
+  "We couldn’t confirm your discount. Reload the offer to check.": [
+    "Não foi possível confirmar o desconto. Recarregue a oferta.",
+    "Der Rabatt konnte nicht bestätigt werden. Lade das Angebot neu."
+  ],
+  "We couldn’t verify checkout. Please retry.": [
+    "Não foi possível verificar o pagamento. Tente de novo.",
+    "Der Bezahlvorgang konnte nicht geprüft werden. Versuche es erneut."
+  ],
+  "Please open your account to manage your subscription.": [
+    "Acesse sua conta para gerenciar a assinatura.",
+    "Verwalte dein Abo in deinem Konto."
+  ],
+  "We couldn’t verify your account. Reload the offer, or open your account to manage your subscription.": [
+    "Não foi possível verificar sua conta. Recarregue a oferta ou acesse sua conta para gerenciar a assinatura.",
+    "Dein Konto konnte nicht geprüft werden. Lade das Angebot neu oder verwalte dein Abo im Konto."
+  ],
+  "AniDachi uninstall feedback": [
+    "Opinião sobre a desinstalação do AniDachi",
+    "Feedback zur Deinstallation von AniDachi"
+  ],
+  "Your offer": [
+    "Sua oferta",
+    "Dein Angebot"
+  ],
+  "Checking your account…": [
+    "Verificando sua conta…",
+    "Konto wird geprüft…"
+  ],
+  "40% off": [
+    "40% de desconto",
+    "40 % Rabatt"
+  ],
+  "One month of Plus or Pro": [
+    "Um mês de Plus ou Pro",
+    "Ein Monat Plus oder Pro"
+  ],
+  "Your next month of {0}": [
+    "Seu próximo mês de {0}",
+    "Dein nächster Monat mit {0}"
+  ],
+  "Get 40% off": [
+    "Ganhe 40% de desconto",
+    "40 % Rabatt sichern"
+  ],
+  "One month only · then the regular monthly price": [
+    "Só por um mês · depois, o preço mensal normal",
+    "Nur einen Monat · danach regulärer Monatspreis"
+  ],
+  "One month only · then": [
+    "Só por um mês · depois,",
+    "Nur einen Monat · danach"
+  ],
+  "/month": [
+    "/mês",
+    "/Monat"
+  ],
+  "Check your offer": [
+    "Confira sua oferta",
+    "Angebot prüfen"
+  ],
+  "Sign in to see whether a one-time discount is available for your account.": [
+    "Entre para ver se há um desconto de uso único disponível para sua conta.",
+    "Melde dich an, um zu sehen, ob du einen einmaligen Rabatt erhältst."
+  ],
+  "Sign in to check your offer": [
+    "Entre para conferir sua oferta",
+    "Anmelden und Angebot prüfen"
+  ],
+  "40% off your next month": [
+    "40% de desconto no próximo mês",
+    "40 % Rabatt auf den nächsten Monat"
+  ],
+  "Your discount was applied": [
+    "Seu desconto foi aplicado",
+    "Dein Rabatt wurde angewendet"
+  ],
+  "on": [
+    "em",
+    "am"
+  ],
+  "/ month, before taxes.": [
+    "/ mês, antes dos impostos.",
+    "/ Monat vor Steuern."
+  ],
+  "Discount saved for your next renewal": [
+    "Desconto reservado para a próxima renovação",
+    "Rabatt für die nächste Verlängerung vorgemerkt"
+  ],
+  "Your one-time discount has been applied to your invoice. View your subscription for current billing details.": [
+    "Seu desconto de uso único foi aplicado à fatura. Consulte a assinatura para ver os detalhes.",
+    "Dein einmaliger Rabatt wurde auf die Rechnung angerechnet. Details findest du in deinem Abo."
+  ],
+  "We’re checking your discount. Please reload the offer or open subscription management.": [
+    "Estamos verificando o desconto. Recarregue a oferta ou acesse sua assinatura.",
+    "Wir prüfen deinen Rabatt. Lade das Angebot neu oder öffne die Aboverwaltung."
+  ],
+  "This discount is no longer available for the renewal. View your current subscription for details.": [
+    "O desconto não está mais disponível para a renovação. Confira os detalhes da sua assinatura.",
+    "Der Rabatt ist für diese Verlängerung nicht mehr verfügbar. Details findest du in deinem Abo."
+  ],
+  "Reload offer": [
+    "Recarregar oferta",
+    "Angebot neu laden"
+  ],
+  "We couldn’t verify your offer": [
+    "Não foi possível verificar a oferta",
+    "Angebot konnte nicht geprüft werden"
+  ],
+  "Please retry before continuing with an offer.": [
+    "Tente de novo antes de continuar com a oferta.",
+    "Versuche es erneut, bevor du fortfährst."
+  ],
+  "Thanks for trying AniDachi": [
+    "Agradecemos por experimentar o AniDachi",
+    "Danke fürs Ausprobieren von AniDachi"
+  ],
+  "View regular plans ↗": [
+    "Ver planos regulares ↗",
+    "Reguläre Tarife ansehen ↗"
+  ],
+  "Uninstalling won’t cancel your subscription.": [
+    "Desinstalar a extensão não cancela sua assinatura.",
+    "Durch die Deinstallation wird dein Abo nicht gekündigt."
+  ],
+  "Manage": [
+    "Gerenciar",
+    "Verwalten"
+  ],
+  "Open your account": [
+    "Acessar sua conta",
+    "Konto öffnen"
+  ],
+  "Reinstall staging extension": [
+    "Reinstalar extensão de teste",
+    "Testversion neu installieren"
+  ],
+  "Reinstall extension": [
+    "Reinstalar extensão",
+    "Erweiterung neu installieren"
+  ],
+  "View plans ↗": [
+    "Ver planos ↗",
+    "Tarife ansehen ↗"
+  ],
+  "{0}, billed monthly": [
+    "{0}, com cobrança mensal",
+    "{0}, monatliche Abrechnung"
+  ],
+  "In Chrome, open Extensions → Manage Extensions. Turn on Developer mode, choose Load unpacked, and select your existing reviewed staging extension folder.": [
+    "No Chrome, abra Extensões → Gerenciar extensões. Ative o modo do desenvolvedor, clique em Carregar sem compactação e selecione a pasta da extensão de teste já revisada.",
+    "Öffne in Chrome Erweiterungen → Erweiterungen verwalten. Aktiviere den Entwicklermodus, wähle „Entpackte Erweiterung laden“ und dann den geprüften Testordner."
+  ],
+  "If you don’t have the staging folder, ask the AniDachi team for the current reviewed build.": [
+    "Se não tiver a pasta, peça à equipe do AniDachi a versão de teste revisada mais recente.",
+    "Falls dir der Ordner fehlt, bitte das AniDachi-Team um die aktuelle geprüfte Testversion."
+  ],
+  "40% off the first month of your new subscription.": [
+    "40% de desconto no primeiro mês da nova assinatura.",
+    "40 % Rabatt auf den ersten Monat deines neuen Abos."
+  ],
+  "Monthly plan": [
+    "Plano mensal",
+    "Monatstarif"
+  ],
+  "first month": [
+    "primeiro mês",
+    "erster Monat"
+  ],
+  "/ month": [
+    "/ mês",
+    "/ Monat"
+  ],
+  "Price confirmed after sign-in": [
+    "Preço confirmado após o login",
+    "Preis nach Anmeldung bestätigt"
+  ],
+  "USD · Once per account. No combined discounts.": [
+    "USD · Uma vez por conta. Descontos não cumulativos.",
+    "USD · Einmal pro Konto. Rabatte sind nicht kombinierbar."
+  ],
+  "Checking…": [
+    "Verificando…",
+    "Wird geprüft…"
+  ],
+  "Continue to checkout": [
+    "Ir para o pagamento",
+    "Zur Kasse"
+  ],
+  "Change plan": [
+    "Mudar plano",
+    "Tarif ändern"
+  ],
+  "USD. Renews monthly until canceled. Any applicable taxes are shown at checkout.": [
+    "USD. Renovação mensal até o cancelamento. Os impostos aplicáveis aparecem no pagamento.",
+    "USD. Verlängert sich monatlich bis zur Kündigung. Anfallende Steuern siehst du an der Kasse."
+  ],
+  "Your existing": [
+    "Seu plano atual",
+    "Dein aktueller"
+  ],
+  "plan. Renews": [
+    ". Renovação em",
+    "-Tarif. Verlängerung am"
+  ],
+  "(UTC). Your plan and renewal date stay the same.": [
+    "(UTC). O plano e a data de renovação continuam iguais.",
+    "(UTC). Tarif und Verlängerungstermin bleiben gleich."
+  ],
+  "Apply to next renewal": [
+    "Aplicar à próxima renovação",
+    "Bei nächster Verlängerung anwenden"
+  ],
+  "One renewal only. No charge now. No combined discounts. USD, before any applicable taxes.": [
+    "Só na próxima renovação. Sem cobrança agora. Descontos não cumulativos. Em USD, antes dos impostos aplicáveis.",
+    "Nur für eine Verlängerung. Jetzt keine Zahlung. Nicht kombinierbar. USD vor anfallenden Steuern."
+  ],
+  "Next monthly renewal": [
+    "Próxima renovação mensal",
+    "Nächste monatliche Verlängerung"
+  ],
+  "First month": [
+    "Primeiro mês",
+    "Erster Monat"
+  ],
+  "Then, every month": [
+    "Depois, por mês",
+    "Danach monatlich"
+  ],
+  "We couldn’t send your feedback. Please try again.": [
+    "Não foi possível enviar sua opinião. Tente de novo.",
+    "Dein Feedback konnte nicht gesendet werden. Versuche es erneut."
+  ],
+  "Thanks for your feedback.": [
+    "Agradecemos sua opinião.",
+    "Danke für dein Feedback."
+  ],
+  "Why did you uninstall?": [
+    "Por que você desinstalou?",
+    "Warum hast du die Erweiterung deinstalliert?"
+  ],
+  "Add a note": [
+    "Adicionar comentário",
+    "Anmerkung hinzufügen"
+  ],
+  "(optional)": [
+    "(opcional)",
+    "(optional)"
+  ],
+  "Tell us a little more…": [
+    "Conte um pouco mais…",
+    "Erzähl uns mehr…"
+  ],
+  "Please don’t include personal information.": [
+    "Não inclua dados pessoais.",
+    "Bitte keine persönlichen Daten angeben."
+  ],
+  "Send feedback": [
+    "Enviar opinião",
+    "Feedback senden"
+  ],
+  "Sign out failed": [
+    "Erro ao sair",
+    "Abmeldung fehlgeschlagen"
+  ],
+  "Could not sign out. Please try again.": [
+    "Não foi possível sair. Tente de novo.",
+    "Abmeldung fehlgeschlagen. Versuche es erneut."
+  ],
+  "Account menu": [
+    "Menu da conta",
+    "Kontomenü"
+  ],
+  "Account shortcuts": [
+    "Atalhos da conta",
+    "Kontoverknüpfungen"
+  ],
+  "Help": [
+    "Ajuda",
+    "Hilfe"
+  ],
+  "Signing out…": [
+    "Saindo…",
+    "Abmeldung läuft…"
+  ],
+  "Sign out": [
+    "Sair",
+    "Abmelden"
+  ],
+  "Notifications, {0} unread": [
+    "Notificações, {0} não lidas",
+    "Benachrichtigungen, {0} ungelesen"
+  ],
+  "View invitations": [
+    "Ver convites",
+    "Einladungen ansehen"
+  ],
+  "Dismiss invitation error": [
+    "Fechar erro de convite",
+    "Einladungsfehler schließen"
+  ],
+  "Close notifications": [
+    "Fechar notificações",
+    "Benachrichtigungen schließen"
+  ],
+  "Your space": [
+    "Seu espaço",
+    "Dein Bereich"
+  ],
+  "Your watch history, people, and account in one place.": [
+    "Seu histórico, amigos e conta em um só lugar.",
+    "Verlauf, Freunde und Konto an einem Ort."
+  ],
+  "WATCH LIBRARY": [
+    "BIBLIOTECA",
+    "MEDIATHEK"
+  ],
+  "Pick up where you left off.": [
+    "Continue de onde parou.",
+    "Schau dort weiter, wo du aufgehört hast."
+  ],
+  "Find your titles, update episode progress, and keep your history in order.": [
+    "Encontre títulos, atualize o progresso dos episódios e organize seu histórico.",
+    "Finde Titel, aktualisiere deinen Episodenfortschritt und verwalte deinen Verlauf."
+  ],
+  "Open library": [
+    "Abrir biblioteca",
+    "Mediathek öffnen"
+  ],
+  "Invites": [
+    "Convites",
+    "Einladungen"
+  ],
+  "Room invitations and friend requests": [
+    "Convites para salas e pedidos de amizade",
+    "Raumeinladungen und Freundschaftsanfragen"
+  ],
+  "group": [
+    "grupo",
+    "Gruppe"
+  ],
+  "Your current plan and renewal settings": [
+    "Seu plano atual e as configurações de renovação",
+    "Dein Tarif und deine Verlängerungseinstellungen"
+  ],
+  "Tell us what would make AniDachi better for you": [
+    "Conte como podemos melhorar o AniDachi para você",
+    "Sag uns, wie wir AniDachi für dich verbessern können"
+  ],
+  "Back to home": [
+    "Voltar ao início",
+    "Zur Startseite"
+  ],
+  "Authentication": [
+    "Autenticação",
+    "Anmeldung"
+  ],
+  "Add a short title for the problem.": [
+    "Dê um título curto ao problema.",
+    "Gib dem Problem einen kurzen Titel."
+  ],
+  "Something went wrong. Please try again.": [
+    "Algo deu errado. Tente de novo.",
+    "Etwas ist schiefgelaufen. Versuche es erneut."
+  ],
+  "Network error. Check your connection and try again.": [
+    "Erro de rede. Confira a conexão e tente de novo.",
+    "Netzwerkfehler. Prüfe deine Verbindung und versuche es erneut."
+  ],
+  "Bug report sent": [
+    "Erro relatado",
+    "Fehlerbericht gesendet"
+  ],
+  "Message sent": [
+    "Mensagem enviada",
+    "Nachricht gesendet"
+  ],
+  "Thanks for helping us improve AniDachi. We will reply to your email if we need more details.": [
+    "Agradecemos sua ajuda para melhorar o AniDachi. Se precisarmos de detalhes, entraremos em contato por e-mail.",
+    "Danke für deine Hilfe. Falls wir Details benötigen, melden wir uns per E-Mail."
+  ],
+  "We typically reply within a few business days. Urgent billing issues — put “Billing” in the subject next time.": [
+    "Normalmente respondemos em alguns dias úteis. Para questões urgentes de cobrança, inclua “Billing” no assunto.",
+    "Normalerweise antworten wir innerhalb weniger Werktage. Schreibe bei dringenden Rechnungsfragen „Billing“ in den Betreff."
+  ],
+  "Report another bug": [
+    "Relatar outro erro",
+    "Weiteren Fehler melden"
+  ],
+  "Send another message": [
+    "Enviar outra mensagem",
+    "Weitere Nachricht senden"
+  ],
+  "Name": [
+    "Nome",
+    "Name"
+  ],
+  "Topic": [
+    "Tema",
+    "Thema"
+  ],
+  "Short title": [
+    "Título curto",
+    "Kurztitel"
+  ],
+  "Subject": [
+    "Assunto",
+    "Betreff"
+  ],
+  "e.g. Microphone stays muted": [
+    "Ex. O microfone fica no mudo",
+    "Z. B. Mikrofon bleibt stumm"
+  ],
+  "What happened?": [
+    "O que aconteceu?",
+    "Was ist passiert?"
+  ],
+  "Message": [
+    "Mensagem",
+    "Nachricht"
+  ],
+  "What were you doing, what did you expect, and what happened instead?": [
+    "O que você fez, o que esperava e o que aconteceu?",
+    "Was hast du gemacht, was hast du erwartet und was ist passiert?"
+  ],
+  "Include the page URL, browser, and extension version when relevant.": [
+    "Se possível, informe o endereço da página, o navegador e a versão da extensão.",
+    "Gib bei Bedarf Seitenadresse, Browser und Version der Erweiterung an."
+  ],
+  "Your contact details": [
+    "Seus dados de contato",
+    "Deine Kontaktdaten"
+  ],
+  "We will use this email if we need to follow up.": [
+    "Usaremos este e-mail se precisarmos falar com você.",
+    "Bei Rückfragen melden wir uns über diese E-Mail-Adresse."
+  ],
+  "Company website": [
+    "Site da empresa",
+    "Firmenwebsite"
+  ],
+  "Send bug report": [
+    "Relatar erro",
+    "Fehlerbericht senden"
+  ],
+  "Send message": [
+    "Enviar mensagem",
+    "Nachricht senden"
+  ],
+  "Missing checkout session id. Please refresh the page.": [
+    "Falta o identificador da sessão de pagamento. Atualize a página.",
+    "Die Zahlungskennung fehlt. Bitte lade die Seite neu."
+  ],
+  "Could not save your Discord contact.": [
+    "Não foi possível salvar seu contato do Discord.",
+    "Dein Discord-Kontakt konnte nicht gespeichert werden."
+  ],
+  "Network error. Please try again.": [
+    "Erro de rede. Tente de novo.",
+    "Netzwerkfehler. Versuche es erneut."
+  ],
+  "Your Discord contact (optional)": [
+    "Seu Discord (opcional)",
+    "Dein Discord-Kontakt (optional)"
+  ],
+  "Leave your Discord username so we can reach you faster about refunds or questions.": [
+    "Informe seu nome de usuário do Discord para agilizar o contato sobre reembolsos ou dúvidas.",
+    "Mit deinem Discord-Namen erreichen wir dich bei Erstattungen oder Fragen schneller."
+  ],
+  "Example: .profun": [
+    "Exemplo: .profun",
+    "Beispiel: .profun"
+  ],
+  "Discord username": [
+    "Nome de usuário do Discord",
+    "Discord-Benutzername"
+  ],
+  "Saved": [
+    "Salvo",
+    "Gespeichert"
+  ],
+  "Note: this field is only available when you arrive from Stripe checkout.": [
+    "Este campo só aparece quando você vem da página de pagamento do Stripe.",
+    "Dieses Feld erscheint nur nach der Rückkehr von Stripe."
+  ],
+  "You’re ready to watch with friends.": [
+    "Tudo pronto para assistir com amigos.",
+    "Du kannst jetzt mit Freunden schauen."
+  ],
+  "Your hosting access is ready.": [
+    "Você já pode criar salas.",
+    "Du kannst jetzt Räume erstellen."
+  ],
+  " access is active.": [
+    " está ativo.",
+    " ist aktiv."
+  ],
+  " plan is active.": [
+    " está ativo.",
+    " ist aktiv."
+  ],
+  "Checking your access…": [
+    "Verificando seu acesso…",
+    "Zugang wird geprüft…"
+  ],
+  "Check your current access.": [
+    "Confira seu acesso atual.",
+    "Prüfe deinen aktuellen Zugang."
+  ],
+  "Sign in to continue.": [
+    "Entre para continuar.",
+    "Melde dich an, um fortzufahren."
+  ],
+  "Let’s check your access.": [
+    "Vamos verificar seu acesso.",
+    "Prüfe deinen Zugang."
+  ],
+  "Check your account.": [
+    "Confira sua conta.",
+    "Prüfe dein Konto."
+  ],
+  "Today’s host time is used. Resets at 00:00 UTC. You can still install and join friends free.": [
+    "Seu tempo de anfitrião acabou por hoje. Ele é renovado às 00:00 UTC. Você ainda pode instalar a extensão e entrar em salas de amigos de graça.",
+    "Deine Gastgeberzeit ist heute aufgebraucht. Ab 00:00 UTC hast du wieder Zeit. Du kannst die Erweiterung installieren und Freunden kostenlos beitreten."
+  ],
+  "{0} host minutes remaining today. Free time resets at 00:00 UTC.": [
+    "Você ainda tem {0} min como anfitrião hoje. O tempo grátis é renovado às 00:00 UTC.",
+    "Heute bleiben dir {0} Min. als Gastgeber. Die Gratiszeit wird um 00:00 UTC zurückgesetzt."
+  ],
+  "No card needed. No automatic charge.": [
+    "Sem cartão e sem cobrança automática.",
+    "Keine Karte nötig. Keine automatische Abbuchung."
+  ],
+  "Your latest access status will appear here.": [
+    "A situação do seu acesso vai aparecer aqui.",
+    "Hier erscheint dein aktueller Zugangsstatus."
+  ],
+  "This access check has expired. Try again for your current status.": [
+    "A verificação expirou. Tente de novo para ver seu acesso atual.",
+    "Die Prüfung ist abgelaufen. Prüfe deinen Zugang erneut."
+  ],
+  "Use your AniDachi account to finish setup.": [
+    "Use sua conta AniDachi para concluir a configuração.",
+    "Schließe die Einrichtung mit deinem AniDachi-Konto ab."
+  ],
+  "We couldn’t confirm your access. Try again in a moment.": [
+    "Não foi possível confirmar o acesso. Tente de novo em instantes.",
+    "Der Zugang konnte nicht bestätigt werden. Versuche es gleich erneut."
+  ],
+  "View your account for current access and available plans.": [
+    "Confira seu acesso e os planos disponíveis na sua conta.",
+    "Zugang und verfügbare Tarife findest du in deinem Konto."
+  ],
+  "Preparing your next step": [
+    "Preparando a próxima etapa",
+    "Nächster Schritt wird vorbereitet"
+  ],
+  "Open AniDachi in Chrome on your computer.": [
+    "Abra o AniDachi no Chrome no computador.",
+    "Öffne AniDachi in Chrome auf deinem Computer."
+  ],
+  "Extension ready": [
+    "Extensão pronta",
+    "Erweiterung bereit"
+  ],
+  ", opens in a new tab": [
+    ", abre em outra guia",
+    ", öffnet in einem neuen Tab"
+  ],
+  "Install AniDachi, then sign in.": [
+    "Instale o AniDachi e entre na sua conta.",
+    "Installiere AniDachi und melde dich an."
+  ],
+  "View account": [
+    "Ver conta",
+    "Konto ansehen"
+  ],
+  "Checking access…": [
+    "Verificando acesso…",
+    "Zugang wird geprüft…"
+  ],
+  "Thanks — we got your request.": [
+    "Agradecemos a sugestão!",
+    "Danke für deinen Vorschlag!"
+  ],
+  "We read every submission. If we need more detail, we will reply to the email you shared.": [
+    "Lemos todas as sugestões. Se precisarmos de detalhes, entraremos em contato pelo e-mail informado.",
+    "Wir lesen jeden Vorschlag. Bei Rückfragen schreiben wir an deine E-Mail-Adresse."
+  ],
+  "Submit another idea": [
+    "Enviar outra ideia",
+    "Weitere Idee einreichen"
+  ],
+  "Category": [
+    "Categoria",
+    "Kategorie"
+  ],
+  "e.g. Episode progress for YouTube playlists": [
+    "Ex. Progresso dos episódios em playlists do YouTube",
+    "Z. B. Episodenfortschritt bei YouTube-Playlists"
+  ],
+  "Describe the request": [
+    "Descreva sua sugestão",
+    "Beschreibe deinen Vorschlag"
+  ],
+  "What problem does this solve for your watch group?": [
+    "Que problema isso resolve para seu grupo?",
+    "Welches Problem löst das für deine Gruppe?"
+  ],
+  "Submit feature request": [
+    "Sugerir recurso",
+    "Funktion vorschlagen"
+  ],
+  "Sign in to join": [
+    "Entre para participar",
+    "Anmelden und beitreten"
+  ],
+  "By continuing, you agree to our": [
+    "Ao continuar, você aceita nossos",
+    "Wenn du fortfährst, akzeptierst du unsere"
+  ],
+  "Room invitation": [
+    "Convite para a sala",
+    "Raumeinladung"
+  ],
+  "Spin ticket": [
+    "Virar ingresso",
+    "Ticket drehen"
+  ],
+  "Room access": [
+    "Acesso à sala",
+    "Raumzugang"
+  ],
+  "Season": [
+    "Temporada",
+    "Staffel"
+  ],
+  "Episode": [
+    "Episódio",
+    "Folge"
+  ],
+  "Invited by": [
+    "Convite de",
+    "Eingeladen von"
+  ],
+  "You’re invited": [
+    "Você recebeu um convite",
+    "Du bist eingeladen"
+  ],
+  "Try again in {0} {1}, or use Share link.": [
+    "Tente de novo em {0} {1} ou compartilhe o link.",
+    "In {0} {1} erneut versuchen oder Link teilen."
+  ],
+  "Try again later, or use Share link.": [
+    "Tente mais tarde ou compartilhe o link.",
+    "Später erneut versuchen oder Link teilen."
+  ],
+  "Enter a valid email address.": [
+    "Digite um e-mail válido.",
+    "Gib eine gültige E-Mail-Adresse ein."
+  ],
+  "Couldn't send the link. Try again or use Share link.": [
+    "Não foi possível enviar. Tente de novo ou compartilhe o link.",
+    "Versand fehlgeschlagen. Erneut versuchen oder Link teilen."
+  ],
+  "Couldn't confirm the email was sent. Check your inbox or use Share link.": [
+    "Não foi possível confirmar o envio. Confira seu e-mail ou compartilhe o link.",
+    "Versand unbestätigt. Prüfe dein Postfach oder teile den Link."
+  ],
+  "Check your inbox": [
+    "Confira seu e-mail",
+    "Prüfe dein Postfach"
+  ],
+  "Install AniDachi on": [
+    "Instale o AniDachi no",
+    "Installiere AniDachi auf"
+  ],
+  "your computer": [
+    "computador",
+    "deinem Computer"
+  ],
+  "We sent the install link to": [
+    "Enviamos o link de instalação para",
+    "Installationslink gesendet an"
+  ],
+  "Open the email in Chrome on your computer to add AniDachi.": [
+    "Abra o e-mail no computador para adicionar o AniDachi ao Chrome.",
+    "Öffne die E-Mail am Computer, um AniDachi zu Chrome hinzuzufügen."
+  ],
+  "Change email": [
+    "Alterar e-mail",
+    "E-Mail ändern"
+  ],
+  "We’ll email you a link to install AniDachi in Chrome on your computer.": [
+    "Vamos enviar por e-mail o link para instalar o AniDachi no Chrome do computador.",
+    "Wir schicken dir den Installationslink für Chrome am Computer per E-Mail."
+  ],
+  "Send install link": [
+    "Enviar link de instalação",
+    "Installationslink senden"
+  ],
+  "Watch together with friends in Chrome on your computer.": [
+    "Assista com amigos no Chrome do computador.",
+    "Schau mit Freunden in Chrome am Computer."
+  ],
+  "Close install panel": [
+    "Fechar instalação",
+    "Installation schließen"
+  ],
+  "(opens in a new tab)": [
+    "(abre em outra aba)",
+    "(öffnet einen neuen Tab)"
+  ],
+  "Share link": [
+    "Compartilhar link",
+    "Link teilen"
+  ],
+  "Desktop install link copied.": [
+    "Link de instalação copiado.",
+    "Installationslink kopiert."
+  ],
+  "Copy this link to open it on your computer": [
+    "Copie este link para abrir no computador",
+    "Link kopieren und am Computer öffnen"
+  ],
+  "Returning to your video…": [
+    "Voltando ao vídeo…",
+    "Zurück zum Video…"
+  ],
+  "Continue the tour in your video tab.": [
+    "Continue o tour na aba do vídeo.",
+    "Setze die Tour im Video-Tab fort."
+  ],
+  "Your account changed. Open your account to check your subscription.": [
+    "Sua conta mudou. Abra sua conta para conferir a assinatura.",
+    "Konto gewechselt. Prüfe dein Abo im Konto."
+  ],
+  "Return to your video tab to continue. If it is closed, open a video and click the AniDachi capsule.": [
+    "Volte à aba do vídeo. Se estiver fechada, abra um vídeo e clique na cápsula do AniDachi.",
+    "Kehre zum Video-Tab zurück. Ist er geschlossen, öffne ein Video und klicke auf die AniDachi-Kapsel."
+  ],
+  "Back to onboarding": [
+    "Voltar ao tour",
+    "Zurück zur Tour"
+  ],
+  "Plans unavailable": [
+    "Planos indisponíveis",
+    "Tarife nicht verfügbar"
+  ],
+  "Offer expired": [
+    "Oferta encerrada",
+    "Angebot abgelaufen"
+  ],
+  "Your account was refreshed. Please choose your plan again.": [
+    "Atualizamos sua conta. Escolha o plano de novo.",
+    "Konto aktualisiert. Wähle den Tarif erneut."
+  ],
+  "Checkout is temporarily unavailable. Please try again.": [
+    "Pagamento temporariamente indisponível. Tente de novo.",
+    "Zahlung momentan nicht möglich. Bitte erneut versuchen."
+  ],
+  "Your subscription options changed. Review the subscription terms before continuing.": [
+    "As opções mudaram. Confira as condições da assinatura antes de continuar.",
+    "Optionen geändert. Prüfe die Abobedingungen."
+  ],
+  "Review the subscription terms below before continuing.": [
+    "Confira as condições abaixo antes de continuar.",
+    "Prüfe die Bedingungen unten."
+  ],
+  "Checkout could not start. Please try again.": [
+    "Não foi possível iniciar o pagamento. Tente de novo.",
+    "Zahlung konnte nicht gestartet werden. Bitte erneut versuchen."
+  ],
+  "We could not open Stripe. Refresh the page and try again.": [
+    "Não foi possível abrir a Stripe. Atualize a página e tente de novo.",
+    "Stripe konnte nicht geöffnet werden. Lade die Seite neu."
+  ],
+  "Network error while starting checkout. Check your connection and try again.": [
+    "Erro de conexão. Confira sua rede e tente de novo.",
+    "Netzwerkfehler. Prüfe deine Verbindung und versuche es erneut."
+  ],
+  "Watch together. Choose your plan.": [
+    "Assista com amigos. Escolha seu plano.",
+    "Gemeinsam schauen. Tarif wählen."
+  ],
+  "30 free minutes every day. No daily time limit with Plus or Pro.": [
+    "30 minutos grátis por dia. Sem limite diário no Plus e no Pro.",
+    "Täglich 30 Minuten gratis. Kein Tageslimit mit Plus oder Pro."
+  ],
+  "Watch together. Find the plan that fits your group.": [
+    "Escolha o plano ideal para o seu grupo.",
+    "Finde den passenden Tarif für deine Gruppe."
+  ],
+  "Billing period": [
+    "Período de cobrança",
+    "Abrechnungszeitraum"
+  ],
+  "One offer per eligible account. Changing plans does not extend its duration.": [
+    "Uma oferta por conta elegível. Mudar de plano não prolonga a oferta.",
+    "Ein Angebot pro berechtigtem Konto. Ein Tarifwechsel verlängert es nicht."
+  ],
+  "Card required. One offer per account. Cancel before your first payment to avoid a charge.": [
+    "É preciso cadastrar um cartão. Uma oferta por conta. Cancele antes do primeiro pagamento para evitar a cobrança.",
+    "Karte erforderlich. Ein Angebot pro Konto. Vor der ersten Zahlung kündigen, um Kosten zu vermeiden."
+  ],
+  "Checkout is secured by Stripe. Final total, taxes and discounts are shown before confirmation.": [
+    "Pagamento seguro pela Stripe. Confira o total, os impostos e os descontos antes de confirmar.",
+    "Sichere Zahlung über Stripe. Gesamtbetrag, Steuern und Rabatte siehst du vor der Bestätigung."
+  ],
+  "Plan limits at a glance": [
+    "Compare os planos",
+    "Tarife im Überblick"
+  ],
+  "{0}/year": [
+    "{0}/ano",
+    "{0}/Jahr"
+  ],
+  "{0}/mo": [
+    "{0}/mês",
+    "{0}/Monat"
+  ],
+  "No daily hosting limit": [
+    "Sem limite diário ao criar salas",
+    "Kein Tageslimit für Gastgeber"
+  ],
+  "All supported platforms": [
+    "Todas as plataformas compatíveis",
+    "Alle unterstützten Plattformen"
+  ],
+  "Synced video, chat & reactions": [
+    "Vídeo sincronizado, chat e reações",
+    "Synchrones Video, Chat und Reaktionen"
+  ],
+  "Up to {0} cameras & {1} mics": [
+    "Até {0} câmeras e {1} microfones",
+    "Bis zu {0} Kameras und {1} Mikrofone"
+  ],
+  "Save, edit & resume watch progress": [
+    "Salve, edite e retome seu progresso",
+    "Fortschritt speichern, bearbeiten und fortsetzen"
+  ],
+  "Friend groups & direct invitations": [
+    "Grupos de amigos e convites diretos",
+    "Freundesgruppen und direkte Einladungen"
+  ],
+  "Priority support": [
+    "Suporte prioritário",
+    "Bevorzugter Support"
+  ],
+  "Continue with {0}": [
+    "Continuar com {0}",
+    "Weiter mit {0}"
+  ],
+  "Subscribe to {0}": [
+    "Assinar {0}",
+    "{0} abonnieren"
+  ],
+  "Choose {0}": [
+    "Escolher {0}",
+    "{0} wählen"
+  ],
+  "No card required. No automatic charge.": [
+    "Sem cartão e sem cobrança automática.",
+    "Keine Karte, keine automatische Abbuchung."
+  ],
+  "Then {0}/{1} automatically.": [
+    "Depois, cobrança automática de {0}/{1}.",
+    "Danach automatisch {0}/{1}."
+  ],
+  "3 days free, then {0}/{1} automatically.": [
+    "3 dias grátis. Depois, cobrança automática de {0}/{1}.",
+    "3 Tage gratis, danach automatisch {0}/{1}."
+  ],
+  "Renews at {0}/{1}.": [
+    "Renovação por {0}/{1}.",
+    "Verlängerung für {0}/{1}."
+  ],
+  "Renews automatically at {0}/{1}. Cancel anytime.": [
+    "Renovação automática por {0}/{1}. Cancele quando quiser.",
+    "Automatische Verlängerung für {0}/{1}. Jederzeit kündbar."
+  ],
+  "Continue for {0}/{1} only if you enable renewal.": [
+    "Continue por {0}/{1} somente se ativar a renovação.",
+    "Nur bei aktivierter Verlängerung weiter für {0}/{1}."
+  ],
+  "Manage your current plan and renewal in Account → Subscription.": [
+    "Gerencie seu plano e a renovação em Conta → Assinatura.",
+    "Tarif und Verlängerung unter Konto → Abo verwalten."
+  ],
+  "Cancel renewal anytime in Account → Subscription.": [
+    "Cancele a renovação quando quiser em Conta → Assinatura.",
+    "Verlängerung jederzeit unter Konto → Abo kündigen."
+  ],
+  "Recommended": [
+    "Recomendado",
+    "Empfohlen"
+  ],
+  "Regular price {0}": [
+    "Preço normal {0}",
+    "Regulär {0}"
+  ],
+  "per month, approx.": [
+    "por mês, em média",
+    "ca. pro Monat"
+  ],
+  "per month": [
+    "por mês",
+    "pro Monat"
+  ],
+  "Billed": [
+    "Cobrança de",
+    "Abrechnung"
+  ],
+  "/ year": [
+    "/ ano",
+    "/ Jahr"
+  ],
+  "No card needed.": [
+    "Sem cartão.",
+    "Keine Karte nötig."
+  ],
+  "Loading options for": [
+    "Carregando opções de",
+    "Optionen werden geladen für"
+  ],
+  "Install the extension, then sign in.": [
+    "Instale a extensão e entre na sua conta.",
+    "Erweiterung installieren und anmelden."
+  ],
+  "Included with Free": [
+    "Incluído no Free",
+    "In Free enthalten"
+  ],
+  "Everything you need to join": [
+    "Tudo para participar",
+    "Alles zum Mitmachen"
+  ],
+  "Up to": [
+    "Até",
+    "Bis zu"
+  ],
+  "friends": [
+    "amigos",
+    "Freunde"
+  ],
+  "join free": [
+    "entram de graça",
+    "gratis dabei"
+  ],
+  "Checking extension…": [
+    "Verificando a extensão…",
+    "Erweiterung wird geprüft…"
+  ],
+  "Install extension": [
+    "Instalar extensão",
+    "Erweiterung installieren"
+  ],
+  "Then return to this tab to watch together.": [
+    "Depois, volte a esta aba para assistir com seus amigos.",
+    "Kehre danach zum gemeinsamen Schauen in diesen Tab zurück."
+  ],
+  "Install AniDachi on desktop": [
+    "Instalar o AniDachi no computador",
+    "AniDachi am Computer installieren"
+  ],
+  "Continue to watching": [
+    "Continuar assistindo",
+    "Weiterschauen"
+  ],
+  "Getting you ready to watch…": [
+    "Preparando tudo para você assistir…",
+    "Gleich geht es los…"
+  ],
+  "Unknown date": [
+    "Data desconhecida",
+    "Datum unbekannt"
+  ],
+  "All": [
+    "Todas",
+    "Alle"
+  ],
+  "{0} / {1} episodes": [
+    "{0} de {1} episódios",
+    "{0} von {1} Folgen"
+  ],
+  "{0} watched · {1} saved": [
+    "{0} assistidos · {1} salvos",
+    "{0} angesehen · {1} gespeichert"
+  ],
+  "{0} observed {1}": [
+    "{0} {1} registrados",
+    "{0} {1} erfasst"
+  ],
+  "{0} / {1} episodes · {2}%": [
+    "{0} / {1} episódios · {2}%",
+    "{0} / {1} Folgen · {2} %"
+  ],
+  "Watch history owner or title changed": [
+    "A conta ou o título mudou",
+    "Konto oder Titel geändert"
+  ],
+  "Observed episodes": [
+    "Episódios registrados",
+    "Erfasste Folgen"
+  ],
+  "Clear your AniDachi watch history for all streaming services? This cannot be undone.": [
+    "Apagar o histórico de todas as plataformas? Essa ação é irreversível.",
+    "Verlauf aller Plattformen unwiderruflich löschen?"
+  ],
+  "Delete this title from your watch history?": [
+    "Excluir este título do histórico?",
+    "Titel aus dem Verlauf löschen?"
+  ],
+  "Delete this episode from your watch history?": [
+    "Excluir este episódio do histórico?",
+    "Folge aus dem Verlauf löschen?"
+  ],
+  "That code is incorrect or expired. Try again or request a new code.": [
+    "Código incorreto ou expirado. Tente novamente ou peça outro código.",
+    "Der Code ist falsch oder abgelaufen. Versuche es erneut oder fordere einen neuen an."
+  ],
+  "Sign in with Google or Discord once to enable email sign-in for your existing account.": [
+    "Entre uma vez com Google ou Discord para ativar o acesso por e-mail na sua conta.",
+    "Melde dich einmal mit Google oder Discord an, um die Anmeldung per E-Mail zu aktivieren."
+  ],
+  "Too many requests. Please wait before trying again.": [
+    "Muitas solicitações. Aguarde um pouco e tente de novo.",
+    "Zu viele Anfragen. Bitte warte kurz."
+  ],
+  "Email sign-in is temporarily unavailable. Try again or use Google or Discord.": [
+    "O acesso por e-mail está indisponível no momento. Tente de novo ou use Google ou Discord.",
+    "Anmeldung per E-Mail momentan nicht möglich. Versuche es erneut oder nutze Google oder Discord."
+  ],
+  "Something went wrong during sign-in. Please try again.": [
+    "Algo deu errado ao entrar. Tente de novo.",
+    "Bei der Anmeldung ist etwas schiefgegangen. Bitte erneut versuchen."
+  ],
+  "Session expired. Please try again.": [
+    "Sua sessão expirou. Entre de novo.",
+    "Deine Sitzung ist abgelaufen. Melde dich erneut an."
+  ],
+  "Sign-in failed. Please try again.": [
+    "Não foi possível entrar. Tente de novo.",
+    "Anmeldung fehlgeschlagen. Bitte erneut versuchen."
+  ],
+  "Unable to create your account. Please try again.": [
+    "Não foi possível criar sua conta. Tente de novo.",
+    "Das Konto konnte nicht erstellt werden. Bitte erneut versuchen."
+  ],
+  "Unable to complete sign-in. Please try again.": [
+    "Não foi possível concluir o acesso. Tente de novo.",
+    "Anmeldung nicht abgeschlossen. Bitte erneut versuchen."
+  ],
+  "Extension sign-in link was invalid. Please try again from the extension.": [
+    "Link de acesso inválido. Tente entrar de novo pela extensão.",
+    "Ungültiger Anmeldelink. Versuche es erneut über die Erweiterung."
+  ],
+  "Watchroom {0} — AniDachi": [
+    "Sala {0} — AniDachi",
+    "Raum {0} — AniDachi"
+  ],
+  "Open on desktop Chrome": [
+    "Abrir no Chrome do computador",
+    "In Chrome am Computer öffnen"
+  ],
+  "Playback runs in the Chrome extension on a computer. You can keep this tab open — it updates when the host starts the video.": [
+    "Para assistir, use a extensão no computador. Esta aba será atualizada quando o anfitrião iniciar o vídeo.",
+    "Zum Anschauen brauchst du die Erweiterung am Computer. Dieser Tab aktualisiert sich beim Videostart."
+  ],
+  "Continue on desktop Chrome": [
+    "Continuar no Chrome do computador",
+    "In Chrome am Computer fortfahren"
+  ],
+  "Synced watch parties need the AniDachi extension on a desktop browser. Send this room link to your computer to join.": [
+    "Para assistir em sincronia, envie o link ao computador e abra com a extensão AniDachi instalada.",
+    "Sende den Link an deinen Computer und öffne ihn mit der AniDachi-Erweiterung."
+  ],
+  "You're in — open on desktop": [
+    "Você entrou! Abra no computador",
+    "Du bist dabei! Am Computer öffnen"
+  ],
+  "You're joined on mobile. Copy or share this link and open it in Chrome on your computer to watch together.": [
+    "Você entrou pelo celular. Copie ou compartilhe o link e abra no Chrome do computador para assistir.",
+    "Du bist am Handy beigetreten. Öffne den Link in Chrome am Computer, um mitzuschauen."
+  ],
+  "Your account or offer changed. Review the current offer before continuing.": [
+    "Sua conta ou oferta mudou. Confira a oferta atual antes de continuar.",
+    "Dein Konto oder Angebot hat sich geändert. Prüfe das aktuelle Angebot."
+  ],
+  "We couldn’t verify your offer. Please retry.": [
+    "Não foi possível verificar a oferta. Tente de novo.",
+    "Das Angebot konnte nicht geprüft werden. Versuche es erneut."
+  ],
+  "I don’t use it enough": [
+    "Uso pouco",
+    "Ich nutze es zu selten"
+  ],
+  "Something didn’t work": [
+    "Algo não funcionou",
+    "Etwas hat nicht funktioniert"
+  ],
+  "Too expensive": [
+    "Muito caro",
+    "Zu teuer"
+  ],
+  "Missing a feature": [
+    "Falta um recurso",
+    "Eine Funktion fehlt"
+  ],
+  "Other": [
+    "Outro",
+    "Sonstiges"
+  ],
+  "Product support": [
+    "Suporte ao produto",
+    "Produktsupport"
+  ],
+  "Privacy request": [
+    "Solicitação de privacidade",
+    "Datenschutzanfrage"
+  ],
+  "Security report": [
+    "Relato de segurança",
+    "Sicherheitsmeldung"
+  ],
+  "Press / partnerships": [
+    "Imprensa / parcerias",
+    "Presse / Partnerschaften"
+  ],
+  "Content correction": [
+    "Correção de conteúdo",
+    "Inhaltskorrektur"
+  ],
+  "Watchrooms": [
+    "Salas",
+    "Räume"
+  ],
+  "Live sync": [
+    "Sincronização ao vivo",
+    "Live-Synchronisierung"
+  ],
+  "Async catch-up": [
+    "Assistir depois",
+    "Später nachholen"
+  ],
+  "Platforms (Crunchyroll / YouTube)": [
+    "Plataformas (Crunchyroll / YouTube)",
+    "Plattformen (Crunchyroll / YouTube)"
+  ],
+  "Billing & plans": [
+    "Cobrança e planos",
+    "Abrechnung und Tarife"
+  ],
+  "Account": [
+    "Conta",
+    "Konto"
+  ],
+  "After sign-in, return to Chrome on your computer to finish connecting the extension.": [
+    "Depois de entrar, volte ao Chrome no computador para conectar a extensão.",
+    "Kehre nach der Anmeldung zu Chrome auf deinem Computer zurück, um die Erweiterung zu verbinden."
+  ],
+  "Enter all six digits.": [
+    "Digite os seis dígitos.",
+    "Bitte gib sechs Ziffern ein."
+  ],
+  "Check the code. The room may have closed.": [
+    "Confira o código. A sala pode ter sido encerrada.",
+    "Prüfe den Code. Der Raum ist möglicherweise geschlossen."
+  ],
+  "Too many attempts. Please try again later.": [
+    "Muitas tentativas. Tente de novo mais tarde.",
+    "Zu viele Versuche. Bitte versuche es später erneut."
+  ],
+  "Could not open the invitation. Please try again.": [
+    "Não foi possível abrir o convite. Tente de novo.",
+    "Einladung konnte nicht geöffnet werden. Bitte erneut versuchen."
+  ],
+  "Join a room": [
+    "Entrar em uma sala",
+    "Raum beitreten"
+  ],
+  "Enter the 6-digit code your friend shared with you.": [
+    "Digite o código de 6 dígitos que seu amigo compartilhou.",
+    "Gib den sechsstelligen Code der Einladung ein."
+  ],
+  "Opening…": [
+    "Abrindo…",
+    "Wird geöffnet…"
+  ],
+  "Open invite": [
+    "Abrir convite",
+    "Einladung öffnen"
+  ],
+  "Language": [
+    "Idioma",
+    "Sprache"
+  ],
+  "Open menu": [
+    "Abrir menu",
+    "Menü öffnen"
+  ],
+  "Close menu": [
+    "Fechar menu",
+    "Menü schließen"
+  ],
+  "Sign in to continue with {0}": [
+    "Entre para continuar com o {0}",
+    "Anmelden und mit {0} fortfahren"
+  ],
+  "{0} is selected. Review your offer after sign-in.": [
+    "Você escolheu o {0}. Confira a oferta depois de entrar.",
+    "Du hast {0} ausgewählt. Prüfe dein Angebot nach der Anmeldung."
+  ],
+  "Your {0} plan is selected. Continue to secure checkout after sign-in.": [
+    "Você escolheu o plano {0}. Entre para prosseguir com o pagamento seguro.",
+    "Du hast den {0} gewählt. Melde dich an, um sicher zu bezahlen."
+  ],
+  "monthly": [
+    "mensal",
+    "Monatstarif"
+  ],
+  "yearly": [
+    "anual",
+    "Jahrestarif"
+  ],
+  "Sign in to join the watchroom": [
+    "Entre para participar da sala",
+    "Anmelden und dem Raum beitreten"
+  ],
+  "You will return to the room right after sign-in.": [
+    "Depois de entrar, você voltará para a sala.",
+    "Nach der Anmeldung gelangst du zurück zum Raum."
+  ],
+  "Sign in to accept this invite": [
+    "Entre para aceitar o convite",
+    "Anmelden und Einladung annehmen"
+  ],
+  "Add your friend once you are signed in.": [
+    "Depois de entrar, você poderá adicionar seu amigo.",
+    "Nach der Anmeldung kannst du deinen Freund hinzufügen."
+  ],
+  "Sign in to connect the extension": [
+    "Entre para conectar a extensão",
+    "Anmelden und Erweiterung verbinden"
+  ],
+  "Sign in here, then switch back to Chrome on your computer.": [
+    "Entre aqui e depois volte ao Chrome no computador.",
+    "Melde dich hier an und wechsle dann zu Chrome auf deinem Computer."
+  ],
+  "Link AniDachi in Chrome to sync watchrooms.": [
+    "Conecte o AniDachi ao Chrome para sincronizar suas salas.",
+    "Verbinde AniDachi in Chrome, um deine Räume zu synchronisieren."
+  ],
+  "After sign-in, return to Chrome on your desktop to finish connecting.": [
+    "Depois de entrar, volte ao Chrome no computador para concluir a conexão.",
+    "Kehre nach der Anmeldung zu Chrome auf deinem Computer zurück, um die Verbindung abzuschließen."
+  ],
+  "You will return to Chrome automatically after sign-in.": [
+    "Depois de entrar, você voltará ao Chrome automaticamente.",
+    "Nach der Anmeldung kehrst du automatisch zu Chrome zurück."
+  ],
+  "Sign in to your account": [
+    "Entre na sua conta",
+    "Bei deinem Konto anmelden"
+  ],
+  "Manage friends, invites, and your watch library.": [
+    "Gerencie seus amigos, convites e sua biblioteca.",
+    "Verwalte Freunde, Einladungen und deine Mediathek."
+  ],
+  "Sign in to continue": [
+    "Entre para continuar",
+    "Anmelden und fortfahren"
+  ],
+  "Pick up where you left off in AniDachi.": [
+    "Continue de onde parou no AniDachi.",
+    "Mach bei AniDachi dort weiter, wo du aufgehört hast."
+  ],
+  "Sign in to AniDachi": [
+    "Entrar no AniDachi",
+    "Bei AniDachi anmelden"
+  ],
+  "Start a watchroom or pick up where you left off.": [
+    "Crie uma sala ou continue de onde parou.",
+    "Erstelle einen Raum oder schau dort weiter, wo du aufgehört hast."
+  ],
+  "Join friends’ rooms for free": [
+    "Entre de graça nas salas de amigos",
+    "Räumen von Freunden kostenlos beitreten"
+  ],
+  "View, resume & delete saved history": [
+    "Consulte seu histórico, retome vídeos e apague registros",
+    "Verlauf ansehen, fortsetzen und löschen"
+  ],
+  "A little time together, every day.": [
+    "Um tempo juntos, todos os dias.",
+    "Jeden Tag etwas Zeit zusammen."
+  ],
+  "30 free minutes every day": [
+    "30 minutos grátis por dia",
+    "Täglich 30 Gratisminuten"
+  ],
+  "Up to 4 people, including you": [
+    "Até 4 pessoas, incluindo você",
+    "Bis zu 4 Personen, dich eingeschlossen"
+  ],
+  "Up to 4 cameras & 4 mics": [
+    "Até 4 câmeras e 4 microfones",
+    "Bis zu 4 Kameras und 4 Mikrofone"
+  ],
+  "Your room. Your favorite people.": [
+    "Sua sala com quem você mais gosta.",
+    "Dein Raum für deine Lieblingsmenschen."
+  ],
+  "More room for everyone.": [
+    "Mais espaço para todo mundo.",
+    "Mehr Platz für alle."
+  ],
+  "Try AniDachi and join friends in their rooms": [
+    "Experimente o AniDachi com seus amigos",
+    "Probiere AniDachi mit Freunden aus"
+  ],
+  "Start a Watchroom": [
+    "Criar uma sala",
+    "Raum erstellen"
+  ],
+  "Creating rooms and saving new watch progress require Plus or Pro.": [
+    "Para criar salas e salvar seu progresso, assine Plus ou Pro.",
+    "Zum Erstellen von Räumen und Speichern des Fortschritts brauchst du Plus oder Pro."
+  ],
+  "Create your own rooms and save watch progress with Plus or Pro.": [
+    "Crie salas e salve seu progresso com Plus ou Pro.",
+    "Erstelle Räume und speichere deinen Fortschritt mit Plus oder Pro."
+  ],
+  "year": [
+    "ano",
+    "Jahr"
+  ],
+  "month": [
+    "mês",
+    "Monat"
+  ],
+  "Skip to main content": [
+    "Pular para o conteúdo principal",
+    "Zum Hauptinhalt"
+  ],
+  "Step": [
+    "Etapa",
+    "Schritt"
+  ],
+  "Create a room": [
+    "Crie uma sala",
+    "Raum erstellen"
+  ],
+  "Open AniDachi right on your player.": [
+    "Abra o AniDachi diretamente no player.",
+    "Öffne AniDachi direkt im Player."
+  ],
+  "Invite friends": [
+    "Convide amigos",
+    "Freunde einladen"
+  ],
+  "Share a link or invite a friend directly.": [
+    "Compartilhe um link ou convide um amigo diretamente.",
+    "Teile einen Link oder lade einen Freund direkt ein."
+  ],
+  "Cameras, voice and messages, right on your video.": [
+    "Câmera, voz e mensagens no próprio vídeo.",
+    "Kamera, Sprache und Nachrichten direkt im Video."
+  ],
+  "Your layout": [
+    "Do seu jeito",
+    "Dein Layout"
+  ],
+  "Resize your cameras. Put cameras and chat where you like.": [
+    "Ajuste o tamanho das câmeras e coloque o chat onde quiser.",
+    "Ändere die Kameragröße und platziere Kameras und Chat nach Wunsch."
+  ],
+  "1 room invitation waiting for you": [
+    "Você tem 1 convite para uma sala",
+    "Du hast eine Raumeinladung"
+  ],
+  "{0} room invitations waiting for you": [
+    "Você tem {0} convites para salas",
+    "Du hast {0} Raumeinladungen"
+  ],
+  "All platforms": [
+    "Todas as plataformas",
+    "Alle Plattformen"
+  ]
+}

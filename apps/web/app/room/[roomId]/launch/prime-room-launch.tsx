@@ -1,4 +1,6 @@
 "use client";
+import { useTranslate } from "@/components/message";
+
 import { useEffect, useState } from "react";
 import {
 	resolvePrimeLaunch,
@@ -16,6 +18,7 @@ export function PrimeRoomLaunch({
 	owner: string;
 	extensionId: string | null;
 }) {
+  const tr = useTranslate();
 	const [unavailable, setUnavailable] = useState(false);
 	useEffect(() => {
 		let current = true;
@@ -45,20 +48,19 @@ export function PrimeRoomLaunch({
 	destination.hash = new URLSearchParams({ anidachiRoom: roomId }).toString();
 	return (
 		<main style={{ maxWidth: 640, margin: "64px auto", padding: 24 }}>
-			<h1>Open Prime Video</h1>
+			<h1>{tr("Open Prime Video")}</h1>
 			<p>
 				{unavailable
-					? "Update or enable the AniDachi extension to keep this invitation through provider redirects. You can also open the title below."
-					: "Opening your watch party…"}
+					? tr("Update or enable the AniDachi extension to keep this invitation through provider redirects. You can also open the title below.")
+					: tr("Opening your watch party…")}
 			</p>
 			{unavailable && (
 				<>
 					<p>
-						<a href={destination.toString()}>Open Prime Video</a>
+						<a href={destination.toString()}>{tr("Open Prime Video")}</a>
 					</p>
 					<p>
-						If the provider changes the link, return to this invitation after
-						enabling the extension.
+						{tr("If the provider changes the link, return to this invitation after enabling the extension.")}
 					</p>
 				</>
 			)}

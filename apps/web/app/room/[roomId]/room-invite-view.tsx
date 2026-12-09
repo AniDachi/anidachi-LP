@@ -1,3 +1,6 @@
+"use client";
+import { useTranslate } from "@/components/message";
+
 import { ArrowRight } from "lucide-react";
 import { AuthPageCard, AuthPageShell } from "@/components/auth-page-shell";
 import { AnidachiLogo } from "@/components/anidachi-logo";
@@ -45,7 +48,8 @@ export function RoomInviteView({
 	hasLaunchUrl,
 	initialMobile,
 }: RoomInviteViewProps) {
-  const ctaLabel = isParticipant && hasLaunchUrl ? "Open watchroom" : "Join room";
+  const tr = useTranslate();
+  const ctaLabel = isParticipant && hasLaunchUrl ? tr("Open watchroom") : tr("Join room");
   return (
     <InviteTicket details={{title: roomTitle, host: hostName, episode: roomSubtitle, provider: sourceProvider}}>
       <RoomInviteExtensionStep extensionId={extensionId} initialMobile={initialMobile}>

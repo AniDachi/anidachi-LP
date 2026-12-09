@@ -22,6 +22,7 @@ export type ExtensionAccessTokenPayload = {
 };
 
 export type ExtensionUserProfile = {
+  siteLanguage?: string;
   id: string;
   email: string;
   displayName: string;
@@ -101,6 +102,7 @@ export async function getExtensionUserProfile(
     email: user.email,
     displayName: user.display_name,
     avatarUrl: user.avatar_url,
+    ...(user.site_locale ? {siteLanguage:user.site_locale} : {}),
     plan: user.plan,
   };
 }

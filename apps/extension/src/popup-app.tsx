@@ -1,3 +1,4 @@
+import { websiteForViewer } from "./i18n/website";
 import { failureText } from "./i18n/feedback";
 import { useLanguage } from "./i18n/use-language";
 import { popupText } from "./i18n/popup";
@@ -830,7 +831,7 @@ export function PopupApp() {
     const request = accountGateRef.current.capture(tokens.user.id);
     if (!request || !accountGateRef.current.isCurrent(request)) return;
     await chrome.tabs.create({
-      url: new URL(path, WEB_HTTP_BASE).toString(),
+      url: websiteForViewer(new URL(path, WEB_HTTP_BASE)),
     });
   };
 

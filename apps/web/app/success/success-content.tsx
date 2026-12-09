@@ -1,3 +1,5 @@
+
+import { Message } from "@/components/message";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import styles from "./success.module.css";
@@ -23,8 +25,8 @@ export function SuccessPageFrame({
 export function SuccessFooter() {
 	return (
 		<footer className={styles.footer}>
-			<Link href="/account/billing">Manage subscription</Link>
-			<Link href="/contact">Need help?</Link>
+			<Link href="/account/billing"><Message id={"Manage subscription"} /></Link>
+			<Link href="/contact"><Message id={"Need help?"} /></Link>
 		</footer>
 	);
 }

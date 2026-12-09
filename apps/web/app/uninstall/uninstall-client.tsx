@@ -1,4 +1,7 @@
 "use client";
+import {useSiteHref} from "@/components/site-language";
+import { useTranslate } from "@/components/message";
+
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnidachiLogo } from "../../components/anidachi-logo";
@@ -68,6 +71,8 @@ function checkoutDestination(value: unknown, kind: unknown): string | null {
 export function UninstallClient({ initialPlan = "plus", stagingInstallation }: {
   initialPlan?: UninstallPlan; stagingInstallation: boolean;
 }) {
+ const siteHref=useSiteHref();
+  const tr = useTranslate();
   const [offer, setOffer] = useState<UninstallOffer | null>(null);
   const [loading, setLoading] = useState(true);
   const [checking, setChecking] = useState(false);
@@ -184,7 +189,7 @@ export function UninstallClient({ initialPlan = "plus", stagingInstallation }: {
       let body: object;
       if (review.kind === "first_month" && kind === "checkout") {
         const expectedPrice = review.prices.find((p) => p.planCode === plan);
-        if (!expectedPrice) throw new Error("Please review a monthly plan again.");
+        if (!expectedPrice) throw new Error(tr("Please review a monthly plan again."));
         const key = `${expectedOwnerUserId}:${review.revision}:${plan}`;
         if (checkoutRequest.current?.key !== key) checkoutRequest.current = { key, id: window.crypto.randomUUID() };
         body = { expectedOwnerUserId, revision: review.revision, planCode: plan, expectedPrice, requestId: checkoutRequest.current.id };
@@ -198,7 +203,7 @@ export function UninstallClient({ initialPlan = "plus", stagingInstallation }: {
       if (result.ownerUserId !== expectedOwnerUserId) {
         await refresh(); throw new Error(changed);
       }
-      if (!response.ok) throw new Error(typeof result.error === "string" ? result.error : "We couldn’t confirm the result. Please retry.");
+      if (!response.ok) throw new Error(typeof result.error === "string" ? result.error : tr("We couldn’t confirm the result. Please retry."));
       // A response from the old account must never navigate or announce success.
       const verified = await getOffer();
       if (!active(token)) return;
@@ -206,16 +211,16 @@ export function UninstallClient({ initialPlan = "plus", stagingInstallation }: {
         applyOffer(verified); setDialog(null); throw new Error(changed);
       }
       if (kind === "claim") {
-        if (result.kind !== "claimed" || verified.kind !== "claimed") throw new Error("We couldn’t confirm your discount. Reload the offer to check.");
+        if (result.kind !== "claimed" || verified.kind !== "claimed") throw new Error(tr("We couldn’t confirm your discount. Reload the offer to check."));
         applyOffer(verified); setDialog(null);
       } else {
         const destination = checkoutDestination(result.url, result.kind);
-        if (!destination) throw new Error("We couldn’t verify checkout. Please retry.");
+        if (!destination) throw new Error(tr("We couldn’t verify checkout. Please retry."));
         window.location.assign(destination);
       }
     } catch (e) {
       if (alive.current && (generation.current === token || (e instanceof Error && e.message === changed)))
-        setError(e instanceof Error ? e.message : "We couldn’t confirm the result. Please retry.");
+        setError(e instanceof Error ? e.message : tr("We couldn’t confirm the result. Please retry."));
     } finally {
       actionLock.current = false;
       if (alive.current) setBusy(false);
@@ -242,76 +247,77 @@ export function UninstallClient({ initialPlan = "plus", stagingInstallation }: {
       }
       const path = "manageUrl" in fresh ? fresh.manageUrl : "/account/billing";
       const destination = checkoutDestination(path, "manage_subscription");
-      if (!destination) throw new Error("Please open your account to manage your subscription.");
+      if (!destination) throw new Error(tr("Please open your account to manage your subscription."));
       window.location.assign(destination);
     } catch {
-      if (active(token)) setError("We couldn’t verify your account. Reload the offer, or open your account to manage your subscription.");
+      if (active(token)) setError(tr("We couldn’t verify your account. Reload the offer, or open your account to manage your subscription."));
     } finally { actionLock.current = false; if (alive.current) setBusy(false); }
   }
   return <div className="uninstall-page">
     <header className="uninstall-header"><Link href="/" className="uninstall-brand"><AnidachiLogo size={32} aria-hidden priority /><span>AniDachi</span></Link><Link href="/" className="uninstall-home">Home <span aria-hidden="true">↗</span></Link></header>
     <main id="main-content" className="uninstall-main">
-      <h1 className="sr-only">AniDachi uninstall feedback</h1>
+      <h1 className="sr-only">{tr("AniDachi uninstall feedback")}</h1>
       <article className="uninstall-card" data-survey-only={surveyOnly}>
-        {!surveyOnly ? <><section className="uninstall-offer" aria-label="Your offer" aria-busy={loading}>
-          {loading ? <p role="status" className="uninstall-description">Checking your account…</p> : first || renewal ? <>
-            <h2 id="uninstall-offer-title" tabIndex={-1} className="uninstall-value">40% off</h2>
-            <p className="uninstall-subtitle">{first ? "One month of Plus or Pro" : `Your next month of ${name(renewal!.price.planCode)}`}</p>
-            <button className="uninstall-primary" disabled={busy || checking} onClick={() => open(first ? "plans" : "renewal")}>Get 40% off <span aria-hidden="true">→</span></button>
-            <p className="uninstall-terms">{first ? "One month only · then the regular monthly price" : <>One month only · then <span className="uninstall-nowrap">{money(renewal!.price.ordinaryAmount)}/month</span></>}</p>
+        {!surveyOnly ? <><section className="uninstall-offer" aria-label={tr("Your offer")} aria-busy={loading}>
+          {loading ? <p role="status" className="uninstall-description">{tr("Checking your account…")}</p> : first || renewal ? <>
+            <h2 id="uninstall-offer-title" tabIndex={-1} className="uninstall-value">{tr("40% off")}</h2>
+            <p className="uninstall-subtitle">{first ? tr("One month of Plus or Pro") : tr("Your next month of {0}", name(renewal!.price.planCode))}</p>
+            <button className="uninstall-primary" disabled={busy || checking} onClick={() => open(first ? "plans" : "renewal")}>{tr("Get 40% off")} <span aria-hidden="true">→</span></button>
+            <p className="uninstall-terms">{first ? tr("One month only · then the regular monthly price") : <>{tr("One month only · then")} <span className="uninstall-nowrap">{money(renewal!.price.ordinaryAmount)}{tr("/month")}</span></>}</p>
           </> : signedOut ? <>
-            <h2 id="uninstall-offer-title" tabIndex={-1} className="uninstall-title">Check your offer</h2>
-            <p className="uninstall-description">Sign in to see whether a one-time discount is available for your account.</p>
-            <a className="uninstall-primary" href={loginHref}>Sign in to check your offer <span aria-hidden="true">→</span></a>
+            <h2 id="uninstall-offer-title" tabIndex={-1} className="uninstall-title">{tr("Check your offer")}</h2>
+            <p className="uninstall-description">{tr("Sign in to see whether a one-time discount is available for your account.")}</p>
+            <a className="uninstall-primary" href={loginHref}>{tr("Sign in to check your offer")} <span aria-hidden="true">→</span></a>
           </> : claimed ? <>
-            <h2 id="uninstall-offer-title" tabIndex={-1} className="uninstall-title">{claimed.state === "accepted" ? "40% off your next month" : claimed.state === "applied" ? "Your discount was applied" : "Check your subscription"}</h2>
-            {claimed.state === "accepted" ? <><p className="uninstall-description">{name(claimed.price.planCode)} · {money(claimed.price.discountedAmount)} on {date(claimed.renewsAt)} (UTC).<br />Then {money(claimed.price.ordinaryAmount)} / month, before taxes.</p><p className="uninstall-saved" role="status"><span aria-hidden="true">✓</span> Discount saved for your next renewal</p></> : claimed.state === "applied" ? <p className="uninstall-description">Your one-time discount has been applied to your invoice. View your subscription for current billing details.</p> : <p className="uninstall-description">{claimed.state === "reconciliation" ? "We’re checking your discount. Please reload the offer or open subscription management." : "This discount is no longer available for the renewal. View your current subscription for details."}</p>}
-            {(claimed.state === "reconciliation" || claimed.state === "ineligible") && <button className="uninstall-secondary" onClick={() => void refresh()}>Reload offer</button>}
+            <h2 id="uninstall-offer-title" tabIndex={-1} className="uninstall-title">{claimed.state === "accepted" ? tr("40% off your next month") : claimed.state === "applied" ? tr("Your discount was applied") : tr("Check your subscription")}</h2>
+            {claimed.state === "accepted" ? <><p className="uninstall-description">{name(claimed.price.planCode)} · {money(claimed.price.discountedAmount)} {tr("on")} {date(claimed.renewsAt)} (UTC).<br />{tr("Then")} {money(claimed.price.ordinaryAmount)} {tr("/ month, before taxes.")}</p><p className="uninstall-saved" role="status"><span aria-hidden="true">✓</span> {tr("Discount saved for your next renewal")}</p></> : claimed.state === "applied" ? <p className="uninstall-description">{tr("Your one-time discount has been applied to your invoice. View your subscription for current billing details.")}</p> : <p className="uninstall-description">{claimed.state === "reconciliation" ? tr("We’re checking your discount. Please reload the offer or open subscription management.") : tr("This discount is no longer available for the renewal. View your current subscription for details.")}</p>}
+            {(claimed.state === "reconciliation" || claimed.state === "ineligible") && <button className="uninstall-secondary" onClick={() => void refresh()}>{tr("Reload offer")}</button>}
           </> : offer?.kind === "manage" ? <>
-            <h2 id="uninstall-offer-title" tabIndex={-1} className="uninstall-title">Your subscription</h2>
-            <button className="uninstall-primary uninstall-cream" disabled={busy || checking} onClick={() => void manage()}>Manage subscription <span aria-hidden="true">↗</span></button>
+            <h2 id="uninstall-offer-title" tabIndex={-1} className="uninstall-title">{tr("Your subscription")}</h2>
+            <button className="uninstall-primary uninstall-cream" disabled={busy || checking} onClick={() => void manage()}>{tr("Manage subscription")} <span aria-hidden="true">↗</span></button>
           </> : unavailable ? <>
-            <h2 id="uninstall-offer-title" tabIndex={-1} className="uninstall-title">We couldn’t verify your offer</h2><p className="uninstall-description">Please retry before continuing with an offer.</p><button className="uninstall-secondary" onClick={() => void refresh()}>Retry</button>
+            <h2 id="uninstall-offer-title" tabIndex={-1} className="uninstall-title">{tr("We couldn’t verify your offer")}</h2><p className="uninstall-description">{tr("Please retry before continuing with an offer.")}</p><button className="uninstall-secondary" onClick={() => void refresh()}>{tr("Retry")}</button>
           </> : <>
-            <h2 id="uninstall-offer-title" tabIndex={-1} className="uninstall-title">Thanks for trying AniDachi</h2><a className="uninstall-text-link" href="/pricing?billing=monthly">View regular plans ↗</a>
+            <h2 id="uninstall-offer-title" tabIndex={-1} className="uninstall-title">{tr("Thanks for trying AniDachi")}</h2><a className="uninstall-text-link" href={siteHref("/pricing?billing=monthly")}>{tr("View regular plans ↗")}</a>
           </>}
-          {!loading && (renewal || claimed || offer?.kind === "manage") && <div className="uninstall-subscription-help"><p>Uninstalling won’t cancel your subscription.</p>{offer?.kind !== "manage" && <button className="uninstall-text-link" disabled={busy || checking} onClick={() => void manage()} aria-label="Manage subscription">Manage <span aria-hidden="true">↗</span></button>}</div>}
+          {!loading && (renewal || claimed || offer?.kind === "manage") && <div className="uninstall-subscription-help"><p>{tr("Uninstalling won’t cancel your subscription.")}</p>{offer?.kind !== "manage" && <button className="uninstall-text-link" disabled={busy || checking} onClick={() => void manage()} aria-label={tr("Manage subscription")}>{tr("Manage")} <span aria-hidden="true">↗</span></button>}</div>}
         </section><div className="uninstall-divider" /></> : null}
-        {error && !dialog ? <p role="alert" className="uninstall-error">{error} <a href="/account/billing">Open your account</a></p> : null}
+        {error && !dialog ? <p role="alert" className="uninstall-error">{error} <a href="/account/billing">{tr("Open your account")}</a></p> : null}
         <UninstallSurvey />
         <div className="uninstall-links">
-          {stagingInstallation ? <button className="uninstall-text-link" onClick={() => open("reinstall")}>Reinstall staging extension <span aria-hidden="true">↗</span></button> : <a className="uninstall-text-link" href={CHROME_WEB_STORE_URL}>Reinstall extension <span aria-hidden="true">↗</span></a>}
-          {surveyOnly ? <a className="uninstall-text-link" href="/pricing?billing=monthly">View plans ↗</a> : null}
+          {stagingInstallation ? <button className="uninstall-text-link" onClick={() => open("reinstall")}>{tr("Reinstall staging extension")} <span aria-hidden="true">↗</span></button> : <a className="uninstall-text-link" href={CHROME_WEB_STORE_URL}>{tr("Reinstall extension")} <span aria-hidden="true">↗</span></a>}
+          {surveyOnly ? <a className="uninstall-text-link" href={siteHref("/pricing?billing=monthly")}>{tr("View plans ↗")}</a> : null}
         </div>
-        {!loading && !first && !(renewal || claimed || offer?.kind === "manage") ? <div className="uninstall-management"><a href="/account/billing" className="uninstall-text-link">{signedOut ? "Manage subscription" : "Open your account"} ↗</a></div> : null}
+        {!loading && !first && !(renewal || claimed || offer?.kind === "manage") ? <div className="uninstall-management"><a href="/account/billing" className="uninstall-text-link">{signedOut ? tr("Manage subscription") : tr("Open your account")} ↗</a></div> : null}
       </article>
     </main>
     <dialog ref={dialogRef} className="uninstall-dialog" style={{ minHeight: dialog !== "reinstall" && (loading || !offer) ? dialogHeight : undefined }} aria-labelledby="uninstall-dialog-title" aria-busy={dialog !== "reinstall" && checking} onCancel={() => setDialog(null)} onClose={() => setDialog(null)}>
-      <button className="uninstall-dialog-close" aria-label="Close dialog" onClick={() => setDialog(null)}>×</button>
-      <h2 ref={titleRef} tabIndex={-1} id="uninstall-dialog-title" className="uninstall-dialog-title">{dialog === "reinstall" ? "Reinstall staging extension" : dialog === "renewal" ? "40% off your next month" : dialog === "review" ? `${name(plan)}, billed monthly` : "Choose a plan"}</h2>
-      {dialog === "reinstall" ? <><p className="uninstall-dialog-lead">In Chrome, open Extensions → Manage Extensions. Turn on Developer mode, choose Load unpacked, and select your existing reviewed staging extension folder.</p><p className="uninstall-dialog-note">If you don’t have the staging folder, ask the AniDachi team for the current reviewed build.</p></> : loading ? <p role="status" className="uninstall-dialog-lead">Checking your account…</p> : !offer ? <button className="uninstall-secondary" onClick={() => void refresh()}>Retry</button> : dialog === "plans" && first ? <>
-        <p className="uninstall-dialog-lead">40% off the first month of your new subscription.</p>
-        <fieldset className="uninstall-plan-grid" aria-label="Monthly plan" disabled={checking}>{(["plus", "pro"] as const).map((value) => {
+      <button className="uninstall-dialog-close" aria-label={tr("Close dialog")} onClick={() => setDialog(null)}>×</button>
+      <h2 ref={titleRef} tabIndex={-1} id="uninstall-dialog-title" className="uninstall-dialog-title">{dialog === "reinstall" ? tr("Reinstall staging extension") : dialog === "renewal" ? tr("40% off your next month") : dialog === "review" ? tr("{0}, billed monthly", name(plan)) : tr("Choose a plan")}</h2>
+      {dialog === "reinstall" ? <><p className="uninstall-dialog-lead">{tr("In Chrome, open Extensions → Manage Extensions. Turn on Developer mode, choose Load unpacked, and select your existing reviewed staging extension folder.")}</p><p className="uninstall-dialog-note">{tr("If you don’t have the staging folder, ask the AniDachi team for the current reviewed build.")}</p></> : loading ? <p role="status" className="uninstall-dialog-lead">{tr("Checking your account…")}</p> : !offer ? <button className="uninstall-secondary" onClick={() => void refresh()}>{tr("Retry")}</button> : dialog === "plans" && first ? <>
+        <p className="uninstall-dialog-lead">{tr("40% off the first month of your new subscription.")}</p>
+        <fieldset className="uninstall-plan-grid" aria-label={tr("Monthly plan")} disabled={checking}>{(["plus", "pro"] as const).map((value) => {
           const price = first?.prices.find((p) => p.planCode === value);
-          return <label className="uninstall-plan" key={value}><input type="radio" name="plan" value={value} checked={plan === value} onChange={() => selectPlan(value)} /><h3>{name(value)}</h3>{price ? <><div className="uninstall-plan-price">{money(price.discountedAmount)}<small>first month</small></div><p className="uninstall-plan-after">Then {money(price.ordinaryAmount)} / month</p></> : <p className="uninstall-plan-after">Price confirmed after sign-in</p>}</label>;
+          return <label className="uninstall-plan" key={value}><input type="radio" name="plan" value={value} checked={plan === value} onChange={() => selectPlan(value)} /><h3>{name(value)}</h3>{price ? <><div className="uninstall-plan-price">{money(price.discountedAmount)}<small>{tr("first month")}</small></div><p className="uninstall-plan-after">{tr("Then")} {money(price.ordinaryAmount)} {tr("/ month")}</p></> : <p className="uninstall-plan-after">{tr("Price confirmed after sign-in")}</p>}</label>;
         })}</fieldset>
-        <button className="uninstall-primary" disabled={checking || !selectedPrice} onClick={() => open("review")}>Continue <span aria-hidden="true">→</span></button>
-        <p className="uninstall-dialog-note">USD · Once per account. No combined discounts.</p>
+        <button className="uninstall-primary" disabled={checking || !selectedPrice} onClick={() => open("review")}>{tr("Continue")} <span aria-hidden="true">→</span></button>
+        <p className="uninstall-dialog-note">{tr("USD · Once per account. No combined discounts.")}</p>
       </> : dialog === "review" && selectedPrice ? <>
-        <p className="uninstall-dialog-lead">40% off the first month of your new subscription.</p><PriceReview price={selectedPrice} />
-        <button className="uninstall-primary" disabled={busy || checking} onClick={() => void transact("checkout")}>{busy ? "Checking…" : "Continue to checkout"} <span aria-hidden="true">→</span></button>
-        <button className="uninstall-text-link" disabled={busy} onClick={() => open("plans")}>Change plan</button>
-        <p className="uninstall-dialog-note">USD. Renews monthly until canceled. Any applicable taxes are shown at checkout.</p>
+        <p className="uninstall-dialog-lead">{tr("40% off the first month of your new subscription.")}</p><PriceReview price={selectedPrice} />
+        <button className="uninstall-primary" disabled={busy || checking} onClick={() => void transact("checkout")}>{busy ? tr("Checking…") : tr("Continue to checkout")} <span aria-hidden="true">→</span></button>
+        <button className="uninstall-text-link" disabled={busy} onClick={() => open("plans")}>{tr("Change plan")}</button>
+        <p className="uninstall-dialog-note">{tr("USD. Renews monthly until canceled. Any applicable taxes are shown at checkout.")}</p>
       </> : dialog === "renewal" && renewal ? <>
-        <p className="uninstall-dialog-lead">Your existing {name(renewal.price.planCode)} plan. Renews {date(renewal.renewsAt)} (UTC). Your plan and renewal date stay the same.</p>
+        <p className="uninstall-dialog-lead">{tr("Your existing")} {name(renewal.price.planCode)} {tr("plan. Renews")} {date(renewal.renewsAt)} {tr("(UTC). Your plan and renewal date stay the same.")}</p>
         <PriceReview price={renewal.price} renewal />
-        <button className="uninstall-primary" disabled={busy || checking} onClick={() => void transact("claim")}>{busy ? "Checking…" : "Apply to next renewal"} <span aria-hidden="true">→</span></button>
-        <p className="uninstall-dialog-note">One renewal only. No charge now. No combined discounts. USD, before any applicable taxes.</p>
+        <button className="uninstall-primary" disabled={busy || checking} onClick={() => void transact("claim")}>{busy ? tr("Checking…") : tr("Apply to next renewal")} <span aria-hidden="true">→</span></button>
+        <p className="uninstall-dialog-note">{tr("One renewal only. No charge now. No combined discounts. USD, before any applicable taxes.")}</p>
       </> : null}
       {error ? <p className="uninstall-error" role="alert">{error}</p> : null}
     </dialog>
   </div>;
 }
 function PriceReview({ price, renewal = false }: { price: UninstallPrice; renewal?: boolean }) {
-  return <div className="uninstall-review"><div className="uninstall-review-total"><span>{renewal ? "Next monthly renewal" : "First month"}</span><strong>{money(price.discountedAmount)}</strong></div><div><span>Then, every month</span><strong>{money(price.ordinaryAmount)}</strong></div></div>;
+  const tr = useTranslate();
+  return <div className="uninstall-review"><div className="uninstall-review-total"><span>{renewal ? tr("Next monthly renewal") : tr("First month")}</span><strong>{money(price.discountedAmount)}</strong></div><div><span>{tr("Then, every month")}</span><strong>{money(price.ordinaryAmount)}</strong></div></div>;
 }

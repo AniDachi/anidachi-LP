@@ -1,4 +1,6 @@
 "use client";
+import { useTranslate } from "@/components/message";
+
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -23,6 +25,7 @@ export function ExtensionWelcomeHero({
 	welcome: ExtensionWelcome;
 	extensionId?: string | null;
 }) {
+  const tr = useTranslate();
 	const router = useRouter();
 	const [present, setPresent] = useState<boolean | null>(null);
 	const [mobile, setMobile] = useState<boolean | null>(null);
@@ -263,46 +266,46 @@ export function ExtensionWelcomeHero({
 			</div>
 			<h1 id="welcome-title" className={styles.title}>
 				{active && welcome.kind === "free20" ? (
-					"You’re ready to watch with friends."
+					tr("You’re ready to watch with friends.")
 				) : active && welcome.kind === "manual" ? (
-					"Your hosting access is ready."
+					tr("Your hosting access is ready.")
 				) : active ? (
 					<>
-						Your <span className={styles.welcomeAccent}>{plan}</span>
-						{welcome.kind === "trial" ? " access is active." : " plan is active."}
+						{tr("Your")} <span className={styles.welcomeAccent}>{plan}</span>
+						{welcome.kind === "trial" ? tr(" access is active.") : tr(" plan is active.")}
 					</>
 				) : checking ? (
-					"Checking your access…"
+					tr("Checking your access…")
 				) : expired ? (
-					"Check your current access."
+					tr("Check your current access.")
 				) : welcome.kind === "sign_in" ? (
-					"Sign in to continue."
+					tr("Sign in to continue.")
 				) : welcome.kind === "error" ? (
-					"Let’s check your access."
+					tr("Let’s check your access.")
 				) : (
-					"Check your account."
+					tr("Check your account.")
 				)}
 			</h1>
 			<p className={styles.welcomeDescription}>
 				{active && welcome.kind === "free20"
 					? welcome.activeRoom
-						? "You’re already in a room. Return to it before creating another."
+						? tr("You’re already in a room. Return to it before creating another.")
 						: welcome.remainingSeconds === 0
-							? "Today’s host time is used. Resets at 00:00 UTC. You can still install and join friends free."
-							: `${Math.ceil(welcome.remainingSeconds / 60)} host minutes remaining today. Free time resets at 00:00 UTC.`
+							? tr("Today’s host time is used. Resets at 00:00 UTC. You can still install and join friends free.")
+							: tr("{0} host minutes remaining today. Free time resets at 00:00 UTC.", Math.ceil(welcome.remainingSeconds / 60))
 					: active
 						? welcome.kind === "trial" && welcome.cardlessWithoutRenewal
-							? "No card needed. No automatic charge."
-							: "You’re ready to watch with friends."
+							? tr("No card needed. No automatic charge.")
+							: tr("You’re ready to watch with friends.")
 						: checking
-							? "Your latest access status will appear here."
+							? tr("Your latest access status will appear here.")
 							: expired
-								? "This access check has expired. Try again for your current status."
+								? tr("This access check has expired. Try again for your current status.")
 								: welcome.kind === "sign_in"
-									? "Use your AniDachi account to finish setup."
+									? tr("Use your AniDachi account to finish setup.")
 									: welcome.kind === "error"
-										? "We couldn’t confirm your access. Try again in a moment."
-										: "View your account for current access and available plans."}
+										? tr("We couldn’t confirm your access. Try again in a moment.")
+										: tr("View your account for current access and available plans.")}
 			</p>
 			{active ? (
 				<>
@@ -314,11 +317,11 @@ export function ExtensionWelcomeHero({
 									className="animate-spin motion-reduce:animate-none"
 									aria-hidden="true"
 								/>
-								<span className="sr-only">Preparing your next step</span>
+								<span className="sr-only">{tr("Preparing your next step")}</span>
 							</div>
 						) : mobile ? (
 							<>
-								<p>Open AniDachi in Chrome on your computer.</p>
+								<p>{tr("Open AniDachi in Chrome on your computer.")}</p>
 								<Button
 									asChild
 									variant="cream"
@@ -333,14 +336,14 @@ export function ExtensionWelcomeHero({
 										rel="noopener noreferrer"
 									>
 										<Chrome size={22} aria-hidden="true" />
-										Install AniDachi
+										{tr("Install AniDachi")}
 									</InstallLink>
 								</Button>
 							</>
 						) : present ? (
 							<span className={styles.welcomeReady}>
 								<Check size={17} aria-hidden="true" />
-								Extension ready
+								{tr("Extension ready")}
 							</span>
 						) : (
 							<>
@@ -358,30 +361,30 @@ export function ExtensionWelcomeHero({
 										rel="noopener noreferrer"
 									>
 										<Chrome size={22} aria-hidden="true" />
-										Install AniDachi
-										<span className="sr-only">, opens in a new tab</span>
+										{tr("Install AniDachi")}
+										<span className="sr-only">{tr(", opens in a new tab")}</span>
 									</InstallLink>
 								</Button>
 								<p>
-									Install AniDachi, then sign in.
+									{tr("Install AniDachi, then sign in.")}
 								</p>
 							</>
 						)}
 					</div>
 					{mobile === false && present !== null ? (
 						<a href="#start-room" className={styles.guideLink}>
-							How to start a room <span aria-hidden="true">↓</span>
+							{tr("How to start a room")} <span aria-hidden="true">↓</span>
 						</a>
 					) : null}
 					<Link className={styles.welcomeSecondary} href="/account/billing">
-						{boundedHosting ? "View account" : "Manage subscription"}
+						{boundedHosting ? tr("View account") : tr("Manage subscription")}
 					</Link>
 				</>
 			) : (
 				<div className={styles.action}>
 					{welcome.kind === "error" || expired || checking ? (
 						<Button variant="cream" onClick={retry} disabled={checking}>
-							{checking ? "Checking access…" : "Try again"}
+							{checking ? tr("Checking access…") : tr("Try again")}
 						</Button>
 					) : (
 						<Button asChild variant="cream">
@@ -392,7 +395,7 @@ export function ExtensionWelcomeHero({
 										: "/account/billing"
 								}
 							>
-								{welcome.kind === "sign_in" ? "Sign in" : "View account"}
+								{welcome.kind === "sign_in" ? tr("Sign in") : tr("View account")}
 							</Link>
 						</Button>
 					)}

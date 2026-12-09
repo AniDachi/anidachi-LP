@@ -124,6 +124,15 @@ const ROWS_DE: { feature: string; values: Record<Product, string> }[] = [
 	{ feature: "Schaufortschritt", values: { anidachi: "Speichern mit Plus / Pro", teleparty: "Nicht angegeben", watch2gether: "Nicht angegeben", discord: "Nicht angegeben" } },
 ];
 
+const rowsPt = [
+  ["Plataformas","Netflix, Prime Video, Disney+, Hulu no Disney+, HBO Max, YouTube e Crunchyroll","Netflix, Disney+, Hulu, HBO Max, Amazon, YouTube e outras","YouTube, Vimeo e outras. Netflix, Amazon e Disney+ com a extensão","Aplicativo ou tela compartilhada"],
+  ["Como assistir","Players sincronizados","Players sincronizados","Player da sala","Compartilhamento de tela"],
+  ["Chat e reações","No vídeo","Chat lateral e chat personalizado no Premium","Chat da sala","Canal ou mensagem direta"],
+  ["Voz e vídeo","Integrados","Premium","Webcams","Integrados"],
+  ["Convites","Código, link, amigos e grupos","Link","Link sem cadastro","Servidor ou chamada"],
+  ["Progresso","Salvo no Plus e no Pro","Não informado","Não informado","Não informado"],
+].map(([feature,anidachi,teleparty,watch2gether,discord])=>({feature,values:{anidachi,teleparty,watch2gether,discord}}));
+
 const COPY = {
 	en: {
 		title: "How AniDachi compares on Netflix, Crunchyroll and more",
@@ -138,6 +147,13 @@ const COPY = {
 		plans: "Explore plans",
 		plansHref: "/pricing",
 	},
+  "pt-BR": {
+    title:"Compare o AniDachi com outras opções", compareWith:"Comparar o AniDachi com",comparing:(name:string)=>"Comparando o AniDachi com "+name+".",
+    caption:"Recursos do AniDachi, Teleparty, Watch2Gether e Discord.",feature:"Recurso",sources:"Fontes e detalhes",
+    note1:"Teleparty e Discord foram consultados em 30 de novembro de 2026 e Watch2Gether em 23 de novembro de 2026. Quando a documentação não menciona um recurso, indicamos que ele não foi informado. No Discord, consideramos o compartilhamento de tela.",
+    note2:"O AniDachi salva seu progresso nos planos Plus e Pro. No Free, você ainda pode retomar vídeos já salvos. Cada pessoa precisa de acesso ao vídeo para assistir em sincronia.",
+    sourcesList:"Fontes da comparação",plans:"Conheça os planos",plansHref:"/pt-br/planos"
+  },
 	de: {
 		title: "AniDachi im Vergleich",
 		compareWith: "AniDachi vergleichen mit",
@@ -156,7 +172,7 @@ const COPY = {
 export function CompareTable({ locale = "en" }: { locale?: PageLocale } = {}) {
 	const copy = COPY[locale];
 	const de = locale === "de";
-	const shownRows = rows.map((row, i) => (de ? { ...row, ...ROWS_DE[i] } : row));
+	const shownRows = rows.map((row, i) => (locale==="pt-BR" ? {...row,...rowsPt[i]} : de ? { ...row, ...ROWS_DE[i] } : row));
 	const [selected, setSelected] = useState<Alternative>("teleparty");
 	const selectedLabel = alternatives.find(
 		(item) => item.id === selected,
@@ -296,7 +312,7 @@ export function CompareTable({ locale = "en" }: { locale?: PageLocale } = {}) {
 						className={styles.planLink}
 						onClick={() => {
 							trackConversion("cta_click", {
-								page_path: de ? "/de" : "/",
+								page_path: locale==="pt-BR" ? "/pt-br" : de ? "/de" : "/",
 								page_template: de ? "de_pilot" : "home",
 								placement: "home_compare",
 								cta_variant: "compare_pricing",

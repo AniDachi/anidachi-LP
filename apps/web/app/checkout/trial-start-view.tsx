@@ -1,4 +1,6 @@
 "use client";
+import { useTranslate } from "@/components/message";
+
 
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, ChevronLeft, Loader2 } from "lucide-react";
@@ -14,6 +16,7 @@ export function TrialStartView({
 	onStart?: () => void;
 	busy?: boolean;
 }) {
+  const tr = useTranslate();
 	const label = selection.plan === "plus" ? "Plus" : "Pro";
 
 	return (
@@ -23,16 +26,16 @@ export function TrialStartView({
 		>
 			<div className="w-full max-w-[490px] text-center">
 				<h1 className="text-[clamp(2.5rem,5vw,3.75rem)] leading-[1.08] font-semibold tracking-[-0.045em]">
-					Confirm <span className="text-[var(--ani-menu-accent)]">{label}</span>{" "}
-					access
+					{tr("Confirm")} <span className="text-[var(--ani-menu-accent)]">{label}</span>{" "}
+					{tr("access")}
 				</h1>
 				<p className="mx-auto mt-6 max-w-[390px] text-base leading-relaxed text-ani-muted sm:text-xl">
-					Create a room, invite your friends,
+					{tr("Create a room, invite your friends,")}
 					<br />
-					and watch together.
+					{tr("and watch together.")}
 				</p>
 				<ul className="mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-[13px] text-ani-muted sm:mt-10 sm:gap-x-10 sm:text-sm">
-					{["No card required", "No automatic charge"].map((text) => (
+					{[tr("No card required"), tr("No automatic charge")].map((text) => (
 						<li key={text} className="flex items-center gap-2.5">
 							<CheckCircle2
 								className="size-5 shrink-0"
@@ -52,7 +55,7 @@ export function TrialStartView({
 					aria-describedby="trial-start-terms"
 					className="mt-8 h-auto min-h-[58px] w-full justify-between gap-4 rounded-[10px] px-6 py-4 text-base has-[>svg]:px-6 motion-reduce:transition-none motion-reduce:active:scale-100"
 				>
-					Confirm access
+					{tr("Confirm access")}
 					{busy ? (
 						<Loader2
 							className="size-5 animate-spin motion-reduce:animate-none"
@@ -70,9 +73,9 @@ export function TrialStartView({
 					id="trial-start-terms"
 					className="mt-6 text-[13px] leading-relaxed text-ani-muted sm:text-sm"
 				>
-					<span className="block">Your 72 hours start when you click.</span>
+					<span className="block">{tr("Your 72 hours start when you click.")}</span>
 					<span className="mt-1 block">
-						After that, you return to Free unless you choose to subscribe.
+						{tr("After that, you return to Free unless you choose to subscribe.")}
 					</span>
 				</p>
 				<Link
@@ -80,7 +83,7 @@ export function TrialStartView({
 					className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm text-ani-muted underline underline-offset-4 hover:text-ani-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ani-focus sm:mt-8"
 				>
 					<ChevronLeft className="size-4" aria-hidden="true" />
-					Back to plans
+					{tr("Back to plans")}
 				</Link>
 			</div>
 		</main>

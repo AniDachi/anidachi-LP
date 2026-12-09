@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import { extensionPreviewFont } from "@/components/extension-preview-font";
+import { Message } from "@/components/message";
+import { SiteLanguageProvider } from "@/components/site-language";
 import { Footer } from "@/components/footer";
 import { NavBar } from "@/components/nav-bar";
 import {
@@ -89,11 +91,12 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${extensionPreviewFont.variable} antialiased`}
       >
+        <SiteLanguageProvider>
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:rounded-full focus:bg-ani-primary focus:px-4 focus:py-2 focus:text-ani-on-primary focus:outline-2 focus:outline-offset-4 focus:outline-ani-focus"
         >
-          Skip to main content
+          <Message id="Skip to main content" />
         </a>
         <Script id="google-analytics" strategy="afterInteractive">
           {buildGaBootstrapScript(GA_MEASUREMENT_ID)}
@@ -103,6 +106,7 @@ export default function RootLayout({
           {children}
           <ConditionalFooter marketingFooter={<Footer />} />
         </MobileInstallProvider>
+        </SiteLanguageProvider>
         <OrganizationJsonLd />
         <AnalyticsEvents />
       </body>

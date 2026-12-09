@@ -1,3 +1,4 @@
+import { language, sharedPage, visitCookie } from "./lib/locale/site";
 import { parseMaintenanceMode, maintenanceHttpResponse } from "@anidachi/protocol";
 import { type NextRequest, NextResponse } from "next/server";
 import {
@@ -168,8 +169,26 @@ function withStagingNoindexHeaders(response: NextResponse): NextResponse {
   return withNoindexHeaders(response);
 }
 
-function nextWithOptionalInternalToolNoindex(pathname: string): NextResponse {
-  const response = NextResponse.next();
+// Honor an explicit visitor choice only on a real shared-screen navigation.
+// Never write preferences on prefetch, API, auth callbacks or blocked requests.
+function nextPage(request: NextRequest): NextResponse {
+  const lang = language(request.nextUrl.searchParams.get("lang"));
+  if (!lang || !sharedPage(request.nextUrl.pathname) || request.method !== "GET" ||
+      request.headers.has("next-router-prefetch") || request.headers.has("rsc") ||
+      request.headers.get("purpose") === "prefetch") return NextResponse.next();
+  // Consume the hint before strict OAuth validation. A copied room URL must
+  // never carry the sender's language into another visitor's browser.
+  const clean=request.nextUrl.clone();
+  clean.searchParams.delete("lang");
+  const response = NextResponse.redirect(clean);
+  response.cookies.set(visitCookie, lang, {path: "/", sameSite:"lax", secure: request.nextUrl.protocol==="https:"});
+  response.headers.set("Cache-Control","private, no-store");
+  return response;
+}
+
+function nextWithOptionalInternalToolNoindex(request: NextRequest): NextResponse {
+  const pathname = request.nextUrl.pathname;
+  const response = nextPage(request);
   if (isInternalToolPath(pathname)) {
     return withNoindexHeaders(response);
   }
@@ -235,7 +254,7 @@ export async function middleware(request: NextRequest) {
 
   // Public SEO/marketing pages on production skip JWT verify and auth-refresh redirects.
   if (isPublic && !config.enabled) {
-    return nextWithOptionalInternalToolNoindex(pathname);
+    return nextWithOptionalInternalToolNoindex(request);
   }
 
   if (!isPublic) {
@@ -261,7 +280,7 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  if (!config.enabled) return nextWithOptionalInternalToolNoindex(pathname);
+  if (!config.enabled) return nextWithOptionalInternalToolNoindex(request);
 
   const nextPath = sanitizeStagingAccessNextPath(
     currentPath,
@@ -313,12 +332,12 @@ export async function middleware(request: NextRequest) {
       authorization: request.headers.get("authorization"),
     })
   ) {
-    return withStagingNoindexHeaders(NextResponse.next());
+    return withStagingNoindexHeaders(nextPage(request));
   }
 
   const cookieValue = request.cookies.get(STAGING_ACCESS_COOKIE)?.value;
   if (await isValidStagingAccessCookie(cookieValue, config)) {
-    return withStagingNoindexHeaders(NextResponse.next());
+    return withStagingNoindexHeaders(nextPage(request));
   }
 
   if (isApiPath(pathname)) {

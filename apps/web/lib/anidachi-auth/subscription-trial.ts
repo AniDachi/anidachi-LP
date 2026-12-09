@@ -1,3 +1,4 @@
+import { language } from "../locale/site";
 import type Stripe from "stripe";
 import type { BillingPeriod, MonthlyPrice } from "../billing-view";
 import type { PaidPlanCode } from "./plan-entitlements";
@@ -188,7 +189,7 @@ export function createSubscriptionCheckoutService(deps: CheckoutDeps) {
 				);
 		}
 		const session = await stripe.billingPortal.sessions.create(
-			{ customer: customerId, return_url: input.origin + "/account/billing" },
+			{ customer: customerId, locale:language(input.attribution.siteLocale), return_url: input.origin + "/account/billing" },
 			REQUEST,
 		);
 		return {
@@ -410,6 +411,7 @@ export function createSubscriptionCheckoutService(deps: CheckoutDeps) {
 				session = await stripe.checkout.sessions.create(
 					{
 						mode: "subscription",
+                        ...(language(r.attribution.siteLocale) ? {locale:language(r.attribution.siteLocale)} : {}),
 						customer: customerId,
 						client_reference_id: r.user_id,
 						// Recover the frozen legacy reservation with its original card-required terms.
