@@ -28,7 +28,9 @@ export type PageTemplateId =
   | "pillar"
   | "install"
   /** German localization pilot pages (/de and /de/*). */
-  | "de_pilot";
+  | "de_pilot"
+  /** Brazilian Portuguese pages (/pt-br and /pt-br/*). */
+  | "pt_br";
 
 export function getExperimentVariant(): string {
   if (typeof process === "undefined") return "control";
@@ -41,6 +43,7 @@ export function getExperimentVariant(): string {
 export function inferPageTemplateFromPath(path: string): PageTemplateId {
   if (path === "/") return "home";
   if (path === "/de" || path.startsWith("/de/")) return "de_pilot";
+  if (path === "/pt-br" || path.startsWith("/pt-br/")) return "pt_br";
   if (path.startsWith("/watch/") && path.includes("-with-friends")) {
     return "anime";
   }

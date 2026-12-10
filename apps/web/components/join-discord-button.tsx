@@ -24,10 +24,10 @@ type JoinDiscordButtonProps = {
   touchTarget?: boolean;
 };
 
-function trackDiscordClick(placement: string) {
+function trackDiscord(event: "cta_click" | "cta_impression", placement: string) {
   if (typeof window === "undefined") return;
   const path = window.location.pathname;
-  trackConversion("cta_click", {
+  trackConversion(event, {
     page_path: path,
     page_template: inferPageTemplateFromPath(path),
     placement,
@@ -47,16 +47,11 @@ export function JoinDiscordButton({
     if (variant !== "hero" || typeof window === "undefined") {
       return;
     }
-    trackConversion("cta_impression", {
-      page_path: window.location.pathname,
-      page_template: "home",
-      placement,
-      cta_variant: "join_discord_server",
-    });
+    trackDiscord("cta_impression", placement);
   }, [variant, placement]);
 
   const handleClick = () => {
-    trackDiscordClick(placement);
+    trackDiscord("cta_click", placement);
     onClick?.();
   };
 
