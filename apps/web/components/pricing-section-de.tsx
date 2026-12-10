@@ -156,7 +156,7 @@ export function PricingSectionDe({
           ))}
         </div>
         {period === "monthly" && (
-          <p className="pricing-plans__yearly-benefit"><span className="pricing-plans__sale">BLACK FRIDAY</span></p>
+          <p className="pricing-plans__yearly-benefit"><span className="pricing-plans__sale">WEIHNACHTSANGEBOT</span></p>
         )}
 
         <div className="pricing-plans__grid">
