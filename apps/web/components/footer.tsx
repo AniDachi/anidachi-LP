@@ -65,19 +65,22 @@ const COMPANY_LINKS: readonly FooterLink[] = [
 
 const linkClass = "hover:text-ani-text transition-colors";
 
-/** Directory listing badges served by Citevant. Fixed sizes keep the footer from shifting on load. */
-const DIRECTORY_BADGES: readonly {
-  directory: string;
-  href: string;
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-}[] = [
+/**
+ * Directory listing badges from Citevant. Image badges have fixed sizes so the footer does not
+ * shift on load; directories that only supply a link are shown as text pills.
+ */
+type DirectoryBadge = { directory: string; href: string } & (
+  | { label: string }
+  | { src: string; alt: string; width: number; height: number }
+);
+
+const BADGE_CDN = "https://directories.citevant.com/api/badges";
+
+const DIRECTORY_BADGES: readonly DirectoryBadge[] = [
   {
     directory: "findly.tools",
     href: "https://findly.tools/citevant?utm_source=citevant",
-    src: "https://directories.citevant.com/api/badges/findly.tools.svg",
+    src: `${BADGE_CDN}/findly.tools.svg`,
     alt: "Featured on Findly.tools",
     width: 175,
     height: 55,
@@ -85,20 +88,117 @@ const DIRECTORY_BADGES: readonly {
   {
     directory: "saascubes.com",
     href: "https://saascubes.com/",
-    src: "https://directories.citevant.com/api/badges/saascubes.com-light.png",
+    src: `${BADGE_CDN}/saascubes.com-light.png`,
     alt: "Listed on SaaS Cubes",
     width: 175,
     height: 54,
   },
+  { directory: "alive2directory.com", href: "https://www.alive2directory.com/", label: "Alive 2 Directory.com" },
+  { directory: "azure-directory.com", href: "https://www.azure-directory.com/", label: "Azure Directory" },
+  { directory: "bluebook-directory.com", href: "https://www.bluebook-directory.com/", label: "Bluebook Directory" },
+  {
+    directory: "curlship.com",
+    href: "https://curlship.com/",
+    src: `${BADGE_CDN}/curlship.com.svg`,
+    alt: "Listed on CurlShip",
+    width: 120,
+    height: 20,
+  },
+  { directory: "directory8.org", href: "http://www.directory8.org/", label: "Directory 8.org" },
+  { directory: "ecodir.net", href: "http://www.ecodir.net/", label: "Eco Dir.net" },
+  {
+    directory: "favors.dev",
+    href: "https://favors.dev/",
+    src: `${BADGE_CDN}/favors.dev.svg`,
+    alt: "Launched with Favors.dev",
+    width: 232,
+    height: 44,
+  },
+  { directory: "fruity-directory.com", href: "https://www.fruity-directory.com/", label: "Fruity Directory" },
+  { directory: "groovy-directory.com", href: "https://www.groovy-directory.com/", label: "Groovy Directory" },
+  {
+    directory: "marketingwebdirectory.com",
+    href: "http://www.marketingwebdirectory.com/index.php?list=latest",
+    label: "Sites Directory",
+  },
+  {
+    directory: "mifar.net",
+    href: "https://mifar.net/?utm_source=badge",
+    src: `${BADGE_CDN}/mifar.net.svg`,
+    alt: "Featured on MiFar",
+    width: 172,
+    height: 40,
+  },
+  { directory: "royallinkup.com", href: "http://www.royallinkup.com/", label: "Royallinkup Web Directory" },
   {
     directory: "saasgrow.app",
-    href: "https://saasgrow.app/?ref=citevant.com",
-    src: "https://directories.citevant.com/api/badges/saasgrow.app.svg",
-    alt: "Citevant on SaaSGrow",
+    href: "https://saasgrow.app/",
+    src: `${BADGE_CDN}/saasgrow.app.svg`,
+    alt: "Featured on SaaSGrow",
     width: 240,
     height: 54,
   },
+  { directory: "unique-listing.com", href: "http://www.unique-listing.com/", label: "Unique Listing.com" },
+  {
+    directory: "geostack.co",
+    href: "https://geostack.co/tools?ref=gs_2cf8432aba5d1dfe1b77fefb",
+    src: `${BADGE_CDN}/geostack.co.svg`,
+    alt: "Reviewed on GeoStack",
+    width: 120,
+    height: 26,
+  },
+  {
+    directory: "startup-list.org",
+    href: "https://startup-list.org/",
+    src: `${BADGE_CDN}/startup-list.org.svg`,
+    alt: "Listed on Startup List",
+    width: 212,
+    height: 56,
+  },
+  {
+    directory: "ainavdir.com",
+    href: "https://www.ainavdir.com/",
+    src: `${BADGE_CDN}/ainavdir.com.svg`,
+    alt: "Listed on AINavDir",
+    width: 252,
+    height: 64,
+  },
+  {
+    directory: "citevant.com",
+    href: "https://citevant.com",
+    src: "https://citevant.com/badges/citevant.svg",
+    alt: "Listed with Citevant",
+    width: 175,
+    height: 54,
+  },
 ];
+
+function DirectoryBadgeLink({ badge, hidden }: { badge: DirectoryBadge; hidden: boolean }) {
+  const common = { href: badge.href, target: "_blank", rel: "noopener", tabIndex: hidden ? -1 : undefined };
+  if ("src" in badge) {
+    return (
+      <a {...common}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- external directory badge */}
+        <img
+          src={badge.src}
+          alt={hidden ? "" : badge.alt}
+          width={badge.width}
+          height={badge.height}
+          loading="lazy"
+          className="h-9 w-auto max-w-none rounded-lg opacity-60 grayscale transition duration-200 hover:opacity-100 hover:grayscale-0"
+        />
+      </a>
+    );
+  }
+  return (
+    <a
+      {...common}
+      className="inline-flex h-9 items-center whitespace-nowrap rounded-lg border border-ani-line px-3.5 text-[13px] font-semibold leading-tight text-ani-muted transition-colors duration-200 hover:text-ani-text"
+    >
+      {badge.label}
+    </a>
+  );
+}
 
 function FooterColumn({ title, links, children }: { title: string; links: readonly FooterLink[]; children?: ReactNode }) {
   return (
@@ -165,29 +265,25 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <div
-          data-citevant-badges
-          className="mt-12 flex flex-wrap items-center justify-center gap-2"
-        >
-          {DIRECTORY_BADGES.map((badge) => (
-            <div
-              key={badge.directory}
-              data-directory={badge.directory}
-              className="inline-flex items-center"
-            >
-              <a href={badge.href} target="_blank" rel="noopener">
-                {/* eslint-disable-next-line @next/next/no-img-element -- external directory badge */}
-                <img
-                  src={badge.src}
-                  alt={badge.alt}
-                  width={badge.width}
-                  height={badge.height}
-                  loading="lazy"
-                  className="h-9 w-auto rounded-lg opacity-50 grayscale transition duration-200 hover:opacity-100 hover:grayscale-0"
-                />
-              </a>
-            </div>
-          ))}
+        <div data-citevant-badges className="mt-12">
+          <p className="mb-4 text-center text-[11px] uppercase tracking-[0.2em] text-ani-muted">
+            As featured on
+          </p>
+          <div className="badge-marquee overflow-hidden">
+            {[false, true].map((duplicate) => (
+              <ul
+                key={duplicate ? "copy" : "main"}
+                className="badge-marquee-track"
+                aria-hidden={duplicate || undefined}
+              >
+                {DIRECTORY_BADGES.map((badge) => (
+                  <li key={badge.directory} data-directory={duplicate ? undefined : badge.directory}>
+                    <DirectoryBadgeLink badge={badge} hidden={duplicate} />
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
         </div>
         <div className="border-t border-ani-line mt-8 pt-8 text-center text-ani-muted text-sm">
           <LanguageSwitcher />
