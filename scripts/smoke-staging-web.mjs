@@ -150,7 +150,7 @@ async function verifyPlatformCopy(stagingCookie) {
     const page = await fetchManual(path, { headers });
     assertStatus(page, 200, path);
     const html = await assertTextIncludes(page, allowance, path);
-    if (path === "/de/preise" && !["BLACK FRIDAY", "4,99", "7,99"].every(text => html.includes(text))) {
+    if (path === "/de/preise" && !["WEIHNACHTSANGEBOT", "4,99", "7,99"].every(text => html.includes(text))) {
       throw new Error(path + ": missing German monthly offer");
     }
     if (path === "/de/preise" && /20 Min(?:uten|\.) (?:pro|am) Tag/i.test(html)) {

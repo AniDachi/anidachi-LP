@@ -567,12 +567,12 @@ export function Pricing({
 				</div>
 				{locale === "pt-BR" ? (
 					<p className="pricing-plans__yearly-benefit">
-						<span className="pricing-plans__sale">OFERTA</span>
+						<span className="pricing-plans__sale">OFERTA DE NATAL</span>
 						<span className="pricing-plans__payment-methods">Pague com cartão ou Pix Automático.</span>
 					</p>
 				) : period === "monthly" && (
 					<p className="pricing-plans__yearly-benefit">
-						<span className="pricing-plans__sale">BLACK FRIDAY</span>
+						<span className="pricing-plans__sale">HOLIDAY DEAL</span>
 					</p>
 				)}
 
