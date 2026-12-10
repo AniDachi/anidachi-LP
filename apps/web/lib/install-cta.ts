@@ -17,9 +17,21 @@ export const CHROME_WEB_STORE_URL =
 export const CHROME_WEB_STORE_URL_DE =
   "https://chromewebstore.google.com/detail/gpkolofebdhfpapbbgdkdkmlmjfidgmn?utm_source=anidachi&utm_medium=web&utm_campaign=de_pilot";
 
+/**
+ * Store link for the Brazilian pages (/pt-br), tagged like the German one so the Chrome Web
+ * Store dashboard reports installs that started on a Brazilian page.
+ */
+export const CHROME_WEB_STORE_URL_PT =
+  "https://chromewebstore.google.com/detail/gpkolofebdhfpapbbgdkdkmlmjfidgmn?utm_source=anidachi&utm_medium=web&utm_campaign=pt_br";
+
+/** The store link for a page's language. */
+export function chromeWebStoreUrlFor(locale: string | undefined): string {
+  return locale === "de" ? CHROME_WEB_STORE_URL_DE : locale === "pt-BR" ? CHROME_WEB_STORE_URL_PT : CHROME_WEB_STORE_URL;
+}
+
 /** True for any of our Chrome Web Store listing links, so store clicks are tracked whichever variant a page uses. */
 export function isChromeWebStoreUrl(href: unknown): boolean {
-  return href === CHROME_WEB_STORE_URL || href === CHROME_WEB_STORE_URL_DE;
+  return href === CHROME_WEB_STORE_URL || href === CHROME_WEB_STORE_URL_DE || href === CHROME_WEB_STORE_URL_PT;
 }
 
 /** German install page, the /de counterpart of INSTALL_HUB_PATH. */

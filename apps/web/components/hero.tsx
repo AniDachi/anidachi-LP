@@ -63,7 +63,7 @@ export function Hero({ locale = "en" }: { locale?: PageLocale } = {}) {
   const pt = locale === "pt-BR";
   const de = locale === "de";
   const pagePath = pt ? "/pt-br" : de ? "/de" : "/";
-  const pageTemplate = de ? "de_pilot" : "home";
+  const pageTemplate = pt ? "pt_br" : de ? "de_pilot" : "home";
   useEffect(() => {
     trackConversion("cta_impression", {
       page_path: pagePath,
