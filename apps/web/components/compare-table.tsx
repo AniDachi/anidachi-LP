@@ -313,7 +313,7 @@ export function CompareTable({ locale = "en" }: { locale?: PageLocale } = {}) {
 						onClick={() => {
 							trackConversion("cta_click", {
 								page_path: locale==="pt-BR" ? "/pt-br" : de ? "/de" : "/",
-								page_template: de ? "de_pilot" : "home",
+								page_template: locale==="pt-BR" ? "pt_br" : de ? "de_pilot" : "home",
 								placement: "home_compare",
 								cta_variant: "compare_pricing",
 							});

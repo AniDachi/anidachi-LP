@@ -17,8 +17,7 @@ import { deExtensionInstallFaq } from "@/lib/locale/de-extension";
 import type { PageLocale } from "@/lib/locale/ui-strings";
 import {
 	CHROME_EXTENSIONS_PAGE,
-	CHROME_WEB_STORE_URL,
-	CHROME_WEB_STORE_URL_DE,
+	chromeWebStoreUrlFor,
 	DE_INSTALL_HUB_PATH,
 	EXTENSION_DOWNLOAD_PATH,
 	EXTENSION_INSTALL_MODE,
@@ -195,7 +194,7 @@ export function ExtensionInstallHub({
 		: de
 			? DE_INSTALL_HUB_PATH
 			: INSTALL_HUB_PATH;
-	const hubTemplate = de ? "de_pilot" : "install";
+	const hubTemplate = pt ? "pt_br" : de ? "de_pilot" : "install";
 	const searchParams = useSearchParams();
 	const nextPath = isSafeInstallNextPath(searchParams.get("next"));
 	const [isMobile, setIsMobile] = useState(false);
@@ -345,7 +344,7 @@ export function ExtensionInstallHub({
 								className={styles.installButton}
 							>
 								<InstallLink
-									href={de ? CHROME_WEB_STORE_URL_DE : CHROME_WEB_STORE_URL}
+									href={chromeWebStoreUrlFor(locale)}
 									shareHref={desktopInstallUrl}
 									storePlacement="install_hub"
 									target="_blank"
