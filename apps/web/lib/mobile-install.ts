@@ -1,4 +1,6 @@
 import { INSTALL_HUB_PATH, installHubHref } from "./install-cta";
+import { localizedHref } from "./hreflang";
+import type { SiteLanguage } from "./locale/site";
 import { isMobileUserAgent } from "./mobile-user-agent";
 
 /** iPadOS can identify as desktop Safari. Touch-capable laptops remain desktops. */
@@ -12,8 +14,8 @@ export function isMobileInstallDevice(device: {
 }
 
 /** Keep install context, never forward account, payment, or arbitrary query data. */
-export function desktopInstallUrl(href: string, origin: string): string {
-  const fallback = new URL(INSTALL_HUB_PATH, origin);
+export function desktopInstallUrl(href: string, origin: string, locale: SiteLanguage = "en"): string {
+  const fallback = new URL(localizedHref(INSTALL_HUB_PATH, locale), origin);
   try {
     const target = new URL(href, origin);
     if (target.origin !== fallback.origin || ![INSTALL_HUB_PATH,"/pt-br/extensao","/de/erweiterung"].includes(target.pathname)) {

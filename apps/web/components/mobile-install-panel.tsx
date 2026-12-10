@@ -5,7 +5,8 @@ import { useTranslate } from "@/components/message";
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { Check, Chrome, Share2, X } from "lucide-react";
 import { MobileInstallEmail } from "./mobile-install-email";
-import { CHROME_WEB_STORE_URL, INSTALL_HUB_PATH } from "@/lib/install-cta";
+import { useSiteLanguage } from "./site-language";
+import { chromeWebStoreUrlFor, INSTALL_HUB_PATH } from "@/lib/install-cta";
 import { inferPageTemplateFromPath, trackConversion, trackStoreClick } from "@/lib/conversion-events";
 import { desktopInstallUrl } from "@/lib/mobile-install";
 import { redactAttributionPath } from "@/lib/seo-landing-path";
@@ -21,6 +22,7 @@ function panelEventContext() {
 
 export function MobileInstallProvider({ children, mobilePreview = false }: { children: ReactNode; mobilePreview?: boolean }) {
   const tr = useTranslate();
+  const locale = useSiteLanguage();
   const [shareUrl, setShareUrl] = useState<string | null>(null);
   const [shareState, setShareState] = useState<"idle" | "busy" | "copied" | "manual">("idle");
   const dialog = useRef<HTMLDialogElement>(null);
@@ -32,9 +34,9 @@ export function MobileInstallProvider({ children, mobilePreview = false }: { chi
     shareAttempt.current += 1;
     sharing.current = false;
     setShareState("idle");
-    setShareUrl(desktopInstallUrl(href, window.location.origin));
+    setShareUrl(desktopInstallUrl(href, window.location.origin, locale));
     trackConversion("mobile_install_panel_view", panelEventContext());
-  }, []);
+  }, [locale]);
   const close = useCallback(() => {
     shareAttempt.current += 1;
     sharing.current = false;
@@ -80,7 +82,7 @@ export function MobileInstallProvider({ children, mobilePreview = false }: { chi
         </button>
         <MobileInstallEmail titleId={titleId} descriptionId={descriptionId} />
         <div className={styles.actions}>
-          <a className={styles.secondary} href={CHROME_WEB_STORE_URL} target="_blank" rel="noopener noreferrer"
+          <a className={styles.secondary} href={chromeWebStoreUrlFor(locale)} target="_blank" rel="noopener noreferrer"
             onClick={() => trackStoreClick("mobile_install_panel")}>
             <Chrome size={16} aria-hidden="true" /> Chrome Store<span className="sr-only"> {tr("(opens in a new tab)")}</span>
           </a>
