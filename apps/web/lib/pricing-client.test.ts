@@ -412,7 +412,7 @@ test("server-rendered pricing shows published prices before the account request"
 	assert.match(html, /\$14\.99/);
 	assert.match(html, /Loading options for Plus/);
 	assert.doesNotMatch(html, /Continue with|Try 3 days free/);
-	assert.match(html, /BLACK FRIDAY/);
+	assert.match(html, /HOLIDAY DEAL/);
 	assert.match(html, /class="pricing-plans__amount">\$4\.99</);
 	assert.match(html, /class="pricing-plans__amount">\$7\.99</);
 });
@@ -425,7 +425,7 @@ test("Brazilian cards show the regular and promotional totals before account dat
 		} satisfies React.ComponentProps<typeof RequestLanguage>));
 		const page = document.createElement("div");
 		page.innerHTML = html;
-		assert.equal(page.querySelector(".pricing-plans__sale")?.textContent, "OFERTA");
+		assert.equal(page.querySelector(".pricing-plans__sale")?.textContent, "OFERTA DE NATAL");
 		assert.match(page.textContent!, /Pix Automático/);
 		const pairs = Array.from(page.querySelectorAll(".pricing-plans__sale-price"), pair => {
 			const regular = pair.querySelector("del")!;
@@ -726,7 +726,7 @@ test("explicit annual selection stays yearly and submits the verified full yearl
 		initialPeriod: "yearly",
 	});
 	assert.equal(periodButton(el, "Yearly").getAttribute("aria-pressed"), "true");
-	assert.doesNotMatch(el.textContent!, /−20%|months free|BLACK FRIDAY/);
+	assert.doesNotMatch(el.textContent!, /−20%|months free|HOLIDAY DEAL/);
 	assert.equal(el.querySelector(".pricing-plans__savings"), null);
 	assert.match(el.textContent!, /\$4\.16/);
 	assert.match(el.textContent!, /\$6\.66/);
