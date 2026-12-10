@@ -1,6 +1,6 @@
 import { Chrome, LogIn, Play, Users, MessageSquare, Clock3 } from "lucide-react";
 import { HomeSectionHeader } from "@/components/home-section-header";
-import { CHROME_WEB_STORE_URL, CHROME_WEB_STORE_URL_DE } from "@/lib/install-cta";
+import { chromeWebStoreUrlFor } from "@/lib/install-cta";
 import type { PageLocale } from "@/lib/locale/ui-strings";
 import { InstallLink } from "@/components/install-link";
 
@@ -96,7 +96,7 @@ export function HowItWorks({ locale = "en" }: { locale?: PageLocale } = {}) {
                     <>
                       {copy.storeBefore}{" "}
                       <InstallLink
-                        href={locale === "de" ? CHROME_WEB_STORE_URL_DE : CHROME_WEB_STORE_URL}
+                        href={chromeWebStoreUrlFor(locale)}
                         storePlacement="home_how_it_works"
                         target="_blank"
                         rel="noopener noreferrer"
