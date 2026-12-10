@@ -64,6 +64,11 @@
   font-weight: 500;
 }
 
+.pricing-plans__payment-methods {
+  display: block;
+  margin-top: 10px;
+}
+
 .pricing-plans__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -210,5 +215,22 @@
   width: 1px;
   background: repeating-linear-gradient(to bottom, #72431c 0 2px, transparent 2px 5px);
 }
-.pricing-plans__sale-price { display: inline-flex; align-items: baseline; justify-content: center; gap: 10px; }
+.pricing-plans__sale-price { display: inline-flex; max-width: 100%; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 3px 10px; }
 .pricing-plans__sale-price del { color: var(--ani-muted); font-size: clamp(16px, 1.6vw, 22px); font-weight: 450; text-decoration-thickness: 1px; }
+
+/* Fit both prices within the card, including narrow three-column layouts. */
+.pricing-plans__price-line { container-type: inline-size; }
+@container (max-width: 310px) {
+  .pricing-plans__price-line:not(:lang(pt-BR)) .pricing-plans__amount { font-size: clamp(32px, 17cqi, 52px); }
+  .pricing-plans__price-line:not(:lang(pt-BR)) del { font-size: clamp(14px, 6.2cqi, 20px); }
+}
+.pricing-plans__price-line:lang(pt-BR) .pricing-plans__amount { font-size: clamp(32px, 20cqi, 56px); }
+.pricing-plans__price-line:lang(pt-BR) .pricing-plans__sale-price { max-width: 100%; flex-wrap: wrap; row-gap: 3px; }
+.pricing-plans__grid:has(.pricing-plans__sale-price) .pricing-plans__price-line:lang(pt-BR) .pricing-plans__amount { font-size: clamp(30px, var(--offer-size, 15.5cqi), 56px); }
+/* Leave room for the four-digit annual comparison on both paid cards. */
+.pricing-plans__price-line:lang(pt-BR)[data-period="yearly"] { --offer-size: 14cqi; }
+.pricing-plans__price-line:lang(pt-BR) del { font-size: clamp(13px, 5.4cqi, 22px); }
+@container (max-width: 220px) {
+  .pricing-plans__price-line:lang(pt-BR) .pricing-plans__sale-price { flex-direction: column; align-items: center; }
+  .pricing-plans__grid:has(.pricing-plans__sale-price) .pricing-plans__price-line:lang(pt-BR) .pricing-plans__amount { font-size: clamp(32px, 20cqi, 44px); }
+}

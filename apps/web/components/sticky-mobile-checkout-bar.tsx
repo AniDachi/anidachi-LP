@@ -1,4 +1,7 @@
 "use client";
+import {useSiteHref} from "@/components/site-language";
+import { useTranslate } from "@/components/message";
+
 
 import { useEffect, useState } from "react";
 import { InstallLink } from "@/components/install-link";
@@ -13,6 +16,8 @@ export function StickyMobileCheckoutBar({
   pagePath: string;
   pageTemplate: PageTemplateId;
 }) {
+ const siteHref=useSiteHref();
+  const tr = useTranslate();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -29,13 +34,13 @@ export function StickyMobileCheckoutBar({
     <div
       className="fixed inset-x-0 bottom-0 z-40 border-t border-ani-line bg-ani-canvas px-4 py-3 motion-safe:transition-transform motion-safe:duration-[180ms] md:hidden pb-[max(0.75rem,env(safe-area-inset-bottom))]"
       role="region"
-      aria-label="Install AniDachi on desktop"
+      aria-label={tr("Install AniDachi on desktop")}
       aria-hidden={!visible}
       inert={!visible}
       style={{ transform: visible ? "translateY(0)" : "translateY(100%)" }}
     >
       <InstallLink
-        href={INSTALL_HUB_PATH}
+        href={siteHref(INSTALL_HUB_PATH)}
         className="flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-ani-primary px-4 text-[13px] font-semibold text-ani-on-primary transition-colors duration-[180ms] hover:bg-ani-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ani-focus"
         onClick={() => {
           trackConversion("cta_click", {

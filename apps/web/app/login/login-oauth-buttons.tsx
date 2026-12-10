@@ -1,4 +1,6 @@
 "use client";
+import { useTranslate } from "@/components/message";
+
 
 import { DiscordIcon } from "@/components/discord-icon";
 import { Loader2 } from "lucide-react";
@@ -18,6 +20,7 @@ function oauthHref(provider: Provider, safeNext: string) {
 }
 
 export function LoginOAuthButtons({ safeNext, provider, preview = false }: Props) {
+  const tr = useTranslate();
   const [pending, setPending] = useState<Provider | null>(null);
 
   function handleClick(provider: Provider) {
@@ -38,7 +41,7 @@ export function LoginOAuthButtons({ safeNext, provider, preview = false }: Props
           ) : (
             <DiscordIcon className="h-5 w-5 shrink-0" />
           )}
-          {pending === "discord" ? "Redirecting…" : "Continue with Discord"}
+          {pending === "discord" ? tr("Redirecting…") : tr("Continue with Discord")}
         </a>}
 
         {(!provider || provider === "google") && <a
@@ -70,7 +73,7 @@ export function LoginOAuthButtons({ safeNext, provider, preview = false }: Props
               />
             </svg>
           )}
-          {pending === "google" ? "Redirecting…" : "Continue with Google"}
+          {pending === "google" ? tr("Redirecting…") : tr("Continue with Google")}
         </a>}
     </div>
   );

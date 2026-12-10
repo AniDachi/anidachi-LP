@@ -1,3 +1,5 @@
+import { websiteForViewer } from "./i18n/website";
+import { quotaText } from "./i18n/quota";
 import { ArrowUpRight } from "lucide-react";
 import { WEB_HTTP_BASE } from "./constants";
 
@@ -5,11 +7,11 @@ export function ProfilePlansLink() {
   return (
     <a
       className="panel-plan-link"
-      href={new URL("/pricing", WEB_HTTP_BASE).href}
+      href={websiteForViewer(new URL("/pricing", WEB_HTTP_BASE))}
       target="_blank"
       rel="noopener noreferrer"
     >
-      View plans<ArrowUpRight size={11} aria-hidden="true" />
+      {quotaText().plans}<ArrowUpRight size={11} aria-hidden="true" />
     </a>
   );
 }

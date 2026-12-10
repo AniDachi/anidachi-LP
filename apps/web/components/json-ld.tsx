@@ -1,7 +1,7 @@
 import { getSeoSiteOrigin } from "@/lib/site-url";
 import { CHROME_WEB_STORE_URL } from "@/lib/install-cta";
 import { homePlatforms } from "@/lib/home-platforms";
-import { PRICING_PLUS_MONTHLY, PRICING_PRO_MONTHLY } from "@/lib/pricing-tiers";
+import { publishedPricing } from "@/lib/pricing-tiers";
 import { PRICING_FREE20_SUMMARY } from "@/lib/pricing-copy";
 import { WATCH_PARTY_FEATURES } from "@/lib/product-facts";
 import { PUBLIC_SOCIAL_LINKS } from "@/lib/public-social-links";
@@ -57,7 +57,9 @@ export function OrganizationJsonLd() {
   return <JsonLd data={data} />;
 }
 
-export function SoftwareApplicationJsonLd() {
+export function SoftwareApplicationJsonLd({locale = "en"}: {locale?: string} = {}) {
+  const {plus, pro} = publishedPricing(locale).monthly;
+  const pricingPath = locale === "pt-BR" ? "/pt-br/planos" : "/pricing";
   const siteUrl = getSeoSiteOrigin();
   const data = {
     "@context": "https://schema.org",
@@ -72,9 +74,9 @@ export function SoftwareApplicationJsonLd() {
     url: siteUrl,
     offers: {
       "@type": "AggregateOffer",
-      priceCurrency: "USD",
+      priceCurrency: plus.currency.toUpperCase(),
       lowPrice: "0",
-      highPrice: PRICING_PRO_MONTHLY.toFixed(2),
+      highPrice: (pro.unitAmount / 100).toFixed(2),
       offerCount: 3,
       offers: [
         {
@@ -82,7 +84,7 @@ export function SoftwareApplicationJsonLd() {
           name: "AniDachi Free",
           description: "Join a Free, Plus, or Pro host for free. Free includes 30 host minutes per UTC day for up to 4 people. Recording personal history requires your own Plus or Pro access.",
           price: "0",
-          priceCurrency: "USD",
+          priceCurrency: plus.currency.toUpperCase(),
           availability: "https://schema.org/InStock",
           url: `${siteUrl}/login`,
         },
@@ -90,19 +92,19 @@ export function SoftwareApplicationJsonLd() {
           "@type": "Offer",
           name: "AniDachi Plus",
           description: "Monthly Plus subscription. Yearly billing is also available; see pricing for the yearly total and billing terms.",
-          price: PRICING_PLUS_MONTHLY.toFixed(2),
-          priceCurrency: "USD",
+          price: (plus.unitAmount / 100).toFixed(2),
+          priceCurrency: plus.currency.toUpperCase(),
           availability: "https://schema.org/InStock",
-          url: `${siteUrl}/pricing`,
+          url: `${siteUrl}${pricingPath}`,
         },
         {
           "@type": "Offer",
           name: "AniDachi Pro",
           description: "Monthly Pro subscription. Yearly billing is also available; see pricing for the yearly total and billing terms.",
-          price: PRICING_PRO_MONTHLY.toFixed(2),
-          priceCurrency: "USD",
+          price: (pro.unitAmount / 100).toFixed(2),
+          priceCurrency: plus.currency.toUpperCase(),
           availability: "https://schema.org/InStock",
-          url: `${siteUrl}/pricing`,
+          url: `${siteUrl}${pricingPath}`,
         },
       ],
     },

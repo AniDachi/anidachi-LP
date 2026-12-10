@@ -1,3 +1,4 @@
+import { startLanguageSync } from "../src/i18n/storage";
 import { handleHboMaxSavedMetadata } from "../src/source-adapters/hbomax/history-metadata";
 import { ROOMS_PILOT } from "../src/popup-room-launch";
 import { registerPopupRoomLaunch } from "../src/popup-room-launch-background";
@@ -309,6 +310,7 @@ async function waitForAdmissionCompletion(
 }
 
 export default defineBackground(() => {
+  void startLanguageSync();
   if (ROOMS_PILOT) registerPopupRoomLaunch();
   void registerUninstallUrl();
   const installation = createInstallationSigners({
@@ -348,13 +350,13 @@ export default defineBackground(() => {
     if (message?.type === POPUP_HOST_INTRODUCTION_MESSAGE) {
       const tabId = sender.tab?.id;
       if (sender.id !== chrome.runtime.id || tabId === undefined ||
-        (message.action !== "remember" && message.action !== "claim") ||
+        !["remember", "claim", "progress", "finish"].includes(message.action) ||
         typeof message.roomId !== "string" || !message.roomId ||
         typeof message.owner !== "string" || !message.owner) {
         sendResponse({ allowed: false });
       } else {
-        void claimIntroduction({ action: message.action, tabId, roomId: message.roomId, owner: message.owner })
-          .then(allowed => sendResponse({ allowed }));
+        void claimIntroduction({ action: message.action, tabId, roomId: message.roomId, owner: message.owner, step: message.step })
+          .then(result => sendResponse({ allowed: !!result, step: typeof result === "string" ? result : undefined }));
       }
       return true;
     }

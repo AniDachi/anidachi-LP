@@ -136,6 +136,7 @@ it("does not replay a consumed invitation fragment when restoring the capsule", 
 it.each([
 	"root",
 	"regional",
+	"language-first",
 	"amazon",
 	"synthetic-subdomain",
 	"synthetic-amazon-subdomain",
@@ -153,7 +154,7 @@ it.each([
 						: "https://www.primevideo.com";
 		const prefix = route.includes("amazon")
 			? "/gp/video/detail/"
-			: "/region/na/detail/";
+			: route === "language-first" ? "/-/pt/region/na/detail/" : "/region/na/detail/";
 		const original = f.write;
 		f.write = () => {
 			original();

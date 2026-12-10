@@ -1,4 +1,6 @@
 "use client";
+import { useTranslate } from "@/components/message";
+
 
 import {
 	WatchHistoryCapacityCompatibleSchema,
@@ -22,6 +24,7 @@ export function WatchLibraryCapacity({
 	recordingAllowed: boolean;
 	provider?: HistoryPlatform;
 }) {
+  const tr = useTranslate();
 	const [capacity, setCapacity] = useState<WatchHistoryCapacityCompatible | null>(null);
 	useEffect(() => {
 		let disposed = false;
@@ -66,16 +69,16 @@ export function WatchLibraryCapacity({
 	const name = (key: typeof providers[number]) => ({ youtube: "YouTube", crunchyroll: "Crunchyroll", netflix: "Netflix", disneyplus: "Disney+", hbomax: "HBO Max", primevideo: "Prime Video" })[key];
 	return (
 		<section
-			aria-label="History storage"
+			aria-label={tr("History storage")}
 			className="wh-storage"
 		>
 			<div className="wh-storage-counts">
 				{providers.map(key => { const value = usage(key); return <span key={key}>
-					{name(key)}{" "}{value ? <><strong>{value.used} / {value.limit}</strong>{" "}{key === "youtube" ? "videos" : "titles"}</> : "storage unavailable"}
+					{name(key)}{" "}{value ? <><strong>{value.used} / {value.limit}</strong>{" "}{key === "youtube" ? "videos" : "titles"}</> : tr("storage unavailable")}
 				</span>; })}
 			</div>
 			{full.length > 0 && recordingAllowed && <p className="wh-storage-notice" role="status">
-				{full.map(name).join(" and ")} history is full. Delete saved titles to add new ones. Progress on saved titles keeps updating.
+				{full.map(name).join(tr(" and "))} {tr("history is full. Delete saved titles to add new ones. Progress on saved titles keeps updating.")}
 			</p>}
 		</section>
 	);

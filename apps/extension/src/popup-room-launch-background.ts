@@ -1,3 +1,4 @@
+import { roomText } from "./i18n/room";
 import { ROOM_LOBBY_HOME, RoomLobbyProviderSchema, type RoomLobbyProvider } from "@anidachi/protocol";
 import { getStoredAuthTokens } from "./auth-tokens";
 import { PRIME_ROOM_INTERNAL } from "./prime-room-contract";
@@ -13,7 +14,7 @@ const pendingKey = "anidachi:rooms:popup-launch";
 type Pending = { provider: RoomLobbyProvider; id: string; owner: string; tabId: number; expires: number };
 type ProfileInvite = { room: string; owner: string; expires: number };
 
-async function activeContext(owner: string) {
+async function activeContext(owner: string, loginId: string | null) {
 	const [active] = await chrome.tabs.query({
 		active: true,
 		lastFocusedWindow: true,
@@ -24,12 +25,16 @@ async function activeContext(owner: string) {
 		.sendMessage({
 			type: PRIME_ROOM_INTERNAL,
 			action: "popup-room",
+			loginId,
 			owner,
 		})
 		.catch(() => null);
 	const room =
 		live && Number.isInteger(live.tabId) && typeof live.roomId === "string"
 			? {
+					roomId: live.roomId,
+					participantSessionId: live.participantSessionId,
+					code: live.code ?? null,
 					tabId: live.tabId as number,
 					here: active?.id === live.tabId,
 					provider: live.provider,
@@ -62,7 +67,7 @@ export function registerPopupRoomLaunch() {
 		if (message.action === "claim" || profileInvite ? !content : !popup) return;
 		const run = async () => {
 			const auth = await getStoredAuthTokens();
-			if (!auth) return { error: "Sign in to AniDachi to create a room." };
+			if (!auth) return { error: roomText().signInCreate };
 			const owner = auth.user.id;
 			if (profileInvite) {
 				const tabId = sender.tab?.id;
@@ -95,8 +100,8 @@ export function registerPopupRoomLaunch() {
 				return { id: pending.id, owner, provider: pending.provider, expires: pending.expires };
 			}
 			if (message.owner !== owner)
-				return { error: "Your account changed. Open the Room tab again." };
-			const { active, room } = await activeContext(owner);
+				return { error: roomText().accountChanged };
+			const { active, room } = await activeContext(owner, auth.authSessionId ?? null);
 			if (message.action === "state")
 				return { here: popupRoomProvider(active?.url), room };
 			if (message.action !== "open") return;
@@ -104,7 +109,7 @@ export function registerPopupRoomLaunch() {
 			let tabId = room?.tabId;
 			let navigateTo: string | undefined;
 			if (tabId === undefined) {
-				if (!provider) return { error: "Choose a platform." };
+				if (!provider) return { error: roomText().pickPlatform };
 				const href = active?.pendingUrl ?? active?.url;
 				if (active?.id !== undefined && popupRoomProvider(href) === provider) {
 					tabId = active.id;
@@ -115,7 +120,7 @@ export function registerPopupRoomLaunch() {
 					});
 					tabId = tab.id;
 				}
-				if (tabId === undefined) throw new Error("Could not open the platform.");
+				if (tabId === undefined) throw new Error(roomText().platformFailed);
 				if (!pending || pending.tabId !== tabId || pending.provider !== provider ||
 					pending.owner !== owner || pending.expires <= Date.now()) {
 					await chrome.storage.session.set({
@@ -142,7 +147,7 @@ export function registerPopupRoomLaunch() {
 		const task = queue.then(run);
 		queue = task.catch(() => undefined);
 		void task.then(reply, () =>
-			reply({ error: "Could not open the room. Try again." }),
+			reply({ error: roomText().openFailed }),
 		);
 		return true;
 	});

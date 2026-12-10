@@ -1,4 +1,6 @@
 "use client";
+import {useSiteHref} from "@/components/site-language";
+import { useSiteLanguage } from "./site-language";
 
 import { InstallLink } from "@/components/install-link";
 import {
@@ -9,14 +11,17 @@ import { INSTALL_CTA_LABEL, INSTALL_HUB_PATH } from "@/lib/install-cta";
 
 export function NavPricingLink({
   className = "text-ani-muted transition-colors hover:text-ani-text",
-  label = INSTALL_CTA_LABEL,
+  label,
 }: {
   className?: string;
   label?: string;
 }) {
+ const siteHref=useSiteHref();
+  const lang=useSiteLanguage();
+  const action=lang==="pt-BR"?"Criar uma sala":lang==="de"?"Raum erstellen":INSTALL_CTA_LABEL;
   return (
     <InstallLink
-      href={INSTALL_HUB_PATH}
+      href={siteHref(INSTALL_HUB_PATH)}
       className={className}
       onClick={() => {
         if (typeof window === "undefined") return;
@@ -29,7 +34,7 @@ export function NavPricingLink({
         });
       }}
     >
-      {label}
+      {label ?? action}
     </InstallLink>
   );
 }

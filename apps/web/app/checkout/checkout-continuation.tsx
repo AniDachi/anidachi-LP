@@ -1,4 +1,6 @@
 "use client";
+import { useTranslate } from "@/components/message";
+
 import { EXTENSION_WELCOME_PATH } from "@/lib/extension-welcome";
 
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -13,7 +15,8 @@ import {
 	checkoutPlansPath,
 	type CheckoutSelection,
 } from "@/lib/checkout-selection";
-import { PUBLISHED_PRICING } from "@/lib/pricing-tiers";
+import { useSiteLanguage, useSiteHref } from "@/components/site-language";
+import { publishedPricing } from "@/lib/pricing-tiers";
 import type { PricingOffer } from "@/lib/pricing-offer";
 import { getSeoAttributionFields } from "@/lib/seo-landing-path";
 import { trackConversion } from "@/lib/conversion-events";
@@ -55,15 +58,18 @@ export function CheckoutContinuation({
 	selection: CheckoutSelection;
 	extensionId?: string | null;
 }) {
+  const tr = useTranslate();
 	const { plan, billing, confirmTrial, onboarding } = selection;
 	const [completedOwner, setCompletedOwner] = useState<string | null>(null);
 	const label = plan === "plus" ? "Plus" : "Pro";
-	const price = PUBLISHED_PRICING[billing][plan];
-	const amount = new Intl.NumberFormat("en-US", {
+	const locale = useSiteLanguage();
+	const href = useSiteHref();
+	const price = publishedPricing(locale)[billing][plan];
+	const amount = new Intl.NumberFormat(locale, {
 		style: "currency",
 		currency: price.currency,
 	}).format(price.unitAmount / 100);
-	const period = billing === "yearly" ? "year" : "month";
+	const period = billing === "yearly" ? tr("year") : tr("month");
 	const [stage, setStage] = useState<Stage>("checking");
 	const [message, setMessage] = useState("");
 	const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
@@ -130,7 +136,7 @@ export function CheckoutContinuation({
 					};
 					setStage("pending");
 					setMessage(
-						"Your access is being prepared. You can safely check its status here.",
+						tr("Your access is being prepared. You can safely check its status here."),
 					);
 				} else {
 					if (result.state !== "unavailable") recovery.current = null;
@@ -144,7 +150,7 @@ export function CheckoutContinuation({
 							revision,
 						});
 						setMessage(
-							"This offer is no longer available. You can choose a subscription below.",
+							tr("This offer is no longer available. You can choose a subscription below."),
 						);
 						return;
 					}
@@ -162,19 +168,19 @@ export function CheckoutContinuation({
 			};
 			try {
 				const started = Date.now();
-				const response = await fetch("/api/billing/offer", {
+				const response = await fetch(price.currency === "brl" ? "/api/billing/offer?currency=brl" : "/api/billing/offer", {
 					cache: "no-store",
 					signal: AbortSignal.any([abort.signal, AbortSignal.timeout(15_000)]),
 				});
 				if (!response.ok)
 					throw new Error(
-						"We could not check your subscription. Please try again.",
+						tr("We could not check your subscription. Please try again."),
 					);
 				let offer = (await response.json()) as PricingOffer;
 				if (!current()) return;
 
 				if (!(Math.min(60_000, offer.validForMs) > Date.now() - started))
-					throw new Error("Your offer expired. Please try again.");
+					throw new Error(tr("Your offer expired. Please try again."));
 				if (offer.action === "sign_in") {
 					window.location.replace(
 						checkoutSessionRecoveryPath({ plan, billing, confirmTrial, onboarding }),
@@ -183,7 +189,7 @@ export function CheckoutContinuation({
 				}
 				if (!offer.ownerUserId)
 					throw new Error(
-						"We could not confirm your account. Please try again.",
+						tr("We could not confirm your account. Please try again."),
 					);
 				if (
 					(confirmed && confirmed.owner !== offer.ownerUserId) ||
@@ -191,7 +197,7 @@ export function CheckoutContinuation({
 				) {
 					recovery.current = null;
 					throw new Error(
-						"Your account changed. Please check your subscription again.",
+						tr("Your account changed. Please check your subscription again."),
 					);
 				}
 				if (offer.pendingTrialActivation && !recovery.current) {
@@ -211,7 +217,7 @@ export function CheckoutContinuation({
 						// Reconciliation has not reserved an activation yet, so this is still a new grant.
 						const retry = request.current;
 						if (!retry || retry.owner !== offer.ownerUserId)
-							throw new Error("Please review the access confirmation again.");
+							throw new Error(tr("Please review the access confirmation again."));
 						const context = await prepareTrialBrowserContext(
 							offer.ownerUserId,
 							retry.id,
@@ -282,9 +288,9 @@ export function CheckoutContinuation({
 					};
 				offer = checked.offer;
 				if (!offer.ownerUserId || offer.ownerUserId !== request.current?.owner)
-					throw new Error("Your account changed. Please try again.");
+					throw new Error(tr("Your account changed. Please try again."));
 				if (!(Math.min(60_000, offer.validForMs) > Date.now() - started))
-					throw new Error("Your offer expired. Please try again.");
+					throw new Error(tr("Your offer expired. Please try again."));
 				if (offer.action === "manage") {
 					await guard(offer.ownerUserId);
 					if (!current()) return;
@@ -301,10 +307,10 @@ export function CheckoutContinuation({
 						confirmed.revision !== offer.trialOfferRevision)
 				)
 					throw new Error(
-						"The offer changed. Please review the current terms again.",
+						tr("The offer changed. Please review the current terms again."),
 					);
 				if (offer.action !== "trial" && offer.action !== "subscribe")
-					throw new Error("We could not confirm your subscription options.");
+					throw new Error(tr("We could not confirm your subscription options."));
 				const verifiedPrice = (
 					billing === "yearly" ? offer.yearlyPrices : offer.prices
 				)?.[plan];
@@ -314,7 +320,7 @@ export function CheckoutContinuation({
 					verifiedPrice.currency.toLowerCase() !== price.currency
 				) {
 					throw new Error(
-						"Checkout for this price is temporarily unavailable. Please try again later.",
+						tr("Checkout for this price is temporarily unavailable. Please try again later."),
 					);
 				}
 				if (becamePaid) {
@@ -325,7 +331,7 @@ export function CheckoutContinuation({
 						revision: offer.trialOfferRevision,
 					});
 					setMessage(
-						"This offer is no longer available. You can choose a subscription below.",
+						tr("This offer is no longer available. You can choose a subscription below."),
 					);
 					setStage("subscribe");
 					return;
@@ -361,7 +367,7 @@ export function CheckoutContinuation({
 				if (cardless) {
 					if (!offer.trialOfferRevision)
 						throw new Error(
-							"The offer changed. Review the plans before continuing.",
+							tr("The offer changed. Review the plans before continuing."),
 						);
 					const extensionProof = checked.extensionProof;
 					if (!current()) return;
@@ -431,7 +437,7 @@ export function CheckoutContinuation({
 				}
 				if (!checkout.ok)
 					throw new Error(
-						data.error ?? "We could not open checkout. Please try again.",
+						data.error ?? tr("We could not open checkout. Please try again."),
 					);
 				if (data.kind === "manage_subscription") {
 					window.location.replace("/account/billing");
@@ -445,7 +451,7 @@ export function CheckoutContinuation({
 					url.password
 				)
 					throw new Error(
-						"We could not open secure checkout. Please try again.",
+						tr("We could not open secure checkout. Please try again."),
 					);
 				trackConversion("checkout_redirect_success", {
 					page_path: "/checkout",
@@ -469,7 +475,7 @@ export function CheckoutContinuation({
 						error.name !== "TypeError" &&
 						error.name !== "TimeoutError"
 						? error.message
-						: "We could not open checkout. Check your connection and try again.",
+						: tr("We could not open checkout. Check your connection and try again."),
 				);
 				setStage(recovery.current ? "pending" : "error");
 			} finally {
@@ -479,7 +485,7 @@ export function CheckoutContinuation({
 				}
 			}
 		},
-		[plan, billing, confirmTrial, onboarding, price],
+		[tr, plan, billing, confirmTrial, onboarding, price],
 	);
 
 	useEffect(() => {
@@ -507,9 +513,9 @@ export function CheckoutContinuation({
 		<AuthPageShell maxWidth="max-w-md">
 			<div className="text-center">
 				<AnidachiLogo size={48} className="mx-auto" />
-				<h1 className="mt-6 text-3xl font-semibold tracking-tight">Your access is active</h1>
+				<h1 className="mt-6 text-3xl font-semibold tracking-tight">{tr("Your access is active")}</h1>
 				<OnboardingReturn token={onboarding} owner={completedOwner} extensionId={extensionId} />
-				<Link className="text-sm text-ani-muted underline underline-offset-4" href="/account/billing">Manage subscription</Link>
+				<Link className="text-sm text-ani-muted underline underline-offset-4" href="/account/billing">{tr("Manage subscription")}</Link>
 			</div>
 		</AuthPageShell>
 	);
@@ -525,7 +531,7 @@ export function CheckoutContinuation({
 						className="animate-spin text-ani-muted motion-reduce:animate-none"
 						aria-hidden="true"
 					/>
-					<span className="sr-only">Loading plans</span>
+					<span className="sr-only">{tr("Loading plans")}</span>
 				</div>
 			</AuthPageShell>
 		);
@@ -545,11 +551,11 @@ export function CheckoutContinuation({
 			<div className="text-center">
 				<AnidachiLogo size={48} className="mx-auto" />
 				<h1 className="mt-6 text-3xl font-semibold tracking-tight">
-					Continue with{" "}
+					{tr("Continue with")}{" "}
 					<span className="text-[var(--ani-menu-accent)]">{label}</span>
 				</h1>
 				<p className="mt-3 text-ani-muted">
-					{billing === "yearly" ? "Yearly" : "Monthly"} · {amount}/{period}
+					{billing === "yearly" ? tr("Yearly") : tr("Monthly")} · {amount}/{period}
 				</p>
 				{stage === "opening" && (
 					<p
@@ -558,16 +564,15 @@ export function CheckoutContinuation({
 					>
 						<Loader2 size={18} className="animate-spin" aria-hidden="true" />
 						{reviewedCardless.current
-							? "Confirming your access…"
-							: "Opening secure checkout…"}
+							? tr("Confirming your access…")
+							: tr("Opening secure checkout…")}
 					</p>
 				)}
 				{stage === "subscribe" && (
 					<div className="mt-8 border-t border-ani-line pt-6">
-						<p>{message || "Host watch parties with your friends."}</p>
+						<p>{message || tr("Host watch parties with your friends.")}</p>
 						<p className="mt-3 text-sm leading-6 text-ani-muted">
-							{amount} billed now. Renews automatically every {period}. You can
-							cancel renewal from your account.
+							{amount} {tr("billed now. Renews automatically every")} {period}{tr(". You can cancel renewal from your account.")}
 						</p>
 						<Button
 							variant="cream"
@@ -576,16 +581,16 @@ export function CheckoutContinuation({
 							className="mt-6 w-full"
 							onClick={() => void start(confirmation ?? undefined)}
 						>
-							Subscribe to {label}
+							{tr("Subscribe to")} {label}
 						</Button>
 					</div>
 				)}
 				{stage === "trial" && (
 					<div className="mt-8 border-t border-ani-line pt-6">
-						<p className="text-xl font-medium">3 days of {label}</p>
+						<p className="text-xl font-medium">{tr("3 days of")} {label}</p>
 						<p className="mt-3 text-sm leading-6 text-ani-muted">
-							A card is required. After 3 days, {amount} is charged every{" "}
-							{period} unless you cancel renewal.
+							{tr("A card is required. After 3 days,")} {amount} {tr("is charged every")}{" "}
+							{period} {tr("unless you cancel renewal.")}
 						</p>
 						<Button
 							className="mt-6 w-full"
@@ -593,7 +598,7 @@ export function CheckoutContinuation({
 							aria-busy={working}
 							onClick={() => void start(confirmation ?? undefined)}
 						>
-							Continue to card checkout
+							{tr("Continue to card checkout")}
 						</Button>
 					</div>
 				)}
@@ -604,7 +609,7 @@ export function CheckoutContinuation({
 						</p>
 						{stage === "pending" ? (
 							<Button className="mt-5 w-full" onClick={() => void start()}>
-								Check access status
+								{tr("Check access status")}
 							</Button>
 						) : (
 							<div className="mt-5">
@@ -623,15 +628,15 @@ export function CheckoutContinuation({
 							{message}
 						</p>
 						<Button className="mt-5 w-full" onClick={() => void start()}>
-							Try again
+							{tr("Try again")}
 						</Button>
 					</div>
 				)}
 				<Link
-					href={checkoutPlansPath(selection)}
+					href={href(checkoutPlansPath(selection))}
 					className="mt-7 inline-block text-sm text-ani-muted underline underline-offset-4 hover:text-ani-text"
 				>
-					Back to plans
+					{tr("Back to plans")}
 				</Link>
 			</div>
 		</AuthPageShell>

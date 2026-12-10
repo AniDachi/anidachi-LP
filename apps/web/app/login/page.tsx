@@ -1,3 +1,6 @@
+
+import { translator } from "@/lib/locale/messages";
+import { requestLanguage } from "@/lib/locale/server";
 import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
@@ -28,7 +31,7 @@ type Props = {
   searchParams: Promise<{ next?: string; error?: string }>;
 };
 
-const ERROR_MESSAGES: Record<string, string> = {
+const ERROR_MESSAGES: Record<string, import("@/lib/locale/messages").MessageId> = {
   missing_params: "Something went wrong during sign-in. Please try again.",
   invalid_state: "Session expired. Please try again.",
   oauth_failed: "Sign-in failed. Please try again.",
@@ -38,6 +41,7 @@ const ERROR_MESSAGES: Record<string, string> = {
 };
 
 export default async function LoginPage({ searchParams }: Props) {
+  const tr = translator(await requestLanguage());
   const { next, error } = await searchParams;
   const sanitizedNext = sanitizeAuthReturnTo(next);
   const session = await getSession();
@@ -48,10 +52,10 @@ export default async function LoginPage({ searchParams }: Props) {
   const isMobile = isMobileUserAgent(userAgent);
   const loginContext = getLoginContext(sanitizedNext, {
     isMobile,
-  });
+  },tr);
 
   const errorMessage = error
-    ? (ERROR_MESSAGES[error] ?? "An error occurred. Please try again.")
+    ? tr(Object.hasOwn(ERROR_MESSAGES,error) ? ERROR_MESSAGES[error] : "An error occurred. Please try again.")
     : null;
 
   if (isSafeInstallNextPath(sanitizedNext)) {
@@ -61,7 +65,7 @@ export default async function LoginPage({ searchParams }: Props) {
       return null;
     });
     return (
-      <InviteTicket details={details ?? { title: "Watch together" }}>
+      <InviteTicket details={details ?? { title: tr("Watch together") }}>
         <RoomInviteExtensionStep extensionId={readApprovedExtensionClientId()} initialMobile={isMobile}>
           <InviteSignIn error={errorMessage} returnTo={sanitizedNext} emailEnabled={emailLoginEnabled()} />
         </RoomInviteExtensionStep>
@@ -92,7 +96,7 @@ export default async function LoginPage({ searchParams }: Props) {
             >
               <p>{errorMessage}</p>
               <p className="mt-1.5 text-xs text-red-200/80">
-                Try again with Discord or Google below.
+                {tr("Try again with Discord or Google below.")}
               </p>
             </div>
           ) : null}
@@ -101,17 +105,17 @@ export default async function LoginPage({ searchParams }: Props) {
           {emailLoginEnabled() ? <LoginEmailForm returnTo={sanitizedNext} /> : null}
 
           <p className="mt-5 text-center text-xs text-foreground/45">
-            Watch with friends on <a href="/watch-party-app" className="underline">supported streaming services</a>.
+            {tr("Watch with friends on")} <a href="/watch-party-app" className="underline">{tr("supported streaming services")}</a>.
           </p>
 
           <p className="mt-6 text-center text-xs text-foreground/45">
-            By continuing you agree to our{" "}
+            {tr("By continuing you agree to our")}{" "}
             <a href="/terms" className="underline underline-offset-2 hover:text-foreground/70">
-              Terms
+              {tr("Terms")}
             </a>{" "}
-            and{" "}
+            {tr("and")}{" "}
             <a href="/privacy" className="underline underline-offset-2 hover:text-foreground/70">
-              Privacy Policy
+              {tr("Privacy Policy")}
             </a>
             .
           </p>

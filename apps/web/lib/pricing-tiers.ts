@@ -1,24 +1,43 @@
 import { getPlanPolicy } from "@anidachi/protocol";
 import type { CompareTableRow } from "@/components/responsive-compare-table";
 import type { PricingPrices } from "./pricing-offer";
-import type { BillingPeriod } from "./billing-view";
+import type { BillingPeriod, MonthlyPrice } from "./billing-view";
 
 export type CheckoutTier = "plus" | "pro";
 
 // Published site content, independent of Stripe/account availability. Checkout
 // must verify these displayed amounts against its server-owned Stripe prices.
-export const REGULAR_MONTHLY_USD_CENTS = { plus: 799, pro: 1499 } as const;
+const regularMonthlyCents = {
+  usd: { plus: 799, pro: 1499 },
+  brl: { plus: 4900, pro: 8900 },
+} as const;
 
-export const PUBLISHED_PRICING: Record<BillingPeriod, PricingPrices> = {
-  monthly: {
-    plus: { unitAmount: 499, currency: "usd" },
-    pro: { unitAmount: 799, currency: "usd" },
-  },
-  yearly: {
-    plus: { unitAmount: 7670, currency: "usd" },
-    pro: { unitAmount: 14390, currency: "usd" },
-  },
-};
+function promotionalPrices(
+  currency: keyof typeof regularMonthlyCents,
+  monthlyCents: Record<CheckoutTier, number>,
+): Record<BillingPeriod, PricingPrices> {
+  // A full year costs ten promotional months. Keep all totals in minor units.
+  const pricesForMonths = (months: number): PricingPrices => ({
+    plus: { currency, unitAmount: monthlyCents.plus * months },
+    pro: { currency, unitAmount: monthlyCents.pro * months },
+  });
+  return { monthly: pricesForMonths(1), yearly: pricesForMonths(10) };
+}
+
+export const PUBLISHED_PRICING = promotionalPrices("usd", { plus: 499, pro: 799 });
+const brazilPrices = promotionalPrices("brl", { plus: 2900, pro: 4900 });
+
+// The comparison is what the same period would cost at the regular monthly rate.
+export function comparisonPrice(period: BillingPeriod, tier: CheckoutTier, price: MonthlyPrice) {
+  const { currency } = price;
+  if (currency !== "usd" && currency !== "brl") return null;
+  const unitAmount = regularMonthlyCents[currency][tier] * (period === "yearly" ? 12 : 1);
+  return unitAmount > price.unitAmount ? { currency, unitAmount } : null;
+}
+
+export function publishedPricing(locale: string) {
+  return locale === "pt-BR" ? brazilPrices : PUBLISHED_PRICING;
+}
 
 export const PRICING_PLUS_MONTHLY = PUBLISHED_PRICING.monthly.plus.unitAmount / 100;
 export const PRICING_PRO_MONTHLY = PUBLISHED_PRICING.monthly.pro.unitAmount / 100;

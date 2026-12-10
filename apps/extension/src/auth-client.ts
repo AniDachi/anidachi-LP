@@ -1,3 +1,5 @@
+import { websiteForViewer } from "./i18n/website";
+import { errorsText } from "./i18n/errors";
 import {
   ExtensionAuthExchangeRequestSchema,
   ExtensionAuthInitiationSchema,
@@ -55,7 +57,7 @@ export class ExtensionAuthTemporarilyUnavailableError extends Error {
   readonly cachedTokens: ExtensionAuthTokens;
 
   constructor(cachedTokens: ExtensionAuthTokens) {
-    super("Anidachi authentication is temporarily unavailable. Try again.");
+    super(errorsText().authUnavailable);
     this.name = "ExtensionAuthTemporarilyUnavailableError";
     this.cachedTokens = cachedTokens;
   }
@@ -224,7 +226,7 @@ export function buildExtensionConnectUrl(input: ExtensionAuthInitiation): string
   url.searchParams.set("state", parsed.state);
   url.searchParams.set("code_challenge", parsed.codeChallenge);
   url.searchParams.set("code_challenge_method", parsed.codeChallengeMethod);
-  return url.toString();
+  return websiteForViewer(url);
 }
 
 export function buildExtensionLogoutUrl(input: {
@@ -955,7 +957,7 @@ async function runWebsiteAuthFlow(
   continuation?: ExtensionAuthTokens,
 ): Promise<ExtensionAuthTokens | null> {
   if (!chrome.identity?.getRedirectURL || !chrome.identity?.launchWebAuthFlow) {
-    if (interactive) throw new Error("Chrome Identity API is unavailable");
+    if (interactive) throw new Error(errorsText().identityUnavailable);
     return null;
   }
 
@@ -978,7 +980,7 @@ async function runWebsiteAuthFlow(
     interactive,
   });
   if (!redirectUrl) {
-    if (interactive) throw new Error("Extension auth flow was cancelled");
+    if (interactive) throw new Error(errorsText().cancelled);
     return null;
   }
 
@@ -1002,7 +1004,7 @@ async function runWebsiteAuthFlow(
 
 export async function signInWithWebsite(): Promise<ExtensionAuthTokens> {
   const tokens = await runWebsiteAuthFlow(true);
-  if (!tokens) throw new Error("Extension auth flow was cancelled");
+  if (!tokens) throw new Error(errorsText().cancelled);
   return tokens;
 }
 
@@ -1237,13 +1239,13 @@ export async function handleAuthMessage(message: AuthMessage): Promise<AuthMessa
       "failed",
       {
         command: message.command,
-        message: error instanceof Error ? error.message : "Extension auth failed",
+        message: error instanceof Error ? error.message : errorsText().authFailed,
       },
       "error",
     );
     return {
       ok: false,
-      error: error instanceof Error ? error.message : "Extension auth failed",
+      error: error instanceof Error ? error.message : errorsText().authFailed,
       ...(error instanceof ExtensionAuthTemporarilyUnavailableError
         ? { tokens: error.cachedTokens, retryable: true }
         : {}),
@@ -1273,7 +1275,7 @@ export function requestCurrentExtensionSession(): Promise<ExtensionAuthTokens | 
 
 export async function requestWebsiteSignIn(): Promise<ExtensionAuthTokens> {
   const tokens = await requestAuthTokens("sign-in");
-  if (!tokens) throw new Error("Sign in did not return a session");
+  if (!tokens) throw new Error(errorsText().signInFailed);
   return tokens;
 }
 

@@ -1,4 +1,6 @@
 "use client";
+import { useTranslate } from "@/components/message";
+
 
 import {
   type AccountInboxResponse,
@@ -159,6 +161,7 @@ export function InvitesClient({ ownerUserId, embedded = false, active = true, on
   onBeforeNavigate?: () => void;
   onNavigateError?: (message: string) => void;
 }) {
+  const tr = useTranslate();
   const [view, setView] = useState<"incoming" | "sent">("incoming");
   const [inbox, setInbox] = useState<AccountInboxResponse | null>(null);
   const [sentInvites, setSentInvites] = useState<RoomInvite[]>([]);
@@ -217,10 +220,10 @@ export function InvitesClient({ ownerUserId, embedded = false, active = true, on
           const value = await api<unknown>("/api/invites");
           if (!sentIsCurrent()) return;
           const invites = RoomInvitesResponseSchema.safeParse(value);
-          if (!invites.success) throw new Error("Invalid sent invitations");
+          if (!invites.success) throw new Error(tr("Invalid sent invitations"));
           setSentInvites(invites.data.sent); setSentError(null);
         } catch {
-          if (sentIsCurrent()) setSentError("Could not refresh sent invitations. Please retry.");
+          if (sentIsCurrent()) setSentError(tr("Could not refresh sent invitations. Please retry."));
         } finally { if (sentIsCurrent()) setSentLoading(false); }
       })(),
       (async () => {
@@ -241,16 +244,16 @@ export function InvitesClient({ ownerUserId, embedded = false, active = true, on
               onCountsRef.current?.(acknowledged.counts);
             }
           } catch {
-            if (isCurrent()) setNotice({ tone: "error", text: "Inbox loaded, but read status could not be updated." });
+            if (isCurrent()) setNotice({ tone: "error", text: tr("Inbox loaded, but read status could not be updated.") });
           }
         } catch (error) {
           if (!isCurrent()) return;
           if (error instanceof ApiError && [401, 403, 409].includes(error.status)) setInbox(null);
-          setNotice({ tone: "error", text: error instanceof Error ? error.message : "Could not load invites" });
+          setNotice({ tone: "error", text: error instanceof Error ? error.message : tr("Could not load invites") });
         } finally { if (isCurrent()) setLoading(false); }
       })(),
     ]);
-  }, [ownerUserId]);
+  }, [tr, ownerUserId]);
 
   const loadMore = useCallback(async () => {
     const cursor = inbox?.nextCursor;
@@ -270,7 +273,7 @@ export function InvitesClient({ ownerUserId, embedded = false, active = true, on
         if (!isCurrent()) return;
         setNotice({
           tone: "error",
-          text: "Invites loaded, but read status could not be updated.",
+          text: tr("Invites loaded, but read status could not be updated."),
         });
       }
       if (!isCurrent()) return;
@@ -283,12 +286,12 @@ export function InvitesClient({ ownerUserId, embedded = false, active = true, on
         text:
           error instanceof Error
             ? error.message
-            : "Could not load more invites",
+            : tr("Could not load more invites"),
       });
     } finally {
       if (isCurrent()) setLoadingMore(false);
     }
-  }, [busyKey, inbox?.nextCursor, loading, loadingMore, ownerUserId]);
+  }, [tr, busyKey, inbox?.nextCursor, loading, loadingMore, ownerUserId]);
 
   useEffect(() => {
     ownerUserIdRef.current = ownerUserId;
@@ -356,7 +359,7 @@ export function InvitesClient({ ownerUserId, embedded = false, active = true, on
         await refresh();
       } catch (error) {
         if (!isCurrentOwner()) return;
-        const message = error instanceof Error ? error.message : "Action failed";
+        const message = error instanceof Error ? error.message : tr("Action failed");
         setNotice({
           tone: "error",
           text: message,
@@ -366,7 +369,7 @@ export function InvitesClient({ ownerUserId, embedded = false, active = true, on
         if (isCurrentOwner()) setBusyKey(null);
       }
     },
-    [busyKey, loading, loadingMore, ownerUserId, refresh],
+    [tr, busyKey, loading, loadingMore, ownerUserId, refresh],
   );
 
   const acceptInvite = useCallback(
@@ -389,10 +392,10 @@ export function InvitesClient({ ownerUserId, embedded = false, active = true, on
       await runAction(
         `decline:${inviteId}`,
         () => api(`/api/invites/${inviteId}/decline`, { method: "POST" }),
-        () => setNotice({ tone: "success", text: "Invite declined." }),
+        () => setNotice({ tone: "success", text: tr("Invite declined.") }),
       );
     },
-    [runAction],
+    [tr, runAction],
   );
 
   const acceptFriendRequest = useCallback(
@@ -422,8 +425,8 @@ export function InvitesClient({ ownerUserId, embedded = false, active = true, on
   return (
     <div className={`ac-page ac-invites${embedded ? " ac-invites-embedded" : ""}`}>
       <AccountPageHeader
-        title={embedded ? "" : "Notifications"}
-        description={embedded ? "" : "Room invitations and friend requests."}
+        title={embedded ? "" : tr("Notifications")}
+        description={embedded ? "" : tr("Room invitations and friend requests.")}
         action={
           <IconButton
             disabled={loading || loadingMore || busyKey !== null}
@@ -434,9 +437,9 @@ export function InvitesClient({ ownerUserId, embedded = false, active = true, on
               />
             }
             onClick={() => void refresh()}
-            title="Refresh"
+            title={tr("Refresh")}
           >
-            Refresh
+            {tr("Refresh")}
           </IconButton>
         }
       />
@@ -449,32 +452,32 @@ export function InvitesClient({ ownerUserId, embedded = false, active = true, on
         </div>
       ) : null}
       <AccountSectionSwitch
-        label="Invitation view"
+        label={tr("Invitation view")}
         value={view}
         onChange={setView}
         options={[
           {
             value: "incoming",
-            label: "Incoming",
+            label: tr("Incoming"),
             count: inbox?.counts.actionable,
           },
-          { value: "sent", label: "Sent" },
+          { value: "sent", label: tr("Sent") },
         ]}
       />
       {view === "incoming" ? (
         <div
-          aria-label="Incoming invitations"
+          aria-label={tr("Incoming invitations")}
           aria-busy={loading || loadingMore}
         >
           {loading && !inbox ? (
             <p role="status" className="ac-loading">
-              Loading invitations…
+              {tr("Loading invitations…")}
             </p>
           ) : inbox ? (
             <>
               <InboxSubsection
                 count={activeRoomInvites.length}
-                label="Room invites"
+                label={tr("Room invites")}
               >
                 {activeRoomInvites.map((invite) => (
                   <InboxInviteRow
@@ -491,7 +494,7 @@ export function InvitesClient({ ownerUserId, embedded = false, active = true, on
               </InboxSubsection>
               <InboxSubsection
                 count={friendRequests.length}
-                label="Friend requests"
+                label={tr("Friend requests")}
               >
                 {friendRequests.map((request) => (
                   <FriendRequestRow
@@ -512,19 +515,19 @@ export function InvitesClient({ ownerUserId, embedded = false, active = true, on
                   icon={<Inbox />}
                   title={
                     inbox.counts.actionable > 0
-                      ? "More invitations available"
-                      : "Nothing waiting for a reply"
+                      ? tr("More invitations available")
+                      : tr("Nothing waiting for a reply")
                   }
                 >
                   {inbox.counts.actionable > 0
-                    ? "Load more invitations to find the remaining requests."
-                    : "New room invitations and friend requests will appear here."}
+                    ? tr("Load more invitations to find the remaining requests.")
+                    : tr("New room invitations and friend requests will appear here.")}
                 </AccountEmptyState>
               ) : null}
               {missedRoomInvites.length ? (
                 <details className="ac-missed">
                   <summary>
-                    Missed invitations <span>{missedRoomInvites.length}</span>
+                    {tr("Missed invitations")} <span>{missedRoomInvites.length}</span>
                   </summary>
                   {missedRoomInvites.map((invite) => (
                     <MissedInviteRow key={invite.inviteId} invite={invite} />
@@ -538,14 +541,14 @@ export function InvitesClient({ ownerUserId, embedded = false, active = true, on
                   disabled={loading || loadingMore || busyKey !== null}
                   onClick={() => void loadMore()}
                 >
-                  {loadingMore ? "Loading…" : "Load more invitations"}
+                  {loadingMore ? tr("Loading…") : tr("Load more invitations")}
                 </button>
               ) : null}
             </>
           ) : null}
         </div>
       ) : (
-        <div aria-label="Sent invitations" aria-busy={sentLoading}>
+        <div aria-label={tr("Sent invitations")} aria-busy={sentLoading}>
           {sentError ? (
             <p className="ac-notice ac-notice-error" role="alert">
               {sentError}
@@ -553,12 +556,12 @@ export function InvitesClient({ ownerUserId, embedded = false, active = true, on
           ) : null}
           {sentLoading && sentInvites.length === 0 ? (
             <p role="status" className="ac-loading">
-              Loading invitations…
+              {tr("Loading invitations…")}
             </p>
           ) : (
             sentInvites.length ? (
               <>
-                <p className="ac-muted">Recent invitations and responses.</p>
+                <p className="ac-muted">{tr("Recent invitations and responses.")}</p>
                 {sentInvites.map((invite) => (
                   <SentInviteRow key={invite.id} invite={invite} />
                 ))}
@@ -566,16 +569,14 @@ export function InvitesClient({ ownerUserId, embedded = false, active = true, on
             ) : !sentError ? (
               <AccountEmptyState
                 icon={<Send />}
-                title="No sent invitations yet"
+                title={tr("No sent invitations yet")}
                 action={
                   <Link href="/account/help" className="ac-button ac-button-primary">
-                    Open Help
+                    {tr("Open Help")}
                   </Link>
                 }
               >
-                Copy a room link from the player and send it yourself. Push invites
-                to a friend or a group need Plus or Pro. Help walks through
-                install, creating a room, and copying that link.
+                {tr("Copy a room link from the player and send it yourself. Push invites to a friend or a group need Plus or Pro. Help walks through install, creating a room, and copying that link.")}
               </AccountEmptyState>
             ) : null
           )}
@@ -618,6 +619,7 @@ function FriendRequestRow({
   onDecline: () => void;
   request: InboxFriendRequest;
 }) {
+  const tr = useTranslate();
   const busy =
     busyKey === `accept-friend:${request.friendshipId}` ||
     busyKey === `decline-friend:${request.friendshipId}`;
@@ -630,7 +632,7 @@ function FriendRequestRow({
           <p className="mt-1 text-sm text-foreground/50">
             {request.sender.handle
               ? `@${request.sender.handle}`
-              : "Wants to be friends"}{" "}
+              : tr("Wants to be friends")}{" "}
             · {formatDate(request.activityAt)}
           </p>
         </div>
@@ -640,18 +642,18 @@ function FriendRequestRow({
           disabled={busyKey !== null}
           icon={<Check className="h-4 w-4" aria-hidden />}
           onClick={onAccept}
-          title="Accept friend request"
+          title={tr("Accept friend request")}
           tone="primary"
         >
-          Accept
+          {tr("Accept")}
         </IconButton>
         <IconButton
           disabled={busyKey !== null}
           icon={<X className="h-4 w-4" aria-hidden />}
           onClick={onDecline}
-          title="Decline friend request"
+          title={tr("Decline friend request")}
         >
-          {busy ? "Working" : "Decline"}
+          {busy ? tr("Working") : tr("Decline")}
         </IconButton>
       </div>
     </div>
@@ -669,6 +671,7 @@ function InboxInviteRow({
   onAccept: () => void;
   onDecline: () => void;
 }) {
+  const tr = useTranslate();
   const disabled = busyKey !== null;
   const returning = invite.state === "returnable";
 
@@ -679,12 +682,12 @@ function InboxInviteRow({
           <Avatar user={invite.sender} />
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="ac-invite-title">{invite.roomTitle ?? "Watch room invite"}</h3>
-              <span className="ac-live-label">active</span>
+              <h3 className="ac-invite-title">{invite.roomTitle ?? tr("Watch room invite")}</h3>
+              <span className="ac-live-label">{tr("active")}</span>
             </div>
             <p className="mt-1 text-sm text-foreground/50">
               {invite.targetGroupName ? `${invite.targetGroupName} · ` : ""}
-              From {invite.sender.displayName} · {formatDate(invite.activityAt)}
+              {tr("From")} {invite.sender.displayName} · {formatDate(invite.activityAt)}
             </p>
             {invite.message ? <p className="ac-invite-message">{invite.message}</p> : null}
           </div>
@@ -694,19 +697,19 @@ function InboxInviteRow({
             disabled={disabled}
             icon={<Check className="h-4 w-4" aria-hidden />}
             onClick={onAccept}
-            title={returning ? "Return to room" : "Join room"}
+            title={returning ? tr("Return to room") : tr("Join room")}
             tone="primary"
           >
-            {returning ? "Return" : "Join"}
+            {returning ? tr("Return") : tr("Join")}
           </IconButton>
           {!returning ? (
             <IconButton
               disabled={disabled}
               icon={<X className="h-4 w-4" aria-hidden />}
               onClick={onDecline}
-              title="Decline invite"
+              title={tr("Decline invite")}
             >
-              Decline
+              {tr("Decline")}
             </IconButton>
           ) : null}
         </div>
@@ -716,6 +719,7 @@ function InboxInviteRow({
 }
 
 function MissedInviteRow({ invite }: { invite: MissedRoomInvite }) {
+  const tr = useTranslate();
   return (
     <div className="ac-invite-row">
       <div className="flex min-w-0 gap-3">
@@ -723,12 +727,12 @@ function MissedInviteRow({ invite }: { invite: MissedRoomInvite }) {
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="ac-invite-title">
-              {invite.roomTitle ?? "Missed room invite"}
+              {invite.roomTitle ?? tr("Missed room invite")}
             </h3>
-            <span className="ac-status">missed</span>
+            <span className="ac-status">{tr("missed")}</span>
           </div>
           <p className="mt-1 text-sm text-foreground/50">
-            From {invite.sender.displayName} · {formatDate(invite.missedAt)}
+            {tr("From")} {invite.sender.displayName} · {formatDate(invite.missedAt)}
           </p>
           {invite.message ? (
             <p className="mt-2 text-sm text-foreground/65">{invite.message}</p>
@@ -740,6 +744,7 @@ function MissedInviteRow({ invite }: { invite: MissedRoomInvite }) {
 }
 
 function SentInviteRow({ invite }: { invite: RoomInvite }) {
+  const tr = useTranslate();
   return (
     <div className="ac-invite-row">
       <div className="flex items-start gap-3">
@@ -752,10 +757,10 @@ function SentInviteRow({ invite }: { invite: RoomInvite }) {
         </span>
         <div className="min-w-0 flex-1">
           <h3 className="ac-invite-title">
-            {invite.roomTitle ?? "Watch room invite"}
+            {invite.roomTitle ?? tr("Watch room invite")}
           </h3>
           <p className="mt-1 text-xs text-foreground/50">
-            Sent {formatDate(invite.createdAt)}
+            {tr("Sent")} {formatDate(invite.createdAt)}
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             {invite.recipients.map((recipient) => (

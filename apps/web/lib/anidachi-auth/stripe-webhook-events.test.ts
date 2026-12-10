@@ -332,3 +332,17 @@ test("webhook mode mismatch is rejected before any durable or provider handler",
 		assert.equal(calls, 0);
 	}
 });
+
+test("delayed Checkout success and failure both refresh Stripe state without test purchase alerts", async () => {
+	const calls: string[] = [];
+	for (const type of ["checkout.session.async_payment_succeeded", "checkout.session.async_payment_failed"]) {
+		await processSubscriptionWebhookEvent(fixture(type, {
+			mode: "subscription", subscription: "sub_br",
+			payment_status: type.endsWith("succeeded") ? "paid" : "unpaid",
+		}, false), {
+			sync: async id => { calls.push(id); },
+			alert: async () => assert.fail("sandbox purchase alert"),
+		});
+	}
+	assert.deepEqual(calls, ["sub_br", "sub_br"]);
+});

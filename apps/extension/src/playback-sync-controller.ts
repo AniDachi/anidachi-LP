@@ -1,3 +1,4 @@
+import { roomText } from "./i18n/room";
 import {
 	type ClientEvent,
 	getSyncCorrection,
@@ -316,7 +317,7 @@ export class PlaybackSyncController {
 			if (!this.isAuthoritativeSourceValid(source, state)) {
 				this.onStatus({
 					kind: "source-mismatch",
-					message: "The room source does not match this provider.",
+					message: roomText().sourceMismatch,
 				});
 				return Promise.resolve();
 			}
@@ -1342,7 +1343,7 @@ export class PlaybackSyncController {
 			}
 			this.onStatus({
 				kind: "source-mismatch",
-				message: "The player did not reach the room source in time.",
+				message: roomText().playerTimeout,
 			});
 			logDebug("sync.playback", "source transition timeout", {
 				action: "source-timeout",
@@ -1397,7 +1398,7 @@ export class PlaybackSyncController {
 			if (this.pendingSourceNavigation === pending) {
 				this.onStatus({
 					kind: "source-mismatch",
-					message: "The active player does not match the room source.",
+					message: roomText().wrongPlayer,
 				});
 			}
 			return;
@@ -1405,14 +1406,14 @@ export class PlaybackSyncController {
 		if (result.status === "unsupported") {
 			this.onStatus({
 				kind: "source-mismatch",
-				message: "This room source cannot be opened on the current provider.",
+				message: roomText().unsupportedSource,
 			});
 			return;
 		}
 		if (result.status === "failed") {
 			this.onStatus({
 				kind: "sync-error",
-				message: "The room source could not be opened.",
+				message: roomText().sourceFailed,
 			});
 		}
 	}
@@ -1495,7 +1496,7 @@ export class PlaybackSyncController {
 		}
 		this.onStatus({
 			kind: "sync-error",
-			message: "Playback could not be resumed.",
+			message: roomText().resumeFailed,
 		});
 	}
 

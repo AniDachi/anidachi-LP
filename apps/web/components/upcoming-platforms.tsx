@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { homePlatforms } from "@/lib/home-platforms";
+import { localizedPath } from "@/lib/hreflang";
 import type { PageLocale } from "@/lib/locale/ui-strings";
 import { PLATFORM_GLYPHS } from "@/lib/platforms";
 import { SUPPORTED_PLATFORMS } from "@/lib/product-facts";
@@ -37,32 +38,45 @@ function Wordmark({ name }: { name: string }) {
 }
 
 /**
+ * The page a platform logo links to. Brazilian pages link only to Brazilian hubs; a platform
+ * without one (Hulu, which isn't sold in Brazil) shows its logo without a link.
+ */
+function platformHub(name: string, de: boolean, pt: boolean): string | undefined {
+  if (de) return germanGuides[name];
+  const hub = SUPPORTED_PLATFORMS.find(p => p.name === name)?.hubPath;
+  if (!pt || !hub) return hub;
+  const localized = localizedPath(hub, "pt-BR");
+  return localized === hub ? undefined : localized;
+}
+
+/**
  * Small static row of supported platforms for pages where the strip is supporting detail, not the
  * focus (the install page, owner 30 Nov 2026): one line of small logos, each linking its hub.
  */
-function CompactPlatforms({ de }: { de: boolean }) {
+function CompactPlatforms({ de,pt }: { de: boolean;pt:boolean }) {
   return <aside className={styles.compact} aria-labelledby="supported-platforms-title">
-    <h2 id="supported-platforms-title">{de ? "Funktioniert auf" : "Works on"}</h2>
+    <h2 id="supported-platforms-title">{pt ? "Funciona em" : de ? "Funktioniert auf" : "Works on"}</h2>
     <ul>
       {homePlatforms.map(name => {
-        const hub = de ? germanGuides[name] : SUPPORTED_PLATFORMS.find(p => p.name === name)?.hubPath;
+        const hub = platformHub(name, de, pt);
         return <li key={name}>{hub ? <Link href={hub}><Wordmark name={name} /></Link> : <Wordmark name={name} />}</li>;
       })}
     </ul>
-    {de ? null : <Link href="/watch-party-app" className={styles.compactLink}>All supported services <span aria-hidden="true">→</span></Link>}
+    {de || pt ? null : <Link href="/watch-party-app" className={styles.compactLink}>All supported services <span aria-hidden="true">→</span></Link>}
   </aside>;
 }
 
 export function UpcomingPlatforms({ locale = "en", compact = false }: { locale?: PageLocale; compact?: boolean } = {}) {
   const de = locale === "de";
-  if (compact) return <CompactPlatforms de={de} />;
+  const pt = locale === "pt-BR";
+  if (compact) return <CompactPlatforms de={de} pt={pt} />;
   return <aside id="platforms" className={styles.section} aria-labelledby="supported-platforms-title">
-    <h2 id="supported-platforms-title">{de ? "Gemeinsam streamen auf" : "Watch together on"}</h2>
+    <h2 id="supported-platforms-title">{pt ? "Assista com amigos em" : de ? "Gemeinsam streamen auf" : "Watch together on"}</h2>
     <div className={styles.window}>
       {rows.map((row, i) => <div key={i} className={styles.track} style={{ "--row-size": row.length } as CSSProperties}>
         {[0, 1, 2].map(copy => <ul key={copy} aria-hidden={copy > 0 || undefined} className={styles.group}>
           {row.map(name => {
-            const hub = de ? germanGuides[name] : SUPPORTED_PLATFORMS.find(p => p.name === name)?.hubPath;
+            const hub = platformHub(name, de, pt);
             return <li key={name}>{hub
               ? <Link href={hub} tabIndex={copy ? -1 : undefined}><Wordmark name={name} /></Link>
               : <Wordmark name={name} />}</li>;
@@ -71,7 +85,7 @@ export function UpcomingPlatforms({ locale = "en", compact = false }: { locale?:
       </div>)}
     </div>
     <div className={styles.links}>
-      {de ? <>
+      {pt ? <Link href="/pt-br/extensao">Como assistir com amigos ↗</Link> : de ? <>
         <Link href="/de/tools/crunchyroll-kalender">Crunchyroll Kalender</Link>
         <Link href="/de/netflix-auf-discord-streamen">Netflix auf Discord streamen</Link>
         <Link href="/de/watch2gether-alternative">Watch2Gether Alternative</Link>

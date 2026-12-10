@@ -2,7 +2,7 @@
  * Interface text shared by the marketing templates, per page language.
  * English stays the default; German is the localization pilot (docs/superpowers/plans/2026-11-12-german-localization-pilot.md).
  */
-export type PageLocale = "en" | "de";
+export type PageLocale = import("./site").SiteLanguage;
 
 export interface UiStrings {
   /** Intl locale for numbers and dates. */
@@ -47,6 +47,12 @@ export const UI_STRINGS: Record<PageLocale, UiStrings> = {
     bylineEditorialPolicy: "Editorial policy",
     tocContents: "Contents",
     tocAside: "Table of contents",
+  },
+  "pt-BR": {
+    intl:"pt-BR",shortAnswer:"Em resumo",onThisPage:"Nesta página",seeItInAction:"Veja como funciona",worksOn:"Funciona em",
+    mobileInstallNote:"Para assistir com amigos, abra esta página no Chrome do computador e instale a extensão.",
+    faqTitle:"Perguntas frequentes",faqMore:"Mais perguntas",faqFewer:"Menos perguntas",reviewsTitle:"O que dizem os usuários",breadcrumb:"Navegação",
+    joinedSuffix:"pessoas já usam o AniDachi",bylinePublished:"Publicado em",bylineUpdated:"Atualizado em",bylineBy:"Por",bylineEditorialPolicy:"Política editorial",tocContents:"Conteúdo",tocAside:"Índice"
   },
   de: {
     intl: "de-DE",

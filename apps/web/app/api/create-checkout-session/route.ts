@@ -1,3 +1,4 @@
+import { requestLanguageFromHeaders } from "@/lib/locale/server";
 import { browserTrialDenied } from "@/lib/anidachi-auth/trial-abuse-offer";
 import { randomUUID } from "node:crypto";
 import { type NextRequest, NextResponse } from "next/server";
@@ -106,7 +107,9 @@ export async function POST(request: NextRequest) {
 				{ error: "Review the yearly price before checkout." },
 				{ status: 400 },
 			);
-		const priceId = stripePriceIdForPlanCode(planCode, billingPeriod);
+		// The client selects a published catalog. Only the server chooses Stripe IDs.
+		const currency = (body.expectedPrice as { currency?: unknown } | undefined)?.currency === "brl" ? "brl" : "usd";
+		const priceId = stripePriceIdForPlanCode(planCode, billingPeriod, currency);
 		if (!priceId) {
 			return NextResponse.json(
 				{ error: "This plan is not configured for checkout yet." },
@@ -147,7 +150,10 @@ export async function POST(request: NextRequest) {
 			planCode,
 			billingPeriod,
 		};
-		if (seoLandingPath) attributionMeta.seoLandingPath = seoLandingPath;
+		// Persist the language alongside the reservation so retries keep identical Stripe parameters.
+		attributionMeta.siteLocale = currency === "brl" ? "pt-BR" : requestLanguageFromHeaders(request.headers);
+		if (currency === "brl") attributionMeta.billingCurrency = "brl";
+        if (seoLandingPath) attributionMeta.seoLandingPath = seoLandingPath;
 		if (checkoutPagePath) attributionMeta.checkoutPagePath = checkoutPagePath;
 		if (seoReferrer) attributionMeta.seoReferrer = seoReferrer;
 		if (seoUtm) attributionMeta.seoUtm = seoUtm;
@@ -164,6 +170,7 @@ export async function POST(request: NextRequest) {
 				{ status: 409 },
 			);
 		const result = await subscriptionCheckoutService(stripe, {
+			currency,
 			withoutTrial,
 		}).prepareSubscriptionCheckout({
 			userId: authSession.userId,

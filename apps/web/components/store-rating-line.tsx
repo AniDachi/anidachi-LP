@@ -5,6 +5,7 @@ import type { PageLocale } from "@/lib/locale/ui-strings";
 
 const SUFFIX: Record<PageLocale, string> = {
   en: "on the Chrome Web Store",
+  "pt-BR": "na Chrome Web Store",
   de: "im Chrome Web Store",
 };
 
@@ -37,7 +38,7 @@ export function StoreRatingLine({
   locale?: PageLocale;
 }) {
   if (!shouldShowStoreRating()) return null;
-  const value = CHROME_STORE_RATING.value.toLocaleString(locale === "de" ? "de-DE" : "en-US", {
+  const value = CHROME_STORE_RATING.value.toLocaleString(locale, {
     minimumFractionDigits: 1,
     maximumFractionDigits: 1,
   });

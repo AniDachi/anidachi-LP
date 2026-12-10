@@ -335,3 +335,19 @@ test("annual target must have a known matching plan and valid configured price s
 		assert.equal(f.sessions.length, 0);
 	}
 });
+
+test("yearly confirmation stays in the existing currency and never reuses a monthly Pix mandate", async () => {
+	const f = fixture();
+	f.sub.items.data[0].price.currency = "brl";
+	f.sub.default_payment_method = "pm_owned";
+	const stripe = f.deps.createStripe();
+	let method = "pix";
+	Object.assign(stripe, {paymentMethods: {retrieve: async () => ({type: method, customer: f.customer.stripe_customer_id})}});
+	await assert.rejects(f.open(), /requires a card/);
+	method = "card";
+	await assert.rejects(f.open(), /could not be verified/);
+	assert.equal(f.sessions.length, 0);
+	f.target.currency = "brl";
+	await f.open();
+	assert.equal(f.sessions.length, 1);
+});

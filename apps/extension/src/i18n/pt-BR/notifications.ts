@@ -1,0 +1,18 @@
+export const ptBR = {
+	invitations: (count: number) => `${count} ${count === 1 ? "convite para assistir" : "convites para assistir"}`,
+	requests: (count: number) => `${count} ${count === 1 ? "pedido de amizade" : "pedidos de amizade"}`,
+	newInvites: (count: number) => `${count} ${count === 1 ? "novo convite" : "novos convites"}`,
+	viewAll: "Abra o AniDachi para conferir.",
+	friendRequest: (name: string) => `${name} enviou um pedido de amizade`,
+	respond: "Abra o AniDachi para responder.",
+	missed: (name: string) => `Você perdeu um convite de ${name} para assistir`,
+	view: "Abra o AniDachi para ver.",
+	group: (name: string) => `${name} convidou você para assistir em grupo`,
+	together: (name: string) => `${name} convidou você para assistir junto`,
+	viewInvitation: "Abra o AniDachi para ver o convite.",
+	readFailed: "Não foi possível ler as configurações de notificações",
+	updateFailed: "Não foi possível atualizar as configurações de notificações",
+	settingsFailed: "Erro nas configurações de notificações",
+	enableFailed: "Não foi possível ativar as notificações",
+	disableFailed: "Não foi possível desativar as notificações",
+};

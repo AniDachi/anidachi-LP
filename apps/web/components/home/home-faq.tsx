@@ -1,11 +1,13 @@
 import { Minus, Plus } from "lucide-react";
 import { homeFAQ } from "@/lib/home-faq";
+import { ptFAQ } from "@/lib/locale/pt";
 import { deHomeFAQ } from "@/lib/locale/de-home-faq";
 import type { PageLocale } from "@/lib/locale/ui-strings";
 import { FaqQuestionList } from "@/components/faq-section";
 import styles from "./home-faq.module.css";
 
 const COPY = {
+  "pt-BR": {title:"Dúvidas?",accent:"A gente responde.",more:"Mais perguntas",fewer:"Menos perguntas"},
   en: { title: "Questions?", accent: "Answers.", more: "More questions", fewer: "Fewer questions" },
   de: { title: "Fragen?", accent: "Antworten.", more: "Mehr Fragen", fewer: "Weniger Fragen" },
 } as const;
@@ -13,7 +15,7 @@ const COPY = {
 export function HomeFAQ({ locale = "en" }: { locale?: PageLocale } = {}) {
   const copy = COPY[locale];
   // The shared copy puts the core product questions first, for UI and JSON-LD.
-  const questions = locale === "de" ? deHomeFAQ : homeFAQ;
+  const questions = locale === "pt-BR" ? ptFAQ : locale === "de" ? deHomeFAQ : homeFAQ;
   const primaryQuestions = questions.slice(0, 6);
   const otherQuestions = questions.slice(6);
   return (

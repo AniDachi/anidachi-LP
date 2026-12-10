@@ -1,4 +1,8 @@
 import assert from "node:assert/strict";
+import { EventEmitter } from "node:events";
+import type { Pool } from "pg";
+import { getUserIdentityById } from "./db";
+import { accountReadBudget, AccountReadUnavailable } from "./account-read";
 import test from "node:test";
 import { NextRequest } from "next/server";
 import { GET } from "../../app/api/me/route";
@@ -21,6 +25,7 @@ type Call = { table: string; method: string; body: Record<string, unknown> | nul
 async function database<T>(run: (calls: Call[]) => Promise<T>, options: {
   missingUser?: boolean; missingProfile?: boolean; missingAvatar?: boolean; insertRace?: boolean;
   errorTable?: "users" | "profiles";
+  errorStatus?: number;
   friendProfileMissing?: boolean;
 } = {}) {
   const prior = { url: process.env.NEXT_PUBLIC_SUPABASE_URL,
@@ -37,7 +42,7 @@ async function database<T>(run: (calls: Call[]) => Promise<T>, options: {
     const body = request.method === "GET" ? null : await request.json();
     const select = url.searchParams.get("select");
     calls.push({ table, method: request.method, body, select });
-    if (options.errorTable === table) return Response.json({ message: "database unavailable" }, { status: 400 });
+    if (options.errorTable === table) return Response.json({ message: "database unavailable" }, { status: options.errorStatus ?? 400 });
     const project = (row: Record<string, unknown> | null) => {
       if (!row || !select || select === "*") return row;
       return Object.fromEntries(select.split(",").map(key => [key, row[key]]));
@@ -99,7 +104,7 @@ test("account response uses one user read and preserves custom public profile", 
     });
     assert.equal(calls.filter(call => call.table === "users").length, 1);
     assert.equal(calls.length, 2);
-    assert.equal(calls[0].select, "id,email,display_name,avatar_url,plan");
+    assert.equal(calls[0].select, "id,email,display_name,avatar_url,plan,site_locale");
     assert.equal(calls[1].select, "user_id,handle,display_name,avatar_url");
   });
 });
@@ -147,7 +152,7 @@ test("account render reuses its user read and preserves the public profile", asy
     assert.equal(result.profile?.display_name, profile.display_name);
     assert.equal(calls.filter(call => call.table === "users").length, 1);
     assert.equal(calls.length, 2);
-    assert.equal(calls[0].select, "id,email,display_name,avatar_url,plan");
+    assert.equal(calls[0].select, "id,email,display_name,avatar_url,plan,site_locale");
   });
 });
 
@@ -161,7 +166,7 @@ test("missing account render owner does not load or create a profile", async () 
 for (const errorTable of ["users", "profiles"] as const) {
   test(`identity database ${errorTable} errors stay retryable failures`, async () => {
     await database(async () => {
-      await assert.rejects(account(), /database unavailable/);
+      await assert.rejects(account(), /Account HTTP read failed/);
       await assert.rejects(getAccountIdentity(user.id), /database unavailable/);
     }, { errorTable });
   });
@@ -201,4 +206,152 @@ test("profile ensure rejects a loaded snapshot belonging to another user", async
     await assert.rejects(ensureProfileForUser(user.id, { ...user, id: "other-user" }), /user.*mismatch/i);
     assert.equal(calls.length, 0);
   });
+});
+
+async function withPool(
+  steps: Array<Error | "identity" | "profile" | null | { queryError: Error }>,
+  run: () => Promise<void>,
+) {
+  const runtime = globalThis as typeof globalThis & { anidachiWebPool?: Pool };
+  const previous = runtime.anidachiWebPool;
+  const env = {
+    VERCEL_ENV: "preview", VERCEL_GIT_COMMIT_REF: "staging",
+    NEXT_PUBLIC_SUPABASE_URL: "https://cyppqpprkygjloyfvvvj.supabase.co",
+    ANIDACHI_WEB_POOL_ENABLED: "1", ANIDACHI_WEB_POOL_PASSWORD: "fixture",
+  };
+  const prior = Object.keys(env).map(key => [key, process.env[key]] as const);
+  Object.assign(process.env, env);
+  runtime.anidachiWebPool = {
+    async connect() {
+      assert.ok(steps.length, "unexpected checkout");
+      const step = steps.shift()!;
+      if (step instanceof Error) throw step;
+      return Object.assign(new EventEmitter(), {
+        async query(sql: string, args: unknown[]) {
+          assert.deepEqual(args, [user.id]);
+          if (step && typeof step === "object") throw step.queryError;
+          if (step) assert.match(sql, new RegExp(step + "_by_id"));
+          return { rows: [{ value: step === "identity" ? user : step === "profile" ? profile : null }] };
+        },
+        release() {},
+      });
+    },
+  } as unknown as Pool;
+  try {
+    await run();
+    assert.equal(steps.length, 0);
+  } finally {
+    runtime.anidachiWebPool = previous;
+    for (const [key, value] of prior) {
+      if (value === undefined) delete process.env[key]; else process.env[key] = value;
+    }
+  }
+}
+
+const timeout = new Error("Connection terminated due to connection timeout");
+const reset = Object.assign(new Error("sensitive detail"), { code: "ECONNRESET" });
+
+test("a transient checkout or query can recover without HTTP or disclosing details", async (t) => {
+  const warn = t.mock.method(console, "warn", () => {});
+  await database(async calls => withPool([timeout, "identity", { queryError: reset }, "profile"], async () => {
+    const response = await account();
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).profile.displayName, profile.display_name);
+    assert.deepEqual(calls, []);
+    const logs = JSON.stringify(warn.mock.calls.map(call => call.arguments));
+    assert.match(logs, /connect_timeout/);
+    assert.match(logs, /ECONNRESET/);
+    assert.doesNotMatch(logs, /sensitive detail|example.test|11111111|fixture/);
+  }));
+});
+
+test("two failures use the same HTTP owner and columns for this request only", async () => {
+  await database(async calls => withPool([timeout, reset, "identity", "profile"], async () => {
+    const fallback = await account();
+    const normal = await account();
+    assert.equal(fallback.status, 200);
+    assert.deepEqual(await fallback.json(), await normal.json());
+    assert.deepEqual(calls.map(c => c.select), [
+      "id,email,display_name,avatar_url,plan,site_locale", "user_id,handle,display_name,avatar_url",
+    ]);
+  }));
+});
+
+test("profile-only fallback repairs a missing profile once", async () => {
+  await database(async calls => withPool(["identity", timeout, reset], async () => {
+    assert.equal((await account()).status, 200);
+    assert.deepEqual(calls.map(c => [c.table, c.method]), [["profiles", "GET"], ["profiles", "POST"]]);
+  }), { missingProfile: true });
+});
+
+test("temporary failure on both transports gives a private 503 without SDK replays", async () => {
+  for (const table of ["users", "profiles"] as const) {
+    await database(async calls => withPool(table === "users" ? [timeout, reset] : ["identity", reset, timeout], async () => {
+      const response = await account();
+      assert.equal(response.status, 503);
+      assert.match(response.headers.get("cache-control")!, /no-store/);
+      assert.equal(response.headers.get("retry-after"), "1");
+      assert.deepEqual(await response.json(), { error: "Account temporarily unavailable" });
+      assert.equal(calls.length, 1);
+    }), { errorTable: table, errorStatus: 503 });
+  }
+});
+
+test("a missing owner stays missing on either transport", async () => {
+  await database(async calls => {
+    await withPool([null], async () => { assert.equal((await account()).status, 404); });
+    assert.deepEqual(calls, []);
+    await withPool([timeout, reset], async () => { assert.equal((await account()).status, 404); });
+    assert.equal(calls.length, 1);
+  }, { missingUser: true });
+});
+
+test("permissions, TLS, schema and unknown errors never switch transports", async () => {
+  await database(async calls => {
+    for (const code of ["42501", "28P01", "CERT_HAS_EXPIRED", "42883", "unknown"]) {
+      await withPool([Object.assign(new Error("private"), { code })], async () => {
+        await assert.rejects(account(), /Database unavailable/);
+      });
+    }
+    assert.deepEqual(calls, []);
+  });
+});
+
+test("other identity callers keep a single attempt", async () => {
+  await database(async calls => withPool([timeout], async () => {
+    await assert.rejects(getUserIdentityById(user.id), /Database unavailable/);
+    assert.deepEqual(calls, []);
+  }));
+});
+
+test("the HTTP reserve is shared and an expired budget never starts another read", async () => {
+  await database(async calls => withPool([], async () => {
+    const budget = accountReadBudget();
+    budget.deadline = Date.now() + 2000;
+    assert.equal((await getUserIdentityById(user.id, budget))?.id, user.id);
+    budget.deadline = Date.now() - 1;
+    await assert.rejects(getUserIdentityById(user.id, budget), AccountReadUnavailable);
+    assert.equal(calls.length, 1);
+  }));
+});
+
+test("a dropped HTTP connection after pool failure returns 503", async () => {
+  await database(async () => withPool([reset, timeout], async () => {
+    let requests = 0;
+    globalThis.fetch = async () => { requests++; throw new TypeError("fetch failed"); };
+    assert.equal((await account()).status, 503);
+    assert.equal(requests, 1);
+  }));
+});
+
+test("a failed profile repair is never replayed or reported as a temporary read outage", async () => {
+  await database(async () => withPool(["identity", null], async () => {
+    const methods: string[] = [];
+    globalThis.fetch = async (url, init) => {
+      methods.push(new Request(url, init).method);
+      return Response.json({ message: "write failed" }, { status: 503 });
+    };
+    await assert.rejects(account(), /Failed to ensure profile/);
+    assert.deepEqual(methods, ["POST"]);
+  }));
 });

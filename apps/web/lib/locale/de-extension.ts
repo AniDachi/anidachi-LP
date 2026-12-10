@@ -17,7 +17,7 @@ export const deExtensionUsingSteps = [
   },
   {
     name: "Freunde einladen",
-    text: "Klicke auf „Invite friends“, um „Friends & groups“ zu öffnen, und wähle „Invite“ neben einem Freund oder einer Gruppe. Oder kopiere den Raum-Link und teile ihn.",
+    text: "Über das grüne Linksymbol teilst du den sechsstelligen Code oder den Link. Über das Personensymbol lädst du Freunde und Gruppen direkt ein.",
   },
   {
     name: "Mikrofon- und Kameraplätze",
@@ -50,6 +50,10 @@ export const deExtensionUsingSteps = [
 ] as const;
 
 export const deExtensionInstallFaq = [
+  {
+    question: "Wo gebe ich den Raumcode ein?",
+    answer: "Gib die sechs Ziffern im Tab „Room“ der Erweiterung oder auf der AniDachi-Website ein. Öffne dann die Einladung. Der Code gilt nur, solange der Raum offen ist.",
+  },
   {
     question: "Auf welchen Streamingdiensten können wir gemeinsam schauen?",
     answer: `AniDachi unterstützt ${homePlatformList("de")}. Hulu-Titel öffnet ihr in Disney+. Alle brauchen Zugriff auf denselben Titel beim selben Dienst.`,

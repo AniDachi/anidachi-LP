@@ -1,3 +1,4 @@
+import { roomShareStyles } from "./room-share-styles";
 import { panelRoomActionsStyles } from "./panel-room-actions-styles";
 import { catalogPillStyles } from "./catalog-pill-styles";
 import { panelMatteGrain } from "./panel-matte-texture";
@@ -2708,6 +2709,11 @@ ${hostingNoticeStyles}
     line-height: 1.2;
   }
 
+  /* Give the three Portuguese choices the full row, including in embedded players. */
+  .room-defaults-control-label:lang(pt-BR) {
+    flex-basis: 100%;
+  }
+
   .room-defaults-segmented {
     --settings-segment-width: calc((100% - 10px) / 3);
     flex: 1 0 204px;
@@ -4937,4 +4943,5 @@ ${hostingNoticeStyles}
     .reaction-shortcut-grid { flex-wrap: wrap; gap: 2px; padding-block: 4px; }
   }
 ${panelRoomActionsStyles}
+${roomShareStyles}
 `;

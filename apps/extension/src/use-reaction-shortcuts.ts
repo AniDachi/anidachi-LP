@@ -1,3 +1,4 @@
+import { settingsText } from "./i18n/settings";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { storage } from "wxt/utils/storage";
 import {
@@ -86,7 +87,7 @@ export function useReactionShortcuts(
 				) {
 					return;
 				}
-				setError("Couldn't load reaction shortcuts.");
+				setError(settingsText().loadReactions);
 			});
 
 		return () => {
@@ -119,7 +120,7 @@ export function useReactionShortcuts(
 					if (mountedRef.current && revision === writeRevisionRef.current) {
 						preferencesRef.current = appliedRef.current;
 						setPreferences(appliedRef.current);
-						setError("Couldn't save reaction shortcuts.");
+						setError(settingsText().saveReactions);
 					}
 				},
 			);

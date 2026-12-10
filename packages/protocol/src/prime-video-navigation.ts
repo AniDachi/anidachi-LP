@@ -54,6 +54,25 @@ export function hasPrimeBrowserHost(value: string): boolean {
 		return false;
 	}
 }
+// Prime Video can put the language first, as in /-/pt_BR/region/na/tv.
+// Keep the browser URL intact for same-origin reads. Older clients and SQL
+// understand the same regional destination without its display-language prefix.
+export function primeLanguageFirstRegion(url: URL) {
+	const match =
+		/^(?:\/-\/[a-z]{2,3}(?:[_-][A-Z]{2})?|\/[a-z]{2,3}[_-][A-Z]{2})(\/region\/[a-z0-9-]{2,16})(\/.*|$)/.exec(url.pathname);
+	if (!match || primeDomainFamily(url.hostname) !== "primevideo.com") return null;
+	return { region: match[1]!, path: match[2]! };
+}
+
+/** Only for a verified, decoration-free title link about to enter room/history data. */
+export function primeSharedTitleUrl(observed: string): string {
+	const url = new URL(observed);
+	const regional = primeLanguageFirstRegion(url);
+	if (!regional) return observed;
+	url.pathname = regional.region + regional.path;
+	return url.href;
+}
+
 export type PrimeRoute = { token: string; url: URL };
 const isToken = (value: string) =>
 	/^(?:[A-Z0-9]{26}|[A-Z0-9]{10}|amzn1\.dv\.gti\.[a-z0-9-]{1,100})$/.test(
@@ -79,15 +98,18 @@ export function parsePrimePageUrl(value: string): PrimeRoute | null {
 			)
 		)
 			return null;
-		let path = decodeURIComponent(url.pathname)
+		const regional = primeLanguageFirstRegion(url);
+		let path = decodeURIComponent(regional?.path ?? url.pathname)
 			.replace(/\/ref=[^/]*$/, "")
 			.replace(/\/$/, "");
-		path = path
-			.replace(/^\/region\/[a-z0-9-]{2,16}(?=\/)/, "")
-			.replace(
-				/^(?:\/-\/[a-z]{2,3}(?:[_-][A-Z]{2})?|\/[a-z]{2,3}[_-][A-Z]{2})(?=\/)/,
-				"",
-			);
+		if (!regional) {
+			path = path
+				.replace(/^\/region\/[a-z0-9-]{2,16}(?=\/)/, "")
+				.replace(
+					/^(?:\/-\/[a-z]{2,3}(?:[_-][A-Z]{2})?|\/[a-z]{2,3}[_-][A-Z]{2})(?=\/)/,
+					"",
+				);
+		}
 		const parts = path.split("/").slice(1);
 		let rest: string[];
 		if (primeDomainFamily(url.hostname) === "primevideo.com") {
@@ -175,6 +197,7 @@ export const PrimeNavigationSchema = z
 							const route = parsePrimePageUrl(value);
 							return (
 								!!route &&
+								!primeLanguageFirstRegion(route.url) &&
 								!route.url.search &&
 								!route.url.hash &&
 								primeObservedLink(value, route.url.origin) === value

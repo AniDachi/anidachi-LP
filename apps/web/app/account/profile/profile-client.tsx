@@ -1,4 +1,7 @@
 "use client";
+import { LanguageSwitcher } from "@/components/language-switcher";
+import { useTranslate } from "@/components/message";
+
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
@@ -31,6 +34,7 @@ export function ProfileClient({
   email: string;
   initialProfile: EditableProfile;
 }) {
+  const tr = useTranslate();
   const router = useRouter();
   const [displayName, setDisplayName] = useState(initialProfile.displayName);
   const [handle, setHandle] = useState(initialProfile.handle ?? "");
@@ -79,7 +83,7 @@ export function ProfileClient({
   useEffect(() => {
     if (!dirty) return;
     const confirmLeave = () =>
-      window.confirm("Discard your unsaved profile changes?");
+      window.confirm(tr("Discard your unsaved profile changes?"));
     const beforeUnload = (event: BeforeUnloadEvent) => {
       event.preventDefault();
       event.returnValue = "";
@@ -114,17 +118,17 @@ export function ProfileClient({
       );
       document.removeEventListener("click", linkClick, true);
     };
-  }, [dirty]);
+  }, [tr, dirty]);
 
   async function saveProfile(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const nextName = displayName.trim().replace(/\s+/g, " ");
     const nextHandle = handle.trim().toLowerCase();
     const nextAvatar = avatarUrl.trim();
-    if (!nextName) return setError("Display name is required.");
+    if (!nextName) return setError(tr("Display name is required."));
     if (nextHandle && !/^[a-z0-9_]{3,24}$/.test(nextHandle)) {
       return setError(
-        "Handle must be 3–24 lowercase letters, numbers, or underscores.",
+        tr("Handle must be 3–24 lowercase letters, numbers, or underscores."),
       );
     }
     if (nextAvatar) {
@@ -133,7 +137,7 @@ export function ProfileClient({
         if (url.protocol !== "http:" && url.protocol !== "https:")
           throw new Error();
       } catch {
-        return setError("Avatar URL must start with http:// or https://.");
+        return setError(tr("Avatar URL must start with http:// or https://."));
       }
     }
 
@@ -165,7 +169,7 @@ export function ProfileClient({
         !(profile.handle === null || typeof profile.handle === "string") ||
         !(profile.avatarUrl === null || typeof profile.avatarUrl === "string")
       ) {
-        throw new Error("The saved profile response could not be verified.");
+        throw new Error(tr("The saved profile response could not be verified."));
       }
       setDisplayName(profile.displayName);
       setHandle(profile.handle ?? "");
@@ -181,7 +185,7 @@ export function ProfileClient({
       if (request !== requestRef.current || requestOwner !== ownerRef.current)
         return;
       setError(
-        cause instanceof Error ? cause.message : "Profile could not be saved.",
+        cause instanceof Error ? cause.message : tr("Profile could not be saved."),
       );
     } finally {
       if (request === requestRef.current && requestOwner === ownerRef.current)
@@ -193,24 +197,24 @@ export function ProfileClient({
   return (
     <div className="ac-page profile-page">
       <header className="ac-page-header profile-heading">
-        <p className="profile-eyebrow">PROFILE</p>
-        <h1>Your profile</h1>
+        <p className="profile-eyebrow">{tr("PROFILE")}</p>
+        <h1>{tr("Your profile")}</h1>
         <p>
-          Choose how your name and avatar appear to friends and room members.
+          {tr("Choose how your name and avatar appear to friends and room members.")}
         </p>
       </header>
       <div className="ac-detail-layout profile-grid">
         <form className="profile-form" onSubmit={saveProfile}>
           <fieldset className="profile-fields" disabled={saving}>
-            <div className="profile-avatar-preview" aria-label="Avatar preview">
+            <div className="profile-avatar-preview" aria-label={tr("Avatar preview")}>
               {previewUrl ? (
-                <img src={previewUrl} alt="Current avatar preview" />
+                <img src={previewUrl} alt={tr("Current avatar preview")} />
               ) : (
                 <UserRound aria-hidden />
               )}
             </div>
             <label>
-              <span>Display name</span>
+              <span>{tr("Display name")}</span>
               <input
                 value={displayName}
                 maxLength={80}
@@ -222,9 +226,9 @@ export function ProfileClient({
               />
             </label>
             <label>
-              <span>Handle</span>
+              <span>{tr("Handle")}</span>
               <span className="profile-field-hint">
-                Lowercase letters, numbers, and underscores.
+                {tr("Lowercase letters, numbers, and underscores.")}
               </span>
               <div className="profile-handle-field">
                 <span aria-hidden>@</span>
@@ -240,9 +244,9 @@ export function ProfileClient({
               </div>
             </label>
             <label>
-              <span>Avatar URL</span>
+              <span>{tr("Avatar URL")}</span>
               <span className="profile-field-hint">
-                Use a direct https image URL.
+                {tr("Use a direct https image URL.")}
               </span>
               <input
                 type="url"
@@ -257,9 +261,9 @@ export function ProfileClient({
             </label>
           </fieldset>
           <label>
-            <span>Email</span>
+            <span>{tr("Email")}</span>
             <span className="profile-field-hint">
-              Your sign-in email cannot be changed here.
+              {tr("Your sign-in email cannot be changed here.")}
             </span>
             <input type="email" value={email} readOnly aria-readonly="true" />
           </label>
@@ -270,7 +274,7 @@ export function ProfileClient({
           ) : null}
           {saved ? (
             <p className="profile-message profile-success" role="status">
-              Profile saved.
+              {tr("Profile saved.")}
             </p>
           ) : null}
           <button
@@ -278,14 +282,17 @@ export function ProfileClient({
             type="submit"
             disabled={saving || !dirty}
           >
-            <Save size={17} aria-hidden /> {saving ? "Saving…" : "Save profile"}
+            <Save size={17} aria-hidden /> {saving ? tr("Saving…") : tr("Save profile")}
           </button>
         </form>
         <aside className="ac-context profile-context">
-          <h2>Public profile</h2>
+          <div className="mb-6 flex items-center justify-between gap-4">
+            <span>{tr("Language")}</span>
+            <LanguageSwitcher compact owner={ownerUserId} />
+          </div>
+          <h2>{tr("Public profile")}</h2>
           <p>
-            Your display name, handle, and avatar can appear in social and room
-            surfaces. Your email stays private.
+            {tr("Your display name, handle, and avatar can appear in social and room surfaces. Your email stays private.")}
           </p>
         </aside>
       </div>

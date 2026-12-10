@@ -24,8 +24,8 @@ const offer = {
 		pro: { unitAmount: 799, currency: "usd" },
 	},
 	yearlyPrices: {
-		plus: { unitAmount: 7670, currency: "usd" },
-		pro: { unitAmount: 14390, currency: "usd" },
+		plus: { unitAmount: 4990, currency: "usd" },
+		pro: { unitAmount: 7990, currency: "usd" },
 	},
 };
 const originalFetch = globalThis.fetch;
@@ -429,7 +429,8 @@ test("checkout selection rejects foreign, malformed and duplicate targets", () =
 });
 
 for (const [plan, billing, cents] of [
-	["plus", "yearly", 7670],
+	["plus", "yearly", 4990],
+	["pro", "yearly", 7990],
 	["pro", "monthly", 799],
 ] as const) {
 	test(`resumes ${plan} ${billing} exactly once, including StrictMode`, async () => {
@@ -467,7 +468,7 @@ test("a used trial waits for an explicit paid confirmation", async () => {
 	const el = await mount();
 	assert.equal(requests.length, 0);
 	assert.ok(button(el, /Subscribe to/));
-	assert.match(el.textContent!, /\$76\.70/);
+	assert.match(el.textContent!, /\$49\.90/);
 	assert.match(el.textContent!, /billed now/i);
 	await act(async () => button(el, /Subscribe to Plus/).click());
 	assert.equal(requests.length, 1);

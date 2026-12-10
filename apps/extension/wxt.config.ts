@@ -59,7 +59,7 @@ function unique(values: Array<string | null>): string[] {
 const extensionManifestKey = getExtensionManifestKey(extensionChannel);
 const extensionName =
   extensionChannel === "production"
-    ? "AniDachi: Watch Party & Watch Together for Movies, Shows & Anime"
+    ? "__MSG_extensionName__"
     : extensionChannel === "staging"
       ? "AniDachi Staging"
       : "AniDachi Local MVP";
@@ -69,12 +69,11 @@ const extensionShortName =
     : extensionChannel === "staging"
       ? "AD Staging"
       : "AD Local";
-const extensionDescription =
-  extensionChannel === "production"
-    ? "Ambient watch-party overlay for watching online video together."
-    : extensionChannel === "staging"
-      ? "Internal Anidachi staging build for testing watch rooms before production."
-      : "Ambient watch-party overlay for local Anidachi MVP testing.";
+// Chrome resolves store metadata using its own locale. Keep non-public
+// names distinct even when a tester switches the in-app language.
+const extensionDescription = extensionChannel === "local"
+  ? "Ambient watch-party overlay for local Anidachi MVP testing."
+  : "__MSG_extensionDescription__";
 const extensionVersion = process.env.WXT_EXTENSION_VERSION ?? extensionPackage.version;
 const chromeProfileDir = process.env.WXT_CHROME_PROFILE_DIR?.trim() ?? "./.wxt/chrome-data";
 const disableAutoBrowser = process.env.WXT_DISABLE_WEB_EXT === "true";
@@ -120,7 +119,15 @@ export default defineConfig({
       "--no-default-browser-check",
     ],
   },
+  hooks: {
+    // WXT derives the toolbar label from popup.html after reading the config.
+    // Use the channel name so Chrome can resolve the Store language itself.
+    "build:manifestGenerated": (_wxt, manifest) => {
+      if (manifest.action) manifest.action.default_title = extensionName;
+    },
+  },
   manifest: {
+    default_locale: "en",
     name: extensionName,
     short_name: extensionShortName,
     description: extensionDescription,
@@ -155,7 +162,6 @@ export default defineConfig({
       },
     ],
     action: {
-      default_title: extensionName,
       default_icon: extensionIcons,
     },
   },

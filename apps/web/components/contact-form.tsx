@@ -1,4 +1,6 @@
 "use client";
+import { useTranslate } from "@/components/message";
+
 
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
@@ -7,7 +9,7 @@ import {
   type ContactCategory,
 } from "@/lib/kreatli-crm/contact-message-shared";
 
-const CATEGORY_LABELS: Record<ContactCategory, string> = {
+const CATEGORY_LABELS: Record<ContactCategory, import("@/lib/locale/messages").MessageId> = {
   support: "Product support",
   privacy: "Privacy request",
   security: "Security report",
@@ -28,6 +30,7 @@ export function ContactForm({
   variant?: "public" | "bug-report";
   initialContact?: { name: string; email: string };
 }) {
+  const tr = useTranslate();
   const isBugReport = variant === "bug-report";
   const [name, setName] = useState(initialContact?.name ?? "");
   const [email, setEmail] = useState(initialContact?.email ?? "");
@@ -51,7 +54,7 @@ export function ContactForm({
     event.preventDefault();
     if (status === "submitting") return;
     if (isBugReport && !subject.trim()) {
-      setError("Add a short title for the problem.");
+      setError(tr("Add a short title for the problem."));
       return;
     }
     setStatus("submitting");
@@ -75,7 +78,7 @@ export function ContactForm({
       const data = (await response.json()) as { ok?: boolean; error?: string };
       if (!response.ok || !data.ok) {
         setStatus("error");
-        setError(data.error ?? "Something went wrong. Please try again.");
+        setError(data.error ?? tr("Something went wrong. Please try again."));
         return;
       }
       setStatus("success");
@@ -89,7 +92,7 @@ export function ContactForm({
       setHoneypot("");
     } catch {
       setStatus("error");
-      setError("Network error. Check your connection and try again.");
+      setError(tr("Network error. Check your connection and try again."));
     }
   }
 
@@ -110,7 +113,7 @@ export function ContactForm({
               : "text-lg font-semibold tracking-[-0.01em] text-ani-text"
           }
         >
-          {isBugReport ? "Bug report sent" : "Message sent"}
+          {isBugReport ? tr("Bug report sent") : tr("Message sent")}
         </p>
         <p
           className={
@@ -120,8 +123,8 @@ export function ContactForm({
           }
         >
           {isBugReport
-            ? "Thanks for helping us improve AniDachi. We will reply to your email if we need more details."
-            : "We typically reply within a few business days. Urgent billing issues — put “Billing” in the subject next time."}
+            ? tr("Thanks for helping us improve AniDachi. We will reply to your email if we need more details.")
+            : tr("We typically reply within a few business days. Urgent billing issues — put “Billing” in the subject next time.")}
         </p>
         <Button
           type="button"
@@ -131,7 +134,7 @@ export function ContactForm({
           }
           onClick={() => setStatus("idle")}
         >
-          {isBugReport ? "Report another bug" : "Send another message"}
+          {isBugReport ? tr("Report another bug") : tr("Send another message")}
         </Button>
       </div>
     );
@@ -140,7 +143,7 @@ export function ContactForm({
   const contactFields = (
     <div className="grid gap-5 sm:grid-cols-2">
       <label className="block text-sm">
-        <span className={labelClass}>Name</span>
+        <span className={labelClass}>{tr("Name")}</span>
         <input
           disabled={status === "submitting"}
           required
@@ -152,7 +155,7 @@ export function ContactForm({
         />
       </label>
       <label className="block text-sm">
-        <span className={labelClass}>Email</span>
+        <span className={labelClass}>{tr("Email")}</span>
         <input
           disabled={status === "submitting"}
           required
@@ -181,7 +184,7 @@ export function ContactForm({
 
       {!isBugReport ? (
         <label className="block text-sm">
-          <span className={labelClass}>Topic</span>
+          <span className={labelClass}>{tr("Topic")}</span>
           <select
             disabled={status === "submitting"}
             value={category}
@@ -190,7 +193,7 @@ export function ContactForm({
           >
             {CONTACT_CATEGORIES.map((value) => (
               <option key={value} value={value}>
-                {CATEGORY_LABELS[value]}
+                {tr(CATEGORY_LABELS[value])}
               </option>
             ))}
           </select>
@@ -199,7 +202,7 @@ export function ContactForm({
 
       <label className="block text-sm">
         <span className={labelClass}>
-          {isBugReport ? "Short title" : "Subject"}
+          {isBugReport ? tr("Short title") : tr("Subject")}
         </span>
         <input
           required
@@ -208,7 +211,7 @@ export function ContactForm({
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
           placeholder={
-            isBugReport ? "e.g. Microphone stays muted" : undefined
+            isBugReport ? tr("e.g. Microphone stays muted") : undefined
           }
           className={fieldClass}
         />
@@ -216,7 +219,7 @@ export function ContactForm({
 
       <label className="block text-sm">
         <span className={labelClass}>
-          {isBugReport ? "What happened?" : "Message"}
+          {isBugReport ? tr("What happened?") : tr("Message")}
         </span>
         <textarea
           required
@@ -227,8 +230,8 @@ export function ContactForm({
           onChange={(e) => setMessage(e.target.value)}
           placeholder={
             isBugReport
-              ? "What were you doing, what did you expect, and what happened instead?"
-              : "Include the page URL, browser, and extension version when relevant."
+              ? tr("What were you doing, what did you expect, and what happened instead?")
+              : tr("Include the page URL, browser, and extension version when relevant.")
           }
           className={
             isBugReport
@@ -241,8 +244,8 @@ export function ContactForm({
       {isBugReport ? (
         <>
           <div className="ac-form-contact-heading">
-            <h2>Your contact details</h2>
-            <p>We will use this email if we need to follow up.</p>
+            <h2>{tr("Your contact details")}</h2>
+            <p>{tr("We will use this email if we need to follow up.")}</p>
           </div>
           {contactFields}
         </>
@@ -253,7 +256,7 @@ export function ContactForm({
         aria-hidden
       >
         <label>
-          Company website
+          {tr("Company website")}
           <input
             tabIndex={-1}
             autoComplete="off"
@@ -281,10 +284,10 @@ export function ContactForm({
         size={isBugReport ? undefined : "control"}
       >
         {status === "submitting"
-          ? "Sending…"
+          ? tr("Sending…")
           : isBugReport
-            ? "Send bug report"
-            : "Send message"}
+            ? tr("Send bug report")
+            : tr("Send message")}
       </Button>
     </form>
   );

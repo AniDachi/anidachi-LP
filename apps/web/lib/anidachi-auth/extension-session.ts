@@ -1,4 +1,5 @@
 import { SignJWT, jwtVerify } from "jose";
+import type { AccountReadBudget } from "./account-read";
 import {
   getUserIdentityById,
 } from "./db";
@@ -21,6 +22,7 @@ export type ExtensionAccessTokenPayload = {
 };
 
 export type ExtensionUserProfile = {
+  siteLanguage?: string;
   id: string;
   email: string;
   displayName: string;
@@ -90,8 +92,9 @@ export async function getExtensionSessionFromAuthorization(
 
 export async function getExtensionUserProfile(
   userId: string,
+  budget?: AccountReadBudget,
 ): Promise<ExtensionUserProfile | null> {
-  const user = await getUserIdentityById(userId);
+  const user = await getUserIdentityById(userId, budget);
   if (!user) return null;
 
   return {
@@ -99,6 +102,7 @@ export async function getExtensionUserProfile(
     email: user.email,
     displayName: user.display_name,
     avatarUrl: user.avatar_url,
+    ...(user.site_locale ? {siteLanguage:user.site_locale} : {}),
     plan: user.plan,
   };
 }

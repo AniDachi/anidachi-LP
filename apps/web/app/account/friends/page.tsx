@@ -1,3 +1,6 @@
+
+import { translator } from "@/lib/locale/messages";
+import { accountLanguage } from "@/lib/locale/account";
 import "../../friends/friends.css";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
@@ -16,6 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AccountFriendsPage() {
+  const tr = translator(await accountLanguage());
   const session = await getSession();
   if (!session) redirect("/login?next=%2Faccount%2Ffriends");
 
@@ -31,7 +35,7 @@ export default async function AccountFriendsPage() {
       initial={directory ? { ownerUserId: session.userId, directory } : undefined}
       currentUser={{
         userId: session.userId,
-        displayName: profile?.display_name ?? user?.display_name ?? "AniDachi user",
+        displayName: profile?.display_name ?? user?.display_name ?? tr("AniDachi user"),
         email: session.email,
         plan: user?.plan ?? session.plan,
       }}

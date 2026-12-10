@@ -2,6 +2,7 @@
 
 import { useCallback, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { usePreviewText } from "./extension-preview-language";
 import { ExtensionSettingsPreview } from "./extension-settings-preview";
 import type { SettingsPanelCategory } from "../../extension/src/settings-panel-navigation";
 import { overlayStyles } from "../../extension/src/styles";
@@ -29,6 +30,9 @@ const framing = `
   .example-highlight { outline:1px solid rgba(255,173,99,.65); outline-offset:3px; }
   .example-static { pointer-events:none; }
   .example-static .panel-actions { margin-bottom:0; }
+  .mini-panel.example-code-open { padding-bottom:118px; }
+  .example-code-open .panel-actions { margin-bottom:0; }
+  .example-code-open .room-share-menu { box-shadow:0 5px 18px #0005; }
   .example-media-panel .panel-header { margin-bottom:0; }
   .example-stack { display:grid; gap:12px; }
   .example-stack > .top-bubble-reveal { position:relative; inset:auto; justify-self:end; }
@@ -81,8 +85,9 @@ export function ExtensionSettingsExample({
 	active: SettingsPanelCategory;
 	children: ReactNode;
 }) {
+	const t = usePreviewText();
 	return (
-		<ExtensionExampleFrame label={`${active} settings example`}>
+		<ExtensionExampleFrame label={t("Settings")}>
 			<div className="mini-panel example-settings-panel">
 				<ExtensionSettingsPreview active={active}>
 					{children}

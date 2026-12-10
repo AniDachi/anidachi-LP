@@ -1,3 +1,7 @@
+
+import { Message } from "@/components/message";
+import { translator } from "@/lib/locale/messages";
+import { requestLanguage } from "@/lib/locale/server";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { AuthPageCard, AuthPageShell } from "@/components/auth-page-shell";
@@ -23,7 +27,7 @@ function InviteError({ message }: { message: string }) {
         <p className="text-sm font-medium tracking-[-0.01em] text-ani-muted">
           AniDachi
         </p>
-        <h1 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-ani-text">Friend invite</h1>
+        <h1 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-ani-text"><Message id={"Friend invite"} /></h1>
         <p className="mt-3 text-sm text-ani-muted">{message}</p>
       </AuthPageCard>
     </AuthPageShell>
@@ -31,6 +35,7 @@ function InviteError({ message }: { message: string }) {
 }
 
 export default async function FriendInvitePage({ params }: Props) {
+  const tr = translator(await requestLanguage());
   const { token } = await params;
   const returnTo = `/friend/invite/${encodeURIComponent(token)}`;
   const session = await getSession();
@@ -45,14 +50,14 @@ export default async function FriendInvitePage({ params }: Props) {
     const message =
       error instanceof SocialApiError
         ? error.status === 404
-          ? "This invite is no longer available. Ask for a new link."
+          ? tr("This invite is no longer available. Ask for a new link.")
           : error.message
-        : "This friend invite could not be loaded.";
+        : tr("This friend invite could not be loaded.");
     return <InviteError message={message} />;
   }
 
   if (preview.sender.userId === session.userId) {
-    return <InviteError message="This is your own friend invite link." />;
+    return <InviteError message={tr("This is your own friend invite link.")} />;
   }
 
   return (

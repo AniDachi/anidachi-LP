@@ -355,11 +355,11 @@ it.each([
 		value: { writeText: clipboard },
 	});
 	await createPractice();
-	expect(host.textContent).toContain("Invite a friend");
-	expect(host.textContent).toContain("Share the link anywhere.");
-	expect(host.textContent).toContain(
-		"Add friends in your account → Friends & Groups, then invite them here.",
-	);
+	expect(host.querySelector(".tour-step-invite h2")?.textContent).toBe("Invite a friend.");
+	expect(host.textContent).not.toContain("Your room is ready");
+	expect(host.textContent).toContain("Share your room");
+	expect(host.textContent).toContain("Copy your room code or invite link and send it to a friend.");
+	expect(host.textContent).toContain("Invite someone directly from your AniDachi friends list.");
 	const inviteTarget = host.querySelector('[data-tour-target="invite"]');
 	expect(inviteTarget?.querySelectorAll("button")).toHaveLength(2);
 	expect(inviteTarget?.querySelector('[aria-label="Sync now"]')).toBeNull();
@@ -540,8 +540,11 @@ it.each([
 ])("discards a draft with %s without ending the tour", async (action) => {
 	await openPracticeChat();
 	await typePracticeMessage("Do not send this");
-	if (action === "Escape") await press("Escape");
-	else await click(action);
+	if (action === "Escape") {
+		// Keyboard handling must also work when the accessible name is translated.
+		host.querySelector('[data-close-practice-message]')!.setAttribute("aria-label", "Fechar mensagem");
+		await press("Escape");
+	} else await click(action);
 	expect(host.querySelector(".tour-practice-message")).toBeNull();
 	expect(host.textContent).toContain("Chat with Enter.");
 	expect(host.querySelector(".tour-practice-composer")).toBeNull();
@@ -1240,10 +1243,16 @@ it("starts the popup host at invite, rehearses the return capsule and leaves liv
 	expect(send).toHaveBeenCalledWith({ type: "ANIDACHI_POPUP_HOST_INTRODUCTION", action: "claim", roomId: "popup-room", owner: "host" });
 	expect(host.querySelector(".tour-step-invite")).not.toBeNull();
 	expect(host.querySelector(".tour-progress")?.getAttribute("aria-label")).toBe("Step 1 of 5");
+	expect(host.querySelector(".tour-step-invite h2")?.textContent).toBe("Welcome to AniDachi!");
+	expect(host.querySelector(".tour-room-ready")?.textContent).toBe(
+		"Your room is ready. Let’s take a quick tour and invite your first friend.",
+	);
+	expect(host.querySelector(".tour-cue-invite")?.textContent).toBe("Invite a friend here");
 	await advance(1_000);
 	expect(playing).toBe(true);
 	await click("Copy invite");
 	expect(host.querySelector(".tour-step-return")?.textContent).toContain("guests");
+	expect(host.querySelector(".tour-room-ready")).toBeNull();
 	await click("Back to video");
 	expect(host.querySelector(".tour-step-chat")).not.toBeNull();
 	playing = false;
@@ -1262,7 +1271,58 @@ it("retries host admission after a late creation receipt and closes on room chan
 	expect(playing).toBe(true);
 });
 
-it("claims only the popup creator's tab and room, once across worker restarts and independently of solo history", async () => {
+it("opens immediately on the detached catalog placeholder and keeps the step when a player attaches", async () => {
+	video.remove();
+	Object.defineProperty(video, "readyState", { value: 0, configurable: true });
+	const placeholder = { ...props.adapter, getPlaybackSnapshot: vi.fn(() => { throw Error("no player"); }) };
+	const player = props.adapter;
+	await render({ adapter: placeholder, roomId: "catalog", popupHostId: "owner", showCatalogTip: true }, false);
+	expect(host.querySelector(".tour-step-invite")).not.toBeNull();
+	expect(placeholder.getPlaybackSnapshot).not.toHaveBeenCalled();
+	await click("Copy invite");
+	expect(send).toHaveBeenCalledWith(expect.objectContaining({ action: "progress", step: "return", roomId: "catalog" }));
+	await render({ adapter: player }, false);
+	expect(host.querySelector(".tour-step-return")).not.toBeNull();
+	await click("Skip tour");
+	expect(send).toHaveBeenCalledWith(expect.objectContaining({ action: "finish", roomId: "catalog" }));
+	expect(playing).toBe(true);
+});
+
+it("waits for a visible host surface, ignores guests and resumes after document navigation", async () => {
+	await setVisibility("hidden");
+	await render({ roomId: "room", showCatalogTip: true });
+	expect(send).not.toHaveBeenCalled();
+	await render({ popupHostId: "owner" });
+	expect(send).not.toHaveBeenCalled();
+	await setVisibility("visible");
+	await click("Copy invite");
+	await act(async () => root.unmount());
+	expect(send).not.toHaveBeenCalledWith(expect.objectContaining({ action: "finish" }));
+	root = createRoot(host);
+	send.mockResolvedValueOnce({ allowed: true, step: "return" });
+	await render({}, false);
+	expect(host.querySelector(".tour-step-return")).not.toBeNull();
+	expect(host.querySelector(".tour-progress")?.getAttribute("aria-label")).toBe("Step 2 of 5");
+});
+
+it("finishes the host tour once without changing live playback", async () => {
+	const pause = vi.spyOn(props.adapter, "pause");
+	const play = vi.spyOn(props.adapter, "play");
+	await render({ roomId: "room", popupHostId: "owner", showCatalogTip: true }, false);
+	await click("Copy invite");
+	await render({ popupTourRoom: "room" }, false);
+	await click("Back to video");
+	await click("Send message");
+	await click("Turn camera on");
+	await click("Let’s watch");
+	await endFinishAnimation();
+	expect(host.querySelector("[role=dialog]")).toBeNull();
+	expect(send.mock.calls.filter(([m]) => m.action === "finish")).toHaveLength(1);
+	expect(pause).not.toHaveBeenCalled();
+	expect(play).not.toHaveBeenCalled();
+});
+
+it("resumes only the popup creator's tab and room across worker restarts, until dismissed", async () => {
 	const makeArea = () => {
 		const values: Record<string, unknown> = {};
 		return {
@@ -1281,7 +1341,16 @@ it("claims only the popup creator's tab and room, once across worker restarts an
 	for (const mismatch of [{ tabId: 5 }, { owner: "guest" }, { roomId: "other" }]) {
 		expect(await restart({ ...request, ...mismatch })).toBe(false);
 	}
-	expect(await Promise.all([restart(request), restart(request)])).toEqual([true, false]);
+	expect(await restart(request)).toBe("invite");
+	expect(await restart({ ...room, action: "progress", step: "invite" })).toBe(true);
+	expect(await restart({ ...room, action: "remember", roomId: "another" })).toBe(false);
+	expect(await restart({ ...room, action: "progress", step: "return" })).toBe(true);
+	expect(await restart({ ...room, action: "progress", step: "launcher" })).toBe(false);
+	expect(await restart({ ...room, action: "progress", step: "invite" })).toBe(false);
+	expect(await restart({ ...room, action: "finish", tabId: 5 })).toBe(false);
+	expect(await createIntroductionClaim(local, session)(request)).toBe("return");
+	expect(await restart({ ...room, action: "finish" })).toBe(true);
+	expect(await restart(request)).toBe(false);
 	expect(await restart({ ...room, action: "remember" })).toBe(false);
 	expect(await restart()).toBe(false);
 });

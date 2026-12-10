@@ -16,6 +16,12 @@ export async function recordVerifiedAccountEmail(
 export async function hasVerifiedAccountEmail(
 	userId: string,
 ): Promise<boolean> {
+	return !!(await readVerifiedAccountEmail(userId));
+}
+
+export async function readVerifiedAccountEmail(
+	userId: string,
+): Promise<string | null> {
 	const client = db();
 	const [user, proof] = await Promise.all([
 		client
@@ -33,5 +39,6 @@ export async function hasVerifiedAccountEmail(
 	]);
 	if (user.error || proof.error)
 		throw new Error("Email verification unavailable");
-	return !!user.data?.email && user.data.email === proof.data?.email;
+	const email = user.data?.email;
+	return email && email === proof.data?.email ? email : null;
 }

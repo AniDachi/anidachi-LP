@@ -1,3 +1,6 @@
+"use client";
+import { useTranslate } from "@/components/message";
+
 import Link from "next/link";
 import {
   ArrowRight,
@@ -18,11 +21,12 @@ export function AccountOverview({
   groupCount: number;
   inviteCount: number;
 }) {
+  const tr = useTranslate();
   return (
     <div className="ac-page ac-overview">
       <AccountPageHeader
-        title="Your space"
-        description="Your watch history, people, and account in one place."
+        title={tr("Your space")}
+        description={tr("Your watch history, people, and account in one place.")}
       />
       <section
         className="ac-library-shortcut"
@@ -32,17 +36,16 @@ export function AccountOverview({
           <BookOpen aria-hidden />
         </div>
         <div>
-          <p className="ac-eyebrow">WATCH LIBRARY</p>
-          <h2 id="overview-library">Pick up where you left off.</h2>
+          <p className="ac-eyebrow">{tr("WATCH LIBRARY")}</p>
+          <h2 id="overview-library">{tr("Pick up where you left off.")}</h2>
           <p>
-            Find your titles, update episode progress, and keep your history in
-            order.
+            {tr("Find your titles, update episode progress, and keep your history in order.")}
           </p>
           <Link
             className="ac-button ac-button-primary"
             href="/account/watch-library"
           >
-            Open library <ArrowRight size={16} aria-hidden />
+            {tr("Open library")} <ArrowRight size={16} aria-hidden />
           </Link>
         </div>
       </section>
@@ -51,15 +54,15 @@ export function AccountOverview({
           <Inbox aria-hidden />
           <div>
             <h2>
-              Invites{" "}
+              {tr("Invites")}{" "}
               {inviteCount > 0 ? (
                 <span className="ac-count">{inviteCount}</span>
               ) : null}
             </h2>
             <p>
               {inviteCount > 0
-                ? `${inviteCount} room invitation${inviteCount === 1 ? "" : "s"} waiting for you`
-                : "Room invitations and friend requests"}
+                ? inviteCount===1 ? tr("1 room invitation waiting for you") : tr("{0} room invitations waiting for you", inviteCount)
+                : tr("Room invitations and friend requests")}
             </p>
           </div>
           <ArrowRight aria-hidden />
@@ -67,10 +70,10 @@ export function AccountOverview({
         <Link href="/account/friends" className="ac-route-row">
           <Users aria-hidden />
           <div>
-            <h2>Friends & Groups</h2>
+            <h2>{tr("Friends & Groups")}</h2>
             <p>
-              {friendCount} friend{friendCount === 1 ? "" : "s"} · {groupCount}{" "}
-              group{groupCount === 1 ? "" : "s"}
+              {friendCount} {tr("friend")}{friendCount === 1 ? "" : "s"} · {groupCount}{" "}
+              {tr("group")}{groupCount === 1 ? "" : "s"}
             </p>
           </div>
           <ArrowRight aria-hidden />
@@ -78,16 +81,16 @@ export function AccountOverview({
         <Link href="/account/billing" className="ac-route-row">
           <CreditCard aria-hidden />
           <div>
-            <h2>Subscription</h2>
-            <p>Your current plan and renewal settings</p>
+            <h2>{tr("Subscription")}</h2>
+            <p>{tr("Your current plan and renewal settings")}</p>
           </div>
           <ArrowRight aria-hidden />
         </Link>
         <Link href="/account/feature-requests" className="ac-route-row">
           <Lightbulb aria-hidden />
           <div>
-            <h2>Share an idea</h2>
-            <p>Tell us what would make AniDachi better for you</p>
+            <h2>{tr("Share an idea")}</h2>
+            <p>{tr("Tell us what would make AniDachi better for you")}</p>
           </div>
           <ArrowRight aria-hidden />
         </Link>

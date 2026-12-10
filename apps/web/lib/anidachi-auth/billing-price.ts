@@ -6,7 +6,7 @@ import {
 import type Stripe from "stripe";
 import { createStripeClient, resolveStripeMode } from "./stripe-env";
 
-/** Read the actual recurring USD amount and period from Stripe. */
+/** Read the actual recurring amount and period from Stripe. */
 export async function readBillingPrice(
 	priceId: string,
 	requireActive = false,
@@ -44,7 +44,7 @@ export function verifiedBillingPrice(
 		!price.recurring ||
 		price.recurring.interval_count !== 1 ||
 		price.recurring.usage_type !== "licensed" ||
-		price.currency !== "usd" ||
+		!["usd", "brl"].includes(price.currency) ||
 		!Number.isSafeInteger(price.unit_amount) ||
 		price.unit_amount! < 0 ||
 		price.billing_scheme !== "per_unit" ||

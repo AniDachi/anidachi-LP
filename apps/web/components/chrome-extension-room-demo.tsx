@@ -1,5 +1,8 @@
 "use client";
+import { usePreviewText } from "./extension-preview-language";
 
+import { RoomShareExample } from "./room-share-example";
+import { useTranslate } from "./message";
 import {
 	useCallback,
 	useEffect,
@@ -15,7 +18,6 @@ import {
 	CircleHelp,
 	SendHorizontal,
 	SmilePlus,
-	Copy,
 	MousePointer2,
 	Mic,
 	MessageCircle,
@@ -52,7 +54,7 @@ const SCENES = {
 	},
 	2: {
 		heading: "Invite friends",
-		text: "Share a link or invite a friend directly.",
+		text: "Share the six-digit code or link, or invite friends directly.",
 	},
 	3: {
 		heading: "Watch together",
@@ -73,6 +75,10 @@ const SCENE_STYLES = `
   .anidachi-overlay { --demo-move-time:900ms; --demo-move-ease:cubic-bezier(.45,0,.2,1); z-index: 2; width: calc(100% / var(--demo-scale, 1)); height: calc(100% / var(--demo-scale, 1));
     transform: scale(var(--demo-scale, 1)); transform-origin: top left; }
   .demo-layout-panel { --mini-panel-top: 48px; }
+  @media (max-width: 639px) {
+    /* The narrow player cannot fit the drawer and chat side by side. */
+    .anidachi-overlay:has(.demo-layout-panel) .demo-social-preview .live-chat-column { visibility: hidden; }
+  }
   .demo-layout-panel[data-applying="true"] { animation:demo-layout-out 200ms 500ms ease both; }
   @keyframes demo-layout-out { from { opacity:1; transform:translateY(0); } to { opacity:0; transform:translateY(-5px); } }
   .demo-layout-panel .settings-surface { margin-top:-13px; border-radius:inherit; }
@@ -179,6 +185,7 @@ function SettingsPreview({
 }: {
 	layoutTabTarget?: boolean;
 }) {
+	const t = usePreviewText();
 	return (
 		<div
 			className="demo-preview-only demo-settings-preview"
@@ -193,7 +200,7 @@ function SettingsPreview({
 					<div className="settings-toggle-row">
 						<div className="settings-toggle-heading">
 							<span className="settings-toggle-switch-label">
-								Quick reactions
+								{t("Quick reactions")}
 							</span>
 							<CircleHelp size={14} />
 						</div>
@@ -236,7 +243,7 @@ const CURSOR_TARGET: Partial<Record<RoomDemoPhase, string>> = {
 	open: "create",
 	creating: "create",
 	"copy-link": "copy",
-	"link-copied": "copy",
+	"link-copied": "copy-link",
 	"open-invites": "invite-menu",
 	friends: "invite-friend",
 	inviting: "invite-friend",
@@ -313,6 +320,7 @@ function PeoplePreview({
 	together: boolean;
 	camerasOn: boolean;
 }) {
+	const t = usePreviewText();
 	const names = together ? ["Alex", "Emma"] : ["Alex"];
 	const participants: Participant[] = names.map((name, index) => ({
 		id: `demo-${index}`,
@@ -368,7 +376,7 @@ function PeoplePreview({
 				onRequestMediaSeat={noop}
 				onRevokeMediaSeat={noop}
 				participants={participants}
-				roomPeopleCountText={`${names.length}/6 in room`}
+				roomPeopleCountText={t("{0}/6 in room", names.length)}
 			/>
 		</div>
 	);
@@ -432,7 +440,7 @@ function DemoSlider({
 	label,
 	value,
 	progress,
-	start = "Small",
+	start,
 	end = "XL",
 	target,
 }: {
@@ -443,6 +451,7 @@ function DemoSlider({
 	end?: string;
 	target?: string;
 }) {
+	const t = usePreviewText();
 	return (
 		<div className="stepped-setting-slider-v2">
 			<div className="stepped-setting-slider-header-v2">
@@ -460,7 +469,7 @@ function DemoSlider({
 				/>
 			</div>
 			<div className="stepped-setting-slider-endpoints-v2">
-				<span>{start}</span>
+				<span>{start ?? t("Small")}</span>
 				<span>{end}</span>
 			</div>
 		</div>
@@ -469,12 +478,13 @@ function DemoSlider({
 
 /** Presentational copy of Layout settings; the timeline never saves preferences. */
 function LayoutPreview({ phase }: { phase: RoomDemoPhase }) {
+	const t = usePreviewText();
 	const { large, cameraMoved, chatSelected, chatMoved } = getDemoLayout(phase);
 	return (
 		<section
 			className="mini-panel demo-layout-panel"
 			data-applying={phase === "layout-apply"}
-			aria-label="Layout settings preview"
+			aria-label={t("Layout settings preview")}
 		>
 			<ExtensionSettingsPreview active="layout">
 				<div className="layout-editor-v2">
@@ -530,7 +540,7 @@ function LayoutPreview({ phase }: { phase: RoomDemoPhase }) {
 					<div className="layout-object-selector-v2">
 						<button type="button" tabIndex={-1} aria-pressed={!chatSelected}>
 							<Video size={15} />
-							Video
+							{t("Video")}
 						</button>
 						<button type="button" tabIndex={-1} aria-pressed={chatSelected}>
 							<MessageCircle size={15} />
@@ -541,29 +551,33 @@ function LayoutPreview({ phase }: { phase: RoomDemoPhase }) {
 						<div className="layout-controls-v2 demo-chat-controls">
 							<div className="layout-chat-mode-segmented-v2" data-state="live">
 								<button type="button" tabIndex={-1} aria-pressed>
-									Live
+									{t("Live")}
 								</button>
 								<button type="button" tabIndex={-1} aria-pressed={false}>
-									History
+									{t("History")}
 								</button>
 							</div>
 							<DemoSlider
-								label="Chat width"
-								value="3 columns"
+								label={t("Chat width")}
+								value={t("3 columns")}
 								progress={40}
-								start="Narrow"
-								end="Wide"
+								start={t("Narrow")}
+								end={t("Wide")}
 							/>
-							<DemoSlider label="Text scale" value="Medium" progress={33} />
 							<DemoSlider
-								label="Visible messages"
-								value="Fill"
+								label={t("Text scale")}
+								value={t("Medium")}
+								progress={33}
+							/>
+							<DemoSlider
+								label={t("Visible messages")}
+								value={t("Fill")}
 								progress={100}
 								start="3"
-								end="Fill"
+								end={t("Fill")}
 							/>
 							<DemoSlider
-								label="Text opacity"
+								label={t("Text opacity")}
 								value="100%"
 								progress={100}
 								start="5%"
@@ -573,7 +587,7 @@ function LayoutPreview({ phase }: { phase: RoomDemoPhase }) {
 					) : (
 						<div className="layout-controls-v2">
 							<DemoSlider
-								label="Camera size"
+								label={t("Camera size")}
 								value={GHOST_CAM_SIZE_STEPS[large ? 3 : 2].label}
 								progress={large ? 75 : 50}
 								end="XXL"
@@ -584,11 +598,11 @@ function LayoutPreview({ phase }: { phase: RoomDemoPhase }) {
 					<div className="layout-editor-actions-v2">
 						<button type="button" tabIndex={-1}>
 							<RotateCcw size={15} />
-							Revert
+							{t("Revert")}
 						</button>
 						<button type="button" tabIndex={-1} data-demo-target="layout-apply">
 							<Check size={16} />
-							Apply
+							{t("Apply")}
 						</button>
 					</div>
 				</div>
@@ -604,10 +618,12 @@ function WatchingPreview({
 	phase: RoomDemoPhase;
 	playing: boolean;
 }) {
+	const t = usePreviewText();
 	const composing = ["compose", "typing", "send"].includes(phase);
 	const layout = getDemoLayout(phase);
 	const sent = phase === "chat" || phase === "reaction" || layout.layout;
-	const typedText = useDemoTyping(phase, playing);
+	const message = t(DEMO_MESSAGE);
+	const typedText = useDemoTyping(phase, playing, message);
 	const speakingIndex =
 		phase === "speaking" ? 0 : phase === "reaction" ? 1 : -1;
 	return (
@@ -639,18 +655,18 @@ function WatchingPreview({
 				<div className="live-chat-column live">
 					<div className="live-chat-message">
 						<span className="live-chat-name">Emma</span>
-						<span className="live-chat-text">Here we go!</span>
+						<span className="live-chat-text">{t("Here we go!")}</span>
 					</div>
 					{sent && (
 						<div className="live-chat-message">
 							<span className="live-chat-name">Alex</span>
-							<span className="live-chat-text">{DEMO_MESSAGE}</span>
+							<span className="live-chat-text">{message}</span>
 						</div>
 					)}
 					{(phase === "reaction" || layout.layout) && (
 						<div className="live-chat-message demo-reply">
 							<span className="live-chat-name">Emma</span>
-							<span className="live-chat-text">I know, right? 😂</span>
+							<span className="live-chat-text">{t("I know, right? 😂")}</span>
 						</div>
 					)}
 				</div>
@@ -659,7 +675,7 @@ function WatchingPreview({
 				<>
 					<div className="demo-shortcut">
 						<kbd>Enter</kbd>
-						<span>Open chat</span>
+						<span>{t("Open chat")}</span>
 					</div>
 					<div className="message-composer">
 						<div className="message-composer-emoji">
@@ -672,11 +688,11 @@ function WatchingPreview({
 							</button>
 						</div>
 						<input
-							aria-label="Demo message"
+							aria-label={t("Demo message")}
 							data-demo-target="message-input"
 							value={typedText}
 							readOnly
-							placeholder="Type a quick reaction"
+							placeholder={t("Type a quick reaction")}
 							tabIndex={-1}
 						/>
 						<button
@@ -717,6 +733,7 @@ function RoomScene({
 	phase: RoomDemoPhase;
 	playing: boolean;
 }) {
+	const t = usePreviewText();
 	const [shadowRoot, setShadowRoot] = useState<ShadowRoot | null>(null);
 	const attach = useCallback((element: HTMLDivElement | null) => {
 		if (element)
@@ -854,7 +871,7 @@ function RoomScene({
 								<section
 									className="mini-panel"
 									id={panelId}
-									aria-label="AniDachi controls preview"
+									aria-label={t("AniDachi controls preview")}
 								>
 									<div className="panel-header">
 										<div className="panel-account">
@@ -891,30 +908,27 @@ function RoomScene({
 										>
 											<span>
 												{roomActive
-													? "End room"
+													? t("End room")
 													: creating
-														? "Creating…"
-														: "Create room"}
+														? t("Creating…")
+														: t("Create room")}
 											</span>
 										</button>
 										{roomActive && (
 											<div className="panel-action-icons">
-												<button
-													type="button"
-													className={`panel-icon-action reveal-action${copied ? " success" : ""}`}
-													data-demo-target="copy"
-													tabIndex={-1}
-												>
-													{copied ? <Check size={14} /> : <Copy size={14} />}
-												</button>
+												<RoomShareExample
+													open={phase === "copy-link" || copied}
+													copied={copied}
+												/>
 												<button
 													type="button"
 													className="panel-icon-action reveal-action"
 													data-demo-target="invite-menu"
+													data-friends-toggle=""
 													aria-label={
 														invitePanelOpen
-															? "Close friends and groups"
-															: "Invite friends and groups"
+															? t("Close friends and groups")
+															: t("Invite friends and groups")
 													}
 													aria-expanded={invitePanelOpen}
 													tabIndex={-1}
@@ -940,8 +954,8 @@ function RoomScene({
 											entry={{
 												provider: "crunchyroll",
 												providerLabel: "Crunchyroll",
-												title: "A Quiet Evening",
-												episodeTitle: "E4 · Start Line",
+												title: t("A Quiet Evening"),
+												episodeTitle: t("E4 · Start Line"),
 												itemKind: "series",
 												currentTime: 241,
 												duration: 1470,
@@ -970,6 +984,7 @@ function SceneNarrative({
 	scene: keyof typeof SCENES;
 	className: string;
 }) {
+	const tr = useTranslate();
 	return (
 		<div className={`${styles.copyStack} ${className}`}>
 			{SCENE_NUMBERS.map((number) => (
@@ -981,13 +996,16 @@ function SceneNarrative({
 				>
 					<h3 className={styles.chapterHeading}>
 						<span className={styles.chapterCount}>
-							<span className="sr-only">Step </span>
+							<span className="sr-only">{tr("Step")} </span>
 							{number}
-							<span className="sr-only"> of {SCENE_NUMBERS.length}</span>
+							<span className="sr-only">
+								{" "}
+								{tr("of")} {SCENE_NUMBERS.length}
+							</span>
 						</span>
-						<span>{SCENES[number].heading}</span>
+						<span>{tr(SCENES[number].heading)}</span>
 					</h3>
-					<p>{SCENES[number].text}</p>
+					<p>{tr(SCENES[number].text)}</p>
 				</div>
 			))}
 		</div>
@@ -1003,6 +1021,7 @@ export function ChromeExtensionRoomDemo({
 }) {
 	const ref = useRef<HTMLDivElement>(null);
 	const videoRef = useRef<HTMLVideoElement>(null);
+	const tr = useTranslate();
 	const [visible, setVisible] = useState(false);
 	useLayoutEffect(() => {
 		const demo = ref.current;
@@ -1058,7 +1077,7 @@ export function ChromeExtensionRoomDemo({
 		<div
 			className={styles.demo}
 			ref={ref}
-			aria-label="Watch together walkthrough"
+			aria-label={tr("Watch together walkthrough")}
 		>
 			<div className={styles.presentationHeader}>
 				<h2 className={styles.presentationTitle}>{title}</h2>
@@ -1086,7 +1105,7 @@ export function ChromeExtensionRoomDemo({
 				<RoomScene phase={phase} playing={visible && reducedMotion === false} />
 			</div>
 			<span className={styles.comingSoon} aria-hidden="true">
-				Coming soon
+				{tr("Coming soon")}
 			</span>
 			<SceneNarrative scene={scene} className={styles.mobileCaption} />
 		</div>

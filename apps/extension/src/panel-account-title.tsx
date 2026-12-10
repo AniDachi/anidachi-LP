@@ -1,3 +1,4 @@
+import { roomText } from "./i18n/room";
 import { useLayoutEffect, useRef } from "react";
 import type { AuthenticatedUserPlan } from "./auth-tokens";
 import { loadPanelFont } from "./panel-font";
@@ -70,14 +71,14 @@ export function PanelAccountTitle({
 
 	return (
 		<div className="panel-account-title-row">
-			{loadingIdentity ? <span className="panel-account-name-placeholder" aria-label="Loading account" /> : <strong className="panel-account-name" ref={nameRef} title={displayName}>
+			{loadingIdentity ? <span className="panel-account-name-placeholder" aria-label={roomText().loadingAccount} /> : <strong className="panel-account-name" ref={nameRef} title={displayName}>
 				{displayName}
 			</strong>}
 			{plan && planText ? (
 				<span className={`plan-badge ${plan}`} ref={planRef}>
 					{planText}
 				</span>
-			) : loading ? <span className="panel-plan-placeholder" aria-label="Loading plan" /> : null}
+			) : loading ? <span className="panel-plan-placeholder" aria-label={roomText().loadingPlan} /> : null}
 		</div>
 	);
 }

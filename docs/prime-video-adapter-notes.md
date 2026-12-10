@@ -1,5 +1,28 @@
 # Prime Video adapter notes
 
+## Regional links with the language first
+
+Prime Video can place the display language before the region, as in
+`/-/pt_BR/region/na/tv` and `/-/pt/region/na/detail/<title>`. On
+`primevideo.com`, recognize both prefix orders for browsing and exact title
+detection. Keep the observed same-origin URL for reading catalog pages and use
+its region for episode pagination. Playback still requires matching SDK and
+page evidence.
+
+Before sending an exact title link to rooms or history, remove only the leading
+display language in the new order. The shared link keeps the same origin,
+region, title path and identifier. The recipient's Prime settings can determine
+the display language. This keeps invitations, resume, the existing SQL
+constraint and older clients on the same format. Existing region-first and
+language-only links retain their original form. There is no new marketplace,
+host permission, persisted field or migration. Older extensions still need an
+update to detect a language-first regional page in their own browser.
+
+For acceptance, check both URL orders, host and guest entry, a change of
+episode, return to video and history resume. Public catalog checks do not prove
+playback availability for a signed-in Brazilian account.
+
+
 ## Rooms in the Prime catalog
 
 After the server confirms membership, closing the player moves the existing pill

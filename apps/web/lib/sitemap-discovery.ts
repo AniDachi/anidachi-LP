@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { MetadataRoute } from "next";
 import { INTERNAL_TOOL_APP_SEGMENTS } from "@/lib/internal-tool-routes";
-import { hreflangPairFor } from "@/lib/hreflang";
+import { englishPath, localizedPaths } from "@/lib/hreflang";
 import { getStaticPageContentDate } from "@/lib/sitemap-lastmod";
 
 const APP_DIR = path.join(process.cwd(), "app");
@@ -16,6 +16,7 @@ const EXCLUDED_URL_PATHS = new Set([
   "/checkout",
   "/login",
   "/uninstall",
+  "/room-code",
   "/join",
   "/join/complete",
   "/friends",
@@ -217,18 +218,17 @@ export function staticPathsToSitemapEntries(
   return urlPaths.map((urlPath) => {
     const meta = inferSitemapMeta(urlPath);
     const lastModified = getContentDate(urlPath);
-    const pair = hreflangPairFor(urlPath);
+    const paths = localizedPaths(englishPath(urlPath));
     return {
       url: `${siteUrl}${urlPath}`,
       ...(lastModified ? { lastModified } : {}),
-      // English and German versions list each other, plus x-default (English).
-      ...(pair
+      // Only publish reciprocal links for real translations.
+      ...(Object.keys(paths).length > 1
         ? {
             alternates: {
               languages: {
-                en: `${siteUrl}${pair.en}`,
-                de: `${siteUrl}${pair.de}`,
-                "x-default": `${siteUrl}${pair.en}`,
+                ...Object.fromEntries(Object.entries(paths).map(([lang, path]) => [lang, siteUrl + path])),
+                "x-default": siteUrl + paths.en,
               },
             },
           }

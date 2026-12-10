@@ -1,4 +1,6 @@
 "use client";
+import { LocalizedFooter } from "./localized-footer";
+import { useSiteLanguage } from "./site-language";
 
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
@@ -33,7 +35,7 @@ function minimalChromeForPath(pathname: string): MinimalChromeConfig | null {
 export function ConditionalNav({ marketingNav }: { marketingNav: ReactNode }) {
   const pathname = usePathname();
   if (process.env.NODE_ENV === "development" && pathname === "/dev/mobile-install") return null;
-  if (pathname === "/uninstall") return null;
+  if (pathname === "/uninstall" || pathname === "/room-code") return null;
   if (pathname === "/account" || pathname.startsWith("/account/") ||
       (process.env.NODE_ENV === "development" && ["/dev/billing", "/dev/watch-library"].includes(pathname))) return null;
   const minimal = minimalChromeForPath(pathname);
@@ -50,13 +52,14 @@ export function ConditionalNav({ marketingNav }: { marketingNav: ReactNode }) {
 }
 
 export function ConditionalFooter({ marketingFooter }: { marketingFooter: ReactNode }) {
+  const lang=useSiteLanguage();
   const pathname = usePathname();
   if (process.env.NODE_ENV === "development" && pathname === "/dev/mobile-install") return null;
-  if (pathname === "/uninstall") return null;
+  if (pathname === "/uninstall" || pathname === "/room-code") return null;
   if (pathname === "/account" || pathname.startsWith("/account/") ||
       (process.env.NODE_ENV === "development" && ["/dev/billing", "/dev/watch-library"].includes(pathname))) return null;
   if (minimalChromeForPath(pathname)) {
     return null;
   }
-  return marketingFooter;
+  return lang==="en"?marketingFooter:<LocalizedFooter lang={lang}/>;
 }

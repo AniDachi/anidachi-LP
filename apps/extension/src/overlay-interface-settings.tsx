@@ -1,3 +1,4 @@
+import { settingsText } from "./i18n/settings";
 import { AudioLines, MousePointer2, VolumeX } from "lucide-react";
 import {
 	type KeyboardEvent as ReactKeyboardEvent,
@@ -59,16 +60,16 @@ const MAIN_CONTROL_OPTIONS: ReadonlyArray<{
 	label: string;
 	value: MainControlVisibility;
 }> = [
-	{ label: "Auto hide", value: "auto-hide" },
-	{ label: "Always visible", value: "always-visible" },
+	{ get label() { return settingsText().autoHide; }, value: "auto-hide" },
+	{ get label() { return settingsText().alwaysVisible; }, value: "always-visible" },
 ];
 
 const PARTICIPANT_PILL_OPTIONS: ReadonlyArray<{
 	label: string;
 	value: ParticipantPillVisibility;
 }> = [
-	{ label: "Smart", value: "smart" },
-	{ label: "Always visible", value: "always-visible" },
+	{ get label() { return settingsText().smart; }, value: "smart" },
+	{ get label() { return settingsText().alwaysVisible; }, value: "always-visible" },
 ];
 
 export interface InterfaceSettingsPanelProps {
@@ -107,7 +108,7 @@ export function InterfaceSettingsPanel({
 			<div className="interface-settings-controls">
 				<InterfaceSegmentedControl
 					disabled={!ready}
-					label="Main control"
+					label={settingsText().mainControl}
 					onSelect={(mainControlVisibility) =>
 						onChange({ mainControlVisibility })
 					}
@@ -116,7 +117,7 @@ export function InterfaceSettingsPanel({
 				/>
 				<InterfaceSegmentedControl
 					disabled={!ready}
-					label="Participant pills"
+					label={settingsText().pills}
 					onSelect={(participantPillVisibility) =>
 						onChange({ participantPillVisibility })
 					}
@@ -229,7 +230,7 @@ function InterfacePreview({
 							<strong className="interface-settings-participant-name">
 								{participantNames[index]}
 							</strong>
-							<small>{index === 0 ? "Speaking" : "In room"}</small>
+							<small>{index === 0 ? settingsText().speaking : settingsText().inRoom}</small>
 						</span>
 						{index === 0 && moment === "speaking" ? (
 							<AudioLines

@@ -1,3 +1,5 @@
+import { startLanguageSync } from "./i18n/storage";
+import { notificationsText } from "./i18n/notifications";
 import {
   type AccountInboxResponse,
   DevicePushSubscriptionResponseSchema,
@@ -123,11 +125,11 @@ export function buildInboxNotificationPlan(
     return {
       title:
         roomInvites === invitations.length
-          ? `${invitations.length} watch invitations`
+          ? notificationsText().invitations(invitations.length)
           : friendRequests === invitations.length
-            ? `${invitations.length} friend requests`
-            : `${invitations.length} new invitations`,
-      message: "Open AniDachi to view them.",
+            ? notificationsText().requests(invitations.length)
+            : notificationsText().newInvites(invitations.length),
+      message: notificationsText().viewAll,
       itemKeys: invitations.map(itemKey),
     };
   }
@@ -136,24 +138,24 @@ export function buildInboxNotificationPlan(
   if (!invitation) return null;
   if (invitation.kind === "friend-request") {
     return {
-      title: `${invitation.sender.displayName} sent you a friend request`,
-      message: "Open AniDachi to respond.",
+      title: notificationsText().friendRequest(invitation.sender.displayName),
+      message: notificationsText().respond,
       itemKeys: [itemKey(invitation)],
     };
   }
   if (invitation.state === "missed") {
     return {
-      title: `You missed a watch invitation from ${invitation.sender.displayName}`,
-      message: "Open AniDachi to view it.",
+      title: notificationsText().missed(invitation.sender.displayName),
+      message: notificationsText().view,
       itemKeys: [itemKey(invitation)],
     };
   }
   return {
     title:
       invitation.targetKind === "group"
-        ? `${invitation.sender.displayName} invited you to watch with a group`
-        : `${invitation.sender.displayName} invited you to watch together`,
-    message: "Open AniDachi to view the invitation.",
+        ? notificationsText().group(invitation.sender.displayName)
+        : notificationsText().together(invitation.sender.displayName),
+    message: notificationsText().viewInvitation,
     itemKeys: [itemKey(invitation)],
   };
 }
@@ -219,7 +221,7 @@ export async function requestRoomInviteNotificationStatus(): Promise<RoomInviteN
     roomInviteNotificationMessage("status"),
   )) as RoomInviteNotificationMessageResponse;
   if (!response?.ok) {
-    throw new Error(response?.error ?? "Could not read notification settings");
+    throw new Error(response?.error ?? notificationsText().readFailed);
   }
   return response.status;
 }
@@ -231,7 +233,7 @@ export async function setRoomInviteNotificationsEnabled(
     roomInviteNotificationMessage(enabled ? "enable" : "disable"),
   )) as RoomInviteNotificationMessageResponse;
   if (!response?.ok) {
-    throw new Error(response?.error ?? "Could not update notification settings");
+    throw new Error(response?.error ?? notificationsText().updateFailed);
   }
   return response.status;
 }
@@ -260,7 +262,7 @@ export async function handleRoomInviteNotificationMessage(
   } catch (error) {
     return {
       ok: false,
-      error: error instanceof Error ? error.message : "Notification settings failed",
+      error: error instanceof Error ? error.message : notificationsText().settingsFailed,
     };
   }
 }
@@ -436,6 +438,7 @@ async function reconcileInboxNotificationNow(
       permissionGranted &&
       Boolean(chrome.notifications);
     if (canDisplayNotification) {
+      await startLanguageSync();
       const plan = buildInboxNotificationPlan(inbox, pruned);
       if (plan) {
         if (!(await isCurrentReconciliation(tokens.user.id, expectedAuthSessionEpoch))) return false;
@@ -724,7 +727,7 @@ async function registerPushSubscriptionFromApi(
       body: JSON.stringify(request),
       signal,
     });
-    if (!response.ok) throw await pushHttpError(response, "Failed to enable notifications");
+    if (!response.ok) throw await pushHttpError(response, notificationsText().enableFailed);
     return DevicePushSubscriptionResponseSchema.parse(await response.json());
   }, "PUSH_SUBSCRIPTION_TIMEOUT");
 }
@@ -736,7 +739,7 @@ async function revokePushSubscriptionFromApi(accessToken: string, deviceId: stri
       { method: "DELETE", credentials: "omit", headers: createWebsiteRoomHeaders(accessToken), signal },
     );
     if (!response.ok && response.status !== 404) {
-      throw await pushHttpError(response, "Failed to disable notifications");
+      throw await pushHttpError(response, notificationsText().disableFailed);
     }
   }, "PUSH_SUBSCRIPTION_TIMEOUT");
 }

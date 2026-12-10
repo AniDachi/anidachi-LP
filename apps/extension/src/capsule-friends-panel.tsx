@@ -1,3 +1,5 @@
+import { systemNotice } from "./i18n/feedback";
+import { friendsText } from "./i18n/friends";
 import {
 	useEffect,
 	useId,
@@ -191,10 +193,10 @@ export function CapsuleFriendsPanel({
 			linkCache.value = next;
 			if (mounted.current) {
 				setFriendLink(next);
-				setStatus("New invitation link ready. Only one person can use it.");
+				setStatus(friendsText().linkReady);
 			}
 		} catch {
-			if (mounted.current) setLinkError("Could not create a link. Try again.");
+			if (mounted.current) setLinkError(friendsText().linkFailed);
 		} finally {
 			if (linkCache.pending === pending) linkCache.pending = null;
 			linkBusyRef.current = false;
@@ -232,7 +234,7 @@ export function CapsuleFriendsPanel({
 			await navigator.clipboard.writeText(friendLink.url);
 			if (!mounted.current || attempt !== copyAttempt.current) return;
 			setCopied(true);
-			setStatus("Invitation link copied. Send it to one friend.");
+			setStatus(friendsText().linkCopied);
 			copyReset.current = setTimeout(() => {
 				setCopied(false);
 				copyReset.current = null;
@@ -248,7 +250,7 @@ export function CapsuleFriendsPanel({
 		requestAnimationFrame(() =>
 			panel
 				?.querySelector<HTMLButtonElement>(
-					'[aria-label="Invite friends and groups"]',
+					'[data-friends-toggle]',
 				)
 				?.focus(),
 		);
@@ -263,7 +265,7 @@ export function CapsuleFriendsPanel({
 		const opener = panel
 			.closest(".mini-panel")
 			?.querySelector<HTMLButtonElement>(
-				'[aria-label="Close friends and groups"]',
+				'[data-friends-toggle]',
 			);
 		if (!opener) return;
 		const align = () => {
@@ -342,7 +344,7 @@ export function CapsuleFriendsPanel({
 					className="capsule-friends-panel"
 					data-open={open}
 					style={{ "--cf-origin": `${a}px` } as CSSProperties}
-					aria-label={adding ? "Add friend" : "Friends and groups"}
+					aria-label={adding ? friendsText().add : friendsText().friendsAndGroups}
 					onKeyDown={(event) => {
 						if (event.key === "Escape") {
 							event.preventDefault();
@@ -415,17 +417,17 @@ export function CapsuleFriendsPanel({
 								<button
 									type="button"
 									className="cf-back"
-									aria-label="Back to friends and groups"
+									aria-label={friendsText().back}
 									onClick={returnToList}
 								>
 									<ArrowLeft size={15} />
-									<span>Add friend</span>
+									<span>{friendsText().add}</span>
 								</button>
 							) : (
 								<div
 									className="cf-tabs"
 									role="tablist"
-									aria-label="Invitation lists"
+									aria-label={friendsText().lists}
 								>
 									{(["friends", "groups"] as const).map((value) => (
 										<button
@@ -461,7 +463,7 @@ export function CapsuleFriendsPanel({
 												}
 											}}
 										>
-											{value === "friends" ? "Friends" : "Groups"}
+											{value === "friends" ? friendsText().friends : friendsText().groups}
 										</button>
 									))}
 								</div>
@@ -473,19 +475,19 @@ export function CapsuleFriendsPanel({
 									onClick={openAddFriend}
 								>
 									<UserPlus size={14} strokeWidth={1.7} />
-									<span>Add friend</span>
+									<span>{friendsText().add}</span>
 								</button>
 							)}
 						</header>
 						{adding ? (
 							<div className="cf-add-screen">
-								<p>Only one person can use this link.</p>
+								<p>{friendsText().singleUse}</p>
 								<div className="cf-link-field">
 									<input
 										readOnly
-										aria-label="Friend invitation link"
+										aria-label={friendsText().friendLink}
 										placeholder={
-											linkBusy ? "Preparing your link…" : "Invitation link"
+											linkBusy ? friendsText().preparing : friendsText().inviteLink
 										}
 										value={friendLink?.url ?? ""}
 										onFocus={(event) => event.currentTarget.select()}
@@ -509,17 +511,17 @@ export function CapsuleFriendsPanel({
 										) : (
 											<Copy size={15} />
 										)}
-										<span>{copied ? "Copied" : "Copy link"}</span>
+										<span>{copied ? friendsText().copied : friendsText().copyLink}</span>
 									</span>
 								</button>
 								{copyError && (
 									<p className="cf-error" role="alert">
-										Could not copy. Select the link and copy it manually.
+										{friendsText().copyManually}
 									</p>
 								)}
 								{linkError && (
 									<p className="cf-error" role="alert">
-										{linkError}
+										{systemNotice(linkError)}
 									</p>
 								)}
 								<div className="cf-link-footer">
@@ -527,10 +529,10 @@ export function CapsuleFriendsPanel({
 										type="button"
 										className="cf-new-link"
 										disabled={linkBusy}
-										title="Create a link for another friend"
+										title={friendsText().another}
 										onClick={() => void createLink()}
 									>
-										{linkError ? "Try again" : "New link"}
+										{linkError ? friendsText().tryAgain : friendsText().newLink}
 									</button>
 								</div>
 							</div>
@@ -538,13 +540,13 @@ export function CapsuleFriendsPanel({
 							<>
 								{notice?.tone === "error" && (
 									<div className="cf-list-notice" role="alert">
-										<span>{notice.message}</span>
+										<span>{systemNotice(notice.message)}</span>
 										<button
 											type="button"
 											disabled={loading}
 											onClick={onRefresh}
 										>
-											Retry
+											{friendsText().retry}
 										</button>
 									</div>
 								)}
@@ -553,10 +555,10 @@ export function CapsuleFriendsPanel({
 									<input
 										type="search"
 										aria-label={
-											mode === "friends" ? "Search friends" : "Search groups"
+											mode === "friends" ? friendsText().searchFriends : friendsText().searchGroups
 										}
 										placeholder={
-											mode === "friends" ? "Search friends" : "Search groups"
+											mode === "friends" ? friendsText().searchFriends : friendsText().searchGroups
 										}
 										value={queries[mode]}
 										onChange={(event) =>
@@ -579,7 +581,7 @@ export function CapsuleFriendsPanel({
 										<div
 											className="cf-loading"
 											role="status"
-											aria-label="Loading friends and groups"
+											aria-label={friendsText().loading}
 										>
 											{[0, 1, 2].map((index) => (
 												<div className="cf-skeleton" key={index}>
@@ -619,7 +621,7 @@ export function CapsuleFriendsPanel({
 															<strong>{user.displayName}</strong>
 															<small data-error={model.state === "error"}>
 																{model.detail ??
-																	(user.handle ? `@${user.handle}` : "Friend")}
+																	(user.handle ? `@${user.handle}` : friendsText().friend)}
 															</small>
 														</span>
 													</div>
@@ -651,8 +653,8 @@ export function CapsuleFriendsPanel({
 															<small data-error={model.state === "error"}>
 																{model.detail ??
 																	(model.inRoomCount
-																		? `${model.inRoomCount}/${group.members.length} in room`
-																		: `${group.members.length} ${group.members.length === 1 ? "member" : "members"}`)}
+																		? friendsText().inRoomCount(model.inRoomCount, group.members.length)
+																		: friendsText().memberCount(group.members.length))}
 															</small>
 														</span>
 													</div>
@@ -671,10 +673,10 @@ export function CapsuleFriendsPanel({
 											<div className="cf-empty">
 												<strong>
 													{query
-														? "No matches"
+														? friendsText().noMatches
 														: mode === "friends"
-															? "No friends yet"
-															: "No groups yet"}
+															? friendsText().noFriends
+															: friendsText().noGroups}
 												</strong>
 												{query ? (
 													<button
@@ -686,12 +688,12 @@ export function CapsuleFriendsPanel({
 															}))
 														}
 													>
-														Clear search
+														{friendsText().clearSearch}
 													</button>
 												) : mode === "friends" ? (
 													<button type="button" onClick={openAddFriend}>
 														<UserPlus size={14} />
-														Add friend
+														{friendsText().add}
 													</button>
 												) : null}
 											</div>
@@ -700,7 +702,7 @@ export function CapsuleFriendsPanel({
 							</>
 						)}
 						<span className="cf-sr" role="status" aria-live="polite">
-							{status || (notice?.tone !== "error" ? notice?.message : "")}
+							{systemNotice(status || (notice?.tone !== "error" ? notice?.message : ""))}
 						</span>
 					</div>
 				</section>

@@ -1,7 +1,10 @@
+import { richText } from "./i18n/rich";
+import { mediaText } from "./i18n/media";
+import { tourText } from "./i18n/tour";
 import {
 	ArrowUpRight,
 	ChevronRight,
-	Copy,
+	Link2,
 	Eye,
 	EyeOff,
 	PanelsTopLeft,
@@ -44,7 +47,7 @@ import {
 	registerPlayerIntroductionRoot,
 } from "./player-onboarding-input";
 import { PracticePanel } from "./player-onboarding-panel";
-import { PLAYER_INTRODUCTION_MESSAGE, POPUP_HOST_INTRODUCTION_MESSAGE } from "./player-onboarding-storage";
+import { isHostStep, PLAYER_INTRODUCTION_MESSAGE, POPUP_HOST_INTRODUCTION_MESSAGE } from "./player-onboarding-storage";
 import { playerOnboardingStyles } from "./player-onboarding-styles";
 import type { VideoAdapter } from "./source-adapters/core/types";
 import type { useAccountHostingStatus } from "./use-account-hosting-status";
@@ -105,65 +108,6 @@ export function getPlayerIntroductionOffer(
 	return "retry";
 }
 
-const copy = {
-	launcher: {
-		title: (
-			<>
-				Welcome to <br />
-				<em>AniDachi</em>
-			</>
-		),
-		text: "Watch together with friends.\nClick the icon to get started.",
-	},
-	create: {
-		title: (
-			<>
-				Your <em>room</em>
-				<br />
-				starts here.
-			</>
-		),
-		text: "Start a room and invite your friends.\nYour friends join free.",
-	},
-	invite: {
-		title: (
-			<>
-				Invite a <br />
-				<em>friend.</em>
-			</>
-		),
-		text: "Share the link with your friends.\nWatch, chat and react together.",
-	},
-	return: {
-		title: <>Back to <em>video.</em></>,
-		text: "When you browse the catalog, your room stays in the AniDachi capsule. While the host has a video open, guests can click Back to video to return to it.",
-	},
-	chat: {
-		title: (
-			<>
-				Chat with <em>Enter.</em>
-			</>
-		),
-		text: "Press Enter to open chat while watching.",
-	},
-	camera: {
-		title: (
-			<>
-				Camera <em>&amp; mic.</em>
-			</>
-		),
-		text: "Talk with friends while you watch.",
-	},
-	settings: {
-		title: (
-			<>
-				Make it <em>yours.</em>
-			</>
-		),
-		text: "Your reactions, your layout, your preferences.",
-	},
-};
-
 export function PlayerOnboarding(props: PlayerOnboardingProps) {
 	const latest = useRef(props);
 	latest.current = props;
@@ -179,6 +123,8 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 	const root = useRef<HTMLDivElement>(null),
 		tip = useRef<HTMLElement>(null);
 	const close = useRef<(resume: boolean) => void>(() => {});
+	const finishHostTour = useRef<(() => void) | null>(null);
+	const retryHostTour = useRef<(() => void) | null>(null);
 	const [layout, setLayout] = useState<{
 		hole: { x: number; y: number; w: number; h: number };
 		tip: CSSProperties;
@@ -238,6 +184,7 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 	const finish = () => {
 		if (finishing.current || step !== "settings" || !root.current) return;
 		finishing.current = true;
+		finishHostTour.current?.();
 		const { width, height } = root.current.getBoundingClientRect();
 		const size = Math.max(1, Math.min(height * 0.56, width * 0.48, 420));
 		root.current.focus({ preventScroll: true });
@@ -267,15 +214,94 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 		};
 	}, [exit]);
 
+	// A catalog has a detached placeholder video. The confirmed host session
+	// owns this tour, so replacing the player must not reset or pause it.
 	useEffect(() => {
-		const { adapter, roomId, popupHostId } = props;
-		if (!props.ready || (roomId && !popupHostId)) return;
-		const hostTour = Boolean(roomId && popupHostId);
+		const { roomId, popupHostId: owner } = props;
+		const surface = root.current;
+		if (!props.ready || !roomId || !owner || !surface) return;
+		let disposed = false, requested = false, shown = false, dismissed = false;
+		const message = { type: POPUP_HOST_INTRODUCTION_MESSAGE, roomId, owner };
+		const visible = () => {
+			const rect = surface.getBoundingClientRect();
+			return !disposed && latest.current.ready && latest.current.roomId === roomId &&
+				latest.current.popupHostId === owner && document.visibilityState === "visible" &&
+				rect.width >= 600 && rect.height >= 340;
+		};
+		const hide = () => {
+			if (!shown) return;
+			shown = false;
+			finishHostTour.current = null;
+			finishing.current = false;
+			setExit(null);
+			setStep(null);
+			latest.current.onActiveChange(false);
+		};
+		const check = async () => {
+			if (requested || dismissed || shown || !visible()) return;
+			requested = true;
+			try {
+				const result = await chrome.runtime.sendMessage({ ...message, action: "claim" });
+				if (result?.allowed !== true || disposed || shown || dismissed) return;
+				if (!visible()) {
+					requested = false;
+					return;
+				}
+				shown = true;
+				finishHostTour.current = () => {
+					dismissed = true;
+					finishHostTour.current = null;
+					void chrome.runtime.sendMessage({ ...message, action: "finish" }).catch(() => {});
+				};
+				close.current = () => {
+					finishHostTour.current?.();
+					hide();
+				};
+				setStep(isHostStep(result.step) ? result.step : "invite");
+				latest.current.onActiveChange(true);
+			} catch {
+				// Losing the extension context must leave the room usable.
+			}
+		};
+		const resize = new ResizeObserver(check);
+		retryHostTour.current = () => {
+			requested = false;
+			void check();
+		};
+		resize.observe(surface);
+		document.addEventListener("visibilitychange", check);
+		void check();
+		return () => {
+			disposed = true;
+			retryHostTour.current = null;
+			resize.disconnect();
+			document.removeEventListener("visibilitychange", check);
+			// Navigation can remount the overlay. Only an explicit exit ends the tour.
+			hide();
+		};
+	}, [props.ready, props.roomId, props.popupHostId]);
+
+	// The creation receipt may arrive after the first room snapshot.
+	useEffect(() => {
+		if (props.popupTourRoom && props.popupTourRoom === latest.current.roomId)
+			retryHostTour.current?.();
+	}, [props.popupTourRoom]);
+
+	useEffect(() => {
+		if (!finishHostTour.current || !isHostStep(step)) return;
+		void chrome.runtime.sendMessage({
+			type: POPUP_HOST_INTRODUCTION_MESSAGE, action: "progress",
+			roomId: props.roomId, owner: props.popupHostId, step,
+		}).catch(() => {});
+	}, [step, props.roomId, props.popupHostId]);
+
+	useEffect(() => {
+		const { adapter } = props;
+		if (!props.ready || props.roomId) return;
 		let disposed = false,
 			attempted = false,
 			shown = false,
 			wasPlaying = false;
-		let attemptedWithMarker = false;
 		let fingerprint: string | null = null;
 		let warmup: { fingerprint: string; startedAt: number } | null = null;
 		const safe = () =>
@@ -285,7 +311,7 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 			adapter.getPlaybackSnapshot().phase === "content";
 		const available = () =>
 			safe() &&
-			(hostTour ? latest.current.roomId === roomId && latest.current.popupHostId === popupHostId : !latest.current.roomId && latest.current.canStart()) &&
+			!latest.current.roomId && latest.current.canStart() &&
 			document.visibilityState === "visible" &&
 			adapter.video.readyState >= 2 &&
 			!!root.current &&
@@ -302,7 +328,7 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 			setStep(null);
 			latest.current.onActiveChange(false);
 			if (
-				resume && !hostTour &&
+				resume &&
 				wasPlaying &&
 				!latest.current.roomId &&
 				safe() &&
@@ -319,19 +345,16 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 				// backgrounded; only a changed player/source or real room ends the tour.
 				if (
 					!safe() ||
-					latest.current.roomId !== roomId ||
-					latest.current.popupHostId !== popupHostId ||
+					latest.current.roomId ||
 					adapter.getFingerprint() !== fingerprint
 				) {
 					stop(false);
 					return;
 				}
-				if (!hostTour && adapter.getPlaybackSnapshot().playing) adapter.pause();
+				if (adapter.getPlaybackSnapshot().playing) adapter.pause();
 				return;
 			}
-			// A live snapshot can arrive before the popup creation receipt is saved.
-			const hasMarker = hostTour && latest.current.popupTourRoom === roomId;
-			if (attempted && (!hasMarker || attemptedWithMarker)) return;
+			if (attempted) return;
 			if (!available() || !frameReady()) {
 				warmup = null;
 				return;
@@ -345,11 +368,8 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 			// after this wait so navigation/loading does not consume the one-time tour.
 			if (performance.now() - warmup.startedAt < VIDEO_WARMUP_MS) return;
 			attempted = true;
-			attemptedWithMarker = hasMarker;
 			try {
-				const result = await chrome.runtime.sendMessage(hostTour ? {
-					type: POPUP_HOST_INTRODUCTION_MESSAGE, action: "claim", roomId, owner: popupHostId,
-				} : { type: PLAYER_INTRODUCTION_MESSAGE });
+				const result = await chrome.runtime.sendMessage({ type: PLAYER_INTRODUCTION_MESSAGE });
 				if (
 					result?.allowed !== true ||
 					!available() ||
@@ -359,10 +379,10 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 				)
 					return;
 				fingerprint = source;
-				wasPlaying = !hostTour && adapter.getPlaybackSnapshot().playing;
+				wasPlaying = adapter.getPlaybackSnapshot().playing;
 				if (wasPlaying) adapter.pause();
 				shown = true;
-				setStep(hostTour ? "invite" : "launcher");
+				setStep("launcher");
 				latest.current.onActiveChange(true);
 			} catch {
 				/* A lost extension context must leave the player usable. */
@@ -400,7 +420,7 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 			document.removeEventListener("visibilitychange", update);
 			window.removeEventListener("pagehide", hide);
 		};
-	}, [props.adapter, props.ready, props.roomId, props.popupHostId]);
+	}, [props.adapter, props.ready, props.roomId]);
 
 	useEffect(() => {
 		if (!active || !root.current) return;
@@ -421,7 +441,7 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 			if (event.key === "Escape") {
 				if (composer) {
 					composer
-						.querySelector<HTMLButtonElement>('[aria-label="Close message"]')
+						.querySelector<HTMLButtonElement>('[data-close-practice-message]')
 						?.click();
 					return;
 				}
@@ -610,7 +630,8 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 		(props.showCatalogTip || item !== "return") &&
 		(!props.roomId || (item !== "launcher" && item !== "create"))
 	);
-	const details = step ? copy[step] : null;
+	const details = step ? richText().steps[step] : null;
+	const welcomeHost = step === "invite" && Boolean(props.roomId);
 	const progress = step ? steps.indexOf(step) + 1 : 0;
 	const afterInvite = () => setStep(props.showCatalogTip ? "return" : "chat");
 	const offer = getPlayerIntroductionOffer(
@@ -619,7 +640,7 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 		props.accountHostingTime,
 	);
 	const dailyAccess = props.accountHostingTime?.status?.access;
-	const dailyAllowance = dailyAccess?.kind === "daily_free" ? `Free includes ${dailyAccess.budgetSeconds / 60} host minutes per UTC day.` : "Free hosting time is shared across rooms each UTC day.";
+	const dailyAllowance = dailyAccess?.kind === "daily_free" ? tourText().freeMinutes(dailyAccess.budgetSeconds / 60) : tourText().sharedTime;
 	const h = layout?.hole;
 	const chatClosed = step === "chat" && chatPhase === "closed";
 	// Dim the surrounding controls as well as the video. The visual masks
@@ -683,14 +704,14 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 							{step === "return" && (
 								<button type="button" className="tour-return-tab" data-tour-target="return"
 									onClick={() => setStep("chat")}>
-									<Play size={13} fill="currentColor" aria-hidden /> Back to video
+									<Play size={13} fill="currentColor" aria-hidden />{tourText().back}
 								</button>
 							)}
 							<button
 								className="top-bubble"
 								type="button"
 								data-tour-target="launcher"
-								aria-label="Open AniDachi controls"
+								aria-label={tourText().open}
 								aria-expanded={step !== "launcher" && step !== "chat"}
 								tabIndex={step === "launcher" ? 0 : -1}
 								onClick={() => {
@@ -762,21 +783,21 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 								}
 								label={
 									step === "launcher"
-										? "Start here!"
+										? tourText().start
 										: step === "create"
-											? "Click to create"
+											? tourText().createHint
 											: step === "invite"
-												? "Try either one"
+												? tourText().inviteHint
 												: step === "camera"
-													? "Click either to continue"
-													: step === "return" ? "Try it here" : "Explore the settings"
+													? tourText().either
+													: step === "return" ? tourText().tryHere : tourText().explore
 								}
 							/>
 						)}
 						<button
 							type="button"
 							className="tour-close"
-							aria-label="Close tour"
+							aria-label={tourText().close}
 							onClick={() => close.current(true)}
 						>
 							<X size={20} />
@@ -786,34 +807,40 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 							className={`tour-tip tour-step-${step}`}
 							style={layout?.tip ?? { visibility: "hidden" }}
 							role="dialog"
-							aria-label="AniDachi guided tour"
+							aria-label={tourText().title}
 							{...overlayHotkeyBoundaryProps}
 							{...overlayInteractionBoundaryProps}
 						>
 							{details && (
 								<>
 									{step === "settings" && (
-										<div className="tour-eyebrow">Explore the tabs</div>
+										<div className="tour-eyebrow">{tourText().exploreTabs}</div>
 									)}
-									<h2>{details.title}</h2>
+									<h2>
+										{welcomeHost ? (
+											richText().hostTitle
+										) : details.title}
+									</h2>
+									{welcomeHost && (
+										<p className="tour-room-ready">
+											<span>{tourText().ready}</span>{" "}
+											{tourText().introduction}
+										</p>
+									)}
 									{step === "invite" ? (
 										<div className="tour-invite-options">
 											<div className="tour-invite-option">
-												<Copy size={21} aria-hidden />
+												<Link2 size={21} className="room-share-link" aria-hidden />
 												<div>
-													<h3>Copy invite</h3>
-													<p>Share the link anywhere.</p>
+													<h3>{tourText().share}</h3>
+													<p>{tourText().shareHelp}</p>
 												</div>
 											</div>
 											<div className="tour-invite-option">
 												<UserPlus size={21} aria-hidden />
 												<div>
-													<h3>Invite friends</h3>
-													<p>
-														Add friends in your account →{" "}
-														<strong>Friends &amp; Groups</strong>, then invite
-														them here.
-													</p>
+													<h3>{tourText().invite}</h3>
+													<p>{tourText().inviteHelp}</p>
 												</div>
 											</div>
 										</div>
@@ -824,33 +851,33 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 											<p>{details.text}</p>
 											<ul
 												className="tour-media-states"
-												aria-label="Camera and microphone states"
+												aria-label={tourText().mediaStates}
 											>
 												<li>
 													<span className="tour-media-state-icon tour-media-state-ptt">
 														<SolidMicrophoneIcon />
 													</span>
 													<span>
-														Hold <kbd>V</kbd> to talk
+														{richText().pushToTalk}
 													</span>
 												</li>
 												<li>
 													<span className="tour-media-state-icon tour-media-state-on">
 														<SolidMicrophoneIcon />
 													</span>
-													<span>Microphone always on</span>
+													<span>{mediaText().alwaysOn}</span>
 												</li>
 												<li>
 													<span className="tour-media-state-icon tour-media-state-on">
 														<SolidCameraIcon enabled />
 													</span>
-													<span>Camera on</span>
+													<span>{mediaText().cameraOn}</span>
 												</li>
 												<li>
 													<span className="tour-media-state-icon tour-media-state-off">
 														<SolidCameraIcon enabled={false} />
 													</span>
-													<span>Camera off</span>
+													<span>{mediaText().cameraOff}</span>
 												</li>
 											</ul>
 										</>
@@ -873,30 +900,30 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 													<div>
 														<dt>
 															<Smile aria-hidden />
-															Reactions
+															{tourText().reactions}
 														</dt>
-														<dd>Pick emojis for quick reactions.</dd>
+														<dd>{tourText().reactionsHelp}</dd>
 													</div>
 													<div>
 														<dt>
 															<PanelsTopLeft aria-hidden />
-															Layout
+															{tourText().layout}
 														</dt>
-														<dd>Arrange chat and cameras.</dd>
+														<dd>{tourText().layoutHelp}</dd>
 													</div>
 													<div>
 														<dt>
 															<Eye aria-hidden />
-															Interface
+															{tourText().interface}
 														</dt>
-														<dd>Show or auto-hide controls.</dd>
+														<dd>{tourText().interfaceHelp}</dd>
 													</div>
 													<div>
 														<dt>
 															<SlidersHorizontal aria-hidden />
-															Room
+															{tourText().room}
 														</dt>
-														<dd>Choose your mic &amp; camera defaults.</dd>
+														<dd>{tourText().roomHelp}</dd>
 													</div>
 												</dl>
 											</div>
@@ -906,24 +933,24 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 												onClick={finish}
 											>
 												<Play aria-hidden fill="currentColor" />
-												Let’s watch
+												{tourText().finish}
 											</button>
 										</>
 									) : (
 										<p>
 											{step === "create" && offer === "daily-free"
-												? `${dailyAllowance}\n${Math.ceil((props.accountHostingTime?.remainingSeconds ?? 0) / 60)} minutes remaining; up to 4 people.`
+												? tourText().remaining(dailyAllowance, Math.ceil((props.accountHostingTime?.remainingSeconds ?? 0) / 60))
 												: step === "create" && offer === "exhausted"
-													? "Today’s hosting time is used. Resets at 00:00 UTC.\nJoin friends free, or upgrade for no daily host limit."
+													? tourText().exhausted
 													: step === "create" && offer === "active-room"
-														? "You’re already in a room.\nReturn to it before creating another."
+														? tourText().activeRoom
 														: step === "create" &&
 																(offer === "retry" || offer === "loading")
-															? "Check your current hosting access.\nYour friends join free."
+															? tourText().checkAccess
 															: step === "create" && !offer
-																? "Your plan includes room creation.\nYour friends join free."
+																? tourText().included
 																: step === "create" && offer === "trial"
-																	? "Try Plus free for 3 days. No card required.\nYour friends join free."
+																	? tourText().trial
 																	: details.text}
 										</p>
 									)}
@@ -931,7 +958,7 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 										<button
 											type="button"
 											className="tour-plan-link"
-											aria-label="Loading plan options"
+											aria-label={tourText().loading}
 											aria-busy="true"
 											disabled
 										>
@@ -943,7 +970,7 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 											className="tour-plan-link"
 											onClick={props.onRefreshHosting}
 										>
-											Try again
+											{tourText().retry}
 											<RefreshCw size={17} aria-hidden />
 										</button>
 									) : step === "create" &&
@@ -975,10 +1002,10 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 											rel="noopener noreferrer"
 										>
 											{offer === "trial"
-												? "Try 3 days free"
+												? tourText().tryFree
 												: offer === "sign-in"
-													? "Sign in"
-													: "View plans"}
+													? tourText().signIn
+													: tourText().plans}
 											<ArrowUpRight size={17} aria-hidden />
 										</a>
 									) : null}
@@ -996,7 +1023,7 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 											}
 										: { visibility: "hidden" }
 								}
-								aria-label="How to hide the AniDachi capsule"
+								aria-label={tourText().hideHelp}
 								{...overlayInteractionBoundaryProps}
 							>
 								<svg
@@ -1026,14 +1053,14 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 								</svg>
 								<p>
 									<EyeOff size={15} aria-hidden />
-									<span>You can hide the capsule</span>
+									<span>{tourText().hideCapsule}</span>
 								</p>
 								<div className="tour-settings-path">
-									<span>Settings</span>
+									<span>{tourText().settings}</span>
 									<ChevronRight size={10} aria-hidden />
-									<span>Interface</span>
+									<span>{tourText().interface}</span>
 									<ChevronRight size={10} aria-hidden />
-									<strong>Auto hide</strong>
+									<strong>{tourText().autoHide}</strong>
 								</div>
 							</aside>
 						)}
@@ -1043,7 +1070,7 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 							{details && (
 								<ol
 									className="tour-progress"
-									aria-label={`Step ${progress} of ${steps.length}`}
+									aria-label={tourText().step(progress, steps.length)}
 									data-total={` / ${steps.length}`}
 								>
 									{Array.from({ length: steps.length }, (_, i) => i + 1).map(
@@ -1066,7 +1093,7 @@ export function PlayerOnboarding(props: PlayerOnboardingProps) {
 									className="tour-skip"
 									onClick={() => close.current(true)}
 								>
-									Skip tour
+									{tourText().skip}
 								</button>
 							)}
 						</div>

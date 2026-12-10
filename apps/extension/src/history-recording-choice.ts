@@ -1,3 +1,4 @@
+import { errorsText } from "./i18n/errors";
 import { AUTH_TOKENS_STORAGE_KEY, getStoredAuthTokens } from "./auth-tokens";
 
 let contextRevision = 0;
@@ -66,7 +67,7 @@ export async function isHistoryRecordingEnabled(ownerUserId: string): Promise<bo
 // Called only by the extension's explicit UI action. An old account's in-flight
 // click can never grant permission to the account that replaced it.
 export async function setHistoryRecordingChoice(ownerUserId: string, enabled: boolean): Promise<void> {
-  if ((await getStoredAuthTokens())?.user.id !== ownerUserId) throw new Error("Your account changed. Please try again.");
+  if ((await getStoredAuthTokens())?.user.id !== ownerUserId) throw new Error(errorsText().accountChanged);
   const choice: HistoryRecordingChoice = {
     version: HISTORY_RECORDING_NOTICE_VERSION, ownerUserId, enabled, updatedAt: Date.now(),
   };

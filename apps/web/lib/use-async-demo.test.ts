@@ -99,3 +99,18 @@ test("message types only while visible, appends the selected emoji, and resets f
   await compose("writing");
   assert.equal(container.textContent, "");
 });
+
+test("the localized message stays intact when the reaction is added", async context => {
+  context.mock.timers.enable({ apis: ["setInterval"] });
+  function Message({ phase }: { phase: AsyncDemoPhase }) {
+    return React.createElement("output", null, useAsyncDemoTyping(phase, true, "Olha o gatinho!"));
+  }
+  container = document.createElement("div");
+  document.body.append(container);
+  root = createRoot(container);
+  await act(async () => root!.render(React.createElement(Message, { phase: "writing" })));
+  await act(async () => context.mock.timers.tick(260));
+  assert.equal(container.textContent, "Olha");
+  await act(async () => root!.render(React.createElement(Message, { phase: "send" })));
+  assert.equal(container.textContent, "Olha o gatinho! 🥹");
+});

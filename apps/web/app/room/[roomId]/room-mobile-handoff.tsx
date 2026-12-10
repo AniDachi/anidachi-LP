@@ -1,4 +1,6 @@
 "use client";
+import { useTranslate } from "@/components/message";
+
 
 import { useCallback, useEffect, useState } from "react";
 import { Copy, Monitor, Share2 } from "lucide-react";
@@ -11,7 +13,7 @@ type RoomMobileHandoffProps = {
   initialMobile?: boolean;
 };
 
-const COPY: Record<RoomMobileHandoffProps["variant"], { title: string; body: string }> = {
+const COPY: Record<RoomMobileHandoffProps["variant"], { title: import("@/lib/locale/messages").MessageId; body: import("@/lib/locale/messages").MessageId }> = {
   waiting: {
     title: "Open on desktop Chrome",
     body: "Playback runs in the Chrome extension on a computer. You can keep this tab open — it updates when the host starts the video.",
@@ -27,6 +29,7 @@ const COPY: Record<RoomMobileHandoffProps["variant"], { title: string; body: str
 };
 
 export function RoomMobileHandoff({ variant, initialMobile = false }: RoomMobileHandoffProps) {
+  const tr = useTranslate();
   const [isMobile, setIsMobile] = useState(initialMobile);
 
   useEffect(() => {
@@ -38,14 +41,14 @@ export function RoomMobileHandoff({ variant, initialMobile = false }: RoomMobile
     const url = window.location.href;
     try {
       const result = await shareOrCopyUrl(url, {
-        title: "AniDachi watchroom",
-        text: "Join my AniDachi watchroom",
+        title: tr("AniDachi watchroom"),
+        text: tr("Join my AniDachi watchroom"),
       });
       setStatus(result === "shared" ? "shared" : "copied");
     } catch {
       setStatus("idle");
     }
-  }, []);
+  }, [tr, ]);
 
   if (!isMobile) return null;
 
@@ -59,8 +62,8 @@ export function RoomMobileHandoff({ variant, initialMobile = false }: RoomMobile
           <Monitor className="h-5 w-5" aria-hidden />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold tracking-[-0.01em] text-ani-text">{copy.title}</p>
-          <p className="mt-1 text-sm text-ani-muted">{copy.body}</p>
+          <p className="text-sm font-semibold tracking-[-0.01em] text-ani-text">{tr(copy.title)}</p>
+          <p className="mt-1 text-sm text-ani-muted">{tr(copy.body)}</p>
           <Button
             type="button"
             variant="cream"
@@ -74,12 +77,12 @@ export function RoomMobileHandoff({ variant, initialMobile = false }: RoomMobile
               <Copy className="h-4 w-4" aria-hidden />
             )}
             {status === "shared"
-              ? "Link shared"
+              ? tr("Link shared")
               : status === "copied"
-                ? "Link copied"
+                ? tr("Link copied")
                 : canShare
-                  ? "Share room link"
-                  : "Copy room link"}
+                  ? tr("Share room link")
+                  : tr("Copy room link")}
           </Button>
         </div>
       </div>

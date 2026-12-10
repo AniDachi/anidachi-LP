@@ -1,7 +1,7 @@
 /* The popup shell reserves Chrome's normal popup size. Only the welcome is
    available to pointer, keyboard and assistive technology until acknowledged. */
 .popup-shell:has(> .room-welcome) > :not(.room-welcome):not(style) { display: none; }
-.popup-shell[data-starting] > .room-welcome {
+.popup-shell > .room-welcome {
   position: fixed;
   inset: 0;
   z-index: 10;

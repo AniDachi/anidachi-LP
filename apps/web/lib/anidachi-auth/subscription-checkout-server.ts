@@ -14,6 +14,7 @@ import { readUninstallCatalog } from "./uninstall-config";
 import { ensureUninstallPromotion } from "./uninstall-promotion";
 import { claimUninstallFirst, readUninstallAccount } from "./uninstall-store";
 import { UNINSTALL_CHECKOUT_POLICY } from "./uninstall-stripe";
+import { readVerifiedAccountEmail } from "./verified-email";
 
 /** Server adapter; neither Stripe IDs nor trial eligibility come from a browser. */
 export function subscriptionCheckoutService(
@@ -21,10 +22,12 @@ export function subscriptionCheckoutService(
 	{
 		withoutTrial = false,
 		uninstallOffer = false,
-	}: { withoutTrial?: boolean; uninstallOffer?: boolean } = {},
+		currency = "usd",
+	}: { withoutTrial?: boolean; uninstallOffer?: boolean; currency?: "usd" | "brl" } = {},
 ) {
 	return createSubscriptionCheckoutService({
 		stripe,
+		readVerifiedEmail: readVerifiedAccountEmail,
 		...(uninstallOffer ? { checkoutPolicy: UNINSTALL_CHECKOUT_POLICY } : {}),
 		async frozenPromotion(reservation, customerId) {
 			if (
@@ -64,7 +67,7 @@ export function subscriptionCheckoutService(
 		},
 		async offer(userId, priceId, billingPeriod) {
 			const [offer, price] = await Promise.all([
-				getPricingOffer(userId),
+				getPricingOffer(userId, undefined, currency),
 				// Checkout always validates the selected price directly with Stripe.
 				// Cached public catalog values only accelerate display.
 				readBillingPrice(priceId, true, billingPeriod),

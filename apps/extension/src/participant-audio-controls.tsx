@@ -1,3 +1,4 @@
+import { mediaText } from "./i18n/media";
 import { Volume2, VolumeX } from "lucide-react";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import {
@@ -60,8 +61,8 @@ export function ParticipantAudioInlineControl({
 			{...overlayInteractionBoundaryProps}
 		>
 			<input
-				aria-label={`${displayName} volume`}
-				aria-valuetext={preference.muted ? "Muted" : `${sliderValue}%`}
+				aria-label={mediaText().volume(displayName)}
+				aria-valuetext={preference.muted ? mediaText().muted : `${sliderValue}%`}
 				max={100}
 				min={0}
 				onChange={(event) => {
@@ -147,11 +148,11 @@ export function ParticipantAudioContourControl({
 			{...overlayInteractionBoundaryProps}
 		>
 			<input
-				aria-label={`${displayName} volume`}
+				aria-label={mediaText().volume(displayName)}
 				aria-valuemax={100}
 				aria-valuemin={0}
 				aria-valuenow={sliderValue}
-				aria-valuetext={preference.muted ? "Muted" : `${sliderValue}%`}
+				aria-valuetext={preference.muted ? mediaText().muted : `${sliderValue}%`}
 				className="participant-audio-video-slider"
 				max={100}
 				min={0}
@@ -213,10 +214,10 @@ function ParticipantMuteButton({
 	const Icon = muted ? VolumeX : Volume2;
 	return (
 		<button
-			aria-label={`${muted ? "Unmute" : "Mute"} ${displayName}`}
+			aria-label={`${muted ? mediaText().unmute : mediaText().mute} ${displayName}`}
 			className={`participant-audio-mute${className ? ` ${className}` : ""}`}
 			onClick={() => onChange(toggleParticipantAudioMute(preference))}
-			title={`${muted ? "Unmute" : "Mute"} ${displayName}`}
+			title={`${muted ? mediaText().unmute : mediaText().mute} ${displayName}`}
 			type="button"
 		>
 			<Icon aria-hidden="true" size={12} />

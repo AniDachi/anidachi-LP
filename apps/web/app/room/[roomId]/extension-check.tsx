@@ -1,4 +1,7 @@
 "use client";
+import {useSiteHref} from "@/components/site-language";
+import { useTranslate } from "@/components/message";
+
 
 import { useCallback, useEffect, useState } from "react";
 import { Copy, Info, Share2 } from "lucide-react";
@@ -8,6 +11,8 @@ import { shareOrCopyUrl } from "@/lib/use-mobile-device";
 
 /** Installation help; room admission does not depend on an extension handshake. */
 export function ExtensionCheck({ initialMobile = false }: { initialMobile?: boolean }) {
+ const siteHref=useSiteHref();
+  const tr = useTranslate();
   const [linkStatus, setLinkStatus] = useState<"idle" | "shared" | "copied">("idle");
   const [installHref, setInstallHref] = useState(INSTALL_HUB_PATH);
   const [isMobile, setIsMobile] = useState(initialMobile);
@@ -20,20 +25,20 @@ export function ExtensionCheck({ initialMobile = false }: { initialMobile?: bool
   const copyRoomLink = useCallback(async () => {
     try {
       const result = await shareOrCopyUrl(window.location.href, {
-        title: "AniDachi watchroom",
-        text: "Open this watchroom on your desktop in Chrome",
+        title: tr("AniDachi watchroom"),
+        text: tr("Open this watchroom on your desktop in Chrome"),
       });
       setLinkStatus(result === "shared" ? "shared" : "copied");
     } catch {
       setLinkStatus("idle");
     }
-  }, []);
+  }, [tr, ]);
 
   const canShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
 
   return (
     <aside
-      aria-label="AniDachi extension information"
+      aria-label={tr("AniDachi extension information")}
       className="mt-6 flex flex-col gap-3 rounded-xl border border-ani-line bg-ani-panel px-4 py-3 text-sm text-ani-muted"
     >
       <div className="flex items-start gap-3">
@@ -41,33 +46,31 @@ export function ExtensionCheck({ initialMobile = false }: { initialMobile?: bool
         <div className="min-w-0">
           {isMobile ? (
             <>
-              You&apos;re on mobile. AniDachi playback requires the Chrome extension on a
-              desktop. Copy this link and open it on your computer, then{" "}
+              {tr("You're on mobile. AniDachi playback requires the Chrome extension on a desktop. Copy this link and open it on your computer, then")}{" "}
               <a
-                href={installHref}
+                href={siteHref(installHref)}
                 className="font-semibold text-ani-text underline underline-offset-2 hover:text-ani-primary"
               >
-                install from the AniDachi install page
+                {tr("install from the AniDachi install page")}
               </a>{" "}
-              if needed.
+              {tr("if needed.")}
             </>
           ) : (
             <>
-              Watch together in desktop Chrome with the AniDachi extension.{" "}
+              {tr("Watch together in desktop Chrome with the AniDachi extension.")}{" "}
               <a
-                href={installHref}
+                href={siteHref(installHref)}
                 className="font-semibold text-ani-text underline underline-offset-2 hover:text-ani-primary"
               >
-                Add to Chrome
+                {tr("Add to Chrome")}
               </a>{" "}
-              if you haven&apos;t installed it yet.
+              {tr("if you haven't installed it yet.")}
               <ol className="mt-3 list-decimal space-y-1 pl-5">
-                <li>Use desktop Chrome with the extension installed.</li>
-                <li>Sign in to the streaming service your host chose with your own account.</li>
-                <li>Open the same episode the host is watching.</li>
+                <li>{tr("Use desktop Chrome with the extension installed.")}</li>
+                <li>{tr("Sign in to the streaming service your host chose with your own account.")}</li>
+                <li>{tr("Open the same episode the host is watching.")}</li>
                 <li>
-                  Click the AniDachi capsule. If playback is blocked, click Resume
-                  sync.
+                  {tr("Click the AniDachi capsule. If playback is blocked, click Resume sync.")}
                 </li>
               </ol>
             </>
@@ -82,12 +85,12 @@ export function ExtensionCheck({ initialMobile = false }: { initialMobile?: bool
         >
           {canShare ? <Share2 className="h-4 w-4" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}
           {linkStatus === "shared"
-            ? "Link shared"
+            ? tr("Link shared")
             : linkStatus === "copied"
-              ? "Link copied"
+              ? tr("Link copied")
               : canShare
-                ? "Share link to desktop"
-                : "Copy link for desktop"}
+                ? tr("Share link to desktop")
+                : tr("Copy link for desktop")}
         </button>
       ) : null}
     </aside>

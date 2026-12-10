@@ -1,9 +1,11 @@
 "use client";
+import { useTranslate } from "@/components/message";
+
 
 import { ArrowLeft, Loader2, Mail } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
-const messages: Record<string, string> = {
+const messages: Record<string, import("@/lib/locale/messages").MessageId> = {
 	invalid_email: "Enter a valid email address.",
 	invalid_code:
 		"That code is incorrect or expired. Try again or request a new code.",
@@ -19,6 +21,7 @@ const inputClass =
 	"min-h-12 w-full rounded-xl border border-foreground/20 bg-background px-4 py-3 text-foreground outline-none focus:border-ani-orange focus:ring-1 focus:ring-ani-orange";
 
 export function LoginEmailForm({ returnTo, preview = false, compact = false }: { returnTo: string; preview?: boolean; compact?: boolean }) {
+  const tr = useTranslate();
 	const [open, setOpen] = useState(false);
 	const [email, setEmail] = useState("");
 	const [code, setCode] = useState("");
@@ -71,7 +74,7 @@ export function LoginEmailForm({ returnTo, preview = false, compact = false }: {
 				setResendAt(Date.now() + data.retryAfter * 1000);
 			}
 			if (!response.ok) {
-				setError(messages[data.error ?? ""] ?? messages.unavailable);
+				setError(tr(messages[data.error ?? ""] ?? messages.unavailable));
 				return;
 			}
 			if (action === "send" && data.challengeId) {
@@ -83,9 +86,9 @@ export function LoginEmailForm({ returnTo, preview = false, compact = false }: {
 				!data.redirectTo.startsWith("//")
 			)
 				window.location.assign(data.redirectTo);
-			else setError(messages.unavailable);
+			else setError(tr(messages.unavailable));
 		} catch {
-			setError(messages.unavailable);
+			setError(tr(messages.unavailable));
 		} finally {
 			busy.current = false;
 			setPending(null);
@@ -100,7 +103,7 @@ export function LoginEmailForm({ returnTo, preview = false, compact = false }: {
 		<div className={compact ? "mt-2" : "mt-5"}>
 			<div className={`flex items-center gap-3 text-xs text-foreground/40 ${compact ? "mb-2" : "mb-5"}`}>
 				<span className="h-px flex-1 bg-foreground/10" />
-				or
+				{tr("or")}
 				<span className="h-px flex-1 bg-foreground/10" />
 			</div>
 			{(!open || compact) && (
@@ -111,7 +114,7 @@ export function LoginEmailForm({ returnTo, preview = false, compact = false }: {
 					className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-foreground/20 px-4 py-3 text-sm font-semibold text-foreground transition hover:bg-foreground/5"
 				>
 					<Mail className="h-4 w-4" aria-hidden />
-					Continue with email
+					{tr("Continue with email")}
 				</button>
 			)}
 			{open && (
@@ -126,11 +129,11 @@ export function LoginEmailForm({ returnTo, preview = false, compact = false }: {
 								requestAnimationFrame(() => opener.current?.focus());
 							}}
 							data-email-back=""
-							aria-label="Back to sign-in options"
+							aria-label={tr("Back to sign-in options")}
 							className="flex items-center gap-1.5 text-sm font-medium"
 						>
 							<ArrowLeft className="h-4 w-4" aria-hidden />
-							Back
+							{tr("Back")}
 						</button>
 					)}
 					{challenge ? (
@@ -152,7 +155,7 @@ export function LoginEmailForm({ returnTo, preview = false, compact = false }: {
 								htmlFor="email-code"
 								className="block text-sm text-foreground/70"
 							>
-								Enter the code from your email
+								{tr("Enter the code from your email")}
 							</label>
 							<input
 								ref={inputRef}
@@ -181,7 +184,7 @@ export function LoginEmailForm({ returnTo, preview = false, compact = false }: {
 								htmlFor="login-email"
 								className={compact ? "sr-only" : "block text-sm text-foreground/70"}
 							>
-								Email address
+								{tr("Email address")}
 							</label>
 							<input
 								ref={inputRef}
@@ -198,7 +201,7 @@ export function LoginEmailForm({ returnTo, preview = false, compact = false }: {
 									setError(null);
 								}}
 								className={inputClass}
-								placeholder="you@example.com"
+								placeholder={tr("you@example.com")}
 								aria-describedby={error ? "email-login-error" : undefined}
 								aria-invalid={!!error}
 							/>
@@ -226,14 +229,14 @@ export function LoginEmailForm({ returnTo, preview = false, compact = false }: {
 							<Loader2 className="h-4 w-4 animate-spin" aria-hidden />
 						) : null}
 						{pending === "verify"
-							? "Signing in…"
+							? tr("Signing in…")
 							: pending === "send"
-								? "Sending…"
+								? tr("Sending…")
 								: challenge
-									? "Sign in"
+									? tr("Sign in")
 									: remaining
-										? `Send code in ${remaining}s`
-										: "Send code"}
+										? tr("Send code in {0}s", remaining)
+										: tr("Send code")}
 					</button>
 					{challenge ? (
 						<button
@@ -242,7 +245,7 @@ export function LoginEmailForm({ returnTo, preview = false, compact = false }: {
 							onClick={() => void submit("send")}
 							className="min-h-10 w-full text-sm text-foreground/60 transition hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50"
 						>
-							{remaining ? `Resend code in ${remaining}s` : "Resend code"}
+							{remaining ? tr("Resend code in {0}s", remaining) : tr("Resend code")}
 						</button>
 					) : null}
 				</form>

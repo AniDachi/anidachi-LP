@@ -1,3 +1,4 @@
+import { historyText } from "./i18n/history";
 import { Play } from "lucide-react";
 
 export function PopupEpisodeProgress({
@@ -25,7 +26,7 @@ export function PopupEpisodeProgress({
 			<div
 				className="popup-progress-track"
 				role="progressbar"
-				aria-label={`Watch progress: ${title}`}
+				aria-label={historyText().progress(title)}
 				aria-valuemin={0}
 				aria-valuemax={100}
 				aria-valuenow={percent}

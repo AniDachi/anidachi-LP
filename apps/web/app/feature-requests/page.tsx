@@ -1,3 +1,5 @@
+
+import { Message } from "@/components/message";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BreadcrumbJsonLd } from "@/components/json-ld";
@@ -39,12 +41,10 @@ export default function FeatureRequestsPage() {
         </div>
 
         <h1 className="mb-4 text-balance text-4xl font-semibold tracking-[-0.03em] text-ani-text md:text-5xl md:leading-[1.08]">
-          Feature requests
+          <Message id={"Feature requests"} />
         </h1>
         <p className="mb-10 max-w-xl text-pretty text-lg leading-relaxed text-ani-muted">
-          Tell us what would make AniDachi watchrooms better for
-          your group. We read every submission — this is not a support ticket
-          queue.
+          <Message id={"Tell us what would make AniDachi watchrooms better for your group. We read every submission — this is not a support ticket queue."} />
         </p>
 
         <div className="relative mb-10 overflow-hidden rounded-[20px] border border-ani-line bg-ani-panel px-5 py-6 sm:px-7">
@@ -52,11 +52,11 @@ export default function FeatureRequestsPage() {
         </div>
 
         <p className="text-sm leading-relaxed text-ani-muted">
-          Need help with billing, install, or a bug? Use{" "}
+          <Message id={"Need help with billing, install, or a bug? Use"} />{" "}
           <Link href="/contact" className="text-ani-text underline decoration-ani-line underline-offset-2 hover:text-ani-primary">
-            Contact
+            <Message id={"Contact"} />
           </Link>{" "}
-          instead.
+          <Message id={"instead."} />
         </p>
       </article>
     </main>

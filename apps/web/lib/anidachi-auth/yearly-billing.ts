@@ -36,6 +36,7 @@ export async function yearlyBillingPortal(
 	rowId: string,
 	returnUrl: string,
 	deps = defaults,
+    locale?:import("../locale/site").SiteLanguage,
 ): Promise<string> {
 	const [rows, customer] = await Promise.all([
 		deps.listSubscriptions(userId),
@@ -113,7 +114,17 @@ export async function yearlyBillingPortal(
 			"Refresh your subscription. Yearly billing requires an active monthly plan with renewal enabled and no pending changes.",
 		);
 	const plan = deps.planCode(item.price.id);
-	const targetId = plan && deps.priceId(plan, "yearly");
+	const currency = item.price.currency;
+	if (currency !== "usd" && currency !== "brl")
+		throw new BillingError(409, "Unsupported subscription currency.");
+	if (currency === "brl") {
+		// A monthly Pix mandate cannot authorize an annual debit or proration.
+		const methodId = id(sub.default_payment_method);
+		const method = methodId && await stripe.paymentMethods.retrieve(methodId, {}, REQUEST);
+		if (!method || method.type !== "card" || id(method.customer) !== customer.stripe_customer_id)
+			throw new BillingError(409, "Switching to yearly billing requires a card.");
+	}
+	const targetId = plan && deps.priceId(plan, "yearly", currency);
 	const configId = deps.configurationId();
 	if (!plan || !targetId || !configId)
 		throw new BillingError(503, "Yearly billing is not available yet.");
@@ -139,7 +150,7 @@ export async function yearlyBillingPortal(
 			p.recurring?.interval === interval &&
 			p.recurring.interval_count === 1 &&
 			p.recurring.usage_type === "licensed" &&
-			p.currency === "usd" &&
+			p.currency === currency &&
 			p.billing_scheme === "per_unit" &&
 			!p.transform_quantity &&
 			Number.isSafeInteger(p.unit_amount) &&
@@ -188,7 +199,8 @@ export async function yearlyBillingPortal(
 		);
 	const portal = await stripe.billingPortal.sessions.create(
 		{
-			configuration: configId,
+			...(locale && {locale}),
+            configuration: configId,
 			customer: customer.stripe_customer_id,
 			return_url: returnUrl,
 			flow_data: {

@@ -34,11 +34,12 @@ const defaults = {
 export async function getPricingOffer(
 	userId: string | null,
 	deps = defaults,
+	currency: "usd" | "brl" = "usd",
 ): Promise<PricingOffer> {
 	// Annual configuration is independent: its absence cannot disable monthly sales.
 	const yearly = Promise.all(
 		(["plus", "pro"] as const).map(async (plan) => {
-			const id = deps.priceId(plan, "yearly");
+			const id = deps.priceId(plan, "yearly", currency);
 			if (!id) throw new Error("Yearly price unavailable");
 			return deps.readPrice(id, true, "yearly");
 		}),
@@ -47,7 +48,7 @@ export async function getPricingOffer(
 		.catch(() => null);
 	const [plus, pro] = await Promise.all(
 		(["plus", "pro"] as const).map(async (plan) => {
-			const id = deps.priceId(plan);
+			const id = deps.priceId(plan, "monthly", currency);
 			if (!id) throw new Error("Price unavailable");
 			return deps.readPrice(id, true);
 		}),

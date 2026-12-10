@@ -1,3 +1,4 @@
+import { historyText } from "./i18n/history";
 import { watchHistoryProviderVersion } from "./watch-history-provider-version";
 import {
 	WatchHistoryCapacityCompatibleSchema,
@@ -65,10 +66,10 @@ export function PopupWatchCapacityNotice({
 		>
 	).filter(([, value]) => value.used >= value.limit);
 	const unavailable = [
-		...(result.data.capacityVersion < 2 ? ["Netflix storage unavailable"] : []),
-		...(result.data.capacityVersion < 3 ? ["Prime Video storage unavailable"] : []),
-		...(result.data.capacityVersion < 4 ? ["Disney+ storage unavailable"] : []),
-		...(watchHistoryProviderVersion() === 5 && result.data.capacityVersion < 5 ? ["HBO Max storage unavailable"] : []),
+		...(result.data.capacityVersion < 2 ? [historyText().netflixStorage] : []),
+		...(result.data.capacityVersion < 3 ? [historyText().primeStorage] : []),
+		...(result.data.capacityVersion < 4 ? [historyText().disneyStorage] : []),
+		...(watchHistoryProviderVersion() === 5 && result.data.capacityVersion < 5 ? [historyText().hboStorage] : []),
 	];
 	if (!full.length && !unavailable.length) return null;
 	return (
@@ -81,24 +82,23 @@ export function PopupWatchCapacityNotice({
 								`${({ youtube: "YouTube", crunchyroll: "Crunchyroll", netflix: "Netflix", primevideo: "Prime Video", disneyplus: "Disney+", hbomax: "HBO Max" })[provider]} ${value.used}/${value.limit}`,
 						)
 						.join(" · ")}{" "}
-					{full.length ? "— history full" : unavailable.join(" · ")}
+					{full.length ? historyText().fullSuffix : unavailable.join(" · ")}
 				</strong>
 				{full.length > 0 && unavailable.length > 0 && <span>{unavailable.join(" · ")}.</span>}
 				{full.length > 0 && <span>
-					New titles cannot be saved. Clear space in your history. Saved titles
-					keep updating.
+					{historyText().fullHelp}
 				</span>}
 			</div>
 			{full.length > 0 && <button
 				type="button"
-				aria-label="Manage full watch history"
+				aria-label={historyText().manageFull}
 				onClick={() =>
 					client.openUrl(
 						new URL("/account/watch-library", WEB_HTTP_BASE).toString(),
 					)
 				}
 			>
-				Manage
+				{historyText().manage}
 			</button>}
 		</aside>
 	);

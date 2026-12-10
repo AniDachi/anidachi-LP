@@ -162,6 +162,19 @@ export async function syncStripeSubscriptionById(
 		if (!userId) return null; // Untracked Stripe customer; no mirror to mutate.
 		const { planCode, stripePriceId } =
 			resolveStripeSubscriptionPlan(subscription);
+		// Stripe can mark an asynchronous subscription active before its first
+		// payment clears. Keep it pending until invoice.paid. A renewal in
+		// processing keeps its normal Stripe status and current period.
+		let status = subscription.status;
+		if (subscription.metadata.billingCurrency === "brl" && status === "active") {
+			const invoiceId = stripeSubscriptionIdFromUnknown(subscription.latest_invoice);
+			if (!invoiceId) throw new StripeSubscriptionSyncError("Missing subscription invoice");
+			const invoice = await stripe.invoices.retrieve(invoiceId, {}, requestOptions());
+			if (invoiceSubscriptionId(invoice) !== subscription.id || stripeCustomerIdFrom(invoice.customer) !== stripeCustomerId)
+				throw new StripeSubscriptionSyncError("Subscription invoice ownership mismatch");
+			if (invoice.billing_reason === "subscription_create" && invoice.status !== "paid")
+				status = "incomplete";
+		}
 		const activationId =
 			priorTrial?.trial_activation_id ??
 			subscription.metadata.trialActivationId;
@@ -226,7 +239,7 @@ export async function syncStripeSubscriptionById(
 				stripeSubscriptionId: subscription.id,
 				stripePriceId,
 				planCode,
-				status: subscription.status,
+				status,
 				currentPeriodEnd: currentPeriodEndIso(subscription),
 				// The existing mirror flag represents scheduled renewal cancellation in both billing modes.
 				cancelAtPeriodEnd:
@@ -248,7 +261,7 @@ export async function syncStripeSubscriptionById(
 			stripeSubscriptionId: subscription.id,
 			stripePriceId,
 			planCode,
-			status: subscription.status,
+			status,
 			effectivePlan,
 			currentPeriodEnd: currentPeriodEndIso(subscription),
 			cancelAtPeriodEnd: stripeSubscriptionCancellationScheduled(subscription),

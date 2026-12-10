@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { accountReadBudget, AccountReadUnavailable } from "@/lib/anidachi-auth/account-read";
 import {
   getExtensionSessionFromAuthorization,
   getExtensionUserProfile,
@@ -19,7 +20,20 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const user = await getExtensionUserProfile(userId);
+  try {
+    return await loadAccount(userId);
+  } catch (error) {
+    if (!(error instanceof AccountReadUnavailable)) throw error;
+    return NextResponse.json({ error: "Account temporarily unavailable" }, {
+      status: 503,
+      headers: { "Cache-Control": "private, no-store", "Retry-After": "1" },
+    });
+  }
+}
+
+async function loadAccount(userId: string) {
+  const budget = accountReadBudget();
+  const user = await getExtensionUserProfile(userId, budget);
   if (!user) {
     return NextResponse.json({ error: "User not found" }, { status: 404 });
   }
@@ -28,7 +42,7 @@ export async function GET(request: NextRequest) {
     id: user.id,
     display_name: user.displayName,
     avatar_url: user.avatarUrl,
-  });
+  }, budget);
 
   return NextResponse.json({
     user,

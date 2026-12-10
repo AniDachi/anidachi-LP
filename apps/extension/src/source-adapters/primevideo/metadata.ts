@@ -2,6 +2,7 @@ import { parsePrimePageUrl, primeObservedLink, primeRouteMatches } from "./url";
 import { initialDocumentRoute, readPrimePageState } from "./page-state";
 import {
 	PrimeVideoProviderIdSchema,
+	primeSharedTitleUrl,
 	primeVideoSourceUrl,
 	WatchCatalogSnapshotInputSchema,
 	type WatchCatalogSnapshotInput,
@@ -680,10 +681,18 @@ export function primeDocumentRouteId(
 
 // Stable for repeated inspections of the same exact public mapping. Observation
 // time is metadata, not a source generation or playback authority.
-const observationTimes = new Map<string,string>();
-export function primeObservedNavigation(contentId:string,url:string) {
- if(url===primeVideoSourceUrl(contentId))return undefined;
- const key=JSON.stringify([contentId,url]);let observedAt=observationTimes.get(key);
- if(!observedAt){observedAt=new Date().toISOString();if(observationTimes.size>=10000)observationTimes.delete(observationTimes.keys().next().value!);observationTimes.set(key,observedAt);}
- return {contentId,routes:[{url,observedAt}]};
+const observationTimes = new Map<string, string>();
+export function primeObservedNavigation(contentId: string, observed: string) {
+	const url = primeSharedTitleUrl(observed);
+	if (url === primeVideoSourceUrl(contentId)) return undefined;
+	const key = JSON.stringify([contentId, url]);
+	let observedAt = observationTimes.get(key);
+	if (!observedAt) {
+		observedAt = new Date().toISOString();
+		if (observationTimes.size >= 10000) {
+			observationTimes.delete(observationTimes.keys().next().value!);
+		}
+		observationTimes.set(key, observedAt);
+	}
+	return { contentId, routes: [{ url, observedAt }] };
 }

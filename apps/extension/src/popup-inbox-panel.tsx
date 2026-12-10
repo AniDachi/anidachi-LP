@@ -1,3 +1,6 @@
+import { systemNotice } from "./i18n/feedback";
+import { currentLocale } from "./i18n/locale";
+import { inboxText } from "./i18n/inbox";
 import {
 	ArrowUpRight,
 	Check,
@@ -78,13 +81,13 @@ export function PopupInboxPanel({
 			: null;
 
 	return (
-		<section className="popup-section inbox-panel" aria-label="Inbox">
+		<section className="popup-section inbox-panel" aria-label={inboxText().inbox}>
 			<div className="inbox-toolbar">
-				<h2>Invitations</h2>
+				<h2>{inboxText().invitations}</h2>
 				<button
 					className="inbox-icon-button"
-					aria-label="Refresh inbox"
-					title="Refresh inbox"
+					aria-label={inboxText().refresh}
+					title={inboxText().refresh}
 					disabled={refreshing || busy || state.status === "signed-out"}
 					type="button"
 					onClick={onRefresh}
@@ -98,35 +101,35 @@ export function PopupInboxPanel({
 
 			{state.status === "signed-out" ? (
 				<InboxState
-					title="Your invitations, in one place"
-					description="Sign in to view friend requests and room invites."
+					title={inboxText().intro}
+					description={inboxText().signInHelp}
 				>
 					<button className="inbox-primary" type="button" onClick={onSignIn}>
-						Sign in
+						{inboxText().signIn}
 					</button>
 				</InboxState>
 			) : null}
 
 			{state.status === "error" && !hasCache ? (
 				<InboxState
-					title="Could not load invitations"
-					description="Please try again."
+					title={inboxText().loadFailed}
+					description={inboxText().retryHelp}
 				>
 					<button className="inbox-primary" type="button" onClick={onRefresh}>
-						Retry
+						{inboxText().retry}
 					</button>
 				</InboxState>
 			) : null}
 
 			{refreshing && !hasCache ? (
-				<div className="inbox-loading" role="status" aria-label="Loading inbox">
+				<div className="inbox-loading" role="status" aria-label={inboxText().loading}>
 					{[0, 1, 2].map((row) => (
 						<div className="inbox-skeleton" aria-hidden="true" key={row}>
 							<i />
 							<span />
 						</div>
 					))}
-					<span className="inbox-loading-label">Loading invitations…</span>
+					<span className="inbox-loading-label">{inboxText().loadingInvitations}</span>
 				</div>
 			) : null}
 
@@ -137,11 +140,11 @@ export function PopupInboxPanel({
 					role="status"
 				>
 					<span>
-						Couldn’t refresh invitations.
+						{inboxText().refreshFailed}
 					</span>
 					{state.status === "error" ? (
 						<button type="button" disabled={busy} onClick={onRefresh}>
-							Retry
+							{inboxText().retry}
 						</button>
 					) : null}
 				</div>
@@ -150,7 +153,7 @@ export function PopupInboxPanel({
 			<div aria-live="polite" aria-atomic="true">
 				{notice ? (
 					<div className="inbox-status" data-tone={notice.tone}>
-						{notice.text}
+						{systemNotice(notice.text)}
 					</div>
 				) : null}
 			</div>
@@ -159,10 +162,10 @@ export function PopupInboxPanel({
 				<InboxState
 					title={
 						state.status === "ready"
-							? "You’re all caught up"
-							: "No saved invitations"
+							? inboxText().caughtUp
+							: inboxText().empty
 					}
-					description="Room invites and friend requests will appear here."
+					description={inboxText().emptyHelp}
 				/>
 			) : null}
 
@@ -170,7 +173,7 @@ export function PopupInboxPanel({
 				<div className="inbox-sections">
 					{model.friendRequests.length ? (
 						<InboxSection
-							label="Friend requests"
+							label={inboxText().requests}
 							count={model.friendRequests.length}
 						>
 							{model.friendRequests.map((request) => (
@@ -188,7 +191,7 @@ export function PopupInboxPanel({
 					) : null}
 					{model.activeRoomInvites.length ? (
 						<InboxSection
-							label="Room invites"
+							label={inboxText().roomInvites}
 							count={model.activeRoomInvites.length}
 						>
 							{model.activeRoomInvites.map((invite) => (
@@ -207,7 +210,7 @@ export function PopupInboxPanel({
 						</InboxSection>
 					) : null}
 					{model.returnableRoomInvites.length ? (
-						<InboxSection label="Return" count={model.returnableRoomInvites.length}>
+						<InboxSection label={inboxText().returnLabel} count={model.returnableRoomInvites.length}>
 							{model.returnableRoomInvites.map((invite) => (
 								<RoomInviteRow
 									key={invite.inviteId}
@@ -221,7 +224,7 @@ export function PopupInboxPanel({
 						</InboxSection>
 					) : null}
 					{model.missedRoomInvites.length ? (
-						<InboxSection label="Missed" count={model.missedRoomInvites.length}>
+						<InboxSection label={inboxText().missed} count={model.missedRoomInvites.length}>
 							{model.missedRoomInvites.map((invite) => (
 								<RoomInviteRow
 									key={invite.inviteId}
@@ -241,7 +244,7 @@ export function PopupInboxPanel({
 					type="button"
 					onClick={onOpenDashboard}
 				>
-					View on website <ArrowUpRight size={13} />
+					{inboxText().website}<ArrowUpRight size={13} />
 				</button>
 			) : null}
 		</section>
@@ -313,32 +316,32 @@ function FriendRequestRow({
 					<span>
 						{request.sender.handle
 							? `@${request.sender.handle}`
-							: "Wants to be friends"}
+							: inboxText().wantsFriend}
 					</span>
 				</div>
 				<ActivityTime value={request.activityAt} />
 			</div>
-			{notice ? <p className="inbox-item-notice" role="status">{notice.text}</p> : null}
+			{notice ? <p className="inbox-item-notice" role="status">{systemNotice(notice.text)}</p> : null}
 			{!notice?.terminal ? <div className="inbox-actions">
 				<button
 					className="inbox-primary"
 					type="button"
 					disabled={disabled}
 					onClick={onAccept}
-					aria-label={`Accept friend request from ${request.sender.displayName}`}
+					aria-label={inboxText().acceptFrom(request.sender.displayName)}
 				>
 					{accepting ? <Spinner /> : <Check size={14} />}
-					{accepting ? "Accepting…" : "Accept"}
+					{accepting ? inboxText().accepting : inboxText().accept}
 				</button>
 				<button
 					className="inbox-secondary"
 					type="button"
 					disabled={disabled}
 					onClick={onDecline}
-					aria-label={`Decline friend request from ${request.sender.displayName}`}
+					aria-label={inboxText().declineFrom(request.sender.displayName)}
 				>
 					{declining ? <Spinner /> : null}
-					{declining ? "Declining…" : "Decline"}
+					{declining ? inboxText().declining : inboxText().decline}
 				</button>
 			</div> : null}
 		</article>
@@ -372,12 +375,12 @@ function RoomInviteRow({
 				<InboxAvatar profile={invite.sender} />
 				<div className="inbox-person">
 					<strong>{invite.sender.displayName}</strong>
-					<span>{missed ? "Room ended" : returning ? "Return to this room" : "Invited you to watch"}</span>
+					<span>{missed ? inboxText().ended : returning ? inboxText().returnToRoom : inboxText().invited}</span>
 				</div>
 				<ActivityTime value={invite.activityAt} />
 			</div>
 			<div className="inbox-room-copy">
-				<h4>{invite.roomTitle || "Watch together"}</h4>
+				<h4>{invite.roomTitle || inboxText().together}</h4>
 				{invite.targetGroupName ? (
 					<div className="inbox-group">
 						<Users size={12} aria-hidden="true" />
@@ -388,7 +391,7 @@ function RoomInviteRow({
 					<p className="inbox-message">{invite.message}</p>
 				) : null}
 			</div>
-			{!missed && notice ? <p className="inbox-item-notice" role="status">{notice.text}</p> : null}
+			{!missed && notice ? <p className="inbox-item-notice" role="status">{systemNotice(notice.text)}</p> : null}
 			{!missed && !notice?.terminal ? (
 				<div className="inbox-actions">
 					<button
@@ -396,24 +399,24 @@ function RoomInviteRow({
 						type="button"
 						disabled={disabled}
 						onClick={onJoin}
-						aria-label={returning ? "Return to room" : `Join room invite from ${invite.sender.displayName}`}
+						aria-label={returning ? inboxText().returnRoom : inboxText().joinFrom(invite.sender.displayName)}
 					>
 						{busyAction === "join" ? (
 							<Spinner />
 						) : (
 							<Play size={13} fill="currentColor" />
 						)}
-						{busyAction === "join" ? "Joining…" : returning ? "Return" : "Join room"}
+						{busyAction === "join" ? inboxText().joining : returning ? inboxText().returnLabel : inboxText().join}
 					</button>
 					{!returning ? <button
 						className="inbox-secondary"
 						type="button"
 						disabled={disabled}
 						onClick={onDecline}
-						aria-label={`Decline room invite from ${invite.sender.displayName}`}
+						aria-label={inboxText().declineInviteFrom(invite.sender.displayName)}
 					>
 						{busyAction === "decline" ? <Spinner /> : null}
-						{busyAction === "decline" ? "Declining…" : "Decline"}
+						{busyAction === "decline" ? inboxText().declining : inboxText().decline}
 					</button> : null}
 				</div>
 			) : null}
@@ -451,12 +454,12 @@ function ActivityTime({ value }: { value: string }) {
 	const minutes = Math.max(0, Math.floor((Date.now() - timestamp) / 60_000));
 	const label =
 		minutes < 1
-			? "now"
+			? inboxText().now
 			: minutes < 60
-				? `${minutes}m ago`
+				? inboxText().minutesAgo(minutes)
 				: minutes < 1440
-					? `${Math.floor(minutes / 60)}h ago`
-					: new Date(timestamp).toLocaleDateString(undefined, {
+					? inboxText().hoursAgo(Math.floor(minutes / 60))
+					: new Date(timestamp).toLocaleDateString(currentLocale() === "en" ? undefined : currentLocale(), {
 							month: "short",
 							day: "numeric",
 						});
@@ -464,7 +467,7 @@ function ActivityTime({ value }: { value: string }) {
 		<time
 			className="inbox-time"
 			dateTime={value}
-			title={new Date(timestamp).toLocaleString()}
+			title={new Date(timestamp).toLocaleString(currentLocale() === "en" ? undefined : currentLocale())}
 		>
 			{label}
 		</time>

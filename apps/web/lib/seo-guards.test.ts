@@ -20,6 +20,7 @@ describe("sitemap", () => {
       assert.ok(!urlPath.startsWith("/dev"), urlPath);
       assert.ok(!urlPath.startsWith("/account"), urlPath);
     }
+    assert.ok(!paths.includes("/room-code"));
     assert.ok(!paths.includes("/checkout"));
     assert.ok(!paths.includes("/login/name"));
   });
@@ -39,7 +40,7 @@ describe("sitemap", () => {
       const source = fs.readFileSync(pageFile(urlPath), "utf8");
       assert.ok(
         // languageAlternates() (lib/hreflang.ts) sets the self canonical plus the hreflang pair.
-        source.includes("canonical") || /get(Guide|Listicle)Metadata\(|languageAlternates\(/.test(source),
+        source.includes("canonical") || /brazilMetadata\(|get(Guide|Listicle)Metadata\(|languageAlternates\(/.test(source),
         `${urlPath} has no canonical`,
       );
     }
@@ -66,7 +67,7 @@ describe("titles", () => {
       if (!found) {
         // Computed titles (`title: pageTitle`) and metadata helpers are checked by their own tests.
         const computed = /^(?:export )?const metadata[\s\S]*?^[ \t]+title:\s*[A-Za-z_$]/m.test(source);
-        if (!computed && !/get(Guide|Listicle)Metadata\(|generateMetadata/.test(source)) unread.push(urlPath);
+        if (!computed && !/brazilMetadata\(|get(Guide|Listicle)Metadata\(|generateMetadata/.test(source)) unread.push(urlPath);
         continue;
       }
       if (!found.absolute && /AniDachi/.test(found.title)) offenders.push(`${urlPath}: ${found.title}`);

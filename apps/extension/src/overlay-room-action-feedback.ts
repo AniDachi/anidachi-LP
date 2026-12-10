@@ -1,3 +1,4 @@
+import { roomText } from "./i18n/room";
 export type RoomActionFeedback =
   | "invite-copied"
   | "room-closed"
@@ -7,7 +8,6 @@ export type PrimaryRoomActionKind = "create" | "end" | "leave";
 
 export const ROOM_ACTION_FEEDBACK_DURATION_MS = 2000;
 export const ROOM_END_CONFIRMATION_DURATION_MS = 4000;
-export const ACTIVE_ROOM_CONFLICT_MESSAGE = "You already have an active watch room.";
 
 interface PrimaryRoomActionLabelInput {
   feedback: RoomActionFeedback | null;
@@ -46,28 +46,28 @@ export function getPrimaryRoomActionLabel({
   roomLeavePending = false,
 }: PrimaryRoomActionLabelInput): string {
   if (roomCreatePending) {
-    return "Create room";
+    return roomText().create;
   }
   if (roomLeavePending) {
-    return "Leaving room";
+    return roomText().leaving;
   }
   if (roomEndPending) {
-    return "Closing room";
+    return roomText().closing;
   }
   if (roomEndConfirmationPending) {
-    return "Press again to end";
+    return roomText().confirmEnd;
   }
   if (feedback === "room-closed" && !roomExists) {
-    return "Room closed";
+    return roomText().closed;
   }
   if (feedback === "room-left" && !roomExists) {
-    return "Room left";
+    return roomText().left;
   }
   const actionKind = getPrimaryRoomActionKind({ isHost, roomExists });
   if (actionKind === "leave") {
-    return "Leave room";
+    return roomText().leave;
   }
-  return actionKind === "end" ? "End room" : "Create room";
+  return actionKind === "end" ? roomText().end : roomText().create;
 }
 
 export function isInviteCopiedFeedback(feedback: RoomActionFeedback | null): boolean {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { languageAlternates } from "@/lib/hreflang";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -37,7 +38,7 @@ const plannedList = `${PLANNED_PLATFORMS.join(", ")} and more`;
 export const metadata: Metadata = {
 	title: { absolute: PAGE_TITLE },
 	description: PAGE_DESCRIPTION,
-	alternates: { canonical: PAGE_PATH },
+	alternates: languageAlternates({ en: PAGE_PATH }, "en"),
 	openGraph: {
 		title: PAGE_TITLE,
 		description: PAGE_DESCRIPTION,

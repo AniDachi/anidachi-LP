@@ -70,6 +70,64 @@ async function fetchManual(pathname, init = {}) {
   return fetch(url(pathname), { redirect: "manual", ...init });
 }
 
+async function verifySubscriptionPrices(stagingCookie) {
+  for (const [currency, monthly, yearly] of [
+    ["usd", [499, 799], [4990, 7990]],
+    ["brl", [2900, 4900], [29000, 49000]],
+  ]) {
+    const path = currency === "usd" ? "/api/billing/offer" : "/api/billing/offer?currency=brl";
+    const response = await fetchManual(path, { headers: { cookie: stagingCookie } });
+    assertStatus(response, 200, path);
+    const offer = await response.json();
+    for (const [period, prices, expected] of [
+      ["monthly", offer.prices, monthly],
+      ["yearly", offer.yearlyPrices, yearly],
+    ]) {
+      for (const [i, plan] of ["plus", "pro"].entries()) {
+        const price = prices?.[plan];
+        if (price?.currency !== currency || price.unitAmount !== expected[i] || price.billingPeriod !== period)
+          throw new Error("Incorrect staging Stripe offer for " + [currency, plan, period].join(" "));
+      }
+    }
+    console.log("Verified monthly and yearly Stripe offers in " + currency);
+  }
+}
+
+async function verifyRoomCodeEntry(stagingCookie) {
+  const headers = { cookie: stagingCookie };
+  for (const [home, path] of [["/", "/room-code"], ["/de", "/room-code?lang=de"], ["/pt-br", "/room-code?lang=pt-BR"]]) {
+    const landing = await fetchManual(home, { headers });
+    assertStatus(landing, 200, home);
+    await assertTextIncludes(landing, `href="${path}"`, home);
+    const form = await fetchManual(path, { headers });
+    assertStatus(form, 200, path);
+    assertHeaderIncludes(form, "x-robots-tag", "noindex", path);
+    const html = await assertTextIncludes(form, 'id="room-digits"', path);
+    if (home !== "/") {
+      const locale = home === "/de" ? "de" : "pt-BR";
+      if (!getSetCookies(form).some(cookie => cookie.includes("ani_visit_language=" + locale))) {
+        throw new Error(path + " did not remember the visitor language");
+      }
+      if (!html.includes('lang="' + locale + '"')) throw new Error(path + " has no localized form");
+    }
+  }
+
+  // Never guess a real room code or spend the shared lookup budget in CI.
+  const invalid = { method: "POST", body: JSON.stringify({ code: "short" }) };
+  const json = { "content-type": "application/json" };
+  const gated = await fetchManual("/api/room-code", { ...invalid, headers: json });
+  assertStatus(gated, 401, "Room code lookup without staging access");
+  const lookup = await fetchManual("/api/room-code", { ...invalid, headers: { ...json, ...headers } });
+  assertStatus(lookup, 400, "Invalid room code");
+  assertHeaderIncludes(lookup, "cache-control", "no-store", "Room code lookup");
+  const issue = await fetchManual("/api/rooms/smoke/code", {
+    method: "POST", headers: { authorization: "Bearer invalid" },
+  });
+  assertStatus(issue, 401, "Issue room code with invalid extension session");
+  await assertTextIncludes(issue, "unauthorized", "Room code session check");
+  console.log("Room code pages, staging gate and invalid input checks passed.");
+}
+
 async function verifyPlatformCopy(stagingCookie) {
   const platforms = ["Crunchyroll", "Netflix", "YouTube", "Disney+", "HBO Max", "Prime Video", "Hulu"];
   const headers = { cookie: stagingCookie };
@@ -83,16 +141,6 @@ async function verifyPlatformCopy(stagingCookie) {
       .flatMap(schema => schema.mainEntity.map(question => question.acceptedAnswer.text));
     if (!answers.some(answer => platforms.every(name => answer.includes(name)))) {
       throw new Error(`${path}: missing supported service in the published FAQ`);
-    }
-    if (path === "/extension" || path === "/de/erweiterung") {
-      const entryPoints = path === "/extension"
-        ? ["From the Chrome extension", "From the AniDachi capsule"]
-        : ["Über die Chrome-Erweiterung", "Über die AniDachi-Kapsel"];
-      const guides = schemas.filter(schema => schema["@type"] === "HowTo");
-      const published = guides.some(({ step }) =>
-        Array.isArray(step) && entryPoints.every(label => step[0]?.text?.includes(label)) &&
-        step.some(item => item.text?.includes("Back to video")));
-      if (!published) throw new Error(`${path}: the room creation and return guide is missing`);
     }
   }
   for (const [path, allowance] of [
@@ -119,15 +167,6 @@ async function verifyPlatformCopy(stagingCookie) {
   for (const [name, price] of [["AniDachi Plus", "4.99"], ["AniDachi Pro", "7.99"]]) {
     if (!app?.offers?.offers?.some(offer => offer.name === name && offer.price === price && offer.priceCurrency === "USD")) {
       throw new Error("Missing published monthly price for " + name);
-    }
-  }
-  const offerResponse = await fetchManual("/api/billing/offer", { headers });
-  assertStatus(offerResponse, 200, "staging billing offer");
-  const offer = await offerResponse.json();
-  for (const [catalog, plus, pro] of [[offer.prices, 499, 799], [offer.yearlyPrices, 7670, 14390]]) {
-    if (catalog?.plus?.unitAmount !== plus || catalog?.pro?.unitAmount !== pro ||
-        catalog.plus.currency !== "usd" || catalog.pro.currency !== "usd") {
-      throw new Error("The staging Stripe catalog does not match the published USD prices");
     }
   }
   const llms = await fetchManual("/llms.txt", { headers });
@@ -183,6 +222,8 @@ async function main() {
   }
 
   await verifyPlatformCopy(stagingCookie);
+  await verifyRoomCodeEntry(stagingCookie);
+  await verifySubscriptionPrices(stagingCookie);
 
   const connect = await fetchManual(extensionNext, {
     headers: { cookie: stagingCookie },
@@ -293,33 +334,38 @@ async function main() {
     console.warn(`Community count unavailable (HTTP ${community.status}); counter remains hidden`);
   }
 
-  // The guest return control and the Chrome popup example must ship alongside the capsule guide.
-  for (const [path, heading, inviteAction] of [
-    ["/extension", "From the Chrome extension", "Invite friends and groups"],
-    ["/de/erweiterung", "Über die Chrome-Erweiterung", "Freunde und Gruppen einladen"],
+  // All locales publish the steps as HowTo data, even when the examples hydrate later.
+  for (const [path, toolbar, capsule, friends, join, back] of [
+    ["/extension", "From the Chrome extension", "From the AniDachi capsule",
+      "Invite friends and groups", "Join with a code or link", "Back to video"],
+    ["/de/erweiterung", "Über die Chrome-Erweiterung", "Über die AniDachi-Kapsel",
+      "Freunde und Gruppen einladen", "Mit Code oder Link beitreten", "Back to video"],
+    ["/pt-br/extensao", "Pela extensão do Chrome", "Pela cápsula do AniDachi",
+      "Convide amigos e grupos", "Entre com um código ou link", "Voltar ao vídeo"],
   ]) {
     const page = await fetchManual(path, { headers: { cookie: stagingCookie } });
     assertStatus(page, 200, path);
     const html = await page.text();
-    // Both locales publish the walkthrough as HowTo data, including on prerendered pages.
     const howTos = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
       .map((match) => JSON.parse(match[1])).filter((item) => item["@type"] === "HowTo");
-    if (!howTos.some((item) => item.step.some((step) => step.text.includes(heading))
-      && item.step.some((step) => step.text.includes(inviteAction))
-      && item.step.some((step) => step.text.includes("Back to video")))) {
+    if (!howTos.some(({ step }) => Array.isArray(step)
+      && step[0]?.text?.includes(toolbar) && step[0].text.includes(capsule)
+      && step.some((item) => item.text?.includes(friends))
+      && step.some((item) => item.name === join && item.text?.trim())
+      && step.some((item) => item.text?.includes(back)))) {
       throw new Error(path + ": missing localized room walkthrough");
     }
+    // The English route server-renders both popup examples. Check the empty field,
+    // filled example and real entry link instead of relying on a static screenshot.
     if (path === "/extension") {
-      for (const marker of ['id="using-create-from-extension"', 'src="/demo/room-picker.webp"',
-        'id="using-open-the-capsule"', 'id="using-invite-a-friend"', 'id="return-to-video"']) {
+      for (const marker of ['id="using-create-from-extension"', 'id="using-open-the-capsule"',
+        'id="using-invite-a-friend"', 'id="join-with-code"', 'id="return-to-video"',
+        'data-filled="false"', 'Enter room code', 'data-filled="true"', 'href="/room-code?lang=en"']) {
         if (!html.includes(marker)) throw new Error(path + ": missing " + marker);
       }
     }
   }
-  const picker = await fetchManual("/demo/room-picker.webp", { headers: { cookie: stagingCookie } });
-  assertStatus(picker, 200, "Room tab screenshot");
-  assertHeaderIncludes(picker, "content-type", "image/webp", "Room tab screenshot");
-  console.log("English and German install walkthroughs and Chrome room picker passed");
+  console.log("English, German and Brazilian Portuguese room walkthroughs and Chrome room picker passed");
 
   const apiRooms = await fetchManual("/api/rooms", { method: "POST" });
   assertStatus(apiRooms, 401, "POST /api/rooms without access");

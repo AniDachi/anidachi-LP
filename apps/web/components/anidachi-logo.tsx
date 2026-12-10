@@ -1,3 +1,6 @@
+"use client";
+import { useSiteLanguage } from "./site-language";
+import { localizedPath } from "@/lib/hreflang";
 import Link from "next/link";
 import { ANIDACHI_LOGO_SRC } from "@/lib/brand";
 import { cn } from "@/lib/utils";
@@ -52,7 +55,7 @@ export function AnidachiLogoLink({
 }: AnidachiLogoLinkProps) {
   return (
     <Link
-      href="/"
+      href={localizedPath("/",useSiteLanguage())}
       className={cn(
         "flex items-center gap-2 transition-opacity hover:opacity-90",
         className,

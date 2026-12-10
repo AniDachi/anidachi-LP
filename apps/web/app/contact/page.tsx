@@ -1,3 +1,5 @@
+
+import { Message } from "@/components/message";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BreadcrumbJsonLd } from "@/components/json-ld";
@@ -39,11 +41,10 @@ export default function ContactPage() {
         </div>
 
         <h1 className="mb-4 text-balance text-4xl font-semibold tracking-[-0.03em] text-ani-text md:text-5xl md:leading-[1.08]">
-          Contact
+          <Message id={"Contact"} />
         </h1>
         <p className="mb-10 max-w-xl text-pretty text-lg leading-relaxed text-ani-muted">
-          We are a small team. Send a message below — include the page URL,
-          browser, and extension version when it helps.
+          <Message id={"We are a small team. Send a message below — include the page URL, browser, and extension version when it helps."} />
         </p>
 
         <div className="relative mb-10 overflow-hidden rounded-[20px] border border-ani-line bg-ani-panel px-5 py-6 sm:px-7">
@@ -52,30 +53,30 @@ export default function ContactPage() {
 
         <div className="space-y-3 text-sm leading-relaxed text-ani-muted">
           <p>
-            Product ideas?{" "}
+            <Message id={"Product ideas?"} />{" "}
             <Link
               href="/feature-requests"
               className="text-ani-text underline decoration-ani-line underline-offset-2 hover:text-ani-primary"
             >
-              Submit a feature request
+              <Message id={"Submit a feature request"} />
             </Link>
             .
           </p>
           <p>
-            Privacy details:{" "}
+            <Message id={"Privacy details:"} />{" "}
             <Link href="/privacy" className="text-ani-text underline decoration-ani-line underline-offset-2 hover:text-ani-primary">
-              Privacy Policy
+              <Message id={"Privacy Policy"} />
             </Link>
-            . Security notes:{" "}
+            <Message id={". Security notes:"} />{" "}
             <Link href="/security" className="text-ani-text underline decoration-ani-line underline-offset-2 hover:text-ani-primary">
-              Security &amp; permissions
+              <Message id={"Security & permissions"} />
             </Link>
-            . Editorial process:{" "}
+            <Message id={". Editorial process:"} />{" "}
             <Link
               href="/editorial-policy"
               className="text-ani-text underline decoration-ani-line underline-offset-2 hover:text-ani-primary"
             >
-              Editorial Policy
+              <Message id={"Editorial Policy"} />
             </Link>
             .
           </p>

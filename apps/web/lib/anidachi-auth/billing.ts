@@ -116,6 +116,7 @@ export function createBillingService(deps: BillingDeps = defaultDeps) {
 		rowId: string,
 		returnUrl: string,
 		intent: "cancel" | "restore",
+        locale?:import("../locale/site").SiteLanguage,
 	): Promise<string> {
 		const [rows, customer] = await Promise.all([
 			ownedSubscriptions(userId),
@@ -205,6 +206,7 @@ export function createBillingService(deps: BillingDeps = defaultDeps) {
 			);
 		}
 		const params: Stripe.BillingPortal.SessionCreateParams = {
+            ...(locale && {locale}),
 			configuration: config.id,
 			customer: customer.stripe_customer_id,
 			return_url: returnUrl,
@@ -446,7 +448,7 @@ export function createBillingService(deps: BillingDeps = defaultDeps) {
 								!cardlessTrial &&
 								price?.billingPeriod === "monthly" &&
 								row.plan_code !== "free" &&
-								!!stripePriceIdForPlanCode(row.plan_code, "yearly") &&
+								!!stripePriceIdForPlanCode(row.plan_code, "yearly", price.currency === "brl" ? "brl" : "usd") &&
 								!row.cancel_at_period_end &&
 								((row.status === "trialing" && trial?.stage === "trial") ||
 									(row.status === "active" &&
@@ -497,10 +499,10 @@ export function createBillingService(deps: BillingDeps = defaultDeps) {
 			await deps.reconcileCancellation?.(userId, stripe);
 		},
 
-		cancellationPortal: (userId: string, rowId: string, returnUrl: string) =>
-			subscriptionPortal(userId, rowId, returnUrl, "cancel"),
-		renewalPortal: (userId: string, rowId: string, returnUrl: string) =>
-			subscriptionPortal(userId, rowId, returnUrl, "restore"),
+		cancellationPortal: (userId: string, rowId: string, returnUrl: string, locale?:import("../locale/site").SiteLanguage) =>
+			subscriptionPortal(userId, rowId, returnUrl, "cancel",locale),
+		renewalPortal: (userId: string, rowId: string, returnUrl: string, locale?:import("../locale/site").SiteLanguage) =>
+			subscriptionPortal(userId, rowId, returnUrl, "restore",locale),
 	};
 }
 

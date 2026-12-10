@@ -170,7 +170,7 @@ const expectedByChannel = {
     extensionId: "ndkfphbchhfephdodcpehdcoclojagje",
   },
   production: {
-    name: "AniDachi: Watch Party & Watch Together for Movies, Shows & Anime",
+    name: "__MSG_extensionName__",
     web: "https://www.anidachi.app/*",
     api: "https://anidachi-api-production.vladislav-gul7.workers.dev/*",
     hostPermissions: [
@@ -235,8 +235,30 @@ if (manifest.name !== expected.name) {
   throw new Error(`Expected manifest.name ${expected.name}, got ${manifest.name}`);
 }
 
-if (channel === "production" && manifest.description !== "Ambient watch-party overlay for watching online video together.") {
-  throw new Error("Unexpected Chrome Web Store summary");
+if (manifest.default_locale !== "en" || manifest.description !== "__MSG_extensionDescription__" ||
+    manifest.action?.default_title !== expected.name) {
+  throw new Error("Expected English fallback, localized summary and matching toolbar title");
+}
+
+// Verify the packaged files, including the approved English listing. A missing
+// Portuguese key would otherwise silently fall back to English in Chrome.
+const localesDir = path.join(dir, "_locales");
+assertExactAllowlist("Store locales", fs.readdirSync(localesDir), ["en", "pt_BR"]);
+for (const locale of ["en", "pt_BR"]) {
+  const messages = JSON.parse(fs.readFileSync(path.join(localesDir, locale, "messages.json"), "utf8"));
+  const title = messages.extensionName?.message;
+  const summary = messages.extensionDescription?.message;
+  for (const [field, value, limit] of [["name", title, 75], ["description", summary, 132]]) {
+    if (typeof value !== "string" || !value || value !== value.trim() || value.length > limit ||
+        /[\r\n]|__MSG_/i.test(value)) {
+      throw new Error(`Invalid Chrome Web Store ${field} for ${locale}`);
+    }
+  }
+  const source = new URL(`../apps/extension/public/_locales/${locale}/messages.json`, import.meta.url);
+  const approved = JSON.parse(fs.readFileSync(source, "utf8"));
+  if (title !== approved.extensionName.message || summary !== approved.extensionDescription.message) {
+    throw new Error(`Packaged Chrome Web Store copy differs from the source for ${locale}`);
+  }
 }
 
 if (manifest.version_name !== undefined) {

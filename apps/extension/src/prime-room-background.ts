@@ -29,6 +29,8 @@ import {
 	type PrimeRoomIdentity,
 } from "./prime-room-contract";
 
+import { registerLiveRoomCodes } from "./live-room-code-background";
+
 let creating: Promise<void> | null = null;
 async function offscreenExists() {
 	return (
@@ -110,6 +112,7 @@ export async function isAttachedPrimePlayerDocument(
 }
 
 export function registerPrimeRoomTransport() {
+	registerLiveRoomCodes();
 	// Serialize storage/tab invalidations with issue and lookup. Offscreen tickets
 	// are one-use and bound to the browser-provided tab and document identifiers.
 	let queue: Promise<unknown> = Promise.resolve();
@@ -248,6 +251,7 @@ export function registerPrimeRoomTransport() {
 			await ensureOffscreen();
 			const ticket = crypto.randomUUID();
 			return (await internal("authorize", {
+				loginId: auth.authSessionId ?? null,
 				tabId,
 				documentId,
 				identity,

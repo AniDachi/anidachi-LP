@@ -1,5 +1,5 @@
 import { HBO_MAX_BROWSER_HOSTS } from "@anidachi/protocol";
-import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { cpSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -50,6 +50,9 @@ const contentMatches = origins
 function manifest() {
 	return {
 		name: "AniDachi Staging",
+		default_locale: "en",
+		description: "__MSG_extensionDescription__",
+		action: { default_title: "AniDachi Staging" },
 		key: getExtensionManifestKey("staging"),
 		minimum_chrome_version: "121",
 		permissions: ["alarms", "notifications", "offscreen"],
@@ -85,6 +88,7 @@ function manifest() {
 function validate(value: ReturnType<typeof manifest>) {
 	const dir = mkdtempSync(join(tmpdir(), "anidachi-war-regression-"));
 	try {
+		cpSync(join(root, "apps/extension/public/_locales"), join(dir, "_locales"), { recursive: true });
 		writeFileSync(join(dir, "manifest.json"), JSON.stringify(value));
 		writeFileSync(
 			join(dir, "background.js"),

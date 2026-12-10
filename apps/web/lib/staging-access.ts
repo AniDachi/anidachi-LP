@@ -231,6 +231,9 @@ function canBearerBypassStagingGate(pathname: string, method: string): boolean {
   if (pathname === "/api/watch-history/v3/catalog/attempt" && method === "POST") return true;
   if (pathname === "/api/watch-history/v3/catalog" && method === "POST") return true;
   if (pathname === "/api/rooms" && method === "POST") return true;
+  // This endpoint verifies the extension bearer and the active room assignment.
+  // Public code resolution still requires the normal staging gate.
+  if (/^\/api\/rooms\/[^/]+\/code$/.test(pathname) && method === "POST") return true;
   if (/^\/api\/rooms\/[^/]+$/.test(pathname) && method === "GET") return true;
   if (/^\/api\/rooms\/[^/]+\/connect$/.test(pathname) && method === "POST") {
     return true;

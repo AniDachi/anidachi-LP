@@ -96,3 +96,22 @@ test("explicit Free20 matrix is separate from legacy and unknown offers stay neu
 	);
 	assert.equal(getPlanPolicy("free").dailyHostSeconds, 1800);
 });
+
+test("yearly offers charge ten promotional months and compare with twelve regular months", async () => {
+	const { publishedPricing, comparisonPrice } = await import("./pricing-tiers");
+	assert.deepEqual(publishedPricing("de"), publishedPricing("en"));
+	for (const [locale, currency, tier, monthly, annual, regular, comparison] of [
+		["en", "usd", "plus", 499, 4990, 799, 9588],
+		["en", "usd", "pro", 799, 7990, 1499, 17988],
+		["pt-BR", "brl", "plus", 2900, 29000, 4900, 58800],
+		["pt-BR", "brl", "pro", 4900, 49000, 8900, 106800],
+	] as const) {
+		const prices = publishedPricing(locale);
+		assert.deepEqual(prices.monthly[tier], { currency, unitAmount: monthly });
+		assert.deepEqual(prices.yearly[tier], { currency, unitAmount: annual });
+		assert.deepEqual(comparisonPrice("monthly", tier, prices.monthly[tier]), { currency, unitAmount: regular });
+		assert.deepEqual(comparisonPrice("yearly", tier, prices.yearly[tier]), { currency, unitAmount: comparison });
+		assert.equal(annual, monthly * 10);
+		assert.equal(comparison, regular * 12);
+	}
+});

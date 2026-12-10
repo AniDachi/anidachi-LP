@@ -5,12 +5,14 @@ import * as React from "react";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
+import { jsx } from "react/jsx-runtime";
 import { Pricing } from "../components/pricing";
+import { RequestLanguage } from "../components/site-language";
 let root: Root | null = null;
 const originalFetch = globalThis.fetch;
 const yearlyPrices = {
-	plus: { unitAmount: 7670, currency: "usd" },
-	pro: { unitAmount: 14390, currency: "usd" },
+	plus: { unitAmount: 4990, currency: "usd" },
+	pro: { unitAmount: 7990, currency: "usd" },
 };
 const offer = {
 	ownerUserId: "owner",
@@ -224,8 +226,8 @@ test("public monthly and annual plans render without any server catalog", async 
 	assert.equal(el.querySelector('[role="alert"]'), null);
 	assert.equal(plusButton(el).disabled, false);
 	await act(async () => periodButton(el, "Yearly").click());
-	assert.match(el.textContent!, /\$76\.70/);
-	assert.match(el.textContent!, /\$143\.90/);
+	assert.match(el.textContent!, /\$95\.88/);
+	assert.match(el.textContent!, /\$179\.88/);
 	assert.match(el.textContent!, /Choose Plus/);
 	assert.doesNotMatch(el.textContent!, /Renews at/);
 });
@@ -366,7 +368,7 @@ test("a remote price cannot replace or charge a different published amount", asy
 		});
 	};
 	const el = await mount({ initialPeriod: "yearly" });
-	assert.match(el.textContent!, /\$76\.70/);
+	assert.match(el.textContent!, /\$95\.88/);
 	assert.doesNotMatch(el.textContent!, /\$99\.99/);
 	assert.equal(el.querySelector('[role="alert"]'), null);
 	await act(async () => plusButton(el).click());
@@ -415,6 +417,32 @@ test("server-rendered pricing shows published prices before the account request"
 	assert.match(html, /class="pricing-plans__amount">\$7\.99</);
 });
 
+test("Brazilian cards show the regular and promotional totals before account data loads", () => {
+	for (const initialPeriod of ["monthly", "yearly"] as const) {
+		const html = renderToStaticMarkup(jsx(RequestLanguage, {
+			value: "pt-BR",
+			children: React.createElement<NonNullable<Parameters<typeof Pricing>[0]>>(Pricing, { initialPeriod }),
+		} satisfies React.ComponentProps<typeof RequestLanguage>));
+		const page = document.createElement("div");
+		page.innerHTML = html;
+		assert.equal(page.querySelector(".pricing-plans__sale")?.textContent, "OFERTA");
+		assert.match(page.textContent!, /Pix Automático/);
+		const pairs = Array.from(page.querySelectorAll(".pricing-plans__sale-price"), pair => {
+			const regular = pair.querySelector("del")!;
+			const label = initialPeriod === "yearly"
+				? `${regular.textContent} por 12 meses pelo valor mensal normal`
+				: `Preço normal ${regular.textContent}`;
+			assert.equal(regular.getAttribute("aria-label"), label);
+			assert.equal(regular.title, label);
+			return [regular, pair.querySelector(".pricing-plans__amount")!]
+				.map(node => node.textContent!.replace(/\s/g, " "));
+		});
+		assert.deepEqual(pairs, initialPeriod === "monthly"
+			? [["R$ 49,00", "R$ 29,00"], ["R$ 89,00", "R$ 49,00"]]
+			: [["R$ 588,00", "R$ 290,00"], ["R$ 1.068,00", "R$ 490,00"]]);
+	}
+});
+
 test("published yearly pricing is present in server HTML before account availability loads", () => {
 	const html = renderToStaticMarkup(
 		React.createElement<NonNullable<Parameters<typeof Pricing>[0]>>(
@@ -422,8 +450,8 @@ test("published yearly pricing is present in server HTML before account availabi
 			{ initialPeriod: "yearly" },
 		),
 	);
-	assert.match(html, /\$76\.70/);
-	assert.match(html, /\$143\.90/);
+	assert.match(html, /\$95\.88/);
+	assert.match(html, /\$179\.88/);
 	assert.match(html, /Loading options for Plus/);
 	assert.doesNotMatch(html, /Continue with|Try 3 days free/);
 });
@@ -548,7 +576,7 @@ test("monthly selection is present in the initial pricing render without annual 
 		}),
 	);
 	assert.match(html, /\$7\.99/);
-	assert.doesNotMatch(html, /\$76\.70|Billed.*year/);
+	assert.doesNotMatch(html, /\$95\.88|Billed.*year/);
 });
 
 test("returning after an account change supersedes the initial pending lookup", async () => {
@@ -700,14 +728,15 @@ test("explicit annual selection stays yearly and submits the verified full yearl
 	assert.equal(periodButton(el, "Yearly").getAttribute("aria-pressed"), "true");
 	assert.doesNotMatch(el.textContent!, /−20%|months free|BLACK FRIDAY/);
 	assert.equal(el.querySelector(".pricing-plans__savings"), null);
-	assert.match(el.textContent!, /\$6\.39/);
-	assert.match(el.textContent!, /\$11\.99/);
-	assert.match(el.textContent!, /\$76\.70 \/ year/);
+	assert.match(el.textContent!, /\$4\.16/);
+	assert.match(el.textContent!, /\$6\.66/);
+	assert.deepEqual(Array.from(el.querySelectorAll(".pricing-plans__sale-price del"), e => e.textContent), ["$95.88", "$179.88"]);
+	assert.equal(el.querySelector(".pricing-plans__sale-price .pricing-plans__amount")?.textContent, "$49.90");
 	assert.match(
 		el.textContent!,
-		/3 days free, then \$76\.70\/year automatically/,
+		/3 days free, then \$49\.90\/year automatically/,
 	);
-	assert.match(el.textContent!, /\$143\.90\/year/);
+	assert.match(el.textContent!, /\$79\.90\/year/);
 	assert.doesNotMatch(el.textContent!, /preview|coming soon/i);
 	await act(async () => plusButton(el).click());
 	assert.equal(requests.length, 1);
@@ -722,7 +751,7 @@ test("published amounts remain visible without granting trial during an outage",
 	const el = await mount({});
 	assert.match(el.textContent!, /\$7\.99/);
 	await act(async () => periodButton(el, "Yearly").click());
-	assert.match(el.textContent!, /\$76\.70/);
+	assert.match(el.textContent!, /\$95\.88/);
 	assert.doesNotMatch(el.textContent!, /Continue with/);
 	assert.equal(plusButton(el).disabled, false);
 });
@@ -803,7 +832,7 @@ test("losing annual availability does not silently submit a monthly checkout", a
 	await act(async () => window.dispatchEvent(new Event("focus")));
 	assert.equal(periodButton(el, "Yearly").getAttribute("aria-pressed"), "true");
 	assert.equal(el.querySelector('[role="alert"]'), null);
-	assert.match(el.textContent!, /\$76\.70/);
+	assert.match(el.textContent!, /\$95\.88/);
 	const button = el.querySelector<HTMLButtonElement>(
 		'[aria-labelledby="pricing-plus-title"] .pricing-plans__button',
 	)!;

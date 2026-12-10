@@ -1,3 +1,7 @@
+import { websiteForViewer } from "./i18n/website";
+import { failureText } from "./i18n/feedback";
+import { useLanguage } from "./i18n/use-language";
+import { popupText } from "./i18n/popup";
 import { ROOMS_PILOT } from "./popup-room-launch";
 import { PopupRoomHistory } from "./popup-room-history";
 import { PopupRooms } from "./popup-rooms";
@@ -163,6 +167,7 @@ export function unseenAccountInboxItems(
 }
 
 export function PopupApp() {
+  useLanguage();
   const shellRef = useRef<HTMLElement>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const settingsReturnPosition = useRef<{ owner: string | null; top: number } | null>(null);
@@ -300,7 +305,7 @@ export function PopupApp() {
           accountErrorState(
             tokens.user.id,
             current,
-            error instanceof Error ? error.message : "Could not load friends",
+            failureText(error, popupText().loadFriendsFailed),
           ),
         );
         return false;
@@ -355,7 +360,7 @@ export function PopupApp() {
           accountErrorState(
             tokens.user.id,
             current,
-            error instanceof Error ? error.message : "Could not load inbox",
+            failureText(error, popupText().loadInboxFailed),
           ),
         );
         return false;
@@ -412,7 +417,7 @@ export function PopupApp() {
         return tokens;
       } catch (error) {
         if (!isCurrentSync()) return null;
-        const message = error instanceof Error ? error.message : "Could not sync account";
+        const message = failureText(error, popupText().syncFailed);
         const cachedTokens = await getCachedExtensionSession().catch(() => null);
         if (!isCurrentSync()) return null;
         const activeUserId = accountGateRef.current.currentUserId();
@@ -489,7 +494,7 @@ export function PopupApp() {
         setAuthSession({ status: "ready", tokens, error: null });
         if (item.state !== "returnable") {
           setInboxItemNotices(current => ({ ...current, [noticeKey]: {
-            terminal: true, text: action === "join" ? "Room opened" : "Invitation declined",
+            terminal: true, text: action === "join" ? popupText().opened : popupText().declined,
           } }));
         }
         await loadInboxForTokens(tokens);
@@ -497,10 +502,10 @@ export function PopupApp() {
         if (!accountGateRef.current.isCurrent(request)) return;
         const status = error instanceof RoomApiError ? error.status : undefined;
         const terminal = status !== undefined && [404, 409, 410].includes(status);
-        const text = status === 410 ? "Room ended" : terminal ? "Invitation no longer available"
-          : status === 403 ? "This invitation isn’t available right now."
-          : status === 429 ? "Please wait a moment and try again."
-          : action === "join" ? "Couldn’t open this room. Try again." : "Couldn’t decline. Try again.";
+        const text = status === 410 ? popupText().ended : terminal ? popupText().inviteGone
+          : status === 403 ? popupText().inviteUnavailable
+          : status === 429 ? popupText().wait
+          : action === "join" ? popupText().openFailed : popupText().declineFailed;
         setInboxItemNotices(current => ({ ...current, [noticeKey]: { terminal, text } }));
         // Mutation failures belong to this invitation, not the whole Inbox.
         // Reread even after ambiguous network failures: the server may have
@@ -566,7 +571,7 @@ export function PopupApp() {
           setSocialNotice({
             actionKey: key,
             tone: "warning",
-            text: `${success} Latest data could not be refreshed.`,
+            text: popupText().stale(success),
           });
           return true;
         }
@@ -578,7 +583,7 @@ export function PopupApp() {
           const status = error instanceof RoomApiError ? error.status : undefined;
           const terminal = status !== undefined && [404, 409, 410].includes(status);
           setInboxItemNotices(current => ({ ...current, [friendNoticeKey]: {
-            terminal, text: terminal ? "Request no longer available" : "Couldn’t update this request. Try again.",
+            terminal, text: terminal ? popupText().requestGone : popupText().requestFailed,
           } }));
           await Promise.all([loadInboxForTokens(actionTokens), loadSocialForTokens(actionTokens)]);
           return false;
@@ -592,7 +597,7 @@ export function PopupApp() {
         setSocialNotice({
           actionKey: key,
           tone: "error",
-          text: error instanceof Error ? error.message : fallbackError,
+          text: failureText(error, fallbackError),
         });
         return false;
       } finally {
@@ -607,23 +612,23 @@ export function PopupApp() {
     (input: SaveFriendGroupInput) => runSocialAction(
       `save-group:${input.groupId}`,
       (accessToken, ownerUserId) => saveFriendGroup(accessToken, ownerUserId, input),
-      input.create ? "Group created." : "Group saved.", "Could not save group",
+      input.create ? popupText().groupCreated : popupText().groupSaved, popupText().saveFailed,
     ), [runSocialAction],
   );
   const createInviteLink = useCallback(async (): Promise<FriendInviteLink | null> => {
     let link: FriendInviteLink | null = null;
     const success = await runSocialAction("create-friend-link", async (accessToken, ownerUserId) => {
       link = await createFriendInviteLink(accessToken, ownerUserId);
-    }, "Invitation link created.", "Could not create invitation link", false);
+    }, popupText().linkCreated, popupText().linkFailed, false);
     return success ? link : null;
   }, [runSocialAction]);
   const deleteGroup = useCallback((groupId: string) => runSocialAction(
     `delete-group:${groupId}`, (accessToken) => archiveFriendGroup(accessToken, groupId),
-    "Group deleted. Your friends are unchanged.", "Could not delete group",
+    popupText().deleted, popupText().deleteFailed,
   ), [runSocialAction]);
   const removeFriendFromPeople = useCallback((userId: string) => runSocialAction(
     `remove-friend:${userId}`, (accessToken, ownerUserId) => removeFriend(accessToken, ownerUserId, userId),
-    "Friend removed.", "Could not remove friend",
+    popupText().removed, popupText().removeFailed,
   ), [runSocialAction]);
 
   const acceptIncomingFriendRequest = useCallback(
@@ -633,8 +638,8 @@ export function PopupApp() {
         async (accessToken) => {
           await acceptFriendRequest(accessToken, friendshipId);
         },
-        "Friend request accepted.",
-        "Could not accept friend request",
+        popupText().accepted,
+        popupText().acceptFailed,
       ),
     [runSocialAction],
   );
@@ -646,8 +651,8 @@ export function PopupApp() {
         async (accessToken) => {
           await declineFriendRequest(accessToken, friendshipId);
         },
-        "Friend request declined.",
-        "Could not decline friend request",
+        popupText().requestDeclined,
+        popupText().declineRequestFailed,
       ),
     [runSocialAction],
   );
@@ -809,6 +814,13 @@ export function PopupApp() {
   }, [transitionToResolvedSession]);
 
   const authChecking = authSession.status === "loading";
+  // Keep the public code input mounted through the first account lookup.
+  // Every subsequent session change still replaces the entire room panel.
+  const roomSession = extensionAuthSessionKey(tokens) ?? "signed-out";
+  const [roomPanel, setRoomPanel] = useState<{ session: string | null; key: number }>({ session: null, key: 0 });
+  if (!authChecking && roomPanel.session !== roomSession) {
+    setRoomPanel({ session: roomSession, key: roomPanel.key + (roomPanel.session === null ? 0 : 1) });
+  }
   const openAccount = async (path = "/account") => {
     const tokens =
       authSession.status === "ready" &&
@@ -819,7 +831,7 @@ export function PopupApp() {
     const request = accountGateRef.current.capture(tokens.user.id);
     if (!request || !accountGateRef.current.isCurrent(request)) return;
     await chrome.tabs.create({
-      url: new URL(path, WEB_HTTP_BASE).toString(),
+      url: websiteForViewer(new URL(path, WEB_HTTP_BASE)),
     });
   };
 
@@ -834,7 +846,7 @@ export function PopupApp() {
       setNotificationStatus(await requestRoomInviteNotificationStatus());
     } catch (error) {
       setNotificationSettingsError(
-        error instanceof Error ? error.message : "Could not load notification settings",
+        failureText(error, popupText().loadNotificationsFailed),
       );
     } finally {
       setNotificationSettingsBusy(false);
@@ -853,13 +865,13 @@ export function PopupApp() {
           notificationStatus.permissionGranted ||
           (await requestRoomInviteNotificationPermission());
         if (!granted) {
-          throw new Error("Chrome notification permission was not granted");
+          throw new Error(popupText().permissionDenied);
         }
         setNotificationStatus(await setRoomInviteNotificationsEnabled(true));
       }
     } catch (error) {
       setNotificationSettingsError(
-        error instanceof Error ? error.message : "Could not update notification settings",
+        failureText(error, popupText().updateNotificationsFailed),
       );
     } finally {
       setNotificationSettingsBusy(false);
@@ -874,11 +886,11 @@ export function PopupApp() {
     if (!saved) return;
     if (saved.owner === (accountUser?.id ?? null)) shell.scrollTop = saved.top;
     settingsReturnPosition.current = null;
-    shell.querySelector<HTMLButtonElement>('[aria-label="Open settings"]')?.focus({ preventScroll: true });
+    shell.querySelector<HTMLButtonElement>('[data-popup-settings]')?.focus({ preventScroll: true });
   }, [settingsOpen, accountUser?.id]);
 
   return (
-    <main className="popup-shell" ref={shellRef} data-starting={authChecking}>
+    <main className="popup-shell" ref={shellRef}>
       <style>{popupStyles}</style>
       {ROOMS_PILOT && (
         <PopupWelcome active fullscreen onDismiss={() => requestAnimationFrame(() => {
@@ -889,10 +901,11 @@ export function PopupApp() {
         <div className="popup-profile">
           <button
             aria-label={
-              accountUser ? "Open account dashboard" : authChecking ? "Checking account" : "Sign in"
+              accountUser ? popupText().dashboard : authChecking ? popupText().checking : popupText().signIn
             }
             className="popup-profile-button"
             type="button"
+            aria-busy={authChecking}
             disabled={authChecking}
             onClick={() => void openAccount()}
           >
@@ -909,7 +922,7 @@ export function PopupApp() {
               )}
             </span>
           </button>
-          <span className="popup-profile-copy">
+          <span className="popup-profile-copy" aria-live="polite">
             {accountUser ? (
               <>
                 <PanelAccountTitle displayName={accountUser.displayName} plan={currentPlan} />
@@ -918,10 +931,10 @@ export function PopupApp() {
             ) : (
               <>
                 <span className="popup-profile-state-title">
-                  {authChecking ? "Checking account" : "Sign in"}
+                  {authChecking ? popupText().checking : popupText().signIn}
                 </span>
                 <span className="popup-profile-helper">
-                  {authChecking ? "Loading your profile..." : "Sync progress and people"}
+                  {authChecking ? popupText().profileLoading : popupText().syncHelp}
                 </span>
               </>
             )}
@@ -929,19 +942,20 @@ export function PopupApp() {
         </div>
         <div className="popup-header-actions">
           <button
-            aria-label="Open settings"
+            data-popup-settings=""
+            aria-label={popupText().openSettings}
             className="popup-command-button"
             type="button"
             aria-expanded={settingsOpen}
             onClick={() => void toggleSettings()}
           >
             <Settings size={21} strokeWidth={1.8} />
-            <span>Settings</span>
+            <span>{popupText().settings}</span>
           </button>
         </div>
       </header>
 
-      {settingsOpen && <PopupSettingsPanel ownerUserId={accountUser?.id ?? null}
+      {settingsOpen && <PopupSettingsPanel ownerUserId={accountUser?.id ?? null} checking={authChecking}
         notifications={notificationStatus} notificationsBusy={notificationSettingsBusy}
         notificationsError={notificationSettingsError}
         onToggleNotifications={() => void toggleRoomInviteNotifications()}
@@ -951,7 +965,7 @@ export function PopupApp() {
       <PopupNavigation activeTab={activeTab} onSelect={setActiveTab}
         inboxUnseenCount={accountUser?.id && inboxState.ownerUserId === accountUser.id ? popupInboxBadgeCount(inboxModel) : 0} />
 
-      <PopupRetainedPanel key={`${accountUser?.id}:resources`} active={activeTab === "resources"} tab="resources">
+      <PopupRetainedPanel key={`${accountUser?.id}:resources`} active={activeTab === "resources"} tab="resources" pending={authChecking}>
         {!ROOMS_PILOT && (
           <PopupWelcome active={activeTab === "resources" && !settingsOpen && !authChecking}
             onDismiss={() => shellRef.current?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus()} />
@@ -964,10 +978,13 @@ export function PopupApp() {
         />
         </div>
       </PopupRetainedPanel>
-      {ROOMS_PILOT && activeTab === "rooms" && <div data-popup-tab="rooms"><PopupRooms key={accountUser?.id ?? "signed-out"} owner={accountUser?.id ?? null} onSignIn={() => void syncPopupData({interactive:true})} />
+      {ROOMS_PILOT && activeTab === "rooms" && <div data-popup-tab="rooms">
+        <PopupRooms key={roomPanel.key} owner={accountUser?.id ?? null} checking={authChecking}
+          onCodeFocus={() => setActiveTab("rooms")}
+          onSignIn={() => void syncPopupData({ interactive: true })} />
         {authSession.status === "ready" && <PopupRoomHistory key={extensionAuthSessionKey(authSession.tokens)} tokens={authSession.tokens} />}
       </div>}
-      <PopupRetainedPanel key={`${accountUser?.id}:friends`} active={activeTab === "friends"} tab="friends">
+      <PopupRetainedPanel key={`${accountUser?.id}:friends`} active={activeTab === "friends"} tab="friends" pending={authChecking}>
         <PopupPeoplePanel
           actionNotice={peopleActionNotice}
           pendingActionKey={peoplePendingActionKey}
@@ -982,7 +999,7 @@ export function PopupApp() {
           state={peoplePresentationState}
         />
       </PopupRetainedPanel>
-      <PopupRetainedPanel key={`${accountUser?.id}:inbox`} active={activeTab === "inbox"} tab="inbox">
+      <PopupRetainedPanel key={`${accountUser?.id}:inbox`} active={activeTab === "inbox"} tab="inbox" pending={authChecking}>
         <PopupInboxPanel
               itemNotices={inboxItemNotices}
           actionNotice={socialNotice}
