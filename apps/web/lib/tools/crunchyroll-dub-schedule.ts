@@ -29,7 +29,7 @@ export type DubSlot = ScheduleSlot & {
 
 export type DubWeek = Omit<ScheduleWeek, "slots"> & { slots: DubSlot[] };
 
-const CHECKED = "6 Dec 2026";
+const CHECKED = "13 Dec 2026";
 const AS = (route: string): DubSource => ({
   label: "AnimeSchedule.net dub timetable",
   url: `https://animeschedule.net/anime/${route}`,
@@ -48,17 +48,16 @@ const SUMMER_LIST = CR(
 );
 
 export const CRUNCHYROLL_DUB_WEEK: DubWeek = {
-  weekStart: "2026-12-07",
+  weekStart: "2026-12-14",
   checked: CHECKED,
   slots: [
     {
       title: "PSYREN",
       utcDay: 0,
       utcTime: "14:30",
-      episode: "Ep 6",
+      episode: "Ep 7",
       subTitle: "PSYREN",
       episodesBehindSub: 1,
-      note: "Delayed from 30 Nov",
       sources: [AS("psyren"), CR("announcements/2026/10/18/psyren-anime-english-dub-release-date-cast-crew")],
       checked: CHECKED,
     },
@@ -66,7 +65,7 @@ export const CRUNCHYROLL_DUB_WEEK: DubWeek = {
       title: "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
       utcDay: 1,
       utcTime: "15:30",
-      episode: "Ep 10",
+      episode: "Ep 11",
       subTitle: "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
       episodesBehindSub: 0,
       sources: [
@@ -81,7 +80,7 @@ export const CRUNCHYROLL_DUB_WEEK: DubWeek = {
       title: "One Piece",
       utcDay: 1,
       utcTime: "17:00",
-      episode: "Ep 1163",
+      episode: "Ep 1164",
       watchSlug: "one-piece",
       sources: [
         AS("one-piece"),
@@ -93,10 +92,9 @@ export const CRUNCHYROLL_DUB_WEEK: DubWeek = {
       title: "The World's Strongest Witch",
       utcDay: 2,
       utcTime: "13:01",
-      episode: "Ep 7",
+      episode: "Ep 9",
       subTitle: "The World's Strongest Witch",
-      episodesBehindSub: 3,
-      note: "Delayed from 2 Dec",
+      episodesBehindSub: 2,
       sources: [AS("sekai-saikyou-no-majo-hajimemashita"), FALL_LIST],
       checked: CHECKED,
     },
@@ -104,10 +102,9 @@ export const CRUNCHYROLL_DUB_WEEK: DubWeek = {
       title: "Sasaki and Peeps Season 2",
       utcDay: 2,
       utcTime: "13:01",
-      episode: "Ep 7",
+      episode: "Ep 9",
       subTitle: "Sasaki and Peeps Season 2",
-      episodesBehindSub: 3,
-      note: "Delayed from 2 Dec",
+      episodesBehindSub: 2,
       sources: [AS("sasaki-to-pii-chan-2nd-season"), FALL_LIST],
       checked: CHECKED,
     },
@@ -115,10 +112,9 @@ export const CRUNCHYROLL_DUB_WEEK: DubWeek = {
       title: "The Detective Is Already Dead Season 2",
       utcDay: 2,
       utcTime: "13:30",
-      episode: "Ep 7",
+      episode: "Ep 9",
       subTitle: "The Detective Is Already Dead Season 2",
-      episodesBehindSub: 3,
-      note: "Delayed from 2 Dec",
+      episodesBehindSub: 2,
       sources: [
         AS("tantei-wa-mou-shindeiru-season-2"),
         CR("announcements/2026/10/19/the-detective-is-already-dead-season-2-anime-english-dub-release-date-cast-crew"),
@@ -129,10 +125,7 @@ export const CRUNCHYROLL_DUB_WEEK: DubWeek = {
       title: "Magic Knight Rayearth (2026)",
       utcDay: 2,
       utcTime: "15:15",
-      episode: "Ep 7",
-      subTitle: "Magic Knight Rayearth (2026)",
-      episodesBehindSub: 3,
-      note: "Delayed from 2 Dec",
+      episode: "Ep 9",
       sources: [AS("magic-knight-rayearth-shin-anime"), FALL_LIST],
       checked: CHECKED,
     },
@@ -140,10 +133,9 @@ export const CRUNCHYROLL_DUB_WEEK: DubWeek = {
       title: "The Prince of Tennis II: U-17 World Cup",
       utcDay: 2,
       utcTime: "16:00",
-      episode: "Ep 8",
+      episode: "Ep 10",
       subTitle: "The Prince of Tennis II: U-17 World Cup",
-      episodesBehindSub: 3,
-      note: "Delayed from 2 Dec",
+      episodesBehindSub: 2,
       sources: [AS("shin-tennis-no-oujisama-u-17-world-cup-kesshou-member-ketteisen"), FALL_LIST],
       checked: CHECKED,
     },
@@ -163,9 +155,10 @@ export const CRUNCHYROLL_DUB_WEEK: DubWeek = {
       title: "FX Fighter Kurumi-chan",
       utcDay: 3,
       utcTime: "12:31",
-      episode: "Ep 11",
+      episode: "Ep 12",
       subTitle: "FX Fighter Kurumi-chan",
       episodesBehindSub: 0,
+      note: "Final episode",
       sources: [
         AS("fx-senshi-kurumi-chan"),
         CR("announcements/2026/10/2/fx-fighter-kurumi-chan-anime-english-dub-release-date-cast-crew"),
@@ -187,10 +180,9 @@ export const CRUNCHYROLL_DUB_WEEK: DubWeek = {
       title: "The Exiled Heavy Knight Knows How to Game the System",
       utcDay: 3,
       utcTime: "16:00",
-      episode: "Ep 21",
+      episode: "Ep 23",
       subTitle: "The Exiled Heavy Knight Knows How to Game the System",
-      episodesBehindSub: 3,
-      note: "Delayed from 3 Dec",
+      episodesBehindSub: 2,
       sources: [AS("tsuihou-sareta-tensei-juukishi-wa-game-chishiki-de-musou-suru"), SUMMER_LIST, FALL_LIST],
       checked: CHECKED,
     },
@@ -198,10 +190,9 @@ export const CRUNCHYROLL_DUB_WEEK: DubWeek = {
       title: "The Iceblade Sorcerer Shall Rule the World II",
       utcDay: 3,
       utcTime: "17:00",
-      episode: "Ep 7",
+      episode: "Ep 9",
       subTitle: "The Iceblade Sorcerer Shall Rule the World II",
-      episodesBehindSub: 3,
-      note: "Delayed from 3 Dec",
+      episodesBehindSub: 2,
       sources: [AS("hyouken-no-majutsushi-ga-sekai-wo-suberu-ii"), FALL_LIST],
       checked: CHECKED,
     },
@@ -211,7 +202,7 @@ export const CRUNCHYROLL_DUB_WEEK: DubWeek = {
       utcTime: "15:00",
       watchSlug: "the-apothecary-diaries",
       subTitle: "The Apothecary Diaries Season 3",
-      episodesBehindSub: 3,
+      episodesBehindSub: 2,
       sources: [
         AS("kusuriya-no-hitorigoto-zoku-hen"),
         CR("announcements/2026/10/15/the-apothecary-diaries-season-3-anime-english-dub-release-date-cast-crew"),
@@ -222,9 +213,9 @@ export const CRUNCHYROLL_DUB_WEEK: DubWeek = {
       title: "Firefly Wedding",
       utcDay: 4,
       utcTime: "16:00",
-      episode: "Ep 7",
+      episode: "Ep 9",
       subTitle: "Firefly Wedding",
-      episodesBehindSub: 3,
+      episodesBehindSub: 2,
       sources: [AS("hotaru-no-yomeiri"), FALL_LIST],
       checked: CHECKED,
     },
@@ -232,7 +223,7 @@ export const CRUNCHYROLL_DUB_WEEK: DubWeek = {
       title: "#I'm Looking For a Zombie",
       utcDay: 5,
       utcTime: "15:00",
-      episode: "Ep 10",
+      episode: "Ep 11",
       subTitle: "#I'm Looking For a Zombie",
       episodesBehindSub: 0,
       sources: [
@@ -258,9 +249,10 @@ export const CRUNCHYROLL_DUB_WEEK: DubWeek = {
       title: "Magical Explorer",
       utcDay: 5,
       utcTime: "16:30",
-      episode: "Ep 12",
+      episode: "Ep 13",
       subTitle: "Magical Explorer",
       episodesBehindSub: 0,
+      note: "Final episode",
       sources: [
         AS("magical-explorer"),
         CR("latest/2026/10/5/magical-explorer-anime-english-dub-now-streaming-on-crunchyroll"),
@@ -271,7 +263,7 @@ export const CRUNCHYROLL_DUB_WEEK: DubWeek = {
       title: "Horror Collector",
       utcDay: 5,
       utcTime: "17:15",
-      episode: "Ep 8",
+      episode: "Ep 9",
       subTitle: "Horror Collector",
       episodesBehindSub: 2,
       sources: [AS("kyoufu-collector"), FALL_LIST],
@@ -291,24 +283,13 @@ export const CRUNCHYROLL_DUB_WEEK: DubWeek = {
       title: "Reborn as a Space Mercenary",
       utcDay: 6,
       utcTime: "14:00",
-      episode: "Ep 11",
+      episode: "Ep 12",
       subTitle: "Reborn as a Space Mercenary",
       episodesBehindSub: 0,
       sources: [
         AS("mezametara-saikyou-soubi-to-uchuusenmochi-datta-node-ikkodate-mezashite-youhei-toshite-jiyuu-ni-ikitai"),
         CR("announcements/2026/10/2/reborn-as-a-space-mercenary-i-woke-up-piloting-the-strongest-starship-anime-english-dub-release-date-cast-crew"),
       ],
-      checked: CHECKED,
-    },
-    {
-      title: "Overgeared",
-      utcDay: 6,
-      utcTime: "14:31",
-      episode: "Ep 12",
-      subTitle: "Overgeared",
-      episodesBehindSub: 0,
-      note: "Final episode",
-      sources: [AS("overgeared"), CR("announcements/2026/9/25/overgeared-anime-english-dub-release-date-cast-and-crew")],
       checked: CHECKED,
     },
     {
@@ -322,8 +303,6 @@ export const CRUNCHYROLL_DUB_WEEK: DubWeek = {
       title: "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3",
       utcDay: 6,
       utcTime: "15:01",
-      subTitle: "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3",
-      episodesBehindSub: 2,
       sources: [
         AS("tensei-kizoku-kantei-skill-de-nariagaru-3rd-season"),
         CR(
@@ -336,18 +315,20 @@ export const CRUNCHYROLL_DUB_WEEK: DubWeek = {
 };
 
 /*
- * Week of 7 Dec 2026: times from AnimeSchedule's week 50 timetable (shown in CET, so one hour
- * is subtracted), cross-checked with Crunchyroll's release calendar for 30 Nov-6 Dec (shown in
- * GMT+1). PSYREN's dub Ep 6 did not drop on 30 Nov (no EN row on the calendar) and comes this
- * week. The Witch, Sasaki, Detective, Rayearth, Tennis, Exiled Knight and Iceblade dubs had no
- * EN row on 2-3 Dec and AnimeSchedule repeats the same episodes, so they carry "Delayed from"
- * notes. Aoashi's dub Eps 7 and 8 both dropped on 6 Dec and Full Clearing's Sunday dub has not
- * dropped yet at the time of the check, so neither has an episode number (AnimeSchedule's
- * counts are stale or differ). Black Clover and The Apothecary Diaries count differently on the
- * two sources, so they have none either. Dragon Ball Super: Beerus keeps no episode number.
- * The Classroom of a Black Cat and a Witch (dub Ep 4, Tue 16:00), Hands Off: Sawaranaide
- * Kotesashi-kun (dub Ep 3, Sat 02:00) and Rilakkuma still have no Crunchyroll News post, so
- * they stay out (rule 2).
+ * Week of 14 Dec 2026: times from AnimeSchedule's week 51 timetable (converted to UTC),
+ * cross-checked with Crunchyroll's release calendar for 7-13 Dec (shown in GMT+1), which
+ * confirms the English drops of last week (PSYREN Ep 6, Witch/Sasaki/Detective/Rayearth Eps
+ * 7-8, Tennis Eps 8-9, Exiled Knight Eps 21-22, Iceblade and Firefly Eps 7-8, Zombie Ep 10,
+ * Magical Explorer Ep 12, Horror Collector Ep 8), so this week's dub episodes follow on from
+ * them. The "Delayed from" notes are gone. Overgeared's dub ended last week. Magic Knight
+ * Rayearth's sub Ep 11 is delayed with no date and As a Reincarnated Aristocrat Season 3 has
+ * no sub row, so those two dubs no longer compare with a sub. Aoashi (dub Eps 8-9 dropped on
+ * 13 Dec), Full Clearing, Black Clover, The Apothecary Diaries (EN drops at 15:10-15:15 UTC on
+ * the calendar; AnimeSchedule lists 15:00) and Dragon Ball Super: Beerus count differently on
+ * the two sources, so they have no episode number. The Classroom of a Black Cat and a Witch
+ * (dub Ep 5, Tue 16:00), Hands Off: Sawaranaide Kotesashi-kun (dub Ep 4, Sat 02:00) and
+ * Rilakkuma (dub Ep 37, Sat 02:00) still have no Crunchyroll News post, so they stay out
+ * (rule 2).
  */
 
 /** Announced in Crunchyroll's Fall 2026 dub list, but not on the weekly timetable as of CHECKED. */
@@ -358,10 +339,10 @@ export const FALL_DUB_LIST_SOURCE = FALL_LIST;
 /** One Piece English dub, from Crunchyroll's 24 Aug 2026 announcement. Update weekly. */
 export const ONE_PIECE_DUB = {
   /** Dub episode released this week, and its release date (Tuesday). */
-  thisWeekEpisode: 1163,
-  thisWeekDate: "Tuesday, December 8",
-  nextEpisode: 1164,
-  nextDate: "Tuesday, December 15",
+  thisWeekEpisode: 1164,
+  thisWeekDate: "Tuesday, December 15",
+  nextEpisode: 1165,
+  nextDate: "Tuesday, December 22",
   releaseTime: "9:00 a.m. PT",
   /** Last episode aired in Japan before the broadcast break. */
   japanLatestEpisode: 1180,
