@@ -21,6 +21,12 @@ export const ANI38_BATCH1_SOURCES = [
   "/compare/crunchyroll-party-vs-teleparty-for-anime",
 ] as const;
 
+/** ANI-38 batch 1 URLs that 308 to /guides/teleparty-crunchyroll since 15 Dec 2026 (owner). */
+export const TELEPARTY_CRUNCHYROLL_SOURCES: readonly string[] = [
+  "/guides/does-teleparty-work-with-crunchyroll",
+  "/guides/teleparty-not-working-crunchyroll",
+];
+
 /**
  * Owner-approved 2026-11-22: Discord guides that 308 into /discord-watch-party.
  * See the decisions log in docs/seo-content-guidelines.md.
@@ -97,7 +103,7 @@ const HUB_PAGE_MERGES_INDEXED = [
  * Temporary recrawl sitemap (owner-approved 2026-11-20, ANI-38). Lists old URLs that
  * now redirect, so Google refetches them and moves their signals to the new page.
  * On 20 Nov several were still indexed under their own address, last crawled before
- * the redirect. Remove the sitemap and its robots.txt line after 2026-12-18.
+ * the redirect. Remove the sitemap and its robots.txt line after 2027-01-31 (extended 15 Dec 2026).
  */
 export const RECRAWL_REDIRECT_PATHS: readonly string[] = [
   ...ANI38_BATCH1_SOURCES,
@@ -124,4 +130,7 @@ export const RECRAWL_REDIRECT_PATHS: readonly string[] = [
 ];
 
 export const RECRAWL_SITEMAP_PATH = "/sitemap-redirects.xml";
-export const RECRAWL_SITEMAP_REMOVE_AFTER = "2026-12-18";
+// Extended 15 Dec 2026 (owner, ANI-38): /guides/does-crunchyroll-have-watch-party still drew as many
+// "crunchyroll watch party" impressions as the homepage a month after its 308, and several redirected
+// URLs were still "unknown to Google". Keep the sitemap until Google has recrawled them.
+export const RECRAWL_SITEMAP_REMOVE_AFTER = "2027-01-31";

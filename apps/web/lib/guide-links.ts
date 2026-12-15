@@ -662,6 +662,11 @@ export const guideLinks: GuideLinkItem[] = [
 		tags: ["template-c", "discord", "pillar-prime-video"],
 	},
 	{
+		href: "/guides/teleparty-crunchyroll",
+		label: "Teleparty on Crunchyroll",
+		tags: ["template-c", "teleparty", "crunchyroll", "pillar-watch-crunchyroll"],
+	},
+	{
 		href: "/guides/teleparty-prime-video",
 		label: "Teleparty on Amazon Prime Video",
 		tags: ["template-c", "teleparty", "pillar-prime-video"],

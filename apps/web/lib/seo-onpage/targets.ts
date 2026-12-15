@@ -264,7 +264,7 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     ],
     parentLinks: [],
     exceptions: [
-      { rule: "h1-primary", reason: "The H1 is fixed by owner rule (19 Nov 2026); the title carries \"watch party app\".", ref: "ANI-36" },
+      { rule: "h1-primary", reason: "The H1 is set by the owner (19 Nov 2026, Crunchyroll added 15 Dec 2026); the title carries \"watch party app\".", ref: "ANI-36" },
     ],
   },
   {
@@ -342,7 +342,6 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     secondary: [
       g(720, "watch crunchyroll together", "crunchyroll watch together", "watch together crunchyroll"),
       g(480, "crunchyroll party"),
-      g(390, "teleparty crunchyroll", "crunchyroll teleparty"),
       g(320, "how to watch crunchyroll with friends"),
       // Added 8 Dec 2026 (ANI-38 v3, same set-up as the HBO Max hub): Keyword Planner exact, worldwide; 170 US.
       g(320, "crunchyroll shareplay", "shareplay crunchyroll"),
@@ -358,6 +357,8 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     ],
     ownedElsewhere: [
       { phrases: ["how to stream crunchyroll on discord"], owner: "/guides/crunchyroll-watch-party-with-discord" },
+      // 15 Dec 2026 (ANI-38): the Teleparty searches moved to their own guide.
+      { phrases: ["teleparty crunchyroll", "teleparty for crunchyroll"], owner: "/guides/teleparty-crunchyroll" },
     ],
     parentLinks: ["/"],
   },
@@ -434,6 +435,27 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     parentLinks: ["/"],
   },
   // Teleparty on Prime Video (ANI-52 wave 3). Keyword Planner exact, worldwide, 30 Nov 2026.
+  {
+    path: "/guides/teleparty-crunchyroll",
+    kind: "guide",
+    ticket: "ANI-38",
+    // Keyword Planner exact, worldwide, 15 Dec 2026 (US: 110, 110, 40).
+    primary: g(390, "teleparty crunchyroll", "crunchyroll teleparty"),
+    secondary: [
+      g(170, "teleparty for crunchyroll"),
+      g(70, "does teleparty work with crunchyroll"),
+    ],
+    questions: [
+      { id: "howto", label: "How to use Teleparty on Crunchyroll", headingPhrases: ["how to use teleparty on crunchyroll"] },
+      { id: "free", label: "Is Teleparty free on Crunchyroll", headingPhrases: ["teleparty free"] },
+      { id: "fix", label: "Teleparty not working on Crunchyroll", headingPhrases: ["not working"] },
+    ],
+    ownedElsewhere: [
+      { phrases: ["crunchyroll watch party", "watch crunchyroll together"], owner: "/watch-crunchyroll-together" },
+      { phrases: ["is teleparty free"], owner: "/guides/is-teleparty-free" },
+    ],
+    parentLinks: ["/watch-crunchyroll-together"],
+  },
   {
     path: "/guides/teleparty-prime-video",
     kind: "guide",

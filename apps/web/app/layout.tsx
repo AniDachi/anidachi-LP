@@ -41,7 +41,7 @@ const shouldNoindex = isRobotsIndexingDisabled();
 export const metadata: Metadata = {
   title: {
     default:
-      "Watch Party App: Watch Movies, Shows & Anime Together Online",
+      "Watch Party App: Watch Movies & Crunchyroll Anime Together",
     template: "%s | AniDachi",
   },
   description:
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   // No root canonical: a page without its own `alternates.canonical` must not inherit the homepage URL.
   openGraph: {
     title:
-      "Watch Party App: Watch Movies, Shows & Anime Together Online",
+      "Watch Party App: Watch Movies & Crunchyroll Anime Together",
     description:
       "Watch movies, shows and anime together online with a watch party app for Netflix, Prime Video, Disney+, Crunchyroll and more.",
     type: "website",

@@ -277,6 +277,7 @@ export default function TelepartyHboMaxPage() {
             { href: "/guides/how-to-stream-hbo-max-on-discord", label: "How to stream HBO Max on Discord" },
             { href: "/guides/teleparty-disney-plus", label: "Teleparty on Disney+ and Hulu" },
             { href: "/guides/teleparty-prime-video", label: "Teleparty on Amazon Prime Video" },
+            { href: "/guides/teleparty-crunchyroll", label: "Teleparty on Crunchyroll" },
           ]}
         />
       </SeoPageLayout>

@@ -20,7 +20,16 @@ import { EXTENSION_BROWSER_LABEL } from "@/lib/extension-store";
 
 const COPY = {
   en: {
-    h1: "Watch movies, shows and anime together,",
+    // From md up the lines are fixed so each is shorter than the one above (the owner's
+    // upside-down pyramid, as on the German homepage). On phones the breaks are hidden and
+    // text-balance wraps the H1.
+    h1: (
+      <>
+        Watch movies, shows and <br className="hidden md:inline" />
+        Crunchyroll anime <br className="hidden md:inline" />
+        together,
+      </>
+    ),
     h1Accent: "in sync",
     lead: (
       <>
