@@ -29,6 +29,9 @@ export const GLOSSARY_ENTRIES: SectionEntry[] = [
 ];
 
 export const TOOLS_ENTRIES: SectionEntry[] = [
+  { href: "/tools/random-movie-generator", label: "Random movie generator", description: "Roll a movie by genre, length or rating, and let friends veto it." },
+  { href: "/tools/random-netflix-movie-generator", label: "Random Netflix movie generator", description: "Roll a Netflix original film." },
+  { href: "/tools/random-disney-movie-generator", label: "Random Disney movie generator", description: "Roll from Disney, Pixar, Marvel and Star Wars movies." },
   { href: "/tools/crunchyroll-schedule", label: "Crunchyroll release schedule", description: "This week's Crunchyroll simulcasts in your timezone." },
   { href: "/tools/crunchyroll-dub-schedule", label: "Crunchyroll dub schedule", description: "This week's English dub episodes on Crunchyroll." },
   { href: "/tools/random-anime-generator", label: "Random anime generator", description: "Spin a random series, filtered by length." },

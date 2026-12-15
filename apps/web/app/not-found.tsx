@@ -23,7 +23,7 @@ const groups = [
       { href: "/guides", label: "All guides" },
       { href: "/watch", label: "Anime A–Z" },
       { href: "/compare", label: "Compare watch party apps" },
-      { href: "/tools", label: "Free anime tools" },
+      { href: "/tools", label: "Free anime and movie tools" },
       { href: "/glossary", label: "Glossary" },
     ],
   },

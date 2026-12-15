@@ -16,6 +16,9 @@ describe("localized page tracking", () => {
     assert.equal(inferPageTemplateFromPath("/pt-br/planos"), "pt_br");
     assert.equal(inferPageTemplateFromPath("/de/netflix-watchparty"), "de_pilot");
     assert.equal(inferPageTemplateFromPath("/netflix-watch-party"), "pillar");
+    assert.equal(inferPageTemplateFromPath("/tools/random-movie-generator"), "movie_tool");
+    assert.equal(inferPageTemplateFromPath("/tools/random-disney-movie-generator"), "movie_tool");
+    assert.equal(inferPageTemplateFromPath("/tools/random-anime-generator"), "anime");
   });
 
   it("tags the store link with the page's language", () => {

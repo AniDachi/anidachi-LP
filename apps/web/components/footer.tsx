@@ -39,7 +39,7 @@ const ANIME_LINKS: readonly FooterLink[] = [
   { href: "/anime-watch-party-toolkit", label: "Watch Party Toolkit" },
   { href: "/anime-tracker", label: "Anime Tracker" },
   { href: "/sub-vs-dub", label: "Sub vs Dub" },
-  { href: "/tools", label: "Free Anime Tools" },
+  { href: "/tools", label: "Free Anime and Movie Tools" },
   { href: "/glossary", label: "Glossary" },
 ];
 
