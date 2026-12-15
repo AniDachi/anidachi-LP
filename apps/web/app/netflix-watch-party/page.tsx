@@ -204,7 +204,7 @@ export default function NetflixWatchPartyPage() {
         description={PAGE_DESCRIPTION}
         url={PAGE_PATH}
         datePublished="2026-10-08"
-        dateModified="2026-12-08"
+        dateModified="2026-12-15"
         faq={faq}
         headings={tocHeadings}
         articleImage={articleImage}
@@ -556,7 +556,14 @@ export default function NetflixWatchPartyPage() {
           >
             {HOLIDAY_SOURCE.label}
           </a>{" "}
-          (dated December 17, 2025), checked November 24, 2026.
+          (dated December 17, 2025), checked November 24, 2026. Still undecided? Roll the{" "}
+          <Link
+            href="/tools/random-netflix-movie-generator"
+            className="text-brand-orange hover:underline"
+          >
+            random Netflix movie generator
+          </Link>{" "}
+          and let friends veto the pick.
         </p>
 
         <HubCtaBand

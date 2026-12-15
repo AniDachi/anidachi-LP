@@ -125,8 +125,8 @@ const guideGroups: readonly NavMenuGroup[] = [
 			},
 			{
 				href: "/tools",
-				label: "Free Anime Tools",
-				description: "Schedules, filler lists, watch orders",
+				label: "Free Tools",
+				description: "Movie picker, schedules, filler lists",
 			},
 			{
 				href: "/glossary",

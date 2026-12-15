@@ -204,7 +204,7 @@ export default function WatchMoviesTogetherOnlinePage() {
 				description={PAGE_DESCRIPTION}
 				url={PAGE_PATH}
 				datePublished="2026-09-26"
-				dateModified="2026-12-03"
+				dateModified="2026-12-15"
 				faq={faq}
 				headings={tocHeadings}
 				articleImage={articleImage}
@@ -421,7 +421,15 @@ export default function WatchMoviesTogetherOnlinePage() {
 					Picking the film
 				</h2>
 				<p className="mb-4 leading-relaxed text-ani-muted">
-					The film matters more than the app. A few rules that save a night:
+					The film matters more than the app. If nobody can choose, send the group a pick from
+					the{" "}
+					<Link
+						href="/tools/random-movie-generator"
+						className="text-brand-orange hover:underline"
+					>
+						random movie picker
+					</Link>
+					. A few rules that save a night:
 				</p>
 				<SeoGuideBulletList
 					items={[
