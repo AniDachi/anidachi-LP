@@ -8,7 +8,7 @@ import { PRICING_PLUS_PRICE_LINE } from "@/lib/pricing-copy";
 export const metadata: Metadata = {
   title: "Watch Crunchyroll Together Long Distance (2026)",
   description:
-    "Crunchyroll has no built-in watch party. Long-distance couples use AniDachi to sync Crunchyroll in desktop Chrome and react to each episode in real time.",
+    "Crunchyroll's only built-in watch party is SharePlay on Apple devices. Long-distance couples use AniDachi to sync Crunchyroll in desktop Chrome, with calls.",
   alternates: { canonical: "/watch-crunchyroll-together-long-distance" },
   openGraph: {
     images: [
@@ -133,8 +133,8 @@ export default function WatchCrunchyrollTogetherLongDistancePage() {
         </h2>
         <p className="text-xl text-foreground/80 leading-relaxed mb-8">
           <strong>
-            Crunchyroll has no built-in watch party feature. Long-distance
-            couples use AniDachi — a Chrome extension — to sync Crunchyroll
+            Crunchyroll&apos;s only built-in way to watch together is SharePlay
+            on iPhone, iPad and Apple TV. Long-distance couples on computers use AniDachi — a Chrome extension — to sync Crunchyroll
             across two devices, share reactions in real time, and catch up on
             separate schedules without spoiling each other.
           </strong>{" "}

@@ -21,7 +21,7 @@ export const homeFAQ = [
       `${homePlatformList("en")} in desktop Chrome. For Hulu, open the title on Disney+. AniDachi syncs each person’s own player, stays in sync through ads, and adds chat, reactions, voice and video. YouTube Shorts and embedded players are not supported.`,
   },
   {
-    question: "How do I watch Crunchyroll with friends using AniDachi?",
+    question: "How do I host a Crunchyroll watch party?",
     answer:
       "To host an anime watch party, install AniDachi in desktop Chrome and open an episode on Crunchyroll. Open the AniDachi panel, click Create room and share the invite link. Friends need the extension and their own access to the episode.",
   },
@@ -72,7 +72,7 @@ export const homeFAQ = [
   {
     question: "Does Crunchyroll have a built-in watch party feature?",
     answer:
-      "No. Crunchyroll has no watch-together feature of its own. AniDachi's Chrome extension syncs playback on each person's Crunchyroll account and adds chat, reactions, and voice and video calls.",
+      "Only on Apple devices. Crunchyroll's iPhone, iPad and Apple TV apps support SharePlay on a FaceTime call, and there's no watch party button on the Crunchyroll website. On a computer, AniDachi's Chrome extension syncs playback on each person's Crunchyroll account and adds chat, reactions, and voice and video calls.",
   },
   {
     question: "How is AniDachi different from Teleparty?",

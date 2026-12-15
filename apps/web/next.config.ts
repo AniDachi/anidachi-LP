@@ -3,6 +3,7 @@ import { HTML_LIMITED_BOT_UA_RE } from "next/dist/shared/lib/router/utils/html-b
 import {
   ANI38_BATCH1_SOURCES,
   COMPETITOR_PAGE_MERGES,
+  TELEPARTY_CRUNCHYROLL_SOURCES,
   DISCORD_HUB_MERGE_SOURCES,
   HUB_PAGE_MERGES,
 } from "./lib/recrawl-redirects";
@@ -135,9 +136,13 @@ const nextConfig: NextConfig = {
       },
       // ANI-38 batch 1 (owner-approved 2026-11-10): Crunchyroll hub-intent,
       // Teleparty and Crunchyroll Party pages fold into the Crunchyroll hub.
+      // 15 Dec 2026 (owner, ANI-38): the two Teleparty-on-Crunchyroll URLs now point at
+      // their own guide instead of the hub; the rest of batch 1 still folds into the hub.
       ...ANI38_BATCH1_SOURCES.map((source) => ({
         source,
-        destination: "/watch-crunchyroll-together",
+        destination: TELEPARTY_CRUNCHYROLL_SOURCES.includes(source)
+          ? "/guides/teleparty-crunchyroll"
+          : "/watch-crunchyroll-together",
         permanent: true,
       })),
       // ANI-38 account pair (owner-approved 2026-11-10, direction reversed):
