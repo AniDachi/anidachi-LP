@@ -133,6 +133,20 @@ def successful_run(workflow, sha, dispatch, requested):
     return False
 
 
+# A stalled smoke run is retried on the next pass instead of holding the job (35-minute cap).
+SMOKE_TIMEOUT_SECONDS = 300
+
+
+def smoke(*args, env):
+    """Run one staging smoke script. False means it timed out and the caller should try again."""
+    try:
+        run(*args, env=env, timeout=SMOKE_TIMEOUT_SECONDS)
+    except subprocess.TimeoutExpired:
+        print(f"{args[-1]} did not finish within {SMOKE_TIMEOUT_SECONDS} s; retrying.", flush=True)
+        return False
+    return True
+
+
 def serve_same_content(verified, current):
     if verified == current:
         return True
@@ -173,9 +187,10 @@ def verify_live():
             # Only trusted staged code runs here, and subprocesses do not receive a GitHub write token.
             smoke_env = dict(os.environ, STAGING_WEB_HTTP_BASE=STAGE)
             smoke_env.pop("GH_TOKEN", None)
-            run("node", "scripts/smoke-staging-web.mjs", env=smoke_env)
-            if required["worker"]:
-                run("node", "scripts/smoke-worker.mjs", env={"PATH": os.environ["PATH"]})
+            if not smoke("node", "scripts/smoke-staging-web.mjs", env=smoke_env):
+                continue
+            if required["worker"] and not smoke("node", "scripts/smoke-worker.mjs", env={"PATH": os.environ["PATH"]}):
+                continue
             if stage_header() == served and branch_tip("staging") == current:
                 print(f"Topic {topic}, merged at {staged}, tested on staging {current}, served by {served}.")
                 output(accepted=current)
