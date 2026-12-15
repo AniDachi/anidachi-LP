@@ -310,7 +310,9 @@ export default function WatchCrunchyrollTogetherPage() {
 				voice and video chat need Premium too. Premium cost $6.59 a month or $47.88 a
 				year on its website when we checked on November 23, 2026. Guests can join a
 				Premium host&apos;s party for free. AniDachi works on Crunchyroll on its Free
-				plan, with calls included. Teleparty&apos;s tiers and privacy are covered in{" "}
+				plan, with calls included. Setup steps and fixes are in{" "}
+				<Link href="/guides/teleparty-crunchyroll">how to use Teleparty on Crunchyroll</Link>.
+				Teleparty&apos;s tiers and privacy are covered in{" "}
 				<Link href="/guides/is-teleparty-free">is Teleparty free and safe</Link>, and
 				other apps like it in{" "}
 				<Link href="/guides/best-teleparty-alternatives-for-anime">

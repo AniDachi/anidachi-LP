@@ -295,6 +295,7 @@ export default function TelepartyDisneyPlusPage() {
             { href: "/guides/best-teleparty-alternatives-for-anime#disney-plus", label: "Teleparty alternatives for Disney+ and Hulu" },
             { href: "/guides/teleparty-hbo-max", label: "Teleparty on HBO Max" },
             { href: "/guides/teleparty-prime-video", label: "Teleparty on Amazon Prime Video" },
+            { href: "/guides/teleparty-crunchyroll", label: "Does Teleparty work with Crunchyroll?" },
           ]}
         />
       </SeoPageLayout>
