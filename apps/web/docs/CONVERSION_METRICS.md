@@ -12,6 +12,9 @@
 | `desktop_install_link_copied` | The mobile panel's Share link was shared (`cta_variant: shared`) or copied (`copied`). From Oct 19 it fires from the panel (`placement: mobile_install_panel`); the hub's older mobile button no longer renders in `cws` mode. |
 | `extension_clicked` | Legacy name. Fires on the homepage hero's **"See How It Works"** scroll link, not on an install or Store click, and has no attribution fields. Do not read it as install intent. |
 | `extension_zip_download` | Official zip download. Client click + `/api/extension/download` GET (same `insert_id` so Amplitude dedupes). Also sent to Amplitude HTTP from the download route. |
+| `movie_rolled`, `movie_vetoed` | Random movie tools (ANI-112): a roll (with `roll_number`) or a veto (`movie_title`, `from_friend`). `placement: movie_picker`. Added Dec 15, 2026. |
+| `movie_pick_shared`, `movie_shared_pick_opened` | A pick was sent (`method`: `copy`, `share_sheet`, or `manual` when the browser blocks copying), or a shared link was opened (`veto_count`). Both carry `kept`: `true` when a friend agreed to the pick and sent it back. |
+| `movie_watch_together_opened`, `movie_service_chosen` | The watch-together step opened in the picker, and the `service` chosen there. The install button then sends `cta_click` (`cta_variant: movie_picker_install`). |
 | `checkout_session_started` | User clicked “Start paid plan” on the paid tier; API request begins |
 | `checkout_redirect_success` | API returned a Stripe `url`; redirect is about to happen |
 | `checkout_error` | API error, missing URL, or network exception |
@@ -27,7 +30,7 @@ prove installation; the former `extension_detected` event is no longer emitted.
 - `seo_landing_path` — first-touch marketing landing path for the browser session (captured on first marketing pageview, including after client navigations from auth routes; see `lib/seo-landing-path.ts`). Invite (`/friend/invite/…`) and room pages are never recorded, and the fallback path is redacted. Before Oct 19, 2026, invite tokens could appear here.
 - `seo_referrer` — document.referrer at first landing (when present)
 - `seo_utm` — first-touch UTM query string (when present)
-- `page_template` — `home`, `guide`, `compare`, `anime`, `listicle`, `glossary`, `pillar`, `default` (see `inferPageTemplateFromPath`)
+- `page_template` — `home`, `guide`, `compare`, `anime`, `listicle`, `glossary`, `pillar`, `movie_tool`, `default` (see `inferPageTemplateFromPath`)
 - `placement` — `hero`, `home_features`, `nav`, `content_above_fold`, `content_bottom`, `content_mid`, `pricing_section`, `pricing_subscribe`
 - `cta_variant` — e.g. `hero_start_paid_plan`, `primary_checkout`, `pricing_tiers_visible`
 - `cta_experiment` — from `NEXT_PUBLIC_CTA_EXPERIMENT_VARIANT` (default `control`)

@@ -139,7 +139,7 @@ export default function DisneyPlusWatchPartyPage() {
       description={PAGE_DESCRIPTION}
       url={PAGE_PATH}
       datePublished="2026-11-30"
-      dateModified="2026-11-30"
+      dateModified="2026-12-15"
       faq={faq}
       headings={tocHeadings}
       articleImage={articleImage}
@@ -328,7 +328,9 @@ export default function DisneyPlusWatchPartyPage() {
         <a href="https://press.disneyplus.com/news/next-on-disney-plus-december-2026" target="_blank" rel="noopener noreferrer">
           Next on Disney+ and Hulu: December 2026
         </a>{" "}
-        (published 19 November 2026), checked 30 November 2026.
+        (published 19 November 2026), checked 30 November 2026. Still undecided? Roll the{" "}
+        <Link href="/tools/random-disney-movie-generator">random Disney movie generator</Link> and let
+        friends veto the pick.
       </p>
 
       <HubCtaBand

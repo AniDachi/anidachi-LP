@@ -89,7 +89,7 @@ export default function VirtualMovieNightPage() {
 			description="Watch the same film on your own streaming accounts, with synced playback."
 			url={PAGE_PATH}
 			datePublished="2026-10-08"
-			dateModified="2026-11-10"
+			dateModified="2026-12-15"
 			faq={faq}
 			headings={tocHeadings}
 			articleImage={articleImage}
@@ -112,7 +112,14 @@ export default function VirtualMovieNightPage() {
 				Pick the film
 			</h2>
 			<p className="mb-8 leading-relaxed text-ani-muted">
-				Use a feature the group can finish together. A list of anime films that
+				Use a feature the group can finish together. Can&apos;t agree on one? Roll the{" "}
+				<Link
+					href="/tools/random-movie-generator"
+					className="text-brand-orange hover:underline"
+				>
+					random movie generator
+				</Link>{" "}
+				and give each friend a veto. A list of anime films that
 				fit a first night is{" "}
 				<Link
 					href="/guides/best-anime-movies-to-watch-with-friends"

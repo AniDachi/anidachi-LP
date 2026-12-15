@@ -13,6 +13,13 @@ export type ConversionFunnelEvent =
   | "desktop_install_link_copied"
   | "mobile_install_panel_view"
   | "extension_store_clicked"
+  /** Random movie tools (ANI-112): roll, veto, share, then the watch-together step. */
+  | "movie_rolled"
+  | "movie_vetoed"
+  | "movie_pick_shared"
+  | "movie_shared_pick_opened"
+  | "movie_watch_together_opened"
+  | "movie_service_chosen"
   | "checkout_session_started"
   | "checkout_redirect_success"
   | "checkout_error";
@@ -27,6 +34,8 @@ export type PageTemplateId =
   | "glossary"
   | "pillar"
   | "install"
+  /** Random movie tools under /tools, kept apart from the anime tools in reports. */
+  | "movie_tool"
   /** German localization pilot pages (/de and /de/*). */
   | "de_pilot"
   /** Brazilian Portuguese pages (/pt-br and /pt-br/*). */
@@ -58,6 +67,9 @@ export function inferPageTemplateFromPath(path: string): PageTemplateId {
   }
   if (path.startsWith("/glossary/")) {
     return "glossary";
+  }
+  if (/^\/tools\/random-([a-z]+-)?movie-generator$/.test(path)) {
+    return "movie_tool";
   }
   if (path.startsWith("/tools/")) {
     return "anime";

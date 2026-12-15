@@ -42,6 +42,8 @@ export interface SeoPageLayoutProps {
   articleImage?: string | string[];
   /** Optional CTA or promo block between main content and bottom checkout CTA (e.g. after intro on long guides) */
   midContentSlot?: ReactNode;
+  /** Full-width block under the breadcrumbs that carries the H1, for pages that are a tool first. */
+  hero?: ReactNode;
   /** FAQ items open by default (defaults to pricing/refund question index 4 when FAQ present) */
   faqDefaultOpenIndexes?: number[];
   /**
@@ -158,6 +160,7 @@ export function SeoPageLayout({
   ctaCopy,
   articleImage,
   midContentSlot,
+  hero,
   faqDefaultOpenIndexes,
   showEditorialByline = true,
   locale = "en",
@@ -209,6 +212,7 @@ export function SeoPageLayout({
         className="min-h-screen bg-ani-canvas"
       >
         <SeoBreadcrumbNav breadcrumbs={breadcrumbs} label={t.breadcrumb} />
+        {hero}
 
         {hasToc ? (
           <div className="container mx-auto max-w-6xl px-4 py-10 lg:py-16">
