@@ -33,7 +33,7 @@ export function HomeClient({
 			<ChromeExtensionDemo title={locale==="pt-BR" ? "Veja como é assistir com amigos" : de ? "So sieht es aus" : "Watch movies and shows together online"} />
 			<HowItWorks locale={locale} />
 			<UpcomingPlatforms locale={locale} />
-			{locale === "en" ? <PlatformWatchParty /> : null}
+			<PlatformWatchParty locale={locale} />
 			<CompareTable locale={locale} />
 			<MainAppFeatures locale={locale} />
 			{de ? (

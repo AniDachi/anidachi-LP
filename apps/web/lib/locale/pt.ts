@@ -100,3 +100,24 @@ export const ptControls = [
 	],
 ].map(([name, text]) => ({ name, text }));
 
+
+/**
+ * Brazilian homepage FAQ: the shared questions plus two platform questions after "Quais
+ * plataformas são compatíveis?" (ANI-113). Keyword Planner, Brazil, 16 Dec 2026: "netflix party"
+ * 1,900 and "crunchyroll party" 50, the Crunchyroll hub's own title. Kept out of ptFAQ because
+ * other pages pick ptFAQ questions by index.
+ */
+export const ptHomeFAQ = [
+	...ptFAQ.slice(0, 4),
+	{
+		question: "Como fazer uma Netflix party?",
+		answer:
+			"Instale o AniDachi no Chrome do computador e abra o título na Netflix. Crie uma sala e envie o link para os amigos. Cada pessoa precisa da extensão e da própria conta da Netflix. O AniDachi mantém o vídeo em sincronia, com chat, reações, voz e vídeo, e os convidados entram de graça.",
+	},
+	{
+		question: "Como fazer uma Crunchyroll party?",
+		answer:
+			"Instale o AniDachi no Chrome do computador e abra um episódio na Crunchyroll. Crie uma sala e envie o link. Cada pessoa precisa da extensão e da própria conta da Crunchyroll. O site da Crunchyroll não tem watch party própria; o SharePlay só funciona nos apps de iPhone, iPad e Apple TV, em uma chamada do FaceTime.",
+	},
+	...ptFAQ.slice(4),
+];
