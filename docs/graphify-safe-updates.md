@@ -88,3 +88,27 @@ For an explicit repair of previously stamped code, pass `--ast-sources` with a
 JSON array of repository-relative code paths. The adapter accepts only files in
 the detected code corpus, re-extracts them and includes normal pending changes.
 It never erases manifest rows to pretend the previous extraction did not happen.
+
+## Local verification and Git merges
+
+The adapter is tested with `graphifyy[sql]==0.9.130`. Install the SQL extra
+in Graphify's own environment so migrations are parsed. Keep the project
+skill at the matching version. Run `pnpm graph:check-update` to compare code
+and semantic inputs against their corresponding manifest hashes, check removed
+sources and validate graph endpoints. A pending change returns a nonzero exit
+code. Optional historical interpretations of code are separate from AST
+coverage. A code refresh does not certify them.
+
+A new code definition can fill an explicitly unowned external placeholder
+when its normalized source and symbol match the ID. Package references must
+match the normalized dependency name in a package manifest. A matching
+curated dependency reference keeps its ID and explanation. The new AST record
+gets a separate alias. Ambiguous matches still stop the update.
+
+Run `pnpm graph:merge-driver:install` once in each clone, including clones
+that previously used the upstream union driver. Git can reuse identical
+files or accept a one-sided change without reserializing JSON. If both sides
+changed the same artifact differently, the driver leaves a conflict. Preserve
+both inputs, reconcile their source changes and any curated semantic fragments,
+then use the adapter on a verified bundle and validate all three outputs
+together before staging them. Never take a union of generated graphs.

@@ -2,6 +2,7 @@
 from collections import defaultdict, deque
 from copy import deepcopy
 from pathlib import PurePosixPath
+import re
 
 
 def tier(item):
@@ -12,6 +13,32 @@ def tier(item):
     if PurePosixPath(item.get("source_file") or "").suffix in {".md", ".txt", ".pdf", ".yml"}:
         return "semantic"
     return "ast"
+
+
+def normalized(value):
+    return re.sub("[^a-z0-9]+", "_", value.lower()).strip("_")
+
+
+def package_reference(node):
+    return (tier(node) == "ast" and node.get("file_type") == "concept"
+            and PurePosixPath(node.get("source_file") or "").name == "package.json"
+            and node.get("label") and node["id"] == "ref_" + normalized(node["label"]))
+
+
+def resolves_stub(old, node):
+    # Only Graphify's unowned, unattributed external placeholders are eligible.
+    if not (old.get("external") is True and old.get("type") == "external"
+            and old.get("label") == old["id"] and not old.get("source_file")
+            and not old.get("module_specifier") and not old.get("rationale")
+            and node.get("source_file") and tier(node) == "ast"):
+        return False
+    if package_reference(node):
+        return True
+    path = PurePosixPath(node["source_file"])
+    stem = normalized(str(path.with_suffix("")))
+    return (node.get("file_type") == "code" and node.get("label")
+            and ((node["id"] == stem and node["label"] == path.name)
+                 or node["id"] == stem + "_" + normalized(node["label"])))
 
 
 def validate(graph):
@@ -63,11 +90,27 @@ def merge_graph(base, fresh, ast_sources, semantic_sources, *, deleted=frozenset
     previous = {n["id"]: n for n in base["nodes"]}
     remap = {}
     fresh_ids = {n["id"] for n in fresh.get("nodes", [])}
+    by_layer = {(tier(n), n["id"]): n for n in fresh.get("nodes", [])}
     for n in fresh.get("nodes", []):
         old = previous.get(n["id"])
-        if old and not changed(old) and old.get("source_file") == n.get("source_file") and tier(old) != tier(n):
+        if old and changed(old):
+            old = by_layer.get((tier(old), n["id"]))
+        # For new same-source pairs, AST gets the primary ID. On subsequent
+        # refreshes retain the choice made in the original bundle.
+        if not old and tier(n) == "semantic":
+            old = by_layer.get(("ast", n["id"]))
+        if not old or tier(old) == tier(n):
+            continue
+        # A package declaration and a curated import may share an ID even
+        # though they come from different files. Both facts remain addressable.
+        package = (package_reference(n) and tier(old) == "semantic"
+                   and old.get("source_file") and old.get("file_type") == "concept"
+                   and old.get("label") == n["label"])
+        if package or (n.get("source_file") and old.get("source_file") == n["source_file"]):
             id = n["id"] + "_" + tier(n)
-            if id in fresh_ids or (id in previous and not changed(previous[id])):
+            prior = previous.get(id)
+            if id in fresh_ids or (prior and (not changed(prior)
+                    or prior.get("source_file") != n["source_file"] or tier(prior) != tier(n))):
                 raise ValueError(f"Tier alias collision: {id}")
             remap[(tier(n), n["id"])] = id
             n["id"] = id
@@ -89,7 +132,7 @@ def merge_graph(base, fresh, ast_sources, semantic_sources, *, deleted=frozenset
     nodes = []
     for n in base["nodes"]:
         replacement = incoming.pop(n["id"], None)
-        if not changed(n):
+        if not changed(n) and not (replacement and resolves_stub(n, replacement)):
             if replacement is not None and replacement != n:
                 # Structural extractors may reference an existing external node.
                 if replacement.get("source_file"):
@@ -123,9 +166,9 @@ def merge_graph(base, fresh, ast_sources, semantic_sources, *, deleted=frozenset
     # Deduplicate only identical new facts. Pair-based dedup loses provenance,
     # opposite directions and distinct relations between the same two nodes.
     for group in pending.values():
-        for e in group:
-            if e not in edges:
-                edges.append(e)
+        # An unchanged edge cannot share this key: ownership and tier
+        # are part of the key. Each pending queue is already deduplicated.
+        edges.extend(group)
     hyperedges = [deepcopy(h) for h in base.get("hyperedges", []) if not changed(h)
                   and not (set(h.get("nodes", [])) & removed)]
     for h in fresh.get("hyperedges", []):
