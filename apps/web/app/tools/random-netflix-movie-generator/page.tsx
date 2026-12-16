@@ -152,7 +152,7 @@ export default function RandomNetflixMovieGeneratorPage() {
           Netflix.
         </p>
         <MovieList movies={NETFLIX_MOVIES} />
-        <TmdbCredit pickId="q111433290" />
+        <TmdbCredit poster={firstPoster("q111433290")} />
 
         <h2 id="related" className={headingClass}>
           Related

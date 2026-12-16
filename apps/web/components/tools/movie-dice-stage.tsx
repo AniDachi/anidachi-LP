@@ -5,16 +5,15 @@ import type { Dice } from "@/lib/movie-dice";
 import { cn } from "@/lib/utils";
 import styles from "./movie-picker.module.css";
 
-const REACTIONS = ["❤️", "😍", "🍿", "🤩", "🔥", "😂", "👏"];
 const LOGO = "/Anidachi_logo.webp";
 
 export type DiceStageHandle = { roll: () => void };
 
 /** A few stars and emoji thrown off a die as it rolls. */
-function burst(host: HTMLElement, side: number, offset: number) {
+function burst(host: HTMLElement, side: number, offset: number, reactions: readonly string[]) {
   for (let i = 0; i < 5; i++) {
     const fleck = document.createElement("i");
-    if (i === 1 || i === 3) fleck.textContent = REACTIONS[(offset + i) % REACTIONS.length];
+    if (i === 1 || i === 3) fleck.textContent = reactions[(offset + i) % reactions.length];
     else fleck.className = styles.star;
     host.append(fleck);
     const width = host.offsetWidth;
@@ -36,7 +35,7 @@ function burst(host: HTMLElement, side: number, offset: number) {
  * The two dice. Still images show first; the 3D code loads on the first roll. Clicking a die is a
  * shortcut for the Roll button, so the dice stay out of the tab order and the accessibility tree.
  */
-export const DiceStage = forwardRef<DiceStageHandle, { onRoll: () => void }>(function DiceStage({ onRoll }, ref) {
+export const DiceStage = forwardRef<DiceStageHandle, { onRoll: () => void; reactions: readonly string[] }>(function DiceStage({ onRoll, reactions }, ref) {
   const root = useRef<HTMLDivElement>(null);
   const dice = useRef<Promise<Dice | null> | null>(null);
 
@@ -61,7 +60,7 @@ export const DiceStage = forwardRef<DiceStageHandle, { onRoll: () => void }>(fun
         if (!ready || !stage.isConnected) return;
         ready.roll(values);
         stage.dataset.live = "";
-        faces.forEach((die, i) => burst(die.querySelector<HTMLElement>("[data-burst]")!, i ? 1 : -1, values[i]));
+        faces.forEach((die, i) => burst(die.querySelector<HTMLElement>("[data-burst]")!, i ? 1 : -1, values[i], reactions));
       });
     },
   }));

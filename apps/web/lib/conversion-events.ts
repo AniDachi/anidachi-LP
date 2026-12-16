@@ -20,6 +20,13 @@ export type ConversionFunnelEvent =
   | "movie_shared_pick_opened"
   | "movie_watch_together_opened"
   | "movie_service_chosen"
+  /** The same steps in the random anime generator (ANI-114). */
+  | "anime_rolled"
+  | "anime_vetoed"
+  | "anime_pick_shared"
+  | "anime_shared_pick_opened"
+  | "anime_watch_together_opened"
+  | "anime_service_chosen"
   | "checkout_session_started"
   | "checkout_redirect_success"
   | "checkout_error";

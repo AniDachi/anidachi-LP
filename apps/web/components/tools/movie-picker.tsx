@@ -21,46 +21,132 @@ import {
   pickMovie,
   type Movie,
   type MovieFilters,
-  type MovieLength,
 } from "@/lib/movie-picker";
+import { episodeText, filterSeries, seriesFromOldHash, type Series, type SeriesFilters } from "@/lib/anime-picker";
 import { PRICING_FREE20_SUMMARY } from "@/lib/pricing-copy";
 import { SUPPORTED_PLATFORMS } from "@/lib/product-facts";
 import { WATCHROOM_CTA, type Watchroom } from "@/lib/watchroom-cta";
 import { cn } from "@/lib/utils";
 import styles from "./movie-picker.module.css";
 
+/** What the picker needs from a movie or a series. */
+type Entry = { id: string; title: string; year: number; description: string };
+type Filters = { genre?: string; decade?: string; length?: string; maxRating?: string };
+type Service = { id: string; room: Watchroom };
+
+/** Everything that differs between picking a movie and picking a series. */
+type Kit<T extends Entry> = {
+  /** Starts the analytics event names, so each tool has its own funnel. */
+  kind: "movie" | "anime";
+  nouns: [string, string];
+  posters: () => Promise<{ default: { paths: object } }>;
+  filter: (items: readonly T[], filters: Filters, vetoed?: readonly string[]) => T[];
+  facts: (item: T) => (string | number | null)[];
+  announce: (item: T) => string;
+  /** First line of the watch-together panel. */
+  runtime: (item: T) => string;
+  guide: (item: T) => string | undefined;
+  oldLink?: (hash: string, items: readonly T[]) => T | null;
+  lengths: { value: string; label: string }[];
+  services: Service[];
+  /** Chosen before anyone clicks; people can change it. */
+  firstService?: string;
+  invite: string;
+  emoji: string;
+  reactions: readonly string[];
+  /** Two stickers by the heading, then the big blurred one. */
+  stickers: [string, string, string];
+};
+
+const MOVIE_KIT: Kit<Movie> = {
+  kind: "movie",
+  nouns: ["movie", "movies"],
+  posters: () => import("@/lib/movies/posters.json"),
+  filter: (items, filters, vetoed) => filterMovies(items, filters as MovieFilters, vetoed),
+  facts: (movie) => [movie.year, `${movie.minutes} min`, movie.rating, movie.genre],
+  announce: (movie) => `Picked ${movie.title}, ${movie.year}`,
+  runtime: (movie) => `This movie runs ${movie.minutes} minutes.`,
+  guide: () => undefined,
+  lengths: [
+    { value: "short", label: "Under 90 min" },
+    { value: "medium", label: "90 to 120 min" },
+    { value: "long", label: "Over 120 min" },
+  ],
+  services: [
+    { id: "netflix", room: "netflix" },
+    { id: "disney-plus", room: "disney_plus" },
+    { id: "prime-video", room: "prime_video" },
+    { id: "hbo-max", room: "hbo_max" },
+    { id: "hulu", room: "hulu" },
+  ],
+  invite: "Movie night pick",
+  emoji: "🎬",
+  reactions: ["❤️", "😍", "🍿", "🤩", "🔥", "😂", "👏"],
+  stickers: ["🍿", "🎬", "🍿"],
+};
+
+const ANIME_KIT: Kit<Series> = {
+  kind: "anime",
+  nouns: ["anime", "anime"],
+  posters: () => import("@/lib/anime-picker/posters.json"),
+  filter: (items, filters, vetoed) => filterSeries(items, filters as SeriesFilters, vetoed),
+  facts: (series) => [series.year, episodeText(series), series.genres.join(", ")],
+  announce: (series) => `Picked ${series.title}, ${series.year}, ${episodeText(series)}`,
+  runtime: () => "Most anime episodes run about 24 minutes.",
+  guide: (series) => (series.guide ? `/watch/${series.guide}-with-friends` : undefined),
+  oldLink: seriesFromOldHash,
+  lengths: [
+    { value: "one-season", label: "Up to 13 episodes" },
+    { value: "short", label: "14 to 26 episodes" },
+    { value: "medium", label: "27 to 100 episodes" },
+    { value: "long", label: "Over 100 episodes" },
+  ],
+  services: [
+    { id: "crunchyroll", room: "crunchyroll" },
+    { id: "netflix", room: "netflix" },
+    { id: "hulu", room: "hulu" },
+    { id: "prime-video", room: "prime_video" },
+    { id: "disney-plus", room: "disney_plus" },
+    { id: "hbo-max", room: "hbo_max" },
+  ],
+  firstService: "crunchyroll",
+  invite: "Anime night pick",
+  emoji: "🌸",
+  reactions: ["🌸", "😍", "✨", "🤩", "🔥", "😂", "⚡"],
+  stickers: ["🍙", "🏮", "🌸"],
+};
+
 export type MovieListId = "main" | "netflix" | "disney";
 
 /** Each list is its own chunk, loaded after the page, so the first pick shows without waiting. */
-const LOAD_LIST: Record<MovieListId, () => Promise<{ default: unknown }>> = {
+const LOAD_LIST: Record<MovieListId | "anime", () => Promise<{ default: unknown }>> = {
   main: () => import("@/lib/movies/main.json"),
   netflix: () => import("@/lib/movies/netflix.json"),
   disney: () => import("@/lib/movies/disney.json"),
+  anime: () => import("@/lib/anime-picker/series.json"),
 };
 
-const LENGTHS: { value: MovieLength; label: string }[] = [
-  { value: "short", label: "Under 90 min" },
-  { value: "medium", label: "90 to 120 min" },
-  { value: "long", label: "Over 120 min" },
-];
 const RATINGS: { value: NonNullable<MovieFilters["maxRating"]>; label: string }[] = [
   { value: "G", label: "G only" },
   { value: "PG", label: "PG or lower" },
   { value: "PG-13", label: "PG-13 or lower" },
 ];
 
-/** Services with a movie catalog. `room` picks the button text used on that service's hub. */
-const SERVICES: { id: string; room: Watchroom }[] = [
-  { id: "netflix", room: "netflix" },
-  { id: "disney-plus", room: "disney_plus" },
-  { id: "prime-video", room: "prime_video" },
-  { id: "hbo-max", room: "hbo_max" },
-  { id: "hulu", room: "hulu" },
-];
-
 /** The title swaps mid-roll; a new roll waits until the dice have landed. */
 const SWAP_MS = 450;
 const BUSY_MS = 860;
+
+/** Steps that each tool reports under its own name, such as movie_rolled or anime_rolled. */
+type PickerStep = "rolled" | "vetoed" | "pick_shared" | "shared_pick_opened" | "watch_together_opened" | "service_chosen";
+const STEPS = new Set<string>(["rolled", "vetoed", "pick_shared", "shared_pick_opened", "watch_together_opened", "service_chosen"] satisfies PickerStep[]);
+
+/** The pick in the address bar, from a share link or an old anime link. */
+function readHash<T extends Entry>(kit: Kit<T>, items: readonly T[]) {
+  const shared = parseShareHash(window.location.hash, items);
+  if (shared) return shared;
+  const old = kit.oldLink?.(window.location.hash, items);
+  return old ? { pick: old, vetoed: [], kept: false } : null;
+}
 
 function titleFit(title: string): "large" | "medium" | "small" {
   if (title.length > 40) return "small";
@@ -118,7 +204,35 @@ function Filter({
   );
 }
 
-export function MoviePicker({
+type PickerProps<T extends Entry, L extends string> = {
+  /** The page H1; the second part is in the brand colour. */
+  heading: [string, string];
+  pagePath: string;
+  list: L;
+  /** Pick shown in the page HTML before anyone rolls. */
+  first: T;
+  /** TMDB poster path of `first`. Leave it out and the tool shows no posters. */
+  firstPoster?: string;
+  total: number;
+  genreLabel?: string;
+  genres: string[];
+  decades?: string[];
+  showLength?: boolean;
+  showRating?: boolean;
+  /** Fixed service on the Netflix and Disney pages; the other pages let people choose. */
+  service?: string;
+};
+
+export function MoviePicker(props: PickerProps<Movie, MovieListId>) {
+  return <Picker kit={MOVIE_KIT} {...props} />;
+}
+
+export function AnimePicker(props: Omit<PickerProps<Series, "anime">, "list">) {
+  return <Picker kit={ANIME_KIT} list="anime" {...props} />;
+}
+
+function Picker<T extends Entry>({
+  kit,
   heading,
   pagePath,
   list,
@@ -131,30 +245,13 @@ export function MoviePicker({
   showLength = false,
   showRating = false,
   service,
-}: {
-  /** The page H1; the second part is in the brand colour. */
-  heading: [string, string];
-  pagePath: string;
-  list: MovieListId;
-  /** Pick shown in the page HTML before anyone rolls. */
-  first: Movie;
-  /** TMDB poster path of `first`. Leave it out and the tool shows no posters. */
-  firstPoster?: string;
-  total: number;
-  genreLabel?: string;
-  genres: string[];
-  decades?: string[];
-  showLength?: boolean;
-  showRating?: boolean;
-  /** Fixed service on the Netflix and Disney pages; the main page lets people choose. */
-  service?: string;
-}) {
-  const [movies, setMovies] = useState<Movie[] | null>(null);
+}: PickerProps<T, MovieListId | "anime"> & { kit: Kit<T> }) {
+  const [movies, setMovies] = useState<T[] | null>(null);
   const [posters, setPosters] = useState<Record<string, string>>({});
   const [loadFailed, setLoadFailed] = useState(false);
-  const [filters, setFilters] = useState<MovieFilters>({});
+  const [filters, setFilters] = useState<Filters>({});
   const [vetoed, setVetoed] = useState<string[]>([]);
-  const [current, setCurrent] = useState<Movie | null>(first);
+  const [current, setCurrent] = useState<T | null>(first);
   const [rolls, setRolls] = useState(0);
   /** Set while the old title leaves; a veto slides it aside. */
   const [leaving, setLeaving] = useState<"roll" | "veto" | null>(null);
@@ -164,7 +261,7 @@ export function MoviePicker({
   const [notice, setNotice] = useState("");
   const [manualLink, setManualLink] = useState<string | null>(null);
   const [watchOpen, setWatchOpen] = useState(false);
-  const [chosen, setChosen] = useState<string | undefined>(service);
+  const [chosen, setChosen] = useState<string | undefined>(service ?? kit.firstService);
   const timer = useRef<number | undefined>(undefined);
   const watchSeen = useRef(false);
   const busyUntil = useRef(0);
@@ -175,20 +272,21 @@ export function MoviePicker({
   const panelRef = useRef<HTMLDivElement>(null);
 
   const track = useCallback(
-    (name: ConversionFunnelEvent, extra: Record<string, unknown> = {}) =>
-      trackConversion(name, {
+    (name: ConversionFunnelEvent | PickerStep, extra: Record<string, unknown> = {}, item?: T) =>
+      trackConversion(STEPS.has(name) ? (`${kit.kind}_${name}` as ConversionFunnelEvent) : (name as ConversionFunnelEvent), {
         page_path: pagePath,
         page_template: inferPageTemplateFromPath(pagePath),
-        placement: "movie_picker",
+        placement: `${kit.kind}_picker`,
+        ...(item ? { [`${kit.kind}_title`]: item.title } : {}),
         ...extra,
       }),
-    [pagePath],
+    [pagePath, kit],
   );
 
   useEffect(() => {
     let live = true;
     LOAD_LIST[list]()
-      .then((module) => live && setMovies(module.default as Movie[]))
+      .then((module) => live && setMovies(module.default as T[]))
       .catch(() => live && setLoadFailed(true));
     return () => {
       live = false;
@@ -200,13 +298,14 @@ export function MoviePicker({
   useEffect(() => {
     if (!withPosters) return;
     let live = true;
-    import("@/lib/movies/posters.json")
+    kit
+      .posters()
       .then((module) => live && setPosters(module.default.paths as Record<string, string>))
       .catch(() => undefined);
     return () => {
       live = false;
     };
-  }, [withPosters]);
+  }, [withPosters, kit]);
 
   useEffect(() => {
     const query = window.matchMedia("(max-width: 720px)");
@@ -225,7 +324,7 @@ export function MoviePicker({
   useEffect(() => {
     if (!movies) return;
     const open = () => {
-      const shared = parseShareHash(window.location.hash, movies);
+      const shared = readHash(kit, movies);
       if (!shared) return;
       window.clearTimeout(timer.current);
       setLeaving(null);
@@ -236,7 +335,7 @@ export function MoviePicker({
       setWatchOpen(false);
       setManualLink(null);
       setNotice("");
-      track("movie_shared_pick_opened", { movie_title: shared.pick.title, veto_count: shared.vetoed.length, kept: shared.kept });
+      track("shared_pick_opened", { veto_count: shared.vetoed.length, kept: shared.kept }, shared.pick);
       // On a phone the pick sits below the heading and filters, so bring it on screen.
       window.requestAnimationFrame(() => {
         const bottom = actionsRef.current?.getBoundingClientRect().bottom ?? 0;
@@ -246,11 +345,11 @@ export function MoviePicker({
     open();
     window.addEventListener("hashchange", open);
     return () => window.removeEventListener("hashchange", open);
-  }, [movies, track]);
+  }, [movies, track, kit]);
 
   const pool = useMemo(
-    () => (movies ? filterMovies(movies, filters, vetoed) : []),
-    [movies, filters, vetoed],
+    () => (movies ? kit.filter(movies, filters, vetoed) : []),
+    [kit, movies, filters, vetoed],
   );
   const titles = useMemo(() => new Map((movies ?? []).map((movie) => [movie.id, movie.title])), [movies]);
   const ready = movies !== null;
@@ -260,13 +359,16 @@ export function MoviePicker({
   useEffect(() => {
     if (!canWatch || watchSeen.current) return;
     watchSeen.current = true;
-    track("cta_impression", { cta_variant: "movie_watch_together" });
-  }, [canWatch, track]);
+    track("cta_impression", { cta_variant: `${kit.kind}_watch_together` });
+  }, [canWatch, track, kit]);
 
-  function roll(nextFilters: MovieFilters, nextVetoed: string[], effect: "roll" | "veto" = "roll") {
+  function roll(nextFilters: Filters, nextVetoed: string[], effect: "roll" | "veto" = "roll") {
     if (!movies) return;
-    const pick = list === "main" ? pickBalancedMovie : pickMovie;
-    const next = pick(filterMovies(movies, nextFilters, nextVetoed), current?.id);
+    const options = kit.filter(movies, nextFilters, nextVetoed);
+    const next =
+      list === "main"
+        ? (pickBalancedMovie(options as unknown as Movie[], current?.id) as unknown as T | null)
+        : pickMovie(options, current?.id);
     const land = () => {
       setLeaving(null);
       setCurrent(next);
@@ -278,7 +380,7 @@ export function MoviePicker({
     setWatchOpen(false);
     setNotice(next && next.id === current?.id ? "This is the only match. Try a wider filter." : "");
     // The old shared pick must not come back when the page reloads.
-    if (window.location.hash.startsWith("#pick=")) {
+    if (readHash(kit, movies)) {
       window.history.replaceState(null, "", window.location.pathname + window.location.search);
     }
     if (!next || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -292,26 +394,26 @@ export function MoviePicker({
     timer.current = window.setTimeout(land, SWAP_MS);
   }
 
-  function changeFilter(change: Partial<MovieFilters>) {
+  function changeFilter(change: Partial<Filters>) {
     const next = { ...filters, ...change };
     setFilters(next);
     if (!movies) return;
     // Keep the pick when it still fits; otherwise, or mid-roll, roll one that does.
-    if (!leaving && current && filterMovies([current], next, vetoed).length > 0) return;
+    if (!leaving && current && kit.filter([current], next, vetoed).length > 0) return;
     roll(next, vetoed);
   }
 
   function rollAgain() {
     if (!movies || performance.now() < busyUntil.current) return;
     if (!current) return startOver();
-    track("movie_rolled", { roll_number: rolls + 1 });
+    track("rolled", { roll_number: rolls + 1 });
     roll(filters, vetoed);
   }
 
   function veto() {
     if (!current || performance.now() < busyUntil.current) return;
     const next = [...vetoed, current.id];
-    track("movie_vetoed", { movie_title: current.title, from_friend: friend !== null });
+    track("vetoed", { from_friend: friend !== null }, current);
     setVetoed(next);
     roll(filters, next, "veto");
   }
@@ -333,14 +435,15 @@ export function MoviePicker({
     const kept = friend === "offered";
     const url = window.location.origin + pagePath + buildShareHash(current.id, vetoed, kept);
     const name = `${current.title} (${current.year})`;
-    const text = kept ? `I'm in for ${name}. Let's watch it.` : `Movie night pick: ${name}. Keep it or veto it.`;
+    const text = kept ? `I'm in for ${name}. Let's watch it.` : `${kit.invite}: ${name}. Keep it or veto it.`;
     const message = `${text}\n${url}`;
     setManualLink(null);
     const phone = window.matchMedia("(pointer: coarse)").matches;
     if (phone && typeof navigator.share === "function") {
       try {
-        await navigator.share({ text, url });
-        track("movie_pick_shared", { movie_title: current.title, method: "share_sheet", kept });
+        // The link goes inside the text: with a separate url, Copy on iPhone pastes the text without it.
+        await navigator.share({ text: message });
+        track("pick_shared", { method: "share_sheet", kept }, current);
         return;
       } catch (error) {
         if (error instanceof DOMException && error.name === "AbortError") return;
@@ -351,13 +454,13 @@ export function MoviePicker({
       setNotice(
         kept
           ? "Copied. Paste it in your chat so they know you're in."
-          : "Copied with the movie name. Friends can keep this pick or veto it.",
+          : `Copied with the ${kit.nouns[0]} name. Friends can keep this pick or veto it.`,
       );
-      track("movie_pick_shared", { movie_title: current.title, method: "copy", kept });
+      track("pick_shared", { method: "copy", kept }, current);
     } catch {
       setNotice("Copy this and send it to your friends:");
       setManualLink(message.replace("\n", " "));
-      track("movie_pick_shared", { movie_title: current.title, method: "manual", kept });
+      track("pick_shared", { method: "manual", kept }, current);
     }
   }
 
@@ -366,7 +469,7 @@ export function MoviePicker({
     const next = !watchOpen;
     setWatchOpen(next);
     if (!next) return;
-    track("movie_watch_together_opened", { movie_title: current.title, service: chosen });
+    track("watch_together_opened", { service: chosen }, current);
     window.setTimeout(() => panelRef.current?.focus(), 0);
   }
 
@@ -406,7 +509,8 @@ export function MoviePicker({
     ) : null,
   };
   const platform = SUPPORTED_PLATFORMS.find((item) => item.id === chosen);
-  const room = SERVICES.find((item) => item.id === chosen)?.room;
+  const guide = current ? kit.guide(current) : undefined;
+  const room = kit.services.find((item) => item.id === chosen)?.room;
 
   return (
     <section data-movie-picker aria-labelledby="movie-picker-heading" className={styles.scene}>
@@ -416,11 +520,11 @@ export function MoviePicker({
         <span className={cn(styles.charm, styles.awed)}>🤩</span>
         <span className={cn(styles.charm, styles.grin)}>😄</span>
         <span className={cn(styles.charm, styles.nearHeart)}>❤️</span>
-        <span className={cn(styles.charm, styles.nearCorn)}>🍿</span>
+        <span className={cn(styles.charm, styles.nearCorn)}>{kit.stickers[2]}</span>
       </div>
       <div className={styles.picker}>
-        <span className={cn(styles.charm, styles.pop)} aria-hidden>🍿</span>
-        <span className={cn(styles.charm, styles.slate)} aria-hidden>🎬</span>
+        <span className={cn(styles.charm, styles.pop)} aria-hidden>{kit.stickers[0]}</span>
+        <span className={cn(styles.charm, styles.slate)} aria-hidden>{kit.stickers[1]}</span>
         <h1 id="movie-picker-heading" className={styles.heading}>
           {heading[0]} <span>{heading[1]}</span>
         </h1>
@@ -449,9 +553,9 @@ export function MoviePicker({
                 label="Length"
                 anyLabel="Any length"
                 value={filters.length}
-                options={LENGTHS}
+                options={kit.lengths}
                 disabled={!ready}
-                onChange={(length) => changeFilter({ length: length as MovieLength | undefined })}
+                onChange={(length) => changeFilter({ length })}
               />
             ) : null}
             {showRating ? (
@@ -462,20 +566,20 @@ export function MoviePicker({
                 value={filters.maxRating}
                 options={RATINGS}
                 disabled={!ready}
-                onChange={(maxRating) => changeFilter({ maxRating: maxRating as MovieFilters["maxRating"] })}
+                onChange={(maxRating) => changeFilter({ maxRating })}
               />
             ) : null}
           </div>
           <span className={styles.count}>
-            {(ready ? pool.length : total).toLocaleString("en-US")} {ready && pool.length === 1 ? "movie" : "movies"}
+            {(ready ? pool.length : total).toLocaleString("en-US")} {kit.nouns[ready && pool.length === 1 ? 0 : 1]}
           </span>
         </div>
 
         <div ref={stageRef} className={cn(styles.stage, withPosters && current && styles.withPoster)}>
-          <DiceStage ref={diceRef} onRoll={rollAgain} />
+          <DiceStage ref={diceRef} onRoll={rollAgain} reactions={kit.reactions} />
           {withPosters && current ? (
             <div key={`poster-${current.id}-${rolls}`} className={cn(styles.poster, motion)}>
-              <MoviePoster movie={current} path={posters[current.id] ?? (current.id === first.id ? firstPoster : undefined)} />
+              <MoviePoster title={current.title} emoji={kit.emoji} path={posters[current.id] ?? (current.id === first.id ? firstPoster : undefined)} />
             </div>
           ) : null}
           <div className={styles.result}>
@@ -495,17 +599,17 @@ export function MoviePicker({
               className={motion}
             >
               <p className={styles.title} data-title data-fit={titleFit(current?.title ?? "")}>
-                {current ? current.title : "No movie fits"}
+                {current ? current.title : `No ${kit.nouns[0]} fits`}
               </p>
               {current ? (
-                <p className={styles.meta}>
-                  {[current.year, `${current.minutes} min`, current.rating, current.genre].filter(Boolean).map((fact) => (
+                <p className={cn(styles.meta, kit.kind === "anime" && styles.genreLine)}>
+                  {kit.facts(current).filter(Boolean).map((fact) => (
                     <span key={String(fact)}>{fact}</span>
                   ))}
                 </p>
               ) : null}
               <div className={styles.summary}>
-                <p>{current ? current.description : "Widen a filter, or start over with every movie back in."}</p>
+                <p>{current ? current.description : `Widen a filter, or start over with every ${kit.nouns[0]} back in.`}</p>
               </div>
             </div>
           </div>
@@ -518,7 +622,7 @@ export function MoviePicker({
         </div>
 
         <p role="status" className={cn(styles.note, "empty:hidden")}>
-          {loadFailed ? "The movie list did not load. Reload the page to try again." : notice}
+          {loadFailed ? `The ${kit.nouns[0]} list did not load. Reload the page to try again.` : notice}
         </p>
         {manualLink ? (
           <div className={styles.note}>
@@ -526,7 +630,7 @@ export function MoviePicker({
           </div>
         ) : null}
         <p className="sr-only" aria-live="polite">
-          {started && !leaving && current ? `Picked ${current.title}, ${current.year}` : ""}
+          {started && !leaving && current ? kit.announce(current) : ""}
         </p>
         {filters.maxRating ? (
           <p className={styles.note}>Movies with no US rating in our list are hidden while this filter is on.</p>
@@ -553,7 +657,7 @@ export function MoviePicker({
             Watch {current.title} with friends
           </p>
           <p className="mt-2 max-w-prose text-sm leading-relaxed text-ani-muted">
-            This movie runs {current.minutes} minutes. {PRICING_FREE20_SUMMARY} Only the host needs a
+            {kit.runtime(current)} {PRICING_FREE20_SUMMARY} Only the host needs a
             plan; friends join free.{" "}
             <Link href="/pricing" className="text-ani-text underline decoration-ani-line underline-offset-4 hover:decoration-ani-text">
               See plans
@@ -563,7 +667,7 @@ export function MoviePicker({
             <div className="mt-4" role="group" aria-label="Where will you watch it?">
               <p className="text-sm text-ani-muted">Where will you watch it?</p>
               <div className="mt-2 flex flex-wrap gap-2">
-                {SERVICES.map(({ id }) => {
+                {kit.services.map(({ id }) => {
                   const item = SUPPORTED_PLATFORMS.find((entry) => entry.id === id);
                   return (
                     <button
@@ -572,7 +676,7 @@ export function MoviePicker({
                       aria-pressed={chosen === id}
                       onClick={() => {
                         setChosen(id);
-                        track("movie_service_chosen", { movie_title: current.title, service: id });
+                        track("service_chosen", { service: id }, current);
                       }}
                       className={cn(
                         "min-h-11 rounded-full px-4 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ani-focus",
@@ -591,7 +695,7 @@ export function MoviePicker({
           {platform && room ? (
             <>
               <p className="mt-4 text-sm text-ani-muted">
-                We don&apos;t track where movies stream, so check that everyone can open it on {platform.name} first.
+                We don&apos;t track where {kit.kind === "anime" ? "shows" : "movies"} stream, so check that everyone can open it on {platform.name} first.
               </p>
               <ol className="mt-4 list-decimal space-y-2 pl-5 text-ani-text marker:text-ani-muted">
                 <li>Add AniDachi to Chrome on a computer.</li>
@@ -604,18 +708,22 @@ export function MoviePicker({
               <Button variant="cream" size="control" className="mt-5 w-full px-8 text-sm sm:w-auto" asChild>
                 <InstallLink
                   href={INSTALL_HUB_PATH}
-                  storePlacement="movie_picker"
+                  storePlacement={`${kit.kind}_picker`}
                   onClick={() =>
-                    track("cta_click", {
-                      cta_variant: "movie_picker_install",
-                      movie_title: current.title,
-                      service: platform.id,
-                    })
+                    track("cta_click", { cta_variant: `${kit.kind}_picker_install`, service: platform.id }, current)
                   }
                 >
                   {WATCHROOM_CTA[room].label}
                 </InstallLink>
               </Button>
+              {guide ? (
+                <p className="mt-4 text-sm text-ani-muted">
+                  New to this?{" "}
+                  <Link href={guide} className="text-ani-text underline decoration-ani-line underline-offset-4 hover:decoration-ani-text">
+                    How to watch {current.title} with friends
+                  </Link>
+                </p>
+              ) : null}
             </>
           ) : null}
         </div>

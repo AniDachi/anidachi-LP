@@ -127,6 +127,9 @@
 .meta { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 4px; margin: 0; color: #ffe1bf; font-size: clamp(15px, min(1.4vw, 2.2svh), 19px); font-weight: 520; line-height: 1.35; }
 .meta span { display: inline-flex; align-items: center; }
 .meta span + span::before { content: ""; width: 0.21em; height: 0.21em; margin-inline: 0.69em; border-radius: 50%; background: #ff9a51; }
+/* Genres of a series get their own line, so no separator dot is left hanging. */
+.genreLine span:last-child { flex-basis: 100%; justify-content: inherit; }
+.genreLine span:last-child::before { display: none; }
 .summary { display: grid; align-items: center; width: min(var(--pick-width), 36em); min-height: 4.4em; margin: clamp(8px, 1.4svh, 16px) auto clamp(14px, 2.4svh, 26px); color: #e9d4c5; font-size: clamp(16px, min(1.35vw, 2.2svh), 19px); line-height: 1.45; text-wrap: balance; }
 .summary p { margin: 0; }
 
@@ -226,20 +229,22 @@
   .scene { --die-size: 25vw; --pick-width: 44vw; }
 }
 @media (max-width: 720px) {
-  .scene { --die-size: min(40vw, 20svh, 176px); --pick-width: 100%; min-height: 0; padding: 16px 0 44px; }
+  .scene { --die-size: min(40vw, 20svh, 176px); --pick-width: 100%; min-height: 0; padding: 10px 0 44px; }
   .picker { width: min(calc(100vw - 32px), 480px); }
   .heading { font-size: clamp(25px, 7.6vw, 36px); }
-  .filterbar { flex-direction: column; gap: 8px; margin-top: 14px; }
+  .filterbar { flex-direction: column; gap: 6px; margin-top: 10px; }
   .filters { width: 100%; gap: 8px; }
   .filter { flex: 1 1 0; gap: 0.5em; padding-inline: 0.7em; font-size: 15px; }
   .filter:not(.filtered) .choice { display: none; }
   .filter:not(.filtered) .short { display: block; }
   .count { font-size: 14px; }
+  /* Before anyone filters, the count gives its line to the buttons, which must clear Safari's address bar. */
+  .filterbar:not(:has(.filtered)) .count { display: none; }
   .nearHeart, .nearCorn, .eyes, .heart, .awed, .grin { display: none; }
-  .pop, .slate { top: 128px; font-size: 30px; }
+  .pop, .slate { top: 98px; font-size: 28px; }
   .pop { left: 1%; }
   .slate { right: 1%; }
-  .stage { display: flex; flex-direction: column; margin-top: 6px; scroll-margin-top: 72px; }
+  .stage { display: flex; flex-direction: column; margin-top: 12px; scroll-margin-top: 72px; }
   .dice { display: flex; justify-content: center; gap: 2%; height: calc(var(--die-size) * 0.96); margin-bottom: 10px; }
   .die { position: relative; left: auto; right: auto; flex: none; }
   .cream { top: 3%; }
@@ -263,10 +268,11 @@
   .withPoster .actions { grid-column: 1 / -1; margin-top: clamp(16px, 2.8svh, 28px); }
 }
 @media (max-width: 720px) {
-  .withPoster { --poster: min(32vw, 19svh, 132px); --die-size: min(27vw, 15svh, 116px); }
+  .withPoster { --poster: min(28vw, 15svh, 120px); --die-size: min(27vw, 14svh, 116px); }
   .withPoster .dice { align-items: center; justify-content: space-between; height: calc(var(--poster) * 1.5); }
   .poster { position: absolute; top: 0; left: calc(50% - var(--poster) / 2); width: var(--poster); }
   .poster img, .posterCard { border-radius: 10px; }
   .posterCard { font-size: 12px; }
-  .withPoster .title { --size: clamp(28px, 8.4vw, 36px); margin-block: 4px 6px; }
+  .withPoster .title { --size: clamp(28px, 8.4vw, 36px); min-height: calc(var(--size) * 1.8); margin-block: 2px 4px; }
+  .withPoster .summary { margin-block: 6px 10px; }
 }

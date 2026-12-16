@@ -34,7 +34,7 @@ export const TOOLS_ENTRIES: SectionEntry[] = [
   { href: "/tools/random-disney-movie-generator", label: "Random Disney movie generator", description: "Roll from Disney, Pixar, Marvel and Star Wars movies." },
   { href: "/tools/crunchyroll-schedule", label: "Crunchyroll release schedule", description: "This week's Crunchyroll simulcasts in your timezone." },
   { href: "/tools/crunchyroll-dub-schedule", label: "Crunchyroll dub schedule", description: "This week's English dub episodes on Crunchyroll." },
-  { href: "/tools/random-anime-generator", label: "Random anime generator", description: "Spin a random series, filtered by length." },
+  { href: "/tools/random-anime-generator", label: "Random anime generator", description: "Roll a series by genre, length or decade, and let friends veto it." },
   { href: "/tools/one-piece-how-many-episodes", label: "How many episodes does One Piece have?", description: "Episodes by arc and a finish-date planner." },
   { href: "/tools/one-piece-filler-list", label: "One Piece filler list", description: "Anime-original episodes to skip." },
   { href: "/tools/naruto-filler-list", label: "Naruto filler list", description: "Filler to skip in the original Naruto." },

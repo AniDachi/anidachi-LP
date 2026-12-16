@@ -189,7 +189,7 @@ export default function RandomMovieGeneratorPage() {
           scary comedy may sit under Horror.
         </p>
         <MovieList movies={MAIN_MOVIES} />
-        <TmdbCredit pickId="q208108" />
+        <TmdbCredit poster={firstPoster("q208108")} />
 
         <h2 id="related" className={headingClass}>
           Related
