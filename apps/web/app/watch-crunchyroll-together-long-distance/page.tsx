@@ -134,10 +134,11 @@ export default function WatchCrunchyrollTogetherLongDistancePage() {
         <p className="text-xl text-foreground/80 leading-relaxed mb-8">
           <strong>
             Crunchyroll&apos;s only built-in way to watch together is SharePlay
-            on iPhone, iPad and Apple TV. Long-distance couples on computers use AniDachi — a Chrome extension — to sync Crunchyroll
-            across two devices, share reactions in real time, and catch up on
-            separate schedules without spoiling each other.
+            on iPhone, iPad and Apple TV. Long-distance couples on computers use AniDachi, a Chrome extension, to sync Crunchyroll
+            across two computers and share reactions, voice and video in real time.
           </strong>{" "}
+          When your schedules never overlap, watch separately and talk it over in chat. Async catch-up
+          isn&apos;t available yet.{" "}
           Each person needs their own Crunchyroll account. AniDachi takes
           about two minutes to set up.
         </p>
