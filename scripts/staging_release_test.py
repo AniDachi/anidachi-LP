@@ -65,6 +65,19 @@ class StagingAcceptance(TestCase):
              mock.patch.object(gate, "branch_tip", return_value="new-stage"):
             self.assertFalse(gate.successful_run("ci.yml", "old-stage", False, set()))
 
+    def test_a_stalled_smoke_run_is_retried_not_fatal(self):
+        stalled = gate.subprocess.TimeoutExpired(["node", "smoke.mjs"], gate.SMOKE_TIMEOUT_SECONDS)
+        with mock.patch.object(gate, "run", side_effect=stalled):
+            self.assertFalse(gate.smoke("node", "smoke.mjs", env={}))
+        with mock.patch.object(gate, "run", return_value=""):
+            self.assertTrue(gate.smoke("node", "smoke.mjs", env={}))
+
+    def test_a_failing_smoke_run_still_fails_the_job(self):
+        failed = gate.subprocess.CalledProcessError(1, ["node", "smoke.mjs"])
+        with mock.patch.object(gate, "run", side_effect=failed):
+            with self.assertRaises(gate.subprocess.CalledProcessError):
+                gate.smoke("node", "smoke.mjs", env={})
+
 
 if __name__ == "__main__":
     main()
