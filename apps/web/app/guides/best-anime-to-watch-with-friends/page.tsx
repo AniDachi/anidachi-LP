@@ -418,6 +418,7 @@ export default function BestAnimeWithFriendsPage() {
             Best Anime for Beginners
           </Link>
         </li>
+        <li><Link href="/tools/random-anime-generator" className="hover:underline">Can&apos;t decide? Roll a random anime</Link></li>
         <li><Link href="/guides/anime-watch-party-ideas" className="hover:underline">Anime Watch Party Ideas</Link></li>
         <li><Link href="/watch-crunchyroll-together" className="hover:underline">Crunchyroll watch party</Link></li>
         <li><Link href="/watch-youtube-together" className="hover:underline">YouTube watch party</Link></li>

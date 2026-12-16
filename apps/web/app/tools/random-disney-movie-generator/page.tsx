@@ -154,7 +154,7 @@ export default function RandomDisneyMovieGeneratorPage() {
           Disney.
         </p>
         <MovieList movies={DISNEY_MOVIES} />
-        <TmdbCredit pickId="q170035" />
+        <TmdbCredit poster={firstPoster("q170035")} />
 
         <h2 id="related" className={headingClass}>
           Related

@@ -61,11 +61,11 @@ export function filterMovies(
 }
 
 /** A random movie from the pool, never the current one unless it is the only match. */
-export function pickMovie(
-  pool: readonly Movie[],
+export function pickMovie<T extends { id: string }>(
+  pool: readonly T[],
   currentId?: string,
   random: () => number = Math.random,
-): Movie | null {
+): T | null {
   const options = pool.length > 1 ? pool.filter((movie) => movie.id !== currentId) : pool;
   return options[Math.floor(random() * options.length)] ?? null;
 }
@@ -107,10 +107,10 @@ export function buildShareHash(pickId: string, vetoed: readonly string[], kept =
 }
 
 /** Reads a shared hash. Only ids from this page's own list count; anything else is ignored. */
-export function parseShareHash(
+export function parseShareHash<T extends { id: string }>(
   hash: string,
-  movies: readonly Movie[],
-): { pick: Movie; vetoed: string[]; kept: boolean } | null {
+  movies: readonly T[],
+): { pick: T; vetoed: string[]; kept: boolean } | null {
   const params = new URLSearchParams(hash.replace(/^#/, ""));
   const byId = new Map(movies.map((movie) => [movie.id, movie]));
   const pick = byId.get(params.get("pick") ?? "");
