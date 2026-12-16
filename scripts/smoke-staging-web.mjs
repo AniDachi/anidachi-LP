@@ -66,8 +66,28 @@ function formBody(values) {
   return body;
 }
 
+// Node's fetch has no overall time limit, so one stalled staging response used to hold the
+// whole acceptance job until GitHub cancelled it. Each request now gets a limit and one retry.
+const REQUEST_TIMEOUT_MS = 30_000;
+const REQUEST_ATTEMPTS = 2;
+
 async function fetchManual(pathname, init = {}) {
-  return fetch(url(pathname), { redirect: "manual", ...init });
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await fetch(url(pathname), {
+        redirect: "manual",
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+        ...init,
+      });
+    } catch (error) {
+      const timedOut = error?.name === "TimeoutError" || error?.name === "AbortError";
+      if (!timedOut) throw error;
+      if (attempt >= REQUEST_ATTEMPTS) {
+        throw new Error(`${pathname}: no response within ${REQUEST_TIMEOUT_MS / 1000} s (${attempt} attempts)`);
+      }
+      console.warn(`${pathname}: no response within ${REQUEST_TIMEOUT_MS / 1000} s, retrying`);
+    }
+  }
 }
 
 async function verifySubscriptionPrices(stagingCookie) {
