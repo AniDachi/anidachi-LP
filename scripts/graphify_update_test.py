@@ -23,6 +23,25 @@ class UpdateTests(unittest.TestCase):
         (out / "GRAPH_REPORT.md").write_text("Original report")
         self.before = {p: p.read_bytes() for p in out.iterdir()}
 
+    def test_check_verifies_bytes_and_missing_sources_without_publishing(self):
+        source = self.root / "code.ts"
+        source.write_text("export const a = 1;\n")
+        updater.update(self.root)
+        before = {p: p.read_bytes() for p in self.before}
+        self.assertFalse(updater.check(self.root))
+        mtime = source.stat().st_mtime_ns
+        source.write_text("export const a = 2;\n")
+        os.utime(source, ns=(mtime, mtime))
+        self.assertTrue(updater.check(self.root))
+        source.write_text("export const a = 1;\n")
+        doc = self.root / "policy.md"
+        doc.write_text("# New policy")
+        self.assertTrue(updater.check(self.root))
+        doc.unlink()
+        source.unlink()
+        self.assertTrue(updater.check(self.root))
+        self.assertEqual(before, {p: p.read_bytes() for p in self.before})
+
     def test_fresh_parallel_relations_and_provenance_survive_publication(self):
         for name in ("a.ts", "b.ts"):
             (self.root / name).write_text("export const value = 1;\n")

@@ -178,7 +178,7 @@ architecture, auth, room, P2P, Worker, CI, or release-flow changes.
 Setup per machine:
 
 ```bash
-uv tool install --upgrade graphifyy
+uv tool install --upgrade 'graphifyy[sql]'
 graphify install --project --platform codex
 pnpm graph:baseline
 pnpm graph:hook:uninstall
@@ -212,8 +212,10 @@ Rules:
   during normal checkout/commit work. Use `pnpm graph:update:code` manually after
   meaningful code-only changes. `pnpm graph:watch` and
   `pnpm graph:hook:install` are local opt-ins only.
-- `.gitattributes` marks `graphify-out/graph.json` for Graphify's merge
-  driver. Run `pnpm graph:merge-driver:install` once per clone.
+- Run `pnpm graph:merge-driver:install` once per clone to protect the three
+  Graphify artifacts. Resolve divergent bundles by regenerating from verified
+  sources as described in `docs/graphify-safe-updates.md`. Use
+  `pnpm graph:check-update` to check source hashes before and after refresh.
 - `$graphify .` in Codex uses the active Codex session and does not require a
   separate LLM backend key. Headless `pnpm graph:extract` is different: it needs
   a configured backend when docs, PDFs, or images are present.
