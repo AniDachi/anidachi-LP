@@ -53,6 +53,51 @@ export type PageTargets = {
 const g = (volume: number, ...phrases: string[]): SearchGroup => ({ phrases, volume });
 
 export const PAGE_TARGETS: readonly PageTargets[] = [
+  // Random movie tools (ANI-112). Volumes: Keyword Planner exact, worldwide, 15 Dec 2026.
+  {
+    path: "/tools/random-movie-generator",
+    kind: "guide",
+    ticket: "ANI-112",
+    primary: g(22200, "random movie generator", "random film generator"),
+    secondary: [
+      g(12100, "movie randomizer"),
+      g(3600, "random movie picker"),
+      g(3600, "movie picker"),
+      g(1900, "movie roulette"),
+      g(1000, "movie wheel", "movie picker wheel"),
+      g(590, "random horror movie generator"),
+    ],
+    questions: [
+      { id: "group", label: "Choosing with a group", headingPhrases: ["picker for groups"] },
+      { id: "together", label: "Watching the pick together", headingPhrases: ["watch the pick together"] },
+    ],
+    ownedElsewhere: [
+      { phrases: ["random netflix movie generator"], owner: "/tools/random-netflix-movie-generator" },
+      { phrases: ["random disney movie generator"], owner: "/tools/random-disney-movie-generator" },
+      { phrases: ["virtual movie night"], owner: "/virtual-movie-night" },
+    ],
+    parentLinks: ["/virtual-movie-night", "/watch-party-app"],
+  },
+  {
+    path: "/tools/random-netflix-movie-generator",
+    kind: "guide",
+    ticket: "ANI-112",
+    primary: g(1300, "random netflix movie generator"),
+    secondary: [g(1600, "netflix roulette"), g(590, "netflix randomizer")],
+    questions: [{ id: "together", label: "Watching it together", headingPhrases: ["watch it together on netflix"] }],
+    ownedElsewhere: [{ phrases: ["netflix watch party"], owner: "/netflix-watch-party" }],
+    parentLinks: ["/netflix-watch-party"],
+  },
+  {
+    path: "/tools/random-disney-movie-generator",
+    kind: "guide",
+    ticket: "ANI-112",
+    primary: g(880, "random disney movie generator"),
+    secondary: [g(480, "disney movie wheel")],
+    questions: [{ id: "together", label: "Watching it together", headingPhrases: ["watch it together on disney"] }],
+    ownedElsewhere: [{ phrases: ["disney plus watch party"], owner: "/disney-plus-watch-party" }],
+    parentLinks: ["/disney-plus-watch-party"],
+  },
   // Brazilian Portuguese pages (9 Dec 2026). Volumes: Keyword Planner exact, Portuguese, Brazil
   // (geo 2076, lang 1014), 9 Dec 2026. Phrases keep their Portuguese accents: the matcher drops
   // accented letters, so they only match the same spelling on the page.
