@@ -49681,7 +49681,7 @@
       "file_type": "code",
       "norm_label": "fetchmanual()",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L69"
+      "source_location": "L74"
     },
     {
       "id": "scripts_smoke_staging_web_formbody",
@@ -49717,7 +49717,7 @@
       "file_type": "code",
       "norm_label": "main()",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L177"
+      "source_location": "L197"
     },
     {
       "id": "scripts_smoke_staging_web_normalizebaseurl",
@@ -236609,7 +236609,7 @@
       "label": "serve_same_content()",
       "file_type": "code",
       "source_file": "scripts/staging-release.py",
-      "source_location": "L136",
+      "source_location": "L150",
       "_callable": true,
       "_origin": "ast"
     },
@@ -236618,7 +236618,7 @@
       "label": "verify_live()",
       "file_type": "code",
       "source_file": "scripts/staging-release.py",
-      "source_location": "L147",
+      "source_location": "L161",
       "_callable": true,
       "_origin": "ast"
     },
@@ -236627,7 +236627,7 @@
       "label": "publish()",
       "file_type": "code",
       "source_file": "scripts/staging-release.py",
-      "source_location": "L187",
+      "source_location": "L202",
       "_callable": true,
       "_origin": "ast"
     },
@@ -236729,7 +236729,10 @@
       "source_location": "L10",
       "_callable": true,
       "_callable_class": true,
-      "_origin": "ast"
+      "_origin": "ast",
+      "metadata": {
+        "type_path": "StagingAcceptance"
+      }
     },
     {
       "id": "scripts_staging_release_test_py_testcase",
@@ -241856,7 +241859,7 @@
       "label": "verifyRoomCodeEntry()",
       "file_type": "code",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L96",
+      "source_location": "L116",
       "_callable": true,
       "_origin": "ast"
     },
@@ -241865,7 +241868,7 @@
       "label": "verifyPlatformCopy()",
       "file_type": "code",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L131",
+      "source_location": "L151",
       "_callable": true,
       "_origin": "ast"
     },
@@ -249309,7 +249312,7 @@
       "label": "verifySubscriptionPrices()",
       "file_type": "code",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L73",
+      "source_location": "L93",
       "_callable": true,
       "_origin": "ast"
     },
@@ -288006,7 +288009,7 @@
       "label": "Platform",
       "file_type": "code",
       "source_file": "apps/web/components/home/platform-watch-party.tsx",
-      "source_location": "L17",
+      "source_location": "L30",
       "metadata": {
         "type_path": "Platform"
       },
@@ -288024,19 +288027,11 @@
       "_origin": "ast"
     },
     {
-      "id": "apps_web_components_home_platform_watch_party_platforms",
-      "label": "PLATFORMS",
-      "file_type": "code",
-      "source_file": "apps/web/components/home/platform-watch-party.tsx",
-      "source_location": "L30",
-      "_origin": "ast"
-    },
-    {
       "id": "apps_web_components_home_platform_watch_party_platformwatchparty",
       "label": "PlatformWatchParty()",
       "file_type": "code",
       "source_file": "apps/web/components/home/platform-watch-party.tsx",
-      "source_location": "L96",
+      "source_location": "L288",
       "_callable": true,
       "_origin": "ast"
     },
@@ -288045,7 +288040,7 @@
       "label": "select()",
       "file_type": "code",
       "source_file": "apps/web/components/home/platform-watch-party.tsx",
-      "source_location": "L100",
+      "source_location": "L295",
       "metadata": {
         "kind": "ts_scoped_callable"
       },
@@ -288057,7 +288052,7 @@
       "label": "onKey()",
       "file_type": "code",
       "source_file": "apps/web/components/home/platform-watch-party.tsx",
-      "source_location": "L105",
+      "source_location": "L300",
       "metadata": {
         "kind": "ts_scoped_callable"
       },
@@ -296164,6 +296159,141 @@
       "type": "external",
       "external": true,
       "source_file": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_components_home_platform_watch_party_copy",
+      "label": "Copy",
+      "file_type": "code",
+      "source_file": "apps/web/components/home/platform-watch-party.tsx",
+      "source_location": "L42",
+      "metadata": {
+        "type_path": "Copy"
+      },
+      "_ts_property_shape": {
+        "ours": [
+          false,
+          [
+            "ReactNode",
+            true
+          ]
+        ]
+      },
+      "_ts_required_direct_methods": [
+        "title",
+        "guide",
+        "compare"
+      ],
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_components_home_platform_watch_party_copy_title",
+      "label": ".title()",
+      "file_type": "code",
+      "source_file": "apps/web/components/home/platform-watch-party.tsx",
+      "source_location": "L46",
+      "metadata": {
+        "kind": "type_alias_method"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_components_home_platform_watch_party_copy_guide",
+      "label": ".guide()",
+      "file_type": "code",
+      "source_file": "apps/web/components/home/platform-watch-party.tsx",
+      "source_location": "L47",
+      "metadata": {
+        "kind": "type_alias_method"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_components_home_platform_watch_party_copy_compare",
+      "label": ".compare()",
+      "file_type": "code",
+      "source_file": "apps/web/components/home/platform-watch-party.tsx",
+      "source_location": "L48",
+      "metadata": {
+        "kind": "type_alias_method"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_components_home_platform_watch_party_en",
+      "label": "EN",
+      "file_type": "code",
+      "source_file": "apps/web/components/home/platform-watch-party.tsx",
+      "source_location": "L57",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_components_home_platform_watch_party_de",
+      "label": "DE",
+      "file_type": "code",
+      "source_file": "apps/web/components/home/platform-watch-party.tsx",
+      "source_location": "L141",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_components_home_platform_watch_party_pt",
+      "label": "PT",
+      "file_type": "code",
+      "source_file": "apps/web/components/home/platform-watch-party.tsx",
+      "source_location": "L216",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_components_home_platform_watch_party_copy_aecf0292da85",
+      "label": "COPY",
+      "file_type": "code",
+      "source_file": "apps/web/components/home/platform-watch-party.tsx",
+      "source_location": "L287",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_lib_locale_pt_pthomefaq",
+      "label": "ptHomeFAQ",
+      "file_type": "code",
+      "source_file": "apps/web/lib/locale/pt.ts",
+      "source_location": "L110",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_staging_release_smoke",
+      "label": "smoke()",
+      "file_type": "code",
+      "source_file": "scripts/staging-release.py",
+      "source_location": "L140",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_staging_release_rationale_141",
+      "label": "Run one staging smoke script. False means it timed out and the caller should…",
+      "file_type": "rationale",
+      "source_file": "scripts/staging-release.py",
+      "source_location": "L141",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_staging_release_test_stagingacceptance_test_a_stalled_smoke_run_is_retried_not_fatal",
+      "label": ".test_a_stalled_smoke_run_is_retried_not_fatal()",
+      "file_type": "code",
+      "source_file": "scripts/staging_release_test.py",
+      "source_location": "L68",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_staging_release_test_stagingacceptance_test_a_failing_smoke_run_still_fails_the_job",
+      "label": ".test_a_failing_smoke_run_still_fails_the_job()",
+      "file_type": "code",
+      "source_file": "scripts/staging_release_test.py",
+      "source_location": "L75",
+      "_callable": true,
       "_origin": "ast"
     }
   ],
@@ -363784,7 +363914,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L70",
+      "source_location": "L77",
       "weight": 1.0
     },
     {
@@ -363795,7 +363925,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L187",
+      "source_location": "L207",
       "weight": 1.0
     },
     {
@@ -363806,7 +363936,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L188",
+      "source_location": "L208",
       "weight": 1.0
     },
     {
@@ -363817,7 +363947,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L189",
+      "source_location": "L209",
       "weight": 1.0
     },
     {
@@ -363828,7 +363958,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L190",
+      "source_location": "L210",
       "weight": 1.0
     },
     {
@@ -363839,7 +363969,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L195",
+      "source_location": "L215",
       "weight": 1.0
     },
     {
@@ -363850,7 +363980,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L203",
+      "source_location": "L223",
       "weight": 1.0
     },
     {
@@ -541321,7 +541451,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L69",
+      "source_location": "L74",
       "weight": 1.0
     },
     {
@@ -541331,7 +541461,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L177",
+      "source_location": "L197",
       "weight": 1.0
     },
     {
@@ -617547,17 +617677,6 @@
       "_origin": "ast",
       "source": "apps_web_components_home_home_faq",
       "target": "apps_web_components_home_home_faq_homefaq"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/web/components/home/home-faq.tsx",
-      "source_location": "L7",
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "apps_web_components_home_home_faq",
-      "target": "apps_web_components_home_home_faq_module"
     },
     {
       "relation": "imports_from",
@@ -766503,7 +766622,15 @@
       "source_file": "apps/web/components/home/home-faq.tsx",
       "source_location": "L25",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/components/home/home-faq.tsx",
+          "source_location": "L33"
+        }
+      ]
     },
     {
       "source": "docs_current_development_state_free20_release_preparation_november_5_2026",
@@ -780789,7 +780916,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "scripts/staging-release.py",
-      "source_location": "L136",
+      "source_location": "L150",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -780799,7 +780926,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "scripts/staging-release.py",
-      "source_location": "L147",
+      "source_location": "L161",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -780809,7 +780936,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "scripts/staging-release.py",
-      "source_location": "L187",
+      "source_location": "L202",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -780974,7 +781101,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/staging-release.py",
-      "source_location": "L144",
+      "source_location": "L158",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -780985,7 +781112,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/staging-release.py",
-      "source_location": "L144",
+      "source_location": "L158",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -780996,7 +781123,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/staging-release.py",
-      "source_location": "L149",
+      "source_location": "L163",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -781007,7 +781134,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/staging-release.py",
-      "source_location": "L150",
+      "source_location": "L164",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -781018,7 +781145,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/staging-release.py",
-      "source_location": "L151",
+      "source_location": "L165",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -781029,7 +781156,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/staging-release.py",
-      "source_location": "L159",
+      "source_location": "L173",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -781040,7 +781167,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/staging-release.py",
-      "source_location": "L160",
+      "source_location": "L174",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -781051,7 +781178,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/staging-release.py",
-      "source_location": "L162",
+      "source_location": "L176",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -781062,7 +781189,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/staging-release.py",
-      "source_location": "L170",
+      "source_location": "L184",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -781073,7 +781200,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/staging-release.py",
-      "source_location": "L171",
+      "source_location": "L185",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -781084,7 +781211,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/staging-release.py",
-      "source_location": "L172",
+      "source_location": "L186",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -781095,7 +781222,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/staging-release.py",
-      "source_location": "L181",
+      "source_location": "L196",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -781106,7 +781233,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/staging-release.py",
-      "source_location": "L189",
+      "source_location": "L204",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -781117,7 +781244,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/staging-release.py",
-      "source_location": "L191",
+      "source_location": "L206",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -781128,7 +781255,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/staging-release.py",
-      "source_location": "L196",
+      "source_location": "L211",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -781139,7 +781266,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/staging-release.py",
-      "source_location": "L220",
+      "source_location": "L235",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -781151,7 +781278,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.85,
       "source_file": "scripts/staging-release.py",
-      "source_location": "L233",
+      "source_location": "L248",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -781163,7 +781290,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.85,
       "source_file": "scripts/staging-release.py",
-      "source_location": "L233",
+      "source_location": "L248",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -781175,7 +781302,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.85,
       "source_file": "scripts/staging-release.py",
-      "source_location": "L233",
+      "source_location": "L248",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -781393,16 +781520,6 @@
     },
     {
       "source": "scripts_staging_release_test_stagingacceptance",
-      "target": "scripts_staging_release_test_py_testcase",
-      "relation": "inherits",
-      "confidence": "EXTRACTED",
-      "source_file": "scripts/staging_release_test.py",
-      "source_location": "L10",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "scripts_staging_release_test_stagingacceptance",
       "target": "scripts_staging_release_test_stagingacceptance_test_migration_runner_and_tls_changes_require_a_live_database_run",
       "relation": "method",
       "confidence": "EXTRACTED",
@@ -781482,66 +781599,6 @@
       "_origin": "ast"
     },
     {
-      "source": "scripts_staging_release_run",
-      "target": "subprocess",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "scripts/staging-release.py",
-      "source_location": "L17",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "scripts_staging_release_paths_between",
-      "target": "subprocess",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "scripts/staging-release.py",
-      "source_location": "L25",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "scripts_staging_release_ancestor",
-      "target": "subprocess",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "scripts/staging-release.py",
-      "source_location": "L30",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "scripts_staging_release_require_topic_content",
-      "target": "subprocess",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "scripts/staging-release.py",
-      "source_location": "L39",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "scripts_staging_release_stage_header",
-      "target": "time",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "scripts/staging-release.py",
-      "source_location": "L108",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
       "source": "scripts_staging_release_stage_header",
       "target": "re",
       "relation": "calls",
@@ -781561,31 +781618,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "scripts/staging-release.py",
-      "source_location": "L139",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "scripts_staging_release_serve_same_content",
-      "target": "subprocess",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "scripts/staging-release.py",
-      "source_location": "L142",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "scripts_staging_release_verify_live",
-      "target": "time",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "scripts/staging-release.py",
-      "source_location": "L183",
+      "source_location": "L153",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -781597,9 +781630,17 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "scripts/staging-release.py",
-      "source_location": "L191",
+      "source_location": "L206",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "scripts/staging-release.py",
+          "source_location": "L220"
+        }
+      ]
     },
     {
       "source": "scripts_staging_db_release_test_migrationrelease_test_temporary_access_and_cli_stay_with_the_selected_project",
@@ -792547,7 +792588,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L96",
+      "source_location": "L116",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -792557,7 +792598,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L131",
+      "source_location": "L151",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -792568,7 +792609,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L99",
+      "source_location": "L119",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -792579,7 +792620,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L100",
+      "source_location": "L120",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -792590,7 +792631,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L101",
+      "source_location": "L121",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -792601,7 +792642,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L104",
+      "source_location": "L124",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -792612,7 +792653,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L135",
+      "source_location": "L155",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -792623,7 +792664,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L136",
+      "source_location": "L156",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -792634,7 +792675,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L152",
+      "source_location": "L172",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -792645,7 +792686,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L224",
+      "source_location": "L244",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -792656,7 +792697,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L225",
+      "source_location": "L245",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -792667,7 +792708,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L281",
+      "source_location": "L301",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -803065,17 +803106,6 @@
     },
     {
       "source": "apps_web_app_pt_br_page",
-      "target": "apps_web_lib_locale_pt_ptfaq",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/web/app/pt-br/page.tsx",
-      "source_location": "L8",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_web_app_pt_br_page",
       "target": "apps_web_lib_locale_pt_metadata",
       "relation": "imports_from",
       "context": "import",
@@ -804674,17 +804704,6 @@
       "source": "apps_web_components_home_home_faq",
       "target": "apps_web_lib_locale_pt",
       "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/web/components/home/home-faq.tsx",
-      "source_location": "L3",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_web_components_home_home_faq",
-      "target": "apps_web_lib_locale_pt_ptfaq",
-      "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/home/home-faq.tsx",
@@ -813358,7 +813377,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L108",
+      "source_location": "L128",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -820133,7 +820152,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L73",
+      "source_location": "L93",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -820144,7 +820163,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L79",
+      "source_location": "L99",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -820155,7 +820174,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L80",
+      "source_location": "L100",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -820166,7 +820185,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "scripts/smoke-staging-web.mjs",
-      "source_location": "L226",
+      "source_location": "L246",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -906954,17 +906973,6 @@
     },
     {
       "source": "apps_web_components_home_home_client",
-      "target": "ref_react_ast",
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/web/components/home/home-client.tsx",
-      "source_location": "L3",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_web_components_home_home_client",
       "target": "apps_web_components_home_platform_watch_party",
       "relation": "imports_from",
       "context": "import",
@@ -906998,17 +907006,6 @@
     },
     {
       "source": "apps_web_components_home_platform_watch_party",
-      "target": "ref_react_ast",
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/web/components/home/platform-watch-party.tsx",
-      "source_location": "L3",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_web_components_home_platform_watch_party",
       "target": "ref_next",
       "relation": "imports_from",
       "context": "import",
@@ -907036,23 +907033,13 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/home/platform-watch-party.tsx",
-      "source_location": "L6",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "apps_web_components_home_platform_watch_party",
       "target": "apps_web_components_home_platform_watch_party_platform",
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/web/components/home/platform-watch-party.tsx",
-      "source_location": "L17",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_web_components_home_platform_watch_party",
-      "target": "apps_web_components_home_platform_watch_party_platforms",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/home/platform-watch-party.tsx",
@@ -907066,7 +907053,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/home/platform-watch-party.tsx",
-      "source_location": "L96",
+      "source_location": "L288",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -907076,7 +907063,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/home/platform-watch-party.tsx",
-      "source_location": "L100",
+      "source_location": "L295",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -907086,7 +907073,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/home/platform-watch-party.tsx",
-      "source_location": "L105",
+      "source_location": "L300",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -907097,7 +907084,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/home/platform-watch-party.tsx",
-      "source_location": "L106",
+      "source_location": "L301",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -973594,6 +973581,433 @@
       "source_location": "L524",
       "weight": 1.0,
       "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_page",
+      "target": "apps_web_lib_locale_pt_pthomefaq",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/page.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_home_home_client",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/home/home-client.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_home_home_faq",
+      "target": "apps_web_lib_locale_pt_pthomefaq",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/home/home-faq.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_home_home_faq",
+      "target": "ref:stylesheet:apps/web/components/home/home-faq.module.css",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/home/home-faq.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_home_platform_watch_party",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/home/platform-watch-party.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_home_platform_watch_party",
+      "target": "apps_web_lib_locale_ui_strings",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/home/platform-watch-party.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "type_only": true,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_home_platform_watch_party",
+      "target": "apps_web_lib_locale_ui_strings_pagelocale",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/home/platform-watch-party.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_home_platform_watch_party",
+      "target": "apps_web_components_home_platform_watch_party_copy",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/home/platform-watch-party.tsx",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_home_platform_watch_party_copy",
+      "target": "apps_web_components_home_platform_watch_party_copy_title",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/home/platform-watch-party.tsx",
+      "source_location": "L46",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_home_platform_watch_party_copy",
+      "target": "apps_web_components_home_platform_watch_party_copy_guide",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/home/platform-watch-party.tsx",
+      "source_location": "L47",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_home_platform_watch_party_copy",
+      "target": "apps_web_components_home_platform_watch_party_copy_compare",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/home/platform-watch-party.tsx",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_home_platform_watch_party",
+      "target": "apps_web_components_home_platform_watch_party_en",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/home/platform-watch-party.tsx",
+      "source_location": "L57",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_home_platform_watch_party",
+      "target": "apps_web_components_home_platform_watch_party_de",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/home/platform-watch-party.tsx",
+      "source_location": "L141",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_home_platform_watch_party",
+      "target": "apps_web_components_home_platform_watch_party_pt",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/home/platform-watch-party.tsx",
+      "source_location": "L216",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_home_platform_watch_party",
+      "target": "apps_web_components_home_platform_watch_party_copy_aecf0292da85",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/home/platform-watch-party.tsx",
+      "source_location": "L287",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_locale_pt",
+      "target": "apps_web_lib_locale_pt_pthomefaq",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/locale/pt.ts",
+      "source_location": "L110",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_staging_release",
+      "target": "scripts_staging_release_smoke",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/staging-release.py",
+      "source_location": "L140",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_staging_release_feature_at",
+      "target": "scripts_staging_release_run",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/staging-release.py",
+      "source_location": "L75",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_staging_release_feature_at",
+      "target": "scripts_staging_release_run",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/staging-release.py",
+      "source_location": "L76",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_staging_release_feature_at",
+      "target": "scripts_staging_release_api",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/staging-release.py",
+      "source_location": "L72",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_staging_release_select",
+      "target": "scripts_staging_release_output",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/staging-release.py",
+      "source_location": "L102",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_staging_release_successful_run",
+      "target": "scripts_staging_release_api",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/staging-release.py",
+      "source_location": "L125",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_staging_release_successful_run",
+      "target": "scripts_staging_release_api",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/staging-release.py",
+      "source_location": "L131",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_staging_release_successful_run",
+      "target": "scripts_staging_release_branch_tip",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/staging-release.py",
+      "source_location": "L130",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_staging_release_smoke",
+      "target": "scripts_staging_release_run",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/staging-release.py",
+      "source_location": "L143",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_staging_release_verify_live",
+      "target": "scripts_staging_release_branch_tip",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/staging-release.py",
+      "source_location": "L170",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_staging_release_verify_live",
+      "target": "scripts_staging_release_branch_tip",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/staging-release.py",
+      "source_location": "L172",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_staging_release_verify_live",
+      "target": "scripts_staging_release_branch_tip",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/staging-release.py",
+      "source_location": "L194",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_staging_release_verify_live",
+      "target": "scripts_staging_release_stage_header",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/staging-release.py",
+      "source_location": "L194",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_staging_release_verify_live",
+      "target": "scripts_staging_release_smoke",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/staging-release.py",
+      "source_location": "L190",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_staging_release_verify_live",
+      "target": "scripts_staging_release_smoke",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/staging-release.py",
+      "source_location": "L192",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_staging_release_publish",
+      "target": "scripts_staging_release_api",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/staging-release.py",
+      "source_location": "L213",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_staging_release_publish",
+      "target": "scripts_staging_release_api",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/staging-release.py",
+      "source_location": "L223",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_staging_release_publish",
+      "target": "scripts_staging_release_api",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/staging-release.py",
+      "source_location": "L232",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_staging_release_publish",
+      "target": "scripts_staging_release_api",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/staging-release.py",
+      "source_location": "L239",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_staging_release_publish",
+      "target": "scripts_staging_release_api",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/staging-release.py",
+      "source_location": "L242",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_staging_release_rationale_141",
+      "target": "scripts_staging_release_smoke",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/staging-release.py",
+      "source_location": "L141",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_staging_release_test_stagingacceptance",
+      "target": "testcase",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/staging_release_test.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_staging_release_test_stagingacceptance",
+      "target": "scripts_staging_release_test_stagingacceptance_test_a_stalled_smoke_run_is_retried_not_fatal",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/staging_release_test.py",
+      "source_location": "L68",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_staging_release_test_stagingacceptance",
+      "target": "scripts_staging_release_test_stagingacceptance_test_a_failing_smoke_run_still_fails_the_job",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/staging_release_test.py",
+      "source_location": "L75",
+      "weight": 1.0,
+      "_origin": "ast"
     }
   ],
   "hyperedges": [
@@ -975513,7 +975927,7 @@
       "_origin": "semantic"
     }
   ],
-  "built_at_commit": "952cf1def6e9523116191913f858365978c6f118",
+  "built_at_commit": "2f1b300ca9d6f2e604e43048853bfef252a76b01",
   "semantic_updates": [
     {
       "date": "2026-09-27",
