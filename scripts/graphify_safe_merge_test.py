@@ -111,6 +111,64 @@ class SafeMergeTests(unittest.TestCase):
         result = merge_graph(self.base, fresh, {"migration.sql"}, {"new.md"})
         self.assertIn(edge("new_doc", "sql", "new.md", "references"), result["links"])
 
+    def test_simultaneous_layers_keep_the_original_id_and_remap_only_their_own_links(self):
+        ast = node("permission", "ci.yml")
+        sem = node("permission", "ci.yml", "semantic", label="Read-only permission")
+        edges = [edge("permission", "a", "ci.yml", _origin=layer) for layer in ("ast", "semantic")]
+        fresh = {"nodes": [sem, ast], "edges": edges}
+        both = {"ci.yml"}
+        updated = merge_graph(self.base, fresh, both, both)
+        self.assertIn(ast, updated["nodes"])
+        self.assertIn({**sem, "id": "permission_semantic"}, updated["nodes"])
+        self.assertIn({**edges[1], "source": "permission_semantic"}, updated["links"])
+        self.assertIn(edges[0], updated["links"])
+        self.assertEqual(merge_graph(updated, fresh, both, both), updated)
+        self.base["nodes"].append(sem)
+        updated = merge_graph(self.base, fresh, both, both)
+        self.assertIn(sem, updated["nodes"])
+        self.assertIn({**ast, "id": "permission_ast"}, updated["nodes"])
+        self.assertEqual(merge_graph(updated, fresh, both, both), updated)
+
+    def test_dependency_declaration_keeps_curated_import_and_is_repeatable(self):
+        curated = node("ref_clsx", "utils.ts", "semantic", label="clsx", file_type="concept")
+        self.base["nodes"].append(curated)
+        self.base["links"].append(edge("b", "ref_clsx", "b.ts"))
+        manifest = "web/package.json"
+        fresh = {"nodes": [node("ref_clsx", manifest, label="clsx", file_type="concept")],
+                 "edges": [edge("a", "ref_clsx", manifest, "declares")]}
+        merged = merge_graph(self.base, fresh, {manifest}, set())
+        self.assertIn(curated, merged["nodes"])
+        self.assertIn(edge("b", "ref_clsx", "b.ts"), merged["links"])
+        self.assertIn(edge("a", "ref_clsx_ast", manifest, "declares"), merged["links"])
+        self.assertEqual(merge_graph(merged, fresh, {manifest}, set()), merged)
+        for override in ({"label": "cls-x"}, {"file_type": "code"}, {"source_file": "other.ts"}):
+            altered = copy.deepcopy(fresh)
+            altered["nodes"][0].update(override)
+            with self.assertRaises(ValueError):
+                merge_graph(self.base, altered, {manifest, "other.ts"}, set())
+        self.base["nodes"].append(node("ref_clsx_ast", "foreign.ts"))
+        with self.assertRaisesRegex(ValueError, "alias collision"):
+            merge_graph(self.base, fresh, {manifest}, set())
+
+    def test_matching_definition_resolves_an_unowned_external_placeholder(self):
+        stub = node("src_utils_trim", "", type="external", external=True)
+        self.base["nodes"].append(stub)
+        inbound = edge("a", "src_utils_trim", "a.ts")
+        self.base["links"].append(inbound)
+        real = node("src_utils_trim", "src/utils.ts", label="trim()", file_type="code")
+        updated = merge_graph(self.base, {"nodes": [real]}, {"src/utils.ts"}, set())
+        self.assertIn(real, updated["nodes"])
+        self.assertIn(inbound, updated["links"])
+        self.assertNotIn(stub, updated["nodes"])
+        for change in ({"source_file": "other.ts"}, {"module_specifier": "trim"},
+                       {"external": False}, {"rationale": "curated"}):
+            changed = copy.deepcopy(self.base)
+            changed["nodes"][-1].update(change)
+            with self.assertRaisesRegex(ValueError, "Foreign node collision"):
+                merge_graph(changed, {"nodes": [real]}, {"src/utils.ts"}, set())
+        with self.assertRaisesRegex(ValueError, "Foreign node collision"):
+            merge_graph(self.base, {"nodes": [{**real, "label": "unrelated"}]}, {"src/utils.ts"}, set())
+
 
 if __name__ == "__main__":
     unittest.main()

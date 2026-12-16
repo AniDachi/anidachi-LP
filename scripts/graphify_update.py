@@ -8,6 +8,7 @@ from copy import deepcopy
 import hashlib
 import json
 import os
+import subprocess
 from pathlib import Path
 import tempfile
 
@@ -19,7 +20,7 @@ from graphify.cluster import score_all
 from graphify.analyze import god_nodes, surprising_connections, suggest_questions
 from graphify.report import generate
 
-from graphify_safe_merge import merge_graph, tier
+from graphify_safe_merge import merge_graph, tier, validate
 
 
 def digest(path):
@@ -103,13 +104,53 @@ def render_report(graph, root, detection):
             "AST uses no LLM. Codex semantic token usage is unavailable.\n\n" + report)
 
 
+def check(root):
+    """Compare actual bytes, even after a checkout that preserved mtimes."""
+    out = root / "graphify-out"
+    graph = json.loads((out / "graph.json").read_bytes())
+    validate(graph)
+    if graph.get("graph", {}).get("hyperedges", graph.get("hyperedges", [])) != graph.get("hyperedges", []):
+        raise ValueError("Out of sync hyperedges")
+    report = (out / "GRAPH_REPORT.md").read_text()
+    if (f"Stored records: {len(graph['nodes'])} nodes, {len(graph['links'])} links, "
+            f"{len(graph.get('hyperedges', []))} hyperedges.") not in report:
+        raise ValueError("Report does not match graph totals")
+    manifest = json.loads((out / "manifest.json").read_bytes())
+    with tempfile.TemporaryDirectory() as tmp:
+        detection = detect_incremental(root, kind="ast", google_workspace=False, cache_root=Path(tmp))
+    pending = {"ast": [], "semantic": []}
+    for group, files in detection["files"].items():
+        layer = "ast" if group == "code" else "semantic"
+        for path in files:
+            name = relative(root, path)
+            expected = hashlib.md5(Path(path).read_bytes()).hexdigest()
+            if manifest.get(name, {}).get(layer + "_hash") != expected:
+                pending[layer].append(name)
+    pending["deleted"] = [relative(root, p) for p in detection.get("deleted_files", [])]
+    print("Graphify pending: " + ", ".join(f"{kind}={len(items)}" for kind, items in pending.items()))
+    for kind, items in pending.items():
+        for path in sorted(items)[:10]:
+            print(f"  {kind}: {path}")
+    return any(pending.values())
+
+
+def source_commit(root):
+    if not (root / ".git").exists():
+        return None
+    def git(*args):
+        return subprocess.check_output(["git", "--no-optional-locks", *args], cwd=root, text=True).strip()
+    if not git("status", "--porcelain", "--", ".", ":(exclude)graphify-out"):
+        return git("rev-parse", "HEAD")
+    return None
+
+
 def update(root, semantic_path=None, ast_sources_path=None):
     out = root / "graphify-out"
     out.mkdir(exist_ok=True)
     paths = [out / name for name in ("graph.json", "manifest.json", "GRAPH_REPORT.md")]
     originals = {p: p.read_bytes() if p.exists() else None for p in paths}
     base = read_json(paths[0], {"nodes": [], "links": [], "directed": False, "multigraph": False})
-    detection = detect_incremental(root, kind="ast")
+    detection = detect_incremental(root, kind="ast", google_workspace=False)
     code_paths = [Path(p) for p in detection["new_files"].get("code", [])]
     if ast_sources_path:
         # Explicit repair/re-extraction scope; never fake or erase manifest rows.
@@ -172,6 +213,11 @@ def update(root, semantic_path=None, ast_sources_path=None):
             fresh["nodes"].append({"id": id, **attrs, "_origin": "ast"})
         fresh["edges"].extend({**e, "_origin": "ast"} for e in ast["edges"])
     candidate = merge_graph(base, fresh, ast_sources, semantic_sources, deleted=deleted)
+    commit = source_commit(root)
+    if commit:
+        candidate["built_at_commit"] = commit
+    else:
+        candidate.pop("built_at_commit", None)
     report = render_report(candidate, root, detection)
     # Recheck sources and all three artifacts before committing a bundle.
     for source, expected in hashes.items():
@@ -232,10 +278,15 @@ def update(root, semantic_path=None, ast_sources_path=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true")
     parser.add_argument("--semantic", type=Path)
     parser.add_argument("--ast-sources", type=Path, help="JSON list of detected code paths to re-extract")
     args = parser.parse_args()
     root = Path.cwd().resolve()
+    if args.check:
+        if args.semantic or args.ast_sources:
+            parser.error("--check cannot publish sources")
+        raise SystemExit(int(check(root)))
     lock = root / "graphify-out" / ".update.lock"
     lock.parent.mkdir(exist_ok=True)
     with lock.open("a") as handle:
