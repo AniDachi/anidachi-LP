@@ -3,102 +3,297 @@
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import type { PageLocale } from "@/lib/locale/ui-strings";
 import styles from "./platform-watch-party.module.css";
 
 /**
- * English homepage only (owner, 15 Dec 2026, ANI-38/ANI-7). One section with a tab per
- * platform, styled like the "30 free minutes a day" section. Crunchyroll is the default tab and
- * the only real H2: the homepage is the page Google shows for Crunchyroll searches, while each
- * other platform's "<P> watch party" search belongs to its hub (lib/seo-onpage/targets.ts,
- * ownedElsewhere), so their titles are styled text, not headings. Every tab links its hub with
- * the exact anchor. Facts: each hub page (checked dates there), pricing-copy (Free 30 minutes a
- * day, up to 4 people) and Teleparty's support FAQ (free services and Premium, read 15 Dec 2026).
+ * Homepage platform tabs, styled like the "30 free minutes a day" section.
+ *
+ * English (owner, 15 Dec 2026, ANI-38/ANI-7): Crunchyroll is the default tab and the only real
+ * H2, because the English homepage is the page Google shows for Crunchyroll searches. Each other
+ * platform's "<P> watch party" search belongs to its hub (lib/seo-onpage/targets.ts,
+ * ownedElsewhere), so those titles are styled text, not headings.
+ *
+ * German and Brazilian (ANI-113, 16 Dec 2026): the tabs follow local demand.
+ * - Keyword Planner monthly searches, Netflix / Prime Video / Crunchyroll / Disney+ / YouTube / HBO Max:
+ *   - Germany, Austria, Switzerland: about 2,140 / 430 / 420 / 230 / 230 / 30.
+ *   - Brazil: about 2,340 / 180 / 160 / 70 / 50 / 20.
+ * - Netflix is the default tab. No Hulu, because it isn't sold in either market.
+ * - The localized homepages rank for no platform search, so no tab title is a heading. The
+ *   section has one neutral H2, and each tab links its local hub. Germany has no Prime Video,
+ *   Disney+ or HBO Max hub yet, so those tabs link the English hubs and say so.
+ * - The Teleparty rows leave out the USD price: EUR and BRL pricing hasn't been checked.
+ *
+ * Facts come from each hub page (dates checked there), from pricing-copy (Free: 30 minutes a day,
+ * up to 4 people) and from Teleparty's support FAQ (free services and Premium, read 15 Dec 2026).
  */
 type Platform = {
 	id: string;
 	name: string;
 	hub: string;
+	/** Link text for the hub. Defaults to the locale's guide label. */
+	guide?: string;
 	description: ReactNode;
 	own: { label: string; value: string };
 	teleparty: string;
 	secondary?: { href: string; label: string };
 };
 
+type Copy = {
+	/** Neutral section H2 for the localized homepages. English uses the Crunchyroll panel title. */
+	heading?: string;
+	tablist: string;
+	title: (name: string) => ReactNode;
+	guide: (name: string) => string;
+	compare: (name: string) => string;
+	ours: ReactNode;
+	note: string;
+	platforms: Platform[];
+};
+
 const FREE_LINE = "The Free plan covers 30 minutes a day for up to 4 people.";
 const TELEPARTY_FREE = "Free with text chat; voice and video need Premium";
 
-const PLATFORMS: Platform[] = [
-	{
-		id: "crunchyroll",
-		name: "Crunchyroll",
-		hub: "/watch-crunchyroll-together",
-		description: <>Everyone plays the episode on their own Crunchyroll account, and AniDachi keeps the room in sync with chat, reactions, voice and video. {FREE_LINE}</>,
-		teleparty: "Hosting Crunchyroll needs Premium ($6.59 a month)",
-		own: { label: "Crunchyroll SharePlay", value: "iPhone, iPad and Apple TV only, on a FaceTime call" },
-		secondary: { href: "/guides/teleparty-crunchyroll", label: "Teleparty on Crunchyroll" },
-	},
-	{
-		id: "netflix",
-		name: "Netflix",
-		hub: "/netflix-watch-party",
-		description: <>Netflix has no built-in watch party. Everyone plays the title on their own Netflix account, and AniDachi keeps the room in sync with chat, reactions, voice and video. {FREE_LINE}</>,
-		teleparty: TELEPARTY_FREE,
-		own: { label: "Netflix's own option", value: "None. Netflix Party was a third-party extension, now Teleparty" },
-		secondary: { href: "/guides/does-netflix-have-a-watch-party", label: "How to do a Netflix watch party" },
-	},
-	{
-		id: "prime-video",
-		name: "Prime Video",
-		hub: "/prime-video-watch-party",
-		description: <>Amazon retired its own Watch Party in 2024. Everyone plays the title on their own Prime Video account, and AniDachi keeps the room in sync, ads included, with chat and calls. {FREE_LINE}</>,
-		teleparty: TELEPARTY_FREE,
-		own: { label: "Amazon Watch Party", value: "Removed from Prime Video in 2024" },
-		secondary: { href: "/guides/teleparty-prime-video", label: "Teleparty on Prime Video" },
-	},
-	{
-		id: "disney-plus",
-		name: "Disney+",
-		hub: "/disney-plus-watch-party",
-		description: <>Disney+ removed GroupWatch in 2023. Everyone plays the title on their own Disney+ account, and AniDachi keeps the room in sync, ads included, with chat and calls. {FREE_LINE}</>,
-		teleparty: TELEPARTY_FREE,
-		own: { label: "Disney+ GroupWatch", value: "Removed in September 2023" },
-		secondary: { href: "/guides/teleparty-disney-plus", label: "Teleparty on Disney+" },
-	},
-	{
-		id: "hulu",
-		name: "Hulu",
-		hub: "/hulu-watch-party",
-		description: <>Hulu Watch Party is no longer available, and Hulu titles now play inside Disney+. AniDachi keeps everyone&apos;s player in sync, ads included, with chat and calls. {FREE_LINE}</>,
-		teleparty: TELEPARTY_FREE,
-		own: { label: "Hulu Watch Party", value: "No longer available" },
-		secondary: { href: "/guides/teleparty-disney-plus", label: "Teleparty on Disney+ and Hulu" },
-	},
-	{
-		id: "hbo-max",
-		name: "HBO Max",
-		hub: "/hbo-max-watch-party",
-		description: <>HBO Max&apos;s own SharePlay needs Apple devices and an ad-free plan. AniDachi works on hbomax.com in desktop Chrome on any plan, ads included, with chat and calls. {FREE_LINE}</>,
-		teleparty: TELEPARTY_FREE,
-		own: { label: "HBO Max SharePlay", value: "Apple devices and ad-free plans only" },
-		secondary: { href: "/guides/teleparty-hbo-max", label: "Teleparty on HBO Max" },
-	},
-	{
-		id: "youtube",
-		name: "YouTube",
-		hub: "/watch-youtube-together",
-		description: <>YouTube has no watch-together button on desktop. Everyone watches on their own player, with their own YouTube Premium, and AniDachi keeps the room in sync with chat and calls. {FREE_LINE}</>,
-		teleparty: TELEPARTY_FREE,
-		own: { label: "YouTube SharePlay", value: "iPhone and iPad only, started by a Premium member" },
-		secondary: { href: "/guides/teleparty-not-working-youtube", label: "Teleparty on YouTube" },
-	},
-];
+const EN: Copy = {
+	tablist: "Watch party by streaming service",
+	title: (name) => (
+		<>
+			{name} watch party.
+			<br />
+			<span>Free to host.</span>
+		</>
+	),
+	guide: (name) => `${name} watch party guide`,
+	compare: (name) => `Ways to watch ${name} together`,
+	ours: <><strong>Free plan</strong>, calls included, desktop Chrome</>,
+	note: "Teleparty details from its support page, checked 15 Dec 2026.",
+	platforms: [
+		{
+			id: "crunchyroll",
+			name: "Crunchyroll",
+			hub: "/watch-crunchyroll-together",
+			description: <>Everyone plays the episode on their own Crunchyroll account, and AniDachi keeps the room in sync with chat, reactions, voice and video. {FREE_LINE}</>,
+			teleparty: "Hosting Crunchyroll needs Premium ($6.59 a month)",
+			own: { label: "Crunchyroll SharePlay", value: "iPhone, iPad and Apple TV only, on a FaceTime call" },
+			secondary: { href: "/guides/teleparty-crunchyroll", label: "Teleparty on Crunchyroll" },
+		},
+		{
+			id: "netflix",
+			name: "Netflix",
+			hub: "/netflix-watch-party",
+			description: <>Netflix has no built-in watch party. Everyone plays the title on their own Netflix account, and AniDachi keeps the room in sync with chat, reactions, voice and video. {FREE_LINE}</>,
+			teleparty: TELEPARTY_FREE,
+			own: { label: "Netflix's own option", value: "None. Netflix Party was a third-party extension, now Teleparty" },
+			secondary: { href: "/guides/does-netflix-have-a-watch-party", label: "How to do a Netflix watch party" },
+		},
+		{
+			id: "prime-video",
+			name: "Prime Video",
+			hub: "/prime-video-watch-party",
+			description: <>Amazon retired its own Watch Party in 2024. Everyone plays the title on their own Prime Video account, and AniDachi keeps the room in sync, ads included, with chat and calls. {FREE_LINE}</>,
+			teleparty: TELEPARTY_FREE,
+			own: { label: "Amazon Watch Party", value: "Removed from Prime Video in 2024" },
+			secondary: { href: "/guides/teleparty-prime-video", label: "Teleparty on Prime Video" },
+		},
+		{
+			id: "disney-plus",
+			name: "Disney+",
+			hub: "/disney-plus-watch-party",
+			description: <>Disney+ removed GroupWatch in 2023. Everyone plays the title on their own Disney+ account, and AniDachi keeps the room in sync, ads included, with chat and calls. {FREE_LINE}</>,
+			teleparty: TELEPARTY_FREE,
+			own: { label: "Disney+ GroupWatch", value: "Removed in September 2023" },
+			secondary: { href: "/guides/teleparty-disney-plus", label: "Teleparty on Disney+" },
+		},
+		{
+			id: "hulu",
+			name: "Hulu",
+			hub: "/hulu-watch-party",
+			description: <>Hulu Watch Party is no longer available, and Hulu titles now play inside Disney+. AniDachi keeps everyone&apos;s player in sync, ads included, with chat and calls. {FREE_LINE}</>,
+			teleparty: TELEPARTY_FREE,
+			own: { label: "Hulu Watch Party", value: "No longer available" },
+			secondary: { href: "/guides/teleparty-disney-plus", label: "Teleparty on Disney+ and Hulu" },
+		},
+		{
+			id: "hbo-max",
+			name: "HBO Max",
+			hub: "/hbo-max-watch-party",
+			description: <>HBO Max&apos;s own SharePlay needs Apple devices and an ad-free plan. AniDachi works on hbomax.com in desktop Chrome on any plan, ads included, with chat and calls. {FREE_LINE}</>,
+			teleparty: TELEPARTY_FREE,
+			own: { label: "HBO Max SharePlay", value: "Apple devices and ad-free plans only" },
+			secondary: { href: "/guides/teleparty-hbo-max", label: "Teleparty on HBO Max" },
+		},
+		{
+			id: "youtube",
+			name: "YouTube",
+			hub: "/watch-youtube-together",
+			description: <>YouTube has no watch-together button on desktop. Everyone watches on their own player, with their own YouTube Premium, and AniDachi keeps the room in sync with chat and calls. {FREE_LINE}</>,
+			teleparty: TELEPARTY_FREE,
+			own: { label: "YouTube SharePlay", value: "iPhone and iPad only, started by a Premium member" },
+			secondary: { href: "/guides/teleparty-not-working-youtube", label: "Teleparty on YouTube" },
+		},
+	],
+};
 
-export function PlatformWatchParty() {
+const DE_FREE = "Mit Free habt ihr 30 Minuten am Tag für bis zu 4 Personen.";
+const DE_TELEPARTY_FREE = "Kostenlos mit Textchat; Sprach- und Videoanruf nur mit Premium";
+const DE_SYNC = "und AniDachi hält den Raum synchron";
+
+const DE: Copy = {
+	heading: "Watchparty für jeden Streamingdienst",
+	tablist: "Watchparty nach Streamingdienst",
+	title: (name) => (
+		<>
+			{name} Watchparty.
+			<br />
+			<span>Kostenlos starten.</span>
+		</>
+	),
+	guide: (name) => `${name} Watchparty: Anleitung`,
+	compare: (name) => `So schaut ihr ${name} zusammen`,
+	ours: <><strong>Free-Plan</strong>, Anrufe inklusive, Chrome am Computer</>,
+	note: "Teleparty-Angaben von der Support-Seite von Teleparty, geprüft am 15. Dezember 2026.",
+	platforms: [
+		{
+			id: "netflix",
+			name: "Netflix",
+			hub: "/de/netflix-watchparty",
+			description: <>Netflix hat keine eingebaute Watchparty. Jede Person spielt den Titel im eigenen Netflix-Konto ab, {DE_SYNC}, mit Chat, Reaktionen, Sprach- und Videoanruf. {DE_FREE}</>,
+			teleparty: DE_TELEPARTY_FREE,
+			own: { label: "Netflix selbst", value: "Keine Funktion. Netflix Party war die Erweiterung eines Drittanbieters, heute Teleparty" },
+			secondary: { href: "/de/netflix-auf-discord-streamen", label: "Netflix auf Discord streamen" },
+		},
+		{
+			id: "prime-video",
+			name: "Prime Video",
+			hub: "/prime-video-watch-party",
+			guide: "Prime Video Watchparty: Anleitung (Englisch)",
+			description: <>Amazon hat die eigene Watch Party 2024 eingestellt. Jede Person spielt den Titel im eigenen Prime-Video-Konto ab, {DE_SYNC}, Werbung eingeschlossen, mit Chat und Anrufen. {DE_FREE}</>,
+			teleparty: DE_TELEPARTY_FREE,
+			own: { label: "Amazon Watch Party", value: "2024 aus Prime Video entfernt" },
+		},
+		{
+			id: "crunchyroll",
+			name: "Crunchyroll",
+			hub: "/de/crunchyroll-watchparty",
+			description: <>Jede Person schaut die Folge im eigenen Crunchyroll-Konto, {DE_SYNC}, mit Chat, Reaktionen, Sprach- und Videoanruf. {DE_FREE}</>,
+			teleparty: "Crunchyroll hosten geht nur mit Premium",
+			own: { label: "Crunchyroll SharePlay", value: "Nur iPhone, iPad und Apple TV, in einem FaceTime-Anruf" },
+		},
+		{
+			id: "disney-plus",
+			name: "Disney+",
+			hub: "/disney-plus-watch-party",
+			guide: "Disney+ Watchparty: Anleitung (Englisch)",
+			description: <>Disney+ hat GroupWatch 2023 eingestellt. Jede Person spielt den Titel im eigenen Disney+-Konto ab, {DE_SYNC}, Werbung eingeschlossen, mit Chat und Anrufen. {DE_FREE}</>,
+			teleparty: DE_TELEPARTY_FREE,
+			own: { label: "Disney+ GroupWatch", value: "Im September 2023 entfernt" },
+		},
+		{
+			id: "youtube",
+			name: "YouTube",
+			hub: "/de/youtube-watchparty",
+			description: <>YouTube hat am Computer keinen Button zum gemeinsamen Schauen. Jede Person schaut im eigenen Player, mit dem eigenen YouTube Premium, {DE_SYNC}, mit Chat und Anrufen. {DE_FREE}</>,
+			teleparty: DE_TELEPARTY_FREE,
+			own: { label: "YouTube SharePlay", value: "Nur iPhone und iPad, gestartet von einem Premium-Mitglied" },
+		},
+		{
+			id: "hbo-max",
+			name: "HBO Max",
+			hub: "/hbo-max-watch-party",
+			guide: "HBO Max Watchparty: Anleitung (Englisch)",
+			description: <>Das SharePlay von HBO Max braucht Apple-Geräte und ein werbefreies Abo. AniDachi läuft auf hbomax.com in Chrome am Computer, mit jedem Abo, Werbung eingeschlossen, mit Chat und Anrufen. {DE_FREE}</>,
+			teleparty: DE_TELEPARTY_FREE,
+			own: { label: "HBO Max SharePlay", value: "Nur Apple-Geräte und werbefreie Abos" },
+		},
+	],
+};
+
+const PT_FREE = "No plano Free, são 30 minutos por dia para até 4 pessoas.";
+const PT_TELEPARTY_FREE = "Grátis com chat de texto; voz e vídeo só no Premium";
+const PT_SYNC = "e o AniDachi mantém a sala em sincronia";
+
+// Link text matches each Brazilian hub's H1 (lib/locale/pt-hubs.ts).
+const PT: Copy = {
+	heading: "Watch party em qualquer streaming",
+	tablist: "Watch party por serviço de streaming",
+	title: (name) => (
+		<>
+			Watch party {name}.
+			<br />
+			<span>Crie de graça.</span>
+		</>
+	),
+	guide: (name) => `Watch Party ${name}: guia`,
+	compare: (name) => `Como assistir ${name} junto`,
+	ours: <><strong>Plano Free</strong>, chamadas incluídas, Chrome no computador</>,
+	note: "Dados do Teleparty da página de suporte dele, conferidos em 15 de dezembro de 2026.",
+	platforms: [
+		{
+			id: "netflix",
+			name: "Netflix",
+			hub: "/pt-br/netflix-watch-party",
+			description: <>A Netflix não tem watch party própria. Cada pessoa dá o play na própria conta da Netflix, {PT_SYNC}, com chat, reações, voz e vídeo. {PT_FREE}</>,
+			teleparty: PT_TELEPARTY_FREE,
+			own: { label: "Opção da Netflix", value: "Nenhuma. A Netflix Party era uma extensão de terceiros, hoje Teleparty" },
+			secondary: { href: "/pt-br/como-transmitir-netflix-no-discord", label: "Como transmitir Netflix no Discord" },
+		},
+		{
+			id: "prime-video",
+			name: "Prime Video",
+			hub: "/pt-br/prime-video-watch-party",
+			guide: "Watch Party no Prime Video: guia",
+			description: <>A Amazon acabou com a Watch Party do Prime Video em 2024. Cada pessoa dá o play na própria conta, {PT_SYNC}, com anúncios, chat e chamadas. {PT_FREE}</>,
+			teleparty: PT_TELEPARTY_FREE,
+			own: { label: "Watch Party da Amazon", value: "Removida do Prime Video em 2024" },
+		},
+		{
+			id: "crunchyroll",
+			name: "Crunchyroll",
+			hub: "/pt-br/crunchyroll-watch-party",
+			guide: "Crunchyroll Party: guia",
+			description: <>Cada pessoa assiste ao episódio na própria conta da Crunchyroll, {PT_SYNC}, com chat, reações, voz e vídeo. {PT_FREE}</>,
+			teleparty: "Criar sala na Crunchyroll só no Premium",
+			own: { label: "SharePlay da Crunchyroll", value: "Só iPhone, iPad e Apple TV, em uma chamada do FaceTime" },
+		},
+		{
+			id: "disney-plus",
+			name: "Disney+",
+			hub: "/pt-br/disney-plus-watch-party",
+			guide: "Watch Party Disney Plus: guia",
+			description: <>O Disney+ tirou o GroupWatch em 2023. Cada pessoa dá o play na própria conta, {PT_SYNC}, com anúncios, chat e chamadas. {PT_FREE}</>,
+			teleparty: PT_TELEPARTY_FREE,
+			own: { label: "GroupWatch do Disney+", value: "Removido em setembro de 2023" },
+		},
+		{
+			id: "youtube",
+			name: "YouTube",
+			hub: "/pt-br/youtube-watch-party",
+			guide: "Watch Party no YouTube: guia",
+			description: <>No computador, o YouTube não tem botão para assistir junto. Cada pessoa assiste no próprio player, com o próprio YouTube Premium, {PT_SYNC}, com chat e chamadas. {PT_FREE}</>,
+			teleparty: PT_TELEPARTY_FREE,
+			own: { label: "SharePlay do YouTube", value: "Só iPhone e iPad, iniciado por um assinante Premium" },
+		},
+		{
+			id: "hbo-max",
+			name: "HBO Max",
+			hub: "/pt-br/hbo-max-watch-party",
+			description: <>O SharePlay da HBO Max exige aparelhos Apple e um plano sem anúncios. O AniDachi funciona no hbomax.com, no Chrome do computador, em qualquer plano, com chat e chamadas. {PT_FREE}</>,
+			teleparty: PT_TELEPARTY_FREE,
+			own: { label: "SharePlay da HBO Max", value: "Só aparelhos Apple e planos sem anúncios" },
+		},
+	],
+};
+
+const COPY: Record<PageLocale, Copy> = { en: EN, de: DE, "pt-BR": PT };
+export function PlatformWatchParty({ locale = "en" }: { locale?: PageLocale } = {}) {
+	const copy = COPY[locale];
+	const platforms = copy.platforms;
+	const en = locale === "en";
 	const [active, setActive] = useState(0);
 	const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
 	const select = (index: number) => {
-		const next = (index + PLATFORMS.length) % PLATFORMS.length;
+		const next = (index + platforms.length) % platforms.length;
 		setActive(next);
 		tabs.current[next]?.focus();
 	};
@@ -106,16 +301,23 @@ export function PlatformWatchParty() {
 		if (event.key === "ArrowRight") select(active + 1);
 		else if (event.key === "ArrowLeft") select(active - 1);
 		else if (event.key === "Home") select(0);
-		else if (event.key === "End") select(PLATFORMS.length - 1);
+		else if (event.key === "End") select(platforms.length - 1);
 		else return;
 		event.preventDefault();
 	};
 
 	return (
-		<section className={styles.section} id="crunchyroll" aria-labelledby="crunchyroll-watch-party-title">
+		<section
+			className={styles.section}
+			id={en ? "crunchyroll" : "watch-party"}
+			aria-labelledby={en ? "crunchyroll-watch-party-title" : "watch-party-title"}
+		>
 			<div className={styles.inner}>
-				<div className={styles.tabs} role="tablist" aria-label="Watch party by streaming service">
-					{PLATFORMS.map((platform, index) => (
+				{copy.heading ? (
+					<h2 id="watch-party-title" className={styles.heading}>{copy.heading}</h2>
+				) : null}
+				<div className={styles.tabs} role="tablist" aria-label={copy.tablist}>
+					{platforms.map((platform, index) => (
 						<button
 							key={platform.id}
 							ref={(el) => {
@@ -134,14 +336,8 @@ export function PlatformWatchParty() {
 						</button>
 					))}
 				</div>
-				{PLATFORMS.map((platform, index) => {
-					const title = (
-						<>
-							{platform.name} watch party.
-							<br />
-							<span>Free to host.</span>
-						</>
-					);
+				{platforms.map((platform, index) => {
+					const title = copy.title(platform.name);
 					return (
 						<div
 							key={platform.id}
@@ -152,7 +348,7 @@ export function PlatformWatchParty() {
 							className={styles.panel}
 						>
 							<div className={styles.copy}>
-								{platform.id === "crunchyroll" ? (
+								{en && platform.id === "crunchyroll" ? (
 									<h2 id="crunchyroll-watch-party-title" className={styles.title}>{title}</h2>
 								) : (
 									<p className={styles.title}>{title}</p>
@@ -160,7 +356,7 @@ export function PlatformWatchParty() {
 								<p className={styles.description}>{platform.description}</p>
 								<div className={styles.actions}>
 									<Link className={styles.primary} href={platform.hub}>
-										{platform.name} watch party guide <ArrowRight size={17} aria-hidden="true" />
+										{platform.guide ?? copy.guide(platform.name)} <ArrowRight size={17} aria-hidden="true" />
 									</Link>
 									{platform.secondary ? (
 										<Link className={styles.secondary} href={platform.secondary.href}>
@@ -169,11 +365,11 @@ export function PlatformWatchParty() {
 									) : null}
 								</div>
 							</div>
-							<figure className={styles.compare} aria-label={`Ways to watch ${platform.name} together`}>
+							<figure className={styles.compare} aria-label={copy.compare(platform.name)}>
 								<dl>
 									<div className={`${styles.row} ${styles.ours}`}>
 										<dt>AniDachi</dt>
-										<dd><strong>Free plan</strong>, calls included, desktop Chrome</dd>
+										<dd>{copy.ours}</dd>
 									</div>
 									<div className={styles.row}>
 										<dt>Teleparty</dt>
@@ -184,7 +380,7 @@ export function PlatformWatchParty() {
 										<dd>{platform.own.value}</dd>
 									</div>
 								</dl>
-								<figcaption className={styles.note}>Teleparty details from its support page, checked 15 Dec 2026.</figcaption>
+								<figcaption className={styles.note}>{copy.note}</figcaption>
 							</figure>
 						</div>
 					);
