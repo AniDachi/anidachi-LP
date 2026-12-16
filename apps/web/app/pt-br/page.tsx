@@ -5,7 +5,7 @@ import {
 	SoftwareApplicationJsonLd,
 } from "@/components/json-ld";
 import { howToStepsPt } from "@/components/how-it-works";
-import { ptFAQ } from "@/lib/locale/pt";
+import { ptHomeFAQ } from "@/lib/locale/pt";
 import { brazilMetadata } from "@/lib/locale/pt-metadata";
 
 export const revalidate = 300;
@@ -19,7 +19,7 @@ export default function Home() {
 		<>
 			<HomeClient locale="pt-BR" />
 			<SoftwareApplicationJsonLd locale="pt-BR" />
-			<FAQPageJsonLd questions={ptFAQ} />
+			<FAQPageJsonLd questions={ptHomeFAQ} />
 			<HowToJsonLd
 				name="Como assistir com amigos pelo AniDachi"
 				description="Crie uma sala no Chrome e convide seus amigos para assistir em sincronia."

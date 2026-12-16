@@ -216,3 +216,11 @@
 .panel[hidden] {
 	display: none;
 }
+/* Localized homepages only: one neutral section heading above the tabs (ANI-113). */
+.heading {
+	margin: 0 0 18px;
+	font-size: 15px;
+	font-weight: 550;
+	letter-spacing: 0.01em;
+	color: var(--ani-muted);
+}

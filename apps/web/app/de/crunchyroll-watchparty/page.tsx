@@ -62,7 +62,7 @@ const faq = [
   {
     question: "Hat Crunchyroll eine Watchparty-Funktion?",
     answer:
-      "Nein. Stand 2026 hat Crunchyroll keine eingebaute Watchparty und kein Gruppenschauen. Um zusammen zu schauen, nutzt jeder eine Chrome-Erweiterung wie AniDachi oder Teleparty (auf Crunchyroll nur mit Premium) im eigenen Crunchyroll-Konto.",
+      "Nur auf Apple-Geräten. Die Crunchyroll-Apps für iPhone, iPad und Apple TV unterstützen SharePlay in einem FaceTime-Anruf; auf der Crunchyroll-Webseite gibt es keine Watchparty. Am Computer nutzt jeder eine Chrome-Erweiterung wie AniDachi oder Teleparty (auf Crunchyroll nur mit Premium) im eigenen Crunchyroll-Konto.",
   },
   {
     question: "Wie schaut man Crunchyroll mit Freunden zusammen?",
@@ -136,7 +136,7 @@ export default function GermanCrunchyrollWatchPartyPage() {
         answer={
           <>
             <strong>
-              Crunchyroll hat keine eingebaute Watchparty. Mit AniDachi schaut ihr Anime auf
+              Auf der Crunchyroll-Webseite gibt es keine Watchparty. Mit AniDachi schaut ihr Anime auf
               Crunchyroll synchron in Chrome: Jeder streamt im eigenen Konto, und AniDachi hält
               Abspielen, Pause und Spulen bei allen gleich.
             </strong>{" "}
