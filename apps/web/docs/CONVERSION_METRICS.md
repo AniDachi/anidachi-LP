@@ -15,6 +15,7 @@
 | `movie_rolled`, `movie_vetoed` | Random movie tools (ANI-112): a roll (with `roll_number`) or a veto (`movie_title`, `from_friend`). `placement: movie_picker`. Added Dec 15, 2026. |
 | `movie_pick_shared`, `movie_shared_pick_opened` | A pick was sent (`method`: `copy`, `share_sheet`, or `manual` when the browser blocks copying), or a shared link was opened (`veto_count`). Both carry `kept`: `true` when a friend agreed to the pick and sent it back. |
 | `movie_watch_together_opened`, `movie_service_chosen` | The watch-together step opened in the picker, and the `service` chosen there. The install button then sends `cta_click` (`cta_variant: movie_picker_install`). |
+| `anime_rolled`, `anime_vetoed`, `anime_pick_shared`, `anime_shared_pick_opened`, `anime_watch_together_opened`, `anime_service_chosen` | The same steps in the random anime generator (ANI-114), with `anime_title` and `placement: anime_picker`. Its install button sends `cta_click` (`cta_variant: anime_picker_install`). Added Dec 16, 2026. |
 | `checkout_session_started` | User clicked “Start paid plan” on the paid tier; API request begins |
 | `checkout_redirect_success` | API returned a Stripe `url`; redirect is about to happen |
 | `checkout_error` | API error, missing URL, or network exception |

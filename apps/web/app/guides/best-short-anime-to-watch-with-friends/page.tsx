@@ -508,6 +508,14 @@ export default function BestShortAnimeWithFriendsPage() {
         </li>
         <li>
           <Link
+            href="/tools/random-anime-generator"
+            className="hover:underline"
+          >
+            Random anime picker for short series
+          </Link>
+        </li>
+        <li>
+          <Link
             href="/guides/anime-watch-party-ideas"
             className="hover:underline"
           >

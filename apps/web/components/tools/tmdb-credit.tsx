@@ -1,8 +1,6 @@
-import { firstPoster } from "@/lib/movies/posters";
-
 /** TMDB requires its logo and this notice in a credits section wherever its posters are used. */
-export function TmdbCredit({ pickId }: { pickId: string }) {
-  if (!firstPoster(pickId)) return null;
+export function TmdbCredit({ poster }: { poster: string | undefined }) {
+  if (!poster) return null;
   return (
     <p className="not-prose mb-10 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ani-muted">
       <span>Poster credits:</span>

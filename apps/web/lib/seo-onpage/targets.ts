@@ -53,6 +53,29 @@ export type PageTargets = {
 const g = (volume: number, ...phrases: string[]): SearchGroup => ({ phrases, volume });
 
 export const PAGE_TARGETS: readonly PageTargets[] = [
+  // Random anime generator (ANI-114). Volumes: Keyword Planner exact, worldwide, 16 Dec 2026.
+  {
+    path: "/tools/random-anime-generator",
+    kind: "guide",
+    ticket: "ANI-114",
+    primary: g(9900, "random anime generator"),
+    secondary: [
+      g(6600, "random anime"),
+      g(2900, "anime wheel"),
+      g(390, "random anime picker"),
+      g(320, "random anime to watch"),
+    ],
+    questions: [
+      { id: "group", label: "Choosing with a group", headingPhrases: ["anime with friends"] },
+      { id: "what", label: "What to watch", headingPhrases: ["what anime should i watch"] },
+      { id: "together", label: "Watching the pick together", headingPhrases: ["watch the pick together"] },
+    ],
+    ownedElsewhere: [
+      { phrases: ["random movie generator"], owner: "/tools/random-movie-generator" },
+      { phrases: ["crunchyroll watch party"], owner: "/watch-crunchyroll-together" },
+    ],
+    parentLinks: ["/watch-anime-together"],
+  },
   // Random movie tools (ANI-112). Volumes: Keyword Planner exact, worldwide, 15 Dec 2026.
   {
     path: "/tools/random-movie-generator",
