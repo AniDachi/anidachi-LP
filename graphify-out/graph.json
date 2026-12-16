@@ -709040,7 +709040,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/watch-crunchyroll-together-long-distance/page.tsx",
-      "source_location": "L247",
+      "source_location": "L248",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -975927,7 +975927,7 @@
       "_origin": "semantic"
     }
   ],
-  "built_at_commit": "2f1b300ca9d6f2e604e43048853bfef252a76b01",
+  "built_at_commit": "cb188539e8de1340e11d7abee5db4d6de4f49b9e",
   "semantic_updates": [
     {
       "date": "2026-09-27",
