@@ -10,6 +10,7 @@ import styles from "./store-reviews.module.css";
 const reviews = [
   {
     author: "Kurish Page",
+    es: "Es muy fácil. Instalas la extensión, creas una sala y envías el enlace. Mi novio y yo la usamos todas las semanas.",
     de: "Einfach installieren, einen Raum erstellen und den Link verschicken, schon schaut ihr zusammen. Mein Freund und ich nutzen es jede Woche.",
     date: "2026-09-26",
     dateLabel: "Sep 26, 2026",
@@ -18,6 +19,7 @@ const reviews = [
   },
   {
     author: "Gogi",
+    es: "La uso con mi novia en nuestra relación a distancia. Me encanta poder cambiar el diseño en la propia pantalla. ¡Muy buena aplicación!",
     de: "Ich nutze es mit meiner Freundin in unserer Fernbeziehung. Toll, dass man das Layout direkt auf dem Bildschirm ändern kann. Coole App!",
     date: "2026-09-21",
     dateLabel: "Sep 21, 2026",
@@ -26,6 +28,7 @@ const reviews = [
   },
   {
     author: "Vladislav Krivosheev",
+    es: "¡Muy buen trabajo! Es muy práctico. Ni siquiera sabía que existía algo así. ¡5 estrellas!",
     de: "Leute, super Arbeit! Das ist wirklich praktisch. Ich wusste gar nicht, dass es so etwas gibt. 5 Sterne!",
     date: "2026-09-26",
     dateLabel: "Sep 26, 2026",
@@ -35,6 +38,7 @@ const reviews = [
 ];
 
 export function StoreReviews({ title = "What our users say", locale = "en" }: { title?: string; locale?: SiteLanguage }) {
+  const es = locale === "es";
   const de = locale === "de";
   return (
     <aside id="reviews" className={styles.section} aria-labelledby="store-reviews-title">
@@ -42,24 +46,24 @@ export function StoreReviews({ title = "What our users say", locale = "en" }: { 
         <header className={styles.header}>
           <h2 id="store-reviews-title">{title}</h2>
           <TrackedStoreLink placement="store_reviews" target="_blank" rel="noopener noreferrer">
-            {de ? "Bewertungen im Chrome Web Store (übersetzt)" : "Chrome Web Store reviews"}
+            {es ? "Reseñas de Chrome Web Store (traducidas)" : de ? "Bewertungen im Chrome Web Store (übersetzt)" : "Chrome Web Store reviews"}
             <ArrowUpRight size={18} aria-hidden="true" />
           </TrackedStoreLink>
         </header>
         <div className={styles.reviews}>
           {reviews.map((review) => (
             <figure key={review.author} className={styles.review}>
-              <div className={styles.stars} role="img" aria-label={de ? "5 von 5 Sternen" : "5 out of 5 stars"}>
+              <div className={styles.stars} role="img" aria-label={es ? "5 de 5 estrellas" : de ? "5 von 5 Sternen" : "5 out of 5 stars"}>
                 {[1, 2, 3, 4, 5].map((star) => (
                   <Star key={star} size={16} fill="currentColor" strokeWidth={0} aria-hidden="true" />
                 ))}
               </div>
               <blockquote cite={CHROME_WEB_STORE_URL}>
-                <p lang={de ? "de" : "en"}>{de ? review.de : review.quote}</p>
+                <p lang={de || es ? locale : "en"}>{de || es ? review[locale] : review.quote}</p>
               </blockquote>
               <figcaption>
                 <span>{review.author}</span>
-                <time dateTime={review.date}>{de ? new Date(review.date).toLocaleDateString("de-DE", { dateStyle: "medium", timeZone: "UTC" }) : review.dateLabel}</time>
+                <time dateTime={review.date}>{de || es ? new Date(review.date).toLocaleDateString(de ? "de-DE" : "es", { dateStyle: "medium", timeZone: "UTC" }) : review.dateLabel}</time>
               </figcaption>
             </figure>
           ))}

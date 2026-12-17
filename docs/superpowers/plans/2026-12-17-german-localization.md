@@ -1,4 +1,4 @@
-# German website and extension candidate
+# German and Spanish website and extension candidate
 
 This local candidate extends the [website language plan](2026-12-09-website-localization.md) and supersedes the limited scope of the [German pilot](2026-11-12-german-localization-pilot.md). Public and Store publication are separate decisions.
 
@@ -16,3 +16,10 @@ This local candidate extends the [website language plan](2026-12-09-website-loca
 - Use de for German, including browser variants de-DE, de-AT and de-CH. Preserve the existing Portuguese market behavior. Shared invite links remain neutral. A private navigation hint may carry the viewer's language. Check the code with a leading zero, OAuth state, the account setting, login and installation email and the invitation as a guest using a different language.
 - A new German reservation records pricingReturn de_v1 so cancellation returns to /de/preise. Existing reservations keep their original Stripe parameters on retry. The private /extension?welcome=1 confirmation stays on its existing route. Verify these with synthetic accounts and test billing on gated staging.
 - Deploy the compatible website before distributing the extension. Verify the Store preview and checkout return separately. Keep the extension permissions unchanged. If a rollback is needed, revert extension navigation first. Retain the de_v1 return mapping for existing reservations through their retry window. Do not rewrite accounts or invitations.
+
+## Spanish coverage and release checks
+
+- Use one neutral Spanish catalog with the tag `es` for Spain, Latin America and other Spanish browser variants. It covers the same 26 public routes as German, shared product screens, sign-in and installation email, the extension interface and a draft Store listing. The editorial archive, original titles, third-party content and user input retain their original language.
+- Test /es, /es/extension, /es/precios, /room-code?lang=es and language switching in both directions. Verify the install guide and the loaded extension use the same labels. Manual language choice, automatic browser detection and the streaming service language remain independent.
+- Apply `20261217120000_spanish_site_language.sql` before accepting account preferences. It extends `users_site_locale_check` to allow es and preserves existing rows. Verify persistence with a test account. Spanish keeps the standard USD prices. New Spanish checkout reservations set `pricingReturn` to `es_v1`. Cancellation returns to /es/precios with the selected billing period. Keep previous parameters for retries.
+- Test each new revision on gated staging. Keep production and Store publication together for a later owner-approved multilingual release. On rollback restore the previous extension and web revision, retaining the expanded constraint and the return mapping during the retry window. Do not remove stored language choices.

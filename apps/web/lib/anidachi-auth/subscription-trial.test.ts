@@ -937,14 +937,17 @@ test("Brazil Checkout freezes the Pix limit and cadence, includes IOF, and keeps
 	}
 });
 
-test("new German checkout returns to the chosen billing period, legacy retries keep the old URL", async () => {
-	for (const tagged of [true, false]) {
+test("new localized checkout returns to the chosen billing period, legacy retries keep the old URL", async () => {
+	for (const [siteLocale, tag, path] of [
+		["de", "de_v1", "/de/preise"], ["es", "es_v1", "/es/precios"],
+		["de", "", "/pricing"], ["es", "", "/pricing"],
+	]) {
 		const f = fixture();
-		const attribution: Record<string, string> = { siteLocale: "de", billingPeriod: "monthly" };
-		if (tagged) attribution.pricingReturn = "de_v1";
+		const attribution: Record<string, string> = { siteLocale, billingPeriod: "monthly" };
+		if (tag) attribution.pricingReturn = tag;
 		f.reservation.attribution = attribution;
 		await f.service.prepareSubscriptionCheckout({ ...input, attribution });
-		assert.equal(f.params?.locale, "de");
-		assert.equal(f.params?.cancel_url, input.origin + (tagged ? "/de/preise" : "/pricing") + "?billing=monthly");
+		assert.equal(f.params?.locale, siteLocale);
+		assert.equal(f.params?.cancel_url, input.origin + path + "?billing=monthly");
 	}
 });

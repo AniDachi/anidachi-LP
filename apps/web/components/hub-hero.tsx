@@ -71,12 +71,12 @@ export function HubHero({
   const hubs =
     locale === "de"
       ? DE_PLATFORM_HUBS
-      : locale === "pt-BR"
-        ? // Brazilian pages link only to Brazilian hubs; a platform without one stays plain text.
+      : locale !== "en"
+        ? // Keep platforms without a localized hub as plain text.
           Object.fromEntries(
             Object.entries(PLATFORM_HUBS)
-              .map(([name, path]) => [name, localizedPath(path, "pt-BR")] as const)
-              .filter(([, path]) => path.startsWith("/pt-br")),
+              .map(([name, path]) => [name, localizedPath(path, locale)] as const)
+              .filter(([, path]) => path.startsWith("/" + locale.toLowerCase() + "/")),
           )
         : PLATFORM_HUBS;
   const pageTemplate = inferPageTemplateFromPath(pagePath);

@@ -23,7 +23,7 @@ import {
   type MovieFilters,
 } from "@/lib/movie-picker";
 import { episodeText, filterSeries, seriesFromOldHash, type Series, type SeriesFilters } from "@/lib/anime-picker";
-import { animeDe, movieDe, pickerCopy, type PickerLocale } from "@/lib/locale/picker";
+import { animeDe, animeEs, movieDe, movieEs, pickerCopy, type PickerLocale } from "@/lib/locale/picker";
 import { localizedPath } from "@/lib/hreflang";
 import { SUPPORTED_PLATFORMS } from "@/lib/product-facts";
 import { WATCHROOM_CTA, type Watchroom } from "@/lib/watchroom-cta";
@@ -226,15 +226,17 @@ type PickerProps<T extends Entry, L extends string> = {
   service?: string;
 };
 
+const SPANISH_MOVIE_KIT = { ...MOVIE_KIT, ...movieEs };
+const SPANISH_ANIME_KIT = { ...ANIME_KIT, ...animeEs };
 const GERMAN_MOVIE_KIT = { ...MOVIE_KIT, ...movieDe };
 const GERMAN_ANIME_KIT = { ...ANIME_KIT, ...animeDe };
 
 export function MoviePicker(props: PickerProps<Movie, MovieListId>) {
-  return <Picker kit={props.locale === "de" ? GERMAN_MOVIE_KIT : MOVIE_KIT} {...props} />;
+  return <Picker kit={props.locale === "es" ? SPANISH_MOVIE_KIT : props.locale === "de" ? GERMAN_MOVIE_KIT : MOVIE_KIT} {...props} />;
 }
 
 export function AnimePicker(props: Omit<PickerProps<Series, "anime">, "list">) {
-  return <Picker kit={props.locale === "de" ? GERMAN_ANIME_KIT : ANIME_KIT} list="anime" {...props} />;
+  return <Picker kit={props.locale === "es" ? SPANISH_ANIME_KIT : props.locale === "de" ? GERMAN_ANIME_KIT : ANIME_KIT} list="anime" {...props} />;
 }
 
 function Picker<T extends Entry>({
@@ -507,7 +509,7 @@ function Picker<T extends Entry>({
     veto: canWatch ? (
       <button key="veto" type="button" onClick={veto}>
         <X aria-hidden />
-        Veto
+        {locale === "es" ? "Descartar" : "Veto"}
       </button>
     ) : null,
     share: canWatch ? (
@@ -540,7 +542,7 @@ function Picker<T extends Entry>({
         <div className={styles.filterbar}>
           <div className={styles.filters}>
             <Filter
-              label={genreLabel === "Collection" ? copy.collection : genreLabel}
+              label={genreLabel === "Collection" ? copy.collection : copy.option(genreLabel)}
               anyLabel={genreLabel === "Collection" ? copy.anyCollection : copy.anyGenre}
               value={filters.genre}
               options={genres.map((genre) => ({ value: genre, label: copy.option(genre) }))}

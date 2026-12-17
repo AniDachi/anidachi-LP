@@ -93,6 +93,42 @@ export const installRoomGuide = {
 		watching: "Assistindo com o anfitrião",
 		replay: "Rever exemplo",
 	},
+	es: {
+		title: "Cómo ver videos juntos",
+		create: "Crear una sala",
+		toolbar: {
+			title: "Desde la extensión de Chrome",
+			text: "En cualquier pestaña, abre AniDachi desde el menú Extensiones de Chrome o su icono fijado. En Sala, elige una plataforma y pulsa Crear sala.",
+		},
+		site: {
+			title: "Desde la cápsula de AniDachi",
+			text: "En el catálogo o reproductor de una plataforma compatible, abre la cápsula flotante y pulsa Crear sala.",
+		},
+		invite: {
+			title: "Invita a un amigo",
+			intro: "Abre la cápsula en el reproductor. También encontrarás el código y el enlace en la pestaña Sala de la extensión.",
+			actions: [
+				{ id: "copy", label: "Compartir código o enlace", text: "Pulsa el icono verde de enlace. Copia el código de seis dígitos o el enlace de invitación y envíaselo a tus amigos." },
+				{ id: "friends", label: "Invitar a amigos y grupos", text: "Abre Amigos o Grupos y pulsa Invitar junto al nombre." },
+			],
+		},
+		join: {
+			title: "Únete con un código o enlace",
+			text: "Introduce los seis dígitos en la pestaña Sala y pulsa la flecha. También puedes hacerlo en la web. Si recibiste un enlace, ábrelo directamente.",
+			hint: "Sigue las instrucciones de la invitación. Si es necesario, instala la extensión, inicia sesión y vuelve a abrir la invitación. El código solo sirve mientras la sala siga abierta.",
+			link: "Introducir código de sala",
+		},
+		guest: {
+			title: "Vuelve al video del anfitrión",
+			text: "Puedes salir del video sin salir de la sala. Pulsa «Volver al video» junto a la cápsula para continuar donde está el anfitrión.",
+		},
+		host: "Si eres el anfitrión, pulsa Sincronizar en la cápsula para llevar a todos a tu posición en el video.",
+		controls: "Controles del reproductor",
+		guestView: "Vista de invitado",
+		returnHint: "Si solo ves el icono verde de reproducción, pasa el cursor por encima para que aparezca «Volver al video».",
+		watching: "Viendo con el anfitrión",
+		replay: "Repetir ejemplo",
+	},
 	de: {
 		title: "So schaut ihr zusammen",
 		create: "Raum erstellen",

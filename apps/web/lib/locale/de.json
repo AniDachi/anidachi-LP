@@ -1147,5 +1147,20 @@
   "Accepted": "Angenommen",
   "Declined": "Abgelehnt",
   "Expired": "Abgelaufen",
-  "Your existing {0} plan. Renews {1}": "Dein aktueller {0}-Tarif verlängert sich am {1}"
+  "Your existing {0} plan. Renews {1}": "Dein aktueller {0}-Tarif verlängert sich am {1}",
+  "How to install": "Installation",
+  "All guides": "Alle Anleitungen",
+  "Find movies and anime": "Filme und Anime finden",
+  "Main navigation": "Hauptnavigation",
+  "Guides": "Anleitungen",
+  "Pricing": "Preise",
+  "Join Discord": "Zum Discord",
+  "Install": "Installieren",
+  "Mobile navigation menu": "Navigationsmenü",
+  "My account": "Mein Konto",
+  "Privacy": "Datenschutz",
+  "Terms of use": "Nutzungsbedingungen",
+  "Tools": "Tools",
+  "About us": "Über uns",
+  "Security": "Sicherheit"
 }

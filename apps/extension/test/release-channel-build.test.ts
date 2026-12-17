@@ -124,12 +124,14 @@ function expectStoreLocales(directory: string, manifest: Manifest) {
   expect(manifest.default_locale).toBe("en");
   expect(manifest.description).toBe("__MSG_extensionDescription__");
   const locales = join(repoRoot, directory, "_locales");
-  expect(readdirSync(locales).sort()).toEqual(["de", "en", "pt_BR"]);
+  expect(readdirSync(locales).sort()).toEqual(["de", "en", "es", "pt_BR"]);
   for (const [locale, [name, description]] of Object.entries({
     en: ["AniDachi: Watch Party & Watch Together for Movies, Shows & Anime",
       "Ambient watch-party overlay for watching online video together."],
     de: ["AniDachi: Watchparty für Filme, Serien und Anime",
       "Schau mit Freunden synchron. Lade sie per Link oder Code ein und nutze Chat, Sprach- und Videoanrufe."],
+    es: ["AniDachi para ver películas, series y anime juntos",
+      "Sincroniza el video con tus amigos. Invítalos con un enlace o código y usa el chat, el micrófono y la cámara."],
     pt_BR: ["AniDachi: Watch Party para assistir filmes, séries e animes juntos",
       "Assista com amigos em sincronia. Convide por link ou código, converse no chat e faça chamadas de voz ou vídeo."],
   })) {

@@ -280,7 +280,57 @@ const PT: Copy = {
 	],
 };
 
-const COPY: Record<PageLocale, Copy> = { en: EN, de: DE, "pt-BR": PT };
+const esFree = "Gratis con chat de texto. Voz y video con Premium";
+const ES: Copy = {
+	heading: "Cómo ver videos juntos en cada plataforma",
+	tablist: "Elige una plataforma",
+	title: (name) => <>Ver {name} juntos.<br /><span>Empieza gratis.</span></>,
+	guide: (name) => "Guía de " + name,
+	compare: (name) => "Opciones para ver " + name + " juntos",
+	ours: <><strong>Plan Free</strong> con llamadas en Chrome para computadora</>,
+	note: "Información de la página de ayuda de Teleparty consultada el 15 de diciembre de 2026.",
+	platforms: [
+		{
+			id: "netflix", name: "Netflix", hub: "/es/ver-netflix-juntos",
+			description: "Abre la misma película en cada cuenta. AniDachi sincroniza la reproducción y añade chat, reacciones y llamadas. Free incluye 30 minutos diarios para hasta 4 personas.",
+			teleparty: esFree,
+			own: { label: "Netflix", value: "Sin función propia. Netflix Party era una extensión independiente que hoy se llama Teleparty." },
+			secondary: { href: "/es/netflix-en-discord", label: "Ver Netflix con Discord" },
+		},
+		{
+			id: "prime-video", name: "Prime Video", hub: "/es/ver-prime-video-juntos",
+			description: "Elige un título disponible para todos y comparte el enlace. Cada uno reproduce el video desde su propia cuenta de Prime Video.",
+			teleparty: esFree,
+			own: { label: "Amazon Watch Party", value: "Se retiró de Prime Video en 2024" },
+		},
+		{
+			id: "crunchyroll", name: "Crunchyroll", hub: "/es/ver-crunchyroll-juntos",
+			description: "Comparte el episodio con tus amigos. Cada uno elige su audio y subtítulos y AniDachi sincroniza los reproductores.",
+			teleparty: "Para crear una sala de Crunchyroll se necesita Premium",
+			own: { label: "SharePlay de Crunchyroll", value: "Solo en iPhone, iPad y Apple TV en una llamada de FaceTime" },
+		},
+		{
+			id: "disney-plus", name: "Disney+", hub: "/es/ver-disney-plus-juntos",
+			description: "Crea una sala en Disney+ con la extensión de Chrome. Usa el chat y las reacciones sobre el video sin cambiar de pestaña.",
+			teleparty: esFree,
+			own: { label: "GroupWatch de Disney+", value: "Se retiró en septiembre de 2023" },
+		},
+		{
+			id: "youtube", name: "YouTube", hub: "/es/ver-youtube-juntos",
+			description: "Abre la página completa de un video de YouTube e invita a tus amigos. Después de los anuncios, la reproducción se vuelve a sincronizar.",
+			teleparty: esFree,
+			own: { label: "SharePlay de YouTube", value: "Solo en iPhone y iPad. Lo inicia un miembro Premium." },
+		},
+		{
+			id: "hbo-max", name: "HBO Max", hub: "/es/ver-hbo-max-juntos",
+			description: "Mira una serie con tus amigos. Cada uno necesita tener acceso al mismo episodio en su región.",
+			teleparty: esFree,
+			own: { label: "SharePlay de HBO Max", value: "Solo en dispositivos Apple y con planes sin anuncios" },
+		},
+	],
+};
+
+const COPY: Record<PageLocale, Copy> = { es: ES, en: EN, de: DE, "pt-BR": PT };
 export function PlatformWatchParty({ locale = "en" }: { locale?: PageLocale } = {}) {
 	const copy = COPY[locale];
 	const platforms = copy.platforms;

@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
+import { localizedPath } from "@/lib/hreflang";
 import { ArrowDown } from "lucide-react";
 import { AnidachiLogo } from "@/components/anidachi-logo";
 import { JoinDiscordButton } from "@/components/join-discord-button";
@@ -9,7 +10,6 @@ import { trackEvent } from "@/lib/gtag";
 import { trackConversion } from "@/lib/conversion-events";
 import {
   DE_INSTALL_CTA_LABEL,
-  DE_INSTALL_HUB_PATH,
   INSTALL_CTA_LABEL,
   INSTALL_HUB_PATH,
 } from "@/lib/install-cta";
@@ -45,6 +45,12 @@ const COPY = {
     lead:<>Assistir filmes juntos a distância, com séries e animes: Netflix, Prime Video, Disney+, Crunchyroll e muito mais.<br className="hidden md:inline" /> Crie uma watch party e seus amigos entram de graça.</>,
     howItWorks:"Como funciona",
   },
+  es: {
+    h1: <>Películas, series y anime<br className="hidden md:inline" /> con tus amigos, </>,
+    h1Accent: "en sincronía",
+    lead: <>Ve Netflix, Prime Video, Disney+, Crunchyroll y más con tus amigos, estén donde estén.<br className="hidden md:inline" /> Crea una sala y comparte el enlace. Tus amigos se unen gratis.</>,
+    howItWorks: "Cómo funciona",
+  },
   de: {
     // From md up the lines are fixed so each is shorter than the one above (the owner's
     // upside-down pyramid). On phones the breaks are hidden and text-balance wraps the H1.
@@ -71,7 +77,7 @@ export function Hero({ locale = "en" }: { locale?: PageLocale } = {}) {
   const copy = COPY[locale];
   const pt = locale === "pt-BR";
   const de = locale === "de";
-  const pagePath = pt ? "/pt-br" : de ? "/de" : "/";
+  const pagePath = localizedPath("/", locale);
   const pageTemplate = pt ? "pt_br" : de ? "de_pilot" : "home";
   useEffect(() => {
     trackConversion("cta_impression", {
@@ -109,7 +115,7 @@ export function Hero({ locale = "en" }: { locale?: PageLocale } = {}) {
               asChild
             >
               <InstallLink
-                href={pt ? "/pt-br/extensao" : de ? DE_INSTALL_HUB_PATH : INSTALL_HUB_PATH}
+                href={localizedPath(INSTALL_HUB_PATH, locale)}
                 storePlacement="hero"
                 onClick={() => {
                   trackConversion("cta_click", {
@@ -120,7 +126,7 @@ export function Hero({ locale = "en" }: { locale?: PageLocale } = {}) {
                   });
                 }}
               >
-                {pt ? "Adicionar ao Chrome" : de ? DE_INSTALL_CTA_LABEL : INSTALL_CTA_LABEL}
+                {locale === "es" ? "Crear una sala" : pt ? "Adicionar ao Chrome" : de ? DE_INSTALL_CTA_LABEL : INSTALL_CTA_LABEL}
               </InstallLink>
             </Button>
             <Button
@@ -142,12 +148,12 @@ export function Hero({ locale = "en" }: { locale?: PageLocale } = {}) {
           </div>
 
           <StoreRatingLine className="mb-3" locale={locale} />
-          <a href={pt ? "/room-code?lang=pt-BR" : de ? "/room-code?lang=de" : "/room-code"}
+          <a href={locale === "en" ? "/room-code" : "/room-code?lang=" + locale}
             className="mb-2 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-ani-text underline decoration-ani-line underline-offset-4 hover:text-ani-progress">
-            {pt ? "Entrar com o código da sala" : de ? "Mit Raumcode beitreten" : "Join with a room code"}
+            {locale === "es" ? "Unirme con un código de sala" : pt ? "Entrar com o código da sala" : de ? "Mit Raumcode beitreten" : "Join with a room code"}
           </a>
           <p className="mb-4 max-w-md text-sm text-ani-muted md:hidden">
-            {de || pt
+            {locale !== "en"
               ? UI_STRINGS[locale].mobileInstallNote
               : `Watch parties run in ${EXTENSION_BROWSER_LABEL}. Open the install page on your computer, or copy the link to open it there.`}
           </p>
@@ -155,7 +161,7 @@ export function Hero({ locale = "en" }: { locale?: PageLocale } = {}) {
           <JoinDiscordButton
             variant="hero"
             placement="hero"
-            label={pt ? "Participe do nosso Discord" : de ? "Zur Discord-Community" : undefined}
+            label={locale === "es" ? "Únete a nuestro Discord" : pt ? "Participe do nosso Discord" : de ? "Zur Discord-Community" : undefined}
             className="mt-1 h-auto min-h-0 border-0 bg-transparent px-0 py-2 text-sm font-medium text-ani-muted shadow-none hover:bg-transparent hover:text-ani-progress"
           />
         </div>

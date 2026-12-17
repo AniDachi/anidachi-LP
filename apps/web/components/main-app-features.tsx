@@ -7,6 +7,19 @@ import { ArrowDown, Plus } from "lucide-react";
 import type { PageLocale } from "@/lib/locale/ui-strings";
 
 const COPY = {
+	es: {
+		title: "30 minutos gratis al día.",
+		accent: "Tus amigos se unen gratis.",
+		body: "Crea una sala para hasta 4 personas, incluyéndote. Con Plus o Pro puedes invitar a más amigos sin límite diario de tiempo.",
+		planLink: "Encuentra tu plan",
+		access: "Cada persona necesita la extensión de AniDachi y acceso al video.",
+		figure: "Capacidad de las salas con planes de pago",
+		selector: "Elige un plan para ver la capacidad de la sala",
+		host: "Anfitrión",
+		friendsJoin: "Tus amigos se unen",
+		free: "gratis",
+		caption: (plan: string, guests: number) => plan + " incluye un anfitrión y hasta " + guests + " invitados gratis.",
+	},
 	en: {
 		title: "30 free minutes a day.",
 		accent: "Friends join free.",

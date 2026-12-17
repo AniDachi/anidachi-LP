@@ -482,7 +482,8 @@ export function createSubscriptionCheckoutService(deps: CheckoutDeps) {
 							? r.origin + "/uninstall?plan=" + r.plan_code
 							: r.origin +
 								(r.attribution.billingCurrency === "brl" ? "/pt-br/planos"
-									: r.attribution.pricingReturn === "de_v1" ? "/de/preise" : "/pricing") +
+									: r.attribution.pricingReturn === "de_v1" ? "/de/preise"
+									: r.attribution.pricingReturn === "es_v1" ? "/es/precios" : "/pricing") +
 								(["monthly", "yearly"].includes(r.attribution.billingPeriod)
 									? `?billing=${r.attribution.billingPeriod}`
 									: ""),

@@ -1,22 +1,24 @@
+import type { SiteLanguage } from "@/lib/locale/site";
+import { translator } from "@/lib/locale/messages";
 import Link from "next/link";
 import { localizedPath } from "@/lib/hreflang";
 import { AnidachiLogoLink } from "./anidachi-logo";
 import { LanguageSwitcher } from "./language-switcher";
 
-export function LocalizedFooter({ lang }: { lang: "de" | "pt-BR" }) {
-	const pt = lang === "pt-BR";
+export function LocalizedFooter({ lang }: { lang: Exclude<SiteLanguage, "en"> }) {
+	const tr = translator(lang);
 	const groups = [
 		[
 			"AniDachi",
 			[
-				["/extension", pt ? "Instalar extensão" : "Erweiterung installieren"],
-				["/room-code", pt ? "Entrar em uma sala" : "Raum beitreten"],
-				["/pricing", pt ? "Planos" : "Preise"],
-				["/account", pt ? "Minha conta" : "Mein Konto"],
+				["/extension", tr("Install extension")],
+				["/room-code", tr("Join a room")],
+				["/pricing", tr("Pricing")],
+				["/account", tr("My account")],
 			],
 		],
 		[
-			pt ? "Plataformas" : "Plattformen",
+			tr("Platforms"),
 			[
 				["/netflix-watch-party", "Netflix"],
 				["/watch-youtube-together", "YouTube"],
@@ -28,15 +30,15 @@ export function LocalizedFooter({ lang }: { lang: "de" | "pt-BR" }) {
 			],
 		],
 		[
-			pt ? "Ajuda" : "Hilfe",
+			tr("Help"),
 			[
-				["/contact", pt ? "Contato" : "Kontakt"],
-				["/guides", pt ? "Guias (inglês)" : "Anleitungen"],
-				...(lang === "de" ? [["/tools", "Tools"], ["/about", "Über uns"], ["/security", "Sicherheit"]] as const : []),
-				["/privacy", pt ? "Privacidade (inglês)" : "Datenschutz"],
+				["/contact", tr("Contact")],
+				["/guides", tr("All guides")],
+				...(localizedPath("/tools", lang) !== "/tools" ? [["/tools", tr("Tools")], ["/about", tr("About us")], ["/security", tr("Security")]] as const : []),
+				["/privacy", tr("Privacy")],
 				[
 					"/terms",
-					pt ? "Termos de uso (inglês)" : "Nutzungsbedingungen",
+					tr("Terms of use"),
 				],
 			],
 		],

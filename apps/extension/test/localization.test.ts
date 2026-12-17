@@ -51,6 +51,7 @@ describe("extension language", () => {
 	it("checks translated keys and parameters and keeps a runtime fallback", () => {
 		const en = { join: "Join", count: (n: number) => `${n} people` };
 		const messages = defineMessages(en, {
+			es: { join: "Unirme", count: (n) => String(n) },
 			de: { join: "Beitreten", count: (n) => String(n) },
 			"pt-BR": { join: "Entrar", count: (n) => `Pessoas: ${n}` },
 		});
@@ -59,10 +60,10 @@ describe("extension language", () => {
 		// @ts-expect-error Missing enabled domains are rejected even though runtime falls back.
 		expect(defineMessages(en, {})("pt-BR")).toBe(en);
 		// @ts-expect-error A shipped translation must supply every English key.
-		const incomplete = defineMessages(en, { de: en, "pt-BR": { join: "Entrar" } });
+		const incomplete = defineMessages(en, { de: en, es: en, "pt-BR": { join: "Entrar" } });
 		expect(incomplete("pt-BR").count(3)).toBe("3 people");
 		// @ts-expect-error Formatters must accept the same arguments.
-		defineMessages(en, { de: en, "pt-BR": { join: "Entrar", count: (n: string) => n } });
+		defineMessages(en, { de: en, es: en, "pt-BR": { join: "Entrar", count: (n: string) => n } });
 	});
 
 	it("preserves names, leading zeroes, and English count and time labels", () => {
@@ -89,4 +90,17 @@ it("recognizes regional German, respecting manual choices and unrelated browser 
 	expect(friendsText("de").memberCount(1)).toBe("1 Mitglied");
 	expect(friendsText("de").memberCount(2)).toBe("2 Mitglieder");
 	expect(historyText("de").duration(98)).toBe("1 Std. 38 Min.");
+});
+
+it("shares one Spanish catalog across regions without changing invite codes or names", () => {
+	for (const lang of ["es", "es-ES", "es_MX", "es-419", "ES-ar"]) {
+		expect(resolveLocale("auto", lang)).toBe("es");
+		expect(resolveLocale("de", lang)).toBe("de");
+	}
+	expect(resolveLocale("es", "pt-BR")).toBe("es");
+	expect(roomText("es").copyDigits("001 023")).toBe("Copiar código de sala 001 023");
+	expect(notificationsText("es").together("João & 李")).toContain("João & 李");
+	expect(friendsText("es").friendCount(1)).toBe("1 amigo");
+	expect(friendsText("es").friendCount(2)).toBe("2 amigos");
+	expect(historyText("es").duration(98)).toBe("1 h 38 min");
 });

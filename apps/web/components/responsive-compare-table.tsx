@@ -16,6 +16,7 @@ export type CompareTableRow = {
 /** Fixed labels per page language (German pilot pages pass locale="de"). */
 const LABELS = {
   en: { feature: "Feature", yes: "Yes", no: "No", partial: "Partial" },
+  es: { feature: "Función", yes: "Sí", no: "No", partial: "Parcial" },
   de: { feature: "Funktion", yes: "Ja", no: "Nein", partial: "Teilweise" },
   "pt-BR": { feature: "Recurso", yes: "Sim", no: "Não", partial: "Em parte" },
 } as const;

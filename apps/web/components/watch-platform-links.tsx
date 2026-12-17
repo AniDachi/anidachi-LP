@@ -11,8 +11,12 @@ export function WatchPlatformLinks({
   locale?:import("@/lib/locale/site").SiteLanguage;
   className?: string;
 }) {
-  const pt=locale==="pt-BR",de=locale==="de";
-  const tab=pt?", abre em outra guia":de?", öffnet in einem neuen Tab":", opens in a new tab";
+  const { tab, watch, services, href } = {
+    en: { tab: ", opens in a new tab", watch: ". Use a full watch page, not the homepage, Shorts, or embeds.", services: "See all supported streaming services", href: "/watch-party-app" },
+    de: { tab: ", öffnet in einem neuen Tab", watch: ". Öffne die normale Videoseite. Startseite, Shorts und eingebettete Videos werden nicht unterstützt.", services: "Alle Plattformen ansehen", href: "/de#platforms" },
+    es: { tab: ", se abre en otra pestaña", watch: ". Abre la página completa del video. La página de inicio, los Shorts y los videos insertados no son compatibles.", services: "Ver todas las plataformas", href: "/es/ver-peliculas-juntos" },
+    "pt-BR": { tab: ", abre em outra guia", watch: ". Abra a página do vídeo. A página inicial, Shorts e vídeos incorporados não são compatíveis.", services: "Ver todas as plataformas", href: "/pt-br#platforms" },
+  }[locale];
   return (
     <div className={["watch-platform-links", className].filter(Boolean).join(" ")}>
       <Button asChild variant="creamOutline" size="control">
@@ -24,11 +28,11 @@ export function WatchPlatformLinks({
       <Button asChild variant="creamOutline" size="control">
         <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer">
           YouTube
-          <span className="sr-only">{tab}{pt?". Abra a página do vídeo. A página inicial, Shorts e vídeos incorporados não são compatíveis.":de?". Öffne die normale Videoseite. Startseite, Shorts und eingebettete Videos werden nicht unterstützt.":". Use a full watch page, not the homepage, Shorts, or embeds."}</span>
+          <span className="sr-only">{tab}{watch}</span>
         </a>
       </Button>
       <Button asChild variant="creamOutline" size="control">
-        <Link href={pt?"/pt-br#platforms":de?"/de#platforms":"/watch-party-app"}>{pt?"Ver todas as plataformas":de?"Alle Plattformen ansehen":"See all supported streaming services"}</Link>
+        <Link href={href}>{services}</Link>
       </Button>
     </div>
   );

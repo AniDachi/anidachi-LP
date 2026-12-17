@@ -98,6 +98,34 @@ export function hreflangPairFor(path: string): HreflangPair | undefined {
 
 // One table per translated locale. The same lookup drives navigation, alternates and sitemap.
 const translations = {
+	es: {
+		"/": "/es",
+		"/netflix-watch-party": "/es/ver-netflix-juntos",
+		"/guides/how-to-screen-share-netflix-on-discord": "/es/netflix-en-discord",
+		"/watch-youtube-together": "/es/ver-youtube-juntos",
+		"/watch-crunchyroll-together": "/es/ver-crunchyroll-juntos",
+		"/guides/watch2gether-alternatives-for-anime": "/es/alternativas-a-watch2gether",
+		"/tools/crunchyroll-schedule": "/es/herramientas/calendario-crunchyroll",
+		"/pricing": "/es/precios",
+		"/extension": "/es/extension",
+		"/prime-video-watch-party": "/es/ver-prime-video-juntos",
+		"/disney-plus-watch-party": "/es/ver-disney-plus-juntos",
+		"/hbo-max-watch-party": "/es/ver-hbo-max-juntos",
+		"/hulu-watch-party": "/es/ver-hulu-juntos",
+		"/terms": "/es/terminos",
+		"/privacy": "/es/privacidad",
+		"/security": "/es/seguridad",
+		"/watch-party-app": "/es/ver-peliculas-juntos",
+		"/discord-watch-party": "/es/ver-videos-en-discord",
+		"/about": "/es/nosotros",
+		"/editorial-policy": "/es/politica-editorial",
+		"/guides": "/es/guias",
+		"/tools": "/es/herramientas",
+		"/tools/random-movie-generator": "/es/herramientas/pelicula-aleatoria",
+		"/tools/random-anime-generator": "/es/herramientas/anime-aleatorio",
+		"/tools/random-netflix-movie-generator": "/es/herramientas/pelicula-aleatoria-netflix",
+		"/tools/random-disney-movie-generator": "/es/herramientas/pelicula-aleatoria-disney"
+	},
 	de: Object.fromEntries(HREFLANG_PAIRS.map(({ en, de }) => [en, de])),
 	"pt-BR": brazilPaths,
 } satisfies Record<Exclude<SiteLanguage, "en">, Record<string, string>>;

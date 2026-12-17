@@ -23,6 +23,7 @@ import {
   extensionUsingSteps,
 } from "@/lib/extension-using-guide";
 import { ptControls } from "@/lib/locale/pt";
+import { esExtensionUsingSteps } from "@/lib/locale/es-extension";
 import { deExtensionUsingSteps } from "@/lib/locale/de-extension";
 import type { PageLocale } from "@/lib/locale/ui-strings";
 
@@ -100,21 +101,22 @@ export function OverlayUsingGuide({
   compact?: boolean;
   locale?: PageLocale;
 }) {
+  const localizedSteps = { es: esExtensionUsingSteps, de: deExtensionUsingSteps, "pt-BR": ptControls, en: undefined }[locale];
   const de = locale === "de";
   const pt = locale === "pt-BR";
   const controls = (
-      <ol className={compact ? "mt-6 space-y-8" : styles.guideSteps} aria-label={pt ? "Controles do player" : de ? "Steuerung im Player" : "Player controls"}>
+      <ol className={compact ? "mt-6 space-y-8" : styles.guideSteps} aria-label={locale === "es" ? "Controles del reproductor" : pt ? "Controles do player" : de ? "Steuerung im Player" : "Player controls"}>
         {extensionUsingSteps.map((step, index) => {
           // These steps and their original examples appear in the room walkthrough above.
           if (!compact && (step.name === "Open the capsule" || step.name === "Create a room" || step.name === "Invite a friend")) return null;
           const Example = examples[step.name];
           return (
-            <InstallStep key={step.name} n={compact ? index + 1 : undefined} title={pt ? ptControls[index].name : de ? deExtensionUsingSteps[index].name : step.name}
+            <InstallStep key={step.name} n={compact ? index + 1 : undefined} title={localizedSteps?.[index].name ?? step.name}
               anchor={step.name} heading="h3" wide={!compact} example={<Example />}>
               {step.name === "Open the capsule" ? <span id="using-open-the-bubble" className="scroll-mt-24" aria-hidden="true" /> : null}
               {step.name === "Microphone & camera" ? <span id="using-voice" className="scroll-mt-24" aria-hidden="true" /> : null}
               <p className={compact ? "mt-1 text-sm leading-relaxed text-ani-muted" : styles.guideDescription}>
-                {pt ? ptControls[index].text : de ? deExtensionUsingSteps[index].text : step.text}
+                {localizedSteps?.[index].text ?? step.text}
               </p>
               {compact && step.name === "Invite a friend" && <>
                 <p className="mt-2 text-sm text-ani-muted">{installRoomGuide[locale].join.text}</p>
@@ -133,7 +135,7 @@ export function OverlayUsingGuide({
             {installRoomGuide[locale].title}
           </h2>
           <p className="mt-3 text-sm text-ani-muted">
-            {pt ? "Experimente os controles do player nos exemplos abaixo." : de ? "Probiere die Steuerung im Player aus." : "Meet the controls in your player. Try the examples below."}
+            {locale === "es" ? "Prueba los controles del reproductor en estos ejemplos." : pt ? "Experimente os controles do player nos exemplos abaixo." : de ? "Probiere die Steuerung im Player aus." : "Meet the controls in your player. Try the examples below."}
           </p>
           <WatchPlatformLinks locale={locale} className="mt-4 flex flex-wrap gap-2" />
         </header>}
