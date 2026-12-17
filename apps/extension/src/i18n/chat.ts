@@ -1,5 +1,6 @@
 import { de } from "./de/chat";
 import { es } from "./es/chat";
+import { ko } from "./ko/chat";
 import { fr } from "./fr/chat";
 import { ptBR } from "./pt-BR/chat";
 import { defineMessages } from "./locale";
@@ -20,4 +21,4 @@ const en = {
 	closeOther: "Close without sending (Alt + C)",
 };
 
-export const chatText = defineMessages(en, { de, es, fr, "pt-BR": ptBR });
+export const chatText = defineMessages(en, { de, es, fr, ko, "pt-BR": ptBR });

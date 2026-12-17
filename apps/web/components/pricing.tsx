@@ -896,7 +896,7 @@ function TierCardBody({
 						)
 					) : (
 						<>
-							{tr("Up to")} <strong>{policy.maxParticipants - 1} {tr("friends")}</strong> {tr("join free")}
+							<strong>{tr("Up to {0} friends", policy.maxParticipants - 1)}</strong> {tr("join free")}
 						</>
 					)}
 				</p>

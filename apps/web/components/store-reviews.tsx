@@ -12,6 +12,7 @@ const reviews = [
   {
     author: "Kurish Page",
     "pt-BR": "É só instalar, criar uma sala e enviar o link. Pronto, vocês já estão assistindo juntos. Eu e um amigo usamos toda semana.",
+    ko: "정말 간단해요. 확장 프로그램을 설치하고 방을 만든 뒤 링크만 보내면 돼요. 친구랑 매주 쓰고 있어요.",
     fr: "C’est tout simple. Tu installes l’extension, tu crées un salon et tu envoies le lien. Un ami et moi, on s’en sert toutes les semaines.",
     es: "Es muy fácil. Instalas la extensión, creas una sala y envías el enlace. Un amigo y yo la usamos todas las semanas.",
     de: "Einfach installieren, einen Raum erstellen und den Link verschicken, schon schaut ihr zusammen. Ein Freund und ich nutzen es jede Woche.",
@@ -23,6 +24,7 @@ const reviews = [
   {
     author: "Gogi",
     "pt-BR": "Uso com a minha namorada, que mora longe. Adoro poder mudar o layout direto na tela. Muito bom o app!",
+    ko: "여자 친구와 멀리 떨어져 살아서 이걸 써요. 화면에서 바로 배치를 바꿀 수 있다는 점이 정말 마음에 들어요. 좋은 앱이에요!",
     fr: "Ma copine et moi, on s’en sert parce qu’on vit loin l’un de l’autre. J’adore pouvoir modifier la disposition directement à l’écran. Super appli !",
     es: "La uso con mi novia en nuestra relación a distancia. Me encanta poder cambiar el diseño en la propia pantalla. ¡Muy buena aplicación!",
     de: "Ich nutze es mit meiner Freundin in unserer Fernbeziehung. Toll, dass man das Layout direkt auf dem Bildschirm ändern kann. Coole App!",
@@ -34,6 +36,7 @@ const reviews = [
   {
     author: "Vladislav Krivosheev",
     "pt-BR": "Pessoal, ótimo trabalho! É muito prático. Eu nem sabia que existia algo assim. 5 estrelas!",
+    ko: "정말 잘 만드셨어요! 무척 편리해요. 이런 게 있는 줄도 몰랐네요. 별 다섯 개 드려요!",
     fr: "Bravo pour le travail ! C’est vraiment pratique. Je ne savais même pas que ça existait. 5 étoiles !",
     es: "¡Muy buen trabajo! Es muy práctico. Ni siquiera sabía que existía algo así. ¡5 estrellas!",
     de: "Leute, super Arbeit! Das ist wirklich praktisch. Ich wusste gar nicht, dass es so etwas gibt. 5 Sterne!",

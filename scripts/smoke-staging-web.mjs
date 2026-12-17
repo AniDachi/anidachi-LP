@@ -115,7 +115,7 @@ async function verifySubscriptionPrices(stagingCookie) {
 
 async function verifyRoomCodeEntry(stagingCookie) {
   const headers = { cookie: stagingCookie };
-  for (const [home, locale] of [["/", "en"], ["/de", "de"], ["/es", "es"], ["/fr", "fr"], ["/pt-br", "pt-BR"]]) {
+  for (const [home, locale] of [["/", "en"], ["/de", "de"], ["/es", "es"], ["/fr", "fr"], ["/ko", "ko"], ["/pt-br", "pt-BR"]]) {
     const path = locale === "en" ? "/room-code" : "/room-code?lang=" + locale;
     const landing = await fetchManual(home, { headers });
     assertStatus(landing, 200, home);
@@ -151,7 +151,7 @@ async function verifyRoomCodeEntry(stagingCookie) {
 async function verifyPlatformCopy(stagingCookie) {
   const platforms = ["Crunchyroll", "Netflix", "YouTube", "Disney+", "HBO Max", "Prime Video", "Hulu"];
   const headers = { cookie: stagingCookie };
-  for (const path of ["/watch-party-app", "/extension", "/de/erweiterung", "/es/extension", "/fr/extension"]) {
+  for (const path of ["/watch-party-app", "/extension", "/de/erweiterung", "/es/extension", "/fr/extension", "/ko/extension"]) {
     const page = await fetchManual(path, { headers });
     assertStatus(page, 200, path);
     const body = await page.text();
@@ -165,6 +165,7 @@ async function verifyPlatformCopy(stagingCookie) {
   }
   for (const [path, allowance] of [
     ["/pricing", "Free includes 30 minutes a day"],
+    ["/ko/pricing", "Free에서는 하루 30분"],
     ["/fr/tarifs", "Free inclut 30 minutes par jour"],
     ["/es/precios", "Free incluye 30 minutos al día"],
     ["/de/preise", "Mit Free hast du 30 Minuten am Tag"],
@@ -172,6 +173,9 @@ async function verifyPlatformCopy(stagingCookie) {
     const page = await fetchManual(path, { headers });
     assertStatus(page, 200, path);
     const html = await assertTextIncludes(page, allowance, path);
+    if (path === "/ko/pricing" && !["연말 특별 할인", "4.99", "7.99"].every(text => html.includes(text))) {
+      throw new Error(path + ": missing Korean monthly offer");
+    }
     if (path === "/fr/tarifs" && !["OFFRE DE NOËL", "4,99", "7,99"].every(text => html.includes(text))) {
       throw new Error(path + ": missing French monthly offer");
     }
@@ -199,7 +203,7 @@ async function verifyPlatformCopy(stagingCookie) {
   }
   const llms = await fetchManual("/llms.txt", { headers });
   assertStatus(llms, 404, "staging llms.txt indexing guard");
-  console.log("Seven supported streaming services verified on staging in English, German, Spanish and French");
+  console.log("Seven supported streaming services verified on staging in English, German, Spanish, French and Korean");
 }
 
 async function main() {
@@ -366,6 +370,8 @@ async function main() {
   for (const [path, toolbar, capsule, friends, join, back] of [
     ["/extension", "From the Chrome extension", "From the AniDachi capsule",
       "Invite friends and groups", "Join with a code or link", "Back to video"],
+    ["/ko/extension", "Chrome 확장 프로그램에서", "AniDachi 캡슐에서",
+      "친구 및 그룹 초대", "코드 또는 링크로 참여", "영상으로 돌아가기"],
     ["/fr/extension", "Depuis l’extension Chrome", "Depuis la capsule AniDachi",
       "Inviter des amis et des groupes", "Rejoindre avec un code ou un lien", "Revenir à la vidéo"],
     ["/es/extension", "Desde la extensión de Chrome", "Desde la cápsula de AniDachi",
@@ -397,7 +403,7 @@ async function main() {
       }
     }
   }
-  console.log("English, German, Spanish, French and Brazilian Portuguese room walkthroughs and Chrome room picker passed");
+  console.log("English, German, Spanish, French, Korean and Brazilian Portuguese room walkthroughs and Chrome room picker passed");
 
   const apiRooms = await fetchManual("/api/rooms", { method: "POST" });
   assertStatus(apiRooms, 401, "POST /api/rooms without access");

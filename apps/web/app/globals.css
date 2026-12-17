@@ -2,6 +2,12 @@
 @import "tw-animate-css";
 @import "./ani-tokens.css";
 
+/* Keep Korean words together, but let long titles and links wrap on narrow screens. */
+html:lang(ko), [lang="ko"] {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {

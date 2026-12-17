@@ -804,8 +804,7 @@ function FriendsWorkspace({ currentUser, initial }: FriendsProps) {
                     <span className="people-identity">
                       <strong>{group.name}</strong>
                       <span>
-                        {group.members.length}{" "}
-                        {group.members.length === 1 ? tr("friend") : tr("friends")}
+                        {tr(group.members.length === 1 ? "{0} friend" : "{0} friends", group.members.length)}
                       </span>
                     </span>
                     <span className="people-avatar-stack" aria-hidden>

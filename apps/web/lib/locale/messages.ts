@@ -1,11 +1,12 @@
 import de from "./de.json";
+import ko from "./ko.json";
 import fr from "./fr.json";
 import es from "./es.json";
 import ptBR from "./pt-BR.json";
 import type { SiteLanguage } from "./site";
 
 // English source text is the stable ID. A missing ID in any catalog fails type checking.
-export const catalogs = { de, es, fr, "pt-BR": ptBR } satisfies Record<
+export const catalogs = { de, es, fr, ko, "pt-BR": ptBR } satisfies Record<
 	Exclude<SiteLanguage, "en">, Record<string, string>
 >;
 type Catalogs = typeof catalogs;

@@ -13,6 +13,7 @@ import {
 } from "@/lib/extension-artifact";
 import { extensionInstallFaq } from "@/lib/extension-install-faq";
 import { ptFAQ } from "@/lib/locale/pt";
+import { koExtensionInstallFaq } from "@/lib/locale/ko-extension";
 import { frExtensionInstallFaq } from "@/lib/locale/fr-extension";
 import { esExtensionInstallFaq } from "@/lib/locale/es-extension";
 import { localizedPath } from "@/lib/hreflang";
@@ -127,6 +128,20 @@ function ChromePinMock() {
 
 /** Localized Chrome Web Store installation. The inactive sideload path stays English. */
 const COPY = {
+	ko: {
+		titleMobile: "컴퓨터에서 친구와 함께 시청하세요",
+		title: "Chrome에 AniDachi 추가",
+		mobileNote: "컴퓨터의 Chrome에서 이 페이지를 열어 AniDachi를 설치하세요.",
+		buttonMobile: "AniDachi 설치",
+		button: "Chrome에 추가",
+		browserNote: "컴퓨터의 Chrome 또는 Edge에서 확장 프로그램을 설치하세요.",
+		linkShared: "설치 링크 공유 완료",
+		linkCopied: "설치 링크 복사 완료",
+		returnLabel: "초대로 돌아가기",
+		returnText: "이미 설치하셨나요? 초대받은 방에 참여하세요.",
+		returnLink: "방 열기",
+		faqTitle: "자주 묻는 질문",
+	},
 	fr: {
 		titleMobile: "Regarde des vidéos avec tes amis sur ton ordinateur",
 		title: "Ajoute AniDachi à Chrome",
@@ -542,10 +557,10 @@ export function ExtensionInstallHub({
 			<FAQSection
 				title={copy.faqTitle}
 				questions={
-					{ fr: frExtensionInstallFaq, es: esExtensionInstallFaq, "pt-BR": ptFAQ, de: deExtensionInstallFaq, en: extensionInstallFaq }[locale]
+					{ ko: koExtensionInstallFaq, fr: frExtensionInstallFaq, es: esExtensionInstallFaq, "pt-BR": ptFAQ, de: deExtensionInstallFaq, en: extensionInstallFaq }[locale]
 				}
-				moreLabel={locale === "fr" ? "Plus de questions" : locale === "es" ? "Más preguntas" : pt ? "Mais perguntas" : de ? "Mehr Fragen" : undefined}
-				fewerLabel={locale === "fr" ? "Moins de questions" : locale === "es" ? "Menos preguntas" : pt ? "Menos perguntas" : de ? "Weniger Fragen" : undefined}
+				moreLabel={locale === "ko" ? "질문 더 보기" : locale === "fr" ? "Plus de questions" : locale === "es" ? "Más preguntas" : pt ? "Mais perguntas" : de ? "Mehr Fragen" : undefined}
+				fewerLabel={locale === "ko" ? "질문 접기" : locale === "fr" ? "Moins de questions" : locale === "es" ? "Menos preguntas" : pt ? "Menos perguntas" : de ? "Weniger Fragen" : undefined}
 				compact
 			/>
 		</div>

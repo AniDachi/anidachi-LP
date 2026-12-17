@@ -1162,5 +1162,10 @@
   "Terms of use": "Términos de uso",
   "Tools": "Herramientas",
   "About us": "Quiénes somos",
-  "Security": "Seguridad"
+  "Security": "Seguridad",
+  "{0} friend": "{0} amigo",
+  "Up to {0} friends": "Hasta {0} amigos",
+  "{0} friends": "{0} amigos",
+  "{0} group": "{0} grupo",
+  "{0} groups": "{0} grupos"
 }

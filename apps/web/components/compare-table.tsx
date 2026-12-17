@@ -133,6 +133,14 @@ const rowsPt = [
   ["Progresso","Salvo no Plus e no Pro","Não informado","Não informado","Não informado"],
 ].map(([feature,anidachi,teleparty,watch2gether,discord])=>({feature,values:{anidachi,teleparty,watch2gether,discord}}));
 
+const rowsKo = [
+  ["플랫폼", homePlatformList("ko"), "Netflix, Disney+, Hulu, HBO Max, Amazon, YouTube 등", "YouTube, Vimeo 등. 확장 프로그램으로 Netflix, Amazon, Disney+ 지원", "앱 또는 화면 공유"],
+  ["재생", "플레이어 동기화", "플레이어 동기화", "방 내 플레이어", "화면 공유"],
+  ["채팅 및 리액션", "영상 위에 표시", "사이드 채팅 및 Premium 맞춤 설정", "방 채팅", "채널 또는 개인 메시지"],
+  ["음성 및 영상 통화", "기본 제공", "Premium", "웹캠", "기본 제공"],
+  ["초대", "코드, 링크, 친구 및 그룹", "링크", "계정 없이 링크로 참여", "서버 또는 통화"],
+  ["시청 진행률", "Plus 또는 Pro로 저장", "명시되지 않음", "명시되지 않음", "명시되지 않음"],
+].map(([feature, anidachi, teleparty, watch2gether, discord]) => ({ feature, values: { anidachi, teleparty, watch2gether, discord } }));
 const rowsFr = [
   ["Plateformes", homePlatformList("fr"), "Netflix, Disney+, Hulu, HBO Max, Amazon, YouTube et d’autres", "YouTube, Vimeo et d’autres. Netflix, Amazon et Disney+ avec l’extension", "Application ou partage d’écran"],
   ["Lecture", "Lecteurs synchronisés", "Lecteurs synchronisés", "Lecteur du salon", "Partage d’écran"],
@@ -152,6 +160,19 @@ const rowsEs = [
 ].map(([feature, anidachi, teleparty, watch2gether, discord]) => ({ feature, values: { anidachi, teleparty, watch2gether, discord } }));
 
 const COPY = {
+	ko: {
+		title: "함께 보기 서비스 비교",
+		compareWith: "AniDachi와 비교할 서비스",
+		comparing: (name: string) => "AniDachi와 " + name + " 비교",
+		caption: "AniDachi, Teleparty, Watch2Gether, Discord 화면 공유 기능 비교",
+		feature: "기능",
+		sources: "출처 및 세부 내용",
+		note1: "Teleparty와 Discord는 2026년 11월 30일, Watch2Gether는 2026년 11월 23일에 확인했습니다. ‘명시되지 않음’은 해당 출처에서 이 기능을 언급하지 않았다는 뜻입니다.",
+		note2: "Plus와 Pro에서는 시청 진행률을 저장합니다. Free에서도 기존 기록을 확인하고 이어 볼 수 있습니다. 재생을 동기화하려면 참여자 모두 해당 작품을 재생할 수 있어야 합니다.",
+		sourcesList: "비교 자료 출처",
+		plans: "요금제 보기",
+		plansHref: "/ko/pricing",
+	},
 	fr: {
 		title: "Compare les solutions pour regarder des vidéos ensemble",
 		compareWith: "Comparer AniDachi avec",
@@ -216,7 +237,7 @@ const COPY = {
 export function CompareTable({ locale = "en" }: { locale?: PageLocale } = {}) {
 	const copy = COPY[locale];
 	const de = locale === "de";
-	const translated = { fr: rowsFr, es: rowsEs, de: ROWS_DE, "pt-BR": rowsPt, en: undefined }[locale];
+	const translated = { ko: rowsKo, fr: rowsFr, es: rowsEs, de: ROWS_DE, "pt-BR": rowsPt, en: undefined }[locale];
 	const shownRows = translated ? rows.map((row, i) => ({ ...row, ...translated[i] })) : rows;
 	const [selected, setSelected] = useState<Alternative>("teleparty");
 	const selectedLabel = alternatives.find(

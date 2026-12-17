@@ -1,0 +1,15 @@
+export const ko = {
+	sample: "같이 보자! 🍿",
+	add: (emoji: string) => `${emoji} 추가`,
+	continueSend: "보내고 안내 계속 보기",
+	clickSend: "보내기를 누르세요!",
+	closeHint: "보내지 않고 닫기",
+	reopen: "채팅 다시 열기",
+	chooseEmoji: "이모지 선택",
+	message: "AniDachi 메시지",
+	placeholder: "짧은 반응을 입력하세요",
+	send: "메시지 보내기",
+	close: "메시지 닫기",
+	closeMac: "보내지 않고 닫기(⌥ Option + C)",
+	closeOther: "보내지 않고 닫기(Alt + C)",
+};

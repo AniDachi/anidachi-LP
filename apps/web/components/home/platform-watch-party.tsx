@@ -280,7 +280,56 @@ const PT: Copy = {
 	],
 };
 
+const koFree = "무료 채팅 제공. 음성 및 영상 통화는 Premium 필요";
 const frFree = "Chat écrit gratuit. Voix et vidéo avec Premium";
+const KO: Copy = {
+	heading: "플랫폼별 함께 보기 방법",
+	tablist: "플랫폼 선택",
+	title: (name) => <>친구와 {name} 함께 보기<br /><span>무료로 시작하세요.</span></>,
+	guide: (name) => name + " 사용 가이드",
+	compare: (name) => name + " 함께 보기 방법 비교",
+	ours: <><strong>Free 요금제</strong> 컴퓨터의 Chrome에서 통화 지원</>,
+	note: "2026년 12월 15일에 확인한 Teleparty 도움말 기준입니다.",
+	platforms: [
+		{
+			id: "netflix", name: "Netflix", hub: "/ko/netflix-watch-party",
+			description: "각자 본인 계정으로 같은 영화를 여세요. AniDachi로 재생을 동기화하고 채팅, 리액션과 통화를 즐길 수 있습니다. Free에서는 최대 4명이 하루 30분 동안 함께 볼 수 있습니다.",
+			teleparty: koFree,
+			own: { label: "Netflix", value: "자체 기능은 없습니다. Netflix Party는 현재 Teleparty라는 이름으로 제공되는 별도 확장 프로그램입니다." },
+			secondary: { href: "/ko/guides/how-to-screen-share-netflix-on-discord", label: "Discord로 Netflix 함께 보기" },
+		},
+		{
+			id: "prime-video", name: "Prime Video", hub: "/ko/prime-video-watch-party",
+			description: "모두 시청할 수 있는 작품을 골라 링크를 공유하세요. 각자 자신의 Prime Video 계정으로 영상을 재생합니다.",
+			teleparty: koFree,
+			own: { label: "Amazon Watch Party", value: "2024년 Prime Video에서 서비스 종료" },
+		},
+		{
+			id: "crunchyroll", name: "Crunchyroll", hub: "/ko/watch-crunchyroll-together",
+			description: "친구와 에피소드를 공유하세요. 각자 음성과 자막을 선택할 수 있고 AniDachi가 재생 위치를 맞춰 줍니다.",
+			teleparty: "Crunchyroll 방을 만들려면 Premium 필요",
+			own: { label: "Crunchyroll SharePlay", value: "FaceTime 통화 중 iPhone, iPad, Apple TV에서만 가능" },
+		},
+		{
+			id: "disney-plus", name: "Disney+", hub: "/ko/disney-plus-watch-party",
+			description: "Chrome 확장 프로그램으로 Disney+에서 방을 만드세요. 탭을 바꾸지 않고 영상 위에서 채팅하고 리액션을 보낼 수 있습니다.",
+			teleparty: koFree,
+			own: { label: "Disney+ GroupWatch", value: "2023년 9월 서비스 종료" },
+		},
+		{
+			id: "youtube", name: "YouTube", hub: "/ko/watch-youtube-together",
+			description: "YouTube 영상의 전체 시청 페이지를 열고 친구를 초대하세요. 광고가 끝나면 재생이 다시 동기화됩니다.",
+			teleparty: koFree,
+			own: { label: "YouTube SharePlay", value: "iPhone과 iPad만 지원하며 Premium 회원이 시작해야 합니다." },
+		},
+		{
+			id: "hbo-max", name: "HBO Max", hub: "/ko/hbo-max-watch-party",
+			description: "친구와 시리즈를 함께 보세요. 각자 자신의 지역에서 같은 에피소드를 이용할 수 있어야 합니다.",
+			teleparty: koFree,
+			own: { label: "HBO Max SharePlay", value: "광고 없는 요금제를 이용하는 Apple 기기에서만 가능" },
+		},
+	],
+};
 const FR: Copy = {
 	heading: "Comment regarder ensemble sur chaque plateforme",
 	tablist: "Choisis une plateforme",
@@ -380,7 +429,7 @@ const ES: Copy = {
 	],
 };
 
-const COPY: Record<PageLocale, Copy> = { fr: FR, es: ES, en: EN, de: DE, "pt-BR": PT };
+const COPY: Record<PageLocale, Copy> = { ko: KO, fr: FR, es: ES, en: EN, de: DE, "pt-BR": PT };
 export function PlatformWatchParty({ locale = "en" }: { locale?: PageLocale } = {}) {
 	const copy = COPY[locale];
 	const platforms = copy.platforms;

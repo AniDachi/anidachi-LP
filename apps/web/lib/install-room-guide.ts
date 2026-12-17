@@ -93,6 +93,42 @@ export const installRoomGuide = {
 		watching: "Assistindo com o anfitrião",
 		replay: "Rever exemplo",
 	},
+	ko: {
+		title: "영상을 함께 보는 방법",
+		create: "방 만들기",
+		toolbar: {
+			title: "Chrome 확장 프로그램에서",
+			text: "아무 탭에서나 Chrome 확장 프로그램 메뉴 또는 고정 아이콘으로 AniDachi를 여세요. 방 탭에서 플랫폼을 선택하고 ‘방 만들기’를 누르세요.",
+		},
+		site: {
+			title: "AniDachi 캡슐에서",
+			text: "지원하는 서비스의 작품 목록이나 플레이어에서 떠 있는 캡슐을 열고 ‘방 만들기’를 누르세요.",
+		},
+		invite: {
+			title: "친구 초대",
+			intro: "플레이어에서 캡슐을 여세요. 확장 프로그램의 방 탭에서도 코드와 링크를 확인할 수 있습니다.",
+			actions: [
+				{ id: "copy", label: "코드 또는 링크 공유", text: "초록색 링크 아이콘을 누르세요. 6자리 코드나 초대 링크를 복사해 친구에게 보내세요." },
+				{ id: "friends", label: "친구 및 그룹 초대", text: "친구 또는 그룹을 열고 이름 옆의 ‘초대’를 누르세요." },
+			],
+		},
+		join: {
+			title: "코드 또는 링크로 참여",
+			text: "방 탭에서 숫자 6자리를 입력하고 화살표를 누르세요. 사이트에서도 입력할 수 있습니다. 링크를 받았다면 직접 여세요.",
+			hint: "초대 화면의 안내를 따르세요. 필요한 경우 확장 프로그램을 설치하고 로그인한 다음 초대를 다시 여세요. 방이 열려 있는 동안만 코드를 사용할 수 있습니다.",
+			link: "방 코드 입력",
+		},
+		guest: {
+			title: "방장의 영상으로 돌아가기",
+			text: "방을 나가지 않고 다른 작품을 살펴볼 수 있습니다. 캡슐 옆의 ‘영상으로 돌아가기’를 누르면 방장과 같은 위치부터 다시 재생합니다.",
+		},
+		host: "방장이라면 캡슐에서 ‘지금 동기화’를 눌러 모두의 재생 위치를 내 영상에 맞출 수 있습니다.",
+		controls: "플레이어 컨트롤",
+		guestView: "참여자 화면",
+		returnHint: "초록색 재생 아이콘만 보이면 마우스를 올려 ‘영상으로 돌아가기’를 표시하세요.",
+		watching: "방장과 함께 재생",
+		replay: "예시 다시 보기",
+	},
 	fr: {
 		title: "Comment regarder des vidéos ensemble",
 		create: "Créer un salon",
