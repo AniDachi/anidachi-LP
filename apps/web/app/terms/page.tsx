@@ -1,3 +1,4 @@
+import { languageAlternates } from "@/lib/hreflang";
 import { PRICING_FREE20_SUMMARY, PRICING_FREE20_METERING_NOTE } from "@/lib/pricing-copy";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -6,7 +7,7 @@ export const metadata: Metadata = {
   title: "Terms of Service",
   description:
     "AniDachi terms of service — the rules and conditions for using our anime watchroom platform and Chrome extension.",
-  alternates: { canonical: "/terms" },
+  alternates: languageAlternates({ en: "/terms" }, "en"),
   openGraph: {
     images: [
       {

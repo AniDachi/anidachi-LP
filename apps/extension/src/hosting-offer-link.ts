@@ -1,3 +1,4 @@
+import { websiteForViewer } from "./i18n/website";
 import { WEB_HTTP_BASE } from "./constants";
 import type { HostingDisplayState } from "./use-hosting-access";
 
@@ -27,5 +28,5 @@ export function getHostingOfferUrl(offer: HostingEntry): string {
 		offer !== "plans"
 			? "/checkout?plan=plus&billing=monthly&confirm=trial"
 			: "/pricing?plan=plus&billing=monthly";
-	return new URL(path, WEB_HTTP_BASE).href;
+	return websiteForViewer(new URL(path, WEB_HTTP_BASE));
 }

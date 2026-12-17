@@ -1,16 +1,14 @@
 import { brazilPaths, sharedPage, type SiteLanguage } from "./locale/site";
 import type { Metadata } from "next";
 
-export function localizedPaths(
-	en: string,
-): Partial<Record<SiteLanguage, string>> & { en: string } {
-	const de = HREFLANG_PAIRS.find((pair) => pair.en === en)?.de;
-	const pt = brazilPaths[en];
-	return { en, ...(de && { de }), ...(pt && { "pt-BR": pt }) };
+type LocalizedPaths = { en: string } & Partial<Record<SiteLanguage, string>>;
+
+export function localizedPaths(en: string): LocalizedPaths {
+	return pathsByEnglish.get(en) ?? { en };
 }
 
 export function languageAlternates(
-	pair: { en: string; de?: string },
+	pair: LocalizedPaths,
 	current: SiteLanguage,
 ): NonNullable<Metadata["alternates"]> {
 	const paths = { ...localizedPaths(pair.en), ...pair };
@@ -21,11 +19,7 @@ export function languageAlternates(
 }
 
 export function englishPath(path: string) {
-	return (
-		hreflangPairFor(path)?.en ??
-		Object.keys(brazilPaths).find((k) => brazilPaths[k] === path) ??
-		path
-	);
+	return englishByPath.get(path) ?? path;
 }
 
 export function localizedPath(path: string, lang: SiteLanguage) {
@@ -36,6 +30,7 @@ export function localizedPath(path: string, lang: SiteLanguage) {
 // Translate only known internal paths. Keep encoded return paths and fragments intact.
 export function localizedHref(href: string, lang: SiteLanguage) {
 	const path = href.split(/[?#]/, 1)[0];
+	if (path === "/extension" && sharedPage(path, new URLSearchParams(href.split("#")[0].split("?")[1]))) return href;
 	return localizedPath(path, lang) + href.slice(path.length);
 }
 
@@ -48,16 +43,17 @@ export function switchPath(
 	lang: SiteLanguage,
 ) {
 	const params = new URLSearchParams(search);
-	if (sharedPage(path)) params.set("lang", lang);
+	const shared = sharedPage(path, params);
+	if (shared) params.set("lang", lang);
 	else params.delete("lang");
-	const next = sharedPage(path)
+	const next = shared
 		? path
 		: localizedPaths(englishPath(path))[lang];
 	if (!next) return localizedPaths("/")[lang]!;
 	return next + (params.size ? "?" + params : "") + hash;
 }
 
-/** English and German URL pairs for the German pilot. Used by page metadata and the sitemap. */
+/** English and German URL pairs. Used by page metadata and the sitemap. */
 export const HREFLANG_PAIRS = [
 	{ en: "/", de: "/de" },
 	{ en: "/netflix-watch-party", de: "/de/netflix-watchparty" },
@@ -74,6 +70,23 @@ export const HREFLANG_PAIRS = [
 	{ en: "/tools/crunchyroll-schedule", de: "/de/tools/crunchyroll-kalender" },
 	{ en: "/pricing", de: "/de/preise" },
 	{ en: "/extension", de: "/de/erweiterung" },
+	{ en: "/prime-video-watch-party", de: "/de/prime-video-watchparty" },
+	{ en: "/disney-plus-watch-party", de: "/de/disney-plus-watchparty" },
+	{ en: "/hbo-max-watch-party", de: "/de/hbo-max-watchparty" },
+	{ en: "/hulu-watch-party", de: "/de/hulu-watchparty" },
+	{ en: "/terms", de: "/de/nutzungsbedingungen" },
+	{ en: "/privacy", de: "/de/datenschutz" },
+	{ en: "/security", de: "/de/sicherheit" },
+	{ en: "/watch-party-app", de: "/de/watchparty-app" },
+	{ en: "/discord-watch-party", de: "/de/discord-watchparty" },
+	{ en: "/about", de: "/de/ueber-uns" },
+	{ en: "/editorial-policy", de: "/de/redaktionsrichtlinien" },
+	{ en: "/guides", de: "/de/anleitungen" },
+	{ en: "/tools", de: "/de/tools" },
+	{ en: "/tools/random-movie-generator", de: "/de/tools/zufallsfilm" },
+	{ en: "/tools/random-anime-generator", de: "/de/tools/zufallsanime" },
+	{ en: "/tools/random-netflix-movie-generator", de: "/de/tools/netflix-zufallsfilm" },
+	{ en: "/tools/random-disney-movie-generator", de: "/de/tools/disney-zufallsfilm" },
 ] as const;
 
 export type HreflangPair = (typeof HREFLANG_PAIRS)[number];
@@ -81,4 +94,19 @@ export type HreflangPair = (typeof HREFLANG_PAIRS)[number];
 /** The pair a path belongs to, in either language. */
 export function hreflangPairFor(path: string): HreflangPair | undefined {
 	return HREFLANG_PAIRS.find((pair) => pair.en === path || pair.de === path);
+}
+
+// One table per translated locale. The same lookup drives navigation, alternates and sitemap.
+const translations = {
+	de: Object.fromEntries(HREFLANG_PAIRS.map(({ en, de }) => [en, de])),
+	"pt-BR": brazilPaths,
+} satisfies Record<Exclude<SiteLanguage, "en">, Record<string, string>>;
+
+const pathsByEnglish = new Map<string, LocalizedPaths>();
+const englishByPath = new Map<string, string>();
+for (const [lang, paths] of Object.entries(translations)) {
+	for (const [en, path] of Object.entries(paths)) {
+		pathsByEnglish.set(en, { ...pathsByEnglish.get(en), en, [lang]: path });
+		englishByPath.set(path, en);
+	}
 }

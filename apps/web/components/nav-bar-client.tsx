@@ -419,11 +419,12 @@ export function NavBarClient({ user: initialUser }: { user?: NavUser | null }) {
 							label: pt ? "Entrar em uma sala" : "Raum beitreten",
 						},
 						{
-							href: "/guides",
+							href: localizedPath("/guides", lang),
 							label: pt
 								? "Todos os guias (inglês)"
-								: "Alle Anleitungen (Englisch)",
+								: "Alle Anleitungen",
 						},
+						...(lang === "de" ? [{ href: localizedPath("/tools", lang), label: "Filme und Anime finden" }] : []),
 					],
 				},
 			];

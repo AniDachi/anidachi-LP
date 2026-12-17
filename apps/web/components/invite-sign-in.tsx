@@ -1,11 +1,13 @@
+import type { SiteLanguage } from "@/lib/locale/site";
+import { localizedPath } from "@/lib/hreflang";
 
 import { Message } from "@/components/message";
 import { LoginOAuthButtons } from "@/app/login/login-oauth-buttons";
 import { LoginEmailForm } from "@/app/login/login-email-form";
 import styles from "./invite-ticket.module.css";
 
-export function InviteSignIn({ returnTo, emailEnabled, error, preview = false }: {
-  returnTo: string; emailEnabled: boolean; error?: string | null; preview?: boolean;
+export function InviteSignIn({ returnTo, emailEnabled, error, locale = "en", preview = false }: {
+  returnTo: string; emailEnabled: boolean; error?: string | null; preview?: boolean; locale?: SiteLanguage;
 }) {
   const next = encodeURIComponent(returnTo);
   return <div className={styles.login}>
@@ -18,6 +20,6 @@ export function InviteSignIn({ returnTo, emailEnabled, error, preview = false }:
       </div>
       {emailEnabled && <LoginEmailForm compact returnTo={returnTo} preview={preview} />}
     </div>
-    <p className={styles.terms}><Message id={"By continuing, you agree to our"} /> <a href="/terms"><Message id={"Terms"} /></a> <Message id={"and"} /> <a href="/privacy"><Message id={"Privacy Policy"} /></a>.</p>
+    <p className={styles.terms}><Message id={"By continuing, you agree to our"} /> <a href={localizedPath("/terms", locale)}><Message id={"Terms"} /></a> <Message id={"and"} /> <a href={localizedPath("/privacy", locale)}><Message id={"Privacy Policy"} /></a>.</p>
   </div>;
 }

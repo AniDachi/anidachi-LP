@@ -38,7 +38,7 @@ const stepsDe = [
   { icon: Chrome, title: "AniDachi installieren", description: "Hol dir die Erweiterung im Chrome Web Store." },
   { icon: LogIn, title: "Anmelden", description: "Öffne die Erweiterung und melde dich bei deinem AniDachi-Konto an." },
   { icon: Play, title: "Video öffnen", description: "Öffne einen Film, eine Folge oder ein Video bei einem unterstützten Streamingdienst." },
-  { icon: Users, title: "Raum erstellen oder beitreten", description: "Teile deinen Link oder den sechsstelligen Code. Gib einen erhaltenen Code im Tab „Room“ oder auf der AniDachi-Website ein." },
+  { icon: Users, title: "Raum erstellen oder beitreten", description: "Teile deinen Link oder den sechsstelligen Code. Gib einen erhaltenen Code im Tab „Raum“ oder auf der AniDachi-Website ein." },
   { icon: MessageSquare, title: "Zusammen schauen", description: "Schaut synchron, chattet und reagiert gemeinsam." },
 ];
 

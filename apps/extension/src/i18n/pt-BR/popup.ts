@@ -1,6 +1,4 @@
 export const ptBR = {
-	english: "English",
-	portuguese: "Português (Brasil)",
 	language: "Idioma",
 	automatic: "Automático (Chrome)",
 	languageFailed: "Não foi possível salvar o idioma. Tente de novo.",

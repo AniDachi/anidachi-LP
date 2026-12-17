@@ -21,25 +21,22 @@ export function LocalizedFooter({ lang }: { lang: "de" | "pt-BR" }) {
 				["/netflix-watch-party", "Netflix"],
 				["/watch-youtube-together", "YouTube"],
 				["/watch-crunchyroll-together", "Crunchyroll"],
-				...(pt
-					? ([
-							["/prime-video-watch-party", "Prime Video"],
-							["/disney-plus-watch-party", "Disney+"],
-							["/hulu-watch-party", "Hulu"],
-							["/hbo-max-watch-party", "HBO Max"],
-						] as const)
-					: []),
+				["/prime-video-watch-party", "Prime Video"],
+				["/disney-plus-watch-party", "Disney+"],
+				["/hulu-watch-party", "Hulu"],
+				["/hbo-max-watch-party", "HBO Max"],
 			],
 		],
 		[
 			pt ? "Ajuda" : "Hilfe",
 			[
 				["/contact", pt ? "Contato" : "Kontakt"],
-				["/guides", pt ? "Guias (inglês)" : "Anleitungen (Englisch)"],
-				["/privacy", pt ? "Privacidade (inglês)" : "Datenschutz (Englisch)"],
+				["/guides", pt ? "Guias (inglês)" : "Anleitungen"],
+				...(lang === "de" ? [["/tools", "Tools"], ["/about", "Über uns"], ["/security", "Sicherheit"]] as const : []),
+				["/privacy", pt ? "Privacidade (inglês)" : "Datenschutz"],
 				[
 					"/terms",
-					pt ? "Termos de uso (inglês)" : "Nutzungsbedingungen (Englisch)",
+					pt ? "Termos de uso (inglês)" : "Nutzungsbedingungen",
 				],
 			],
 		],

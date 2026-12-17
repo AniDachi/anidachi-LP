@@ -1,3 +1,4 @@
+import { languageAlternates } from "@/lib/hreflang";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MarketingArticle } from "@/components/marketing-article";
@@ -5,7 +6,7 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "AniDachi privacy policy — how we collect, use, and protect your data when you use our anime watchroom platform and Chrome extension.",
-  alternates: { canonical: "/privacy" },
+  alternates: languageAlternates({ en: "/privacy" }, "en"),
   openGraph: {
     images: [
       {

@@ -1,12 +1,17 @@
-/** Only enable a locale once all of its domains have shipped. */
-export type Locale = "en" | "pt-BR";
+/** Register only complete catalogs. Use native names even when the UI is in another language. */
+export const languages = {
+	en: { name: "English", pricing: "/pricing", install: "/extension" },
+	de: { name: "Deutsch", pricing: "/de/preise", install: "/de/erweiterung" },
+	"pt-BR": { name: "Português (Brasil)", pricing: "/pt-br/planos", install: "/pt-br/extensao" },
+} as const;
+export type Locale = keyof typeof languages;
 export type LanguagePreference = "auto" | Locale;
-const available = ["en", "pt-BR"] as const satisfies readonly Locale[];
+export const available = Object.keys(languages) as Locale[];
+export function isLocale(value: unknown): value is Locale {
+	return typeof value === "string" && Object.prototype.hasOwnProperty.call(languages, value);
+}
 
-// Adding a language to available makes it required in every domain at compile time.
-// Draft languages can be translated one domain at a time without exposing them.
-type Translations<T> = Record<Exclude<(typeof available)[number], "en">, T>
-	& Partial<Record<Exclude<Locale, "en">, T>>;
+type Translations<T> = Record<Exclude<Locale, "en">, T>;
 
 export function resolveLocale(
 	preference: LanguagePreference,
@@ -17,7 +22,10 @@ export function resolveLocale(
 		.trim()
 		.replaceAll("_", "-")
 		.toLowerCase();
-	return supported.find((locale) => locale.toLowerCase() === language) ?? "en";
+	// Only use a base language if we ship it. pt-PT must not fall through to pt-BR.
+	const exact = supported.find((locale) => locale.toLowerCase() === language);
+	const base = language.split("-")[0];
+	return exact ?? supported.find((locale) => locale === base) ?? "en";
 }
 
 function readBrowserLanguage(): string {
@@ -55,7 +63,7 @@ export function subscribeLanguage(listener: () => void) {
 }
 
 export function applyLanguage(value: unknown) {
-	const next = value === "pt-BR" || value === "en" ? value : "auto";
+	const next = isLocale(value) ? value : "auto";
 	if (next === preference) return;
 	preference = next;
 	activeLocale = resolveLocale(next, browserLanguage);

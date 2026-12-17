@@ -23,7 +23,8 @@ import {
   type MovieFilters,
 } from "@/lib/movie-picker";
 import { episodeText, filterSeries, seriesFromOldHash, type Series, type SeriesFilters } from "@/lib/anime-picker";
-import { PRICING_FREE20_SUMMARY } from "@/lib/pricing-copy";
+import { animeDe, movieDe, pickerCopy, type PickerLocale } from "@/lib/locale/picker";
+import { localizedPath } from "@/lib/hreflang";
 import { SUPPORTED_PLATFORMS } from "@/lib/product-facts";
 import { WATCHROOM_CTA, type Watchroom } from "@/lib/watchroom-cta";
 import { cn } from "@/lib/utils";
@@ -41,6 +42,7 @@ type Kit<T extends Entry> = {
   nouns: [string, string];
   posters: () => Promise<{ default: { paths: object } }>;
   filter: (items: readonly T[], filters: Filters, vetoed?: readonly string[]) => T[];
+  summary?: (item: T) => string;
   facts: (item: T) => (string | number | null)[];
   announce: (item: T) => string;
   /** First line of the watch-together panel. */
@@ -207,6 +209,7 @@ function Filter({
 type PickerProps<T extends Entry, L extends string> = {
   /** The page H1; the second part is in the brand colour. */
   heading: [string, string];
+  locale?: PickerLocale;
   pagePath: string;
   list: L;
   /** Pick shown in the page HTML before anyone rolls. */
@@ -223,16 +226,20 @@ type PickerProps<T extends Entry, L extends string> = {
   service?: string;
 };
 
+const GERMAN_MOVIE_KIT = { ...MOVIE_KIT, ...movieDe };
+const GERMAN_ANIME_KIT = { ...ANIME_KIT, ...animeDe };
+
 export function MoviePicker(props: PickerProps<Movie, MovieListId>) {
-  return <Picker kit={MOVIE_KIT} {...props} />;
+  return <Picker kit={props.locale === "de" ? GERMAN_MOVIE_KIT : MOVIE_KIT} {...props} />;
 }
 
 export function AnimePicker(props: Omit<PickerProps<Series, "anime">, "list">) {
-  return <Picker kit={ANIME_KIT} list="anime" {...props} />;
+  return <Picker kit={props.locale === "de" ? GERMAN_ANIME_KIT : ANIME_KIT} list="anime" {...props} />;
 }
 
 function Picker<T extends Entry>({
   kit,
+  locale = "en",
   heading,
   pagePath,
   list,
@@ -246,6 +253,8 @@ function Picker<T extends Entry>({
   showRating = false,
   service,
 }: PickerProps<T, MovieListId | "anime"> & { kit: Kit<T> }) {
+  const copy = pickerCopy[locale];
+  const translateOption = (o: {value: string; label: string}) => ({ ...o, label: copy.option(o.label) });
   const [movies, setMovies] = useState<T[] | null>(null);
   const [posters, setPosters] = useState<Record<string, string>>({});
   const [loadFailed, setLoadFailed] = useState(false);
@@ -378,7 +387,7 @@ function Picker<T extends Entry>({
     setFriend(null);
     setManualLink(null);
     setWatchOpen(false);
-    setNotice(next && next.id === current?.id ? "This is the only match. Try a wider filter." : "");
+    setNotice(next && next.id === current?.id ? copy.onlyMatch : "");
     // The old shared pick must not come back when the page reloads.
     if (readHash(kit, movies)) {
       window.history.replaceState(null, "", window.location.pathname + window.location.search);
@@ -435,7 +444,7 @@ function Picker<T extends Entry>({
     const kept = friend === "offered";
     const url = window.location.origin + pagePath + buildShareHash(current.id, vetoed, kept);
     const name = `${current.title} (${current.year})`;
-    const text = kept ? `I'm in for ${name}. Let's watch it.` : `${kit.invite}: ${name}. Keep it or veto it.`;
+    const text = kept ? copy.accept(name) : copy.offer(name, kit.invite);
     const message = `${text}\n${url}`;
     setManualLink(null);
     const phone = window.matchMedia("(pointer: coarse)").matches;
@@ -453,12 +462,12 @@ function Picker<T extends Entry>({
       await navigator.clipboard.writeText(message);
       setNotice(
         kept
-          ? "Copied. Paste it in your chat so they know you're in."
-          : `Copied with the ${kit.nouns[0]} name. Friends can keep this pick or veto it.`,
+          ? copy.accepted
+          : copy.copied(kit.nouns[0]),
       );
       track("pick_shared", { method: "copy", kept }, current);
     } catch {
-      setNotice("Copy this and send it to your friends:");
+      setNotice(copy.manual);
       setManualLink(message.replace("\n", " "));
       track("pick_shared", { method: "manual", kept }, current);
     }
@@ -486,13 +495,13 @@ function Picker<T extends Entry>({
     watch: canWatch ? (
       <button key="watch" type="button" onClick={openWatch} aria-expanded={watchOpen} aria-controls="movie-watch-panel" className={main === "watch" ? styles.primary : undefined}>
         <Users aria-hidden />
-        {main === "watch" ? "Watch it with friends" : "Watch"}
+        {main === "watch" ? copy.watchTogether : copy.watch}
       </button>
     ) : null,
     roll: (
       <button key="roll" ref={rollRef} type="button" onClick={rollAgain} disabled={!ready} className={main === "roll" ? styles.primary : undefined}>
         <Dices aria-hidden />
-        {!current ? "Start over" : started ? "Roll again" : "Roll the dice"}
+        {!current ? copy.startOver : started ? copy.again : copy.roll}
       </button>
     ),
     veto: canWatch ? (
@@ -504,7 +513,7 @@ function Picker<T extends Entry>({
     share: canWatch ? (
       <button key="share" type="button" onClick={share} className={main === "share" ? styles.primary : undefined}>
         {friend === "offered" ? <Check aria-hidden /> : <Link2 aria-hidden />}
-        {friend === "offered" ? "Keep it and send back" : "Send to friends"}
+        {friend === "offered" ? copy.keep : copy.send}
       </button>
     ) : null,
   };
@@ -531,47 +540,47 @@ function Picker<T extends Entry>({
         <div className={styles.filterbar}>
           <div className={styles.filters}>
             <Filter
-              label={genreLabel}
-              anyLabel={`Any ${genreLabel.toLowerCase()}`}
+              label={genreLabel === "Collection" ? copy.collection : genreLabel}
+              anyLabel={genreLabel === "Collection" ? copy.anyCollection : copy.anyGenre}
               value={filters.genre}
-              options={genres.map((genre) => ({ value: genre, label: genre }))}
+              options={genres.map((genre) => ({ value: genre, label: copy.option(genre) }))}
               disabled={!ready}
               onChange={(genre) => changeFilter({ genre })}
             />
             {decades ? (
               <Filter
-                label="Decade"
-                anyLabel="Any decade"
+                label={copy.decade}
+                anyLabel={copy.anyDecade}
                 value={filters.decade}
-                options={decades.map((decade) => ({ value: decade, label: decade }))}
+                options={decades.map((decade) => ({ value: decade, label: copy.option(decade) }))}
                 disabled={!ready}
                 onChange={(decade) => changeFilter({ decade })}
               />
             ) : null}
             {showLength ? (
               <Filter
-                label="Length"
-                anyLabel="Any length"
+                label={copy.length}
+                anyLabel={copy.anyLength}
                 value={filters.length}
-                options={kit.lengths}
+                options={kit.lengths.map(translateOption)}
                 disabled={!ready}
                 onChange={(length) => changeFilter({ length })}
               />
             ) : null}
             {showRating ? (
               <Filter
-                label="Age rating"
-                shortLabel="Rating"
-                anyLabel="Any rating"
+                label={copy.age}
+                shortLabel={copy.rating}
+                anyLabel={copy.anyRating}
                 value={filters.maxRating}
-                options={RATINGS}
+                options={RATINGS.map(translateOption)}
                 disabled={!ready}
                 onChange={(maxRating) => changeFilter({ maxRating })}
               />
             ) : null}
           </div>
           <span className={styles.count}>
-            {(ready ? pool.length : total).toLocaleString("en-US")} {kit.nouns[ready && pool.length === 1 ? 0 : 1]}
+            {(ready ? pool.length : total).toLocaleString(locale)} {kit.nouns[ready && pool.length === 1 ? 0 : 1]}
           </span>
         </div>
 
@@ -579,19 +588,19 @@ function Picker<T extends Entry>({
           <DiceStage ref={diceRef} onRoll={rollAgain} reactions={kit.reactions} />
           {withPosters && current ? (
             <div key={`poster-${current.id}-${rolls}`} className={cn(styles.poster, motion)}>
-              <MoviePoster title={current.title} emoji={kit.emoji} path={posters[current.id] ?? (current.id === first.id ? firstPoster : undefined)} />
+              <MoviePoster locale={locale} title={current.title} emoji={kit.emoji} path={posters[current.id] ?? (current.id === first.id ? firstPoster : undefined)} />
             </div>
           ) : null}
           <div className={styles.result}>
             <p className={styles.host}>
               <Rays />
               {friend === "kept"
-                ? "Your friend kept this pick"
+                ? copy.kept
                 : friend === "offered"
-                  ? "A friend sent you this pick"
+                  ? copy.offered
                   : started
-                    ? "You should watch"
-                    : "What should we watch?"}
+                    ? copy.result
+                    : copy.prompt}
               <Rays />
             </p>
             <div
@@ -599,7 +608,7 @@ function Picker<T extends Entry>({
               className={motion}
             >
               <p className={styles.title} data-title data-fit={titleFit(current?.title ?? "")}>
-                {current ? current.title : `No ${kit.nouns[0]} fits`}
+                {current ? current.title : copy.empty(kit.nouns[0])}
               </p>
               {current ? (
                 <p className={cn(styles.meta, kit.kind === "anime" && styles.genreLine)}>
@@ -609,7 +618,7 @@ function Picker<T extends Entry>({
                 </p>
               ) : null}
               <div className={styles.summary}>
-                <p>{current ? current.description : `Widen a filter, or start over with every ${kit.nouns[0]} back in.`}</p>
+                <p>{current ? (kit.summary?.(current) ?? current.description) : copy.widen(kit.nouns[0])}</p>
               </div>
             </div>
           </div>
@@ -622,24 +631,24 @@ function Picker<T extends Entry>({
         </div>
 
         <p role="status" className={cn(styles.note, "empty:hidden")}>
-          {loadFailed ? `The ${kit.nouns[0]} list did not load. Reload the page to try again.` : notice}
+          {loadFailed ? copy.failed(kit.nouns[0]) : notice}
         </p>
         {manualLink ? (
           <div className={styles.note}>
-            <input readOnly value={manualLink} aria-label="Link to this pick" onFocus={(event) => event.target.select()} />
+            <input readOnly value={manualLink} aria-label={copy.link} onFocus={(event) => event.target.select()} />
           </div>
         ) : null}
         <p className="sr-only" aria-live="polite">
           {started && !leaving && current ? kit.announce(current) : ""}
         </p>
         {filters.maxRating ? (
-          <p className={styles.note}>Movies with no US rating in our list are hidden while this filter is on.</p>
+          <p className={styles.note}>{copy.hidden}</p>
         ) : null}
         {vetoed.length > 0 ? (
           <p className={styles.note}>
-            Vetoed: {vetoed.map((id) => titles.get(id)).filter(Boolean).join(", ")}.{" "}
+            {copy.vetoed}: {vetoed.map((id) => titles.get(id)).filter(Boolean).join(", ")}.{" "}
             <button type="button" onClick={clearVetoes}>
-              Clear vetoes
+              {copy.clear}
             </button>
           </p>
         ) : null}
@@ -650,22 +659,21 @@ function Picker<T extends Entry>({
           ref={panelRef}
           tabIndex={-1}
           role="region"
-          aria-label={`Watch ${current.title} with friends`}
+          aria-label={copy.watchTitle(current.title)}
           className={styles.panel}
         >
           <p className="text-lg font-semibold tracking-[-0.02em] text-ani-text">
-            Watch {current.title} with friends
+            {copy.watchTitle(current.title)}
           </p>
           <p className="mt-2 max-w-prose text-sm leading-relaxed text-ani-muted">
-            {kit.runtime(current)} {PRICING_FREE20_SUMMARY} Only the host needs a
-            plan; friends join free.{" "}
-            <Link href="/pricing" className="text-ani-text underline decoration-ani-line underline-offset-4 hover:decoration-ani-text">
-              See plans
+            {kit.runtime(current)} {copy.price}{" "}
+            <Link href={localizedPath("/pricing", locale)} className="text-ani-text underline decoration-ani-line underline-offset-4 hover:decoration-ani-text">
+              {copy.plans}
             </Link>
           </p>
           {service ? null : (
-            <div className="mt-4" role="group" aria-label="Where will you watch it?">
-              <p className="text-sm text-ani-muted">Where will you watch it?</p>
+            <div className="mt-4" role="group" aria-label={copy.where}>
+              <p className="text-sm text-ani-muted">{copy.where}</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {kit.services.map(({ id }) => {
                   const item = SUPPORTED_PLATFORMS.find((entry) => entry.id === id);
@@ -695,25 +703,24 @@ function Picker<T extends Entry>({
           {platform && room ? (
             <>
               <p className="mt-4 text-sm text-ani-muted">
-                We don&apos;t track where {kit.kind === "anime" ? "shows" : "movies"} stream, so check that everyone can open it on {platform.name} first.
+                {copy.access(platform.name, kit.kind === "anime")}
               </p>
               <ol className="mt-4 list-decimal space-y-2 pl-5 text-ani-text marker:text-ani-muted">
-                <li>Add AniDachi to Chrome on a computer.</li>
+                <li>{copy.install}</li>
                 <li>
-                  Open {current.title} {platform.id === "hulu" ? "in the Hulu hub inside Disney+" : `on ${platform.name}`}. Each
-                  person uses their own access.
+                  {copy.open(current.title, platform.name, platform.id === "hulu")}
                 </li>
-                <li>Create a room on the player and send your friends the invite link. AniDachi keeps everyone in sync.</li>
+                <li>{copy.create}</li>
               </ol>
               <Button variant="cream" size="control" className="mt-5 w-full px-8 text-sm sm:w-auto" asChild>
                 <InstallLink
-                  href={INSTALL_HUB_PATH}
+                  href={localizedPath(INSTALL_HUB_PATH, locale)}
                   storePlacement={`${kit.kind}_picker`}
                   onClick={() =>
                     track("cta_click", { cta_variant: `${kit.kind}_picker_install`, service: platform.id }, current)
                   }
                 >
-                  {WATCHROOM_CTA[room].label}
+                  {copy.cta(WATCHROOM_CTA[room].label)}
                 </InstallLink>
               </Button>
               {guide ? (

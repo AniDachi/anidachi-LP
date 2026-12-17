@@ -98,16 +98,16 @@ export const installRoomGuide = {
 		create: "Raum erstellen",
 		toolbar: {
 			title: "Über die Chrome-Erweiterung",
-			text: "Öffne AniDachi in einem beliebigen Tab über das Chrome-Erweiterungsmenü oder das angeheftete Symbol. Wähle unter „Room“ eine Plattform und klicke auf „Create room“.",
+			text: "Öffne AniDachi in einem beliebigen Tab über das Chrome-Erweiterungsmenü oder das angeheftete Symbol. Wähle unter „Raum“ eine Plattform und klicke auf „Raum erstellen“.",
 		},
 		site: {
 			title: "Über die AniDachi-Kapsel",
-			text: "Öffne auf der Streamingseite die schwebende Kapsel im Katalog oder im Player. Klicke auf „Create room“, um dort einen Raum zu starten.",
+			text: "Öffne auf der Streamingseite die schwebende Kapsel im Katalog oder im Player. Klicke auf „Raum erstellen“, um dort einen Raum zu starten.",
 		},
 		invite: {
 			title: "Freunde einladen",
 			intro:
-				"Öffne die AniDachi-Kapsel im Player. Code und Link findest du auch im Tab „Room“ der Erweiterung.",
+				"Öffne die AniDachi-Kapsel im Player. Code und Link findest du auch im Tab „Raum“ der Erweiterung.",
 			actions: [
 				{
 					id: "copy",
@@ -117,25 +117,25 @@ export const installRoomGuide = {
 				{
 					id: "friends",
 					label: "Freunde und Gruppen einladen",
-					text: "Wähle „Friends“ oder „Groups“ und klicke neben dem Namen auf „Invite“.",
+					text: "Wähle „Freunde“ oder „Gruppen“ und klicke neben dem Namen auf „Einladen“.",
 				},
 			],
 		},
 		join: {
 			title: "Mit Code oder Link beitreten",
-			text: "Gib die sechs Ziffern im Tab „Room“ ein und klicke auf den Pfeil. Du kannst den Code auch auf der Website eingeben. Beides öffnet die Einladung. Hast du einen Link erhalten, öffne ihn direkt.",
+			text: "Gib die sechs Ziffern im Tab „Raum“ ein und klicke auf den Pfeil. Du kannst den Code auch auf der Website eingeben. Beides öffnet die Einladung. Hast du einen Link erhalten, öffne ihn direkt.",
 			hint: "Folge der Einladung. Falls nötig, installiere die Erweiterung, melde dich an und öffne die Einladung erneut. Der Code gilt nur, solange der Raum offen ist.",
 			link: "Raumcode eingeben",
 		},
 		guest: {
 			title: "Zurück zum Video des Gastgebers",
-			text: "Du kannst das Video verlassen und im Raum bleiben. Klicke neben der Kapsel auf „Back to video“, um dort weiterzuschauen, wo der Gastgeber gerade ist.",
+			text: "Du kannst das Video verlassen und im Raum bleiben. Klicke neben der Kapsel auf „Zurück zum Video“, um dort weiterzuschauen, wo der Gastgeber gerade ist.",
 		},
-		host: "Als Gastgeber kannst du in der Kapsel „Sync now“ wählen. Dann sind alle an derselben Stelle im Video wie du.",
+		host: "Als Gastgeber kannst du in der Kapsel „Jetzt synchronisieren“ wählen. Dann sind alle an derselben Stelle im Video wie du.",
 		controls: "Steuerung im Player",
 		guestView: "Gastansicht",
 		returnHint:
-			"Wenn nur noch das grüne Play-Symbol zu sehen ist, fahre mit der Maus darüber. Dann erscheint „Back to video“ wieder.",
+			"Wenn nur noch das grüne Play-Symbol zu sehen ist, fahre mit der Maus darüber. Dann erscheint „Zurück zum Video“ wieder.",
 		watching: "Gemeinsam mit dem Gastgeber",
 		replay: "Beispiel wiederholen",
 	},

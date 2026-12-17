@@ -1,3 +1,4 @@
+import { websiteForViewer } from "./i18n/website";
 import { historyText } from "./i18n/history";
 import { watchHistoryProviderVersion } from "./watch-history-provider-version";
 import {
@@ -94,7 +95,7 @@ export function PopupWatchCapacityNotice({
 				aria-label={historyText().manageFull}
 				onClick={() =>
 					client.openUrl(
-						new URL("/account/watch-library", WEB_HTTP_BASE).toString(),
+						websiteForViewer(new URL("/account/watch-library", WEB_HTTP_BASE)),
 					)
 				}
 			>

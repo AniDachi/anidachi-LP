@@ -1,0 +1,18 @@
+# German website and extension candidate
+
+This local candidate extends the [website language plan](2026-12-09-website-localization.md) and supersedes the limited scope of the [German pilot](2026-11-12-german-localization-pilot.md). Public and Store publication are separate decisions.
+
+## How to add a language
+
+1. Register the canonical language tag and native name in apps/web/lib/locale/site.ts and apps/extension/src/i18n/locale.ts. Register the extension installation and pricing paths. Check the existing site_locale database constraint and session projections before persisting a new tag. German is already accepted. No new migration is required for German.
+2. Add a separate web catalog in apps/web/lib/locale and import it in messages.ts. The keys are the English messages, independent of file order. Keep every numbered placeholder, including duplicates. Never translate inserted names, room codes, titles, comments or diagnostics. Update the typed UI labels, switcher suggestions, date and price views, email templates, checkout locale and installation guide. Keep the commercial policy and currency separate from the language.
+3. Add the localized public pages that have real equivalent content. Register the translations in apps/web/lib/hreflang.ts. Check both directions, canonical URLs, sitemap and language switching. Keep public URLs cacheable. Mark links to original-language material. Never index a personal confirmation or staging page.
+4. Translate each extension domain, including rich text and formatter functions. Register each catalog with defineMessages. Add the browser name and description under apps/extension/public/_locales, update artifact validation and the [Store copy](../../../apps/web/docs/chrome-web-store-listing.md). Browser language controls the Store. A manual extension selection takes precedence over automatic detection inside AniDachi. Keep the language of the video provider independent.
+5. Test automatic regional variants, manual choice, persistence, narrow layouts and longer text. Run the web and extension checks, the staging package build and validation, then dev:check. Verify the real loaded package. Review translation quality with a native speaker, especially legal, billing and Store wording.
+
+## German coverage and release checks
+
+- German covers shared product screens, the seven service hubs, pricing, installation and help, core policy pages, the calendar and four pickers. The editorial archive, individual title guides and every movie synopsis are separate content work. Only localized routes appear as alternates. For untranslated picker summaries the German interface shows runtime or episode information instead.
+- Use de for German, including browser variants de-DE, de-AT and de-CH. Preserve the existing Portuguese market behavior. Shared invite links remain neutral. A private navigation hint may carry the viewer's language. Check the code with a leading zero, OAuth state, the account setting, login and installation email and the invitation as a guest using a different language.
+- A new German reservation records pricingReturn de_v1 so cancellation returns to /de/preise. Existing reservations keep their original Stripe parameters on retry. The private /extension?welcome=1 confirmation stays on its existing route. Verify these with synthetic accounts and test billing on gated staging.
+- Deploy the compatible website before distributing the extension. Verify the Store preview and checkout return separately. Keep the extension permissions unchanged. If a rollback is needed, revert extension navigation first. Retain the de_v1 return mapping for existing reservations through their retry window. Do not rewrite accounts or invitations.

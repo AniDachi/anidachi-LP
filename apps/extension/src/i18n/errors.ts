@@ -1,3 +1,4 @@
+import { de } from "./de/errors";
 import { ptBR } from "./pt-BR/errors";
 import { defineMessages } from "./locale";
 
@@ -45,4 +46,4 @@ const en = {
 	hostingTime: "Hosting time unavailable",
 };
 
-export const errorsText = defineMessages(en, { "pt-BR": ptBR });
+export const errorsText = defineMessages(en, { de, "pt-BR": ptBR });

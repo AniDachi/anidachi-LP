@@ -1,4 +1,5 @@
 "use client";
+import { useSiteHref } from "./site-language";
 import { useTranslate } from "@/components/message";
 
 import Link from "next/link";
@@ -83,6 +84,7 @@ function GoldLeafPattern() {
 
 export function InviteTicket({ details, children }: { details: InviteTicketDetails; children: ReactNode }) {
   const tr = useTranslate();
+  const href = useSiteHref();
   const { title, host, episode, provider } = details;
   return (
     <InviteTicketScene>
@@ -103,7 +105,7 @@ export function InviteTicket({ details, children }: { details: InviteTicketDetai
             <div className={styles.actions}>{children}</div>
           </InviteTicketMotion>
         </div>
-        <footer className={styles.brandFooter}><Link href="/" target="_blank" rel="noopener">AniDachi</Link></footer>
+        <footer className={styles.brandFooter}><Link href={href("/")} target="_blank" rel="noopener">AniDachi</Link></footer>
       </main>
     </InviteTicketScene>
   );

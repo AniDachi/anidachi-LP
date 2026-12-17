@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
-import { HREFLANG_PAIRS, hreflangPairFor, languageAlternates } from "./hreflang";
-import { staticPathsToSitemapEntries } from "./sitemap-discovery";
+import { HREFLANG_PAIRS, hreflangPairFor, languageAlternates, localizedPath } from "./hreflang";
+import { discoverStaticSitemapUrlPaths, staticPathsToSitemapEntries } from "./sitemap-discovery";
 
 const APP_DIR = path.join(process.cwd(), "app");
 
@@ -21,13 +21,28 @@ describe("hreflang pairs", () => {
     assert.equal(languageAlternates(pair, "en").canonical, "/netflix-watch-party");
   });
 
+  it("includes every German public page exactly once in the route registry and sitemap", () => {
+    const german = discoverStaticSitemapUrlPaths().filter((p) => p === "/de" || p.startsWith("/de/"));
+    assert.deepEqual(HREFLANG_PAIRS.map((pair) => pair.de).sort(), german.sort());
+    assert.equal(new Set(HREFLANG_PAIRS.map((pair) => pair.en)).size, german.length);
+  });
+
   it("points both pages of every pair at each other in their metadata", () => {
     for (const pair of HREFLANG_PAIRS) {
       for (const lang of ["en", "de"] as const) {
         const source = fs.readFileSync(pageFile(pair[lang]), "utf8");
         assert.ok(source.includes("languageAlternates("), `${pair[lang]} does not use languageAlternates`);
-        const other = lang === "en" ? pair.de : pair.en;
-        assert.ok(source.includes(`"${other}"`), `${pair[lang]} does not name ${other}`);
+        // English pages can resolve all translated paths through the registry.
+        const meta = languageAlternates({ en: pair.en }, lang);
+        assert.equal(meta.canonical, pair[lang]);
+        assert.equal(meta.languages?.de, pair.de);
+        assert.equal(meta.languages?.en, pair.en);
+        assert.equal(localizedPath(pair[lang], "de"), pair.de);
+        assert.equal(localizedPath(pair[lang], "en"), pair.en);
+        const [entry] = staticPathsToSitemapEntries("https://example.org", [pair[lang]], () => null);
+        assert.equal(entry.alternates?.languages?.de, "https://example.org" + pair.de);
+        const other = pair.en;
+        if (lang === "de") assert.ok(source.includes(`"${other}"`), `${pair[lang]} does not name ${other}`);
       }
     }
   });
@@ -35,13 +50,13 @@ describe("hreflang pairs", () => {
   it("finds a pair from either language", () => {
     assert.equal(hreflangPairFor("/de/youtube-watchparty")?.en, "/watch-youtube-together");
     assert.equal(hreflangPairFor("/watch-youtube-together")?.de, "/de/youtube-watchparty");
-    assert.equal(hreflangPairFor("/about"), undefined);
+    assert.equal(hreflangPairFor("/unpaired"), undefined);
   });
 
   it("adds alternates to paired sitemap entries only", () => {
     const [paired, single] = staticPathsToSitemapEntries(
       "https://www.anidachi.app",
-      ["/de", "/about"],
+      ["/de", "/unpaired"],
       () => null,
     );
     assert.deepEqual(paired.alternates?.languages, {

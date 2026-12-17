@@ -60,7 +60,7 @@ const howToSteps = [
   },
   {
     name: "Raum erstellen",
-    text: "Klicke oben rechts im Player auf die AniDachi-Kapsel und wähle „Create room“.",
+    text: "Klicke oben rechts im Player auf die AniDachi-Kapsel und wähle „Raum erstellen“.",
   },
   {
     name: "Einladungslink teilen",
@@ -356,6 +356,7 @@ locale="de"
         <SeoGuideRelated
           links={[
             { href: "/de", label: "Watchparty mit AniDachi" },
+            { href: "/de/tools/netflix-zufallsfilm", label: "Netflix-Film auslosen" },
             { href: "/de/netflix-auf-discord-streamen", label: "Netflix auf Discord streamen" },
             { href: "/de/youtube-watchparty", label: "YouTube Watchparty" },
             { href: "/de/crunchyroll-watchparty", label: "Crunchyroll Watchparty" },

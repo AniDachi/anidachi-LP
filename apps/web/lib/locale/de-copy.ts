@@ -1,7 +1,7 @@
 import { getPlanPolicy } from "@anidachi/protocol";
 
 /**
- * German product facts for the /de pilot pages. Keep them in step with lib/pricing-copy.ts
+ * German product facts for /de. Keep them in step with lib/pricing-copy.ts
  * (PRICING_FREE20_SUMMARY) and lib/product-facts.ts whenever the English facts change.
  */
 export const DE_FREE_ROOM = getPlanPolicy("free").maxParticipants;

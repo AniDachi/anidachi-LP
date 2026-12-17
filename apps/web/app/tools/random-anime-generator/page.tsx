@@ -1,3 +1,4 @@
+import { languageAlternates } from "@/lib/hreflang";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SeoGuideAnswer, SeoGuideRelated } from "@/components/seo-guide-blocks";
@@ -31,7 +32,7 @@ const description = `Random anime generator with ${total} series. Filter by genr
 export const metadata: Metadata = {
   title: { absolute: pageTitle },
   description,
-  alternates: { canonical: url },
+  alternates: languageAlternates({ en: "/tools/random-anime-generator" }, "en"),
   openGraph: {
     title: pageTitle,
     description: "Roll an anime, send it to your friends, and let them keep it or veto it.",

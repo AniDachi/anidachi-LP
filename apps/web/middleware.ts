@@ -173,7 +173,7 @@ function withStagingNoindexHeaders(response: NextResponse): NextResponse {
 // Never write preferences on prefetch, API, auth callbacks or blocked requests.
 function nextPage(request: NextRequest): NextResponse {
   const lang = language(request.nextUrl.searchParams.get("lang"));
-  if (!lang || !sharedPage(request.nextUrl.pathname) || request.method !== "GET" ||
+  if (!lang || !sharedPage(request.nextUrl.pathname, request.nextUrl.searchParams) || request.method !== "GET" ||
       request.headers.has("next-router-prefetch") || request.headers.has("rsc") ||
       request.headers.get("purpose") === "prefetch") return NextResponse.next();
   // The code entry form reads its own language parameter and has historically

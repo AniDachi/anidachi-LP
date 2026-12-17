@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getPlanPolicy } from "@anidachi/protocol";
 import { FAQSection } from "@/components/faq-section";
 import { BreadcrumbJsonLd, FAQPageJsonLd } from "@/components/json-ld";
-import { PricingSectionDe } from "@/components/pricing-section-de";
+import { PricingSelection } from "@/components/pricing-selection";
 import { StoreReviews } from "@/components/store-reviews";
 import { homePlatformList } from "@/lib/home-platforms";
 import { languageAlternates } from "@/lib/hreflang";
@@ -63,7 +63,7 @@ const faq = [
   {
     question: "Wie kündige ich mein Abo?",
     answer:
-      "Öffne Account → Subscription und wähle „Cancel renewal“. Du behältst den Zugang bis zum Ende des aktuellen Zeitraums, danach verlängert sich das Abo nicht.",
+      "Öffne „Konto → Abonnement“ und wähle „Verlängerung kündigen“. Du behältst den Zugang bis zum Ende des aktuellen Zeitraums, danach verlängert sich das Abo nicht.",
   },
   {
     question: "Braucht jeder eigenen Zugriff auf den Streamingdienst?",
@@ -104,8 +104,8 @@ export default function GermanPricingPage() {
           </div>
         </nav>
 
-        <PricingSectionDe pagePath={PAGE_PATH} headingLevel={1} showPlanMatrix />
-        <StoreReviews title={t.reviewsTitle} />
+        <PricingSelection headingLevel={1} showPlanMatrix />
+        <StoreReviews locale="de" title={t.reviewsTitle} />
         <FAQSection title="Häufige Fragen zu den Preisen" questions={faq} moreLabel={t.faqMore} fewerLabel={t.faqFewer} />
         <section className="container mx-auto max-w-3xl px-4 pb-16 text-center text-sm text-ani-muted">
           <p>

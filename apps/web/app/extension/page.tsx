@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { requestLanguage } from "@/lib/locale/server";
+import { RequestLanguage } from "@/components/site-language";
 import { languageAlternates } from "@/lib/hreflang";
 import { Suspense } from "react";
 import Link from "next/link";
@@ -106,6 +108,20 @@ export default async function ExtensionInstallPage({
 		}
 	}
 
+  if (welcome) {
+    const locale = await requestLanguage();
+    return (
+      <RequestLanguage value={locale}>
+        <main id="main-content" className="min-h-screen bg-ani-canvas">
+          <div className="mx-auto max-w-[1200px] px-5 pb-16 sm:px-8">
+            <ExtensionInstallHub key={owner ?? "public"} artifact={artifact} welcome={welcome}
+              locale={locale} extensionId={readApprovedExtensionClientId()} />
+          </div>
+        </main>
+      </RequestLanguage>
+    );
+  }
+
   return (
     <>
       <BreadcrumbJsonLd
@@ -152,8 +168,7 @@ export default async function ExtensionInstallPage({
               </div>
             }
           >
-            <ExtensionInstallHub key={owner ?? "public"} artifact={artifact} welcome={welcome}
-              extensionId={welcome ? readApprovedExtensionClientId() : null} />
+            <ExtensionInstallHub artifact={artifact} />
           </Suspense>
         </div>
       </main>

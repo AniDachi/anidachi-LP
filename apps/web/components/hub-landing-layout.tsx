@@ -194,7 +194,7 @@ export function HubLandingLayout({
 
         <LazyExtensionDemo />
 
-        <StoreReviews title={t.reviewsTitle} />
+        <StoreReviews locale={locale} title={t.reviewsTitle} />
 
         <section id={steps.id} className="scroll-mt-20 bg-ani-canvas py-16 lg:py-24">
           <div className="container mx-auto px-4">

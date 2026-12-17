@@ -2,15 +2,18 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
 	browserLanguage,
+	languages,
+	supportedLanguages,
+	pathLanguage,
 	language,
 	brazilPaths,
 	preferenceCookie,
 	visitCookie,
 } from "./site";
+import { languages as extensionLanguages } from "../../../extension/src/i18n/locale";
 import { requestLanguageFromHeaders } from "./server";
-import { translator } from "./messages";
-import catalog from "./catalog.json";
-import { localizedPaths, switchPath } from "../hreflang";
+import { catalogs, translator } from "./messages";
+import { localizedHref, localizedPaths, switchPath } from "../hreflang";
 import { brazilMetadata } from "./pt-metadata";
 import { staticPathsToSitemapEntries } from "../sitemap-discovery";
 import { emailCodeMessage } from "../anidachi-auth/email-login-mail";
@@ -18,6 +21,17 @@ import { installLinkEmail } from "../install-link-email";
 import { formatMonthlyPrice } from "../billing-view";
 import { getLoginContext } from "../login-context";
 
+test("the website and extension agree on supported languages and personal destinations", () => {
+	assert.deepEqual(Object.keys(extensionLanguages).sort(), [...supportedLanguages].sort());
+	for (const locale of supportedLanguages) {
+		const { name, pricing, install } = extensionLanguages[locale];
+		assert.equal(name, languages[locale]);
+		assert.equal(localizedPaths("/pricing")[locale], pricing);
+		assert.equal(localizedPaths("/extension")[locale], install);
+		assert.equal(pathLanguage(pricing), locale);
+		assert.equal(pathLanguage(install), locale);
+	}
+});
 test("visitor override, own account, remembered choice, then supported browser language", () => {
 	const h = new Headers({ "accept-language": "es,pt-BR;q=0.8,de;q=0.4" });
 	assert.equal(requestLanguageFromHeaders(h), "pt-BR");
@@ -27,6 +41,9 @@ test("visitor override, own account, remembered choice, then supported browser l
 	h.set("cookie", preferenceCookie + "=en; " + visitCookie + "=pt-BR");
 	assert.equal(requestLanguageFromHeaders(h, "de"), "pt-BR");
 	assert.equal(browserLanguage("pt;q=0,de-AT"), "de");
+	for (const tag of ["de-DE", "de-AT", "de-CH", "DE_ch"]) {
+		assert.equal(browserLanguage(tag), "de");
+	}
 	assert.equal(browserLanguage("fr,ja"), "en");
 	assert.equal(language("pt-br"), "pt-BR");
 	assert.equal(language("__proto__"), undefined);
@@ -42,6 +59,12 @@ test("switch equivalent pages, preserve private context, never forward a secret 
 		"/login?next=%2Froom%2Fa&lang=pt-BR#x",
 	);
 	assert.equal(switchPath("/other", "?token=private", "#x", "pt-BR"), "/pt-br");
+});
+test("public install, personal checkout return and picker links retain the right context", () => {
+	assert.equal(switchPath("/extension", "", "#using", "de"), "/de/erweiterung#using");
+	assert.equal(switchPath("/extension", "?welcome=1", "#using", "de"), "/extension?welcome=1&lang=de#using");
+	assert.equal(localizedHref("/extension?welcome=1", "de"), "/extension?welcome=1");
+	assert.equal(switchPath("/de/tools/zufallsanime", "", "#pick=t123&veto=t234", "en"), "/tools/random-anime-generator#pick=t123&veto=t234");
 });
 test("every Brazilian page has a self canonical and reciprocal English and sitemap links", () => {
 	for (const [en, pt] of Object.entries(brazilPaths)) {
@@ -64,14 +87,16 @@ test("every Brazilian page has a self canonical and reciprocal English and sitem
 	}
 });
 test("catalog preserves placeholders, including repeated or user supplied text", () => {
-	const slots = (s: string) => [...new Set(s.match(/\{\d+\}/g) ?? [])].sort();
-	for (const [id, pair] of Object.entries(catalog)) {
-		assert.equal(pair.length, 2);
-		for (const text of pair) {
+	const slots = (s: string) => (s.match(/\{\d+\}/g) ?? []).sort();
+	const ids = [...new Set(Object.values(catalogs).flatMap(Object.keys))].sort();
+	for (const [lang, catalog] of Object.entries(catalogs)) {
+		assert.deepEqual(Object.keys(catalog).sort(), ids, lang);
+		for (const [id, text] of Object.entries(catalog)) {
 			assert.ok(text.trim(), id);
 			assert.deepEqual(slots(text), slots(id), id);
 		}
 	}
+	assert.equal(translator("de")("Edit {0}", "$& {1}").includes("$& {1}"), true);
 	const tr = translator("pt-BR");
 	assert.equal(tr("Edit {0}", "$& {1}"), "Editar $& {1}");
 	assert.match(getLoginContext("/account", {}, tr).headline, /conta/);
@@ -88,7 +113,12 @@ test("localized transactional messages retain expiry, validated code and the sto
 		assert.match(text, /Nunca compartilhe/);
 	}
 	assert.throws(() => emailCodeMessage("<html>", "pt-BR"));
-	assert.match(emailCodeMessage("123456", "de").html, /10 Minuten/);
+	const german = emailCodeMessage("001237", "de");
+	for (const content of [german.html, german.text]) {
+		assert.match(content, /001237/);
+		assert.match(content, /10 Minuten/);
+	}
+	assert.match(installLinkEmail("de").text, /chromewebstore.google.com/);
 	assert.match(installLinkEmail("pt-BR").html, /Instalar o AniDachi/);
 	assert.match(installLinkEmail("pt-BR").text, /chromewebstore.google.com/);
 });

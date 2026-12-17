@@ -1,3 +1,4 @@
+import { websiteForViewer } from "./i18n/website";
 import { quotaText } from "./i18n/quota";
 import { useRef } from "react";
 import { ArrowUpRight, Clock3, X } from "lucide-react";
@@ -66,7 +67,7 @@ export function Free20WarningNotice({ kind, remainingSeconds, open, onDismiss, r
               <span className="free20-notice-context" aria-hidden="true"><strong>{quotaText().closed}</strong><span>{quotaText().dailyLimit}</span></span>
             </>}
           </div>
-          <a className="free20-notice-plans" href={new URL("/pricing", WEB_HTTP_BASE).href} target="_blank" rel="noopener noreferrer"
+          <a className="free20-notice-plans" href={websiteForViewer(new URL("/pricing", WEB_HTTP_BASE))} target="_blank" rel="noopener noreferrer"
             aria-label={quotaText().plans} title={kind === "warning" ? quotaText().keepGoing : quotaText().moreTime} onClick={() => onDismiss("plans")}>
             <span>{quotaText().plans}</span><ArrowUpRight size={11} strokeWidth={1.5} aria-hidden="true" />
           </a>

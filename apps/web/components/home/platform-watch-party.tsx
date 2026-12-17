@@ -20,8 +20,7 @@ import styles from "./platform-watch-party.module.css";
  *   - Brazil: about 2,340 / 180 / 160 / 70 / 50 / 20.
  * - Netflix is the default tab. No Hulu, because it isn't sold in either market.
  * - The localized homepages rank for no platform search, so no tab title is a heading. The
- *   section has one neutral H2, and each tab links its local hub. Germany has no Prime Video,
- *   Disney+ or HBO Max hub yet, so those tabs link the English hubs and say so.
+ *   section has one neutral H2, and each tab links its local hub.
  * - The Teleparty rows leave out the USD price: EUR and BRL pricing hasn't been checked.
  *
  * Facts come from each hub page (dates checked there), from pricing-copy (Free: 30 minutes a day,
@@ -165,8 +164,7 @@ const DE: Copy = {
 		{
 			id: "prime-video",
 			name: "Prime Video",
-			hub: "/prime-video-watch-party",
-			guide: "Prime Video Watchparty: Anleitung (Englisch)",
+			hub: "/de/prime-video-watchparty",
 			description: <>Amazon hat die eigene Watch Party 2024 eingestellt. Jede Person spielt den Titel im eigenen Prime-Video-Konto ab, {DE_SYNC}, Werbung eingeschlossen, mit Chat und Anrufen. {DE_FREE}</>,
 			teleparty: DE_TELEPARTY_FREE,
 			own: { label: "Amazon Watch Party", value: "2024 aus Prime Video entfernt" },
@@ -182,8 +180,7 @@ const DE: Copy = {
 		{
 			id: "disney-plus",
 			name: "Disney+",
-			hub: "/disney-plus-watch-party",
-			guide: "Disney+ Watchparty: Anleitung (Englisch)",
+			hub: "/de/disney-plus-watchparty",
 			description: <>Disney+ hat GroupWatch 2023 eingestellt. Jede Person spielt den Titel im eigenen Disney+-Konto ab, {DE_SYNC}, Werbung eingeschlossen, mit Chat und Anrufen. {DE_FREE}</>,
 			teleparty: DE_TELEPARTY_FREE,
 			own: { label: "Disney+ GroupWatch", value: "Im September 2023 entfernt" },
@@ -199,8 +196,7 @@ const DE: Copy = {
 		{
 			id: "hbo-max",
 			name: "HBO Max",
-			hub: "/hbo-max-watch-party",
-			guide: "HBO Max Watchparty: Anleitung (Englisch)",
+			hub: "/de/hbo-max-watchparty",
 			description: <>Das SharePlay von HBO Max braucht Apple-Geräte und ein werbefreies Abo. AniDachi läuft auf hbomax.com in Chrome am Computer, mit jedem Abo, Werbung eingeschlossen, mit Chat und Anrufen. {DE_FREE}</>,
 			teleparty: DE_TELEPARTY_FREE,
 			own: { label: "HBO Max SharePlay", value: "Nur Apple-Geräte und werbefreie Abos" },

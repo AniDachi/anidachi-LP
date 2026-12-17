@@ -1,3 +1,4 @@
+import { languageAlternates } from "@/lib/hreflang";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SeoGuideAnswer, SeoGuideRelated } from "@/components/seo-guide-blocks";
@@ -30,7 +31,7 @@ const description = `Random movie generator and movie picker with ${total} films
 export const metadata: Metadata = {
   title: { absolute: pageTitle },
   description,
-  alternates: { canonical: url },
+  alternates: languageAlternates({ en: "/tools/random-movie-generator" }, "en"),
   openGraph: {
     title: pageTitle,
     description: "Roll a movie, send it to your friends, and let them keep it or veto it.",

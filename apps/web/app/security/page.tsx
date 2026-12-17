@@ -1,3 +1,4 @@
+import { languageAlternates } from "@/lib/hreflang";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MarketingArticle } from "@/components/marketing-article";
@@ -6,7 +7,7 @@ export const metadata: Metadata = {
   title: "Security & Extension Permissions",
   description:
     "How AniDachi handles accounts, Chrome extension permissions, data flow, and security vulnerability reports.",
-  alternates: { canonical: "/security" },
+  alternates: languageAlternates({ en: "/security" }, "en"),
   openGraph: {
     images: [
       {

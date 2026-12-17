@@ -126,6 +126,8 @@
 }
 .friendsLabel {
 	grid-column: 3;
+	white-space: normal;
+	text-wrap: balance;
 }
 .friendsLabel span {
 	color: var(--ani-progress);
