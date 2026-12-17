@@ -28,7 +28,7 @@ export function HomeClient({
 			className={`${styles.page} min-h-screen bg-ani-canvas`}
 		>
 			<Hero locale={locale} />
-			<ChromeExtensionDemo title={locale === "ko" ? "친구와 함께 보는 모습" : locale==="fr" ? "Une séance entre amis, en images" : locale==="es" ? "Así se ve una sala con tus amigos" : locale==="pt-BR" ? "Veja como é assistir com amigos" : de ? "So sieht es aus" : "Watch movies and shows together online"} />
+			<ChromeExtensionDemo title={locale === "it" ? "Una serata con gli amici" : locale === "ko" ? "친구와 함께 보는 모습" : locale==="fr" ? "Une séance entre amis, en images" : locale==="es" ? "Así se ve una sala con tus amigos" : locale==="pt-BR" ? "Veja como é assistir com amigos" : de ? "So sieht es aus" : "Watch movies and shows together online"} />
 			<HowItWorks locale={locale} />
 			<UpcomingPlatforms locale={locale} />
 			<PlatformWatchParty locale={locale} />

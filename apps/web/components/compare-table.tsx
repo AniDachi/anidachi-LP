@@ -141,6 +141,14 @@ const rowsKo = [
   ["초대", "코드, 링크, 친구 및 그룹", "링크", "계정 없이 링크로 참여", "서버 또는 통화"],
   ["시청 진행률", "Plus 또는 Pro로 저장", "명시되지 않음", "명시되지 않음", "명시되지 않음"],
 ].map(([feature, anidachi, teleparty, watch2gether, discord]) => ({ feature, values: { anidachi, teleparty, watch2gether, discord } }));
+const rowsIt = [
+  ["Piattaforme", homePlatformList("it"), "Netflix, Disney+, Hulu, HBO Max, Amazon, YouTube e altre", "YouTube, Vimeo e altre. Netflix, Amazon e Disney+ con l’estensione", "App o condivisione dello schermo"],
+  ["Riproduzione", "Lettori sincronizzati", "Lettori sincronizzati", "Lettore della stanza", "Condivisione dello schermo"],
+  ["Chat e reazioni", "Sul video", "Chat laterale e personalizzazione con Premium", "Chat della stanza", "Canale o messaggi privati"],
+  ["Voce e video", "Integrati", "Premium", "Webcam", "Integrati"],
+  ["Inviti", "Codice, link, amici e gruppi", "Link", "Link senza account", "Server o chiamata"],
+  ["Progressi", "Salvati con Plus o Pro", "Non specificato", "Non specificato", "Non specificato"],
+].map(([feature, anidachi, teleparty, watch2gether, discord]) => ({ feature, values: { anidachi, teleparty, watch2gether, discord } }));
 const rowsFr = [
   ["Plateformes", homePlatformList("fr"), "Netflix, Disney+, Hulu, HBO Max, Amazon, YouTube et d’autres", "YouTube, Vimeo et d’autres. Netflix, Amazon et Disney+ avec l’extension", "Application ou partage d’écran"],
   ["Lecture", "Lecteurs synchronisés", "Lecteurs synchronisés", "Lecteur du salon", "Partage d’écran"],
@@ -172,6 +180,19 @@ const COPY = {
 		sourcesList: "비교 자료 출처",
 		plans: "요금제 보기",
 		plansHref: "/ko/pricing",
+	},
+	it: {
+		title: "Confronta le soluzioni per guardare video insieme",
+		compareWith: "Confronta AniDachi con",
+		comparing: (name: string) => "Confronto tra AniDachi e " + name,
+		caption: "Funzioni di AniDachi, Teleparty, Watch2Gether e condivisione dello schermo su Discord.",
+		feature: "Funzione",
+		sources: "Fonti e dettagli",
+		note1: "Abbiamo consultato Teleparty e Discord il 30 novembre 2026 e Watch2Gether il 23 novembre 2026. «Non specificato» indica che la fonte citata non menziona la funzione.",
+		note2: "Plus e Pro salvano i progressi. Con Free puoi consultare la cronologia e riprendere un video. Per sincronizzare i lettori tutti devono avere accesso al contenuto.",
+		sourcesList: "Fonti del confronto",
+		plans: "Vedi i piani",
+		plansHref: "/it/prezzi",
 	},
 	fr: {
 		title: "Compare les solutions pour regarder des vidéos ensemble",
@@ -237,7 +258,7 @@ const COPY = {
 export function CompareTable({ locale = "en" }: { locale?: PageLocale } = {}) {
 	const copy = COPY[locale];
 	const de = locale === "de";
-	const translated = { ko: rowsKo, fr: rowsFr, es: rowsEs, de: ROWS_DE, "pt-BR": rowsPt, en: undefined }[locale];
+	const translated = { ko: rowsKo, it: rowsIt, fr: rowsFr, es: rowsEs, de: ROWS_DE, "pt-BR": rowsPt, en: undefined }[locale];
 	const shownRows = translated ? rows.map((row, i) => ({ ...row, ...translated[i] })) : rows;
 	const [selected, setSelected] = useState<Alternative>("teleparty");
 	const selectedLabel = alternatives.find(

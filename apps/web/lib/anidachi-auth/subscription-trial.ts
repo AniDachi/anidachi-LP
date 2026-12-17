@@ -483,6 +483,7 @@ export function createSubscriptionCheckoutService(deps: CheckoutDeps) {
 							: r.origin +
 								(r.attribution.billingCurrency === "brl" ? "/pt-br/planos"
 									: r.attribution.pricingReturn === "de_v1" ? "/de/preise"
+									: r.attribution.pricingReturn === "it_v1" ? "/it/prezzi"
 									: r.attribution.pricingReturn === "ko_v1" ? "/ko/pricing"
 									: r.attribution.pricingReturn === "fr_v1" ? "/fr/tarifs"
 									: r.attribution.pricingReturn === "es_v1" ? "/es/precios" : "/pricing") +

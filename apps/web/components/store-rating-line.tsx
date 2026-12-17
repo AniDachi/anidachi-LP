@@ -8,6 +8,7 @@ const SUFFIX: Record<PageLocale, string> = {
   "pt-BR": "na Chrome Web Store",
   de: "im Chrome Web Store",
   ko: "Chrome 웹 스토어 평점",
+  it: "sul Chrome Web Store",
   fr: "sur le Chrome Web Store",
   es: "en Chrome Web Store",
 };

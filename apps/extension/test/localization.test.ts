@@ -52,6 +52,7 @@ describe("extension language", () => {
 	it("checks translated keys and parameters and keeps a runtime fallback", () => {
 		const en = { join: "Join", count: (n: number) => `${n} people` };
 		const messages = defineMessages(en, {
+			it: { join: "Entra", count: (n) => String(n) },
 			ko: { join: "참여", count: (n) => String(n) },
 			fr: { join: "Rejoindre", count: (n) => String(n) },
 			es: { join: "Unirme", count: (n) => String(n) },
@@ -63,10 +64,10 @@ describe("extension language", () => {
 		// @ts-expect-error Missing enabled domains are rejected even though runtime falls back.
 		expect(defineMessages(en, {})("pt-BR")).toBe(en);
 		// @ts-expect-error A shipped translation must supply every English key.
-		const incomplete = defineMessages(en, { de: en, es: en, fr: en, ko: en, "pt-BR": { join: "Entrar" } });
+		const incomplete = defineMessages(en, { de: en, es: en, fr: en, it: en, ko: en, "pt-BR": { join: "Entrar" } });
 		expect(incomplete("pt-BR").count(3)).toBe("3 people");
 		// @ts-expect-error Formatters must accept the same arguments.
-		defineMessages(en, { de: en, es: en, fr: en, ko: en, "pt-BR": { join: "Entrar", count: (n: string) => n } });
+		defineMessages(en, { de: en, es: en, fr: en, it: en, ko: en, "pt-BR": { join: "Entrar", count: (n: string) => n } });
 	});
 
 	it("preserves names, leading zeroes, and English count and time labels", () => {
@@ -82,7 +83,7 @@ describe("extension language", () => {
 });
 
 it("describes diagnostic export modes in the selected language", () => {
-	for (const locale of ["de", "es", "fr", "ko", "pt-BR"] as const) {
+	for (const locale of ["de", "es", "fr", "it", "ko", "pt-BR"] as const) {
 		const copy = settingsText(locale);
 		expect(copy.diagnostics("light")).not.toBe(copy.diagnostics("full"));
 		for (const mode of ["light", "full"]) {
@@ -143,4 +144,14 @@ it("uses Korean consistently for regional settings, names, counters and room cod
 	expect(friendsText("ko").friendCount(2)).toBe("친구 2명");
 	expect(historyText("ko").duration(98)).toBe("1시간 38분");
 	expect(historyText("ko").duration(60)).toBe("1시간");
+});
+
+it("resolves Italian variants and preserves room codes, names and counts", () => {
+	for (const tag of ["it", "it-IT", "IT_ch"]) expect(resolveLocale("auto", tag)).toBe("it");
+	expect(resolveLocale("it", "de-DE")).toBe("it");
+	expect(roomText("it").copyDigits("001 023")).toBe("Copia codice stanza 001 023");
+	expect(notificationsText("it").together("Nicolò & Zoé")).toContain("Nicolò & Zoé");
+	expect(friendsText("it").friendCount(1)).toBe("1 amico");
+	expect(friendsText("it").friendCount(2)).toBe("2 amici");
+	expect(historyText("it").duration(98)).toBe("1 h 38 min");
 });

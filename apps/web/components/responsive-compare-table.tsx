@@ -17,6 +17,7 @@ export type CompareTableRow = {
 const LABELS = {
   en: { feature: "Feature", yes: "Yes", no: "No", partial: "Partial" },
   ko: { feature: "기능", yes: "예", no: "아니요", partial: "일부" },
+  it: { feature: "Funzione", yes: "Sì", no: "No", partial: "In parte" },
   fr: { feature: "Fonctionnalité", yes: "Oui", no: "Non", partial: "En partie" },
   es: { feature: "Función", yes: "Sí", no: "No", partial: "Parcial" },
   de: { feature: "Funktion", yes: "Ja", no: "Nein", partial: "Teilweise" },

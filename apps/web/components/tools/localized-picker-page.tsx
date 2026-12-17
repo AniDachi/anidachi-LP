@@ -13,7 +13,7 @@ const lists = { main: MAIN_MOVIES, disney: DISNEY_MOVIES, netflix: NETFLIX_MOVIE
 const initial = { main: "q208108", disney: "q170035", netflix: "q111433290", anime: "t209867" };
 
 export function LocalizedPickerPage({ locale, list, heading, path, description, hint }: {
-  locale: "es" | "de" | "fr" | "ko" | "pt-BR";
+  locale: "es" | "de" | "fr" | "it" | "ko" | "pt-BR";
   list: MovieListId | "anime";
   heading: [string, string];
   path: string;
@@ -22,6 +22,7 @@ export function LocalizedPickerPage({ locale, list, heading, path, description, 
 }) {
   const pt = locale === "pt-BR";
   const es = locale === "es";
+  const it = locale === "it";
   const ko = locale === "ko";
   const fr = locale === "fr";
   const name = heading.join(" ");
@@ -32,7 +33,7 @@ export function LocalizedPickerPage({ locale, list, heading, path, description, 
   return (
     <main id="main-content" className="min-h-screen bg-ani-canvas">
       <ToolWebAppJsonLd name={name} description={description} url={path} />
-      <BreadcrumbJsonLd items={[{ name: pt ? "Início" : ko ? "홈" : fr ? "Accueil" : es ? "Inicio" : "Startseite", url: localizedPath("/", locale) }, { name: pt ? "Ferramentas" : ko ? "도구" : fr ? "Outils" : es ? "Herramientas" : "Tools", url: localizedPath("/tools", locale) }, { name, url: path }]} />
+      <BreadcrumbJsonLd items={[{ name: pt ? "Início" : it ? "Home" : ko ? "홈" : fr ? "Accueil" : es ? "Inicio" : "Startseite", url: localizedPath("/", locale) }, { name: pt ? "Ferramentas" : it ? "Strumenti" : ko ? "도구" : fr ? "Outils" : es ? "Herramientas" : "Tools", url: localizedPath("/tools", locale) }, { name, url: path }]} />
       <div className="mx-auto max-w-5xl px-4 py-10">
         {list === "anime" || !movies ? (
           <AnimePicker {...shared} first={seriesById(id)} total={ANIME_SERIES.length} showLength
@@ -55,6 +56,14 @@ export function LocalizedPickerPage({ locale, list, heading, path, description, 
             <p>Clique em “Compartilhar” e envie o link ao grupo. Seus amigos vão ver a mesma sugestão e poderão aceitar ou descartar o título. Depois, crie uma sala para assistir com eles.</p>
             <p>Confira se todos têm acesso ao título. A lista não verifica a disponibilidade atual por região ou assinatura. <Link href="/pt-br/app-para-assistir-filme-junto">Veja como sincronizar a reprodução</Link>.</p>
             <p><Link href="/pt-br/ferramentas">Todas as ferramentas</Link></p>
+          </> : it ? <>
+            <h2>Come scegliere il prossimo titolo</h2>
+            <p>{description} {hint}</p>
+            <p>Fai clic su «Tira i dadi» per un suggerimento. «Riprova» lascia il titolo nella lista. «Scarta» lo esclude da questa selezione. Puoi recuperarlo con «Ripristina titoli».</p>
+            <h2>Decidete insieme</h2>
+            <p>Fai clic su «Condividi» e invia il link al gruppo. Gli amici vedranno lo stesso suggerimento e potranno accettarlo o scartarlo. Poi crea una stanza per guardarlo insieme.</p>
+            <p>Controllate che tutti possano aprire lo stesso titolo. La lista non verifica in tempo reale la disponibilità per Paese o abbonamento. <Link href="/it/guardare-film-insieme">Come sincronizzare la riproduzione</Link>.</p>
+            <p><Link href="/it/strumenti">Tutti gli strumenti</Link></p>
           </> : ko ? <>
             <h2>작품 고르는 방법</h2>
             <p>{description} 필터를 선택한 다음 주사위를 굴리세요. 마음에 들지 않는 작품은 제외하고 다시 뽑을 수 있습니다.</p>

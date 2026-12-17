@@ -154,7 +154,7 @@ export async function POST(request: NextRequest) {
 		attributionMeta.siteLocale = currency === "brl" ? "pt-BR" : requestLanguageFromHeaders(request.headers);
 		// Freeze the return route with new reservations only. Retrying an old
 		// checkout must not change Stripe's idempotency parameters.
-		if (["de", "es", "fr", "ko"].includes(attributionMeta.siteLocale)) {
+		if (["de", "es", "fr", "it", "ko"].includes(attributionMeta.siteLocale)) {
 			attributionMeta.pricingReturn = attributionMeta.siteLocale + "_v1";
 		}
 		if (currency === "brl") attributionMeta.billingCurrency = "brl";

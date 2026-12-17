@@ -51,6 +51,12 @@ const COPY = {
     lead: <>멀리 있어도 친구와 Netflix, Prime Video, Disney+, Crunchyroll 등을 함께 볼 수 있어요.<br className="hidden md:inline" /> 방을 만들고 링크를 공유하세요. 친구는 무료로 참여할 수 있어요.</>,
     howItWorks: "사용 방법",
   },
+  it: {
+    h1: <>Film, serie e anime<br className="hidden md:inline" /> con gli amici, </>,
+    h1Accent: "in sincronia",
+    lead: <>Guarda Netflix, Prime Video, Disney+, Crunchyroll e altro con gli amici, anche a distanza.<br className="hidden md:inline" /> Crea una stanza e condividi il link. Gli amici partecipano gratis.</>,
+    howItWorks: "Come funziona",
+  },
   fr: {
     h1: <>Films, séries et animés<br className="hidden md:inline" /> avec tes amis, </>,
     h1Accent: "en synchro",
@@ -138,7 +144,7 @@ export function Hero({ locale = "en" }: { locale?: PageLocale } = {}) {
                   });
                 }}
               >
-                {locale === "ko" ? "방 만들기" : locale === "fr" ? "Créer un salon" : locale === "es" ? "Crear una sala" : pt ? "Adicionar ao Chrome" : de ? DE_INSTALL_CTA_LABEL : INSTALL_CTA_LABEL}
+                {locale === "it" ? "Crea stanza" : locale === "ko" ? "방 만들기" : locale === "fr" ? "Créer un salon" : locale === "es" ? "Crear una sala" : pt ? "Adicionar ao Chrome" : de ? DE_INSTALL_CTA_LABEL : INSTALL_CTA_LABEL}
               </InstallLink>
             </Button>
             <Button
@@ -162,7 +168,7 @@ export function Hero({ locale = "en" }: { locale?: PageLocale } = {}) {
           <StoreRatingLine className="mb-3" locale={locale} />
           <a href={locale === "en" ? "/room-code" : "/room-code?lang=" + locale}
             className="mb-2 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-ani-text underline decoration-ani-line underline-offset-4 hover:text-ani-progress">
-            {locale === "ko" ? "방 코드로 참여" : locale === "fr" ? "Rejoindre avec un code" : locale === "es" ? "Unirme con un código de sala" : pt ? "Entrar com o código da sala" : de ? "Mit Raumcode beitreten" : "Join with a room code"}
+            {locale === "it" ? "Entra con un codice" : locale === "ko" ? "방 코드로 참여" : locale === "fr" ? "Rejoindre avec un code" : locale === "es" ? "Unirme con un código de sala" : pt ? "Entrar com o código da sala" : de ? "Mit Raumcode beitreten" : "Join with a room code"}
           </a>
           <p className="mb-4 max-w-md text-sm text-ani-muted md:hidden">
             {locale !== "en"
@@ -173,7 +179,7 @@ export function Hero({ locale = "en" }: { locale?: PageLocale } = {}) {
           <JoinDiscordButton
             variant="hero"
             placement="hero"
-            label={locale === "ko" ? "Discord 참여" : locale === "fr" ? "Rejoins notre Discord" : locale === "es" ? "Únete a nuestro Discord" : pt ? "Participe do nosso Discord" : de ? "Zur Discord-Community" : undefined}
+            label={locale === "it" ? "Entra su Discord" : locale === "ko" ? "Discord 참여" : locale === "fr" ? "Rejoins notre Discord" : locale === "es" ? "Únete a nuestro Discord" : pt ? "Participe do nosso Discord" : de ? "Zur Discord-Community" : undefined}
             className="mt-1 h-auto min-h-0 border-0 bg-transparent px-0 py-2 text-sm font-medium text-ani-muted shadow-none hover:bg-transparent hover:text-ani-progress"
           />
         </div>

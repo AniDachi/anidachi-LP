@@ -20,13 +20,15 @@ const suggestions: Record<SiteLanguage, string> = {
 	de: "Auf Deutsch ansehen",
 	es: "Ver en español",
 	ko: "한국어로 보기",
+	it: "Visualizza in italiano",
 	fr: "Voir en français",
 	"pt-BR": "Ver em português",
 };
-const labels = { en: "Language", de: "Sprache", es: "Idioma", ko: "언어", fr: "Langue", "pt-BR": "Idioma" };
+const labels = { en: "Language", de: "Sprache", es: "Idioma", ko: "언어", it: "Lingua", fr: "Langue", "pt-BR": "Idioma" };
 const errors = {
 	en: "Could not save your language. Try again.",
 	ko: "언어를 저장하지 못했습니다. 다시 시도하세요.",
+	it: "Impossibile salvare la lingua. Riprova.",
 	fr: "Impossible d’enregistrer ta langue. Réessaie.",
 	es: "No se pudo guardar el idioma. Inténtalo de nuevo.",
 	de: "Sprache konnte nicht gespeichert werden. Bitte erneut versuchen.",
@@ -125,7 +127,7 @@ export function LanguageSwitcher({
 				>
 					{languages[lang]}
 					{homeOnly
-						? " · " + { en: "Home", de: "Startseite", es: "Inicio", ko: "홈", fr: "Accueil", "pt-BR": "Início" }[lang]
+						? " · " + { en: "Home", de: "Startseite", es: "Inicio", ko: "홈", it: "Home", fr: "Accueil", "pt-BR": "Início" }[lang]
 						: ""}
 					{compact && lang === current && <Check size={16} aria-hidden />}
 				</a>
@@ -203,7 +205,7 @@ export function LanguageSwitcher({
 					</button>
 					<button
 						type="button"
-						aria-label={{ en: "Dismiss", ko: "닫기", fr: "Fermer", es: "Cerrar", de: "Schließen", "pt-BR": "Fechar" }[current]}
+						aria-label={{ en: "Dismiss", it: "Chiudi", ko: "닫기", fr: "Fermer", es: "Cerrar", de: "Schließen", "pt-BR": "Fechar" }[current]}
 						className="p-2"
 						onClick={() => {
 							document.cookie = "ani_hide_language=1; Path=/; SameSite=Lax";

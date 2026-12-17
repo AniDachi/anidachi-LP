@@ -281,6 +281,7 @@ const PT: Copy = {
 };
 
 const koFree = "무료 채팅 제공. 음성 및 영상 통화는 Premium 필요";
+const itFree = "Chat di testo gratuita. Voce e video con Premium";
 const frFree = "Chat écrit gratuit. Voix et vidéo avec Premium";
 const KO: Copy = {
 	heading: "플랫폼별 함께 보기 방법",
@@ -327,6 +328,54 @@ const KO: Copy = {
 			description: "친구와 시리즈를 함께 보세요. 각자 자신의 지역에서 같은 에피소드를 이용할 수 있어야 합니다.",
 			teleparty: koFree,
 			own: { label: "HBO Max SharePlay", value: "광고 없는 요금제를 이용하는 Apple 기기에서만 가능" },
+		},
+	],
+};
+const IT: Copy = {
+	heading: "Come guardare insieme su ogni piattaforma",
+	tablist: "Scegli una piattaforma",
+	title: (name) => <>Guardate {name} insieme.<br /><span>Inizia gratis.</span></>,
+	guide: (name) => "Guida a " + name,
+	compare: (name) => "Modi per guardare " + name + " insieme",
+	ours: <><strong>Piano Free</strong> con chiamate in Chrome sul computer</>,
+	note: "Informazioni dalla guida di Teleparty consultata il 15 dicembre 2026.",
+	platforms: [
+		{
+			id: "netflix", name: "Netflix", hub: "/it/guardare-netflix-insieme",
+			description: "Aprite lo stesso film con i vostri account. AniDachi sincronizza la riproduzione e aggiunge chat, reazioni e chiamate. Free include 30 minuti al giorno per un massimo di 4 persone.",
+			teleparty: itFree,
+			own: { label: "Netflix", value: "Nessuna funzione integrata. Netflix Party era un’estensione indipendente che oggi si chiama Teleparty." },
+			secondary: { href: "/it/netflix-su-discord", label: "Guardare Netflix con Discord" },
+		},
+		{
+			id: "prime-video", name: "Prime Video", hub: "/it/guardare-prime-video-insieme",
+			description: "Scegli un titolo disponibile per tutto il gruppo e condividi il link. Ognuno avvia il video dal proprio account Prime Video.",
+			teleparty: itFree,
+			own: { label: "Amazon Watch Party", value: "Rimosso da Prime Video nel 2024" },
+		},
+		{
+			id: "crunchyroll", name: "Crunchyroll", hub: "/it/guardare-crunchyroll-insieme",
+			description: "Condividi l’episodio con gli amici. Ognuno sceglie la traccia audio e i sottotitoli. AniDachi sincronizza i lettori.",
+			teleparty: "Serve Premium per creare una stanza Crunchyroll",
+			own: { label: "SharePlay su Crunchyroll", value: "Solo su iPhone, iPad e Apple TV durante una chiamata FaceTime" },
+		},
+		{
+			id: "disney-plus", name: "Disney+", hub: "/it/guardare-disney-plus-insieme",
+			description: "Crea una stanza su Disney+ con l’estensione per Chrome. Chatta e reagisci sul video senza cambiare scheda.",
+			teleparty: itFree,
+			own: { label: "GroupWatch di Disney+", value: "Rimosso a settembre 2023" },
+		},
+		{
+			id: "youtube", name: "YouTube", hub: "/it/guardare-youtube-insieme",
+			description: "Apri la pagina completa di un video YouTube e invita gli amici. La riproduzione si risincronizza dopo la pubblicità.",
+			teleparty: itFree,
+			own: { label: "SharePlay su YouTube", value: "Solo su iPhone e iPad. Un utente Premium avvia la visione." },
+		},
+		{
+			id: "hbo-max", name: "HBO Max", hub: "/it/guardare-hbo-max-insieme",
+			description: "Guarda una serie con gli amici. Tutti devono avere accesso allo stesso episodio nella propria area geografica.",
+			teleparty: itFree,
+			own: { label: "SharePlay su HBO Max", value: "Solo su dispositivi Apple con un abbonamento senza pubblicità" },
 		},
 	],
 };
@@ -429,7 +478,7 @@ const ES: Copy = {
 	],
 };
 
-const COPY: Record<PageLocale, Copy> = { ko: KO, fr: FR, es: ES, en: EN, de: DE, "pt-BR": PT };
+const COPY: Record<PageLocale, Copy> = { ko: KO, it: IT, fr: FR, es: ES, en: EN, de: DE, "pt-BR": PT };
 export function PlatformWatchParty({ locale = "en" }: { locale?: PageLocale } = {}) {
 	const copy = COPY[locale];
 	const platforms = copy.platforms;

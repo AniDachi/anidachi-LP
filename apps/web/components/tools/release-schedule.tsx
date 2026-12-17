@@ -36,6 +36,11 @@ const LABELS = {
     untilLoaded: " (기기의 시간대를 확인하는 중입니다)",
     next: "다음 공개", passed: "예정 시각이 지났습니다",
   },
+  it: {
+    intl: "it-IT", myTime: "Ora locale", timeZone: "Fuso orario", shownIn: "Orari in",
+    untilLoaded: " finché il browser non rileva il tuo fuso orario",
+    next: "Prossima uscita", passed: "Orario previsto già trascorso",
+  },
   fr: {
     intl: "fr-FR", myTime: "Mon heure", timeZone: "Fuseau horaire", shownIn: "Horaires en",
     untilLoaded: " en attendant la détection de ton fuseau horaire",

@@ -1,6 +1,7 @@
 /** Register only complete catalogs. Use native names even when the UI is in another language. */
 export const languages = {
 	en: { name: "English", pricing: "/pricing", install: "/extension" },
+	it: { name: "Italiano", pricing: "/it/prezzi", install: "/it/estensione" },
 	ko: { name: "한국어", pricing: "/ko/pricing", install: "/ko/extension" },
 	fr: { name: "Français", pricing: "/fr/tarifs", install: "/fr/extension" },
 	es: { name: "Español", pricing: "/es/precios", install: "/es/extension" },

@@ -21,6 +21,9 @@ import { installLinkEmail } from "../install-link-email";
 import { de as germanRoom } from "../../../extension/src/i18n/de/room";
 import { fr as frenchRoom } from "../../../extension/src/i18n/fr/room";
 import { fr as frenchHistory } from "../../../extension/src/i18n/fr/history";
+import { it as italianRoom } from "../../../extension/src/i18n/it/room";
+import { it as italianHistory } from "../../../extension/src/i18n/it/history";
+import { italianMetadata } from "./it-metadata";
 import { ko as koreanRoom } from "../../../extension/src/i18n/ko/room";
 import { ko as koreanHistory } from "../../../extension/src/i18n/ko/history";
 import { koreanMetadata } from "./ko-metadata";
@@ -85,12 +88,12 @@ test("the website and extension agree on supported languages and personal destin
 	}
 });
 test("browser locale detection agrees with the extension for a single language", () => {
-	for (const tag of ["ko-KR", "KO_kr", "en-GB", "de-CH", "fr-CA", "es-419", "pt-BR", "PT_br", "pt-PT", "pt", "pt-AO", "it"]) {
+	for (const tag of ["ko-KR", "KO_kr", "en-GB", "de-CH", "fr-CA", "es-419", "pt-BR", "PT_br", "pt-PT", "pt", "pt-AO", "it", "IT_ch", "it-IT", "sv"]) {
 		assert.equal(browserLanguage(tag), resolveLocale("auto", tag), tag);
 	}
 });
 test("visitor override, own account, remembered choice, then supported browser language", () => {
-	const h = new Headers({ "accept-language": "it,pt-BR;q=0.8,de;q=0.4" });
+	const h = new Headers({ "accept-language": "ja,pt-BR;q=0.8,de;q=0.4" });
 	assert.equal(requestLanguageFromHeaders(h), "pt-BR");
 	h.set("cookie", preferenceCookie + "=en");
 	assert.equal(requestLanguageFromHeaders(h), "en");
@@ -114,7 +117,9 @@ test("visitor override, own account, remembered choice, then supported browser l
 	}
 	assert.equal(browserLanguage("fr;q=0,es"), "es");
 	assert.equal(browserLanguage("es;q=0,de"), "de");
-	assert.equal(browserLanguage("it,ja"), "en");
+	assert.equal(browserLanguage("it,ja"), "it");
+	assert.equal(browserLanguage("it;q=0,de"), "de");
+	assert.equal(browserLanguage("ja,nl"), "en");
 	assert.equal(language("pt-br"), "pt-BR");
 	assert.equal(language("__proto__"), undefined);
 });
@@ -229,4 +234,27 @@ test("Korean choices, help, personal links and transactional emails agree", () =
 		assert.match(body, /절대/);
 	}
 	assert.match(installLinkEmail("ko").text, /AniDachi 설치/);
+});
+
+test("Italian keeps personal links, pricing, help labels and email codes in sync", () => {
+	for (const tag of ["it", "it-IT", "IT_ch"]) assert.equal(browserLanguage(tag), "it");
+	assert.equal(browserLanguage("it;q=0,fr-CA"), "fr");
+	assert.equal(requestLanguageFromHeaders(new Headers({ "accept-language": "de" }), "it"), "it");
+	assert.equal(switchPath("/ko/pricing", "?billing=yearly", "#plus", "it"), "/it/prezzi?billing=yearly#plus");
+	assert.equal(switchPath("/extension", "?welcome=1", "#using", "it"), "/extension?welcome=1&lang=it#using");
+	assert.equal(switchPath("/room-code", "?code=001234", "", "it"), "/room-code?code=001234&lang=it");
+	assert.equal(italianMetadata("/pricing", "Prezzi", "Prezzi").alternates?.canonical, "/it/prezzi");
+	const tr = translator("it");
+	assert.equal(tr("{0} friend", 1), "1 amico");
+	assert.equal(tr("Up to {0} friends", 5), "Fino a 5 amici");
+	assert.equal(tr("{0} groups", 2), "2 gruppi");
+	assert.ok(tr("Click the AniDachi capsule. If playback is blocked, click Resume sync.").includes(italianRoom.resumeSync));
+	assert.ok(tr("Turn on Allow recording in AniDachi, then start watching. Your progress will appear here.").includes(italianHistory.save));
+	const mail = emailCodeMessage("001237", "it");
+	for (const body of [mail.html, mail.text]) {
+		assert.match(body, /001237/);
+		assert.match(body, /10 minuti/);
+		assert.match(body, /Non condividerlo/);
+	}
+	assert.match(installLinkEmail("it").text, /Installa AniDachi/);
 });

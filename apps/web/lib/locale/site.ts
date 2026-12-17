@@ -2,6 +2,7 @@ export const languages = {
 	en: "English",
 	de: "Deutsch",
 	es: "Español",
+	it: "Italiano",
 	ko: "한국어",
 	fr: "Français",
 	"pt-BR": "Português (Brasil)",
