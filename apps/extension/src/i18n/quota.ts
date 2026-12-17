@@ -1,5 +1,6 @@
 import { de } from "./de/quota";
 import { es } from "./es/quota";
+import { it } from "./it/quota";
 import { ko } from "./ko/quota";
 import { fr } from "./fr/quota";
 import { ptBR } from "./pt-BR/quota";
@@ -67,4 +68,4 @@ const en = {
 	plans: "View plans",
 };
 
-export const quotaText = defineMessages(en, { de, es, fr, ko, "pt-BR": ptBR });
+export const quotaText = defineMessages(en, { de, es, fr, it, ko, "pt-BR": ptBR });

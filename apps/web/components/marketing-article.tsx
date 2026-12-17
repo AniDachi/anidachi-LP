@@ -20,6 +20,7 @@ export function MarketingArticle({
   const labels = {
     en: { home: "Home", updated: "Last updated" },
     ko: { home: "홈", updated: "최종 수정일" },
+    it: { home: "Home", updated: "Ultimo aggiornamento" },
     fr: { home: "Accueil", updated: "Dernière mise à jour" },
     es: { home: "Inicio", updated: "Última actualización" },
     de: { home: "Startseite", updated: "Zuletzt aktualisiert" },

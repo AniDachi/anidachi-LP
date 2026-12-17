@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { languageAlternates, localizedPath } from "../hreflang";
 
-const openGraphLocales = { es: "es_ES", fr: "fr_FR", ko: "ko_KR" } as const;
+const openGraphLocales = { es: "es_ES", fr: "fr_FR", it: "it_IT", ko: "ko_KR" } as const;
 
 export function localizedMetadata(locale: keyof typeof openGraphLocales, en: string, title: string, description: string): Metadata {
   const url = localizedPath(en, locale);

@@ -1,4 +1,4 @@
-# German, Spanish, French and Korean website and extension candidate
+# German, Spanish, French, Korean and Italian website and extension candidate
 
 This local candidate extends the [website language plan](2026-12-09-website-localization.md) and supersedes the limited scope of the [German pilot](2026-11-12-german-localization-pilot.md). Public and Store publication are separate decisions.
 
@@ -37,3 +37,10 @@ This local candidate extends the [website language plan](2026-12-09-website-loca
 - Check /ko, /ko/extension, /ko/pricing, /room-code?lang=ko and all four pickers. Verify the language switcher, reciprocal alternates, Korean word wrapping, 6-digit codes starting with zero, and Chrome automatic/manual selection after restart. Check the guide against the extension’s actual controls. Keep provider preferences independent.
 - Apply `20261217190000_korean_site_language.sql` after the French migration. This extends `users_site_locale_check` without rewriting accounts. Verify a saved Korean preference on gated staging. Keep USD pricing and existing entitlements. New Korean checkout reservations use `ko_v1` for cancellation back to /ko/pricing with the selected period. Preserve original parameters on older retries.
 - Deliver only to staging. For rollback restore the prior extension and web build, retain the expanded database constraint and saved choices, and keep the ko_v1 mapping available throughout the retry window. Native review of billing, policy and listing copy and a separate release decision remain before public or Store publication.
+
+## Italian coverage and release checks
+
+- Use it (Italiano) for the site and extension, including it-IT and it-CH browser preferences. The 26 public paths use Italian slugs under /it. Verify reciprocal links, /it/prezzi, /it/estensione, /room-code?lang=it, the service guides and four pickers. Preserve provider titles, personal data and user messages. Keep the required TMDB notice in English.
+- Check singular and plural counts, decimal commas, automatic and manual language selection, six-digit invitations with leading zeroes, email codes, return paths, help and actual Chrome controls.
+- Apply 20261217210000_italian_site_language.sql after the Korean migration. It adds it to users_site_locale_check without changing existing rows. Verify the account preference on gated staging. Keep USD pricing and the selected billing period. Only new Italian checkout reservations use it_v1 to return to /it/prezzi.
+- Staging only. For rollback restore the last accepted website and extension builds, retaining the expanded database constraint, saved choices and it_v1 through the checkout retry window. Review policy, billing and Store wording with a native speaker before public release.

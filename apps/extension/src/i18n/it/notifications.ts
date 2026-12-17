@@ -1,0 +1,18 @@
+export const it = {
+	invitations: (count: number) => `${count} ${count === 1 ? "invito a una stanza" : "inviti a stanze"}`,
+	requests: (count: number) => `${count} ${count === 1 ? "richiesta di amicizia" : "richieste di amicizia"}`,
+	newInvites: (count: number) => `${count} ${count === 1 ? "nuovo invito" : "nuovi inviti"}`,
+	viewAll: "Apri AniDachi per visualizzarli.",
+	friendRequest: (name: string) => `${name} ti ha inviato una richiesta di amicizia`,
+	respond: "Apri AniDachi per rispondere.",
+	missed: (name: string) => `Hai perso un invito di ${name} a guardare insieme`,
+	view: "Apri AniDachi per visualizzarlo.",
+	group: (name: string) => `${name} ti ha invitato a guardare con un gruppo`,
+	together: (name: string) => `${name} ti ha invitato a guardare insieme`,
+	viewInvitation: "Apri AniDachi per vedere l’invito.",
+	readFailed: "Impossibile leggere le impostazioni delle notifiche",
+	updateFailed: "Impossibile aggiornare le impostazioni delle notifiche",
+	settingsFailed: "Errore nelle impostazioni delle notifiche",
+	enableFailed: "Impossibile attivare le notifiche",
+	disableFailed: "Impossibile disattivare le notifiche",
+};

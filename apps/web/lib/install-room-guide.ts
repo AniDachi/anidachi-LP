@@ -129,6 +129,42 @@ export const installRoomGuide = {
 		watching: "방장과 함께 재생",
 		replay: "예시 다시 보기",
 	},
+	it: {
+		title: "Come guardare video insieme",
+		create: "Crea una stanza",
+		toolbar: {
+			title: "Dall’estensione per Chrome",
+			text: "Da qualsiasi scheda apri AniDachi dal menu Estensioni di Chrome o dall’icona fissata. In Stanza scegli una piattaforma e fai clic su Crea stanza.",
+		},
+		site: {
+			title: "Dalla capsula AniDachi",
+			text: "Nel catalogo o nel lettore di una piattaforma supportata, apri la capsula mobile e fai clic su Crea stanza.",
+		},
+		invite: {
+			title: "Invita un amico",
+			intro: "Apri la capsula nel lettore. Il codice e il link sono anche nella scheda Stanza dell’estensione.",
+			actions: [
+				{ id: "copy", label: "Condividi il codice o il link", text: "Fai clic sull’icona verde del link. Copia il codice a sei cifre o il link di invito e invialo agli amici." },
+				{ id: "friends", label: "Invita amici e gruppi", text: "Apri Amici o Gruppi e fai clic su Invita accanto al nome." },
+			],
+		},
+		join: {
+			title: "Entra con un codice o un link",
+			text: "Inserisci le sei cifre nella scheda Stanza e fai clic sulla freccia. Puoi farlo anche sul sito. Se hai ricevuto un link, aprilo direttamente.",
+			hint: "Segui le istruzioni dell’invito. Se necessario, installa l’estensione, accedi e riapri l’invito. Il codice funziona finché la stanza è aperta.",
+			link: "Inserisci codice stanza",
+		},
+		guest: {
+			title: "Torna al video di chi ospita",
+			text: "Puoi lasciare il video senza uscire dalla stanza. Fai clic su «Torna al video» accanto alla capsula per riprendere dallo stesso punto di chi ospita.",
+		},
+		host: "Se ospiti tu, fai clic su Sincronizza ora nella capsula per riportare il gruppo al tuo punto del video.",
+		controls: "Comandi del lettore",
+		guestView: "Vista ospite",
+		returnHint: "Se vedi solo l’icona verde di riproduzione, passaci sopra con il puntatore per mostrare «Torna al video».",
+		watching: "Visione con chi ospita",
+		replay: "Rivedi l’esempio",
+	},
 	fr: {
 		title: "Comment regarder des vidéos ensemble",
 		create: "Créer un salon",

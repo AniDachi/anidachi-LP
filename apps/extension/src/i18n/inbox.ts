@@ -1,5 +1,6 @@
 import { de } from "./de/inbox";
 import { es } from "./es/inbox";
+import { it } from "./it/inbox";
 import { ko } from "./ko/inbox";
 import { fr } from "./fr/inbox";
 import { ptBR } from "./pt-BR/inbox";
@@ -47,4 +48,4 @@ const en = {
 	hoursAgo: (count: number) => `${count}h ago`,
 };
 
-export const inboxText = defineMessages(en, { de, es, fr, ko, "pt-BR": ptBR });
+export const inboxText = defineMessages(en, { de, es, fr, it, ko, "pt-BR": ptBR });

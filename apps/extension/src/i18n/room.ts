@@ -1,5 +1,6 @@
 import { de } from "./de/room";
 import { es } from "./es/room";
+import { it } from "./it/room";
 import { ko } from "./ko/room";
 import { fr } from "./fr/room";
 import { ptBR } from "./pt-BR/room";
@@ -155,4 +156,4 @@ const en = {
 	currentResource: "Current resource",
 };
 
-export const roomText = defineMessages(en, { de, es, fr, ko, "pt-BR": ptBR });
+export const roomText = defineMessages(en, { de, es, fr, it, ko, "pt-BR": ptBR });

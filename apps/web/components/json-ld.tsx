@@ -88,6 +88,13 @@ const appCopy = {
     free: "친구의 방에 무료로 참여하세요. Free에서는 매일 30분씩 최대 4명이 참여하는 방을 만들 수 있습니다.",
     monthly: (plan: string) => "월간 구독 " + plan + ". 연간 결제도 가능합니다.",
   },
+  it: {
+    sync: "Riproduzione sincronizzata su ",
+    features: ["Chat e reazioni", "Chiamate audio e video", "Inviti tramite link", "Cronologia personale"],
+    description: "Guarda film e serie in sincronia con gli amici, con chat, reazioni e chiamate. Free include 30 minuti al giorno per ospitare fino a 4 persone. Per salvare la cronologia servono Plus o Pro e il tuo consenso nell’estensione.",
+    free: "Partecipa gratis alle stanze degli amici. Con Free puoi ospitare fino a 4 persone per 30 minuti al giorno.",
+    monthly: (plan: string) => "Abbonamento mensile " + plan + ". La fatturazione annuale è disponibile anche nella pagina dei prezzi.",
+  },
   fr: {
     sync: "Lecture synchronisée sur ",
     features: ["Chat et réactions", "Appels audio et vidéo", "Invitations par lien", "Historique personnel"],

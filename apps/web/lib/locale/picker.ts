@@ -160,6 +160,74 @@ export const animeEs = {
   guide: () => undefined,
 };
 
+const itLabels: Record<string, string> = {
+  Genre: "Genere", Action: "Azione", Adventure: "Avventura", Animation: "Animazione", Comedy: "Commedia",
+  Drama: "Drammatico", Family: "Per famiglie", Fantasy: "Fantasy", Horror: "Horror", Musical: "Musical",
+  Romance: "Romantico", "Sci-fi": "Fantascienza", "Thriller/Crime": "Thriller/Poliziesco", "War/Western": "Guerra/Western",
+  Sports: "Sport", "Mystery/Thriller": "Giallo/Thriller", "Slice of life": "Vita quotidiana", Isekai: "Isekai",
+  "Disney animation": "Animazione Disney", "Live action": "Live action", "Before 1990": "Prima del 1990",
+  "Under 90 min": "Meno di 90 min", "90 to 120 min": "Da 90 a 120 min", "Over 120 min": "Oltre 120 min",
+  "Up to 13 episodes": "Fino a 13 episodi", "14 to 26 episodes": "Da 14 a 26 episodi",
+  "27 to 100 episodes": "Da 27 a 100 episodi", "Over 100 episodes": "Oltre 100 episodi",
+  "G only": "Solo G", "PG or lower": "Fino a PG", "PG-13 or lower": "Fino a PG-13",
+};
+function itLabel(value: string) {
+  return itLabels[value] ?? value.replace(/^(\d{4})s$/, "Anni $1");
+}
+function itEpisodes(s: Series) {
+  return s.episodes.toLocaleString("it") + (s.ongoing ? "+ episodi" : s.episodes === 1 ? " episodio" : " episodi");
+}
+const it: typeof en = {
+  option: itLabel,
+  onlyMatch: "Un solo risultato. Prova a usare meno filtri.",
+  accept: (name) => "Ci sto! Guardiamo " + name + " insieme.",
+  offer: (name, invite) => invite + " · " + name + ". Ti va o scegliamo altro?",
+  accepted: "Risposta copiata. Incollala nella chat per confermare.",
+  copied: () => "Link e titolo copiati. Gli amici possono accettare o scartare il suggerimento.",
+  manual: "Copia questo testo e invialo agli amici.",
+  watchTogether: "Guarda con gli amici", watch: "Guarda", startOver: "Ricomincia",
+  again: "Riprova", roll: "Tira i dadi", keep: "Accetta e rispondi", send: "Condividi",
+  collection: "Raccolta", anyGenre: "Tutti i generi", anyCollection: "Tutte le raccolte",
+  decade: "Decennio", anyDecade: "Tutti i decenni", length: "Durata", anyLength: "Tutte le durate",
+  age: "Classificazione per età", rating: "Età", anyRating: "Tutte le età",
+  kept: "Il tuo amico ha accettato il suggerimento", offered: "Un amico ti propone questo titolo",
+  result: "Il nostro suggerimento", prompt: "Cosa guardiamo stasera?",
+  empty: () => "Nessun risultato", widen: () => "Usa meno filtri o ricomincia con tutti i titoli.",
+  failed: () => "Impossibile caricare la lista. Ricarica la pagina per riprovare.",
+  link: "Link al suggerimento", hidden: "Il filtro esclude i film senza classificazione statunitense nella nostra lista.",
+  veto: "Scarta", vetoed: "Titoli scartati", clear: "Ripristina titoli",
+  watchTitle: (title) => "Guarda " + title + " con gli amici",
+  price: "Free include 30 minuti al giorno per un massimo di 4 persone. Con Plus o Pro non hai limiti giornalieri. Gli amici partecipano gratis.",
+  plans: "Vedi i piani", where: "Su quale piattaforma?",
+  access: (platform) => "Il catalogo non viene verificato in tempo reale. Assicurati che tutti possano aprire il titolo su " + platform + ".",
+  install: "Installa AniDachi in Chrome sul computer.",
+  open: (title, platform, hulu) => "Apri " + title + (hulu ? " nella sezione Hulu di Disney+" : " su " + platform) + ". Ognuno deve avere il proprio accesso.",
+  create: "Crea una stanza dal lettore e invia il link agli amici. AniDachi sincronizza i video.",
+  cta: () => "Installa AniDachi",
+};
+const itSummaries: Record<string, string> = {
+  q208108: "Un giovane si finge pilota, medico e avvocato. Un agente dell’FBI si mette sulle sue tracce.",
+  q170035: "Un ratto con la passione per la cucina e un giovane aiutante uniscono le forze in un famoso ristorante di Parigi.",
+  q111433290: "Un cacciatore di mostri e una passeggera clandestina si avventurano in mare aperto alla ricerca di creature gigantesche.",
+  t209867: "Un’elfa sopravvive agli amici. Parte per un nuovo viaggio per conoscere meglio chi l’ha accompagnata in passato.",
+};
+export const movieIt = {
+  nouns: ["film", "film"] as [string, string],
+  invite: "Un film per la nostra serata",
+  facts: (m: Movie) => [m.year, m.minutes + " min", m.rating, itLabel(m.genre)],
+  announce: (m: Movie) => "Film estratto · " + m.title + " (" + m.year + ")",
+  runtime: (m: Movie) => "Il film dura " + m.minutes + " minuti.",
+  summary: (m: Movie) => itSummaries[m.id] ?? "Per questo film servono " + m.minutes + " minuti.",
+};
+export const animeIt = {
+  nouns: ["anime", "anime"] as [string, string],
+  invite: "Un anime per la nostra serata",
+  facts: (s: Series) => [s.year, itEpisodes(s), s.genres.map(itLabel).join(", ")],
+  announce: (s: Series) => "Anime estratto · " + s.title + " (" + s.year + "), " + itEpisodes(s),
+  runtime: () => "Di solito un episodio dura circa 24 minuti.",
+  summary: (s: Series) => itSummaries[s.id] ?? (s.ongoing ? "La serie è in corso o sono previsti nuovi episodi." : "Con tre episodi a sera puoi finirla in " + (s.episodes <= 3 ? "una sera." : Math.ceil(s.episodes / 3) + " sere.")),
+  guide: () => undefined,
+};
 const koLabels: Record<string, string> = {
   Genre: "장르", Animation: "애니메이션", Musical: "뮤지컬", Isekai: "이세계", Action: "액션", Adventure: "모험", Comedy: "코미디", Family: "가족", Fantasy: "판타지",
   Horror: "공포", "Sci-fi": "SF", "War/Western": "전쟁/서부극", Drama: "드라마", Romance: "로맨스",
@@ -366,7 +434,7 @@ export const animePt = {
   summary: (s: Series) => ptSummaries[s.id] ?? (s.ongoing ? "A série está em andamento ou tem novos episódios anunciados." : "A três episódios por noite, você termina em " + Math.ceil(s.episodes / 3) + (s.episodes > 3 ? " noites." : " noite.")),
   guide: () => undefined,
 };
-export const pickerCopy = { en, de, es, fr, ko, "pt-BR": pt };
+export const pickerCopy = { en, de, es, fr, it, ko, "pt-BR": pt };
 export type PickerLocale = keyof typeof pickerCopy;
 
 export const movieDe = {
