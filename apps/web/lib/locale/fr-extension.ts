@@ -14,7 +14,7 @@ export const frExtensionUsingSteps = [
   { name: "Salon", text: "Dans Réglages → Salon, choisis l’état initial de la caméra et du micro. L’option « " + settings.lastUsed + " » conserve tes derniers choix." },
 ];
 export const frExtensionInstallFaq = [
-  { question: "Quelles plateformes sont compatibles ?", answer: "AniDachi synchronise les vidéos à la demande sur " + homePlatformList("fr") + ". Hulu est accessible via Disney+. Chacun doit avoir accès au même contenu dans sa région." },
+  { question: "Quelles plateformes sont compatibles ?", answer: "AniDachi synchronise les vidéos à la demande sur " + homePlatformList("fr") + ". Chacun doit avoir accès au même contenu dans sa région." },
   { question: "Faut-il installer l’extension ?", answer: "Oui. Chaque participant installe AniDachi dans Chrome sur son ordinateur. Depuis ton téléphone, tu peux t’envoyer le lien d’installation." },
   { question: "Comment épingler l’icône AniDachi ?", answer: "Ouvre le menu Extensions de Chrome et clique sur l’épingle à côté d’AniDachi." },
   { question: "Comment utiliser un code ?", answer: "Ouvre Salon dans l’extension ou saisis les six chiffres sur le site AniDachi. Le code fonctionne tant que le salon est ouvert." },

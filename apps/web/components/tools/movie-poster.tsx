@@ -27,6 +27,6 @@ export function MoviePoster({ title, emoji, path, locale = "en" }: { locale?: st
   }
   return (
     // eslint-disable-next-line @next/next/no-img-element -- see above
-    <img {...sources(path)} alt={locale === "pt-BR" ? "Pôster de " + title : locale === "it" ? "Locandina di " + title : locale === "ko" ? title + " 포스터" : locale === "fr" ? "Affiche de " + title : locale === "es" ? "Cartel de " + title : locale === "de" ? "Poster zu " + title : `${title} poster`} width={342} height={513} fetchPriority="high" onError={() => setFailed(true)} />
+    <img {...sources(path)} alt={locale === "pt-BR" ? "Pôster de " + title : locale === "ko" ? title + " 포스터" : locale === "fr" ? "Affiche de " + title : locale === "it" ? "Locandina di " + title : locale === "es" ? "Cartel de " + title : locale === "de" ? "Poster zu " + title : `${title} poster`} width={342} height={513} fetchPriority="high" onError={() => setFailed(true)} />
   );
 }

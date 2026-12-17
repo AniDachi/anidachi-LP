@@ -30,6 +30,7 @@ const week: ScheduleWeek = {
     ...slot,
     watchSlug: undefined,
     episode: slot.episode?.replace(/^Ep /, "Folge "),
+    note: slot.note === "Final episode" ? "Letzte Folge" : slot.note,
   })),
 };
 const showCount = week.slots.length;

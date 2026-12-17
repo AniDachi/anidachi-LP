@@ -4,6 +4,8 @@ Use these listings for the release with six-digit invitations. Keep the current 
 
 Name at most four streaming brands in each description, once each, plus "and more" and the directory link. The Store rejected the listing twice on 29 Nov 2026 for naming more (Keyword Spam: at most five sites or brands). Show the other logos in screenshots.
 
+Saving new watch history needs Plus or Pro (`historyEnabled` in `packages/protocol/src/commercial-policy.ts`), so every description says so.
+
 Chrome reads the title and summary from the package. The source files are [English](../../extension/public/_locales/en/messages.json), [Deutsch](../../extension/public/_locales/de/messages.json), [Español](../../extension/public/_locales/es/messages.json), [Français](../../extension/public/_locales/fr/messages.json), [Italiano](../../extension/public/_locales/it/messages.json), [한국어](../../extension/public/_locales/ko/messages.json) and [Português (Brasil)](../../extension/public/_locales/pt_BR/messages.json). Keep the approved English wording. The browser controls the store and toolbar language. The in-app preference changes the extension interface independently.
 
 In the [store listing editor](https://developer.chrome.com/docs/webstore/cws-dashboard-listing), select each language and paste only its detailed description below. Localized screenshots are optional. Use the matching interface language, sample accounts and expired invitations. Keep existing global artwork unless replacing it deliberately. Select deferred publication when submitting.
@@ -29,7 +31,7 @@ How to watch together
 2. Send your friends the invite link or the six-digit room code. They can enter the code in the extension or at https://www.anidachi.app/room-code.
 3. Pick a video and press play. When you pause or skip ahead, playback stays in sync for the room.
 
-You can save your watch history and pick up where you left off. To change the extension language, open Settings and choose English, Deutsch, 한국어, Italiano, Español, Français, Português (Brasil) or Automatic.
+With Plus or Pro, you can save your watch history and pick up where you left off. To change the extension language, open Settings and choose English, Deutsch, 한국어, Español, Français, Italiano, Português (Brasil) or Automatic.
 
 AniDachi works with Netflix, Prime Video, Disney+, YouTube and more. See every supported service at https://www.anidachi.app/watch-party-app
 
@@ -61,7 +63,7 @@ Como assistir com amigos
 2. Envie o link do convite ou o código de seis dígitos. Seus amigos podem digitar o código na extensão ou em https://www.anidachi.app/room-code.
 3. Escolha um vídeo e dê o play. Quando você pausa ou avança, o vídeo acompanha a mudança para todos na sala.
 
-Você pode salvar o histórico e continuar de onde parou. Para mudar o idioma da extensão, abra Configurações e escolha Português (Brasil), Deutsch, 한국어, Italiano, Español, Français, English ou Automático.
+Com Plus ou Pro, você pode salvar o histórico e continuar de onde parou. Para mudar o idioma da extensão, abra Configurações e escolha Português (Brasil), Deutsch, 한국어, Español, Français, Italiano, English ou Automático.
 
 O AniDachi funciona com Netflix, Prime Video, Disney+, YouTube e muito mais. Veja todos os serviços em https://www.anidachi.app/watch-party-app
 
@@ -93,7 +95,7 @@ So startet ihr eure Watchparty
 2. Schicke deinen Freunden den Einladungslink oder den sechsstelligen Raumcode. Sie können den Code in der Erweiterung oder auf https://www.anidachi.app/room-code eingeben.
 3. Wähle ein Video und starte die Wiedergabe. Wenn du pausierst oder vorspulst, bleiben alle im Raum an derselben Stelle.
 
-Du kannst deinen Verlauf speichern und später dort weiterschauen, wo du aufgehört hast. Unter „Einstellungen“ findest du die Sprachauswahl mit Deutsch, 한국어, Italiano, English, Español, Français, Português (Brasil) und „Automatisch (Chrome)“.
+Mit Plus oder Pro kannst du deinen Verlauf speichern und später dort weiterschauen, wo du aufgehört hast. Unter „Einstellungen“ findest du die Sprachauswahl mit Deutsch, 한국어, English, Español, Français, Italiano, Português (Brasil) und „Automatisch (Chrome)“.
 
 AniDachi funktioniert mit Netflix, Prime Video, Disney+, YouTube und weiteren Diensten. Die ganze Liste findest du auf https://www.anidachi.app/de/watchparty-app
 
@@ -108,7 +110,7 @@ AniDachi ist unabhängig von den genannten Streamingdiensten.
 
 **Nombre**
 
-AniDachi para ver películas, series y anime juntos
+AniDachi: Watch Party para ver películas, series y anime juntos
 
 **Descripción breve**
 
@@ -125,9 +127,9 @@ Cómo empezar
 2. Envía el enlace de invitación o el código de seis dígitos a tus amigos. Pueden introducir el código en la extensión o en https://www.anidachi.app/room-code?lang=es
 3. Elige un video e inicia la reproducción. Cuando pauses o avances, todos seguirán en el mismo punto.
 
-Con Plus o Pro puedes guardar tu historial y continuar donde lo dejaste. Para cambiar el idioma de la extensión, abre Ajustes y elige Español, Français, Deutsch, 한국어, Italiano, English, Português (Brasil) o Automático (Chrome).
+Con Plus o Pro puedes guardar tu historial y continuar donde lo dejaste. Para cambiar el idioma de la extensión, abre Ajustes y elige Español, Français, Deutsch, 한국어, English, Italiano, Português (Brasil) o Automático (Chrome).
 
-AniDachi funciona con Netflix, Prime Video, Disney+, YouTube y más. Consulta la lista completa en https://www.anidachi.app/es/ver-peliculas-juntos
+AniDachi funciona con Netflix, Prime Video, Disney+, YouTube y más. Consulta la lista completa en https://www.anidachi.app/es/app-para-ver-peliculas-juntos
 
 Todos necesitan la extensión y acceso propio al video. La disponibilidad depende de la región y de cada suscripción. AniDachi no incluye suscripciones de streaming ni transmite tu pantalla.
 
@@ -140,7 +142,7 @@ AniDachi es independiente de las plataformas de streaming mencionadas.
 
 **Nom**
 
-AniDachi pour regarder des films, séries et animés ensemble
+AniDachi: Watch Party pour regarder films, séries et animés
 
 **Description courte**
 
@@ -157,7 +159,7 @@ Pour commencer
 2. Envoie à tes amis le lien d’invitation ou le code à six chiffres. Ils peuvent saisir le code dans l’extension ou sur https://www.anidachi.app/room-code?lang=fr
 3. Choisis une vidéo et lance la lecture. Quand tu fais une pause ou avances dans la vidéo, la lecture reste synchronisée pour tout le salon.
 
-Avec Plus ou Pro, tu peux enregistrer ton historique et reprendre la lecture là où tu t’es arrêté. Dans Réglages, choisis Français, Deutsch, 한국어, Italiano, English, Español, Português (Brasil) ou Automatique (Chrome).
+Avec Plus ou Pro, tu peux enregistrer ton historique et reprendre la lecture là où tu t’es arrêté. Dans Réglages, choisis Français, Deutsch, 한국어, English, Español, Italiano, Português (Brasil) ou Automatique (Chrome).
 
 AniDachi fonctionne avec Netflix, Prime Video, Disney+, YouTube et bien d’autres services. Retrouve la liste complète sur https://www.anidachi.app/fr/regarder-des-films-ensemble
 
@@ -172,7 +174,7 @@ AniDachi est indépendant des plateformes de streaming mentionnées.
 
 **이름**
 
-AniDachi - 영화, 드라마, 애니메이션 함께 보기
+AniDachi: 영화·드라마·애니 같이보기 (Watch Party)
 
 **간단한 설명**
 
@@ -181,30 +183,30 @@ AniDachi - 영화, 드라마, 애니메이션 함께 보기
 ### 상세 설명
 
 ```text
-친구와 멀리 떨어져 있어도 같은 장면에서 함께 웃을 수 있어요. AniDachi가 재생 위치를 맞춰 주니 영화를 보면서 바로 채팅하고, 이모지로 반응하고, 음성이나 영상으로 이야기하세요.
+친구와 멀리 떨어져 있어도 같은 장면에서 같이 웃을 수 있어요. AniDachi가 재생 위치를 맞춰 주니 영화를 보면서 바로 채팅하고, 이모지로 반응하고, 음성이나 영상으로 이야기하세요.
 
 시작하는 방법
 
 1. 컴퓨터의 Chrome에 AniDachi를 설치하고 로그인하세요. 확장 프로그램의 방 탭에서 플랫폼을 선택하거나 플레이어에서 AniDachi 캡슐을 열고 ‘방 만들기’를 누르세요.
 2. 친구에게 초대 링크나 6자리 코드를 보내세요. 친구는 확장 프로그램이나 https://www.anidachi.app/room-code?lang=ko 에서 코드를 입력할 수 있어요.
-3. 함께 볼 영상을 재생하세요. 방장이 일시 정지하거나 다른 장면으로 이동하면 친구들의 재생 위치도 맞춰집니다.
+3. 같이 볼 영상을 재생하세요. 방장이 일시 정지하거나 다른 장면으로 이동하면 친구들의 재생 위치도 맞춰져요.
 
-Plus 또는 Pro에서는 시청 기록을 저장하고 보던 위치부터 이어 볼 수 있어요. 설정에서 한국어, Italiano, English, Deutsch, Español, Français, Português (Brasil) 또는 자동(Chrome)을 선택하세요.
+Plus 또는 Pro에서는 시청 기록을 저장하고 보던 위치부터 이어 볼 수 있어요. 설정에서 한국어, English, Deutsch, Español, Français, Italiano, Português (Brasil) 또는 자동(Chrome)을 선택하세요.
 
-Netflix, Prime Video, Disney+, YouTube 등 다양한 서비스를 지원합니다. 전체 목록은 https://www.anidachi.app/ko/watch-party-app 에서 확인하세요.
+넷플릭스, 유튜브, 디즈니+, 크런치롤 등을 지원해요. 자세한 안내는 https://www.anidachi.app/ko/guides 에서 확인하세요.
 
-모두 확장 프로그램을 설치하고 각자 같은 영상을 재생할 수 있어야 해요. 시청 가능 여부는 지역과 구독에 따라 다릅니다. AniDachi는 스트리밍 서비스 구독을 제공하거나 화면을 공유하지 않습니다.
+모두 확장 프로그램을 설치하고 각자 같은 영상을 재생할 수 있어야 해요. 시청 가능 여부는 지역과 구독에 따라 달라요. AniDachi는 스트리밍 서비스 구독을 제공하거나 화면을 공유하지 않아요.
 
-친구의 방에 참여하는 것은 무료입니다. Free에서는 방장을 포함해 최대 4명이 하루 30분 동안 함께 시청할 수 있어요. Plus와 Pro는 하루 시간 제한이 없습니다.
+친구의 방에 참여하는 것은 무료예요. Free에서는 방장을 포함해 최대 4명이 하루 30분 동안 같이 볼 수 있어요. Plus와 Pro는 하루 시간 제한이 없어요.
 
-AniDachi는 위에 언급된 스트리밍 서비스와 독립적으로 운영됩니다.
+AniDachi는 위에 언급된 스트리밍 서비스와 독립적으로 운영돼요.
 ```
 
 ## Italiano
 
 **Nome**
 
-AniDachi - Guarda film, serie e anime insieme agli amici
+AniDachi: Watch Party per guardare film, serie e anime insieme
 
 **Descrizione breve**
 
@@ -223,7 +225,7 @@ Come guardare insieme
 
 Con Plus o Pro puoi salvare la cronologia e riprendere da dove avevi interrotto. Per cambiare lingua, apri Impostazioni e scegli Italiano, English, Deutsch, Español, Français, 한국어, Português (Brasil) o Automatica (Chrome).
 
-AniDachi funziona con Netflix, Prime Video, Disney+, YouTube e altri servizi. Trovi l’elenco completo su https://www.anidachi.app/it/guardare-film-insieme
+AniDachi funziona con Netflix, Prime Video, Disney+, YouTube e altri servizi. Trovi l’elenco completo su https://www.anidachi.app/it/app-per-vedere-film-insieme
 
 Ogni partecipante deve installare l’estensione e avere il proprio accesso al video. La disponibilità varia in base all’area geografica e all’abbonamento. AniDachi non fornisce abbonamenti ai servizi di streaming e non condivide lo schermo.
 

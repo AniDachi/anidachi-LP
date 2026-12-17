@@ -11,8 +11,8 @@ export default function Page() {
       <h2>Trova un film</h2>
       <ul className="list-disc space-y-2 pl-6">
         <li><Link href="/it/strumenti/film-casuale">Un film a caso</Link> in base a genere, durata e classificazione per età negli Stati Uniti.</li>
-        <li><Link href="/it/strumenti/film-netflix-casuale">Un film Netflix a caso</Link> in base al tempo che hai a disposizione.</li>
-        <li><Link href="/it/strumenti/film-disney-casuale">Un film Disney a caso</Link> per universo narrativo e decennio.</li>
+        <li><Link href="/it/strumenti/film-casuale-netflix">Un film Netflix a caso</Link> in base al tempo che hai a disposizione.</li>
+        <li><Link href="/it/strumenti/film-casuale-disney">Un film Disney a caso</Link> per universo narrativo e decennio.</li>
       </ul>
       <h2>Scegli un anime o controlla le uscite</h2>
       <p>Il <Link href="/it/strumenti/anime-casuale">selettore di anime</Link> permette di limitare il numero di episodi. Il <Link href="/it/strumenti/calendario-crunchyroll">calendario di Crunchyroll</Link> mostra le prossime date di uscita.</p>

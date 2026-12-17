@@ -1,3 +1,4 @@
+import { englishPath, isUnreleasedPath } from "./lib/hreflang";
 import { language, sharedPage, visitCookie } from "./lib/locale/site";
 import { parseMaintenanceMode, maintenanceHttpResponse } from "@anidachi/protocol";
 import { type NextRequest, NextResponse } from "next/server";
@@ -248,11 +249,29 @@ function maintenanceResponse(request: NextRequest): NextResponse {
   );
 }
 
+/**
+ * Production answers a localized page whose release wave isn't out (lib/locale/release.ts) with 404.
+ * The extension links each language's pricing and install page, so those open in English instead.
+ */
+function unreleasedPageResponse(request: NextRequest): NextResponse | undefined {
+  const pathname = request.nextUrl.pathname;
+  if (!isUnreleasedPath(pathname)) return;
+  const en = englishPath(pathname);
+  if (en === "/pricing" || en === "/extension") {
+    const url = request.nextUrl.clone();
+    url.pathname = en;
+    return withNoindexHeaders(NextResponse.redirect(url, 307));
+  }
+  return withNoindexHeaders(NextResponse.rewrite(new URL("/__anidachi/not-released", request.url)));
+}
+
 export async function middleware(request: NextRequest) {
   // No staging, auth refresh, cookies or application handler runs while closed.
   if (parseMaintenanceMode(process.env.ANIDACHI_MAINTENANCE_MODE) === "closed") {
     return maintenanceResponse(request);
   }
+  const unreleased = unreleasedPageResponse(request);
+  if (unreleased) return unreleased;
   const pathname = request.nextUrl.pathname;
   const currentPath = `${pathname}${request.nextUrl.search}`;
   const config = await getStagingAccessConfig();

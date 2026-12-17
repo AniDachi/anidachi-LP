@@ -15,7 +15,7 @@ export default function Page() {
       <h2>Guías por plataforma</h2>
       <SpanishPlatformLinks />
       <h2>Llamadas, sonido y problemas de reproducción</h2>
-      <p>Si la pantalla queda negra al compartir Netflix, consulta la <Link href="/es/netflix-en-discord">guía de Netflix en Discord</Link>. Si ya están en un canal de voz, pueden <Link href="/es/ver-videos-en-discord">usar Discord y AniDachi a la vez</Link>.</p>
+      <p>Si la pantalla queda negra al compartir Netflix, consulta la <Link href="/es/como-transmitir-netflix-en-discord">guía de Netflix en Discord</Link>. Si ya están en un canal de voz, pueden <Link href="/es/discord-watch-party">usar Discord y AniDachi a la vez</Link>.</p>
       <p>Si escuchas el audio dos veces, usa un solo chat de voz y auriculares. Si falta la cámara o el micrófono, revisa los permisos del navegador y del sistema operativo. Consulta los <Link href="/es/extension#using">controles del reproductor</Link> para elegir tus dispositivos.</p>
       <p>Si alguien no encuentra un episodio, comparen temporada, número, versión y acceso de cada cuenta. Abran el video por separado y vuelvan a usar la invitación. Si el problema continúa, <Link href="/contact">escríbenos</Link>. No envíes códigos de inicio de sesión ni enlaces privados de salas.</p>
       <h2>Qué ver hoy</h2>

@@ -1,5 +1,7 @@
 "use client";
 import { useTranslate } from "@/components/message";
+import { useSiteLanguage } from "@/components/site-language";
+import type { SiteLanguage } from "@/lib/locale/site";
 
 import type {PrimeNavigation} from "@anidachi/protocol";
 
@@ -14,6 +16,17 @@ import {
 import { api, ApiError } from "@/lib/client-api";
 import { WATCH_HISTORY_OWNER_HEADER } from "@/lib/watch-history-owner";
 import { useAccountScrollRestoration, useAccountViewState } from "@/components/account/account-workspace-state";
+
+/** Nouns inserted into the counted messages: [one change, changes, one episode, episodes]. */
+const COUNT_NOUNS: Record<SiteLanguage, readonly [string, string, string, string]> = {
+  en: ["change", "changes", "entry", "entries"],
+  de: ["Änderung", "Änderungen", "Folge", "Folgen"],
+  es: ["cambio", "cambios", "episodio", "episodios"],
+  fr: ["modification", "modifications", "épisode", "épisodes"],
+  it: ["modifica", "modifiche", "episodio", "episodi"],
+  ko: ["변경 사항", "변경 사항", "에피소드", "에피소드"],
+  "pt-BR": ["alteração", "alterações", "episódio", "episódios"],
+};
 
 export type HistoryPlatform = "all" | WatchHistoryItem["provider"];
 type Props = {
@@ -140,6 +153,7 @@ function TitleInspector({ item, owner, generation, canEdit, busy, onEdited, onDr
   item: WatchHistoryItem; handle: React.RefObject<InspectorHandle | null>; onClose(): void; onNavigate(action: () => void): void;
 }) {
   const tr = useTranslate();
+  const nouns = COUNT_NOUNS[useSiteLanguage()];
   const [data, setData] = useState<WatchHistoryEditorResponse | null>(null);
   const [season, setSeason] = useState<string | null>(null);
   const [episodeKey, setEpisodeKey] = useState<string | null>(null);
@@ -307,7 +321,7 @@ function TitleInspector({ item, owner, generation, canEdit, busy, onEdited, onDr
     const changed = values.filter(ep => draft[ep.episodeKey] !== next[ep.episodeKey]).length;
     if (!changed) return;
     retryRequest.current = null; setSaved(false); setError(null);
-    setUndo({ draft, message: value ? tr("{0} marked watched", changed) : tr("{0} {1} cleared", changed, changed === 1 ? "entry" : "entries") });
+    setUndo({ draft, message: value ? tr("{0} marked watched", changed) : tr("{0} {1} cleared", changed, changed === 1 ? nouns[2] : nouns[3]) });
     setDraft(next); clearSelection();
   };
   const toggleSelection = (ep: WatchHistoryEditorEpisode, range: boolean) => {
@@ -337,9 +351,9 @@ function TitleInspector({ item, owner, generation, canEdit, busy, onEdited, onDr
         <div><span className={`wh-provider wh-provider-${item.provider}`}>{providerName(item.provider)}</span><h2 dir="auto">{item.title}</h2><p>{titleProgress(item,tr)}</p></div>
       </div>
       <div className={`wh-editor-heading ${editing ? "wh-editor-active" : ""}`}>
-        <div><h3>{editing ? tr("Edit progress") : tr("Your progress")}</h3>{editing && <span className="wh-edit-count" role="status">{dirty ? tr("{0} unsaved {1}", changeCount, changeCount === 1 ? "change" : "changes") : tr("No changes yet")}</span>}</div>
+        <div><h3>{editing ? tr("Edit progress") : tr("Your progress")}</h3>{editing && <span className="wh-edit-count" role="status">{dirty ? tr("{0} unsaved {1}", changeCount, changeCount === 1 ? nouns[0] : nouns[1]) : tr("No changes yet")}</span>}</div>
         {!editing && <button ref={editButton} className="wh-text" disabled={!canEdit || !data || loading || busy} onClick={() => { setEditing(true); setSaved(false); }}><Pencil size={14} /> {tr("Edit")}</button>}
-        {editing && <div className="wh-editor-buttons"><button ref={cancelButton} className="wh-text" disabled={saving} onClick={() => { discard(); setConflict(false); setError(null); }}>{tr("Cancel")}</button><button className="wh-primary" aria-label={saving ? tr("Saving changes") : tr("Save {0} {1}", changeCount, changeCount === 1 ? "change" : "changes")} disabled={editLocked || !dirty} onClick={() => void save()}>{saving ? tr("Saving…") : tr("Save")}</button></div>}
+        {editing && <div className="wh-editor-buttons"><button ref={cancelButton} className="wh-text" disabled={saving} onClick={() => { discard(); setConflict(false); setError(null); }}>{tr("Cancel")}</button><button className="wh-primary" aria-label={saving ? tr("Saving changes") : tr("Save {0} {1}", changeCount, changeCount === 1 ? nouns[0] : nouns[1])} disabled={editLocked || !dirty} onClick={() => void save()}>{saving ? tr("Saving…") : tr("Save")}</button></div>}
       </div>
       {!canEdit && <p className="wh-hint"><LockKeyhole size={14} /> {tr("Plus or Pro unlocks recording and progress editing. Saved history stays available.")}</p>}
       {loading && !data && <p className="wh-hint" role="status">{tr("Loading progress…")}</p>}

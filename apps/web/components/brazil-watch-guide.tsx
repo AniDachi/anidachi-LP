@@ -3,7 +3,7 @@ import { ptFree } from "@/lib/locale/pt";
 import { PlatformLinks, WatchGuideLayout, type WatchGuideProps } from "./localized-watch-guide";
 
 export function BrazilPlatformLinks({ current }: { current?: string }) {
-  return <PlatformLinks current={current} locale="pt-BR" hulu="Hulu pelo Disney+" />;
+  return <PlatformLinks current={current} locale="pt-BR" />;
 }
 
 export function BrazilWatchGuide(guide: WatchGuideProps) {

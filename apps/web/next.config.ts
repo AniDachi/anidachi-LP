@@ -9,6 +9,11 @@ import {
 } from "./lib/recrawl-redirects";
 
 const nextConfig: NextConfig = {
+  env: {
+    // Localized page release switch (lib/locale/release.ts): only production hides unreleased waves.
+    NEXT_PUBLIC_ANIDACHI_RELEASE_GATE:
+      process.env.VERCEL_ENV === "production" || process.env.ANIDACHI_RELEASE_GATE === "on" ? "on" : "off",
+  },
   // Dynamic routes (e.g. /extension) stream metadata into <body> for unlisted user agents.
   // Add Googlebot to Next's default list so it gets <title> and description in <head>.
   htmlLimitedBots: new RegExp(`${HTML_LIMITED_BOT_UA_RE.source}|Googlebot`, "i"),

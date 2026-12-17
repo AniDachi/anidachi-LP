@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { isUnreleasedPath } from "@/lib/hreflang";
 import { cn } from "@/lib/utils";
 
 /** Display title for SEO guide H1 — keeps intent copy, tightens type. */
@@ -130,7 +131,10 @@ export function SeoGuideSteps({
 export function SeoGuideBulletList({
   items,
   className,
+  separator = " — ",
 }: {
+  /** Between title and body. */
+  separator?: string;
   items: { title?: string; body: ReactNode }[];
   className?: string;
 }) {
@@ -151,7 +155,7 @@ export function SeoGuideBulletList({
                 {item.title}
               </strong>
             ) : null}
-            {item.title ? " — " : null}
+            {item.title ? separator : null}
             {item.body}
           </span>
         </li>
@@ -193,9 +197,11 @@ export function SeoGuideRelated({
   links: SeoGuideRelatedLink[];
   className?: string;
 }) {
-  // Pages mix hand-picked links with registry picks; show each URL once.
+  // Pages mix hand-picked links with registry picks; show each URL once. Skip pages from a later
+  // release wave (lib/locale/release.ts): production doesn't serve them yet.
   const uniqueLinks = links.filter(
-    (link, index) => links.findIndex((other) => other.href === link.href) === index,
+    (link, index) =>
+      links.findIndex((other) => other.href === link.href) === index && !isUnreleasedPath(link.href.split(/[?#]/, 1)[0]),
   );
   return (
     <ul className={cn("not-prose mb-2 divide-y divide-ani-line", className)}>

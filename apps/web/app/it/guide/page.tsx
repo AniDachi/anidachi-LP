@@ -15,7 +15,7 @@ export default function Page() {
       <h2>Guide per piattaforma</h2>
       <ItalianPlatformLinks />
       <h2>Chiamate, audio e problemi di riproduzione</h2>
-      <p>Se lo schermo resta nero quando condividi Netflix, consulta la <Link href="/it/netflix-su-discord">guida a Netflix su Discord</Link>. Se siete già in un canale vocale, potete <Link href="/it/guardare-video-su-discord">usare Discord e AniDachi insieme</Link>.</p>
+      <p>Se lo schermo resta nero quando condividi Netflix, consulta la <Link href="/it/come-streammare-netflix-su-discord">guida a Netflix su Discord</Link>. Se siete già in un canale vocale, potete <Link href="/it/discord-watch-party">usare Discord e AniDachi insieme</Link>.</p>
       <p>Se senti un’eco, usa una sola chat vocale e le cuffie. Se il microfono o la videocamera non compaiono, controlla le autorizzazioni del browser e del sistema. I <Link href="/it/estensione#using">comandi del lettore</Link> permettono di scegliere i dispositivi.</p>
       <p>Se un amico non trova un episodio, confrontate la stagione, il numero, la versione e i diritti di accesso degli account. Aprite il video separatamente e riutilizzate l’invito. Se il problema persiste, <Link href="/contact?lang=it">scrivici</Link> senza inviare codici di accesso o link privati alle stanze.</p>
       <h2>Cosa guardiamo stasera?</h2>

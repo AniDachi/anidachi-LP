@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 import { auditPage, auditLinks, staleCheckDates, staleExceptions, stalePicksMonth, syncWithKeywordMap } from "./checks";
 import { extractPage, isPasswordGate } from "./html";
 import { PAGE_TARGETS, type PageTargets } from "./targets";
-import { countExact, exactOccurrences, matchGroup, matchPhrase, normalize, queryMatches, similarity } from "./text";
+import { countExact, exactOccurrences, matchGroup, matchPhrase, normalize, queryMatches, similarity, tokens } from "./text";
 import { phoneLines, titlePx } from "./width";
 
 describe("on-page matcher (ANI-81)", () => {
@@ -154,8 +154,16 @@ describe("on-page checks (ANI-81)", () => {
     assert.ok(rules.includes("parent-link"));
   });
 
-  it("keeps every target page's primary search distinct", () => {
-    const primaries = PAGE_TARGETS.map((t) => normalize(t.primary.phrases[0]));
+  it("reads Korean, where particles attach to the word", () => {
+    assert.equal(normalize("넷플릭스 같이보기: 친구와"), "넷플릭스 같이보기 친구와");
+    assert.deepEqual(tokens("넷플릭스 같이보기는"), tokens("넷플릭스 같이보기"));
+    assert.deepEqual(tokens("동시시청하기"), tokens("동시시청"));
+  });
+
+  it("keeps every target page's primary search distinct within its language", () => {
+    // "watch party" is the main search in both Spanish and French, on two different homepages.
+    const language = (path: string) => path.match(/^\/(de|es|fr|it|ko|pt-br)(?=\/|$)/)?.[1] ?? "en";
+    const primaries = PAGE_TARGETS.map((t) => `${language(t.path)}: ${normalize(t.primary.phrases[0])}`);
     assert.equal(new Set(primaries).size, primaries.length);
   });
 });

@@ -17,7 +17,7 @@ export const frPricingFAQ = [
 ];
 export const frHomeFAQ = [
   { question: "Comment regarder un film ensemble à distance ?", answer: "Installe AniDachi dans Chrome, ouvre le film et clique sur Créer un salon dans la capsule du lecteur. Partage le lien ou le code à six chiffres. Tes amis ouvrent le même titre et la lecture se synchronise." },
-  { question: "Quelles plateformes sont compatibles ?", answer: "Tu peux regarder des vidéos à la demande sur " + homePlatformList("fr") + ". Pour Hulu, passe par Disney+. La disponibilité dépend de la région et du compte de chacun." },
+  { question: "Quelles plateformes sont compatibles ?", answer: "Tu peux regarder des vidéos à la demande sur " + homePlatformList("fr") + ". La disponibilité dépend de la région et du compte de chacun." },
   frPricingFAQ[0], frPricingFAQ[2], frPricingFAQ[6],
   { question: "AniDachi partage-t-il mon écran ?", answer: "Non. Chaque navigateur lit la vidéo sur la plateforme d’origine. AniDachi synchronise les lecteurs et ajoute le chat, les réactions et les commandes à la vidéo." },
   { question: "Puis-je participer sur mobile ?", answer: "La lecture en groupe nécessite l’extension Chrome sur ordinateur. Si tu reçois une invitation sur mobile, copie le lien et ouvre-le sur ton ordinateur." },

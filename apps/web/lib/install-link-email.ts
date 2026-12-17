@@ -7,7 +7,7 @@ export function installLinkEmail(lang: SiteLanguage="en"): EmailMessage {
     en:["Your AniDachi install link","Open this link in Chrome on your computer.","Watch together with friends","Install AniDachi"],
     "pt-BR":["Seu link para instalar o AniDachi","Abra este link no Chrome do computador.","Assista com seus amigos","Instalar o AniDachi"],
     it:["Link per installare AniDachi","Apri questo link in Chrome sul computer.","Guarda insieme agli amici","Installa AniDachi"],
-    ko:["AniDachi 설치 링크","컴퓨터의 Chrome에서 이 링크를 열어 주세요.","친구와 함께 시청하세요","AniDachi 설치"],
+    ko:["AniDachi 설치 링크","컴퓨터의 Chrome에서 이 링크를 열어 주세요.","친구와 같이 보세요","AniDachi 설치"],
     fr:["Ton lien pour installer AniDachi","Ouvre ce lien dans Chrome sur ton ordinateur.","Regarde des vidéos avec tes amis","Installer AniDachi"],
     es:["Tu enlace para instalar AniDachi","Abre este enlace en Chrome desde tu computadora.","Ve videos con tus amigos","Instalar AniDachi"],
     de:["Dein Installationslink für AniDachi","Öffne diesen Link in Chrome auf deinem Computer.","Gemeinsam mit Freunden schauen","AniDachi installieren"]

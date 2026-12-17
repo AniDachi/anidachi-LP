@@ -8,8 +8,8 @@ import { koreanMetadata } from "@/lib/locale/ko-metadata";
 import { koExtensionHowToSteps, koExtensionInstallFaq } from "@/lib/locale/ko-extension";
 import { UI_STRINGS } from "@/lib/locale/ui-strings";
 
-const title = "Chrome용 AniDachi 확장 프로그램";
-const description = "Chrome에 AniDachi를 설치하고 방을 만들어 친구를 초대하세요. 영화, 드라마, 애니메이션을 같은 장면부터 함께 볼 수 있습니다.";
+const title = "같이보기 확장 프로그램: Chrome에 AniDachi 설치";
+const description = "Chrome에 AniDachi를 설치하고 방을 만들어 친구를 초대하세요. 영화, 드라마, 애니메이션을 같은 장면부터 같이 볼 수 있어요.";
 
 export const metadata = koreanMetadata("/extension", title, description);
 
@@ -30,7 +30,7 @@ export default function KoreanExtensionInstallPage() {
         steps={koExtensionHowToSteps}
       />
       <HowToJsonLd
-        name="영상을 함께 보는 방법"
+        name="영상을 같이 보는 방법"
         description="방을 만들고 친구를 초대한 후 영상을 재생하세요."
         steps={installRoomHowToSteps("ko")}
       />

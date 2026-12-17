@@ -6,5 +6,5 @@ export const metadata = koreanMetadata("/tools/random-movie-generator", "영화 
 
 export default function Page() {
   return <LocalizedPickerPage locale="ko" list="main" path="/ko/tools/random-movie-generator" heading={["영화", "무작위 추천"]}
-    description={description} hint="관람 등급은 미국 기준입니다." />;
+    description={description} hint="관람 등급은 미국 기준이에요." />;
 }

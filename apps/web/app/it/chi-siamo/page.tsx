@@ -16,7 +16,7 @@ export default function Page() {
       <h2>Indipendenza</h2>
       <p>AniDachi è indipendente da Crunchyroll, Sony, YouTube, Google, Netflix e dalle altre piattaforme di streaming. Citiamo i loro marchi per indicare la compatibilità.</p>
       <h2>Dove funziona AniDachi?</h2>
-      <p>Su Chrome per computer puoi guardare insieme agli amici i titoli del catalogo Crunchyroll, film e serie di Netflix e i normali video di YouTube su <code>youtube.com/watch</code>. Sono esclusi Shorts, lettori incorporati, feed di video e app mobili. Sono supportati anche Prime Video, HBO Max, Disney+ e Hulu tramite Disney+. Tutti devono poter riprodurre lo stesso titolo sullo stesso servizio. <Link href="/it/guardare-film-insieme">Vedi tutte le piattaforme</Link></p>
+      <p>Su Chrome per computer puoi guardare insieme agli amici i titoli del catalogo Crunchyroll, film e serie di Netflix e i normali video di YouTube su <code>youtube.com/watch</code>. Sono esclusi Shorts, lettori incorporati, feed di video e app mobili. Sono supportati anche Prime Video, HBO Max, Disney+ e Hulu tramite Disney+. Tutti devono poter riprodurre lo stesso titolo sullo stesso servizio. <Link href="/it/app-per-vedere-film-insieme">Vedi tutte le piattaforme</Link></p>
       <h2>Contatti e community</h2>
       <p>Per le tue domande usa il <Link href="/contact?lang=it">modulo di contatto</Link> o scrivi a <a href="mailto:anidachi.app@gmail.com">anidachi.app@gmail.com</a>.</p>
       <ul>{PUBLIC_SOCIAL_LINKS.map((link) => <li key={link.href}><a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a></li>)}</ul>

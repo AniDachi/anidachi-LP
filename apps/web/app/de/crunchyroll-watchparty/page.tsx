@@ -6,7 +6,7 @@ import { HowToJsonLd } from "@/components/json-ld";
 import { ResponsiveCompareTable } from "@/components/responsive-compare-table";
 import { SeoGuideBulletList, SeoGuideRelated } from "@/components/seo-guide-blocks";
 import type { TocHeading } from "@/components/table-of-contents";
-import { homePlatforms } from "@/lib/home-platforms";
+import { homePlatforms, platformLabel } from "@/lib/home-platforms";
 import { languageAlternates } from "@/lib/hreflang";
 import { DE_INSTALL_HUB_PATH } from "@/lib/install-cta";
 import {
@@ -132,7 +132,7 @@ export default function GermanCrunchyrollWatchPartyPage() {
         h1="Crunchyroll Watchparty: Crunchyroll zusammen schauen"
         heroLead="Die neue Folge zusammen schauen, auch wenn ihr in verschiedenen Städten wohnt."
         heroCtaLabel={CTA_LABEL}
-        heroWorksOn={["Crunchyroll", ...homePlatforms.filter(name => name !== "Crunchyroll")]}
+        heroWorksOn={["Crunchyroll", ...homePlatforms.filter(name => name !== "Crunchyroll").map(name => platformLabel(name, "de"))]}
         answer={
           <>
             <strong>

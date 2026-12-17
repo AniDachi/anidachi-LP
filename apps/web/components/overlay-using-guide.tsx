@@ -108,7 +108,7 @@ export function OverlayUsingGuide({
   const de = locale === "de";
   const pt = locale === "pt-BR";
   const controls = (
-      <ol className={compact ? "mt-6 space-y-8" : styles.guideSteps} aria-label={locale === "it" ? "Comandi del lettore" : locale === "ko" ? "플레이어 컨트롤" : locale === "fr" ? "Commandes du lecteur" : locale === "es" ? "Controles del reproductor" : pt ? "Controles do player" : de ? "Steuerung im Player" : "Player controls"}>
+      <ol className={compact ? "mt-6 space-y-8" : styles.guideSteps} aria-label={locale === "ko" ? "플레이어 컨트롤" : locale === "fr" ? "Commandes du lecteur" : locale === "it" ? "Comandi del lettore" : locale === "es" ? "Controles del reproductor" : pt ? "Controles do player" : de ? "Steuerung im Player" : "Player controls"}>
         {extensionUsingSteps.map((step, index) => {
           // These steps and their original examples appear in the room walkthrough above.
           if (!compact && (step.name === "Open the capsule" || step.name === "Create a room" || step.name === "Invite a friend")) return null;
@@ -138,7 +138,7 @@ export function OverlayUsingGuide({
             {installRoomGuide[locale].title}
           </h2>
           <p className="mt-3 text-sm text-ani-muted">
-            {locale === "it" ? "Prova i comandi del lettore in questi esempi." : locale === "ko" ? "예시에서 플레이어 컨트롤을 직접 눌러 보세요." : locale === "fr" ? "Essaie les commandes du lecteur dans ces exemples." : locale === "es" ? "Prueba los controles del reproductor en estos ejemplos." : pt ? "Experimente os controles do player nos exemplos abaixo." : de ? "Probiere die Steuerung im Player aus." : "Meet the controls in your player. Try the examples below."}
+            {locale === "ko" ? "예시에서 플레이어 컨트롤을 직접 눌러 보세요." : locale === "fr" ? "Essaie les commandes du lecteur dans ces exemples." : locale === "it" ? "Prova i comandi del lettore in questi esempi." : locale === "es" ? "Prueba los controles del reproductor en estos ejemplos." : pt ? "Experimente os controles do player nos exemplos abaixo." : de ? "Probiere die Steuerung im Player aus." : "Meet the controls in your player. Try the examples below."}
           </p>
           <WatchPlatformLinks locale={locale} className="mt-4 flex flex-wrap gap-2" />
         </header>}

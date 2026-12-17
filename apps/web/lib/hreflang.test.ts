@@ -3,9 +3,20 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
 import { HREFLANG_PAIRS, hreflangPairFor, languageAlternates, localizedPath } from "./hreflang";
+import { brazilMetadata } from "./locale/pt-metadata";
+import { localizedMetadata } from "./locale/public-metadata";
 import { discoverStaticSitemapUrlPaths, staticPathsToSitemapEntries } from "./sitemap-discovery";
 
 const APP_DIR = path.join(process.cwd(), "app");
+
+/** Every built page of a language. */
+function builtPages(prefix: string): string[] {
+  const root = path.join(APP_DIR, prefix.slice(1));
+  return (fs.readdirSync(root, { recursive: true }) as string[])
+    .filter((file) => path.basename(file) === "page.tsx")
+    .map((file) => [prefix, ...path.dirname(file).split(path.sep).filter((part) => part !== ".")].join("/"))
+    .sort();
+}
 
 function pageFile(urlPath: string): string {
   return path.join(APP_DIR, ...urlPath.split("/").filter(Boolean), "page.tsx");
@@ -16,30 +27,40 @@ describe("hreflang pairs", () => {
     const pair = { en: "/netflix-watch-party", de: "/de/netflix-watchparty" };
     assert.deepEqual(languageAlternates(pair, "de"), {
       canonical: "/de/netflix-watchparty",
-      languages: { en: "/netflix-watch-party", es: "/es/ver-netflix-juntos", fr: "/fr/regarder-netflix-ensemble", it: "/it/guardare-netflix-insieme", ko: "/ko/netflix-watch-party", de: "/de/netflix-watchparty", "pt-BR": "/pt-br/netflix-watch-party", "x-default": "/netflix-watch-party" },
+      languages: { en: "/netflix-watch-party", es: "/es/netflix-watch-party", fr: "/fr/netflix-watch-party", it: "/it/netflix-watch-party", ko: "/ko/netflix-watch-party", de: "/de/netflix-watchparty", "pt-BR": "/pt-br/netflix-watch-party", "x-default": "/netflix-watch-party" },
     });
     assert.equal(languageAlternates(pair, "en").canonical, "/netflix-watch-party");
   });
 
-  it("includes every German public page exactly once in the route registry and sitemap", () => {
-    const german = discoverStaticSitemapUrlPaths().filter((p) => p === "/de" || p.startsWith("/de/"));
-    assert.deepEqual(HREFLANG_PAIRS.map((pair) => pair.de).sort(), german.sort());
+  it("includes every German page exactly once in the route registry, and all of them in the sitemap", () => {
+    const german = HREFLANG_PAIRS.map((pair) => pair.de as string);
+    assert.deepEqual([...german].sort(), builtPages("/de"));
     assert.equal(new Set(HREFLANG_PAIRS.map((pair) => pair.en)).size, german.length);
+    assert.deepEqual(
+      discoverStaticSitemapUrlPaths().filter((p) => p === "/de" || p.startsWith("/de/")).sort(),
+      german.sort(),
+    );
+  });
+
+  it("leaves robots unset on published pages, so staging keeps its site-wide noindex", () => {
+    assert.ok(!("robots" in localizedMetadata("es", "/netflix-watch-party", "T", "D")));
+    assert.ok(!("robots" in brazilMetadata("/netflix-watch-party", "T", "D")));
   });
 
   for (const locale of ["es", "fr", "it", "ko", "pt-BR"] as const) {
     it("pairs every " + locale + " page with its counterparts in both directions", () => {
       const prefix = "/" + locale.toLowerCase();
       const paths = discoverStaticSitemapUrlPaths().filter((path) => path === prefix || path.startsWith(prefix + "/"));
-      assert.deepEqual(HREFLANG_PAIRS.map(({ en }) => localizedPath(en, locale)).sort(), paths.sort());
+      const registered = HREFLANG_PAIRS.map(({ en }) => localizedPath(en, locale));
+      assert.deepEqual([...registered].sort(), builtPages(prefix));
+      assert.deepEqual([...registered].sort(), paths.sort());
       for (const { en, de } of HREFLANG_PAIRS) {
         const path = localizedPath(en, locale);
-        const metadata = languageAlternates({ en }, locale);
-        assert.equal(metadata.canonical, path);
-        assert.equal(metadata.languages?.de, de);
-        assert.equal(metadata.languages?.[locale], path);
         assert.equal(localizedPath(path, "en"), en);
         assert.equal(localizedPath(de, locale), path);
+        const metadata = languageAlternates({ en }, locale);
+        assert.equal(metadata.canonical, path);
+        assert.equal(metadata.languages?.[locale], path);
         for (const peer of ["en", "de", "es", "fr", "it", "ko", "pt-BR"] as const) {
           const alternate = localizedPath(en, peer);
           assert.equal(metadata.languages?.[peer], alternate);
@@ -60,10 +81,10 @@ describe("hreflang pairs", () => {
         // English pages can resolve all translated paths through the registry.
         const meta = languageAlternates({ en: pair.en }, lang);
         assert.equal(meta.canonical, pair[lang]);
-        assert.equal(meta.languages?.de, pair.de);
-        assert.equal(meta.languages?.en, pair.en);
         assert.equal(localizedPath(pair[lang], "de"), pair.de);
         assert.equal(localizedPath(pair[lang], "en"), pair.en);
+        assert.equal(meta.languages?.de, pair.de);
+        assert.equal(meta.languages?.en, pair.en);
         const [entry] = staticPathsToSitemapEntries("https://example.org", [pair[lang]], () => null);
         assert.equal(entry.alternates?.languages?.de, "https://example.org" + pair.de);
         const other = pair.en;

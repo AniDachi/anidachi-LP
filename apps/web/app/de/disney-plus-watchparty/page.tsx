@@ -1,8 +1,8 @@
-import { LocalizedPlatform } from "@/components/localized-platform";
+import { LocalizedLanding } from "@/components/localized-landing";
 import { languageAlternates } from "@/lib/hreflang";
-import { dePlatforms } from "@/lib/locale/de-platforms";
+import { deLanding, dePages } from "@/lib/locale/de-hubs";
 
-const page = dePlatforms["disney-plus"];
+const page = dePages["disney-plus"];
 const path = "/de/disney-plus-watchparty";
 export const metadata = {
 	title: { absolute: page.title },
@@ -16,8 +16,5 @@ export const metadata = {
 };
 
 export default function Page() {
-	return <LocalizedPlatform page={page} path={path} locale="de" date="2026-12-17"
-		home="Startseite" plans="Tarife vergleichen" install="AniDachi installieren"
-		related={[{ href: "/de/tools/disney-zufallsfilm", label: "Disney-Film auslosen" }, ...Object.entries(dePlatforms).filter(([, other]) => other !== page)
-			.map(([id, other]) => ({ href: "/de/" + id + "-watchparty", label: other.title }))]} />;
+	return <LocalizedLanding page={page} config={deLanding} />;
 }

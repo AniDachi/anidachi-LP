@@ -3,7 +3,7 @@ import { HubLandingLayout } from "./hub-landing-layout";
 import { HowToJsonLd } from "./json-ld";
 import { localizedPath } from "@/lib/hreflang";
 import { UI_STRINGS, type PageLocale } from "@/lib/locale/ui-strings";
-import { homePlatforms } from "@/lib/home-platforms";
+import { homePlatforms, platformLabel } from "@/lib/home-platforms";
 import { getSeoSiteOrigin } from "@/lib/site-url";
 
 export type PlatformCopy = {
@@ -50,7 +50,7 @@ export function LocalizedPlatform({ page, path, locale, related, home, install, 
 				h1={page.title}
 				heroLead={page.description}
 				heroCtaLabel={install}
-				heroWorksOn={[page.name, ...homePlatforms.filter(name => name !== page.name)]}
+				heroWorksOn={[page.name, ...homePlatforms.filter(name => name !== page.name).map(name => platformLabel(name, "de"))]}
 				answer={page.intro}
 				steps={{ id: "steps", heading: page.instructions, items: page.steps }}
 			>

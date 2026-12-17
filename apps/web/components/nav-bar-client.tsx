@@ -1,4 +1,5 @@
 "use client";
+import { platformLabel } from "@/lib/home-platforms";
 import { localizedPath } from "@/lib/hreflang";
 import { useSiteLanguage } from "./site-language";
 import { useTranslate } from "@/components/message";
@@ -394,13 +395,18 @@ export function NavBarClient({ user: initialUser }: { user?: NavUser | null }) {
 						.filter(
 							(link) =>
 								link.href !== "/watch-anime-together" &&
+								// HBO Max and Hulu aren't sold in South Korea.
+								!(lang === "ko" && /hulu|hbo/.test(link.href)) &&
 								localizedPath(link.href, lang) !== link.href,
 						)
 						.map((link) => ({
 							href: localizedPath(link.href, lang),
-							label: link.label
-								.replace(/^Watch | Together$| Watch Party$/g, "")
-								.replace("Disney Plus", "Disney+"),
+							label: platformLabel(
+								link.label
+									.replace(/^Watch | Together$| Watch Party$/g, "")
+									.replace("Disney Plus", "Disney+"),
+								lang,
+							),
 						})),
 				},
 			];

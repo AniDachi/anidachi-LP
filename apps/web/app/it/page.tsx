@@ -4,8 +4,8 @@ import { FAQPageJsonLd, HowToJsonLd, SoftwareApplicationJsonLd } from "@/compone
 import { itHomeFAQ } from "@/lib/locale/it-home";
 import { italianMetadata } from "@/lib/locale/it-metadata";
 
-export const metadata = italianMetadata("/", "Guardare film, serie e anime insieme a distanza",
-  "Guarda Netflix, Prime Video, Disney+, Crunchyroll e altro con gli amici su Chrome. Sincronizza il video, usa la chat e attiva la videocamera.");
+export const metadata = italianMetadata("/", "Watch Party: film, serie e anime insieme a distanza",
+  "Watch party con gli amici in Chrome: Netflix, Prime Video, Disney+, Crunchyroll e altri in sincronia, con chat e videochiamate. Gli amici entrano gratis.");
 export const revalidate = 300;
 
 export default function ItalianHomePage() {

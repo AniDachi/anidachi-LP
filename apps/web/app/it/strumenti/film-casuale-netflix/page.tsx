@@ -5,6 +5,6 @@ const description = "Scegli un film Netflix secondo i tuoi gusti e il tempo a di
 export const metadata = italianMetadata("/tools/random-netflix-movie-generator", "Un film Netflix a caso", description);
 
 export default function Page() {
-  return <LocalizedPickerPage locale="it" list="netflix" path="/it/strumenti/film-netflix-casuale" heading={["Un film Netflix", "a caso"]}
+  return <LocalizedPickerPage locale="it" list="netflix" path="/it/strumenti/film-casuale-netflix" heading={["Un film Netflix", "a caso"]}
     description={description} hint="I titoli disponibili possono variare in base al Paese." />;
 }
