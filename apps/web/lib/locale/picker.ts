@@ -48,7 +48,7 @@ const en = {
   widen: (noun: string) => "Widen a filter, or start over with every " + noun + " back in.",
   failed: (noun: string) => "The " + noun + " list did not load. Reload the page to try again.",
   link: "Link to this pick", hidden: "Movies with no US rating in our list are hidden while this filter is on.",
-  vetoed: "Vetoed", clear: "Clear vetoes",
+  veto: "Veto", vetoed: "Vetoed", clear: "Clear vetoes",
   watchTitle: (title: string) => "Watch " + title + " with friends",
   price: PRICING_FREE20_SUMMARY + " Only the host needs a plan; friends join free.",
   plans: "See plans", where: "Where will you watch it?",
@@ -77,7 +77,7 @@ const de: typeof en = {
   empty: () => "Kein Treffer", widen: () => "Lockere einen Filter oder starte mit allen Titeln neu.",
   failed: () => "Die Liste konnte nicht geladen werden. Lade die Seite neu.",
   link: "Link zu diesem Vorschlag", hidden: "Dieser Filter blendet Filme ohne bekannte US-Altersfreigabe aus.",
-  vetoed: "Abgelehnt", clear: "Vetos löschen",
+  veto: "Veto", vetoed: "Abgelehnt", clear: "Vetos löschen",
   watchTitle: (title) => title + " mit Freunden schauen",
   price: DE_PRICING_FREE20_SUMMARY + " Freunde treten kostenlos bei.",
   plans: "Tarife ansehen", where: "Wo wollt ihr schauen?",
@@ -119,13 +119,13 @@ const es: typeof en = {
   again: "Volver a tirar", roll: "Tirar los dados", keep: "Aceptar y responder", send: "Compartir",
   collection: "Colección", anyGenre: "Todos los géneros", anyCollection: "Todas las colecciones",
   decade: "Década", anyDecade: "Todas las décadas", length: "Duración", anyLength: "Cualquier duración",
-  age: "Clasificación por edad", rating: "Clasificación", anyRating: "Cualquier clasificación",
+  age: "Clasificación por edad", rating: "Edad", anyRating: "Cualquier clasificación",
   kept: "Tu amigo aceptó la propuesta", offered: "Un amigo te envió esta propuesta",
   result: "Te recomendamos", prompt: "¿Qué vemos hoy?",
   empty: () => "No hay resultados", widen: () => "Amplía los filtros o vuelve a empezar con todos los títulos.",
   failed: () => "No se pudo cargar la lista. Recarga la página para reintentar.",
   link: "Enlace a esta propuesta", hidden: "Este filtro oculta las películas sin clasificación de edad de EE. UU. en nuestra lista.",
-  vetoed: "Descartados", clear: "Recuperar descartados",
+  veto: "Descartar", vetoed: "Descartados", clear: "Recuperar descartados",
   watchTitle: (title) => "Ver " + title + " con amigos",
   price: "Free incluye 30 minutos diarios para hasta 4 personas. Con Plus o Pro no hay límite diario de tiempo. Tus amigos se unen gratis.",
   plans: "Ver planes", where: "¿Dónde quieres verlo?",
@@ -190,13 +190,13 @@ const fr: typeof en = {
   again: "Relancer", roll: "Lancer les dés", keep: "Accepter et répondre", send: "Partager",
   collection: "Collection", anyGenre: "Tous les genres", anyCollection: "Toutes les collections",
   decade: "Décennie", anyDecade: "Toutes les décennies", length: "Durée", anyLength: "Toutes les durées",
-  age: "Classification par âge", rating: "Classification", anyRating: "Toutes les classifications",
+  age: "Classification par âge", rating: "Âge", anyRating: "Toutes les classifications",
   kept: "Ton ami a accepté ta suggestion", offered: "Un ami te propose ce titre",
   result: "Notre suggestion", prompt: "On regarde quoi ce soir ?",
   empty: () => "Aucun résultat", widen: () => "Élargis les filtres ou recommence avec tous les titres.",
   failed: () => "Impossible de charger la liste. Recharge la page pour réessayer.",
   link: "Lien vers la suggestion", hidden: "Ce filtre masque les films sans classification américaine dans notre liste.",
-  vetoed: "Titres écartés", clear: "Rétablir les titres",
+  veto: "Écarter", vetoed: "Titres écartés", clear: "Rétablir les titres",
   watchTitle: (title) => "Regarder " + title + " avec des amis",
   price: "Free inclut 30 minutes par jour pour 4 personnes maximum. Avec Plus ou Pro, la durée quotidienne est illimitée. Tes amis te rejoignent gratuitement.",
   plans: "Voir les formules", where: "Sur quelle plateforme ?",
@@ -229,7 +229,76 @@ export const animeFr = {
   summary: (s: Series) => frSummaries[s.id] ?? (s.ongoing ? "La série est en cours ou de nouveaux épisodes sont annoncés." : "À trois épisodes par soir, compte " + Math.ceil(s.episodes / 3) + (s.episodes > 3 ? " soirées." : " soirée.")),
   guide: () => undefined,
 };
-export const pickerCopy = { en, de, es, fr };
+const ptLabels: Record<string, string> = {
+  Genre: "Gênero", Action: "Ação", Adventure: "Aventura", Animation: "Animação",
+  Comedy: "Comédia", Family: "Família", Fantasy: "Fantasia", Horror: "Terror",
+  "Sci-fi": "Ficção científica", "War/Western": "Guerra ou faroeste", "Thriller/Crime": "Suspense ou policial",
+  Sports: "Esportes", "Live action": "Com atores reais", "Mystery/Thriller": "Mistério ou suspense",
+  "Slice of life": "Cotidiano", "Disney animation": "Animação da Disney", "Before 1990": "Antes de 1990",
+  "Under 90 min": "Menos de 90 min", "90 to 120 min": "De 90 a 120 min", "Over 120 min": "Mais de 120 min",
+  "Up to 13 episodes": "Até 13 episódios", "14 to 26 episodes": "De 14 a 26 episódios",
+  "27 to 100 episodes": "De 27 a 100 episódios", "Over 100 episodes": "Mais de 100 episódios",
+  "G only": "Apenas G", "PG or lower": "Até PG", "PG-13 or lower": "Até PG-13",
+};
+function ptLabel(value: string) {
+  return ptLabels[value] ?? value.replace(/^(\d{4})s$/, "Anos $1");
+}
+function ptEpisodes(s: Series) {
+  return s.episodes.toLocaleString("pt-BR") + (s.ongoing ? "+" : "") +
+    (s.episodes === 1 && !s.ongoing ? " episódio" : " episódios");
+}
+const pt: typeof en = {
+  option: ptLabel,
+  onlyMatch: "Só há um resultado. Experimente outros filtros.",
+  accept: (name) => "Vamos assistir a " + name + "!",
+  offer: (name, invite) => invite + " · " + name + ". Topa ou prefere outro título?",
+  accepted: "Resposta copiada. Cole no chat para confirmar.",
+  copied: () => "Link e título copiados. Seus amigos podem aceitar ou descartar a sugestão.",
+  manual: "Copie o texto e envie aos seus amigos.",
+  watchTogether: "Ver com amigos", watch: "Assistir", startOver: "Recomeçar",
+  again: "Jogar de novo", roll: "Jogar os dados", keep: "Aceitar e responder", send: "Compartilhar",
+  collection: "Coleção", anyGenre: "Todos os gêneros", anyCollection: "Todas as coleções",
+  decade: "Década", anyDecade: "Todas as décadas", length: "Duração", anyLength: "Qualquer duração",
+  age: "Classificação indicativa", rating: "Idade", anyRating: "Qualquer classificação",
+  kept: "Seu amigo aceitou a sugestão", offered: "Um amigo sugeriu este título",
+  result: "Título sorteado", prompt: "O que vamos assistir hoje?",
+  empty: () => "Nenhum resultado", widen: () => "Ajuste os filtros ou recomece com todos os títulos.",
+  failed: () => "Não foi possível carregar a lista. Recarregue a página para tentar de novo.",
+  link: "Link da sugestão", hidden: "Este filtro oculta os filmes sem classificação dos EUA na nossa lista.",
+  veto: "Descartar", vetoed: "Títulos descartados", clear: "Restaurar títulos",
+  watchTitle: (title) => "Assistir a " + title + " com amigos",
+  price: "Com o Free, você pode criar salas para até 4 pessoas por 30 minutos por dia. Plus e Pro não têm limite diário de tempo. Seus amigos entram grátis.",
+  plans: "Ver planos", where: "Onde assistir?",
+  access: (platform) => "Não consultamos o catálogo em tempo real. Confira se todos têm acesso ao título na plataforma " + platform + ".",
+  install: "Instale o AniDachi no Chrome do computador.",
+  open: (title, platform, hulu) => "Abra " + title + (hulu ? " na área do Hulu no Disney+" : " na plataforma " + platform) + ". Cada pessoa precisa ter acesso ao vídeo.",
+  create: "Crie uma sala no player e envie o link aos seus amigos. O AniDachi sincroniza a reprodução.",
+  cta: () => "Instalar o AniDachi",
+};
+const ptSummaries: Record<string, string> = {
+  q208108: "Um jovem se passa por piloto, médico e advogado. Um agente do FBI segue seus passos.",
+  q170035: "Um rato apaixonado por culinária e um jovem ajudante de cozinha se unem em um restaurante de Paris.",
+  q111433290: "Um caçador de monstros e uma menina que embarcou escondida saem em busca de criaturas gigantes em alto-mar.",
+  t209867: "Uma elfa vive mais que seus amigos e parte em uma nova viagem para entender melhor seus antigos companheiros.",
+};
+export const moviePt = {
+  nouns: ["filme", "filmes"] as [string, string],
+  invite: "Sugestão para a nossa sessão de cinema",
+  facts: (m: Movie) => [m.year, m.minutes + " min", m.rating, ptLabel(m.genre)],
+  announce: (m: Movie) => "Filme sorteado · " + m.title + " (" + m.year + ")",
+  runtime: (m: Movie) => "O filme dura " + m.minutes + " minutos.",
+  summary: (m: Movie) => ptSummaries[m.id] ?? "Reserve " + m.minutes + " minutos para assistir ao filme.",
+};
+export const animePt = {
+  nouns: ["série", "séries"] as [string, string],
+  invite: "Sugestão para a nossa sessão de anime",
+  facts: (s: Series) => [s.year, ptEpisodes(s), s.genres.map(ptLabel).join(", ")],
+  announce: (s: Series) => "Anime sorteado · " + s.title + " (" + s.year + "), " + ptEpisodes(s),
+  runtime: () => "A maioria dos episódios dura cerca de 24 minutos.",
+  summary: (s: Series) => ptSummaries[s.id] ?? (s.ongoing ? "A série está em andamento ou tem novos episódios anunciados." : "A três episódios por noite, você termina em " + Math.ceil(s.episodes / 3) + (s.episodes > 3 ? " noites." : " noite.")),
+  guide: () => undefined,
+};
+export const pickerCopy = { en, de, es, fr, "pt-BR": pt };
 export type PickerLocale = keyof typeof pickerCopy;
 
 export const movieDe = {

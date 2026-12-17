@@ -13,13 +13,14 @@ const lists = { main: MAIN_MOVIES, disney: DISNEY_MOVIES, netflix: NETFLIX_MOVIE
 const initial = { main: "q208108", disney: "q170035", netflix: "q111433290", anime: "t209867" };
 
 export function LocalizedPickerPage({ locale, list, heading, path, description, hint }: {
-  locale: "es" | "de" | "fr";
+  locale: "es" | "de" | "fr" | "pt-BR";
   list: MovieListId | "anime";
   heading: [string, string];
   path: string;
   description: string;
   hint: string;
 }) {
+  const pt = locale === "pt-BR";
   const es = locale === "es";
   const fr = locale === "fr";
   const name = heading.join(" ");
@@ -30,7 +31,7 @@ export function LocalizedPickerPage({ locale, list, heading, path, description, 
   return (
     <main id="main-content" className="min-h-screen bg-ani-canvas">
       <ToolWebAppJsonLd name={name} description={description} url={path} />
-      <BreadcrumbJsonLd items={[{ name: fr ? "Accueil" : es ? "Inicio" : "Startseite", url: localizedPath("/", locale) }, { name: fr ? "Outils" : es ? "Herramientas" : "Tools", url: localizedPath("/tools", locale) }, { name, url: path }]} />
+      <BreadcrumbJsonLd items={[{ name: pt ? "Início" : fr ? "Accueil" : es ? "Inicio" : "Startseite", url: localizedPath("/", locale) }, { name: pt ? "Ferramentas" : fr ? "Outils" : es ? "Herramientas" : "Tools", url: localizedPath("/tools", locale) }, { name, url: path }]} />
       <div className="mx-auto max-w-5xl px-4 py-10">
         {list === "anime" || !movies ? (
           <AnimePicker {...shared} first={seriesById(id)} total={ANIME_SERIES.length} showLength
@@ -45,7 +46,15 @@ export function LocalizedPickerPage({ locale, list, heading, path, description, 
         )}
         <div className="marketing-article-body mx-auto mt-8 max-w-3xl">
           <TmdbCredit poster={first} locale={locale} />
-          {fr ? <>
+          {pt ? <>
+            <h2>Como escolher o próximo título</h2>
+            <p>{description} {hint}</p>
+            <p>Clique em “Jogar os dados” para receber uma sugestão. “Jogar de novo” mantém o título na lista. “Descartar” remove o título deste sorteio. Para desfazer, clique em “Restaurar títulos”.</p>
+            <h2>Escolham juntos</h2>
+            <p>Clique em “Compartilhar” e envie o link ao grupo. Seus amigos vão ver a mesma sugestão e poderão aceitar ou descartar o título. Depois, crie uma sala para assistir com eles.</p>
+            <p>Confira se todos têm acesso ao título. A lista não verifica a disponibilidade atual por região ou assinatura. <Link href="/pt-br/app-para-assistir-filme-junto">Veja como sincronizar a reprodução</Link>.</p>
+            <p><Link href="/pt-br/ferramentas">Todas as ferramentas</Link></p>
+          </> : fr ? <>
             <h2>Comment choisir le prochain titre</h2>
             <p>{description} {hint}</p>
             <p>Clique sur « Lancer les dés » pour une suggestion. « Relancer » laisse le titre dans la liste. « Écarter » le retire de ce tirage. Tu peux le récupérer avec « Rétablir les titres ».</p>

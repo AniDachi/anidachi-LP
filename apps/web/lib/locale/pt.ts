@@ -1,3 +1,7 @@
+import { getPlanPolicy } from "@anidachi/protocol";
+
+export const ptFree = "Com o Free, você pode criar salas para até " + getPlanPolicy("free").maxParticipants + " pessoas, contando com você, por 30 minutos por dia. Plus e Pro não têm limite diário de tempo.";
+
 export const ptFAQ = [
 	[
 		"O AniDachi é grátis?",

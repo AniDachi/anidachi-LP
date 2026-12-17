@@ -10,7 +10,7 @@ import {
 	preferenceCookie,
 	visitCookie,
 } from "./site";
-import { languages as extensionLanguages } from "../../../extension/src/i18n/locale";
+import { languages as extensionLanguages, resolveLocale } from "../../../extension/src/i18n/locale";
 import { requestLanguageFromHeaders } from "./server";
 import { catalogs, translator } from "./messages";
 import { localizedHref, localizedPaths, switchPath } from "../hreflang";
@@ -81,6 +81,11 @@ test("the website and extension agree on supported languages and personal destin
 		assert.equal(pathLanguage(install), locale);
 	}
 });
+test("browser locale detection agrees with the extension for a single language", () => {
+	for (const tag of ["en-GB", "de-CH", "fr-CA", "es-419", "pt-BR", "PT_br", "pt-PT", "pt", "pt-AO", "it"]) {
+		assert.equal(browserLanguage(tag), resolveLocale("auto", tag), tag);
+	}
+});
 test("visitor override, own account, remembered choice, then supported browser language", () => {
 	const h = new Headers({ "accept-language": "it,pt-BR;q=0.8,de;q=0.4" });
 	assert.equal(requestLanguageFromHeaders(h), "pt-BR");
@@ -90,6 +95,11 @@ test("visitor override, own account, remembered choice, then supported browser l
 	h.set("cookie", preferenceCookie + "=en; " + visitCookie + "=pt-BR");
 	assert.equal(requestLanguageFromHeaders(h, "de"), "pt-BR");
 	assert.equal(browserLanguage("pt;q=0,de-AT"), "de");
+	for (const tag of ["pt-PT", "pt", "pt-AO", "pt-PT,pt;q=0.9,en;q=0.8"]) {
+		assert.equal(browserLanguage(tag), "en");
+	}
+	assert.equal(browserLanguage("pt-PT,es-MX;q=0.9"), "es");
+	assert.equal(browserLanguage("PT_br"), "pt-BR");
 	for (const tag of ["de-DE", "de-AT", "de-CH", "DE_ch"]) {
 		assert.equal(browserLanguage(tag), "de");
 	}

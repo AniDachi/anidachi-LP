@@ -66,7 +66,7 @@ export function HubCtaBand({
         {heading}
       </p>
       <p className="mx-auto mt-4 max-w-md text-pretty text-ani-muted">{body}</p>
-      <Button variant="cream" size="control" className="mt-8 px-8 text-sm" asChild>
+      <Button variant="cream" size="control" className="mt-8 h-auto min-h-11 max-w-full whitespace-normal px-4 py-3 text-balance text-sm sm:px-8" asChild>
         <InstallLink
           href={href}
           storePlacement={placement}

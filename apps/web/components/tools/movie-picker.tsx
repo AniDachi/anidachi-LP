@@ -23,7 +23,7 @@ import {
   type MovieFilters,
 } from "@/lib/movie-picker";
 import { episodeText, filterSeries, seriesFromOldHash, type Series, type SeriesFilters } from "@/lib/anime-picker";
-import { animeDe, animeEs, animeFr, movieDe, movieEs, movieFr, pickerCopy, type PickerLocale } from "@/lib/locale/picker";
+import { animeDe, animeEs, animeFr, animePt, movieDe, movieEs, movieFr, moviePt, pickerCopy, type PickerLocale } from "@/lib/locale/picker";
 import { localizedPath } from "@/lib/hreflang";
 import { SUPPORTED_PLATFORMS } from "@/lib/product-facts";
 import { WATCHROOM_CTA, type Watchroom } from "@/lib/watchroom-cta";
@@ -231,8 +231,8 @@ const SPANISH_ANIME_KIT = { ...ANIME_KIT, ...animeEs };
 const GERMAN_MOVIE_KIT = { ...MOVIE_KIT, ...movieDe };
 const GERMAN_ANIME_KIT = { ...ANIME_KIT, ...animeDe };
 
-const movieKits = { en: MOVIE_KIT, de: GERMAN_MOVIE_KIT, es: SPANISH_MOVIE_KIT, fr: { ...MOVIE_KIT, ...movieFr } };
-const animeKits = { en: ANIME_KIT, de: GERMAN_ANIME_KIT, es: SPANISH_ANIME_KIT, fr: { ...ANIME_KIT, ...animeFr } };
+const movieKits = { en: MOVIE_KIT, de: GERMAN_MOVIE_KIT, es: SPANISH_MOVIE_KIT, fr: { ...MOVIE_KIT, ...movieFr }, "pt-BR": { ...MOVIE_KIT, ...moviePt } };
+const animeKits = { en: ANIME_KIT, de: GERMAN_ANIME_KIT, es: SPANISH_ANIME_KIT, fr: { ...ANIME_KIT, ...animeFr }, "pt-BR": { ...ANIME_KIT, ...animePt } };
 
 export function MoviePicker(props: PickerProps<Movie, MovieListId>) {
   return <Picker kit={movieKits[props.locale ?? "en"]} {...props} />;
@@ -512,7 +512,7 @@ function Picker<T extends Entry>({
     veto: canWatch ? (
       <button key="veto" type="button" onClick={veto}>
         <X aria-hidden />
-        {locale === "fr" ? "Écarter" : locale === "es" ? "Descartar" : "Veto"}
+        {copy.veto}
       </button>
     ) : null,
     share: canWatch ? (

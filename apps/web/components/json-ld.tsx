@@ -59,10 +59,49 @@ export function OrganizationJsonLd() {
   return <JsonLd data={data} />;
 }
 
+const appCopy = {
+  en: {
+    sync: "Synced watch parties on ",
+    features: WATCH_PARTY_FEATURES,
+    description: "Join friends for free to watch movies, shows and videos together with live sync, chat, reactions, and calls. " + PRICING_FREE20_SUMMARY + " Recording personal history requires your own Plus or Pro access and permission in the extension. Async catch-up is coming soon.",
+    free: "Join a Free, Plus, or Pro host for free. Free includes 30 host minutes per UTC day for up to 4 people. Recording personal history requires your own Plus or Pro access.",
+    monthly: (plan: string) => "Monthly " + plan + " subscription. Yearly billing is also available. See pricing for the yearly total and billing terms.",
+  },
+  de: {
+    sync: "Synchrone Wiedergabe auf ",
+    features: ["Chat und Reaktionen", "Sprach- und Videoanrufe", "Einladungslinks", "Persönlicher Verlauf"],
+    description: "Schau Filme und Serien synchron mit Freunden. Mit Free kannst du täglich 30 Minuten lang einen Raum für bis zu vier Personen erstellen. Zum Speichern des Verlaufs brauchst du eigenen Plus- oder Pro-Zugang und deine Zustimmung in der Erweiterung.",
+    free: "Freunde nehmen kostenlos teil. Mit Free kannst du täglich 30 Minuten lang einen Raum für bis zu vier Personen erstellen.",
+    monthly: (plan: string) => "Monatliches " + plan + "-Abo. Du kannst auf der Preisseite auch die jährliche Abrechnung wählen.",
+  },
+  es: {
+    sync: "Reproducción sincronizada en ",
+    features: ["Chat y reacciones", "Llamadas de voz y video", "Invitaciones por enlace", "Historial personal"],
+    description: "Ve películas y series con amigos en sincronía, con chat, reacciones y llamadas. Free incluye 30 minutos al día para organizar salas de hasta 4 personas. Para guardar tu historial necesitas Plus o Pro y activar el guardado en la extensión.",
+    free: "Unirse es gratis. Con Free puedes organizar salas de hasta cuatro personas durante 30 minutos al día.",
+    monthly: (plan: string) => "Suscripción mensual a " + plan + ". También puedes elegir la facturación anual en Precios.",
+  },
+  fr: {
+    sync: "Lecture synchronisée sur ",
+    features: ["Chat et réactions", "Appels audio et vidéo", "Invitations par lien", "Historique personnel"],
+    description: "Regarde des films et des séries avec tes amis en synchro, avec chat, réactions et appels. Free inclut 30 minutes par jour pour héberger un salon de 4 personnes maximum. L’enregistrement de l’historique nécessite Plus ou Pro et ton accord dans l’extension.",
+    free: "Rejoins tes amis gratuitement. Avec Free, héberge un salon de 4 personnes maximum pendant 30 minutes par jour.",
+    monthly: (plan: string) => "Abonnement mensuel " + plan + ". La facturation annuelle est également proposée sur la page Tarifs.",
+  },
+  "pt-BR": {
+    sync: "Reprodução sincronizada no serviço ",
+    features: ["Chat e reações", "Chamadas de voz e vídeo", "Convites por link", "Histórico pessoal"],
+    description: "Assista a filmes e séries em sincronia com seus amigos, com chat, reações e chamadas. O Free inclui 30 minutos por dia para salas de até 4 pessoas. Para salvar o histórico, você precisa ter Plus ou Pro e permitir o registro na extensão.",
+    free: "Entrar em uma sala é grátis. Com o Free, você pode criar salas para até 4 pessoas por 30 minutos por dia.",
+    monthly: (plan: string) => "Assinatura mensal do " + plan + ". A cobrança anual também está disponível na página de planos.",
+  },
+};
+
 export function SoftwareApplicationJsonLd({locale = "en"}: {locale?: SiteLanguage} = {}) {
   const {plus, pro} = publishedPricing(locale).monthly;
   const pricingPath = localizedPath("/pricing", locale);
   const siteUrl = getSeoSiteOrigin();
+  const copy = appCopy[locale];
   const data = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -70,17 +109,9 @@ export function SoftwareApplicationJsonLd({locale = "en"}: {locale?: SiteLanguag
     applicationCategory: "EntertainmentApplication",
     operatingSystem: "Chrome, Web",
     inLanguage: locale,
-    featureList: locale === "fr"
-      ? [...homePlatforms.map(name => "Lecture synchronisée sur " + name), "Chat et réactions", "Appels audio et vidéo", "Invitations par lien", "Historique personnel"]
-      : locale === "es"
-      ? [...homePlatforms.map(name => "Reproducción sincronizada en " + name), "Chat y reacciones", "Llamadas de voz y video", "Invitaciones por enlace", "Historial personal"]
-      : [...homePlatforms.map(name => `Synced watch parties on ${name}`), ...WATCH_PARTY_FEATURES],
+    featureList: [...homePlatforms.map(name => copy.sync + name), ...copy.features],
     installUrl: CHROME_WEB_STORE_URL,
-    description: locale === "fr"
-      ? "Regarde des films et des séries avec tes amis en synchro, avec chat, réactions et appels. Free inclut 30 minutes par jour pour héberger un salon de 4 personnes maximum. L’enregistrement de l’historique nécessite Plus ou Pro et ton accord dans l’extension."
-      : locale === "es"
-      ? "Ve películas y series con amigos en sincronía, con chat, reacciones y llamadas. Free incluye 30 minutos al día para organizar salas de hasta 4 personas. Para guardar tu historial necesitas Plus o Pro y activar el guardado en la extensión."
-      : `Join friends for free to watch movies, shows and videos together with live sync, chat, reactions, and calls. ${PRICING_FREE20_SUMMARY} Recording personal history requires your own Plus or Pro access and permission in the extension. Async catch-up is coming soon.`,
+    description: copy.description,
     url: locale === "en" ? siteUrl : siteUrl + localizedPath("/", locale),
     offers: {
       "@type": "AggregateOffer",
@@ -92,7 +123,7 @@ export function SoftwareApplicationJsonLd({locale = "en"}: {locale?: SiteLanguag
         {
           "@type": "Offer",
           name: "AniDachi Free",
-          description: locale === "fr" ? "Rejoins tes amis gratuitement. Avec Free, héberge un salon de 4 personnes maximum pendant 30 minutes par jour." : locale === "es" ? "Unirse es gratis. Con Free puedes organizar salas de hasta cuatro personas durante 30 minutos al día." : "Join a Free, Plus, or Pro host for free. Free includes 30 host minutes per UTC day for up to 4 people. Recording personal history requires your own Plus or Pro access.",
+          description: copy.free,
           price: "0",
           priceCurrency: plus.currency.toUpperCase(),
           availability: "https://schema.org/InStock",
@@ -101,7 +132,7 @@ export function SoftwareApplicationJsonLd({locale = "en"}: {locale?: SiteLanguag
         {
           "@type": "Offer",
           name: "AniDachi Plus",
-          description: locale === "fr" ? "Abonnement mensuel Plus. La facturation annuelle est également proposée sur la page Tarifs." : locale === "es" ? "Suscripción mensual a Plus. También puedes elegir la facturación anual en Precios." : "Monthly Plus subscription. Yearly billing is also available; see pricing for the yearly total and billing terms.",
+          description: copy.monthly("Plus"),
           price: (plus.unitAmount / 100).toFixed(2),
           priceCurrency: plus.currency.toUpperCase(),
           availability: "https://schema.org/InStock",
@@ -110,7 +141,7 @@ export function SoftwareApplicationJsonLd({locale = "en"}: {locale?: SiteLanguag
         {
           "@type": "Offer",
           name: "AniDachi Pro",
-          description: locale === "fr" ? "Abonnement mensuel Pro. La facturation annuelle est également proposée sur la page Tarifs." : locale === "es" ? "Suscripción mensual a Pro. También puedes elegir la facturación anual en Precios." : "Monthly Pro subscription. Yearly billing is also available; see pricing for the yearly total and billing terms.",
+          description: copy.monthly("Pro"),
           price: (pro.unitAmount / 100).toFixed(2),
           priceCurrency: plus.currency.toUpperCase(),
           availability: "https://schema.org/InStock",

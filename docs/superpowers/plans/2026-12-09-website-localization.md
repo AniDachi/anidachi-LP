@@ -10,6 +10,13 @@ This candidate targets staging. Keep the existing English URLs and German pilot.
 - Use the message catalog for authored copy. Preserve inserted names, titles, messages and invitation codes verbatim. Localize sign-in and installation emails. Keep prices, billing periods, trial eligibility and currency under the existing billing rules. Carry the display locale from the original checkout reservation on retries.
 - Long-form editorial translations and legal review are separate work. Avoid duplicating English pages under localized URLs.
 
+## Five-language staging candidate, December 17, 2026
+
+- English, German, Spanish, French and Brazilian Portuguese share 26 equivalent public routes per language. The Brazilian directory now includes tools, guides, policy pages and a Hulu guide that explains the Disney+ requirement and regional availability. Original titles, review quotes and the separate English editorial archive may stay in their source language. Label links to English-only articles.
+- Use the same supported tags for automatic site and extension language selection. An explicit pt-BR selects Brazilian Portuguese. Plain pt and pt-PT do not imply a Brazilian visitor. On a shared page, consider the next supported language in the browser list and fall back to English. Keep manual selections and existing billing rules.
+- Verify the mobile demo tabs, picker filters, platform buttons and room defaults at 320 px and 375 px. Test localized status text for both diagnostic export modes without translating filenames or logs. Check links and structured data for all five languages.
+- Keep staging password protected. After running the extension build tests, restore the verified staging CI artifact to the usual testing folder. Website and Store publication require a separate release decision.
+
 ## Delivery and reversal
 
 Apply the additive site language migration before relying on the expanded identity projection. It extends the existing private Pooler function and the HTTP projection. It does not backfill users or change grants. Deploy the compatible website before distributing an extension that sends language hints.

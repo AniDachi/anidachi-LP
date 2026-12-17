@@ -1,3 +1,5 @@
+const diagnosticName = (kind: string) => kind === "light" ? "Kurzdiagnose" : "Vollständige Diagnose";
+
 export const de = {
 	loadDefaults: "Raumvorgaben konnten nicht geladen werden.",
 	saveDefaults: "Raumvorgaben konnten nicht gespeichert werden.",
@@ -19,7 +21,7 @@ export const de = {
 	assignReaction: (emoji: string, key: string) => `${emoji} der Taste ${key} zuweisen`,
 	pushToTalk: "Push-to-Talk",
 	openMic: "Offenes Mikro",
-	lastUsed: "Zuletzt verwendet",
+	lastUsed: "Wie zuvor",
 	off: "Aus",
 	on: "Ein",
 	defaults: "Raumvorgaben",
@@ -72,9 +74,9 @@ export const de = {
 	pills: "Teilnehmeranzeige",
 	speaking: "Spricht",
 	inRoom: "Im Raum",
-	saving: (kind: string) => `${kind} wird gespeichert…`,
+	saving: (kind: string) => `${diagnosticName(kind)} wird gespeichert…`,
 	saveOpened: (name: string) => `Speicherdialog für ${name} geöffnet`,
-	diagnostics: (kind: string) => `Diagnose (${kind})`,
+	diagnostics: diagnosticName,
 	saveFailed: "Diagnosedaten konnten nicht gespeichert werden. Versuch es noch einmal.",
 	cleared: "Protokolle gelöscht",
 	settings: "Einstellungen",

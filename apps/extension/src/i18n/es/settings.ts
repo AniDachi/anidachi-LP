@@ -1,3 +1,5 @@
+const diagnosticName = (kind: string) => kind === "light" ? "diagnóstico resumido" : "diagnóstico completo";
+
 export const es = {
 	loadDefaults: "No se pudieron cargar los ajustes de sala.",
 	saveDefaults: "No se pudieron guardar los ajustes de sala.",
@@ -72,9 +74,9 @@ export const es = {
 	pills: "Participantes",
 	speaking: "Hablando",
 	inRoom: "En la sala",
-	saving: (kind: string) => `Guardando ${kind}…`,
+	saving: (kind: string) => `Guardando el ${diagnosticName(kind)}…`,
 	saveOpened: (name: string) => `Se abrió el diálogo para guardar ${name}`,
-	diagnostics: (kind: string) => `Diagnóstico de ${kind}`,
+	diagnostics: diagnosticName,
 	saveFailed: "No se pudo guardar el diagnóstico. Inténtalo de nuevo.",
 	cleared: "Registros borrados",
 	settings: "Ajustes",

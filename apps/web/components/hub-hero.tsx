@@ -107,7 +107,7 @@ export function HubHero({
           centered && "sm:justify-center",
         )}
       >
-        <Button variant="cream" size="control" className="px-8 text-sm sm:w-auto" asChild>
+        <Button variant="cream" size="control" className="h-auto min-h-11 max-w-full whitespace-normal px-4 py-3 text-balance text-sm sm:w-auto sm:px-8" asChild>
           <InstallLink
             href={ctaHref}
             storePlacement={placement}
@@ -124,7 +124,7 @@ export function HubHero({
           </InstallLink>
         </Button>
         {demoHref ? (
-          <Button asChild variant="creamOutline" size="control" className="px-8 text-sm sm:w-auto">
+          <Button asChild variant="creamOutline" size="control" className="h-auto min-h-11 max-w-full whitespace-normal px-4 py-3 text-balance text-sm sm:w-auto sm:px-8">
             <a href={demoHref}>
               <ArrowDown className="h-4 w-4" aria-hidden="true" />
               {t.seeItInAction}

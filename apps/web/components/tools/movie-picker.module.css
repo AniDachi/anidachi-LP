@@ -234,7 +234,7 @@
   .heading { font-size: clamp(25px, 7.6vw, 36px); }
   .filterbar { flex-direction: column; gap: 6px; margin-top: 10px; }
   .filters { width: 100%; gap: 8px; }
-  .filter { flex: 1 1 0; gap: 0.5em; padding-inline: 0.7em; font-size: 15px; }
+  .filter { flex: 1 1 0; gap: 0.4em; padding-inline: 0.4em; font-size: clamp(13px, 4vw, 15px); }
   .filter:not(.filtered) .choice { display: none; }
   .filter:not(.filtered) .short { display: block; }
   .count { font-size: 14px; }
