@@ -1,3 +1,4 @@
+import { StoreReviews } from "@/components/store-reviews";
 import { PricingSelection } from "@/components/pricing-selection";
 import { FAQSection } from "@/components/faq-section";
 import { FAQPageJsonLd } from "@/components/json-ld";
@@ -18,7 +19,8 @@ export default function Plans() {
 			className="min-h-screen bg-ani-canvas text-ani-text"
 		>
 			<h1 className="sr-only">Planos e preços do AniDachi</h1>
-			<PricingSelection />
+			<PricingSelection showPlanMatrix />
+			<StoreReviews locale="pt-BR" />
 			<FAQPageJsonLd questions={questions} />
 			<FAQSection
 				title="Perguntas sobre os planos"

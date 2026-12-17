@@ -8712,9 +8712,9 @@
     "semantic_hash": ""
   },
   "apps/web/components/store-reviews.tsx": {
-    "mtime": 1797485407.685888,
-    "seen": 1797486141.2143219,
-    "ast_hash": "e19ad5441da0ad9c517ce71ad8f267d0",
+    "mtime": 1797489523.1918359,
+    "seen": 1797489546.950055,
+    "ast_hash": "9bb82d7797ade900711c225326af8944",
     "semantic_hash": ""
   },
   "apps/web/components/upcoming-platforms.tsx": {
@@ -12300,9 +12300,9 @@
     "semantic_hash": ""
   },
   "apps/web/app/pt-br/planos/page.tsx": {
-    "mtime": 1796805458.9792957,
-    "seen": 1796805659.72449,
-    "ast_hash": "aeef2876b49aff0f23e746465a575872",
+    "mtime": 1797489523.196414,
+    "seen": 1797489546.950043,
+    "ast_hash": "2619ae1a03a1220d155090e6293ff941",
     "semantic_hash": ""
   },
   "apps/web/app/room/[roomId]/launch/prime-room-launch.tsx": {
@@ -12480,9 +12480,9 @@
     "semantic_hash": ""
   },
   "apps/web/lib/locale/ui-strings.ts": {
-    "mtime": 1797485343.0209496,
-    "seen": 1797486141.214405,
-    "ast_hash": "477b3d60580e0bb08021986af4d4c6ba",
+    "mtime": 1797489523.195529,
+    "seen": 1797489546.950061,
+    "ast_hash": "31ec6e9dc1931a9e18c82c10bdfc107e",
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-12-09-website-localization.md": {

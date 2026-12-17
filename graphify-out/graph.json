@@ -175973,7 +175973,7 @@
       "label": "reviews",
       "file_type": "code",
       "source_file": "apps/web/components/store-reviews.tsx",
-      "source_location": "L10",
+      "source_location": "L11",
       "_origin": "ast"
     },
     {
@@ -175981,7 +175981,7 @@
       "label": "StoreReviews()",
       "file_type": "code",
       "source_file": "apps/web/components/store-reviews.tsx",
-      "source_location": "L43",
+      "source_location": "L47",
       "_callable": true,
       "_origin": "ast"
     },
@@ -241741,7 +241741,7 @@
       "file_type": "code",
       "source_file": "apps/web/lib/locale/ui-strings.ts",
       "_origin": "ast",
-      "source_location": "L29"
+      "source_location": "L31"
     },
     {
       "id": "apps_web_lib_locale_ui_strings_pagelocale",
@@ -244827,7 +244827,7 @@
       "label": "revalidate",
       "file_type": "code",
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L7",
+      "source_location": "L8",
       "_origin": "ast"
     },
     {
@@ -244835,7 +244835,7 @@
       "label": "metadata",
       "file_type": "code",
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L8",
+      "source_location": "L9",
       "_origin": "ast"
     },
     {
@@ -244843,7 +244843,7 @@
       "label": "Plans()",
       "file_type": "code",
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "_callable": true,
       "_origin": "ast"
     },
@@ -246037,7 +246037,7 @@
       "label": "DE_PLATFORM_HUBS",
       "file_type": "code",
       "source_file": "apps/web/lib/locale/ui-strings.ts",
-      "source_location": "L121",
+      "source_location": "L134",
       "_origin": "ast"
     },
     {
@@ -624112,7 +624112,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/store-reviews.tsx",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_components_store_reviews",
@@ -624122,7 +624122,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/store-reviews.tsx",
-      "source_location": "L43",
+      "source_location": "L47",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_components_store_reviews",
@@ -624133,7 +624133,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/store-reviews.tsx",
-      "source_location": "L4",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_components_store_reviews",
@@ -624144,7 +624144,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/store-reviews.tsx",
-      "source_location": "L4",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_components_store_reviews",
@@ -629473,7 +629473,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/store-reviews.tsx",
-      "source_location": "L2",
+      "source_location": "L3",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -693315,7 +693315,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/store-reviews.tsx",
-      "source_location": "L3",
+      "source_location": "L4",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -693326,7 +693326,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/store-reviews.tsx",
-      "source_location": "L3",
+      "source_location": "L4",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -716851,7 +716851,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/store-reviews.tsx",
-      "source_location": "L52",
+      "source_location": "L54",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -809281,7 +809281,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L1",
+      "source_location": "L2",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -809292,7 +809292,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L1",
+      "source_location": "L2",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -809303,7 +809303,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L2",
+      "source_location": "L3",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -809314,7 +809314,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L2",
+      "source_location": "L3",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -809325,7 +809325,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L3",
+      "source_location": "L4",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -809336,7 +809336,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L3",
+      "source_location": "L4",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -809347,7 +809347,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L4",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -809358,7 +809358,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L4",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -809369,7 +809369,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -809380,7 +809380,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -809390,7 +809390,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L7",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -809400,7 +809400,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -809410,7 +809410,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -815385,7 +815385,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/locale/ui-strings.ts",
-      "source_location": "L29",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -815395,7 +815395,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/locale/ui-strings.ts",
-      "source_location": "L121",
+      "source_location": "L134",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -818950,7 +818950,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L21",
+      "source_location": "L22",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -818962,7 +818962,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L22",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -818974,7 +818974,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L23",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -915215,7 +915215,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/store-reviews.tsx",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -983299,7 +983299,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/store-reviews.tsx",
-      "source_location": "L1",
+      "source_location": "L2",
       "weight": 1.0,
       "type_only": true,
       "_origin": "ast"
@@ -983311,7 +983311,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/store-reviews.tsx",
-      "source_location": "L1",
+      "source_location": "L2",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -1000642,6 +1000642,62 @@
       "confidence_score": 1.0,
       "source_file": "apps/web/components/brazil-watch-guide.tsx",
       "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_planos_page",
+      "target": "apps_web_components_store_reviews",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/planos/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_planos_page",
+      "target": "apps_web_components_store_reviews_storereviews",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/planos/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_store_reviews",
+      "target": "apps_web_lib_locale_ui_strings",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/store-reviews.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_store_reviews",
+      "target": "apps_web_lib_locale_ui_strings_ui_strings",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/store-reviews.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_planos_page_plans",
+      "target": "apps_web_components_store_reviews_storereviews",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/app/pt-br/planos/page.tsx",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast"
     }
