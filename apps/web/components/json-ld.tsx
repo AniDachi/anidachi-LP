@@ -1,3 +1,5 @@
+import { localizedPath } from "@/lib/hreflang";
+import type { SiteLanguage } from "@/lib/locale/site";
 import { getSeoSiteOrigin } from "@/lib/site-url";
 import { CHROME_WEB_STORE_URL } from "@/lib/install-cta";
 import { homePlatforms } from "@/lib/home-platforms";
@@ -57,9 +59,9 @@ export function OrganizationJsonLd() {
   return <JsonLd data={data} />;
 }
 
-export function SoftwareApplicationJsonLd({locale = "en"}: {locale?: string} = {}) {
+export function SoftwareApplicationJsonLd({locale = "en"}: {locale?: SiteLanguage} = {}) {
   const {plus, pro} = publishedPricing(locale).monthly;
-  const pricingPath = locale === "pt-BR" ? "/pt-br/planos" : "/pricing";
+  const pricingPath = localizedPath("/pricing", locale);
   const siteUrl = getSeoSiteOrigin();
   const data = {
     "@context": "https://schema.org",
@@ -67,11 +69,15 @@ export function SoftwareApplicationJsonLd({locale = "en"}: {locale?: string} = {
     name: "AniDachi",
     applicationCategory: "EntertainmentApplication",
     operatingSystem: "Chrome, Web",
-    featureList: [...homePlatforms.map(name => `Synced watch parties on ${name}`), ...WATCH_PARTY_FEATURES],
+    inLanguage: locale,
+    featureList: locale === "es"
+      ? [...homePlatforms.map(name => "Reproducción sincronizada en " + name), "Chat y reacciones", "Llamadas de voz y video", "Invitaciones por enlace", "Historial personal"]
+      : [...homePlatforms.map(name => `Synced watch parties on ${name}`), ...WATCH_PARTY_FEATURES],
     installUrl: CHROME_WEB_STORE_URL,
-    description:
-      `Join friends for free to watch movies, shows and videos together with live sync, chat, reactions, and calls. ${PRICING_FREE20_SUMMARY} Recording personal history requires your own Plus or Pro access and permission in the extension. Async catch-up is coming soon.`,
-    url: siteUrl,
+    description: locale === "es"
+      ? "Ve películas y series con amigos en sincronía, con chat, reacciones y llamadas. Free incluye 30 minutos al día para organizar salas de hasta 4 personas. Para guardar tu historial necesitas Plus o Pro y activar el guardado en la extensión."
+      : `Join friends for free to watch movies, shows and videos together with live sync, chat, reactions, and calls. ${PRICING_FREE20_SUMMARY} Recording personal history requires your own Plus or Pro access and permission in the extension. Async catch-up is coming soon.`,
+    url: locale === "en" ? siteUrl : siteUrl + localizedPath("/", locale),
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: plus.currency.toUpperCase(),
@@ -82,7 +88,7 @@ export function SoftwareApplicationJsonLd({locale = "en"}: {locale?: string} = {
         {
           "@type": "Offer",
           name: "AniDachi Free",
-          description: "Join a Free, Plus, or Pro host for free. Free includes 30 host minutes per UTC day for up to 4 people. Recording personal history requires your own Plus or Pro access.",
+          description: locale === "es" ? "Unirse es gratis. Con Free puedes organizar salas de hasta cuatro personas durante 30 minutos al día." : "Join a Free, Plus, or Pro host for free. Free includes 30 host minutes per UTC day for up to 4 people. Recording personal history requires your own Plus or Pro access.",
           price: "0",
           priceCurrency: plus.currency.toUpperCase(),
           availability: "https://schema.org/InStock",
@@ -91,7 +97,7 @@ export function SoftwareApplicationJsonLd({locale = "en"}: {locale?: string} = {
         {
           "@type": "Offer",
           name: "AniDachi Plus",
-          description: "Monthly Plus subscription. Yearly billing is also available; see pricing for the yearly total and billing terms.",
+          description: locale === "es" ? "Suscripción mensual a Plus. También puedes elegir la facturación anual en Precios." : "Monthly Plus subscription. Yearly billing is also available; see pricing for the yearly total and billing terms.",
           price: (plus.unitAmount / 100).toFixed(2),
           priceCurrency: plus.currency.toUpperCase(),
           availability: "https://schema.org/InStock",
@@ -100,7 +106,7 @@ export function SoftwareApplicationJsonLd({locale = "en"}: {locale?: string} = {
         {
           "@type": "Offer",
           name: "AniDachi Pro",
-          description: "Monthly Pro subscription. Yearly billing is also available; see pricing for the yearly total and billing terms.",
+          description: locale === "es" ? "Suscripción mensual a Pro. También puedes elegir la facturación anual en Precios." : "Monthly Pro subscription. Yearly billing is also available; see pricing for the yearly total and billing terms.",
           price: (pro.unitAmount / 100).toFixed(2),
           priceCurrency: plus.currency.toUpperCase(),
           availability: "https://schema.org/InStock",

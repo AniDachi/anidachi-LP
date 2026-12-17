@@ -25,6 +25,11 @@ const LABELS = {
     next: "Next scheduled:",
     passed: "Scheduled time passed",
   },
+  es: {
+    intl: "es", myTime: "Mi hora", timeZone: "Zona horaria", shownIn: "Horarios en",
+    untilLoaded: " hasta que el navegador detecte tu zona horaria",
+    next: "Próximo estreno", passed: "Ya pasó la hora prevista",
+  },
   de: {
     intl: "de-DE",
     myTime: "Meine Zeit",
@@ -79,7 +84,7 @@ export function ReleaseSchedule({
 }: {
   week: ScheduleWeek;
   /** Page language for labels, day names and time format. */
-  locale?: "en" | "de";
+  locale?: keyof typeof LABELS;
   /** Zone the server renders before the browser picks the visitor's own. */
   defaultZone?: string;
 }) {

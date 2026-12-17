@@ -117,7 +117,7 @@ export function SeoBreadcrumbNav({
       <div className="container mx-auto px-4 py-3.5">
         <ol className="flex flex-wrap items-center gap-2 text-sm tracking-[-0.01em] text-ani-muted">
           {breadcrumbs.map((crumb, i) => (
-            <li key={crumb.url} className="flex items-center gap-2">
+            <li key={crumb.url} className="flex min-w-0 max-w-full items-center gap-2">
               {i > 0 && (
                 <span className="text-ani-line" aria-hidden="true">
                   /

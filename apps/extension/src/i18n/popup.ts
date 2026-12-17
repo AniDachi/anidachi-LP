@@ -1,4 +1,5 @@
 import { de } from "./de/popup";
+import { es } from "./es/popup";
 import { ptBR } from "./pt-BR/popup";
 import { defineMessages } from "./locale";
 
@@ -83,4 +84,4 @@ const en = {
 	settings: "Settings",
 };
 
-export const popupText = defineMessages(en, { de, "pt-BR": ptBR });
+export const popupText = defineMessages(en, { de, es, "pt-BR": ptBR });

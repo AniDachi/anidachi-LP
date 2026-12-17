@@ -13,12 +13,13 @@ import {
 } from "@/lib/extension-artifact";
 import { extensionInstallFaq } from "@/lib/extension-install-faq";
 import { ptFAQ } from "@/lib/locale/pt";
+import { esExtensionInstallFaq } from "@/lib/locale/es-extension";
+import { localizedPath } from "@/lib/hreflang";
 import { deExtensionInstallFaq } from "@/lib/locale/de-extension";
 import type { PageLocale } from "@/lib/locale/ui-strings";
 import {
 	CHROME_EXTENSIONS_PAGE,
 	chromeWebStoreUrlFor,
-	DE_INSTALL_HUB_PATH,
 	EXTENSION_DOWNLOAD_PATH,
 	EXTENSION_INSTALL_MODE,
 	INSTALL_HUB_PATH,
@@ -123,8 +124,22 @@ function ChromePinMock() {
 	);
 }
 
-/** German text for /de/erweiterung (Chrome Web Store mode). The sideload path stays English. */
+/** Localized Chrome Web Store installation. The inactive sideload path stays English. */
 const COPY = {
+	es: {
+		titleMobile: "Ve videos con tus amigos desde tu computadora",
+		title: "Añade AniDachi a Chrome",
+		mobileNote: "Abre esta página en Chrome desde tu computadora para instalar AniDachi.",
+		buttonMobile: "Instalar AniDachi",
+		button: "Añadir a Chrome",
+		browserNote: "Usa Chrome o Edge en una computadora para instalar la extensión.",
+		linkShared: "Enlace de instalación compartido",
+		linkCopied: "Enlace de instalación copiado",
+		returnLabel: "Volver a la invitación",
+		returnText: "¿Ya la instalaste? Tu invitación está lista.",
+		returnLink: "Abrir la sala",
+		faqTitle: "Preguntas frecuentes",
+	},
 	"pt-BR": {
 		titleMobile: "Assista com amigos no computador",
 		title: "Adicione o AniDachi ao Chrome",
@@ -183,17 +198,13 @@ export function ExtensionInstallHub({
 	artifact: PublicExtensionArtifact;
 	welcome?: ExtensionWelcome;
 	extensionId?: string | null;
-	/** German text on /de/erweiterung; the post-install welcome flow stays on /extension. */
+	/** The post-install welcome flow stays on /extension. */
 	locale?: PageLocale;
 }) {
 	const de = locale === "de";
 	const copy = COPY[locale];
 	const pt = locale === "pt-BR";
-	const hubPath = pt
-		? "/pt-br/extensao"
-		: de
-			? DE_INSTALL_HUB_PATH
-			: INSTALL_HUB_PATH;
+	const hubPath = localizedPath(INSTALL_HUB_PATH, locale);
 	const hubTemplate = pt ? "pt_br" : de ? "de_pilot" : "install";
 	const searchParams = useSearchParams();
 	const nextPath = isSafeInstallNextPath(searchParams.get("next"));
@@ -516,10 +527,10 @@ export function ExtensionInstallHub({
 			<FAQSection
 				title={copy.faqTitle}
 				questions={
-					pt ? ptFAQ : de ? deExtensionInstallFaq : extensionInstallFaq
+					locale === "es" ? esExtensionInstallFaq : pt ? ptFAQ : de ? deExtensionInstallFaq : extensionInstallFaq
 				}
-				moreLabel={pt ? "Mais perguntas" : de ? "Mehr Fragen" : undefined}
-				fewerLabel={pt ? "Menos perguntas" : de ? "Weniger Fragen" : undefined}
+				moreLabel={locale === "es" ? "Más preguntas" : pt ? "Mais perguntas" : de ? "Mehr Fragen" : undefined}
+				fewerLabel={locale === "es" ? "Menos preguntas" : pt ? "Menos perguntas" : de ? "Weniger Fragen" : undefined}
 				compact
 			/>
 		</div>

@@ -1,6 +1,6 @@
 "use client";
 import {useSiteHref} from "@/components/site-language";
-import { useSiteLanguage } from "./site-language";
+import { useTranslate } from "./message";
 
 import { InstallLink } from "@/components/install-link";
 import {
@@ -17,8 +17,7 @@ export function NavPricingLink({
   label?: string;
 }) {
  const siteHref=useSiteHref();
-  const lang=useSiteLanguage();
-  const action=lang==="pt-BR"?"Criar uma sala":lang==="de"?"Raum erstellen":INSTALL_CTA_LABEL;
+  const action = useTranslate()(INSTALL_CTA_LABEL);
   return (
     <InstallLink
       href={siteHref(INSTALL_HUB_PATH)}

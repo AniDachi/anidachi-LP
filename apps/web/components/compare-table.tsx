@@ -133,7 +133,29 @@ const rowsPt = [
   ["Progresso","Salvo no Plus e no Pro","Não informado","Não informado","Não informado"],
 ].map(([feature,anidachi,teleparty,watch2gether,discord])=>({feature,values:{anidachi,teleparty,watch2gether,discord}}));
 
+const rowsEs = [
+  ["Plataformas", homePlatformList("es"), "Netflix, Disney+, Hulu, HBO Max, Amazon, YouTube y otras", "YouTube, Vimeo y otras. Netflix, Amazon y Disney+ con la extensión", "Aplicación o pantalla compartida"],
+  ["Cómo se ve", "Reproductores sincronizados", "Reproductores sincronizados", "Reproductor de la sala", "Pantalla compartida"],
+  ["Chat y reacciones", "Sobre el video", "Chat lateral y chat personalizado en Premium", "Chat de la sala", "Canal o mensajes directos"],
+  ["Voz y video", "Integrados", "Premium", "Cámaras web", "Integrados"],
+  ["Invitaciones", "Código, enlace, amigos y grupos", "Enlace", "Enlace sin cuenta", "Servidor o llamada"],
+  ["Progreso", "Se guarda con Plus o Pro", "Sin información", "Sin información", "Sin información"],
+].map(([feature, anidachi, teleparty, watch2gether, discord]) => ({ feature, values: { anidachi, teleparty, watch2gether, discord } }));
+
 const COPY = {
+	es: {
+		title: "Compara AniDachi con otras opciones para ver videos juntos",
+		compareWith: "Comparar AniDachi con",
+		comparing: (name: string) => "Comparación de AniDachi con " + name,
+		caption: "Funciones de AniDachi, Teleparty, Watch2Gether y pantalla compartida de Discord.",
+		feature: "Función",
+		sources: "Fuentes y detalles",
+		note1: "Consultamos Teleparty y Discord el 30 de noviembre de 2026 y Watch2Gether el 23 de noviembre de 2026. «Sin información» indica que la fuente enlazada no documenta esa función.",
+		note2: "Plus y Pro guardan tu progreso. Con Free puedes consultar el historial guardado y reanudar videos. Cada participante necesita acceso al contenido para sincronizar los reproductores.",
+		sourcesList: "Fuentes de la comparación",
+		plans: "Ver planes",
+		plansHref: "/es/precios",
+	},
 	en: {
 		title: "How AniDachi compares on Netflix, Crunchyroll and more",
 		compareWith: "Compare AniDachi with",
@@ -172,7 +194,8 @@ const COPY = {
 export function CompareTable({ locale = "en" }: { locale?: PageLocale } = {}) {
 	const copy = COPY[locale];
 	const de = locale === "de";
-	const shownRows = rows.map((row, i) => (locale==="pt-BR" ? {...row,...rowsPt[i]} : de ? { ...row, ...ROWS_DE[i] } : row));
+	const translated = { es: rowsEs, de: ROWS_DE, "pt-BR": rowsPt, en: undefined }[locale];
+	const shownRows = translated ? rows.map((row, i) => ({ ...row, ...translated[i] })) : rows;
 	const [selected, setSelected] = useState<Alternative>("teleparty");
 	const selectedLabel = alternatives.find(
 		(item) => item.id === selected,
@@ -312,7 +335,7 @@ export function CompareTable({ locale = "en" }: { locale?: PageLocale } = {}) {
 						className={styles.planLink}
 						onClick={() => {
 							trackConversion("cta_click", {
-								page_path: locale==="pt-BR" ? "/pt-br" : de ? "/de" : "/",
+								page_path: locale === "es" ? "/es" : locale==="pt-BR" ? "/pt-br" : de ? "/de" : "/",
 								page_template: locale==="pt-BR" ? "pt_br" : de ? "de_pilot" : "home",
 								placement: "home_compare",
 								cta_variant: "compare_pricing",

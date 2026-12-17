@@ -41,11 +41,11 @@ function Wordmark({ name }: { name: string }) {
  * The page a platform logo links to. Brazilian pages link only to Brazilian hubs; a platform
  * without one (Hulu, which isn't sold in Brazil) shows its logo without a link.
  */
-function platformHub(name: string, de: boolean, pt: boolean): string | undefined {
-  if (de) return germanGuides[name];
+function platformHub(name: string, locale: PageLocale): string | undefined {
+  if (locale === "de") return germanGuides[name];
   const hub = SUPPORTED_PLATFORMS.find(p => p.name === name)?.hubPath;
-  if (!pt || !hub) return hub;
-  const localized = localizedPath(hub, "pt-BR");
+  if (locale === "en" || !hub) return hub;
+  const localized = localizedPath(hub, locale);
   return localized === hub ? undefined : localized;
 }
 
@@ -53,30 +53,30 @@ function platformHub(name: string, de: boolean, pt: boolean): string | undefined
  * Small static row of supported platforms for pages where the strip is supporting detail, not the
  * focus (the install page, owner 30 Nov 2026): one line of small logos, each linking its hub.
  */
-function CompactPlatforms({ de,pt }: { de: boolean;pt:boolean }) {
+function CompactPlatforms({ locale }: { locale: PageLocale }) {
   return <aside className={styles.compact} aria-labelledby="supported-platforms-title">
-    <h2 id="supported-platforms-title">{pt ? "Funciona em" : de ? "Funktioniert auf" : "Works on"}</h2>
+    <h2 id="supported-platforms-title">{{ en: "Works on", es: "Compatible con", de: "Funktioniert auf", "pt-BR": "Funciona em" }[locale]}</h2>
     <ul>
       {homePlatforms.map(name => {
-        const hub = platformHub(name, de, pt);
+        const hub = platformHub(name, locale);
         return <li key={name}>{hub ? <Link href={hub}><Wordmark name={name} /></Link> : <Wordmark name={name} />}</li>;
       })}
     </ul>
-    {de || pt ? null : <Link href="/watch-party-app" className={styles.compactLink}>All supported services <span aria-hidden="true">→</span></Link>}
+    {locale !== "en" ? null : <Link href="/watch-party-app" className={styles.compactLink}>All supported services <span aria-hidden="true">→</span></Link>}
   </aside>;
 }
 
 export function UpcomingPlatforms({ locale = "en", compact = false }: { locale?: PageLocale; compact?: boolean } = {}) {
   const de = locale === "de";
   const pt = locale === "pt-BR";
-  if (compact) return <CompactPlatforms de={de} pt={pt} />;
+  if (compact) return <CompactPlatforms locale={locale} />;
   return <aside id="platforms" className={styles.section} aria-labelledby="supported-platforms-title">
-    <h2 id="supported-platforms-title">{pt ? "Assista com amigos em" : de ? "Gemeinsam streamen auf" : "Watch together on"}</h2>
+    <h2 id="supported-platforms-title">{locale === "es" ? "Ve videos con tus amigos en" : pt ? "Assista com amigos em" : de ? "Gemeinsam streamen auf" : "Watch together on"}</h2>
     <div className={styles.window}>
       {rows.map((row, i) => <div key={i} className={styles.track} style={{ "--row-size": row.length } as CSSProperties}>
         {[0, 1, 2].map(copy => <ul key={copy} aria-hidden={copy > 0 || undefined} className={styles.group}>
           {row.map(name => {
-            const hub = platformHub(name, de, pt);
+            const hub = platformHub(name, locale);
             return <li key={name}>{hub
               ? <Link href={hub} tabIndex={copy ? -1 : undefined}><Wordmark name={name} /></Link>
               : <Wordmark name={name} />}</li>;
@@ -85,7 +85,7 @@ export function UpcomingPlatforms({ locale = "en", compact = false }: { locale?:
       </div>)}
     </div>
     <div className={styles.links}>
-      {pt ? <Link href="/pt-br/extensao">Como assistir com amigos ↗</Link> : de ? <>
+      {locale === "es" ? <Link href="/es/ver-peliculas-juntos">Ver todas las plataformas ↗</Link> : pt ? <Link href="/pt-br/extensao">Como assistir com amigos ↗</Link> : de ? <>
         <Link href="/de/tools/crunchyroll-kalender">Crunchyroll Kalender</Link>
         <Link href="/de/netflix-auf-discord-streamen">Netflix auf Discord streamen</Link>
         <Link href="/de/watch2gether-alternative">Watch2Gether Alternative</Link>

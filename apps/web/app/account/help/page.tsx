@@ -2,6 +2,7 @@
 import { Message } from "@/components/message";
 import { localizedPath } from "@/lib/hreflang";
 import { accountLanguage } from "@/lib/locale/account";
+import { esFree } from "@/lib/locale/es-home";
 import { DE_PRICING_FREE20_SUMMARY } from "@/lib/locale/de-copy";
 import { PRICING_FREE20_SUMMARY } from "@/lib/pricing-copy";
 import type { Metadata } from "next";
@@ -18,7 +19,7 @@ export default async function AccountHelpPage() {
   const locale = await accountLanguage();
   const allowance = locale === "pt-BR"
     ? "No Free, você pode criar salas para até 4 pessoas, incluindo você, e assistir por 30 minutos por dia. Plus e Pro não têm limite diário."
-    : locale === "de" ? DE_PRICING_FREE20_SUMMARY : PRICING_FREE20_SUMMARY;
+    : locale === "es" ? esFree : locale === "de" ? DE_PRICING_FREE20_SUMMARY : PRICING_FREE20_SUMMARY;
   return (
     <div className="ac-page profile-page help-page">
       <header className="ac-page-header profile-heading">
