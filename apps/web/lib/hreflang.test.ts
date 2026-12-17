@@ -27,9 +27,9 @@ describe("hreflang pairs", () => {
     assert.equal(new Set(HREFLANG_PAIRS.map((pair) => pair.en)).size, german.length);
   });
 
-  for (const locale of ["es", "fr"] as const) {
+  for (const locale of ["es", "fr", "pt-BR"] as const) {
     it("pairs every " + locale + " page with its counterparts in both directions", () => {
-      const prefix = "/" + locale;
+      const prefix = "/" + locale.toLowerCase();
       const paths = discoverStaticSitemapUrlPaths().filter((path) => path === prefix || path.startsWith(prefix + "/"));
       assert.deepEqual(HREFLANG_PAIRS.map(({ en }) => localizedPath(en, locale)).sort(), paths.sort());
       for (const { en, de } of HREFLANG_PAIRS) {
@@ -40,7 +40,11 @@ describe("hreflang pairs", () => {
         assert.equal(metadata.languages?.[locale], path);
         assert.equal(localizedPath(path, "en"), en);
         assert.equal(localizedPath(de, locale), path);
-        assert.equal(localizedPath(localizedPath(en, locale === "es" ? "fr" : "es"), locale), path);
+        for (const peer of ["en", "de", "es", "fr", "pt-BR"] as const) {
+          const alternate = localizedPath(en, peer);
+          assert.equal(metadata.languages?.[peer], alternate);
+          assert.equal(localizedPath(alternate, locale), path);
+        }
         const [entry] = staticPathsToSitemapEntries("https://example.org", [path], () => null);
         assert.equal(entry.alternates?.languages?.[locale], "https://example.org" + path);
         assert.equal(entry.alternates?.languages?.en, "https://example.org" + en);

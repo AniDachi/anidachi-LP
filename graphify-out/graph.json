@@ -1945,6 +1945,22 @@
         "confidence_score": 1.0,
         "source_file": "docs/superpowers/plans/2026-12-17-german-localization.md",
         "_origin": "semantic"
+      },
+      {
+        "id": "docs_superpowers_plans_2026_12_09_website_localization_language_delivery",
+        "label": "Preserve client compatibility during language rollout and rollback",
+        "nodes": [
+          "docs_superpowers_plans_2026_12_09_website_localization_migration",
+          "docs_superpowers_plans_2026_12_09_website_localization_identity_projection",
+          "docs_superpowers_plans_2026_12_09_website_localization_delivery",
+          "docs_superpowers_plans_2026_12_09_website_localization_hint",
+          "docs_superpowers_plans_2026_12_09_website_localization_reversal"
+        ],
+        "relation": "participate_in",
+        "confidence": "EXTRACTED",
+        "confidence_score": 1.0,
+        "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+        "_origin": "semantic"
       }
     ]
   },
@@ -10353,7 +10369,7 @@
       "community_name": "getResolvedSiteOrigin",
       "file_type": "code",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L243",
+      "source_location": "L274",
       "metadata": {
         "type_path": "MediaSchemaProps"
       }
@@ -38358,7 +38374,7 @@
       "community_name": "react",
       "file_type": "code",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L125"
+      "source_location": "L156"
     },
     {
       "id": "apps_web_components_main_app_features_mainappfeatures",
@@ -41172,7 +41188,7 @@
       "community_name": "[slug]/page.tsx",
       "file_type": "code",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L304"
+      "source_location": "L335"
     },
     {
       "id": "apps_web_components_json_ld_tvseriesjsonld",
@@ -41183,7 +41199,7 @@
       "community_name": "[slug]/page.tsx",
       "file_type": "code",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L300"
+      "source_location": "L331"
     },
     {
       "id": "apps_web_lib_anime_data_ismovieentry",
@@ -50200,7 +50216,7 @@
       "community_name": "getResolvedSiteOrigin",
       "file_type": "code",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L188"
+      "source_location": "L219"
     },
     {
       "id": "apps_web_components_json_ld_breadcrumbjsonld",
@@ -50211,7 +50227,7 @@
       "community_name": "getResolvedSiteOrigin",
       "file_type": "code",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L169"
+      "source_location": "L200"
     },
     {
       "id": "apps_web_components_json_ld_itemlistjsonld",
@@ -50222,7 +50238,7 @@
       "community_name": "getResolvedSiteOrigin",
       "file_type": "code",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L308"
+      "source_location": "L339"
     },
     {
       "id": "apps_web_components_json_ld_jsonld",
@@ -50244,7 +50260,7 @@
       "community_name": "getResolvedSiteOrigin",
       "file_type": "code",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L260"
+      "source_location": "L291"
     },
     {
       "id": "apps_web_components_json_ld_organizationjsonld",
@@ -50266,7 +50282,7 @@
       "community_name": "getResolvedSiteOrigin",
       "file_type": "code",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L62"
+      "source_location": "L100"
     },
     {
       "id": "apps_web_lib_site_url_getresolvedsiteorigin",
@@ -51910,7 +51926,7 @@
       "community_name": ".next/**",
       "file_type": "code",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L145"
+      "source_location": "L176"
     },
     {
       "id": "apps_extension_src_panel_account_title_calculateplanglyphoffset",
@@ -175957,7 +175973,7 @@
       "label": "reviews",
       "file_type": "code",
       "source_file": "apps/web/components/store-reviews.tsx",
-      "source_location": "L10",
+      "source_location": "L11",
       "_origin": "ast"
     },
     {
@@ -175965,7 +175981,7 @@
       "label": "StoreReviews()",
       "file_type": "code",
       "source_file": "apps/web/components/store-reviews.tsx",
-      "source_location": "L43",
+      "source_location": "L47",
       "_callable": true,
       "_origin": "ast"
     },
@@ -192169,7 +192185,7 @@
       "label": "zoneName()",
       "file_type": "code",
       "source_file": "apps/web/components/tools/release-schedule.tsx",
-      "source_location": "L49",
+      "source_location": "L54",
       "_callable": true,
       "_origin": "ast"
     },
@@ -192178,7 +192194,7 @@
       "label": "ReleaseSchedule()",
       "file_type": "code",
       "source_file": "apps/web/components/tools/release-schedule.tsx",
-      "source_location": "L85",
+      "source_location": "L90",
       "_callable": true,
       "_origin": "ast"
     },
@@ -198808,7 +198824,7 @@
       "label": "readStoredZone()",
       "file_type": "code",
       "source_file": "apps/web/components/tools/release-schedule.tsx",
-      "source_location": "L56",
+      "source_location": "L61",
       "_callable": true,
       "_origin": "ast"
     },
@@ -198817,7 +198833,7 @@
       "label": "storeZone()",
       "file_type": "code",
       "source_file": "apps/web/components/tools/release-schedule.tsx",
-      "source_location": "L64",
+      "source_location": "L69",
       "_callable": true,
       "_origin": "ast"
     },
@@ -198826,7 +198842,7 @@
       "label": "isValidZone()",
       "file_type": "code",
       "source_file": "apps/web/components/tools/release-schedule.tsx",
-      "source_location": "L72",
+      "source_location": "L77",
       "_callable": true,
       "_origin": "ast"
     },
@@ -241725,7 +241741,7 @@
       "file_type": "code",
       "source_file": "apps/web/lib/locale/ui-strings.ts",
       "_origin": "ast",
-      "source_location": "L29"
+      "source_location": "L31"
     },
     {
       "id": "apps_web_lib_locale_ui_strings_pagelocale",
@@ -243811,17 +243827,16 @@
       "label": "Website languages and the Brazilian launch",
       "file_type": "document",
       "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
-      "source_location": "L1-L19",
+      "source_location": "L1-L26",
       "source_url": null,
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "description": "Staging plan for public translations, visitor-specific shared screens, language handoff, delivery and reversal.",
       "_origin": "semantic"
     },
     {
       "id": "docs_superpowers_plans_2026_12_09_website_localization_public_routes",
-      "label": "Brazilian public routes",
+      "label": "Route-selected public language, existing English URLs, German pilot and /pt-br plans, installation and seven platform pages",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
       "source_location": "L3",
@@ -243829,12 +243844,11 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "description": "Keep existing English and German URLs. The /pt-br family contains the home page, plans, installation and seven platform pages. Public language comes from the route.",
       "_origin": "semantic"
     },
     {
       "id": "docs_superpowers_plans_2026_12_09_website_localization_search",
-      "label": "Reciprocal language alternates",
+      "label": "Reciprocal language alternates, self canonicals, English default and public sitemap equivalents only",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
       "source_location": "L3",
@@ -243842,25 +243856,23 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "description": "Use self canonicals and English as default. Publish only real equivalents in the public sitemap. Keep staging password protected and excluded from indexing.",
       "_origin": "semantic"
     },
     {
       "id": "docs_superpowers_plans_2026_12_09_website_localization_switch",
-      "label": "Visitor language controls",
+      "label": "Suggest translations on English marketing pages and offer navigation, footer and profile switches without forced country redirects",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
-      "source_location": "L7",
+      "source_location": "L7; L9",
       "source_url": null,
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "description": "Suggest available translations on English marketing pages. Visitors may switch in navigation, footer or profile without a forced country redirect.",
       "_origin": "semantic"
     },
     {
       "id": "docs_superpowers_plans_2026_12_09_website_localization_invites",
-      "label": "Language-neutral shared room invitations",
+      "label": "One shared invitation per room, independent of host language",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
       "source_location": "L8",
@@ -243868,12 +243880,11 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "description": "Keep one invitation per room. Never attach the host language to the shared invitation.",
       "_origin": "semantic"
     },
     {
       "id": "docs_superpowers_plans_2026_12_09_website_localization_hint",
-      "label": "Personal navigation language hint",
+      "label": "Consume personal language hints before invitation handling or strict extension OAuth checks",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
       "source_location": "L8-L9",
@@ -243881,12 +243892,12 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "description": "Consume and remove the hint before handling the invitation or validating extension OAuth. Preserve the destination, code, state, return path and referral parameters. The hint must not overwrite the account.",
-      "_origin": "semantic"
+      "_origin": "semantic",
+      "rationale": "Visit hints must preserve destination, code, state, return path and referral parameters without changing the account."
     },
     {
       "id": "docs_superpowers_plans_2026_12_09_website_localization_preference",
-      "label": "Shared screen language precedence",
+      "label": "Shared screens prioritize visit language, account preference, browser choice, supported browser languages, then English",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
       "source_location": "L9",
@@ -243894,12 +243905,11 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "description": "Resolve the current visit, available account preference, saved browser choice, supported browser languages and finally English. A manual switch saves the browser choice and updates only the signed-in visitor. Public HTML remains cacheable.",
       "_origin": "semantic"
     },
     {
       "id": "docs_superpowers_plans_2026_12_09_website_localization_copy",
-      "label": "Authored message catalog",
+      "label": "Use the catalog for authored messages and preserve inserted names, titles, messages and invitation codes",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
       "source_location": "L10",
@@ -243907,12 +243917,11 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "description": "Localize interface copy, preserving names, titles, user messages and invitation codes verbatim.",
       "_origin": "semantic"
     },
     {
       "id": "docs_superpowers_plans_2026_12_09_website_localization_mail",
-      "label": "Localized sign-in and installation emails",
+      "label": "Localize sign-in and installation emails",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
       "source_location": "L10",
@@ -243920,12 +243929,11 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "description": "Provide the transactional messages in the selected language.",
       "_origin": "semantic"
     },
     {
       "id": "docs_superpowers_plans_2026_12_09_website_localization_checkout",
-      "label": "Checkout reservation display locale",
+      "label": "Checkout retries reuse the original reservation display locale",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
       "source_location": "L10",
@@ -243933,73 +243941,70 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "description": "Reuse the original reservation language on retries. Pricing, currency, periods and trial eligibility follow existing billing rules.",
       "_origin": "semantic"
     },
     {
       "id": "docs_superpowers_plans_2026_12_09_website_localization_scope",
-      "label": "Editorial and legal boundaries",
+      "label": "Long-form editorial translations and legal review are separate. Label links to English-only guides, articles and policies",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
-      "source_location": "L7-L11",
+      "source_location": "L7-L11; L15",
       "source_url": null,
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "description": "Identify English-only guides and policies. Reviews and sample footage may stay original. Long-form translations and legal review remain separate. Do not duplicate English pages at localized URLs.",
-      "_origin": "semantic"
+      "_origin": "semantic",
+      "rationale": "Avoid duplicating English pages at localized URLs. Original review quotes, titles and sample footage may retain their source language."
     },
     {
       "id": "docs_superpowers_plans_2026_12_09_website_localization_migration",
-      "label": "Additive site language migration",
+      "label": "Apply the additive site language migration before using expanded identity data",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
-      "source_location": "L15-L19",
+      "source_location": "L22; L26",
       "source_url": null,
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "description": "Extend the private Pooler identity function and HTTP projection with the nullable language preference before clients depend on it. No grants or user backfill change.",
-      "_origin": "semantic"
+      "_origin": "semantic",
+      "rationale": "Keep existing users and grants unchanged. Clients may still depend on the nullable column and private projection after rollback."
     },
     {
       "id": "docs_superpowers_plans_2026_12_09_website_localization_delivery",
-      "label": "Website before extension delivery",
+      "label": "Deploy the compatible website before distributing an extension that sends language hints",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
-      "source_location": "L15",
+      "source_location": "L22",
       "source_url": null,
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "description": "Apply the migration first. Deploy compatible website handling before distributing an extension that sends hints.",
       "_origin": "semantic"
     },
     {
       "id": "docs_superpowers_plans_2026_12_09_website_localization_acceptance",
-      "label": "Staging language acceptance",
+      "label": "Staging acceptance covers both layouts, canonical pairs, password gate, account persistence, cross-language guests, room codes, OAuth state, email, checkout retries and extension artifact",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
-      "source_location": "L17",
+      "source_location": "L24",
       "source_url": null,
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "description": "Check layouts, canonical pairs, gate, persistence, cross-language guests, codes, OAuth state, email templates and checkout retries using synthetic accounts and test billing. Verify the staging extension artifact. Keep public release separate.",
       "_origin": "semantic"
     },
     {
       "id": "docs_superpowers_plans_2026_12_09_website_localization_reversal",
-      "label": "Extension before website rollback",
+      "label": "Revert extension navigation before the website and retain the nullable column and expanded private projection",
       "file_type": "concept",
       "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
-      "source_location": "L19",
+      "source_location": "L26",
       "source_url": null,
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "description": "Revert extension navigation before its web consumer. Retain the nullable column and expanded private projection while clients might depend on them.",
-      "_origin": "semantic"
+      "_origin": "semantic",
+      "rationale": "Existing clients may still use the expanded schema. No destructive data rollback is needed."
     },
     {
       "id": "docs_current_development_state_website_localization_candidate",
@@ -244822,7 +244827,7 @@
       "label": "revalidate",
       "file_type": "code",
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L7",
+      "source_location": "L8",
       "_origin": "ast"
     },
     {
@@ -244830,7 +244835,7 @@
       "label": "metadata",
       "file_type": "code",
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L8",
+      "source_location": "L9",
       "_origin": "ast"
     },
     {
@@ -244838,7 +244843,7 @@
       "label": "Plans()",
       "file_type": "code",
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "_callable": true,
       "_origin": "ast"
     },
@@ -245872,7 +245877,7 @@
       "label": "ptFAQ",
       "file_type": "code",
       "source_file": "apps/web/lib/locale/pt.ts",
-      "source_location": "L1",
+      "source_location": "L5",
       "_origin": "ast"
     },
     {
@@ -245880,7 +245885,7 @@
       "label": "ptInstallSteps",
       "file_type": "code",
       "source_file": "apps/web/lib/locale/pt.ts",
-      "source_location": "L48",
+      "source_location": "L52",
       "_origin": "ast"
     },
     {
@@ -245888,7 +245893,7 @@
       "label": "ptControls",
       "file_type": "code",
       "source_file": "apps/web/lib/locale/pt.ts",
-      "source_location": "L63",
+      "source_location": "L67",
       "_origin": "ast"
     },
     {
@@ -245993,7 +245998,7 @@
       "label": "pathLanguage()",
       "file_type": "code",
       "source_file": "apps/web/lib/locale/site.ts",
-      "source_location": "L39",
+      "source_location": "L40",
       "_callable": true,
       "_origin": "ast"
     },
@@ -246002,7 +246007,7 @@
       "label": "sharedPage()",
       "file_type": "code",
       "source_file": "apps/web/lib/locale/site.ts",
-      "source_location": "L45",
+      "source_location": "L46",
       "_callable": true,
       "_origin": "ast"
     },
@@ -246011,7 +246016,7 @@
       "label": "brazilPaths",
       "file_type": "code",
       "source_file": "apps/web/lib/locale/site.ts",
-      "source_location": "L51",
+      "source_location": "L52",
       "_origin": "ast"
     },
     {
@@ -246032,7 +246037,7 @@
       "label": "DE_PLATFORM_HUBS",
       "file_type": "code",
       "source_file": "apps/web/lib/locale/ui-strings.ts",
-      "source_location": "L121",
+      "source_location": "L134",
       "_origin": "ast"
     },
     {
@@ -283553,7 +283558,7 @@
       "label": "getUILanguage()",
       "file_type": "code",
       "source_file": "apps/extension/test/localization.test.ts",
-      "source_location": "L42",
+      "source_location": "L43",
       "_callable": true,
       "_origin": "ast"
     },
@@ -288696,7 +288701,7 @@
       "label": "choose()",
       "file_type": "code",
       "source_file": "apps/web/components/tools/release-schedule.tsx",
-      "source_location": "L120",
+      "source_location": "L125",
       "metadata": {
         "kind": "ts_scoped_callable"
       },
@@ -296174,7 +296179,7 @@
       "label": "ptHomeFAQ",
       "file_type": "code",
       "source_file": "apps/web/lib/locale/pt.ts",
-      "source_location": "L110",
+      "source_location": "L114",
       "_origin": "ast"
     },
     {
@@ -297062,7 +297067,7 @@
       "label": "de",
       "file_type": "code",
       "source_file": "apps/extension/src/i18n/de/settings.ts",
-      "source_location": "L1",
+      "source_location": "L3",
       "_origin": "ast"
     },
     {
@@ -298595,7 +298600,7 @@
       "label": "pickerCopy",
       "file_type": "code",
       "source_file": "apps/web/lib/locale/picker.ts",
-      "source_location": "L232",
+      "source_location": "L301",
       "_origin": "ast"
     },
     {
@@ -298603,7 +298608,7 @@
       "label": "PickerLocale",
       "file_type": "code",
       "source_file": "apps/web/lib/locale/picker.ts",
-      "source_location": "L233",
+      "source_location": "L302",
       "metadata": {
         "type_path": "PickerLocale"
       },
@@ -298616,7 +298621,7 @@
       "label": "movieDe",
       "file_type": "code",
       "source_file": "apps/web/lib/locale/picker.ts",
-      "source_location": "L235",
+      "source_location": "L304",
       "_origin": "ast"
     },
     {
@@ -298624,7 +298629,7 @@
       "label": "animeDe",
       "file_type": "code",
       "source_file": "apps/web/lib/locale/picker.ts",
-      "source_location": "L247",
+      "source_location": "L316",
       "_origin": "ast"
     },
     {
@@ -299249,7 +299254,7 @@
       "label": "es",
       "file_type": "code",
       "source_file": "apps/extension/src/i18n/es/settings.ts",
-      "source_location": "L1",
+      "source_location": "L3",
       "_origin": "ast"
     },
     {
@@ -300663,7 +300668,7 @@
       "label": "fr",
       "file_type": "code",
       "source_file": "apps/extension/src/i18n/fr/settings.ts",
-      "source_location": "L1",
+      "source_location": "L3",
       "_origin": "ast"
     },
     {
@@ -301664,6 +301669,680 @@
       "type": "external",
       "external": true,
       "source_file": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_superpowers_plans_2026_12_09_website_localization_manual_selection",
+      "label": "Manual choice persists in the browser and updates only the signed-in visitor’s preference",
+      "file_type": "concept",
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L9; L16",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_superpowers_plans_2026_12_09_website_localization_cacheable_html",
+      "label": "Keep public HTML cacheable",
+      "file_type": "rationale",
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L9",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_superpowers_plans_2026_12_09_website_localization_billing",
+      "label": "Prices, billing periods, trial eligibility and currency follow existing billing rules",
+      "file_type": "rationale",
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L10; L16",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_superpowers_plans_2026_12_09_website_localization_five_languages",
+      "label": "December 17 staging candidate with 26 equivalent public routes each for English, German, Spanish, French and Brazilian Portuguese",
+      "file_type": "concept",
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L13-L15",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_superpowers_plans_2026_12_09_website_localization_brazil_directory",
+      "label": "Brazilian directory adds tools, guides, policy pages and a Hulu guide covering Disney+ and regional availability",
+      "file_type": "concept",
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L15",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_superpowers_plans_2026_12_09_website_localization_language_detection",
+      "label": "Site and extension use the same supported tags for automatic language selection",
+      "file_type": "concept",
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L16",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_superpowers_plans_2026_12_09_website_localization_portuguese_variants",
+      "label": "Only explicit pt-BR selects Brazilian Portuguese during automatic selection",
+      "file_type": "rationale",
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L16",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Plain pt and pt-PT do not identify a Brazilian visitor. On shared pages, try the next supported browser language and default to English.",
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_superpowers_plans_2026_12_09_website_localization_mobile_checks",
+      "label": "Verify demo tabs, picker filters, platform buttons and room defaults at 320 px and 375 px",
+      "file_type": "concept",
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L17",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_superpowers_plans_2026_12_09_website_localization_diagnostic_exports",
+      "label": "Localize both diagnostic export status messages and preserve filenames and logs",
+      "file_type": "concept",
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L17",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_superpowers_plans_2026_12_09_website_localization_structured_data",
+      "label": "Check links and structured data in all five languages",
+      "file_type": "concept",
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L17",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_superpowers_plans_2026_12_09_website_localization_staging_gate",
+      "label": "Password-protect staging and exclude it from indexing",
+      "file_type": "concept",
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L3; L18; L24",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_superpowers_plans_2026_12_09_website_localization_staging_artifact",
+      "label": "After extension build tests restore the verified staging CI artifact to the usual testing folder",
+      "file_type": "concept",
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L18; L24",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_superpowers_plans_2026_12_09_website_localization_publication",
+      "label": "Website and Store publication require a separate release decision",
+      "file_type": "concept",
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L18; L24",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_superpowers_plans_2026_12_09_website_localization_identity_projection",
+      "label": "Extend the existing private Pooler function and HTTP projection",
+      "file_type": "concept",
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L22",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_superpowers_plans_2026_12_09_website_localization_test_data",
+      "label": "Use synthetic accounts and test billing only on staging",
+      "file_type": "rationale",
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L24",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "_origin": "semantic"
+    },
+    {
+      "id": "apps_extension_src_i18n_de_settings_diagnosticname",
+      "label": "diagnosticName()",
+      "file_type": "code",
+      "source_file": "apps/extension/src/i18n/de/settings.ts",
+      "source_location": "L1",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_src_i18n_es_settings_diagnosticname",
+      "label": "diagnosticName()",
+      "file_type": "code",
+      "source_file": "apps/extension/src/i18n/es/settings.ts",
+      "source_location": "L1",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_extension_src_i18n_fr_settings_diagnosticname",
+      "label": "diagnosticName()",
+      "file_type": "code",
+      "source_file": "apps/extension/src/i18n/fr/settings.ts",
+      "source_location": "L1",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_alternativas_ao_watch2gether_page",
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/alternativas-ao-watch2gether/page.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_alternativas_ao_watch2gether_page_metadata",
+      "label": "metadata",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/alternativas-ao-watch2gether/page.tsx",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_alternativas_ao_watch2gether_page_page",
+      "label": "Page()",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/alternativas-ao-watch2gether/page.tsx",
+      "source_location": "L9",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_ferramentas_anime_aleatorio_page",
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/ferramentas/anime-aleatorio/page.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_ferramentas_anime_aleatorio_page_metadata",
+      "label": "metadata",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/ferramentas/anime-aleatorio/page.tsx",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_ferramentas_anime_aleatorio_page_page",
+      "label": "Page()",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/ferramentas/anime-aleatorio/page.tsx",
+      "source_location": "L7",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_ferramentas_calendario_crunchyroll_page",
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/ferramentas/calendario-crunchyroll/page.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_ferramentas_calendario_crunchyroll_page_week",
+      "label": "week",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/ferramentas/calendario-crunchyroll/page.tsx",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_ferramentas_calendario_crunchyroll_page_range",
+      "label": "range",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/ferramentas/calendario-crunchyroll/page.tsx",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_ferramentas_calendario_crunchyroll_page_metadata",
+      "label": "metadata",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/ferramentas/calendario-crunchyroll/page.tsx",
+      "source_location": "L17",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_ferramentas_calendario_crunchyroll_page_page",
+      "label": "Page()",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/ferramentas/calendario-crunchyroll/page.tsx",
+      "source_location": "L19",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_ferramentas_filme_aleatorio_disney_page",
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/ferramentas/filme-aleatorio-disney/page.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_ferramentas_filme_aleatorio_disney_page_metadata",
+      "label": "metadata",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/ferramentas/filme-aleatorio-disney/page.tsx",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_ferramentas_filme_aleatorio_disney_page_page",
+      "label": "Page()",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/ferramentas/filme-aleatorio-disney/page.tsx",
+      "source_location": "L7",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_ferramentas_filme_aleatorio_netflix_page",
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/ferramentas/filme-aleatorio-netflix/page.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_ferramentas_filme_aleatorio_netflix_page_metadata",
+      "label": "metadata",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/ferramentas/filme-aleatorio-netflix/page.tsx",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_ferramentas_filme_aleatorio_netflix_page_page",
+      "label": "Page()",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/ferramentas/filme-aleatorio-netflix/page.tsx",
+      "source_location": "L7",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_ferramentas_filme_aleatorio_page",
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/ferramentas/filme-aleatorio/page.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_ferramentas_filme_aleatorio_page_metadata",
+      "label": "metadata",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/ferramentas/filme-aleatorio/page.tsx",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_ferramentas_filme_aleatorio_page_page",
+      "label": "Page()",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/ferramentas/filme-aleatorio/page.tsx",
+      "source_location": "L7",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_ferramentas_page",
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/ferramentas/page.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_ferramentas_page_metadata",
+      "label": "metadata",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/ferramentas/page.tsx",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_ferramentas_page_page",
+      "label": "Page()",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/ferramentas/page.tsx",
+      "source_location": "L8",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_guias_page",
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/guias/page.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_guias_page_metadata",
+      "label": "metadata",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/guias/page.tsx",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_guias_page_page",
+      "label": "Page()",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/guias/page.tsx",
+      "source_location": "L9",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_hulu_watch_party_page",
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/hulu-watch-party/page.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_hulu_watch_party_page_metadata",
+      "label": "metadata",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/hulu-watch-party/page.tsx",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_hulu_watch_party_page_page",
+      "label": "Page()",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/hulu-watch-party/page.tsx",
+      "source_location": "L9",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_politica_editorial_page",
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/politica-editorial/page.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_politica_editorial_page_metadata",
+      "label": "metadata",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/politica-editorial/page.tsx",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_politica_editorial_page_page",
+      "label": "Page()",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/politica-editorial/page.tsx",
+      "source_location": "L8",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_privacidade_page",
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/privacidade/page.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_privacidade_page_metadata",
+      "label": "metadata",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/privacidade/page.tsx",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_privacidade_page_page",
+      "label": "Page()",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/privacidade/page.tsx",
+      "source_location": "L8",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_seguranca_page",
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/seguranca/page.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_seguranca_page_metadata",
+      "label": "metadata",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/seguranca/page.tsx",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_seguranca_page_page",
+      "label": "Page()",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/seguranca/page.tsx",
+      "source_location": "L8",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_sobre_page",
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/sobre/page.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_sobre_page_metadata",
+      "label": "metadata",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/sobre/page.tsx",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_sobre_page_page",
+      "label": "Page()",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/sobre/page.tsx",
+      "source_location": "L9",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_termos_page",
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/termos/page.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_termos_page_metadata",
+      "label": "metadata",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/termos/page.tsx",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_pt_br_termos_page_page",
+      "label": "Page()",
+      "file_type": "code",
+      "source_file": "apps/web/app/pt-br/termos/page.tsx",
+      "source_location": "L9",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_components_brazil_watch_guide",
+      "label": "brazil-watch-guide.tsx",
+      "file_type": "code",
+      "source_file": "apps/web/components/brazil-watch-guide.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_components_brazil_watch_guide_brazilplatformlinks",
+      "label": "BrazilPlatformLinks()",
+      "file_type": "code",
+      "source_file": "apps/web/components/brazil-watch-guide.tsx",
+      "source_location": "L5",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_components_brazil_watch_guide_brazilwatchguide",
+      "label": "BrazilWatchGuide()",
+      "file_type": "code",
+      "source_file": "apps/web/components/brazil-watch-guide.tsx",
+      "source_location": "L9",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_components_json_ld_appcopy",
+      "label": "appCopy",
+      "file_type": "code",
+      "source_file": "apps/web/components/json-ld.tsx",
+      "source_location": "L62",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_lib_locale_picker_ptlabels",
+      "label": "ptLabels",
+      "file_type": "code",
+      "source_file": "apps/web/lib/locale/picker.ts",
+      "source_location": "L232",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_lib_locale_picker_ptlabel",
+      "label": "ptLabel()",
+      "file_type": "code",
+      "source_file": "apps/web/lib/locale/picker.ts",
+      "source_location": "L243",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_lib_locale_picker_ptepisodes",
+      "label": "ptEpisodes()",
+      "file_type": "code",
+      "source_file": "apps/web/lib/locale/picker.ts",
+      "source_location": "L246",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_lib_locale_picker_pt",
+      "label": "pt",
+      "file_type": "code",
+      "source_file": "apps/web/lib/locale/picker.ts",
+      "source_location": "L250",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_lib_locale_picker_ptsummaries",
+      "label": "ptSummaries",
+      "file_type": "code",
+      "source_file": "apps/web/lib/locale/picker.ts",
+      "source_location": "L278",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_lib_locale_picker_moviept",
+      "label": "moviePt",
+      "file_type": "code",
+      "source_file": "apps/web/lib/locale/picker.ts",
+      "source_location": "L284",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_lib_locale_picker_animept",
+      "label": "animePt",
+      "file_type": "code",
+      "source_file": "apps/web/lib/locale/picker.ts",
+      "source_location": "L292",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_lib_locale_pt_ptfree",
+      "label": "ptFree",
+      "file_type": "code",
+      "source_file": "apps/web/lib/locale/pt.ts",
+      "source_location": "L3",
       "_origin": "ast"
     }
   ],
@@ -502493,7 +503172,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L125",
+      "source_location": "L156",
       "weight": 1.0
     },
     {
@@ -502513,7 +503192,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L145",
+      "source_location": "L176",
       "weight": 1.0
     },
     {
@@ -502523,7 +503202,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L169",
+      "source_location": "L200",
       "weight": 1.0
     },
     {
@@ -502533,7 +503212,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L188",
+      "source_location": "L219",
       "weight": 1.0
     },
     {
@@ -502553,7 +503232,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L243",
+      "source_location": "L274",
       "weight": 1.0
     },
     {
@@ -502563,7 +503242,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L260",
+      "source_location": "L291",
       "weight": 1.0
     },
     {
@@ -502573,7 +503252,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L300",
+      "source_location": "L331",
       "weight": 1.0
     },
     {
@@ -502583,7 +503262,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L304",
+      "source_location": "L335",
       "weight": 1.0
     },
     {
@@ -502593,7 +503272,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L308",
+      "source_location": "L339",
       "weight": 1.0
     },
     {
@@ -502613,7 +503292,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L62",
+      "source_location": "L100",
       "weight": 1.0
     },
     {
@@ -623433,7 +624112,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/store-reviews.tsx",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_components_store_reviews",
@@ -623443,7 +624122,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/store-reviews.tsx",
-      "source_location": "L43",
+      "source_location": "L47",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_components_store_reviews",
@@ -623454,7 +624133,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/store-reviews.tsx",
-      "source_location": "L4",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_components_store_reviews",
@@ -623465,7 +624144,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/store-reviews.tsx",
-      "source_location": "L4",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_components_store_reviews",
@@ -628794,7 +629473,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/store-reviews.tsx",
-      "source_location": "L2",
+      "source_location": "L3",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -670261,7 +670940,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/tools/release-schedule.tsx",
-      "source_location": "L49",
+      "source_location": "L54",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -670271,7 +670950,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/tools/release-schedule.tsx",
-      "source_location": "L85",
+      "source_location": "L90",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -670282,7 +670961,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/tools/release-schedule.tsx",
-      "source_location": "L156",
+      "source_location": "L161",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -671908,7 +672587,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L65",
+      "source_location": "L103",
       "weight": 1.0,
       "_origin": "ast",
       "also_seen": [
@@ -671916,7 +672595,7 @@
           "confidence": "EXTRACTED",
           "confidence_score": 1.0,
           "source_file": "apps/web/components/json-ld.tsx",
-          "source_location": "L65"
+          "source_location": "L103"
         }
       ]
     },
@@ -671927,7 +672606,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L174",
+      "source_location": "L205",
       "weight": 1.0,
       "_origin": "ast",
       "also_seen": [
@@ -671935,7 +672614,7 @@
           "confidence": "EXTRACTED",
           "confidence_score": 1.0,
           "source_file": "apps/web/components/json-ld.tsx",
-          "source_location": "L174"
+          "source_location": "L205"
         }
       ]
     },
@@ -671946,7 +672625,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L207",
+      "source_location": "L238",
       "weight": 1.0,
       "_origin": "ast",
       "also_seen": [
@@ -671954,7 +672633,7 @@
           "confidence": "EXTRACTED",
           "confidence_score": 1.0,
           "source_file": "apps/web/components/json-ld.tsx",
-          "source_location": "L207"
+          "source_location": "L238"
         }
       ]
     },
@@ -671965,7 +672644,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L274",
+      "source_location": "L305",
       "weight": 1.0,
       "_origin": "ast",
       "also_seen": [
@@ -671973,7 +672652,7 @@
           "confidence": "EXTRACTED",
           "confidence_score": 1.0,
           "source_file": "apps/web/components/json-ld.tsx",
-          "source_location": "L274"
+          "source_location": "L305"
         }
       ]
     },
@@ -671984,7 +672663,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L315",
+      "source_location": "L346",
       "weight": 1.0,
       "_origin": "ast",
       "also_seen": [
@@ -671992,7 +672671,7 @@
           "confidence": "EXTRACTED",
           "confidence_score": 1.0,
           "source_file": "apps/web/components/json-ld.tsx",
-          "source_location": "L315"
+          "source_location": "L346"
         }
       ]
     },
@@ -672142,7 +672821,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/tools/release-schedule.tsx",
-      "source_location": "L114",
+      "source_location": "L119",
       "weight": 1.0,
       "_origin": "ast",
       "also_seen": [
@@ -672150,7 +672829,7 @@
           "confidence": "EXTRACTED",
           "confidence_score": 1.0,
           "source_file": "apps/web/components/tools/release-schedule.tsx",
-          "source_location": "L114"
+          "source_location": "L119"
         }
       ]
     },
@@ -672161,7 +672840,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/tools/release-schedule.tsx",
-      "source_location": "L181",
+      "source_location": "L186",
       "weight": 1.0,
       "_origin": "ast",
       "also_seen": [
@@ -672169,7 +672848,7 @@
           "confidence": "EXTRACTED",
           "confidence_score": 1.0,
           "source_file": "apps/web/components/tools/release-schedule.tsx",
-          "source_location": "L181"
+          "source_location": "L186"
         }
       ]
     },
@@ -691458,7 +692137,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L122",
+      "source_location": "L153",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -691469,7 +692148,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L142",
+      "source_location": "L173",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -691480,7 +692159,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L166",
+      "source_location": "L197",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -691491,7 +692170,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L185",
+      "source_location": "L216",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -691502,7 +692181,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L239",
+      "source_location": "L270",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -691513,7 +692192,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L297",
+      "source_location": "L328",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -691524,7 +692203,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L301",
+      "source_location": "L332",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -691535,7 +692214,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L305",
+      "source_location": "L336",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -691546,7 +692225,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L328",
+      "source_location": "L359",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -692636,7 +693315,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/store-reviews.tsx",
-      "source_location": "L3",
+      "source_location": "L4",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -692647,7 +693326,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/store-reviews.tsx",
-      "source_location": "L3",
+      "source_location": "L4",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -692690,7 +693369,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/tools/release-schedule.tsx",
-      "source_location": "L56",
+      "source_location": "L61",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -692700,7 +693379,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/tools/release-schedule.tsx",
-      "source_location": "L64",
+      "source_location": "L69",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -692710,7 +693389,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/tools/release-schedule.tsx",
-      "source_location": "L72",
+      "source_location": "L77",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -692721,7 +693400,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/tools/release-schedule.tsx",
-      "source_location": "L106",
+      "source_location": "L111",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -692732,7 +693411,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/tools/release-schedule.tsx",
-      "source_location": "L107",
+      "source_location": "L112",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -706243,7 +706922,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/tools/release-schedule.tsx",
-      "source_location": "L103",
+      "source_location": "L108",
       "weight": 1.0,
       "_origin": "ast",
       "also_seen": [
@@ -706251,7 +706930,7 @@
           "confidence": "EXTRACTED",
           "confidence_score": 1.0,
           "source_file": "apps/web/components/tools/release-schedule.tsx",
-          "source_location": "L103"
+          "source_location": "L108"
         }
       ]
     },
@@ -716172,7 +716851,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/store-reviews.tsx",
-      "source_location": "L52",
+      "source_location": "L54",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -803210,7 +803889,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
-      "source_location": "L7",
+      "source_location": "L7; L9",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -803287,7 +803966,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
-      "source_location": "L7-L11",
+      "source_location": "L7-L11; L15",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -803298,7 +803977,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
-      "source_location": "L15-L19",
+      "source_location": "L22; L26",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -803309,7 +803988,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
-      "source_location": "L15",
+      "source_location": "L22",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -803320,7 +803999,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
-      "source_location": "L17",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -803331,7 +804010,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
-      "source_location": "L19",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -803397,7 +804076,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
-      "source_location": "L15",
+      "source_location": "L22",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -803408,7 +804087,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
-      "source_location": "L15",
+      "source_location": "L22",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -803419,7 +804098,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
-      "source_location": "L19",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -803430,7 +804109,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
-      "source_location": "L15-L19",
+      "source_location": "L22-L26",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -803441,7 +804120,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
-      "source_location": "L17",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -803452,7 +804131,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
-      "source_location": "L17",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -803463,7 +804142,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
-      "source_location": "L17",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -803474,7 +804153,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
-      "source_location": "L17",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "semantic"
     },
@@ -808602,7 +809281,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L1",
+      "source_location": "L2",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -808613,7 +809292,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L1",
+      "source_location": "L2",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -808624,7 +809303,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L2",
+      "source_location": "L3",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -808635,7 +809314,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L2",
+      "source_location": "L3",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -808646,7 +809325,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L3",
+      "source_location": "L4",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -808657,7 +809336,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L3",
+      "source_location": "L4",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -808668,7 +809347,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L4",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -808679,7 +809358,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L4",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -808690,7 +809369,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -808701,7 +809380,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -808711,7 +809390,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L7",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -808721,7 +809400,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -808731,7 +809410,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -813406,7 +814085,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/hreflang.test.ts",
-      "source_location": "L54",
+      "source_location": "L58",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -814150,7 +814829,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/locale/pt.ts",
-      "source_location": "L1",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -814160,7 +814839,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/locale/pt.ts",
-      "source_location": "L48",
+      "source_location": "L52",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -814170,7 +814849,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/locale/pt.ts",
-      "source_location": "L63",
+      "source_location": "L67",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -814645,7 +815324,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/locale/site.ts",
-      "source_location": "L39",
+      "source_location": "L40",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -814655,7 +815334,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/locale/site.ts",
-      "source_location": "L45",
+      "source_location": "L46",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -814665,7 +815344,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/locale/site.ts",
-      "source_location": "L51",
+      "source_location": "L52",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -814676,7 +815355,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/locale/site.ts",
-      "source_location": "L28",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -814706,7 +815385,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/locale/ui-strings.ts",
-      "source_location": "L29",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -814716,7 +815395,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/locale/ui-strings.ts",
-      "source_location": "L121",
+      "source_location": "L134",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -818271,7 +818950,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L21",
+      "source_location": "L22",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -818283,7 +818962,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L22",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -818295,7 +818974,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/pt-br/planos/page.tsx",
-      "source_location": "L23",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -825938,7 +826617,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L63",
+      "source_location": "L101",
       "weight": 1.0,
       "_origin": "ast",
       "also_seen": [
@@ -825946,7 +826625,7 @@
           "confidence": "EXTRACTED",
           "confidence_score": 1.0,
           "source_file": "apps/web/components/json-ld.tsx",
-          "source_location": "L63"
+          "source_location": "L101"
         }
       ]
     },
@@ -892544,7 +893223,7 @@
       "deferred": true,
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/localization.test.ts",
-      "source_location": "L32",
+      "source_location": "L33",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -892665,7 +893344,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/localization.test.ts",
-      "source_location": "L7",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -892676,7 +893355,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/localization.test.ts",
-      "source_location": "L7",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -892686,7 +893365,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/test/localization.test.ts",
-      "source_location": "L42",
+      "source_location": "L43",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -912539,17 +913218,6 @@
     },
     {
       "source": "apps_web_components_hub_cta_band",
-      "target": "ref_react_ast",
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/web/components/hub-cta-band.tsx",
-      "source_location": "L3",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_web_components_hub_cta_band",
       "target": "apps_web_components_ui_button",
       "relation": "imports_from",
       "context": "import",
@@ -914547,7 +915215,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/store-reviews.tsx",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -915287,7 +915955,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/tools/release-schedule.tsx",
-      "source_location": "L120",
+      "source_location": "L125",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -915298,7 +915966,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/tools/release-schedule.tsx",
-      "source_location": "L143",
+      "source_location": "L148",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -915309,7 +915977,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/tools/release-schedule.tsx",
-      "source_location": "L122",
+      "source_location": "L127",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -977739,7 +978407,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/locale/pt.ts",
-      "source_location": "L110",
+      "source_location": "L114",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -979206,7 +979874,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/i18n/de/settings.ts",
-      "source_location": "L1",
+      "source_location": "L3",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -982631,7 +983299,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/store-reviews.tsx",
-      "source_location": "L1",
+      "source_location": "L2",
       "weight": 1.0,
       "type_only": true,
       "_origin": "ast"
@@ -982643,7 +983311,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/store-reviews.tsx",
-      "source_location": "L1",
+      "source_location": "L2",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -984717,7 +985385,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/locale/picker.ts",
-      "source_location": "L232",
+      "source_location": "L301",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -984727,7 +985395,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/locale/picker.ts",
-      "source_location": "L233",
+      "source_location": "L302",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -984737,7 +985405,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/locale/picker.ts",
-      "source_location": "L235",
+      "source_location": "L304",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -984747,7 +985415,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/locale/picker.ts",
-      "source_location": "L247",
+      "source_location": "L316",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -984857,7 +985525,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/locale/site.ts",
-      "source_location": "L40",
+      "source_location": "L41",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -988205,7 +988873,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/i18n/es/settings.ts",
-      "source_location": "L1",
+      "source_location": "L3",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -992197,20 +992865,20 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/json-ld.tsx",
-      "source_location": "L64",
+      "source_location": "L102",
       "weight": 1.0,
       "also_seen": [
         {
           "confidence": "EXTRACTED",
           "confidence_score": 1.0,
           "source_file": "apps/web/components/json-ld.tsx",
-          "source_location": "L64"
+          "source_location": "L102"
         },
         {
           "confidence": "EXTRACTED",
           "confidence_score": 1.0,
           "source_file": "apps/web/components/json-ld.tsx",
-          "source_location": "L84"
+          "source_location": "L115"
         }
       ],
       "_origin": "ast"
@@ -992298,14 +992966,14 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/tools/localized-picker-page.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0,
       "also_seen": [
         {
           "confidence": "EXTRACTED",
           "confidence_score": 1.0,
           "source_file": "apps/web/components/tools/localized-picker-page.tsx",
-          "source_location": "L27"
+          "source_location": "L28"
         }
       ],
       "_origin": "ast"
@@ -992317,14 +992985,14 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/tools/localized-picker-page.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0,
       "also_seen": [
         {
           "confidence": "EXTRACTED",
           "confidence_score": 1.0,
           "source_file": "apps/web/components/tools/localized-picker-page.tsx",
-          "source_location": "L27"
+          "source_location": "L28"
         }
       ],
       "_origin": "ast"
@@ -992336,14 +993004,14 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/tools/localized-picker-page.tsx",
-      "source_location": "L36",
+      "source_location": "L37",
       "weight": 1.0,
       "also_seen": [
         {
           "confidence": "EXTRACTED",
           "confidence_score": 1.0,
           "source_file": "apps/web/components/tools/localized-picker-page.tsx",
-          "source_location": "L36"
+          "source_location": "L37"
         }
       ],
       "_origin": "ast"
@@ -992355,14 +993023,14 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/tools/localized-picker-page.tsx",
-      "source_location": "L39",
+      "source_location": "L40",
       "weight": 1.0,
       "also_seen": [
         {
           "confidence": "EXTRACTED",
           "confidence_score": 1.0,
           "source_file": "apps/web/components/tools/localized-picker-page.tsx",
-          "source_location": "L39"
+          "source_location": "L40"
         }
       ],
       "_origin": "ast"
@@ -992858,7 +993526,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/tools/localized-picker-page.tsx",
-      "source_location": "L32",
+      "source_location": "L33",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -992870,7 +993538,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/tools/localized-picker-page.tsx",
-      "source_location": "L33",
+      "source_location": "L34",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -992882,7 +993550,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/tools/localized-picker-page.tsx",
-      "source_location": "L36",
+      "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -992894,7 +993562,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/tools/localized-picker-page.tsx",
-      "source_location": "L39",
+      "source_location": "L40",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -992906,7 +993574,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/components/tools/localized-picker-page.tsx",
-      "source_location": "L47",
+      "source_location": "L48",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -993576,7 +994244,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/extension/src/i18n/fr/settings.ts",
-      "source_location": "L1",
+      "source_location": "L3",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -997334,14 +998002,14 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/components/tools/localized-picker-page.tsx",
-      "source_location": "L33",
+      "source_location": "L34",
       "weight": 1.0,
       "also_seen": [
         {
           "confidence": "EXTRACTED",
           "confidence_score": 1.0,
           "source_file": "apps/web/components/tools/localized-picker-page.tsx",
-          "source_location": "L33"
+          "source_location": "L34"
         }
       ],
       "_origin": "ast"
@@ -997917,6 +998585,2119 @@
       "confidence_score": 1.0,
       "source_file": "apps/web/components/spanish-watch-guide.tsx",
       "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_09_website_localization_switch",
+      "target": "docs_superpowers_plans_2026_12_09_website_localization_manual_selection",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L9; L16",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_09_website_localization_public_routes",
+      "target": "docs_superpowers_plans_2026_12_09_website_localization_cacheable_html",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_09_website_localization_checkout",
+      "target": "docs_superpowers_plans_2026_12_09_website_localization_billing",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L10; L16",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_09_website_localization_document",
+      "target": "docs_superpowers_plans_2026_12_09_website_localization_five_languages",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L13-L15",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_09_website_localization_five_languages",
+      "target": "docs_superpowers_plans_2026_12_09_website_localization_brazil_directory",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_09_website_localization_five_languages",
+      "target": "docs_superpowers_plans_2026_12_09_website_localization_language_detection",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_09_website_localization_language_detection",
+      "target": "docs_superpowers_plans_2026_12_09_website_localization_portuguese_variants",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_09_website_localization_five_languages",
+      "target": "docs_superpowers_plans_2026_12_09_website_localization_mobile_checks",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_09_website_localization_five_languages",
+      "target": "docs_superpowers_plans_2026_12_09_website_localization_diagnostic_exports",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_09_website_localization_five_languages",
+      "target": "docs_superpowers_plans_2026_12_09_website_localization_structured_data",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_09_website_localization_document",
+      "target": "docs_superpowers_plans_2026_12_09_website_localization_staging_gate",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L3; L18; L24",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_09_website_localization_five_languages",
+      "target": "docs_superpowers_plans_2026_12_09_website_localization_staging_artifact",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L18; L24",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_09_website_localization_five_languages",
+      "target": "docs_superpowers_plans_2026_12_09_website_localization_publication",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L18; L24",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_09_website_localization_migration",
+      "target": "docs_superpowers_plans_2026_12_09_website_localization_identity_projection",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_09_website_localization_acceptance",
+      "target": "docs_superpowers_plans_2026_12_09_website_localization_test_data",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_09_website_localization_five_languages",
+      "target": "docs_superpowers_plans_2026_12_09_website_localization_public_routes",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L3; L15",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_09_website_localization_five_languages",
+      "target": "docs_superpowers_plans_2026_12_09_website_localization_scope",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_09_website_localization_brazil_directory",
+      "target": "docs_superpowers_plans_2026_12_09_website_localization_public_routes",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L3; L15",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_09_website_localization_language_detection",
+      "target": "docs_superpowers_plans_2026_12_09_website_localization_preference",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L9; L16",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_09_website_localization_language_detection",
+      "target": "docs_superpowers_plans_2026_12_09_website_localization_manual_selection",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_09_website_localization_language_detection",
+      "target": "docs_superpowers_plans_2026_12_09_website_localization_billing",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_09_website_localization_five_languages",
+      "target": "docs_superpowers_plans_2026_12_09_website_localization_staging_gate",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_09_website_localization_acceptance",
+      "target": "docs_superpowers_plans_2026_12_09_website_localization_staging_artifact",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_09_website_localization_acceptance",
+      "target": "docs_superpowers_plans_2026_12_09_website_localization_staging_gate",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_09_website_localization_acceptance",
+      "target": "docs_superpowers_plans_2026_12_09_website_localization_publication",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_09_website_localization_acceptance",
+      "target": "docs_superpowers_plans_2026_12_09_website_localization_preference",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_09_website_localization_acceptance",
+      "target": "docs_superpowers_plans_2026_12_09_website_localization_hint",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L8; L24",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_09_website_localization_diagnostic_exports",
+      "target": "docs_superpowers_plans_2026_12_09_website_localization_copy",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L10; L17",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_09_website_localization_structured_data",
+      "target": "docs_superpowers_plans_2026_12_09_website_localization_search",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L3; L17",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_09_website_localization_acceptance",
+      "target": "docs_superpowers_plans_2026_12_09_website_localization_mobile_checks",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L17; L24",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_09_website_localization_acceptance",
+      "target": "docs_superpowers_plans_2026_12_09_website_localization_diagnostic_exports",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
+      "source_location": "L17; L24",
+      "weight": 1.0,
+      "_origin": "semantic"
+    },
+    {
+      "source": "apps_extension_src_i18n_de_settings",
+      "target": "apps_extension_src_i18n_de_settings_diagnosticname",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/i18n/de/settings.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_i18n_de_settings",
+      "target": "apps_extension_src_i18n_de_settings_diagnosticname",
+      "relation": "indirect_call",
+      "context": "collection",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "apps/extension/src/i18n/de/settings.ts",
+      "source_location": "L79",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_i18n_es_settings",
+      "target": "apps_extension_src_i18n_es_settings_diagnosticname",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/i18n/es/settings.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_i18n_es_settings",
+      "target": "apps_extension_src_i18n_es_settings_diagnosticname",
+      "relation": "indirect_call",
+      "context": "collection",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "apps/extension/src/i18n/es/settings.ts",
+      "source_location": "L79",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_i18n_fr_settings",
+      "target": "apps_extension_src_i18n_fr_settings_diagnosticname",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/src/i18n/fr/settings.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_src_i18n_fr_settings",
+      "target": "apps_extension_src_i18n_fr_settings_diagnosticname",
+      "relation": "indirect_call",
+      "context": "collection",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "apps/extension/src/i18n/fr/settings.ts",
+      "source_location": "L79",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_localization_test",
+      "target": "apps_extension_src_i18n_settings",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/localization.test.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_extension_test_localization_test",
+      "target": "apps_extension_src_i18n_settings_settingstext",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/extension/test/localization.test.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_alternativas_ao_watch2gether_page",
+      "target": "apps_web_components_brazil_watch_guide",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/alternativas-ao-watch2gether/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_alternativas_ao_watch2gether_page",
+      "target": "apps_web_components_brazil_watch_guide_brazilwatchguide",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/alternativas-ao-watch2gether/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_alternativas_ao_watch2gether_page",
+      "target": "apps_web_lib_locale_pt_metadata",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/alternativas-ao-watch2gether/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_alternativas_ao_watch2gether_page",
+      "target": "apps_web_lib_locale_pt_metadata_brazilmetadata",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/alternativas-ao-watch2gether/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_alternativas_ao_watch2gether_page",
+      "target": "apps_web_app_pt_br_alternativas_ao_watch2gether_page_metadata",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/alternativas-ao-watch2gether/page.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_alternativas_ao_watch2gether_page",
+      "target": "apps_web_app_pt_br_alternativas_ao_watch2gether_page_page",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/alternativas-ao-watch2gether/page.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_anime_aleatorio_page",
+      "target": "apps_web_components_tools_localized_picker_page",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/anime-aleatorio/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_anime_aleatorio_page",
+      "target": "apps_web_components_tools_localized_picker_page_localizedpickerpage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/anime-aleatorio/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_anime_aleatorio_page",
+      "target": "apps_web_lib_locale_pt_metadata",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/anime-aleatorio/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_anime_aleatorio_page",
+      "target": "apps_web_lib_locale_pt_metadata_brazilmetadata",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/anime-aleatorio/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_anime_aleatorio_page",
+      "target": "apps_web_app_pt_br_ferramentas_anime_aleatorio_page_metadata",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/anime-aleatorio/page.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_anime_aleatorio_page",
+      "target": "apps_web_app_pt_br_ferramentas_anime_aleatorio_page_page",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/anime-aleatorio/page.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_calendario_crunchyroll_page",
+      "target": "ref_next",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/calendario-crunchyroll/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_calendario_crunchyroll_page",
+      "target": "apps_web_components_tools_release_schedule",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/calendario-crunchyroll/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_calendario_crunchyroll_page",
+      "target": "apps_web_components_tools_release_schedule_releaseschedule",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/calendario-crunchyroll/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_calendario_crunchyroll_page",
+      "target": "apps_web_components_tools_tool_json_ld",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/calendario-crunchyroll/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_calendario_crunchyroll_page",
+      "target": "apps_web_components_tools_tool_json_ld_toolwebappjsonld",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/calendario-crunchyroll/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_calendario_crunchyroll_page",
+      "target": "apps_web_lib_tools_crunchyroll_schedule",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/calendario-crunchyroll/page.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_calendario_crunchyroll_page",
+      "target": "apps_web_lib_tools_crunchyroll_schedule_crunchyroll_week",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/calendario-crunchyroll/page.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_calendario_crunchyroll_page",
+      "target": "apps_web_lib_tools_schedule_time",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/calendario-crunchyroll/page.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_calendario_crunchyroll_page",
+      "target": "apps_web_lib_tools_schedule_time_weekrangelabel",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/calendario-crunchyroll/page.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_calendario_crunchyroll_page",
+      "target": "apps_web_lib_locale_pt_metadata",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/calendario-crunchyroll/page.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_calendario_crunchyroll_page",
+      "target": "apps_web_lib_locale_pt_metadata_brazilmetadata",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/calendario-crunchyroll/page.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_calendario_crunchyroll_page",
+      "target": "apps_web_app_pt_br_ferramentas_calendario_crunchyroll_page_week",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/calendario-crunchyroll/page.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_calendario_crunchyroll_page",
+      "target": "apps_web_app_pt_br_ferramentas_calendario_crunchyroll_page_range",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/calendario-crunchyroll/page.tsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_calendario_crunchyroll_page",
+      "target": "apps_web_app_pt_br_ferramentas_calendario_crunchyroll_page_metadata",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/calendario-crunchyroll/page.tsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_calendario_crunchyroll_page",
+      "target": "apps_web_app_pt_br_ferramentas_calendario_crunchyroll_page_page",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/calendario-crunchyroll/page.tsx",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_filme_aleatorio_disney_page",
+      "target": "apps_web_components_tools_localized_picker_page",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/filme-aleatorio-disney/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_filme_aleatorio_disney_page",
+      "target": "apps_web_components_tools_localized_picker_page_localizedpickerpage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/filme-aleatorio-disney/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_filme_aleatorio_disney_page",
+      "target": "apps_web_lib_locale_pt_metadata",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/filme-aleatorio-disney/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_filme_aleatorio_disney_page",
+      "target": "apps_web_lib_locale_pt_metadata_brazilmetadata",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/filme-aleatorio-disney/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_filme_aleatorio_disney_page",
+      "target": "apps_web_app_pt_br_ferramentas_filme_aleatorio_disney_page_metadata",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/filme-aleatorio-disney/page.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_filme_aleatorio_disney_page",
+      "target": "apps_web_app_pt_br_ferramentas_filme_aleatorio_disney_page_page",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/filme-aleatorio-disney/page.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_filme_aleatorio_netflix_page",
+      "target": "apps_web_components_tools_localized_picker_page",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/filme-aleatorio-netflix/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_filme_aleatorio_netflix_page",
+      "target": "apps_web_components_tools_localized_picker_page_localizedpickerpage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/filme-aleatorio-netflix/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_filme_aleatorio_netflix_page",
+      "target": "apps_web_lib_locale_pt_metadata",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/filme-aleatorio-netflix/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_filme_aleatorio_netflix_page",
+      "target": "apps_web_lib_locale_pt_metadata_brazilmetadata",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/filme-aleatorio-netflix/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_filme_aleatorio_netflix_page",
+      "target": "apps_web_app_pt_br_ferramentas_filme_aleatorio_netflix_page_metadata",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/filme-aleatorio-netflix/page.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_filme_aleatorio_netflix_page",
+      "target": "apps_web_app_pt_br_ferramentas_filme_aleatorio_netflix_page_page",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/filme-aleatorio-netflix/page.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_filme_aleatorio_page",
+      "target": "apps_web_components_tools_localized_picker_page",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/filme-aleatorio/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_filme_aleatorio_page",
+      "target": "apps_web_components_tools_localized_picker_page_localizedpickerpage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/filme-aleatorio/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_filme_aleatorio_page",
+      "target": "apps_web_lib_locale_pt_metadata",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/filme-aleatorio/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_filme_aleatorio_page",
+      "target": "apps_web_lib_locale_pt_metadata_brazilmetadata",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/filme-aleatorio/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_filme_aleatorio_page",
+      "target": "apps_web_app_pt_br_ferramentas_filme_aleatorio_page_metadata",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/filme-aleatorio/page.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_filme_aleatorio_page",
+      "target": "apps_web_app_pt_br_ferramentas_filme_aleatorio_page_page",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/filme-aleatorio/page.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_page",
+      "target": "ref_next",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_page",
+      "target": "apps_web_components_marketing_article",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_page",
+      "target": "apps_web_components_marketing_article_marketingarticle",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_page",
+      "target": "apps_web_lib_locale_pt_metadata",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_page",
+      "target": "apps_web_lib_locale_pt_metadata_brazilmetadata",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_page",
+      "target": "apps_web_app_pt_br_ferramentas_page_metadata",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/page.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_page",
+      "target": "apps_web_app_pt_br_ferramentas_page_page",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/ferramentas/page.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_guias_page",
+      "target": "apps_web_components_brazil_watch_guide",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/guias/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_guias_page",
+      "target": "apps_web_components_brazil_watch_guide_brazilplatformlinks",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/guias/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_guias_page",
+      "target": "ref_next",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/guias/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_guias_page",
+      "target": "apps_web_components_marketing_article",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/guias/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_guias_page",
+      "target": "apps_web_components_marketing_article_marketingarticle",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/guias/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_guias_page",
+      "target": "apps_web_lib_locale_pt_metadata",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/guias/page.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_guias_page",
+      "target": "apps_web_lib_locale_pt_metadata_brazilmetadata",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/guias/page.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_guias_page",
+      "target": "apps_web_app_pt_br_guias_page_metadata",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/guias/page.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_guias_page",
+      "target": "apps_web_app_pt_br_guias_page_page",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/guias/page.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_hulu_watch_party_page",
+      "target": "apps_web_components_brazil_watch_guide",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/hulu-watch-party/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_hulu_watch_party_page",
+      "target": "apps_web_components_brazil_watch_guide_brazilwatchguide",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/hulu-watch-party/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_hulu_watch_party_page",
+      "target": "apps_web_lib_locale_pt_metadata",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/hulu-watch-party/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_hulu_watch_party_page",
+      "target": "apps_web_lib_locale_pt_metadata_brazilmetadata",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/hulu-watch-party/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_hulu_watch_party_page",
+      "target": "apps_web_app_pt_br_hulu_watch_party_page_metadata",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/hulu-watch-party/page.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_hulu_watch_party_page",
+      "target": "apps_web_app_pt_br_hulu_watch_party_page_page",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/hulu-watch-party/page.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_politica_editorial_page",
+      "target": "ref_next",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/politica-editorial/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_politica_editorial_page",
+      "target": "apps_web_components_marketing_article",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/politica-editorial/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_politica_editorial_page",
+      "target": "apps_web_components_marketing_article_marketingarticle",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/politica-editorial/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_politica_editorial_page",
+      "target": "apps_web_lib_locale_pt_metadata",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/politica-editorial/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_politica_editorial_page",
+      "target": "apps_web_lib_locale_pt_metadata_brazilmetadata",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/politica-editorial/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_politica_editorial_page",
+      "target": "apps_web_app_pt_br_politica_editorial_page_metadata",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/politica-editorial/page.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_politica_editorial_page",
+      "target": "apps_web_app_pt_br_politica_editorial_page_page",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/politica-editorial/page.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_privacidade_page",
+      "target": "ref_next",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/privacidade/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_privacidade_page",
+      "target": "apps_web_components_marketing_article",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/privacidade/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_privacidade_page",
+      "target": "apps_web_components_marketing_article_marketingarticle",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/privacidade/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_privacidade_page",
+      "target": "apps_web_lib_locale_pt_metadata",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/privacidade/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_privacidade_page",
+      "target": "apps_web_lib_locale_pt_metadata_brazilmetadata",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/privacidade/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_privacidade_page",
+      "target": "apps_web_app_pt_br_privacidade_page_metadata",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/privacidade/page.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_privacidade_page",
+      "target": "apps_web_app_pt_br_privacidade_page_page",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/privacidade/page.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_seguranca_page",
+      "target": "ref_next",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/seguranca/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_seguranca_page",
+      "target": "apps_web_components_marketing_article",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/seguranca/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_seguranca_page",
+      "target": "apps_web_components_marketing_article_marketingarticle",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/seguranca/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_seguranca_page",
+      "target": "apps_web_lib_locale_pt_metadata",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/seguranca/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_seguranca_page",
+      "target": "apps_web_lib_locale_pt_metadata_brazilmetadata",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/seguranca/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_seguranca_page",
+      "target": "apps_web_app_pt_br_seguranca_page_metadata",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/seguranca/page.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_seguranca_page",
+      "target": "apps_web_app_pt_br_seguranca_page_page",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/seguranca/page.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_sobre_page",
+      "target": "apps_web_lib_public_social_links",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/sobre/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_sobre_page",
+      "target": "apps_web_lib_public_social_links_public_social_links",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/sobre/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_sobre_page",
+      "target": "ref_next",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/sobre/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_sobre_page",
+      "target": "apps_web_components_marketing_article",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/sobre/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_sobre_page",
+      "target": "apps_web_components_marketing_article_marketingarticle",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/sobre/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_sobre_page",
+      "target": "apps_web_lib_locale_pt_metadata",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/sobre/page.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_sobre_page",
+      "target": "apps_web_lib_locale_pt_metadata_brazilmetadata",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/sobre/page.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_sobre_page",
+      "target": "apps_web_app_pt_br_sobre_page_metadata",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/sobre/page.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_sobre_page",
+      "target": "apps_web_app_pt_br_sobre_page_page",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/sobre/page.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_termos_page",
+      "target": "ref_next",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/termos/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_termos_page",
+      "target": "apps_web_components_marketing_article",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/termos/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_termos_page",
+      "target": "apps_web_components_marketing_article_marketingarticle",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/termos/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_termos_page",
+      "target": "apps_web_lib_locale_pt_metadata",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/termos/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_termos_page",
+      "target": "apps_web_lib_locale_pt_metadata_brazilmetadata",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/termos/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_termos_page",
+      "target": "apps_web_lib_locale_pt",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/termos/page.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_termos_page",
+      "target": "apps_web_lib_locale_pt_ptfree",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/termos/page.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_termos_page",
+      "target": "apps_web_app_pt_br_termos_page_metadata",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/termos/page.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_termos_page",
+      "target": "apps_web_app_pt_br_termos_page_page",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/termos/page.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_brazil_watch_guide",
+      "target": "ref_next",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/brazil-watch-guide.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_brazil_watch_guide",
+      "target": "apps_web_lib_locale_pt",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/brazil-watch-guide.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_brazil_watch_guide",
+      "target": "apps_web_lib_locale_pt_ptfree",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/brazil-watch-guide.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_brazil_watch_guide",
+      "target": "apps_web_components_localized_watch_guide",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/brazil-watch-guide.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_brazil_watch_guide",
+      "target": "apps_web_components_localized_watch_guide_platformlinks",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/brazil-watch-guide.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_brazil_watch_guide",
+      "target": "apps_web_components_localized_watch_guide_watchguidelayout",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/brazil-watch-guide.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_brazil_watch_guide",
+      "target": "apps_web_components_localized_watch_guide_watchguideprops",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/brazil-watch-guide.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_brazil_watch_guide",
+      "target": "apps_web_components_brazil_watch_guide_brazilplatformlinks",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/brazil-watch-guide.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_brazil_watch_guide",
+      "target": "apps_web_components_brazil_watch_guide_brazilwatchguide",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/brazil-watch-guide.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_brazil_watch_guide_brazilwatchguide",
+      "target": "apps_web_components_brazil_watch_guide_brazilplatformlinks",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/brazil-watch-guide.tsx",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_hub_cta_band",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/hub-cta-band.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_json_ld",
+      "target": "apps_web_components_json_ld_appcopy",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/json-ld.tsx",
+      "source_location": "L62",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_tools_movie_picker",
+      "target": "apps_web_lib_locale_picker_animept",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/tools/movie-picker.tsx",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_tools_movie_picker",
+      "target": "apps_web_lib_locale_picker_moviept",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/tools/movie-picker.tsx",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_locale_picker",
+      "target": "apps_web_lib_locale_picker_ptlabels",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/locale/picker.ts",
+      "source_location": "L232",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_locale_picker",
+      "target": "apps_web_lib_locale_picker_ptlabel",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/locale/picker.ts",
+      "source_location": "L243",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_locale_picker",
+      "target": "apps_web_lib_locale_picker_ptepisodes",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/locale/picker.ts",
+      "source_location": "L246",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_locale_picker",
+      "target": "apps_web_lib_locale_picker_pt",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/locale/picker.ts",
+      "source_location": "L250",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_locale_picker",
+      "target": "apps_web_lib_locale_picker_ptsummaries",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/locale/picker.ts",
+      "source_location": "L278",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_locale_picker",
+      "target": "apps_web_lib_locale_picker_moviept",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/locale/picker.ts",
+      "source_location": "L284",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_locale_picker",
+      "target": "apps_web_lib_locale_picker_animept",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/locale/picker.ts",
+      "source_location": "L292",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_locale_picker",
+      "target": "apps_web_lib_locale_picker_ptlabel",
+      "relation": "indirect_call",
+      "context": "collection",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "apps/web/lib/locale/picker.ts",
+      "source_location": "L251",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_locale_pt",
+      "target": "packages_protocol_src_index",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/locale/pt.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_locale_pt",
+      "target": "apps_web_lib_locale_pt_ptfree",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/locale/pt.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_locale_site_test",
+      "target": "apps_extension_src_i18n_locale_resolvelocale",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/locale/site.test.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_locale_pt",
+      "target": "packages_protocol_src_commercial_policy_getplanpolicy",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/locale/pt.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_alternativas_ao_watch2gether_page_page",
+      "target": "apps_web_components_brazil_watch_guide_brazilwatchguide",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/app/pt-br/alternativas-ao-watch2gether/page.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_anime_aleatorio_page_page",
+      "target": "apps_web_components_tools_localized_picker_page_localizedpickerpage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/app/pt-br/ferramentas/anime-aleatorio/page.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_calendario_crunchyroll_page_page",
+      "target": "apps_web_components_tools_tool_json_ld_toolwebappjsonld",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/app/pt-br/ferramentas/calendario-crunchyroll/page.tsx",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_calendario_crunchyroll_page_page",
+      "target": "apps_web_components_tools_release_schedule_releaseschedule",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/app/pt-br/ferramentas/calendario-crunchyroll/page.tsx",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_filme_aleatorio_disney_page_page",
+      "target": "apps_web_components_tools_localized_picker_page_localizedpickerpage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/app/pt-br/ferramentas/filme-aleatorio-disney/page.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_filme_aleatorio_netflix_page_page",
+      "target": "apps_web_components_tools_localized_picker_page_localizedpickerpage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/app/pt-br/ferramentas/filme-aleatorio-netflix/page.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_filme_aleatorio_page_page",
+      "target": "apps_web_components_tools_localized_picker_page_localizedpickerpage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/app/pt-br/ferramentas/filme-aleatorio/page.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_ferramentas_page_page",
+      "target": "apps_web_components_marketing_article_marketingarticle",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/app/pt-br/ferramentas/page.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_guias_page_page",
+      "target": "apps_web_components_marketing_article_marketingarticle",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/app/pt-br/guias/page.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_guias_page_page",
+      "target": "apps_web_components_brazil_watch_guide_brazilplatformlinks",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/app/pt-br/guias/page.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_hulu_watch_party_page_page",
+      "target": "apps_web_components_brazil_watch_guide_brazilwatchguide",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/app/pt-br/hulu-watch-party/page.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_politica_editorial_page_page",
+      "target": "apps_web_components_marketing_article_marketingarticle",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/app/pt-br/politica-editorial/page.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_privacidade_page_page",
+      "target": "apps_web_components_marketing_article_marketingarticle",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/app/pt-br/privacidade/page.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_seguranca_page_page",
+      "target": "apps_web_components_marketing_article_marketingarticle",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/app/pt-br/seguranca/page.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_sobre_page_page",
+      "target": "apps_web_components_marketing_article_marketingarticle",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/app/pt-br/sobre/page.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_termos_page_page",
+      "target": "apps_web_components_marketing_article_marketingarticle",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/app/pt-br/termos/page.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_brazil_watch_guide_brazilplatformlinks",
+      "target": "apps_web_components_localized_watch_guide_platformlinks",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/components/brazil-watch-guide.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_brazil_watch_guide_brazilwatchguide",
+      "target": "apps_web_components_localized_watch_guide_watchguidelayout",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/components/brazil-watch-guide.tsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_planos_page",
+      "target": "apps_web_components_store_reviews",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/planos/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_planos_page",
+      "target": "apps_web_components_store_reviews_storereviews",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/pt-br/planos/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_store_reviews",
+      "target": "apps_web_lib_locale_ui_strings",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/store-reviews.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_components_store_reviews",
+      "target": "apps_web_lib_locale_ui_strings_ui_strings",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/components/store-reviews.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_pt_br_planos_page_plans",
+      "target": "apps_web_components_store_reviews_storereviews",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/web/app/pt-br/planos/page.tsx",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast"
     }
@@ -999863,6 +1002644,22 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-12-17-german-localization.md",
+      "_origin": "semantic"
+    },
+    {
+      "id": "docs_superpowers_plans_2026_12_09_website_localization_language_delivery",
+      "label": "Preserve client compatibility during language rollout and rollback",
+      "nodes": [
+        "docs_superpowers_plans_2026_12_09_website_localization_migration",
+        "docs_superpowers_plans_2026_12_09_website_localization_identity_projection",
+        "docs_superpowers_plans_2026_12_09_website_localization_delivery",
+        "docs_superpowers_plans_2026_12_09_website_localization_hint",
+        "docs_superpowers_plans_2026_12_09_website_localization_reversal"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-09-website-localization.md",
       "_origin": "semantic"
     }
   ],

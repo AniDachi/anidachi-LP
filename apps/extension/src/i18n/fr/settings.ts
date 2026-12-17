@@ -1,3 +1,5 @@
+const diagnosticName = (kind: string) => kind === "light" ? "diagnostic abrégé" : "diagnostic complet";
+
 export const fr = {
 	loadDefaults: "Impossible de charger les réglages du salon.",
 	saveDefaults: "Impossible d’enregistrer les réglages du salon.",
@@ -72,9 +74,9 @@ export const fr = {
 	pills: "Participants",
 	speaking: "Parle",
 	inRoom: "Dans le salon",
-	saving: (kind: string) => `Enregistrement de ${kind}…`,
+	saving: (kind: string) => `Enregistrement du ${diagnosticName(kind)}…`,
 	saveOpened: (name: string) => `Fenêtre d’enregistrement de ${name} ouverte`,
-	diagnostics: (kind: string) => `Diagnostic · ${kind}`,
+	diagnostics: diagnosticName,
 	saveFailed: "Impossible d’enregistrer le diagnostic. Réessaie.",
 	cleared: "Journaux effacés",
 	settings: "Réglages",

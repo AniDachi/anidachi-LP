@@ -4,6 +4,7 @@ import { friendsText } from "../src/i18n/friends";
 import { historyText } from "../src/i18n/history";
 import { notificationsText } from "../src/i18n/notifications";
 import { popupText } from "../src/i18n/popup";
+import { settingsText } from "../src/i18n/settings";
 import { roomText } from "../src/i18n/room";
 
 describe("extension language", () => {
@@ -77,6 +78,17 @@ describe("extension language", () => {
 		expect(historyText().duration(60)).toBe("1 h");
 		expect(historyText().duration(98)).toBe("1 h 38 min");
 	});
+});
+
+it("describes diagnostic export modes in the selected language", () => {
+	for (const locale of ["de", "es", "fr", "pt-BR"] as const) {
+		const copy = settingsText(locale);
+		expect(copy.diagnostics("light")).not.toBe(copy.diagnostics("full"));
+		for (const mode of ["light", "full"]) {
+			expect(copy.saving(mode)).toContain(copy.diagnostics(mode));
+			expect(copy.saving(mode)).not.toMatch(/\b(light|full)\b/i);
+		}
+	}
 });
 
 it("recognizes regional German, respecting manual choices and unrelated browser settings", () => {

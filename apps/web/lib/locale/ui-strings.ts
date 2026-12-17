@@ -16,6 +16,8 @@ export interface UiStrings {
   faqMore: string;
   faqFewer: string;
   reviewsTitle: string;
+  reviewsLink: string;
+  fiveStars: string;
   breadcrumb: string;
   joinedSuffix: string;
   bylinePublished: string;
@@ -39,6 +41,8 @@ export const UI_STRINGS: Record<PageLocale, UiStrings> = {
     faqMore: "More questions",
     faqFewer: "Fewer questions",
     reviewsTitle: "What our users say",
+    reviewsLink: "Chrome Web Store reviews",
+    fiveStars: "5 out of 5 stars",
     breadcrumb: "Breadcrumb",
     joinedSuffix: "people have joined AniDachi",
     bylinePublished: "Published",
@@ -59,6 +63,8 @@ export const UI_STRINGS: Record<PageLocale, UiStrings> = {
     faqMore: "Plus de questions",
     faqFewer: "Moins de questions",
     reviewsTitle: "L’avis de nos utilisateurs",
+    reviewsLink: "Avis du Chrome Web Store (traduits)",
+    fiveStars: "5 étoiles sur 5",
     breadcrumb: "Fil d’Ariane",
     joinedSuffix: "personnes utilisent déjà AniDachi",
     bylinePublished: "Publié le",
@@ -79,6 +85,8 @@ export const UI_STRINGS: Record<PageLocale, UiStrings> = {
     faqMore: "Más preguntas",
     faqFewer: "Menos preguntas",
     reviewsTitle: "Opiniones de nuestros usuarios",
+    reviewsLink: "Reseñas de Chrome Web Store (traducidas)",
+    fiveStars: "5 de 5 estrellas",
     breadcrumb: "Ruta de navegación",
     joinedSuffix: "personas se han unido a AniDachi",
     bylinePublished: "Publicado",
@@ -91,7 +99,10 @@ export const UI_STRINGS: Record<PageLocale, UiStrings> = {
   "pt-BR": {
     intl:"pt-BR",shortAnswer:"Em resumo",onThisPage:"Nesta página",seeItInAction:"Veja como funciona",worksOn:"Funciona em",
     mobileInstallNote:"Para assistir com amigos, abra esta página no Chrome do computador e instale a extensão.",
-    faqTitle:"Perguntas frequentes",faqMore:"Mais perguntas",faqFewer:"Menos perguntas",reviewsTitle:"O que dizem os usuários",breadcrumb:"Navegação",
+    faqTitle:"Perguntas frequentes",faqMore:"Mais perguntas",faqFewer:"Menos perguntas",reviewsTitle:"O que dizem os usuários",
+    reviewsLink: "Avaliações da Chrome Web Store (traduzidas)",
+    fiveStars: "5 de 5 estrelas",
+    breadcrumb:"Navegação",
     joinedSuffix:"pessoas já usam o AniDachi",bylinePublished:"Publicado em",bylineUpdated:"Atualizado em",bylineBy:"Por",bylineEditorialPolicy:"Política editorial",tocContents:"Conteúdo",tocAside:"Índice"
   },
   de: {
@@ -106,6 +117,8 @@ export const UI_STRINGS: Record<PageLocale, UiStrings> = {
     faqMore: "Mehr Fragen",
     faqFewer: "Weniger Fragen",
     reviewsTitle: "Das sagen unsere Nutzer",
+    reviewsLink: "Bewertungen im Chrome Web Store (übersetzt)",
+    fiveStars: "5 von 5 Sternen",
     breadcrumb: "Brotkrümelnavigation",
     joinedSuffix: "Menschen nutzen AniDachi",
     bylinePublished: "Veröffentlicht am",

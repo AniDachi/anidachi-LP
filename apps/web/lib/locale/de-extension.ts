@@ -45,7 +45,7 @@ export const deExtensionUsingSteps = [
   },
   {
     name: "Raum",
-    text: "Lege unter „Einstellungen → Raum“ fest, wie Mikrofon und Kamera starten. Mit „Zuletzt verwendet“ merkt sich AniDachi deine letzte Wahl, oder du wählst einen festen Modus.",
+    text: "Lege unter „Einstellungen → Raum“ fest, wie Mikrofon und Kamera starten. Mit „Wie zuvor“ merkt sich AniDachi deine letzte Wahl, oder du wählst einen festen Modus.",
   },
 ] as const;
 

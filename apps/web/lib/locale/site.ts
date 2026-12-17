@@ -25,7 +25,8 @@ export function browserLanguage(header: string | null): SiteLanguage {
 		const normalized = tag.replaceAll("_", "-").toLowerCase();
 		const base = normalized.split("-")[0];
 		return {
-			lang: language(normalized) ?? language(base) ?? (base === "pt" ? ("pt-BR" as const) : undefined),
+			// Match the extension. Only pt-BR selects Brazilian Portuguese automatically.
+			lang: language(normalized) ?? language(base),
 			weight,
 		};
 	});
@@ -55,7 +56,7 @@ export const brazilPaths: Record<string, string> = {
 	// Hub slugs follow the "<platform>-watch-party" pattern: Brazilians search the English
 	// "watch party" / "party" phrasing (Keyword Planner, Brazil, 9 Dec 2026: "netflix party"
 	// 1,900, "watch party netflix" 210, "watch party prime video" 110). Hulu isn't sold in
-	// Brazil and had no Brazilian searches, so it has no Brazilian page.
+	// Brazil. Explain availability via Disney+ without promising local access.
 	"/netflix-watch-party": "/pt-br/netflix-watch-party",
 	"/watch-youtube-together": "/pt-br/youtube-watch-party",
 	"/watch-crunchyroll-together": "/pt-br/crunchyroll-watch-party",
@@ -67,4 +68,18 @@ export const brazilPaths: Record<string, string> = {
 	"/guides/how-to-screen-share-netflix-on-discord": "/pt-br/como-transmitir-netflix-no-discord",
 	"/discord-watch-party": "/pt-br/discord-watch-party",
 	"/watch-party-app": "/pt-br/app-para-assistir-filme-junto",
+	"/hulu-watch-party": "/pt-br/hulu-watch-party",
+	"/guides/watch2gether-alternatives-for-anime": "/pt-br/alternativas-ao-watch2gether",
+	"/about": "/pt-br/sobre",
+	"/terms": "/pt-br/termos",
+	"/privacy": "/pt-br/privacidade",
+	"/security": "/pt-br/seguranca",
+	"/editorial-policy": "/pt-br/politica-editorial",
+	"/guides": "/pt-br/guias",
+	"/tools": "/pt-br/ferramentas",
+	"/tools/crunchyroll-schedule": "/pt-br/ferramentas/calendario-crunchyroll",
+	"/tools/random-anime-generator": "/pt-br/ferramentas/anime-aleatorio",
+	"/tools/random-movie-generator": "/pt-br/ferramentas/filme-aleatorio",
+	"/tools/random-netflix-movie-generator": "/pt-br/ferramentas/filme-aleatorio-netflix",
+	"/tools/random-disney-movie-generator": "/pt-br/ferramentas/filme-aleatorio-disney",
 };

@@ -41,7 +41,7 @@ export default function GermanHomePage() {
   return (
     <>
       <HomeClient locale="de" />
-      <SoftwareApplicationJsonLd />
+      <SoftwareApplicationJsonLd locale="de" />
       <FAQPageJsonLd questions={deHomeFAQ} />
       <HowToJsonLd
         name="So schaut ihr mit AniDachi zusammen"

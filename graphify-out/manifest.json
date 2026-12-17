@@ -1914,9 +1914,9 @@
     "semantic_hash": ""
   },
   "apps/web/components/json-ld.tsx": {
-    "mtime": 1797485407.6862597,
-    "seen": 1797486141.214221,
-    "ast_hash": "c1a05c16ce4ce4ba000bc7382d98eb5d",
+    "mtime": 1797488716.71251,
+    "seen": 1797488842.215221,
+    "ast_hash": "b4efed7ecddf062882bcdd93e25d303f",
     "semantic_hash": ""
   },
   "apps/web/components/main-app-features.tsx": {
@@ -8712,9 +8712,9 @@
     "semantic_hash": ""
   },
   "apps/web/components/store-reviews.tsx": {
-    "mtime": 1797485407.685888,
-    "seen": 1797486141.2143219,
-    "ast_hash": "e19ad5441da0ad9c517ce71ad8f267d0",
+    "mtime": 1797489523.1918359,
+    "seen": 1797489546.950055,
+    "ast_hash": "9bb82d7797ade900711c225326af8944",
     "semantic_hash": ""
   },
   "apps/web/components/upcoming-platforms.tsx": {
@@ -9672,9 +9672,9 @@
     "semantic_hash": ""
   },
   "apps/web/components/tools/release-schedule.tsx": {
-    "mtime": 1797485573.1706164,
-    "seen": 1797486141.2143402,
-    "ast_hash": "77f9044190698d486d9154204bfe495f",
+    "mtime": 1797488396.993538,
+    "seen": 1797488842.215234,
+    "ast_hash": "56102a4e5c13d8c8077de441c4ae7721",
     "semantic_hash": ""
   },
   "apps/web/components/tools/stat-strip.tsx": {
@@ -12300,9 +12300,9 @@
     "semantic_hash": ""
   },
   "apps/web/app/pt-br/planos/page.tsx": {
-    "mtime": 1796805458.9792957,
-    "seen": 1796805659.72449,
-    "ast_hash": "aeef2876b49aff0f23e746465a575872",
+    "mtime": 1797489523.196414,
+    "seen": 1797489546.950043,
+    "ast_hash": "2619ae1a03a1220d155090e6293ff941",
     "semantic_hash": ""
   },
   "apps/web/app/room/[roomId]/launch/prime-room-launch.tsx": {
@@ -12408,9 +12408,9 @@
     "semantic_hash": ""
   },
   "apps/web/lib/hreflang.test.ts": {
-    "mtime": 1797485953.816594,
-    "seen": 1797486141.214366,
-    "ast_hash": "aeae95eed406cb03cd9e0e806a279925",
+    "mtime": 1797488320.710522,
+    "seen": 1797488842.2152388,
+    "ast_hash": "188a1f296da2b6f0e93aa952953cb502",
     "semantic_hash": ""
   },
   "apps/web/lib/hreflang.ts": {
@@ -12456,9 +12456,9 @@
     "semantic_hash": ""
   },
   "apps/web/lib/locale/pt.ts": {
-    "mtime": 1797422643.4606144,
-    "seen": 1797422648.1779652,
-    "ast_hash": "b17555649ddd015b01e4bd484440d64f",
+    "mtime": 1797488457.947653,
+    "seen": 1797488842.2152479,
+    "ast_hash": "ad858beeb2fe85f8d97928d5c96246a5",
     "semantic_hash": ""
   },
   "apps/web/lib/locale/server.ts": {
@@ -12468,28 +12468,28 @@
     "semantic_hash": ""
   },
   "apps/web/lib/locale/site.test.ts": {
-    "mtime": 1797485953.8163579,
-    "seen": 1797486141.2144,
-    "ast_hash": "7672bb1cf9ddc8cd77223f71dd8a85d0",
+    "mtime": 1797488716.7136345,
+    "seen": 1797488842.21525,
+    "ast_hash": "17b849e29bfb41bf5a039e340a29b062",
     "semantic_hash": ""
   },
   "apps/web/lib/locale/site.ts": {
-    "mtime": 1797485343.0169356,
-    "seen": 1797486141.2144032,
-    "ast_hash": "5a752a6d60eb481cee25ee985863c549",
+    "mtime": 1797488320.7069173,
+    "seen": 1797488842.215251,
+    "ast_hash": "740f3885c3ffaa35fe70f95c95aeda9b",
     "semantic_hash": ""
   },
   "apps/web/lib/locale/ui-strings.ts": {
-    "mtime": 1797485343.0209496,
-    "seen": 1797486141.214405,
-    "ast_hash": "477b3d60580e0bb08021986af4d4c6ba",
+    "mtime": 1797489523.195529,
+    "seen": 1797489546.950061,
+    "ast_hash": "31ec6e9dc1931a9e18c82c10bdfc107e",
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-12-09-website-localization.md": {
-    "mtime": 1796805781.8586907,
-    "seen": 1796805794.7056792,
+    "mtime": 1797488739.5201516,
+    "seen": 1797488842.495975,
     "ast_hash": "",
-    "semantic_hash": "ee685f77200fc02af7975636ca8353eb"
+    "semantic_hash": "6e7afcb69ffddc2591d0ec89465ffceb"
   },
   "apps/web/components/invite-ticket-dust.tsx": {
     "mtime": 1796805690.2591603,
@@ -12522,9 +12522,9 @@
     "semantic_hash": ""
   },
   "apps/web/lib/locale/de-extension.ts": {
-    "mtime": 1797478432.7762232,
-    "seen": 1797478449.3254158,
-    "ast_hash": "22f6af7a5b0047ce1a7719d3e1bf83f9",
+    "mtime": 1797488320.7177138,
+    "seen": 1797488842.215241,
+    "ast_hash": "4dfa6131fe78496a462d8a414add9f23",
     "semantic_hash": ""
   },
   "apps/extension/src/source-adapters/primevideo/catalog-episodes.ts": {
@@ -13428,9 +13428,9 @@
     "semantic_hash": ""
   },
   "apps/extension/test/localization.test.ts": {
-    "mtime": 1797485020.4863806,
-    "seen": 1797486141.214141,
-    "ast_hash": "b1b05a3c8eb4afda67d37137a7b07c32",
+    "mtime": 1797488320.7187963,
+    "seen": 1797488842.215178,
+    "ast_hash": "ed51916d5d475e1ae1fa9d4ad069b349",
     "semantic_hash": ""
   },
   "apps/extension/test/netflix-catalog-room.test.ts": {
@@ -13734,9 +13734,9 @@
     "semantic_hash": ""
   },
   "apps/web/app/de/page.tsx": {
-    "mtime": 1797475219.6576793,
-    "seen": 1797476848.190676,
-    "ast_hash": "73d8a239944ef6fdefd338c7c8869977",
+    "mtime": 1797488716.7108133,
+    "seen": 1797488842.215181,
+    "ast_hash": "58cec0c936e2d1ac79adba108a504916",
     "semantic_hash": ""
   },
   "apps/web/app/de/preise/page.tsx": {
@@ -13974,9 +13974,9 @@
     "semantic_hash": ""
   },
   "apps/web/components/chrome-extension-room-demo.module.css": {
-    "mtime": 1797416132.8348095,
-    "seen": 1797417194.314677,
-    "ast_hash": "599706f3c79a047a265cec6b559cfabf",
+    "mtime": 1797488320.7134726,
+    "seen": 1797488842.2152152,
+    "ast_hash": "d57a3153f673b55accc516fc13c2c94e",
     "semantic_hash": ""
   },
   "apps/web/components/compare-table.module.css": {
@@ -14028,15 +14028,15 @@
     "semantic_hash": ""
   },
   "apps/web/components/hub-cta-band.tsx": {
-    "mtime": 1797416132.8379765,
-    "seen": 1797417194.314689,
-    "ast_hash": "d915c0ba8eb6eb3b022176d9364a8349",
+    "mtime": 1797488396.992263,
+    "seen": 1797488842.2152169,
+    "ast_hash": "89ed7f4320c5d012f58d62edba0ef121",
     "semantic_hash": ""
   },
   "apps/web/components/hub-hero.tsx": {
-    "mtime": 1797482852.9358468,
-    "seen": 1797483296.142456,
-    "ast_hash": "fa0e73b62a773c817d38079c71ea83dc",
+    "mtime": 1797488396.9925952,
+    "seen": 1797488842.215219,
+    "ast_hash": "38db1fba8ec3d160a13ab501a10fc53b",
     "semantic_hash": ""
   },
   "apps/web/components/hub-landing-layout.tsx": {
@@ -14136,27 +14136,27 @@
     "semantic_hash": ""
   },
   "apps/web/components/tools/movie-picker.module.css": {
-    "mtime": 1797474711.1185882,
-    "seen": 1797476848.190748,
-    "ast_hash": "98b9031c44cde011a78ec2b3b5c352cf",
+    "mtime": 1797488332.9795628,
+    "seen": 1797488842.2152278,
+    "ast_hash": "f54cd6a1990974156143f8f99ff4fadd",
     "semantic_hash": ""
   },
   "apps/web/components/tools/movie-picker.tsx": {
-    "mtime": 1797485573.1681898,
-    "seen": 1797486141.2143328,
-    "ast_hash": "18ce854df187865d7c82545746c45d05",
+    "mtime": 1797489030.3627014,
+    "seen": 1797489072.616371,
+    "ast_hash": "cbbd08bea3b6bcb6c3545a68903f2e99",
     "semantic_hash": ""
   },
   "apps/web/components/tools/movie-poster.tsx": {
-    "mtime": 1797485573.170776,
-    "seen": 1797486141.214336,
-    "ast_hash": "a21a9568d3ff7ff804694d9a75ded74e",
+    "mtime": 1797488396.9948773,
+    "seen": 1797488842.215232,
+    "ast_hash": "b3a78d211ce38b91e589afc3730eccea",
     "semantic_hash": ""
   },
   "apps/web/components/tools/tmdb-credit.tsx": {
-    "mtime": 1797485573.1719933,
-    "seen": 1797486141.2143428,
-    "ast_hash": "1cf89356f670f53fadc278f010619f6b",
+    "mtime": 1797488396.9944286,
+    "seen": 1797488842.2152362,
+    "ast_hash": "1f1d15e192e741e77e997c6cc65586c2",
     "semantic_hash": ""
   },
   "apps/web/components/track-on-view.tsx": {
@@ -15372,9 +15372,9 @@
     "semantic_hash": ""
   },
   "apps/extension/src/i18n/de/settings.ts": {
-    "mtime": 1797478432.7759519,
-    "seen": 1797478449.325405,
-    "ast_hash": "a5aa3540e8cb79a93b762828132dfa6b",
+    "mtime": 1797488320.7144532,
+    "seen": 1797488842.2151601,
+    "ast_hash": "541363788d2d2f864fe6ae891b4224fa",
     "semantic_hash": ""
   },
   "apps/extension/src/i18n/de/tour.ts": {
@@ -15546,15 +15546,15 @@
     "semantic_hash": ""
   },
   "apps/web/lib/locale/picker.ts": {
-    "mtime": 1797485573.1667364,
-    "seen": 1797486141.2143948,
-    "ast_hash": "5b1f5a57af487fba4fdeb9c44a6ee55a",
+    "mtime": 1797489030.3619945,
+    "seen": 1797489072.616375,
+    "ast_hash": "9db30ce5e4541cc4d5e14da4a20425c3",
     "semantic_hash": ""
   },
   "apps/web/lib/locale/pt-BR.json": {
-    "mtime": 1797482172.6757605,
-    "seen": 1797483296.142594,
-    "ast_hash": "1ae6e4a296d78b9d3d01598f11e7399c",
+    "mtime": 1797488320.7086089,
+    "seen": 1797488842.215246,
+    "ast_hash": "3a642fc32d7fc674cab22b46a9b34a0e",
     "semantic_hash": ""
   },
   "apps/web/scripts/build-anime-list.ts": {
@@ -15648,9 +15648,9 @@
     "semantic_hash": ""
   },
   "apps/extension/src/i18n/es/settings.ts": {
-    "mtime": 1797483523.6554365,
-    "seen": 1797483576.020616,
-    "ast_hash": "ecb304fd468627af035c77b8f208d152",
+    "mtime": 1797488332.9774628,
+    "seen": 1797488842.215169,
+    "ast_hash": "1ac71e5d0c39fc8a032a8748bacd9067",
     "semantic_hash": ""
   },
   "apps/extension/src/i18n/es/tour.ts": {
@@ -15828,9 +15828,9 @@
     "semantic_hash": ""
   },
   "apps/web/components/tools/localized-picker-page.tsx": {
-    "mtime": 1797485573.173433,
-    "seen": 1797486141.214329,
-    "ast_hash": "30713787b5319e451b52a3cbf73bfee0",
+    "mtime": 1797488396.9971933,
+    "seen": 1797488842.2152262,
+    "ast_hash": "d906936649b0f5317f236b7b2fe37fcf",
     "semantic_hash": ""
   },
   "apps/web/lib/locale/es-extension.ts": {
@@ -15942,9 +15942,9 @@
     "semantic_hash": ""
   },
   "apps/extension/src/i18n/fr/settings.ts": {
-    "mtime": 1797485020.4746008,
-    "seen": 1797486141.214106,
-    "ast_hash": "73f942589b184bb7b3df89b52086ace8",
+    "mtime": 1797488332.9765487,
+    "seen": 1797488842.215174,
+    "ast_hash": "632f8b7baac6aa9937ec7663b8105897",
     "semantic_hash": ""
   },
   "apps/extension/src/i18n/fr/tour.ts": {
@@ -16122,9 +16122,9 @@
     "semantic_hash": ""
   },
   "apps/web/components/localized-watch-guide.tsx": {
-    "mtime": 1797485772.2953532,
-    "seen": 1797486141.214226,
-    "ast_hash": "cbb1d57787d35bdef6b2fb709eb10142",
+    "mtime": 1797488457.945176,
+    "seen": 1797488842.215224,
+    "ast_hash": "177a9a0bcd5b901b0978089fc8bd9753",
     "semantic_hash": ""
   },
   "apps/web/lib/locale/fr-extension.ts": {
@@ -16161,6 +16161,96 @@
     "mtime": 1797485343.0206056,
     "seen": 1797486141.214411,
     "ast_hash": "b9187c762cae8eafb8bdd8c732f687bf",
+    "semantic_hash": ""
+  },
+  "apps/web/app/pt-br/alternativas-ao-watch2gether/page.tsx": {
+    "mtime": 1797488458.6183095,
+    "seen": 1797488842.215184,
+    "ast_hash": "68f1ef5786b42157e26dce157cb1d1b8",
+    "semantic_hash": ""
+  },
+  "apps/web/app/pt-br/ferramentas/anime-aleatorio/page.tsx": {
+    "mtime": 1797488457.9407406,
+    "seen": 1797488842.2151859,
+    "ast_hash": "8cdb3f6f7a9d3e8d8d405c7a2b447864",
+    "semantic_hash": ""
+  },
+  "apps/web/app/pt-br/ferramentas/calendario-crunchyroll/page.tsx": {
+    "mtime": 1797488457.9419587,
+    "seen": 1797488842.215188,
+    "ast_hash": "c4f3c4aceef73cefbd96fa0e2b532685",
+    "semantic_hash": ""
+  },
+  "apps/web/app/pt-br/ferramentas/filme-aleatorio-disney/page.tsx": {
+    "mtime": 1797488457.93972,
+    "seen": 1797488842.21519,
+    "ast_hash": "9dcc62ae92762bbfd6158f70cf713ff2",
+    "semantic_hash": ""
+  },
+  "apps/web/app/pt-br/ferramentas/filme-aleatorio-netflix/page.tsx": {
+    "mtime": 1797488457.937974,
+    "seen": 1797488842.215192,
+    "ast_hash": "af88e31987a7ffdfd1f62a366dd9f325",
+    "semantic_hash": ""
+  },
+  "apps/web/app/pt-br/ferramentas/filme-aleatorio/page.tsx": {
+    "mtime": 1797488457.935174,
+    "seen": 1797488842.2151942,
+    "ast_hash": "d4a83016e6ccfba56c2f827ef58042e4",
+    "semantic_hash": ""
+  },
+  "apps/web/app/pt-br/ferramentas/page.tsx": {
+    "mtime": 1797488514.433897,
+    "seen": 1797488842.215196,
+    "ast_hash": "5aecb5d1a141ebc624b52e77c20e20c6",
+    "semantic_hash": ""
+  },
+  "apps/web/app/pt-br/guias/page.tsx": {
+    "mtime": 1797488516.2367172,
+    "seen": 1797488842.215198,
+    "ast_hash": "6666ed78baf4a1fe62b8056972bbe97f",
+    "semantic_hash": ""
+  },
+  "apps/web/app/pt-br/hulu-watch-party/page.tsx": {
+    "mtime": 1797488458.239785,
+    "seen": 1797488842.2152,
+    "ast_hash": "ac93ef744960fba8acfbf6714b37e429",
+    "semantic_hash": ""
+  },
+  "apps/web/app/pt-br/politica-editorial/page.tsx": {
+    "mtime": 1797488559.1610167,
+    "seen": 1797488842.215202,
+    "ast_hash": "23fedbff5bee24cab439d6c0a3af3756",
+    "semantic_hash": ""
+  },
+  "apps/web/app/pt-br/privacidade/page.tsx": {
+    "mtime": 1797488662.2287357,
+    "seen": 1797488842.215203,
+    "ast_hash": "a243e62641e38de54154e8116c384ea1",
+    "semantic_hash": ""
+  },
+  "apps/web/app/pt-br/seguranca/page.tsx": {
+    "mtime": 1797488559.3060703,
+    "seen": 1797488842.2152052,
+    "ast_hash": "2c09a1f9296f53e1e88003e577160235",
+    "semantic_hash": ""
+  },
+  "apps/web/app/pt-br/sobre/page.tsx": {
+    "mtime": 1797488516.2229996,
+    "seen": 1797488842.2152069,
+    "ast_hash": "6671809440c90bbaf6b428a31c7e7967",
+    "semantic_hash": ""
+  },
+  "apps/web/app/pt-br/termos/page.tsx": {
+    "mtime": 1797488591.0452893,
+    "seen": 1797488842.21521,
+    "ast_hash": "1d8e7985425334ecda4918a41f1296d6",
+    "semantic_hash": ""
+  },
+  "apps/web/components/brazil-watch-guide.tsx": {
+    "mtime": 1797488457.951438,
+    "seen": 1797488842.215212,
+    "ast_hash": "150b6b3542fcfc3323d67bee4a59e8a7",
     "semantic_hash": ""
   }
 }
