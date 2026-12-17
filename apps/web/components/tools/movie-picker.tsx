@@ -525,6 +525,8 @@ function Picker<T extends Entry>({
   const platform = SUPPORTED_PLATFORMS.find((item) => item.id === chosen);
   const guide = current ? kit.guide(current) : undefined;
   const room = kit.services.find((item) => item.id === chosen)?.room;
+  const count = ready ? pool.length : total;
+  const noun = kit.nouns[count === 1 ? 0 : 1];
 
   return (
     <section data-movie-picker aria-labelledby="movie-picker-heading" className={styles.scene}>
@@ -585,7 +587,7 @@ function Picker<T extends Entry>({
             ) : null}
           </div>
           <span className={styles.count}>
-            {(ready ? pool.length : total).toLocaleString(locale)} {kit.nouns[ready && pool.length === 1 ? 0 : 1]}
+            {locale === "ko" ? `${noun} ${count.toLocaleString(locale)}편` : `${count.toLocaleString(locale)} ${noun}`}
           </span>
         </div>
 

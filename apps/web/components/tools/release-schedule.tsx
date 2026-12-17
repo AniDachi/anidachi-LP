@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   DEFAULT_ZONE,
-  ZONE_PRESETS,
+  SCHEDULE_ZONE_PRESETS,
   groupByLocalDay,
   presetForZone,
   slotAnchor,
@@ -135,7 +135,7 @@ export function ReleaseSchedule({
     storeZone(zone);
   };
   const options = [
-    ...ZONE_PRESETS.map((preset) => ({ label: preset.label, timeZone: preset.timeZone })),
+    ...SCHEDULE_ZONE_PRESETS,
     ...(localZone ? [{ label: t.myTime, timeZone: localZone }] : []),
   ];
 
