@@ -18,8 +18,29 @@ import { brazilMetadata } from "./pt-metadata";
 import { staticPathsToSitemapEntries } from "../sitemap-discovery";
 import { emailCodeMessage } from "../anidachi-auth/email-login-mail";
 import { installLinkEmail } from "../install-link-email";
-import { formatMonthlyPrice } from "../billing-view";
+import { de as germanRoom } from "../../../extension/src/i18n/de/room";
+import { de as germanHistory } from "../../../extension/src/i18n/de/history";
+import { formatMonthlyPrice, subscriptionDateLabel, subscriptionStatusLabel } from "../billing-view";
 import { getLoginContext } from "../login-context";
+
+test("German help names the actual controls in the extension", () => {
+	const tr = translator("de");
+	assert.ok(tr("Click the AniDachi capsule. If playback is blocked, click Resume sync.").includes(germanRoom.resumeSync));
+	assert.ok(tr("Turn on Allow recording in AniDachi, then start watching. Your progress will appear here.").includes(germanHistory.save));
+});
+
+test("subscription labels follow the selected language, including uncommon statuses", () => {
+	const subscription = {
+		id: "test", planCode: "plus", status: "past_due", currentPeriodEnd: null,
+		cancelAtPeriodEnd: false, canCancel: false,
+	} as const;
+	const status = subscriptionStatusLabel(subscription);
+	assert.equal(translator("en")(status), "Payment overdue");
+	assert.equal(translator("de")(status), "Zahlung überfällig");
+	assert.equal(translator("pt-BR")(status), "Pagamento em atraso");
+	assert.equal(translator("de")(subscriptionDateLabel(subscription)), "Abrechnungszeitraum endet");
+	assert.equal(translator("de")(subscriptionStatusLabel({ ...subscription, status: "new" })), "Status nicht verfügbar");
+});
 
 test("the website and extension agree on supported languages and personal destinations", () => {
 	assert.deepEqual(Object.keys(extensionLanguages).sort(), [...supportedLanguages].sort());

@@ -359,7 +359,7 @@ async function main() {
     ["/extension", "From the Chrome extension", "From the AniDachi capsule",
       "Invite friends and groups", "Join with a code or link", "Back to video"],
     ["/de/erweiterung", "Über die Chrome-Erweiterung", "Über die AniDachi-Kapsel",
-      "Freunde und Gruppen einladen", "Mit Code oder Link beitreten", "Back to video"],
+      "Freunde und Gruppen einladen", "Mit Code oder Link beitreten", "Zurück zum Video"],
     ["/pt-br/extensao", "Pela extensão do Chrome", "Pela cápsula do AniDachi",
       "Convide amigos e grupos", "Entre com um código ou link", "Voltar ao vídeo"],
   ]) {

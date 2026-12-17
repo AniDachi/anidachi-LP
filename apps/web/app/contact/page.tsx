@@ -1,4 +1,7 @@
 
+import { localizedPath } from "@/lib/hreflang";
+import { requestLanguage } from "@/lib/locale/server";
+import { translator } from "@/lib/locale/messages";
 import { Message } from "@/components/message";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -28,10 +31,12 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const locale = await requestLanguage();
+  const tr = translator(locale);
   return (
     <main id="main-content" className="min-h-screen bg-background">
-      <BreadcrumbJsonLd items={[{ name: "Home", url: "/" }, { name: "Contact", url: "/contact" }]} />
+      <BreadcrumbJsonLd items={[{ name: tr("Home"), url: localizedPath("/", locale) }, { name: tr("Contact"), url: "/contact" }]} />
       <article className="container mx-auto max-w-2xl px-4 py-14 lg:py-20">
         <div className="mb-8 flex items-center gap-3">
           <AnidachiLogo size={40} priority />
@@ -64,16 +69,16 @@ export default function ContactPage() {
           </p>
           <p>
             <Message id={"Privacy details:"} />{" "}
-            <Link href="/privacy" className="text-ani-text underline decoration-ani-line underline-offset-2 hover:text-ani-primary">
+            <Link href={localizedPath("/privacy", locale)} className="text-ani-text underline decoration-ani-line underline-offset-2 hover:text-ani-primary">
               <Message id={"Privacy Policy"} />
             </Link>
             <Message id={". Security notes:"} />{" "}
-            <Link href="/security" className="text-ani-text underline decoration-ani-line underline-offset-2 hover:text-ani-primary">
+            <Link href={localizedPath("/security", locale)} className="text-ani-text underline decoration-ani-line underline-offset-2 hover:text-ani-primary">
               <Message id={"Security & permissions"} />
             </Link>
             <Message id={". Editorial process:"} />{" "}
             <Link
-              href="/editorial-policy"
+              href={localizedPath("/editorial-policy", locale)}
               className="text-ani-text underline decoration-ani-line underline-offset-2 hover:text-ani-primary"
             >
               <Message id={"Editorial Policy"} />

@@ -7873,7 +7873,19 @@
       "community_name": "invites-client.tsx",
       "file_type": "code",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L46"
+      "source_location": "L47",
+      "metadata": {
+        "type_path": "AcceptInviteResponse"
+      },
+      "_ts_property_shape": {
+        "invite": [
+          false,
+          [
+            "RoomInvite",
+            true
+          ]
+        ]
+      }
     },
     {
       "id": "apps_web_app_account_invites_invites_client_accountinboxitem",
@@ -7885,7 +7897,10 @@
       "community_name": "invites-client.tsx",
       "file_type": "code",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L35"
+      "source_location": "L36",
+      "metadata": {
+        "type_path": "AccountInboxItem"
+      }
     },
     {
       "id": "apps_web_app_account_invites_invites_client_activeroominvite",
@@ -7897,7 +7912,10 @@
       "community_name": "invites-client.tsx",
       "file_type": "code",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L36"
+      "source_location": "L37",
+      "metadata": {
+        "type_path": "ActiveRoomInvite"
+      }
     },
     {
       "id": "apps_web_app_account_invites_invites_client_inboxfriendrequest",
@@ -7909,7 +7927,10 @@
       "community_name": "invites-client.tsx",
       "file_type": "code",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L44"
+      "source_location": "L45",
+      "metadata": {
+        "type_path": "InboxFriendRequest"
+      }
     },
     {
       "id": "apps_web_app_account_invites_invites_client_missedroominvite",
@@ -7921,7 +7942,10 @@
       "community_name": "invites-client.tsx",
       "file_type": "code",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L40"
+      "source_location": "L41",
+      "metadata": {
+        "type_path": "MissedRoomInvite"
+      }
     },
     {
       "id": "apps_web_app_account_invites_invites_client_notice",
@@ -7933,7 +7957,10 @@
       "community_name": "invites-client.tsx",
       "file_type": "code",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L52"
+      "source_location": "L53",
+      "metadata": {
+        "type_path": "Notice"
+      }
     },
     {
       "id": "apps_extension_src_room_invite_notification_retry_lane",
@@ -17606,7 +17633,33 @@
       "community_name": "billing.ts",
       "file_type": "code",
       "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L79"
+      "source_location": "L80",
+      "metadata": {
+        "type_path": "BillingOverview"
+      },
+      "_ts_property_shape": {
+        "pendingTrialActivation": [
+          true,
+          [
+            "PendingTrialActivation",
+            false
+          ]
+        ],
+        "planCode": [
+          false,
+          [
+            "PlanCode",
+            true
+          ]
+        ],
+        "hosting": [
+          true,
+          [
+            "HostingAccess",
+            true
+          ]
+        ]
+      }
     },
     {
       "id": "apps_web_lib_billing_view_billingsubscription",
@@ -17618,7 +17671,33 @@
       "community_name": "billing.ts",
       "file_type": "code",
       "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L57"
+      "source_location": "L58",
+      "metadata": {
+        "type_path": "BillingSubscription"
+      },
+      "_ts_property_shape": {
+        "promotion": [
+          true,
+          [
+            "BillingPromotion",
+            false
+          ]
+        ],
+        "planCode": [
+          false,
+          [
+            "PlanCode",
+            true
+          ]
+        ],
+        "trial": [
+          true,
+          [
+            "BillingTrial",
+            false
+          ]
+        ]
+      }
     },
     {
       "id": "packages_protocol_src_personal_history_resume_personalhistoryresume",
@@ -38035,7 +38114,7 @@
       "community_name": "react",
       "file_type": "code",
       "source_file": "apps/web/app/account/help/page.tsx",
-      "source_location": "L16"
+      "source_location": "L17"
     },
     {
       "id": "apps_web_app_blou_manager_connect_client_connectclient",
@@ -38095,7 +38174,7 @@
       "file_type": "code",
       "norm_label": "contactpage()",
       "source_file": "apps/web/app/contact/page.tsx",
-      "source_location": "L31"
+      "source_location": "L34"
     },
     {
       "id": "apps_web_app_extension_page_extensioninstallpage",
@@ -39965,18 +40044,7 @@
       "community_name": "invites-client.tsx",
       "file_type": "code",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L68"
-    },
-    {
-      "id": "apps_web_app_account_invites_invites_client_formatdate",
-      "label": "formatDate()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 209,
-      "community_name": "invites-client.tsx",
-      "file_type": "code",
-      "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L123"
+      "source_location": "L69"
     },
     {
       "id": "apps_web_app_account_invites_invites_client_friendrequestrow",
@@ -39987,7 +40055,7 @@
       "community_name": "invites-client.tsx",
       "file_type": "code",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L611"
+      "source_location": "L621"
     },
     {
       "id": "apps_web_app_account_invites_invites_client_iconbutton",
@@ -39998,7 +40066,7 @@
       "community_name": "invites-client.tsx",
       "file_type": "code",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L86"
+      "source_location": "L87"
     },
     {
       "id": "apps_web_app_account_invites_invites_client_inboxinviterow",
@@ -40009,7 +40077,7 @@
       "community_name": "invites-client.tsx",
       "file_type": "code",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L663"
+      "source_location": "L673"
     },
     {
       "id": "apps_web_app_account_invites_invites_client_inboxsubsection",
@@ -40020,7 +40088,7 @@
       "community_name": "invites-client.tsx",
       "file_type": "code",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L589"
+      "source_location": "L599"
     },
     {
       "id": "apps_web_app_account_invites_invites_client_initials",
@@ -40031,7 +40099,7 @@
       "community_name": "invites-client.tsx",
       "file_type": "code",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L57"
+      "source_location": "L58"
     },
     {
       "id": "apps_web_app_account_invites_invites_client_missedinviterow",
@@ -40042,7 +40110,7 @@
       "community_name": "invites-client.tsx",
       "file_type": "code",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L721"
+      "source_location": "L731"
     },
     {
       "id": "apps_web_app_account_invites_invites_client_sentinviterow",
@@ -40053,7 +40121,7 @@
       "community_name": "invites-client.tsx",
       "file_type": "code",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L746"
+      "source_location": "L756"
     },
     {
       "id": "apps_web_app_account_invites_invites_client_statustone",
@@ -40064,7 +40132,7 @@
       "community_name": "invites-client.tsx",
       "file_type": "code",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L134"
+      "source_location": "L144"
     },
     {
       "id": "apps_extension_src_auth_client_getcurrentextensionsession",
@@ -47664,7 +47732,7 @@
       "community_name": "invites-client.tsx",
       "file_type": "code",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L141"
+      "source_location": "L151"
     },
     {
       "id": "apps_web_app_account_invites_invites_client_invitesclient",
@@ -47675,7 +47743,7 @@
       "community_name": "invites-client.tsx",
       "file_type": "code",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L156"
+      "source_location": "L166"
     },
     {
       "id": "apps_web_components_account_account_notifications_accountnotifications",
@@ -73493,7 +73561,7 @@
       "community_name": "billing.ts",
       "file_type": "code",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L109"
+      "source_location": "L112"
     },
     {
       "id": "apps_web_app_account_billing_billing_client_formatdate",
@@ -73504,7 +73572,7 @@
       "community_name": "billing.ts",
       "file_type": "code",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L95"
+      "source_location": "L98"
     },
     {
       "id": "apps_web_lib_anidachi_auth_billing_billingerror_constructor",
@@ -73648,7 +73716,7 @@
       "community_name": "billing.ts",
       "file_type": "code",
       "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L150"
+      "source_location": "L151"
     },
     {
       "id": "apps_web_lib_billing_view_subscriptionstatuslabel",
@@ -73659,7 +73727,7 @@
       "community_name": "billing.ts",
       "file_type": "code",
       "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L114"
+      "source_location": "L115"
     },
     {
       "id": "apps_extension_src_watch_history_resume_applypersonalhistoryresume",
@@ -102326,7 +102394,7 @@
       "community_name": "react",
       "file_type": "code",
       "source_file": "apps/web/app/account/help/page.tsx",
-      "source_location": "L11"
+      "source_location": "L12"
     },
     {
       "id": "apps_web_app_blou_manager_connect_client",
@@ -102402,7 +102470,7 @@
       "file_type": "code",
       "norm_label": "metadata",
       "source_file": "apps/web/app/contact/page.tsx",
-      "source_location": "L9"
+      "source_location": "L12"
     },
     {
       "id": "apps_web_app_extension_page",
@@ -134405,7 +134473,7 @@
       "community_name": "billing.ts",
       "file_type": "code",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L65"
+      "source_location": "L67"
     },
     {
       "id": "apps_web_app_api_billing_cancellation_portal_route",
@@ -134654,7 +134722,7 @@
       "community_name": "billing.ts",
       "file_type": "code",
       "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L3"
+      "source_location": "L4"
     },
     {
       "id": "apps_extension_src_watch_history_resume",
@@ -171221,7 +171289,7 @@
       "label": "billingDisplayValidityMs()",
       "file_type": "code",
       "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L90",
+      "source_location": "L91",
       "_callable": true,
       "_origin": "ast",
       "community": 75,
@@ -171232,19 +171300,41 @@
       "label": "BillingTrial",
       "file_type": "code",
       "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L11",
+      "source_location": "L12",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 75,
-      "community_name": "billing.ts"
+      "community_name": "billing.ts",
+      "metadata": {
+        "type_path": "BillingTrial"
+      },
+      "_ts_property_shape": {
+        "pendingRenewal": [
+          true,
+          {
+            "terms": [
+              true,
+              {
+                "price": [
+                  false,
+                  [
+                    "BillingPrice",
+                    false
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "apps_web_lib_billing_view_formatbillingtime",
       "label": "formatBillingTime()",
       "file_type": "code",
       "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L38",
+      "source_location": "L39",
       "_callable": true,
       "_origin": "ast",
       "community": 75,
@@ -171255,7 +171345,7 @@
       "label": "formatMonthlyPrice()",
       "file_type": "code",
       "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L32",
+      "source_location": "L33",
       "_callable": true,
       "_origin": "ast",
       "community": 75,
@@ -171266,12 +171356,15 @@
       "label": "MonthlyPrice",
       "file_type": "code",
       "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L6",
+      "source_location": "L7",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 75,
-      "community_name": "billing.ts"
+      "community_name": "billing.ts",
+      "metadata": {
+        "type_path": "MonthlyPrice"
+      }
     },
     {
       "id": "apps_web_lib_pricing_client_test",
@@ -175422,7 +175515,7 @@
       "label": "subscriptionPriceLabel()",
       "file_type": "code",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L86",
+      "source_location": "L88",
       "_callable": true,
       "_origin": "ast"
     },
@@ -175431,17 +175524,34 @@
       "label": "BillingClientProps",
       "file_type": "code",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L102",
+      "source_location": "L105",
       "_callable": true,
       "_callable_class": true,
-      "_origin": "ast"
+      "_origin": "ast",
+      "metadata": {
+        "type_path": "BillingClientProps"
+      },
+      "_ts_property_shape": {
+        "initial": [
+          true,
+          {
+            "overview": [
+              false,
+              [
+                "BillingOverview",
+                true
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "apps_web_app_account_billing_billing_client_billingworkspace",
       "label": "BillingWorkspace()",
       "file_type": "code",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L112",
+      "source_location": "L115",
       "_callable": true,
       "_origin": "ast"
     },
@@ -175450,7 +175560,7 @@
       "label": "changeTrial()",
       "file_type": "code",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L618",
+      "source_location": "L621",
       "_callable": true,
       "_origin": "ast"
     },
@@ -175459,7 +175569,7 @@
       "label": "openStripe()",
       "file_type": "code",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L692",
+      "source_location": "L695",
       "_callable": true,
       "_origin": "ast"
     },
@@ -175468,7 +175578,7 @@
       "label": "BillingView()",
       "file_type": "code",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L790",
+      "source_location": "L793",
       "_callable": true,
       "_origin": "ast"
     },
@@ -175477,7 +175587,7 @@
       "label": "isPastSubscription()",
       "file_type": "code",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L1300",
+      "source_location": "L1303",
       "_callable": true,
       "_origin": "ast"
     },
@@ -175486,7 +175596,7 @@
       "label": "SubscriptionFacts()",
       "file_type": "code",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L1322",
+      "source_location": "L1325",
       "_callable": true,
       "_origin": "ast"
     },
@@ -176100,27 +176210,33 @@
       "label": "BillingPeriod",
       "file_type": "code",
       "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L5",
+      "source_location": "L6",
       "_callable": true,
       "_callable_class": true,
-      "_origin": "ast"
+      "_origin": "ast",
+      "metadata": {
+        "type_path": "BillingPeriod"
+      }
     },
     {
       "id": "apps_web_lib_billing_view_billingprice",
       "label": "BillingPrice",
       "file_type": "code",
       "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L7",
+      "source_location": "L8",
       "_callable": true,
       "_callable_class": true,
-      "_origin": "ast"
+      "_origin": "ast",
+      "metadata": {
+        "type_path": "BillingPrice"
+      }
     },
     {
       "id": "apps_web_lib_billing_view_billingperiodunit",
       "label": "billingPeriodUnit()",
       "file_type": "code",
       "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L8",
+      "source_location": "L9",
       "_callable": true,
       "_origin": "ast"
     },
@@ -189855,7 +189971,10 @@
       "source_location": "L20",
       "_callable": true,
       "_callable_class": true,
-      "_origin": "ast"
+      "_origin": "ast",
+      "metadata": {
+        "type_path": "CardlessRenewalAction"
+      }
     },
     {
       "id": "apps_web_app_account_billing_cardless_trial_controls_cardlessquoteview",
@@ -189865,7 +189984,19 @@
       "source_location": "L26",
       "_callable": true,
       "_callable_class": true,
-      "_origin": "ast"
+      "_origin": "ast",
+      "metadata": {
+        "type_path": "CardlessQuoteView"
+      },
+      "_ts_property_shape": {
+        "quote": [
+          false,
+          [
+            "TrialRenewalQuote",
+            true
+          ]
+        ]
+      }
     },
     {
       "id": "apps_web_app_account_billing_cardless_trial_controls_cardlesstrialcontrols",
@@ -190634,10 +190765,22 @@
       "label": "PendingTrialActivation",
       "file_type": "code",
       "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L73",
+      "source_location": "L74",
       "_callable": true,
       "_callable_class": true,
-      "_origin": "ast"
+      "_origin": "ast",
+      "metadata": {
+        "type_path": "PendingTrialActivation"
+      },
+      "_ts_property_shape": {
+        "billingPeriod": [
+          false,
+          [
+            "BillingPeriod",
+            false
+          ]
+        ]
+      }
     },
     {
       "id": "apps_web_lib_internal_trial_events_drain_route_test",
@@ -191180,7 +191323,7 @@
       "label": "cardlessRenewalContext()",
       "file_type": "code",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L68",
+      "source_location": "L70",
       "_callable": true,
       "_origin": "ast"
     },
@@ -191192,7 +191335,19 @@
       "source_location": "L27",
       "_callable": true,
       "_callable_class": true,
-      "_origin": "ast"
+      "_origin": "ast",
+      "metadata": {
+        "type_path": "CardlessRenewalSelection"
+      },
+      "_ts_property_shape": {
+        "billingPeriod": [
+          false,
+          [
+            "BillingPeriod",
+            true
+          ]
+        ]
+      }
     },
     {
       "id": "apps_web_lib_billing_client_test_selectproyearly",
@@ -197555,7 +197710,7 @@
       "label": "canRecoverPayment()",
       "file_type": "code",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L1312",
+      "source_location": "L1315",
       "_callable": true,
       "_origin": "ast"
     },
@@ -199678,10 +199833,22 @@
       "label": "BillingPromotion",
       "file_type": "code",
       "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L50",
+      "source_location": "L51",
       "_callable": true,
       "_callable_class": true,
-      "_origin": "ast"
+      "_origin": "ast",
+      "metadata": {
+        "type_path": "BillingPromotion"
+      },
+      "_ts_property_shape": {
+        "nextPrice": [
+          true,
+          [
+            "BillingPrice",
+            false
+          ]
+        ]
+      }
     },
     {
       "id": "apps_web_lib_checkout_selection_onboardingquery",
@@ -225788,7 +225955,10 @@
       "source_location": "L15",
       "_callable": true,
       "_callable_class": true,
-      "_origin": "ast"
+      "_origin": "ast",
+      "metadata": {
+        "type_path": "Dialog"
+      }
     },
     {
       "id": "apps_web_app_uninstall_uninstall_client_sameprice",
@@ -225858,7 +226028,7 @@
       "label": "selectPlan()",
       "file_type": "code",
       "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
-      "source_location": "L168",
+      "source_location": "L170",
       "_callable": true,
       "_origin": "ast"
     },
@@ -225867,7 +226037,7 @@
       "label": "open()",
       "file_type": "code",
       "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
-      "source_location": "L174",
+      "source_location": "L176",
       "_callable": true,
       "_origin": "ast"
     },
@@ -225876,7 +226046,7 @@
       "label": "transact()",
       "file_type": "code",
       "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
-      "source_location": "L176",
+      "source_location": "L178",
       "_callable": true,
       "_origin": "ast"
     },
@@ -225885,7 +226055,7 @@
       "label": "manage()",
       "file_type": "code",
       "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
-      "source_location": "L237",
+      "source_location": "L239",
       "_callable": true,
       "_origin": "ast"
     },
@@ -225894,7 +226064,7 @@
       "label": "PriceReview()",
       "file_type": "code",
       "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
-      "source_location": "L320",
+      "source_location": "L322",
       "_callable": true,
       "_origin": "ast"
     },
@@ -286207,7 +286377,7 @@
       "label": "revalidate",
       "file_type": "code",
       "source_file": "apps/web/app/de/preise/page.tsx",
-      "source_location": "L13",
+      "source_location": "L16",
       "_origin": "ast"
     },
     {
@@ -286215,7 +286385,7 @@
       "label": "metadata",
       "file_type": "code",
       "source_file": "apps/web/app/de/preise/page.tsx",
-      "source_location": "L19",
+      "source_location": "L24",
       "_origin": "ast"
     },
     {
@@ -286223,7 +286393,7 @@
       "label": "faq",
       "file_type": "code",
       "source_file": "apps/web/app/de/preise/page.tsx",
-      "source_location": "L39",
+      "source_location": "L44",
       "_origin": "ast"
     },
     {
@@ -286231,7 +286401,7 @@
       "label": "GermanPricingPage()",
       "file_type": "code",
       "source_file": "apps/web/app/de/preise/page.tsx",
-      "source_location": "L80",
+      "source_location": "L89",
       "_callable": true,
       "_origin": "ast"
     },
@@ -298559,6 +298729,92 @@
     {
       "id": "apps_web_lib_locale_pt_br",
       "label": "apps_web_lib_locale_pt_br",
+      "file_type": "concept",
+      "type": "external",
+      "external": true,
+      "source_file": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_account_billing_billing_client_billingview_expansionkey_f2728b78d0fa",
+      "label": "expansionKey()",
+      "file_type": "code",
+      "source_file": "apps/web/app/account/billing/billing-client.tsx",
+      "source_location": "L861",
+      "metadata": {
+        "kind": "ts_scoped_callable"
+      },
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_account_billing_billing_client_billingview_isexpanded_a9ea98698c49",
+      "label": "isExpanded()",
+      "file_type": "code",
+      "source_file": "apps/web/app/account/billing/billing-client.tsx",
+      "source_location": "L863",
+      "metadata": {
+        "kind": "ts_scoped_callable"
+      },
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_account_billing_billing_client_billingview_setexpandedfor_3caa3e287c65",
+      "label": "setExpandedFor()",
+      "file_type": "code",
+      "source_file": "apps/web/app/account/billing/billing-client.tsx",
+      "source_location": "L866",
+      "metadata": {
+        "kind": "ts_scoped_callable"
+      },
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_account_billing_cardless_trial_controls_cardlesstrialcontrols_confirm_5b7fd622d598",
+      "label": "confirm()",
+      "file_type": "code",
+      "source_file": "apps/web/app/account/billing/cardless-trial-controls.tsx",
+      "source_location": "L233",
+      "metadata": {
+        "kind": "ts_scoped_callable"
+      },
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_account_invites_invites_client_invitedate",
+      "label": "InviteDate()",
+      "file_type": "code",
+      "source_file": "apps/web/app/account/invites/invites-client.tsx",
+      "source_location": "L124",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_account_invites_invites_client_recipientlabels",
+      "label": "recipientLabels",
+      "file_type": "code",
+      "source_file": "apps/web/app/account/invites/invites-client.tsx",
+      "source_location": "L137",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_web_app_uninstall_uninstall_client_uninstallclient_active_4bcd4b24eb81",
+      "label": "active()",
+      "file_type": "code",
+      "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
+      "source_location": "L177",
+      "metadata": {
+        "kind": "ts_scoped_callable"
+      },
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "ref:stylesheet:apps/web/app/account/profile/profile.css",
+      "label": "ref:stylesheet:apps/web/app/account/profile/profile.css",
       "file_type": "concept",
       "type": "external",
       "external": true,
@@ -336869,8 +337125,16 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L145",
-      "weight": 1.0
+      "source_location": "L155",
+      "weight": 1.0,
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/invites/invites-client.tsx",
+          "source_location": "L155"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_invites_invites_client_acknowledgeinboxpageseen",
@@ -336880,8 +337144,16 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L152",
-      "weight": 1.0
+      "source_location": "L162",
+      "weight": 1.0,
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/invites/invites-client.tsx",
+          "source_location": "L162"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_invites_invites_client_acknowledgeinboxpageseen",
@@ -336891,8 +337163,16 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L153",
-      "weight": 1.0
+      "source_location": "L163",
+      "weight": 1.0,
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/invites/invites-client.tsx",
+          "source_location": "L163"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_invites_invites_client_avatar",
@@ -336902,29 +337182,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L81",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_app_account_invites_invites_client_friendrequestrow",
-      "target": "apps_web_app_account_invites_invites_client_formatdate",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "context": "call",
-      "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L636",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_app_account_invites_invites_client_inboxinviterow",
-      "target": "apps_web_app_account_invites_invites_client_formatdate",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "context": "call",
-      "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L690",
+      "source_location": "L82",
       "weight": 1.0
     },
     {
@@ -336935,8 +337193,34 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L380",
-      "weight": 1.0
+      "source_location": "L390",
+      "weight": 1.0,
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/invites/invites-client.tsx",
+          "source_location": "L390"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/invites/invites-client.tsx",
+          "source_location": "L404"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/invites/invites-client.tsx",
+          "source_location": "L414"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/invites/invites-client.tsx",
+          "source_location": "L425"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_invites_invites_client_invitesclient",
@@ -336946,8 +337230,22 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L233",
-      "weight": 1.0
+      "source_location": "L243",
+      "weight": 1.0,
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/invites/invites-client.tsx",
+          "source_location": "L243"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/invites/invites-client.tsx",
+          "source_location": "L279"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_invites_invites_client_invitesclient",
@@ -336957,7 +337255,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L241",
+      "source_location": "L251",
       "weight": 1.0
     },
     {
@@ -336968,8 +337266,16 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L280",
-      "weight": 1.0
+      "source_location": "L290",
+      "weight": 1.0,
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/invites/invites-client.tsx",
+          "source_location": "L290"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_invites_invites_client_invitesclient",
@@ -336979,30 +337285,16 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L489",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_app_account_invites_invites_client_missedinviterow",
-      "target": "apps_web_app_account_invites_invites_client_formatdate",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "context": "call",
-      "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L735",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_app_account_invites_invites_client_sentinviterow",
-      "target": "apps_web_app_account_invites_invites_client_formatdate",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "context": "call",
-      "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L763",
-      "weight": 1.0
+      "source_location": "L499",
+      "weight": 1.0,
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/invites/invites-client.tsx",
+          "source_location": "L499"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_invites_invites_client_sentinviterow",
@@ -337012,7 +337304,7 @@
       "confidence": "EXTRACTED",
       "context": "call",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L768",
+      "source_location": "L778",
       "weight": 1.0
     },
     {
@@ -392939,7 +393231,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L32",
+      "source_location": "L34",
       "weight": 1.0
     },
     {
@@ -392950,7 +393242,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L19",
+      "source_location": "L21",
       "weight": 1.0
     },
     {
@@ -392961,7 +393253,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L19",
+      "source_location": "L21",
       "weight": 1.0
     },
     {
@@ -392972,7 +393264,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L19",
+      "source_location": "L21",
       "weight": 1.0
     },
     {
@@ -392983,7 +393275,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L19",
+      "source_location": "L21",
       "weight": 1.0
     },
     {
@@ -393104,7 +393396,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L21",
+      "source_location": "L22",
       "weight": 1.0
     },
     {
@@ -393115,7 +393407,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L21",
+      "source_location": "L22",
       "weight": 1.0
     },
     {
@@ -393126,7 +393418,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L21",
+      "source_location": "L22",
       "weight": 1.0
     },
     {
@@ -393137,7 +393429,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L21",
+      "source_location": "L22",
       "weight": 1.0
     },
     {
@@ -393148,7 +393440,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0
     },
     {
@@ -393159,7 +393451,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0
     },
     {
@@ -393170,7 +393462,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0
     },
     {
@@ -393181,7 +393473,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L32",
+      "source_location": "L33",
       "weight": 1.0
     },
     {
@@ -393192,7 +393484,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L33",
+      "source_location": "L34",
       "weight": 1.0
     },
     {
@@ -399650,7 +399942,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/contact/page.tsx",
-      "source_location": "L6",
+      "source_location": "L9",
       "weight": 1.0
     },
     {
@@ -399661,7 +399953,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/contact/page.tsx",
-      "source_location": "L7",
+      "source_location": "L10",
       "weight": 1.0
     },
     {
@@ -431015,7 +431307,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L32",
+      "source_location": "L34",
       "weight": 1.0
     },
     {
@@ -431026,7 +431318,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L18",
+      "source_location": "L20",
       "weight": 1.0
     },
     {
@@ -431037,7 +431329,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L7",
+      "source_location": "L9",
       "weight": 1.0
     },
     {
@@ -431216,7 +431508,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/help/page.tsx",
-      "source_location": "L6",
+      "source_location": "L7",
       "type_only": true,
       "weight": 1.0
     },
@@ -431228,7 +431520,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0
     },
     {
@@ -431239,7 +431531,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L21",
+      "source_location": "L22",
       "weight": 1.0
     },
     {
@@ -431250,7 +431542,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0
     },
     {
@@ -431261,7 +431553,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L32",
+      "source_location": "L33",
       "weight": 1.0
     },
     {
@@ -431272,7 +431564,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0
     },
     {
@@ -431283,7 +431575,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L33",
+      "source_location": "L34",
       "weight": 1.0
     },
     {
@@ -435812,7 +436104,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/contact/page.tsx",
-      "source_location": "L3",
+      "source_location": "L6",
       "type_only": true,
       "weight": 1.0
     },
@@ -435824,7 +436116,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/contact/page.tsx",
-      "source_location": "L6",
+      "source_location": "L9",
       "weight": 1.0
     },
     {
@@ -435835,7 +436127,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/contact/page.tsx",
-      "source_location": "L7",
+      "source_location": "L10",
       "weight": 1.0
     },
     {
@@ -446767,7 +447059,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L1",
+      "source_location": "L2",
       "type_only": true,
       "weight": 1.0
     },
@@ -488359,7 +488651,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L65",
+      "source_location": "L67",
       "weight": 1.0
     },
     {
@@ -488369,7 +488661,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L95",
+      "source_location": "L98",
       "weight": 1.0
     },
     {
@@ -488379,7 +488671,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L109",
+      "source_location": "L112",
       "weight": 1.0
     },
     {
@@ -488489,7 +488781,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/help/page.tsx",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0
     },
     {
@@ -488499,17 +488791,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/help/page.tsx",
-      "source_location": "L11",
-      "weight": 1.0
-    },
-    {
-      "source": "apps_web_app_account_invites_invites_client",
-      "target": "apps_web_app_account_invites_invites_client_formatdate",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L123",
+      "source_location": "L12",
       "weight": 1.0
     },
     {
@@ -488519,7 +488801,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L134",
+      "source_location": "L144",
       "weight": 1.0
     },
     {
@@ -488529,7 +488811,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L141",
+      "source_location": "L151",
       "weight": 1.0
     },
     {
@@ -488539,7 +488821,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L156",
+      "source_location": "L166",
       "weight": 1.0
     },
     {
@@ -488549,7 +488831,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L35",
+      "source_location": "L36",
       "weight": 1.0
     },
     {
@@ -488559,7 +488841,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L36",
+      "source_location": "L37",
       "weight": 1.0
     },
     {
@@ -488569,7 +488851,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L40",
+      "source_location": "L41",
       "weight": 1.0
     },
     {
@@ -488579,7 +488861,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L44",
+      "source_location": "L45",
       "weight": 1.0
     },
     {
@@ -488589,7 +488871,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L46",
+      "source_location": "L47",
       "weight": 1.0
     },
     {
@@ -488599,7 +488881,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L52",
+      "source_location": "L53",
       "weight": 1.0
     },
     {
@@ -488609,7 +488891,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L57",
+      "source_location": "L58",
       "weight": 1.0
     },
     {
@@ -488619,7 +488901,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L589",
+      "source_location": "L599",
       "weight": 1.0
     },
     {
@@ -488629,7 +488911,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L611",
+      "source_location": "L621",
       "weight": 1.0
     },
     {
@@ -488639,7 +488921,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L663",
+      "source_location": "L673",
       "weight": 1.0
     },
     {
@@ -488649,7 +488931,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L68",
+      "source_location": "L69",
       "weight": 1.0
     },
     {
@@ -488659,7 +488941,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L721",
+      "source_location": "L731",
       "weight": 1.0
     },
     {
@@ -488669,7 +488951,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L746",
+      "source_location": "L756",
       "weight": 1.0
     },
     {
@@ -488679,7 +488961,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L86",
+      "source_location": "L87",
       "weight": 1.0
     },
     {
@@ -492716,7 +492998,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/contact/page.tsx",
-      "source_location": "L31",
+      "source_location": "L34",
       "weight": 1.0
     },
     {
@@ -492726,7 +493008,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/contact/page.tsx",
-      "source_location": "L9",
+      "source_location": "L12",
       "weight": 1.0
     },
     {
@@ -510288,7 +510570,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L79",
+      "source_location": "L80",
       "weight": 1.0
     },
     {
@@ -510298,7 +510580,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L114",
+      "source_location": "L115",
       "weight": 1.0
     },
     {
@@ -510308,7 +510590,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L3",
+      "source_location": "L4",
       "weight": 1.0
     },
     {
@@ -510318,7 +510600,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L150",
+      "source_location": "L151",
       "weight": 1.0
     },
     {
@@ -510328,7 +510610,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L57",
+      "source_location": "L58",
       "weight": 1.0
     },
     {
@@ -581325,7 +581607,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L33",
+      "source_location": "L35",
       "weight": 1.0
     },
     {
@@ -581336,7 +581618,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L33",
+      "source_location": "L35",
       "weight": 1.0
     },
     {
@@ -581347,7 +581629,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L34",
+      "source_location": "L36",
       "weight": 1.0
     },
     {
@@ -581358,7 +581640,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L34",
+      "source_location": "L36",
       "weight": 1.0
     },
     {
@@ -581369,7 +581651,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L17",
+      "source_location": "L19",
       "weight": 1.0
     },
     {
@@ -581380,7 +581662,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/help/page.tsx",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0
     },
     {
@@ -581391,7 +581673,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/help/page.tsx",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0
     },
     {
@@ -581402,7 +581684,7 @@
       "confidence": "EXTRACTED",
       "context": "import",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L12",
+      "source_location": "L13",
       "weight": 1.0
     },
     {
@@ -604326,7 +604608,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L14",
+      "source_location": "L16",
       "weight": 1.0,
       "type_only": true,
       "_origin": "ast"
@@ -604338,7 +604620,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L14",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -604349,7 +604631,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L19",
+      "source_location": "L21",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -604360,7 +604642,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L7",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -604371,7 +604653,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L7",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -605427,7 +605709,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L90",
+      "source_location": "L91",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -605437,7 +605719,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L11",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -605447,7 +605729,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L38",
+      "source_location": "L39",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -605457,7 +605739,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L32",
+      "source_location": "L33",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -605467,7 +605749,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L6",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -618071,7 +618353,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L102",
+      "source_location": "L105",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client",
@@ -618081,7 +618363,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L790",
+      "source_location": "L793",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client",
@@ -618091,7 +618373,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L112",
+      "source_location": "L115",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client",
@@ -618101,7 +618383,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L1300",
+      "source_location": "L1303",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client",
@@ -618111,7 +618393,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L1322",
+      "source_location": "L1325",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client",
@@ -618121,7 +618403,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L86",
+      "source_location": "L88",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client",
@@ -618132,7 +618414,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L31",
+      "source_location": "L33",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client",
@@ -618143,7 +618425,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L31",
+      "source_location": "L33",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client",
@@ -618154,7 +618436,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L7",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client",
@@ -618165,7 +618447,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L7",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client",
@@ -618176,7 +618458,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L7",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client",
@@ -618187,7 +618469,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L32",
+      "source_location": "L34",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client",
@@ -618198,7 +618480,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L26",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client",
@@ -618209,7 +618491,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L26",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client",
@@ -618220,28 +618502,44 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L91",
+      "source_location": "L94",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client_subscriptionpricelabel",
-      "target": "apps_web_lib_billing_view_billingperiodunit"
+      "target": "apps_web_lib_billing_view_billingperiodunit",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L94"
+        }
+      ]
     },
     {
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L91",
+      "source_location": "L94",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client_subscriptionpricelabel",
-      "target": "apps_web_lib_billing_view_formatmonthlyprice"
+      "target": "apps_web_lib_billing_view_formatmonthlyprice",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L94"
+        }
+      ]
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L618",
+      "source_location": "L621",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client_billingworkspace",
@@ -618251,7 +618549,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L692",
+      "source_location": "L695",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client_billingworkspace",
@@ -618262,33 +618560,69 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L183",
+      "source_location": "L186",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client_billingworkspace",
-      "target": "apps_web_lib_account_navigation_preload_takeaccountpreload"
+      "target": "apps_web_lib_account_navigation_preload_takeaccountpreload",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L186"
+        }
+      ]
     },
     {
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L222",
+      "source_location": "L225",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client_billingworkspace",
-      "target": "apps_web_lib_billing_view_billingdisplayvalidityms"
+      "target": "apps_web_lib_billing_view_billingdisplayvalidityms",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L225"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L337"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L380"
+        }
+      ]
     },
     {
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L194",
+      "source_location": "L197",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client_billingworkspace",
-      "target": "apps_web_lib_client_api_api"
+      "target": "apps_web_lib_client_api_api",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L197"
+        }
+      ]
     },
     {
       "relation": "calls",
@@ -618296,7 +618630,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L216",
+      "source_location": "L219",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client_billingworkspace",
@@ -618307,18 +618641,26 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L328",
+      "source_location": "L331",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client_billingworkspace",
-      "target": "apps_web_lib_server_snapshot_age_serversnapshotremainingms"
+      "target": "apps_web_lib_server_snapshot_age_serversnapshotremainingms",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L331"
+        }
+      ]
     },
     {
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L839",
+      "source_location": "L842",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client_billingview",
@@ -618329,7 +618671,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L1261",
+      "source_location": "L1264",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client_billingview",
@@ -618340,51 +618682,83 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L1165",
+      "source_location": "L1168",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client_billingview",
-      "target": "apps_web_lib_billing_view_billingperiodunit"
+      "target": "apps_web_lib_billing_view_billingperiodunit",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L1168"
+        }
+      ]
     },
     {
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L1172",
+      "source_location": "L1175",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client_billingview",
-      "target": "apps_web_lib_billing_view_formatbillingtime"
+      "target": "apps_web_lib_billing_view_formatbillingtime",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L1175"
+        }
+      ]
     },
     {
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L1164",
+      "source_location": "L1167",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client_billingview",
-      "target": "apps_web_lib_billing_view_formatmonthlyprice"
+      "target": "apps_web_lib_billing_view_formatmonthlyprice",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L1167"
+        }
+      ]
     },
     {
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L1265",
+      "source_location": "L1268",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client_billingview",
-      "target": "apps_web_lib_billing_view_subscriptionstatuslabel"
+      "target": "apps_web_lib_billing_view_subscriptionstatuslabel",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L1268"
+        }
+      ]
     },
     {
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L1362",
+      "source_location": "L1365",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client_subscriptionfacts",
@@ -618395,7 +618769,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L1337",
+      "source_location": "L1340",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client_subscriptionfacts",
@@ -618406,22 +618780,50 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L1361",
+      "source_location": "L1364",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client_subscriptionfacts",
-      "target": "apps_web_lib_billing_view_formatbillingtime"
+      "target": "apps_web_lib_billing_view_formatbillingtime",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L1364"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L1397"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L1428"
+        }
+      ]
     },
     {
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L1357",
+      "source_location": "L1360",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_billing_billing_client_subscriptionfacts",
-      "target": "apps_web_lib_billing_view_subscriptiondatelabel"
+      "target": "apps_web_lib_billing_view_subscriptiondatelabel",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L1360"
+        }
+      ]
     },
     {
       "relation": "imports_from",
@@ -618706,7 +619108,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L32",
+      "source_location": "L33",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_app_account_invites_invites_client",
@@ -621498,7 +621900,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_lib_billing_view",
@@ -621508,7 +621910,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_lib_billing_view",
@@ -621518,7 +621920,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L7",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast",
       "source": "apps_web_lib_billing_view",
@@ -623195,7 +623597,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L19",
+      "source_location": "L21",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -623206,7 +623608,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L16",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -623339,62 +623741,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/help/page.tsx",
-      "source_location": "L7",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_web_app_account_help_page",
-      "target": "apps_web_app_account_profile_profile",
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/web/app/account/help/page.tsx",
-      "source_location": "L9",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_web_app_account_invites_invites_client",
-      "target": "packages_protocol_src_index_accountinboxresponse",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L5",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_web_app_account_invites_invites_client",
-      "target": "packages_protocol_src_index_publicprofile",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L5",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_web_app_account_invites_invites_client",
-      "target": "packages_protocol_src_index_roominvite",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L5",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_web_app_account_invites_invites_client",
-      "target": "packages_protocol_src_index_roominvitesresponseschema",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L5",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -623405,7 +623752,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L11",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -659340,7 +659687,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L53",
+      "source_location": "L55",
       "weight": 1.0,
       "type_only": true,
       "_origin": "ast"
@@ -659352,7 +659699,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L36",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -659363,7 +659710,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L36",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -659374,7 +659721,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L37",
+      "source_location": "L39",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -659385,7 +659732,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L37",
+      "source_location": "L39",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -659396,7 +659743,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L37",
+      "source_location": "L39",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -659407,7 +659754,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L37",
+      "source_location": "L39",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -659418,7 +659765,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L42",
+      "source_location": "L44",
       "weight": 1.0,
       "type_only": true,
       "_origin": "ast"
@@ -659430,7 +659777,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L42",
+      "source_location": "L44",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -659441,7 +659788,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L42",
+      "source_location": "L44",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -659452,7 +659799,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L47",
+      "source_location": "L49",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -659463,7 +659810,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L47",
+      "source_location": "L49",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -659474,7 +659821,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L47",
+      "source_location": "L49",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -659485,7 +659832,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L47",
+      "source_location": "L49",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -660037,9 +660384,17 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L518",
+      "source_location": "L521",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L521"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_billing_billing_client_billingworkspace",
@@ -660048,9 +660403,23 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L540",
+      "source_location": "L543",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L543"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L586"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_billing_cardless_trial_controls_cardlesstrialcontrols",
@@ -660061,7 +660430,21 @@
       "source_file": "apps/web/app/account/billing/cardless-trial-controls.tsx",
       "source_location": "L278",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/cardless-trial-controls.tsx",
+          "source_location": "L278"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/cardless-trial-controls.tsx",
+          "source_location": "L401"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_billing_cardless_trial_controls_cardlesstrialcontrols",
@@ -660072,7 +660455,21 @@
       "source_file": "apps/web/app/account/billing/cardless-trial-controls.tsx",
       "source_location": "L279",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/cardless-trial-controls.tsx",
+          "source_location": "L279"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/cardless-trial-controls.tsx",
+          "source_location": "L405"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_billing_cardless_trial_controls_cardlesstrialcontrols",
@@ -660083,7 +660480,21 @@
       "source_file": "apps/web/app/account/billing/cardless-trial-controls.tsx",
       "source_location": "L280",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/cardless-trial-controls.tsx",
+          "source_location": "L280"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/cardless-trial-controls.tsx",
+          "source_location": "L408"
+        }
+      ]
     },
     {
       "source": "apps_web_app_checkout_checkout_continuation_checkoutcontinuation",
@@ -660103,9 +660514,17 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L935",
+      "source_location": "L938",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L938"
+        }
+      ]
     },
     {
       "source": "apps_web_app_checkout_checkout_continuation_checkoutcontinuation",
@@ -661387,7 +661806,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L73",
+      "source_location": "L74",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -662445,7 +662864,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L47",
+      "source_location": "L49",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -662455,7 +662874,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L68",
+      "source_location": "L70",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -662466,7 +662885,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L250",
+      "source_location": "L253",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -663108,7 +663527,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L55",
+      "source_location": "L57",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -663119,7 +663538,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L55",
+      "source_location": "L57",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -663218,7 +663637,21 @@
       "source_file": "apps/web/app/account/billing/subscription-summary.tsx",
       "source_location": "L205",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/subscription-summary.tsx",
+          "source_location": "L205"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/subscription-summary.tsx",
+          "source_location": "L230"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_billing_subscription_summary_subscriptionsummary",
@@ -663229,7 +663662,15 @@
       "source_file": "apps/web/app/account/billing/subscription-summary.tsx",
       "source_location": "L208",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/subscription-summary.tsx",
+          "source_location": "L208"
+        }
+      ]
     },
     {
       "source": "apps_web_app_anime_tracker_page",
@@ -682725,7 +683166,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L27",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -682736,7 +683177,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L27",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -682747,7 +683188,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L27",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -682758,7 +683199,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L35",
+      "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -682769,7 +683210,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L35",
+      "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -682780,7 +683221,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L42",
+      "source_location": "L44",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -682791,7 +683232,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L55",
+      "source_location": "L57",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -682802,7 +683243,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L55",
+      "source_location": "L57",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -682813,7 +683254,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L62",
+      "source_location": "L64",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -682824,7 +683265,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L62",
+      "source_location": "L64",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -682834,7 +683275,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L1312",
+      "source_location": "L1315",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -682845,7 +683286,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L110",
+      "source_location": "L113",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -682856,7 +683297,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L743",
+      "source_location": "L746",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -682867,7 +683308,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L1077",
+      "source_location": "L1080",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -682878,7 +683319,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L1085",
+      "source_location": "L1088",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -682889,7 +683330,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L1318",
+      "source_location": "L1321",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -683736,7 +684177,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/contact/page.tsx",
-      "source_location": "L4",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -683747,7 +684188,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/contact/page.tsx",
-      "source_location": "L5",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -683758,7 +684199,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/contact/page.tsx",
-      "source_location": "L5",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -693211,7 +693652,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L50",
+      "source_location": "L51",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -701894,9 +702335,41 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L207",
+      "source_location": "L210",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L210"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L434"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L449"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L512"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L579"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_billing_billing_client_subscriptionfacts",
@@ -701905,9 +702378,17 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L1329",
+      "source_location": "L1332",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L1332"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_billing_cardless_trial_controls_cardlesstrialcontrols",
@@ -701918,7 +702399,15 @@
       "source_file": "apps/web/app/account/billing/cardless-trial-controls.tsx",
       "source_location": "L63",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/cardless-trial-controls.tsx",
+          "source_location": "L63"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_billing_subscription_summary_subscriptionsummary",
@@ -701929,7 +702418,15 @@
       "source_file": "apps/web/app/account/billing/subscription-summary.tsx",
       "source_location": "L84",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/subscription-summary.tsx",
+          "source_location": "L84"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_billing_subscription_summary_subscriptionsummary",
@@ -701940,7 +702437,15 @@
       "source_file": "apps/web/app/account/billing/subscription-summary.tsx",
       "source_location": "L127",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/subscription-summary.tsx",
+          "source_location": "L127"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_billing_subscription_summary_subscriptionsummary",
@@ -701951,7 +702456,15 @@
       "source_file": "apps/web/app/account/billing/subscription-summary.tsx",
       "source_location": "L174",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/subscription-summary.tsx",
+          "source_location": "L174"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_billing_subscription_summary_subscriptionpresentation",
@@ -701962,7 +702475,15 @@
       "source_file": "apps/web/app/account/billing/subscription-summary.tsx",
       "source_location": "L349",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/subscription-summary.tsx",
+          "source_location": "L349"
+        }
+      ]
     },
     {
       "source": "apps_web_app_api_create_checkout_session_route_post",
@@ -705595,7 +706116,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L756",
+      "source_location": "L759",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -705607,9 +706128,17 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L631",
+      "source_location": "L634",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L659"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_billing_billing_client_billingworkspace_changetrial",
@@ -705619,7 +706148,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L664",
+      "source_location": "L667",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -705631,7 +706160,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L719",
+      "source_location": "L722",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -705643,7 +706172,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L720",
+      "source_location": "L723",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -705655,9 +706184,17 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L925",
+      "source_location": "L928",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L983"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_billing_billing_client_billingview",
@@ -705667,7 +706204,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L975",
+      "source_location": "L978",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -705679,7 +706216,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L1011",
+      "source_location": "L1014",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -705691,7 +706228,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L1068",
+      "source_location": "L1071",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -705703,7 +706240,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/account/help/page.tsx",
-      "source_location": "L44",
+      "source_location": "L45",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -705955,7 +706492,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/contact/page.tsx",
-      "source_location": "L34",
+      "source_location": "L39",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -705967,7 +706504,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/contact/page.tsx",
-      "source_location": "L37",
+      "source_location": "L42",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -705979,7 +706516,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/contact/page.tsx",
-      "source_location": "L51",
+      "source_location": "L56",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -732435,7 +732972,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L61",
+      "source_location": "L63",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -732446,7 +732983,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L61",
+      "source_location": "L63",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -732457,7 +732994,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/help/page.tsx",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -732468,7 +733005,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/help/page.tsx",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -736811,9 +737348,17 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L841",
+      "source_location": "L844",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L844"
+        }
+      ]
     },
     {
       "source": "apps_web_app_api_rooms_roomid_connect_route_post",
@@ -755890,7 +756435,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
-      "source_location": "L168",
+      "source_location": "L170",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -755900,7 +756445,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
-      "source_location": "L174",
+      "source_location": "L176",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -755910,7 +756455,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
-      "source_location": "L176",
+      "source_location": "L178",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -755920,7 +756465,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
-      "source_location": "L237",
+      "source_location": "L239",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -755930,7 +756475,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
-      "source_location": "L320",
+      "source_location": "L322",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -755986,7 +756531,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
-      "source_location": "L110",
+      "source_location": "L112",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -755997,7 +756542,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
-      "source_location": "L264",
+      "source_location": "L266",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -756008,7 +756553,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
-      "source_location": "L266",
+      "source_location": "L268",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -756019,7 +756564,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
-      "source_location": "L273",
+      "source_location": "L275",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -756030,7 +756575,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
-      "source_location": "L277",
+      "source_location": "L279",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -756041,7 +756586,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
-      "source_location": "L301",
+      "source_location": "L303",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -756052,7 +756597,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
-      "source_location": "L306",
+      "source_location": "L308",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -756063,24 +756608,13 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
-      "source_location": "L307",
+      "source_location": "L309",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "apps_web_app_uninstall_uninstall_client_uninstallclient_transact",
       "target": "apps_web_app_uninstall_uninstall_client_getoffer",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
-      "source_location": "L183",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_web_app_uninstall_uninstall_client_uninstallclient_transact",
-      "target": "apps_web_app_uninstall_uninstall_client_reviewedequal",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
@@ -756091,12 +756625,23 @@
     },
     {
       "source": "apps_web_app_uninstall_uninstall_client_uninstallclient_transact",
+      "target": "apps_web_app_uninstall_uninstall_client_reviewedequal",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
+      "source_location": "L187",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_uninstall_uninstall_client_uninstallclient_transact",
       "target": "apps_web_app_uninstall_uninstall_client_checkoutdestination",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
-      "source_location": "L217",
+      "source_location": "L219",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -756107,7 +756652,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
-      "source_location": "L243",
+      "source_location": "L245",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -756118,7 +756663,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
-      "source_location": "L249",
+      "source_location": "L251",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -756129,7 +756674,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
-      "source_location": "L322",
+      "source_location": "L325",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -759639,28 +760184,6 @@
       "_origin": "ast"
     },
     {
-      "source": "apps_web_lib_billing_view",
-      "target": "packages_protocol_src_index_hostingaccess",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L1",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_web_lib_billing_view",
-      "target": "packages_protocol_src_index_plancode",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/web/lib/billing-view.ts",
-      "source_location": "L1",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
       "source": "apps_web_lib_checkout_selection",
       "target": "packages_protocol_src_index_onboardingtokenschema",
       "relation": "imports",
@@ -761574,7 +762097,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
-      "source_location": "L257",
+      "source_location": "L259",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -761586,7 +762109,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
-      "source_location": "L286",
+      "source_location": "L288",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -762369,7 +762892,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
-      "source_location": "L112",
+      "source_location": "L114",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -769002,7 +769525,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L63",
+      "source_location": "L65",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -769013,7 +769536,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L63",
+      "source_location": "L65",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -769091,7 +769614,21 @@
       "source_file": "apps/web/app/account/billing/paid-subscription-facts.tsx",
       "source_location": "L47",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/paid-subscription-facts.tsx",
+          "source_location": "L47"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/paid-subscription-facts.tsx",
+          "source_location": "L81"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_billing_paid_subscription_facts_paidsubscriptionfacts",
@@ -769102,7 +769639,21 @@
       "source_file": "apps/web/app/account/billing/paid-subscription-facts.tsx",
       "source_location": "L47",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/paid-subscription-facts.tsx",
+          "source_location": "L47"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/paid-subscription-facts.tsx",
+          "source_location": "L82"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_billing_paid_subscription_facts_paidsubscriptionfacts",
@@ -769113,7 +769664,15 @@
       "source_file": "apps/web/app/account/billing/paid-subscription-facts.tsx",
       "source_location": "L63",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/paid-subscription-facts.tsx",
+          "source_location": "L63"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_billing_billing_client_subscriptionfacts",
@@ -769123,7 +769682,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L1334",
+      "source_location": "L1337",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -801041,7 +801600,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L3",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -801063,7 +801622,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L3",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -801074,7 +801633,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L4",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -801085,7 +801644,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L4",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -801404,7 +801963,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L2",
+      "source_location": "L3",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -801415,7 +801974,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L2",
+      "source_location": "L3",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -801426,7 +801985,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L431",
+      "source_location": "L441",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -801437,7 +801996,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L478",
+      "source_location": "L488",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -801448,7 +802007,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L483",
+      "source_location": "L493",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -801459,7 +802018,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L500",
+      "source_location": "L510",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -801470,7 +802029,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L533",
+      "source_location": "L543",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -801481,7 +802040,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L566",
+      "source_location": "L576",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -801492,7 +802051,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L629",
+      "source_location": "L639",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -801503,7 +802062,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L641",
+      "source_location": "L651",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -801514,7 +802073,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L682",
+      "source_location": "L692",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -801525,7 +802084,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L696",
+      "source_location": "L706",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -801536,7 +802095,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L726",
+      "source_location": "L736",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -802359,7 +802918,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/contact/page.tsx",
-      "source_location": "L2",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -802370,7 +802929,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/contact/page.tsx",
-      "source_location": "L2",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -811121,7 +811680,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/locale/site.test.ts",
-      "source_location": "L21",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -811132,7 +811691,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/locale/site.test.ts",
-      "source_location": "L21",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -811143,7 +811702,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/locale/site.test.ts",
-      "source_location": "L22",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -811154,7 +811713,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/lib/locale/site.test.ts",
-      "source_location": "L22",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -811624,9 +812183,17 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L119",
+      "source_location": "L122",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L122"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_billing_billing_client_billingview",
@@ -811635,9 +812202,17 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L833",
+      "source_location": "L836",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L836"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_billing_billing_client_billingview",
@@ -811646,9 +812221,17 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L834",
+      "source_location": "L837",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L837"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_billing_billing_client_billingview",
@@ -811657,9 +812240,17 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L835",
+      "source_location": "L838",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L838"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_billing_billing_client_subscriptionfacts",
@@ -811668,9 +812259,17 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L1327",
+      "source_location": "L1330",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L1330"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_billing_billing_client_subscriptionfacts",
@@ -811679,9 +812278,17 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/billing/billing-client.tsx",
-      "source_location": "L1328",
+      "source_location": "L1331",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L1331"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_billing_cardless_trial_controls_cardlesstrialcontrols",
@@ -811692,7 +812299,15 @@
       "source_file": "apps/web/app/account/billing/cardless-trial-controls.tsx",
       "source_location": "L61",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/cardless-trial-controls.tsx",
+          "source_location": "L61"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_billing_cardless_trial_controls_cardlesstrialcontrols",
@@ -811703,7 +812318,15 @@
       "source_file": "apps/web/app/account/billing/cardless-trial-controls.tsx",
       "source_location": "L62",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/cardless-trial-controls.tsx",
+          "source_location": "L62"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_billing_paid_subscription_facts_paidsubscriptionfacts",
@@ -811714,7 +812337,15 @@
       "source_file": "apps/web/app/account/billing/paid-subscription-facts.tsx",
       "source_location": "L20",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/paid-subscription-facts.tsx",
+          "source_location": "L20"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_billing_paid_subscription_facts_paidsubscriptionfacts",
@@ -811725,7 +812356,15 @@
       "source_file": "apps/web/app/account/billing/paid-subscription-facts.tsx",
       "source_location": "L21",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/paid-subscription-facts.tsx",
+          "source_location": "L21"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_billing_subscription_summary_billingsummarycard",
@@ -811736,7 +812375,15 @@
       "source_file": "apps/web/app/account/billing/subscription-summary.tsx",
       "source_location": "L41",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/subscription-summary.tsx",
+          "source_location": "L41"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_billing_subscription_summary_subscriptionsummary",
@@ -811747,7 +812394,15 @@
       "source_file": "apps/web/app/account/billing/subscription-summary.tsx",
       "source_location": "L82",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/subscription-summary.tsx",
+          "source_location": "L82"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_billing_subscription_summary_subscriptionsummary",
@@ -811758,7 +812413,15 @@
       "source_file": "apps/web/app/account/billing/subscription-summary.tsx",
       "source_location": "L83",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/subscription-summary.tsx",
+          "source_location": "L83"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_billing_subscription_summary_subscriptionpresentation",
@@ -811769,7 +812432,15 @@
       "source_file": "apps/web/app/account/billing/subscription-summary.tsx",
       "source_location": "L305",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/subscription-summary.tsx",
+          "source_location": "L305"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_billing_subscription_summary_endedtrialsummary",
@@ -811780,7 +812451,15 @@
       "source_file": "apps/web/app/account/billing/subscription-summary.tsx",
       "source_location": "L385",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/subscription-summary.tsx",
+          "source_location": "L385"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_billing_subscription_summary_endedtrialsummary",
@@ -811791,7 +812470,15 @@
       "source_file": "apps/web/app/account/billing/subscription-summary.tsx",
       "source_location": "L386",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/subscription-summary.tsx",
+          "source_location": "L386"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_bug_report_page_accountbugreportpage",
@@ -811866,9 +812553,17 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L164",
+      "source_location": "L174",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/invites/invites-client.tsx",
+          "source_location": "L174"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_invites_invites_client_friendrequestrow",
@@ -811877,9 +812572,17 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L622",
+      "source_location": "L632",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/invites/invites-client.tsx",
+          "source_location": "L632"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_invites_invites_client_inboxinviterow",
@@ -811888,9 +812591,17 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L674",
+      "source_location": "L684",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/invites/invites-client.tsx",
+          "source_location": "L684"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_invites_invites_client_missedinviterow",
@@ -811899,9 +812610,17 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L722",
+      "source_location": "L732",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/invites/invites-client.tsx",
+          "source_location": "L732"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_invites_invites_client_sentinviterow",
@@ -811910,9 +812629,17 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L747",
+      "source_location": "L757",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/invites/invites-client.tsx",
+          "source_location": "L757"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_layout_accountlayout",
@@ -812568,7 +813295,15 @@
       "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
       "source_location": "L74",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
+          "source_location": "L74"
+        }
+      ]
     },
     {
       "source": "apps_web_app_uninstall_uninstall_client_uninstallclient",
@@ -812577,9 +813312,17 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
-      "source_location": "L75",
+      "source_location": "L76",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
+          "source_location": "L76"
+        }
+      ]
     },
     {
       "source": "apps_web_app_uninstall_uninstall_client_pricereview",
@@ -812588,9 +813331,17 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
-      "source_location": "L321",
+      "source_location": "L324",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
+          "source_location": "L324"
+        }
+      ]
     },
     {
       "source": "apps_web_app_uninstall_uninstall_survey_uninstallsurvey",
@@ -813798,9 +814549,101 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/account/help/page.tsx",
-      "source_location": "L24",
+      "source_location": "L25",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/help/page.tsx",
+          "source_location": "L26"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/help/page.tsx",
+          "source_location": "L28"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/help/page.tsx",
+          "source_location": "L32"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/help/page.tsx",
+          "source_location": "L34"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/help/page.tsx",
+          "source_location": "L35"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/help/page.tsx",
+          "source_location": "L36"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/help/page.tsx",
+          "source_location": "L37"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/help/page.tsx",
+          "source_location": "L40"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/help/page.tsx",
+          "source_location": "L41"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/help/page.tsx",
+          "source_location": "L42"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/help/page.tsx",
+          "source_location": "L48"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/help/page.tsx",
+          "source_location": "L50"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/help/page.tsx",
+          "source_location": "L54"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/help/page.tsx",
+          "source_location": "L55"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/help/page.tsx",
+          "source_location": "L56"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_invites_invites_client_invitesclient",
@@ -813810,7 +814653,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L427",
+      "source_location": "L437",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -813822,7 +814665,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L454",
+      "source_location": "L464",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -813834,9 +814677,17 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/account/invites/invites-client.tsx",
-      "source_location": "L514",
+      "source_location": "L524",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/invites/invites-client.tsx",
+          "source_location": "L580"
+        }
+      ]
     },
     {
       "source": "apps_web_app_account_layout_accountlayout",
@@ -813990,9 +814841,65 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/contact/page.tsx",
-      "source_location": "L44",
+      "source_location": "L49",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/contact/page.tsx",
+          "source_location": "L52"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/contact/page.tsx",
+          "source_location": "L61"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/contact/page.tsx",
+          "source_location": "L66"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/contact/page.tsx",
+          "source_location": "L71"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/contact/page.tsx",
+          "source_location": "L73"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/contact/page.tsx",
+          "source_location": "L75"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/contact/page.tsx",
+          "source_location": "L77"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/contact/page.tsx",
+          "source_location": "L79"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/contact/page.tsx",
+          "source_location": "L84"
+        }
+      ]
     },
     {
       "source": "apps_web_app_disney_plus_watch_party_page_disneypluswatchpartypage",
@@ -815290,7 +816197,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/help/page.tsx",
-      "source_location": "L3",
+      "source_location": "L4",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -815301,7 +816208,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/help/page.tsx",
-      "source_location": "L3",
+      "source_location": "L4",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -815312,7 +816219,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/help/page.tsx",
-      "source_location": "L4",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -815323,7 +816230,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/help/page.tsx",
-      "source_location": "L4",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -815345,9 +816252,17 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/account/help/page.tsx",
-      "source_location": "L17",
+      "source_location": "L18",
       "weight": 1.0,
-      "_origin": "ast"
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/help/page.tsx",
+          "source_location": "L18"
+        }
+      ]
     },
     {
       "source": "apps_web_components_watch_platform_links_watchplatformlinks",
@@ -899625,7 +900540,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/de/preise/page.tsx",
-      "source_location": "L8",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -899636,7 +900551,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/de/preise/page.tsx",
-      "source_location": "L8",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -899647,7 +900562,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/de/preise/page.tsx",
-      "source_location": "L9",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -899658,7 +900573,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/de/preise/page.tsx",
-      "source_location": "L9",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -899669,7 +900584,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/de/preise/page.tsx",
-      "source_location": "L10",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -899680,7 +900595,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/de/preise/page.tsx",
-      "source_location": "L10",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -899691,7 +900606,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/de/preise/page.tsx",
-      "source_location": "L10",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -899702,7 +900617,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/de/preise/page.tsx",
-      "source_location": "L11",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -899713,7 +900628,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/de/preise/page.tsx",
-      "source_location": "L11",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -899723,7 +900638,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/de/preise/page.tsx",
-      "source_location": "L13",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -899733,7 +900648,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/de/preise/page.tsx",
-      "source_location": "L19",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -899743,7 +900658,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/de/preise/page.tsx",
-      "source_location": "L39",
+      "source_location": "L44",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -899753,7 +900668,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/de/preise/page.tsx",
-      "source_location": "L80",
+      "source_location": "L89",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -957224,14 +958139,14 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/web/app/de/preise/page.tsx",
-      "source_location": "L112",
+      "source_location": "L121",
       "weight": 1.0,
       "also_seen": [
         {
           "confidence": "EXTRACTED",
           "confidence_score": 1.0,
           "source_file": "apps/web/app/de/preise/page.tsx",
-          "source_location": "L112"
+          "source_location": "L121"
         }
       ],
       "_origin": "ast"
@@ -968078,7 +968993,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/de/preise/page.tsx",
-      "source_location": "L83",
+      "source_location": "L92",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -968090,7 +969005,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/de/preise/page.tsx",
-      "source_location": "L89",
+      "source_location": "L98",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -968102,7 +969017,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/de/preise/page.tsx",
-      "source_location": "L108",
+      "source_location": "L117",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -968114,7 +969029,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/de/preise/page.tsx",
-      "source_location": "L109",
+      "source_location": "L118",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -982999,7 +983914,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/web/app/de/preise/page.tsx",
-      "source_location": "L107",
+      "source_location": "L116",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -983552,6 +984467,803 @@
       "confidence_score": 0.85,
       "source_file": "apps/web/lib/anidachi-auth/subscription-trial.ts",
       "source_location": "L763",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_billing_billing_client",
+      "target": "apps_web_lib_locale_messages",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/billing/billing-client.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_billing_billing_client",
+      "target": "apps_web_lib_locale_messages_translator",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/billing/billing-client.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_billing_billing_client",
+      "target": "apps_web_lib_locale_site",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/billing/billing-client.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "type_only": true,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_billing_billing_client",
+      "target": "apps_web_lib_locale_site_sitelanguage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/billing/billing-client.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_billing_billing_client_billingview",
+      "target": "apps_web_app_account_billing_billing_client_billingview_expansionkey_f2728b78d0fa",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/billing/billing-client.tsx",
+      "source_location": "L861",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_billing_billing_client_billingview",
+      "target": "apps_web_app_account_billing_billing_client_billingview_isexpanded_a9ea98698c49",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/billing/billing-client.tsx",
+      "source_location": "L863",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_billing_billing_client_billingview",
+      "target": "apps_web_app_account_billing_billing_client_billingview_setexpandedfor_3caa3e287c65",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/billing/billing-client.tsx",
+      "source_location": "L866",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_billing_billing_client_billingview",
+      "target": "apps_web_app_account_billing_billing_client_billingview_isexpanded_a9ea98698c49",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/billing/billing-client.tsx",
+      "source_location": "L1075",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_billing_billing_client_billingview",
+      "target": "apps_web_app_account_billing_billing_client_billingview_setexpandedfor_3caa3e287c65",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/billing/billing-client.tsx",
+      "source_location": "L1076",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_billing_billing_client_billingview_isexpanded_a9ea98698c49",
+      "target": "apps_web_app_account_billing_billing_client_billingview_expansionkey_f2728b78d0fa",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/billing/billing-client.tsx",
+      "source_location": "L864",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_billing_billing_client_billingview_setexpandedfor_3caa3e287c65",
+      "target": "apps_web_app_account_billing_billing_client_billingview_expansionkey_f2728b78d0fa",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/billing/billing-client.tsx",
+      "source_location": "L868",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_billing_cardless_trial_controls_cardlesstrialcontrols",
+      "target": "apps_web_app_account_billing_cardless_trial_controls_cardlesstrialcontrols_confirm_5b7fd622d598",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/billing/cardless-trial-controls.tsx",
+      "source_location": "L233",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_billing_cardless_trial_controls_cardlesstrialcontrols",
+      "target": "apps_web_app_account_billing_cardless_trial_controls_cardlesstrialcontrols_confirm_5b7fd622d598",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/billing/cardless-trial-controls.tsx",
+      "source_location": "L435",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_help_page",
+      "target": "apps_web_lib_hreflang",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/help/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_help_page",
+      "target": "apps_web_lib_hreflang_localizedpath",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/help/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_help_page",
+      "target": "ref:stylesheet:apps/web/app/account/profile/profile.css",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/help/page.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_invites_invites_client",
+      "target": "apps_web_components_site_language",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/invites/invites-client.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_invites_invites_client",
+      "target": "apps_web_components_site_language_usesitelanguage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/invites/invites-client.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_invites_invites_client",
+      "target": "apps_web_app_account_invites_invites_client_invitedate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/invites/invites-client.tsx",
+      "source_location": "L124",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_invites_invites_client",
+      "target": "apps_web_app_account_invites_invites_client_recipientlabels",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/invites/invites-client.tsx",
+      "source_location": "L137",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_invites_invites_client_friendrequestrow",
+      "target": "apps_web_app_account_invites_invites_client_invitedate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/invites/invites-client.tsx",
+      "source_location": "L646",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_invites_invites_client_inboxinviterow",
+      "target": "apps_web_app_account_invites_invites_client_invitedate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/invites/invites-client.tsx",
+      "source_location": "L700",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_invites_invites_client_missedinviterow",
+      "target": "apps_web_app_account_invites_invites_client_invitedate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/invites/invites-client.tsx",
+      "source_location": "L745",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_invites_invites_client_sentinviterow",
+      "target": "apps_web_app_account_invites_invites_client_invitedate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/invites/invites-client.tsx",
+      "source_location": "L773",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_contact_page",
+      "target": "apps_web_lib_hreflang",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/contact/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_contact_page",
+      "target": "apps_web_lib_hreflang_localizedpath",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/contact/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_contact_page",
+      "target": "apps_web_lib_locale_server",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/contact/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_contact_page",
+      "target": "apps_web_lib_locale_server_requestlanguage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/contact/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_contact_page",
+      "target": "apps_web_lib_locale_messages",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/contact/page.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_contact_page",
+      "target": "apps_web_lib_locale_messages_translator",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/contact/page.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_uninstall_uninstall_client",
+      "target": "apps_web_components_site_language_usesitelanguage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_uninstall_uninstall_client_uninstallclient",
+      "target": "apps_web_app_uninstall_uninstall_client_uninstallclient_active_4bcd4b24eb81",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
+      "source_location": "L177",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_uninstall_uninstall_client_uninstallclient_transact",
+      "target": "apps_web_app_uninstall_uninstall_client_uninstallclient_active_4bcd4b24eb81",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
+      "source_location": "L186",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_uninstall_uninstall_client_uninstallclient_manage",
+      "target": "apps_web_app_uninstall_uninstall_client_uninstallclient_active_4bcd4b24eb81",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
+      "source_location": "L246",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_billing_view",
+      "target": "apps_web_lib_locale_messages",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/billing-view.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "type_only": true,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_billing_view",
+      "target": "apps_web_lib_locale_messages_messageid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/billing-view.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_locale_site_test",
+      "target": "apps_extension_src_i18n_de_room",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/locale/site.test.ts",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_locale_site_test",
+      "target": "apps_extension_src_i18n_de_room_de",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/locale/site.test.ts",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_locale_site_test",
+      "target": "apps_extension_src_i18n_de_history",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/locale/site.test.ts",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_locale_site_test",
+      "target": "apps_extension_src_i18n_de_history_de",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/locale/site.test.ts",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_locale_site_test",
+      "target": "apps_web_lib_billing_view_subscriptiondatelabel",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/locale/site.test.ts",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_locale_site_test",
+      "target": "apps_web_lib_billing_view_subscriptionstatuslabel",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/locale/site.test.ts",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_invites_invites_client",
+      "target": "packages_protocol_src_account_accountinboxresponse",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/invites/invites-client.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_invites_invites_client",
+      "target": "packages_protocol_src_account_publicprofile",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/invites/invites-client.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_invites_invites_client",
+      "target": "packages_protocol_src_account_roominvite",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/invites/invites-client.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_invites_invites_client",
+      "target": "packages_protocol_src_account_roominvitesresponseschema",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/invites/invites-client.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_billing_view",
+      "target": "packages_protocol_src_commercial_policy_hostingaccess",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/billing-view.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_lib_billing_view",
+      "target": "packages_protocol_src_commercial_policy_plancode",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/lib/billing-view.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_billing_billing_client_subscriptionpricelabel",
+      "target": "apps_web_lib_locale_messages_translator",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/billing/billing-client.tsx",
+      "source_location": "L94",
+      "weight": 1.0,
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L94"
+        }
+      ],
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_billing_billing_client_formatdate",
+      "target": "apps_web_lib_locale_messages_translator",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/billing/billing-client.tsx",
+      "source_location": "L99",
+      "weight": 1.0,
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/billing/billing-client.tsx",
+          "source_location": "L99"
+        }
+      ],
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_help_page_accounthelppage",
+      "target": "apps_web_lib_hreflang_localizedpath",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/help/page.tsx",
+      "source_location": "L35",
+      "weight": 1.0,
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/help/page.tsx",
+          "source_location": "L35"
+        }
+      ],
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_invites_invites_client_invitedate",
+      "target": "apps_web_components_site_language_usesitelanguage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/invites/invites-client.tsx",
+      "source_location": "L125",
+      "weight": 1.0,
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/invites/invites-client.tsx",
+          "source_location": "L125"
+        }
+      ],
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_account_invites_invites_client_invitedate",
+      "target": "apps_web_components_message_usetranslate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/account/invites/invites-client.tsx",
+      "source_location": "L126",
+      "weight": 1.0,
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/account/invites/invites-client.tsx",
+          "source_location": "L126"
+        }
+      ],
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_contact_page_contactpage",
+      "target": "apps_web_lib_locale_server_requestlanguage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/contact/page.tsx",
+      "source_location": "L35",
+      "weight": 1.0,
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/contact/page.tsx",
+          "source_location": "L35"
+        }
+      ],
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_contact_page_contactpage",
+      "target": "apps_web_lib_locale_messages_translator",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/contact/page.tsx",
+      "source_location": "L36",
+      "weight": 1.0,
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/contact/page.tsx",
+          "source_location": "L36"
+        }
+      ],
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_contact_page_contactpage",
+      "target": "apps_web_lib_hreflang_localizedpath",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/contact/page.tsx",
+      "source_location": "L39",
+      "weight": 1.0,
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/contact/page.tsx",
+          "source_location": "L39"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/contact/page.tsx",
+          "source_location": "L72"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/contact/page.tsx",
+          "source_location": "L76"
+        },
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/contact/page.tsx",
+          "source_location": "L81"
+        }
+      ],
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_uninstall_uninstall_client_uninstallclient",
+      "target": "apps_web_components_site_language_usesitelanguage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
+      "source_location": "L75",
+      "weight": 1.0,
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
+          "source_location": "L75"
+        }
+      ],
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_uninstall_uninstall_client_pricereview",
+      "target": "apps_web_components_site_language_usesitelanguage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
+      "source_location": "L323",
+      "weight": 1.0,
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "confidence_score": 1.0,
+          "source_file": "apps/web/app/uninstall/uninstall-client.tsx",
+          "source_location": "L323"
+        }
+      ],
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_de_preise_page",
+      "target": "apps_web_lib_billing_view",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/de/preise/page.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_de_preise_page",
+      "target": "apps_web_lib_billing_view_formatmonthlyprice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/de/preise/page.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_de_preise_page",
+      "target": "apps_web_lib_locale_messages",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/de/preise/page.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_de_preise_page",
+      "target": "apps_web_lib_locale_messages_translator",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/de/preise/page.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_de_preise_page",
+      "target": "apps_web_lib_pricing_tiers",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/de/preise/page.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_web_app_de_preise_page",
+      "target": "apps_web_lib_pricing_tiers_publishedpricing",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/web/app/de/preise/page.tsx",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     }

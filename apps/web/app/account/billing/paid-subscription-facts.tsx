@@ -41,7 +41,7 @@ export function PaidSubscriptionFacts({
 	const date = s.currentPeriodEnd ? new Date(s.currentPeriodEnd) : null;
 	const dateText =
 		date && Number.isFinite(date.getTime())
-			? new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone }).format(date)
+			? new Intl.DateTimeFormat(displayLocale, { dateStyle: "long", timeZone }).format(date)
 			: tr("Date unavailable");
 	const regularLabel = regularPrice
 		? `${formatMonthlyPrice(regularPrice,displayLocale)}/${tr(billingPeriodUnit(period))}`
