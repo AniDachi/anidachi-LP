@@ -940,6 +940,7 @@ test("Brazil Checkout freezes the Pix limit and cadence, includes IOF, and keeps
 test("new localized checkout returns to the chosen billing period, legacy retries keep the old URL", async () => {
 	for (const [siteLocale, tag, path] of [
 		["de", "de_v1", "/de/preise"], ["es", "es_v1", "/es/precios"],
+		["fr", "fr_v1", "/fr/tarifs"], ["fr", "", "/pricing"],
 		["de", "", "/pricing"], ["es", "", "/pricing"],
 	]) {
 		const f = fixture();

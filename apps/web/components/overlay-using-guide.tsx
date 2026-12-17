@@ -23,6 +23,7 @@ import {
   extensionUsingSteps,
 } from "@/lib/extension-using-guide";
 import { ptControls } from "@/lib/locale/pt";
+import { frExtensionUsingSteps } from "@/lib/locale/fr-extension";
 import { esExtensionUsingSteps } from "@/lib/locale/es-extension";
 import { deExtensionUsingSteps } from "@/lib/locale/de-extension";
 import type { PageLocale } from "@/lib/locale/ui-strings";
@@ -101,11 +102,11 @@ export function OverlayUsingGuide({
   compact?: boolean;
   locale?: PageLocale;
 }) {
-  const localizedSteps = { es: esExtensionUsingSteps, de: deExtensionUsingSteps, "pt-BR": ptControls, en: undefined }[locale];
+  const localizedSteps = { fr: frExtensionUsingSteps, es: esExtensionUsingSteps, de: deExtensionUsingSteps, "pt-BR": ptControls, en: undefined }[locale];
   const de = locale === "de";
   const pt = locale === "pt-BR";
   const controls = (
-      <ol className={compact ? "mt-6 space-y-8" : styles.guideSteps} aria-label={locale === "es" ? "Controles del reproductor" : pt ? "Controles do player" : de ? "Steuerung im Player" : "Player controls"}>
+      <ol className={compact ? "mt-6 space-y-8" : styles.guideSteps} aria-label={locale === "fr" ? "Commandes du lecteur" : locale === "es" ? "Controles del reproductor" : pt ? "Controles do player" : de ? "Steuerung im Player" : "Player controls"}>
         {extensionUsingSteps.map((step, index) => {
           // These steps and their original examples appear in the room walkthrough above.
           if (!compact && (step.name === "Open the capsule" || step.name === "Create a room" || step.name === "Invite a friend")) return null;
@@ -135,7 +136,7 @@ export function OverlayUsingGuide({
             {installRoomGuide[locale].title}
           </h2>
           <p className="mt-3 text-sm text-ani-muted">
-            {locale === "es" ? "Prueba los controles del reproductor en estos ejemplos." : pt ? "Experimente os controles do player nos exemplos abaixo." : de ? "Probiere die Steuerung im Player aus." : "Meet the controls in your player. Try the examples below."}
+            {locale === "fr" ? "Essaie les commandes du lecteur dans ces exemples." : locale === "es" ? "Prueba los controles del reproductor en estos ejemplos." : pt ? "Experimente os controles do player nos exemplos abaixo." : de ? "Probiere die Steuerung im Player aus." : "Meet the controls in your player. Try the examples below."}
           </p>
           <WatchPlatformLinks locale={locale} className="mt-4 flex flex-wrap gap-2" />
         </header>}

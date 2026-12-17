@@ -70,11 +70,15 @@ export function SoftwareApplicationJsonLd({locale = "en"}: {locale?: SiteLanguag
     applicationCategory: "EntertainmentApplication",
     operatingSystem: "Chrome, Web",
     inLanguage: locale,
-    featureList: locale === "es"
+    featureList: locale === "fr"
+      ? [...homePlatforms.map(name => "Lecture synchronisée sur " + name), "Chat et réactions", "Appels audio et vidéo", "Invitations par lien", "Historique personnel"]
+      : locale === "es"
       ? [...homePlatforms.map(name => "Reproducción sincronizada en " + name), "Chat y reacciones", "Llamadas de voz y video", "Invitaciones por enlace", "Historial personal"]
       : [...homePlatforms.map(name => `Synced watch parties on ${name}`), ...WATCH_PARTY_FEATURES],
     installUrl: CHROME_WEB_STORE_URL,
-    description: locale === "es"
+    description: locale === "fr"
+      ? "Regarde des films et des séries avec tes amis en synchro, avec chat, réactions et appels. Free inclut 30 minutes par jour pour héberger un salon de 4 personnes maximum. L’enregistrement de l’historique nécessite Plus ou Pro et ton accord dans l’extension."
+      : locale === "es"
       ? "Ve películas y series con amigos en sincronía, con chat, reacciones y llamadas. Free incluye 30 minutos al día para organizar salas de hasta 4 personas. Para guardar tu historial necesitas Plus o Pro y activar el guardado en la extensión."
       : `Join friends for free to watch movies, shows and videos together with live sync, chat, reactions, and calls. ${PRICING_FREE20_SUMMARY} Recording personal history requires your own Plus or Pro access and permission in the extension. Async catch-up is coming soon.`,
     url: locale === "en" ? siteUrl : siteUrl + localizedPath("/", locale),
@@ -88,7 +92,7 @@ export function SoftwareApplicationJsonLd({locale = "en"}: {locale?: SiteLanguag
         {
           "@type": "Offer",
           name: "AniDachi Free",
-          description: locale === "es" ? "Unirse es gratis. Con Free puedes organizar salas de hasta cuatro personas durante 30 minutos al día." : "Join a Free, Plus, or Pro host for free. Free includes 30 host minutes per UTC day for up to 4 people. Recording personal history requires your own Plus or Pro access.",
+          description: locale === "fr" ? "Rejoins tes amis gratuitement. Avec Free, héberge un salon de 4 personnes maximum pendant 30 minutes par jour." : locale === "es" ? "Unirse es gratis. Con Free puedes organizar salas de hasta cuatro personas durante 30 minutos al día." : "Join a Free, Plus, or Pro host for free. Free includes 30 host minutes per UTC day for up to 4 people. Recording personal history requires your own Plus or Pro access.",
           price: "0",
           priceCurrency: plus.currency.toUpperCase(),
           availability: "https://schema.org/InStock",
@@ -97,7 +101,7 @@ export function SoftwareApplicationJsonLd({locale = "en"}: {locale?: SiteLanguag
         {
           "@type": "Offer",
           name: "AniDachi Plus",
-          description: locale === "es" ? "Suscripción mensual a Plus. También puedes elegir la facturación anual en Precios." : "Monthly Plus subscription. Yearly billing is also available; see pricing for the yearly total and billing terms.",
+          description: locale === "fr" ? "Abonnement mensuel Plus. La facturation annuelle est également proposée sur la page Tarifs." : locale === "es" ? "Suscripción mensual a Plus. También puedes elegir la facturación anual en Precios." : "Monthly Plus subscription. Yearly billing is also available; see pricing for the yearly total and billing terms.",
           price: (plus.unitAmount / 100).toFixed(2),
           priceCurrency: plus.currency.toUpperCase(),
           availability: "https://schema.org/InStock",
@@ -106,7 +110,7 @@ export function SoftwareApplicationJsonLd({locale = "en"}: {locale?: SiteLanguag
         {
           "@type": "Offer",
           name: "AniDachi Pro",
-          description: locale === "es" ? "Suscripción mensual a Pro. También puedes elegir la facturación anual en Precios." : "Monthly Pro subscription. Yearly billing is also available; see pricing for the yearly total and billing terms.",
+          description: locale === "fr" ? "Abonnement mensuel Pro. La facturation annuelle est également proposée sur la page Tarifs." : locale === "es" ? "Suscripción mensual a Pro. También puedes elegir la facturación anual en Precios." : "Monthly Pro subscription. Yearly billing is also available; see pricing for the yearly total and billing terms.",
           price: (pro.unitAmount / 100).toFixed(2),
           priceCurrency: plus.currency.toUpperCase(),
           availability: "https://schema.org/InStock",

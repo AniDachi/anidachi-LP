@@ -243,8 +243,8 @@ if (manifest.default_locale !== "en" || manifest.description !== "__MSG_extensio
 // Verify the packaged files, including the approved English listing. A missing
 // translated key would otherwise silently fall back to English in Chrome.
 const localesDir = path.join(dir, "_locales");
-assertExactAllowlist("Store locales", fs.readdirSync(localesDir), ["de", "en", "es", "pt_BR"]);
-for (const locale of ["de", "en", "es", "pt_BR"]) {
+assertExactAllowlist("Store locales", fs.readdirSync(localesDir), ["de", "en", "es", "fr", "pt_BR"]);
+for (const locale of ["de", "en", "es", "fr", "pt_BR"]) {
   const messages = JSON.parse(fs.readFileSync(path.join(localesDir, locale, "messages.json"), "utf8"));
   const title = messages.extensionName?.message;
   const summary = messages.extensionDescription?.message;

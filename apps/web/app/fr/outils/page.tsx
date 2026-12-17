@@ -1,0 +1,23 @@
+import Link from "next/link";
+import { MarketingArticle } from "@/components/marketing-article";
+import { frenchMetadata } from "@/lib/locale/fr-metadata";
+
+const title = "Des outils pour choisir quoi regarder";
+export const metadata = frenchMetadata("/tools", title, "Trouve un film ou un animé au hasard, filtre les suggestions et consulte les prochaines sorties sur Crunchyroll.");
+
+export default function Page() {
+  return (
+    <MarketingArticle path="/fr/outils" title={title} updated="17 décembre 2026" locale="fr">
+      <h2>Trouver un film</h2>
+      <ul className="list-disc space-y-2 pl-6">
+        <li><Link href="/fr/outils/film-aleatoire">Un film au hasard</Link> selon le genre, la durée et la classification américaine par âge.</li>
+        <li><Link href="/fr/outils/film-netflix-aleatoire">Un film Netflix au hasard</Link> selon le temps dont tu disposes.</li>
+        <li><Link href="/fr/outils/film-disney-aleatoire">Un film Disney au hasard</Link> par univers et par décennie.</li>
+      </ul>
+      <h2>Choisir un animé ou consulter les sorties</h2>
+      <p>Le <Link href="/fr/outils/anime-aleatoire">sélecteur d’animés</Link> te permet de limiter le nombre d’épisodes. Le <Link href="/fr/outils/calendrier-crunchyroll">calendrier Crunchyroll</Link> indique les prochaines dates de sortie.</p>
+      <h2>Partager ton choix</h2>
+      <p>Le lien de la suggestion affiche le même titre pour tout le monde. Vérifiez que chacun y a accès et <Link href="/fr/guides">créez un salon pour le regarder ensemble</Link>.</p>
+    </MarketingArticle>
+  );
+}

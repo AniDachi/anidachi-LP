@@ -2,6 +2,7 @@ export const languages = {
 	en: "English",
 	de: "Deutsch",
 	es: "Español",
+	fr: "Français",
 	"pt-BR": "Português (Brasil)",
 } as const;
 export type SiteLanguage = keyof typeof languages;

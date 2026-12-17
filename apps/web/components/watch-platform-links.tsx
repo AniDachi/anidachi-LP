@@ -14,6 +14,7 @@ export function WatchPlatformLinks({
   const { tab, watch, services, href } = {
     en: { tab: ", opens in a new tab", watch: ". Use a full watch page, not the homepage, Shorts, or embeds.", services: "See all supported streaming services", href: "/watch-party-app" },
     de: { tab: ", öffnet in einem neuen Tab", watch: ". Öffne die normale Videoseite. Startseite, Shorts und eingebettete Videos werden nicht unterstützt.", services: "Alle Plattformen ansehen", href: "/de#platforms" },
+    fr: { tab: ", s’ouvre dans un nouvel onglet", watch: ". Ouvre la page complète de la vidéo. La page d’accueil, les Shorts et les vidéos intégrées ne sont pas compatibles.", services: "Voir toutes les plateformes", href: "/fr/regarder-des-films-ensemble" },
     es: { tab: ", se abre en otra pestaña", watch: ". Abre la página completa del video. La página de inicio, los Shorts y los videos insertados no son compatibles.", services: "Ver todas las plataformas", href: "/es/ver-peliculas-juntos" },
     "pt-BR": { tab: ", abre em outra guia", watch: ". Abra a página do vídeo. A página inicial, Shorts e vídeos incorporados não são compatíveis.", services: "Ver todas as plataformas", href: "/pt-br#platforms" },
   }[locale];

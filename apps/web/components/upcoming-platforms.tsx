@@ -55,7 +55,7 @@ function platformHub(name: string, locale: PageLocale): string | undefined {
  */
 function CompactPlatforms({ locale }: { locale: PageLocale }) {
   return <aside className={styles.compact} aria-labelledby="supported-platforms-title">
-    <h2 id="supported-platforms-title">{{ en: "Works on", es: "Compatible con", de: "Funktioniert auf", "pt-BR": "Funciona em" }[locale]}</h2>
+    <h2 id="supported-platforms-title">{{ en: "Works on", fr: "Compatible avec", es: "Compatible con", de: "Funktioniert auf", "pt-BR": "Funciona em" }[locale]}</h2>
     <ul>
       {homePlatforms.map(name => {
         const hub = platformHub(name, locale);
@@ -71,7 +71,7 @@ export function UpcomingPlatforms({ locale = "en", compact = false }: { locale?:
   const pt = locale === "pt-BR";
   if (compact) return <CompactPlatforms locale={locale} />;
   return <aside id="platforms" className={styles.section} aria-labelledby="supported-platforms-title">
-    <h2 id="supported-platforms-title">{locale === "es" ? "Ve videos con tus amigos en" : pt ? "Assista com amigos em" : de ? "Gemeinsam streamen auf" : "Watch together on"}</h2>
+    <h2 id="supported-platforms-title">{locale === "fr" ? "Regarde avec tes amis sur" : locale === "es" ? "Ve videos con tus amigos en" : pt ? "Assista com amigos em" : de ? "Gemeinsam streamen auf" : "Watch together on"}</h2>
     <div className={styles.window}>
       {rows.map((row, i) => <div key={i} className={styles.track} style={{ "--row-size": row.length } as CSSProperties}>
         {[0, 1, 2].map(copy => <ul key={copy} aria-hidden={copy > 0 || undefined} className={styles.group}>
@@ -85,7 +85,7 @@ export function UpcomingPlatforms({ locale = "en", compact = false }: { locale?:
       </div>)}
     </div>
     <div className={styles.links}>
-      {locale === "es" ? <Link href="/es/ver-peliculas-juntos">Ver todas las plataformas ↗</Link> : pt ? <Link href="/pt-br/extensao">Como assistir com amigos ↗</Link> : de ? <>
+      {locale === "fr" ? <Link href="/fr/regarder-des-films-ensemble">Voir toutes les plateformes ↗</Link> : locale === "es" ? <Link href="/es/ver-peliculas-juntos">Ver todas las plataformas ↗</Link> : pt ? <Link href="/pt-br/extensao">Como assistir com amigos ↗</Link> : de ? <>
         <Link href="/de/tools/crunchyroll-kalender">Crunchyroll Kalender</Link>
         <Link href="/de/netflix-auf-discord-streamen">Netflix auf Discord streamen</Link>
         <Link href="/de/watch2gether-alternative">Watch2Gether Alternative</Link>

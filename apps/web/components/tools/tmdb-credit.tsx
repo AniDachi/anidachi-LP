@@ -3,7 +3,7 @@ export function TmdbCredit({ poster, locale = "en" }: { locale?: string; poster:
   if (!poster) return null;
   return (
     <p className="not-prose mb-10 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ani-muted">
-      <span>{locale === "es" ? "Carteles de" : locale === "de" ? "Filmplakate" : "Poster credits:"}</span>
+      <span>{locale === "fr" ? "Affiches fournies par" : locale === "es" ? "Carteles de" : locale === "de" ? "Filmplakate" : "Poster credits:"}</span>
       <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-6 items-center">
         {/* eslint-disable-next-line @next/next/no-img-element -- small SVG */}
         <img src="/tools/tmdb.svg" alt="TMDB" width={77} height={10} loading="lazy" />

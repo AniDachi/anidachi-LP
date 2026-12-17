@@ -42,6 +42,15 @@ const stepsDe = [
   { icon: MessageSquare, title: "Zusammen schauen", description: "Schaut synchron, chattet und reagiert gemeinsam." },
 ];
 
+const stepsFr = [
+  { icon: Chrome, title: "Installe AniDachi", description: "Ajoute l’extension à Chrome depuis le Chrome Web Store." },
+  { icon: LogIn, title: "Connecte-toi", description: "Ouvre AniDachi dans la barre d’outils de Chrome et connecte-toi." },
+  { icon: Users, title: "Crée un salon", description: "Dans Salon, choisis une plateforme et clique sur Créer un salon. Tu peux aussi le faire depuis le lecteur." },
+  { icon: Play, title: "Invite tes amis", description: "Envoie le lien ou le code à six chiffres. Tes amis peuvent saisir le code dans l’onglet Salon ou sur le site AniDachi." },
+  { icon: MessageSquare, title: "Regardez ensemble", description: "Lance la vidéo pour tout le monde, discute et envoie des réactions pendant la séance." },
+];
+export const howToStepsFr = stepsFr.map(({ title: name, description: text }) => ({ name, text }));
+
 const stepsEs = [
   { icon: Chrome, title: "Instala AniDachi", description: "Añade la extensión a Chrome desde Chrome Web Store." },
   { icon: LogIn, title: "Inicia sesión", description: "Abre AniDachi en la barra de Chrome e inicia sesión." },
@@ -60,6 +69,7 @@ const stepsPt = [
 ];
 export const howToStepsPt = stepsPt.map(({title:name,description:text})=>({name,text}));
 const COPY = {
+  fr: { heading: "Comment fonctionne AniDachi", storeBefore: "Installe l’extension depuis le", asyncTitle: "En différé", soon: "Bientôt disponible", asyncBody: "Rattrape les séances de tes amis à ton rythme." },
   es: { heading: "Cómo funciona AniDachi", storeBefore: "Instala la extensión desde", asyncTitle: "A tu ritmo", soon: "Próximamente", asyncBody: "Ponte al día con tus amigos cuando quieras." },
   "pt-BR":{heading:"Como funciona o AniDachi",storeBefore:"Instale a extensão pela",asyncTitle:"Assista no seu tempo",soon:"Em breve",asyncBody:"Acompanhe seus amigos no seu ritmo."},
   en: { heading: "How AniDachi works", storeBefore: "Get the extension from the", asyncTitle: "Async catch-up", soon: "Coming soon", asyncBody: "Catch up with friends on your own schedule." },
@@ -68,7 +78,7 @@ const COPY = {
 
 export function HowItWorks({ locale = "en" }: { locale?: PageLocale } = {}) {
   const copy = COPY[locale];
-  const list = { en: steps, de: stepsDe, es: stepsEs, "pt-BR": stepsPt }[locale];
+  const list = { en: steps, de: stepsDe, fr: stepsFr, es: stepsEs, "pt-BR": stepsPt }[locale];
   return (
     <section id="how-it-works" className="bg-ani-canvas py-16 lg:py-24">
       <div className="container mx-auto px-4">
