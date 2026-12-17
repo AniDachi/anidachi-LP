@@ -1,5 +1,6 @@
 
 import { Message } from "@/components/message";
+import { localizedPath } from "@/lib/hreflang";
 import { accountLanguage } from "@/lib/locale/account";
 import { DE_PRICING_FREE20_SUMMARY } from "@/lib/locale/de-copy";
 import { PRICING_FREE20_SUMMARY } from "@/lib/pricing-copy";
@@ -31,7 +32,7 @@ export default async function AccountHelpPage() {
         <h2><Message id={"Before the room starts"} /></h2>
         <ul className="help-facts">
           <li><Message id={"Sign in to the streaming service with your own account. AniDachi does not share logins."} /></li>
-          <li><Message id={"Open the same on-demand title on a"} /> <Link href={locale==="pt-BR"?"/pt-br#platforms":locale==="de"?"/de#platforms":"/watch-party-app"}><Message id={"supported streaming service"} /></Link><Message id={". On YouTube, open the full watch page. Shorts, embeds, and browse/homepage previews do not sync."} /></li>
+          <li><Message id={"Open the same on-demand title on a"} /> <Link href={localizedPath("/watch-party-app", locale)}><Message id={"supported streaming service"} /></Link><Message id={". On YouTube, open the full watch page. Shorts, embeds, and browse/homepage previews do not sync."} /></li>
           <li><Message id={"Sync resumes automatically after ads. If your browser blocks playback, click Resume sync in the player."} /></li>
           <li><Message id={"Join a Free, Plus, or Pro host for free."} /> {allowance}</li>
         </ul>

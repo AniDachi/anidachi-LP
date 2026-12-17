@@ -1,3 +1,4 @@
+import { languageAlternates } from "@/lib/hreflang";
 import type { Metadata } from "next";
 import { SectionIndexPage } from "@/components/section-index-page";
 import { TOOLS_ENTRIES } from "@/lib/section-index";
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   title: "Free Anime and Movie Tools: Filler Lists, Random Picker",
   description:
     "Free anime and movie tools: filler lists for Naruto, One Piece and Bleach, watch orders, a weekly Crunchyroll calendar and random movie and anime pickers.",
-  alternates: { canonical: url },
+  alternates: languageAlternates({ en: "/tools" }, "en"),
   openGraph: {
     title: "Free Anime and Movie Tools: Filler Lists, Random Picker",
     description: "Filler lists, watch orders, the Crunchyroll simulcast calendar and random movie and anime pickers.",

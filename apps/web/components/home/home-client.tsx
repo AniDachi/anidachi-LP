@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import { PricingSelection } from "@/components/pricing-selection";
-import { PricingSectionDe } from "@/components/pricing-section-de";
 import { Hero } from "@/components/hero";
 import { HowItWorks } from "@/components/how-it-works";
 import { UpcomingPlatforms } from "@/components/upcoming-platforms";
@@ -36,12 +35,8 @@ export function HomeClient({
 			<PlatformWatchParty locale={locale} />
 			<CompareTable locale={locale} />
 			<MainAppFeatures locale={locale} />
-			{de ? (
-				<PricingSectionDe pagePath="/de" />
-			) : (
-				<PricingSelection />
-			)}
-			<StoreReviews title={locale==="en" ? undefined : UI_STRINGS[locale].reviewsTitle} />
+			<PricingSelection />
+			<StoreReviews locale={locale} title={locale==="en" ? undefined : UI_STRINGS[locale].reviewsTitle} />
 			<HomeFAQ locale={locale} />
 		</main>
 	);

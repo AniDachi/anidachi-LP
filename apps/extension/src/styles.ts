@@ -2710,7 +2710,7 @@ ${hostingNoticeStyles}
   }
 
   /* Give the three Portuguese choices the full row, including in embedded players. */
-  .room-defaults-control-label:lang(pt-BR) {
+  .room-defaults-control-label:is(:lang(pt-BR), :lang(de)) {
     flex-basis: 100%;
   }
 

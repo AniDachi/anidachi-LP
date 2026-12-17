@@ -387,7 +387,7 @@ export function CardlessTrialControls({
 								<div>
 									<p className="billing-timeline-label">{tr("Today")}</p>
 									<p className="billing-timeline-amount">
-										{new Intl.NumberFormat("en-US", {
+										{new Intl.NumberFormat(displayLocale, {
 											style: "currency",
 											currency: displayed.currency,
 											maximumFractionDigits: 0,

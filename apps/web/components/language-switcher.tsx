@@ -8,20 +8,25 @@ import {
 	browserLanguage,
 	language,
 	languages,
+	supportedLanguages,
 	preferenceCookie,
 	sharedPage,
 	type SiteLanguage,
 } from "@/lib/locale/site";
 import { remember, savedLanguage, useSiteLanguage } from "./site-language";
 
-const codes = { en: "EN", de: "DE", "pt-BR": "PT" };
+const suggestions: Record<SiteLanguage, string> = {
+	en: "View in English",
+	de: "Auf Deutsch ansehen",
+	"pt-BR": "Ver em português",
+};
 const labels = { en: "Language", de: "Sprache", "pt-BR": "Idioma" };
 const errors = {
 	en: "Could not save your language. Try again.",
 	de: "Sprache konnte nicht gespeichert werden. Bitte erneut versuchen.",
 	"pt-BR": "Não foi possível salvar o idioma. Tente de novo.",
 };
-const choices = Object.keys(languages) as SiteLanguage[];
+
 
 export function LanguageSwitcher({
 	compact = false,
@@ -54,6 +59,7 @@ export function LanguageSwitcher({
 			);
 		setHint(
 			suggest &&
+				!sharedPage(path, new URLSearchParams(window.location.search)) &&
 				current === "en" &&
 				preferred !== current &&
 				localizedPaths(englishPath(path))[preferred] &&
@@ -92,10 +98,10 @@ export function LanguageSwitcher({
 		}
 	}
 	function links() {
-		return choices.map((lang) => {
-			const homeOnly =
-				!sharedPage(path) && !localizedPaths(englishPath(path))[lang];
+		return supportedLanguages.map((lang) => {
 			const url = new URL(suffix || "/", "https://local.invalid/");
+			const homeOnly =
+				!sharedPage(path, url.searchParams) && !localizedPaths(englishPath(path))[lang];
 			return (
 				<a
 					key={lang}
@@ -164,7 +170,7 @@ export function LanguageSwitcher({
 				className="inline-flex min-h-10 items-center gap-1.5 rounded-full px-2 text-xs font-semibold hover:bg-white/10 focus-visible:outline"
 			>
 				<Globe size={16} aria-hidden />
-				{codes[current]}
+				{current.split("-")[0].toUpperCase()}
 				<ChevronDown size={13} aria-hidden />
 			</button>
 			{open && (
@@ -187,7 +193,7 @@ export function LanguageSwitcher({
 						className="p-2 text-sm"
 						onClick={() => void choose(hint)}
 					>
-						{hint === "de" ? "Auf Deutsch ansehen" : "Ver em português"}
+						{suggestions[hint]}
 					</button>
 					<button
 						type="button"

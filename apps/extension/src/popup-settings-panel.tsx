@@ -1,6 +1,7 @@
 import { systemNotice } from "./i18n/feedback";
 import { popupText } from "./i18n/popup";
 import { useId, useState } from "react";
+import { available, isLocale, languages } from "./i18n/locale";
 import { useLanguage } from "./i18n/use-language";
 import { saveLanguage } from "./i18n/storage";
 import { Bell, ChevronDown, Globe2, History, X } from "lucide-react";
@@ -16,7 +17,7 @@ function LanguageSetting() {
   const [failed, setFailed] = useState(false);
 
   async function choose(value: string) {
-    if (saving || (value !== "auto" && value !== "en" && value !== "pt-BR")) return;
+    if (saving || (value !== "auto" && !isLocale(value))) return;
     setSaving(true);
     setFailed(false);
     try {
@@ -37,8 +38,9 @@ function LanguageSetting() {
         <select id={id} value={preference} disabled={saving} aria-busy={saving}
           onChange={(event) => void choose(event.currentTarget.value)}>
           <option value="auto">{popupText().automatic}</option>
-          <option value="en" lang="en">{popupText().english}</option>
-          <option value="pt-BR" lang="pt-BR">{popupText().portuguese}</option>
+          {available.map(locale => (
+            <option key={locale} value={locale} lang={locale}>{languages[locale].name}</option>
+          ))}
         </select>
         <ChevronDown size={16} aria-hidden="true" />
       </div>

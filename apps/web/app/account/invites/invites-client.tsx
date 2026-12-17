@@ -1,4 +1,5 @@
 "use client";
+import { useSiteLanguage } from "@/components/site-language";
 import { useTranslate } from "@/components/message";
 
 
@@ -120,16 +121,25 @@ function IconButton({
   );
 }
 
-function formatDate(value: string): string {
+function InviteDate({ value }: { value: string }) {
+  const locale = useSiteLanguage();
+  const tr = useTranslate();
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "Unknown date";
-  return date.toLocaleString(undefined, {
+  if (Number.isNaN(date.getTime())) return tr("Unknown date");
+  return date.toLocaleString(locale, {
     month: "short",
     day: "numeric",
     hour: "2-digit",
     minute: "2-digit",
   });
 }
+
+const recipientLabels = {
+  pending: "Pending",
+  accepted: "Accepted",
+  declined: "Declined",
+  expired: "Expired",
+} as const;
 
 function statusTone(status: string): string {
   if (status === "accepted") return "bg-brand-orange/15 text-brand-orange";
@@ -633,7 +643,7 @@ function FriendRequestRow({
             {request.sender.handle
               ? `@${request.sender.handle}`
               : tr("Wants to be friends")}{" "}
-            · {formatDate(request.activityAt)}
+            · <InviteDate value={request.activityAt} />
           </p>
         </div>
       </div>
@@ -687,7 +697,7 @@ function InboxInviteRow({
             </div>
             <p className="mt-1 text-sm text-foreground/50">
               {invite.targetGroupName ? `${invite.targetGroupName} · ` : ""}
-              {tr("From")} {invite.sender.displayName} · {formatDate(invite.activityAt)}
+              {tr("From")} {invite.sender.displayName} · <InviteDate value={invite.activityAt} />
             </p>
             {invite.message ? <p className="ac-invite-message">{invite.message}</p> : null}
           </div>
@@ -732,7 +742,7 @@ function MissedInviteRow({ invite }: { invite: MissedRoomInvite }) {
             <span className="ac-status">{tr("missed")}</span>
           </div>
           <p className="mt-1 text-sm text-foreground/50">
-            {tr("From")} {invite.sender.displayName} · {formatDate(invite.missedAt)}
+            {tr("From")} {invite.sender.displayName} · <InviteDate value={invite.missedAt} />
           </p>
           {invite.message ? (
             <p className="mt-2 text-sm text-foreground/65">{invite.message}</p>
@@ -760,7 +770,7 @@ function SentInviteRow({ invite }: { invite: RoomInvite }) {
             {invite.roomTitle ?? tr("Watch room invite")}
           </h3>
           <p className="mt-1 text-xs text-foreground/50">
-            {tr("Sent")} {formatDate(invite.createdAt)}
+            {tr("Sent")} <InviteDate value={invite.createdAt} />
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             {invite.recipients.map((recipient) => (
@@ -769,7 +779,7 @@ function SentInviteRow({ invite }: { invite: RoomInvite }) {
                 key={recipient.user.userId}
               >
                 {recipient.user.displayName}
-                <span className="opacity-75">{recipient.status}</span>
+                <span className="opacity-75">{tr(recipientLabels[recipient.status])}</span>
               </span>
             ))}
           </div>

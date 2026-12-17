@@ -2,32 +2,46 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { isValidElement } from "react";
 import { chatText } from "../src/i18n/chat";
 import { ptBR as chat } from "../src/i18n/pt-BR/chat";
+import { de as deChat } from "../src/i18n/de/chat";
 import { errorsText } from "../src/i18n/errors";
 import { ptBR as errors } from "../src/i18n/pt-BR/errors";
+import { de as deErrors } from "../src/i18n/de/errors";
 import { friendsText } from "../src/i18n/friends";
 import { ptBR as friends } from "../src/i18n/pt-BR/friends";
+import { de as deFriends } from "../src/i18n/de/friends";
 import { historyText } from "../src/i18n/history";
 import { ptBR as history } from "../src/i18n/pt-BR/history";
+import { de as deHistory } from "../src/i18n/de/history";
 import { inboxText } from "../src/i18n/inbox";
 import { ptBR as inbox } from "../src/i18n/pt-BR/inbox";
+import { de as deInbox } from "../src/i18n/de/inbox";
 import { mediaText } from "../src/i18n/media";
 import { ptBR as media } from "../src/i18n/pt-BR/media";
+import { de as deMedia } from "../src/i18n/de/media";
 import { notificationsText } from "../src/i18n/notifications";
 import { ptBR as notifications } from "../src/i18n/pt-BR/notifications";
+import { de as deNotifications } from "../src/i18n/de/notifications";
 import { popupText } from "../src/i18n/popup";
 import { ptBR as popup } from "../src/i18n/pt-BR/popup";
+import { de as dePopup } from "../src/i18n/de/popup";
 import { primeText } from "../src/i18n/prime";
 import { ptBR as prime } from "../src/i18n/pt-BR/prime";
+import { de as dePrime } from "../src/i18n/de/prime";
 import { quotaText } from "../src/i18n/quota";
 import { ptBR as quota } from "../src/i18n/pt-BR/quota";
+import { de as deQuota } from "../src/i18n/de/quota";
 import { richText } from "../src/i18n/rich";
 import { ptBR as rich } from "../src/i18n/pt-BR/rich";
+import { de as deRich } from "../src/i18n/de/rich";
 import { roomText } from "../src/i18n/room";
 import { ptBR as room } from "../src/i18n/pt-BR/room";
+import { de as deRoom } from "../src/i18n/de/room";
 import { settingsText } from "../src/i18n/settings";
 import { ptBR as settings } from "../src/i18n/pt-BR/settings";
+import { de as deSettings } from "../src/i18n/de/settings";
 import { tourText } from "../src/i18n/tour";
 import { ptBR as tour } from "../src/i18n/pt-BR/tour";
+import { de as deTour } from "../src/i18n/de/tour";
 
 const key = "anidachi.language.v1";
 type Change = (values: Record<string, { newValue?: unknown }>, area: string) => void;
@@ -109,6 +123,21 @@ describe("profile language", () => {
 		expect(p.currentLocale()).toBe("pt-BR");
 	});
 
+	it("can switch from Portuguese to German and back with a notice still visible", async () => {
+		const p = await profile();
+		await p.startLanguageSync();
+		const { systemNotice } = await import("../src/i18n/feedback");
+		await p.saveLanguage("de");
+		expect(p.currentLocale()).toBe("de");
+		expect(systemNotice("Copiado")).toBe("Kopiert");
+		const { failureText } = await import("../src/i18n/feedback");
+		expect(failureText(new Error(errorsText("en").loadFriends), "fallback")).toBe(deErrors.loadFriends);
+		expect(failureText({ code: "ROOM_FULL" }, "fallback")).toBe(deRoom.full);
+		expect(failureText(new Error("unknown"), "Erneut versuchen")).toBe("Erneut versuchen");
+		p.change("pt-BR");
+		expect(systemNotice("Kopiert")).toBe("Copiado");
+	});
+
 	it("renders system feedback in the chosen language while retaining diagnostics", async () => {
 		const p = await profile();
 		const { failureText, systemNotice } = await import("../src/i18n/feedback");
@@ -137,26 +166,28 @@ function checkCopy(en: unknown, translated: unknown, path: string) {
 	}
 }
 
-describe("Brazilian Portuguese", () => {
+describe("complete extension catalogs", () => {
 	for (const [name, read, raw] of [
-		["chat", chatText, chat],
-		["errors", errorsText, errors],
-		["friends", friendsText, friends],
-		["history", historyText, history],
-		["inbox", inboxText, inbox],
-		["media", mediaText, media],
-		["notifications", notificationsText, notifications],
-		["popup", popupText, popup],
-		["prime", primeText, prime],
-		["quota", quotaText, quota],
-		["rich", richText, rich],
-		["room", roomText, room],
-		["settings", settingsText, settings],
-		["tour", tourText, tour],
+		["chat", chatText, { "pt-BR": chat, de: deChat }],
+		["errors", errorsText, { "pt-BR": errors, de: deErrors }],
+		["friends", friendsText, { "pt-BR": friends, de: deFriends }],
+		["history", historyText, { "pt-BR": history, de: deHistory }],
+		["inbox", inboxText, { "pt-BR": inbox, de: deInbox }],
+		["media", mediaText, { "pt-BR": media, de: deMedia }],
+		["notifications", notificationsText, { "pt-BR": notifications, de: deNotifications }],
+		["popup", popupText, { "pt-BR": popup, de: dePopup }],
+		["prime", primeText, { "pt-BR": prime, de: dePrime }],
+		["quota", quotaText, { "pt-BR": quota, de: deQuota }],
+		["rich", richText, { "pt-BR": rich, de: deRich }],
+		["room", roomText, { "pt-BR": room, de: deRoom }],
+		["settings", settingsText, { "pt-BR": settings, de: deSettings }],
+		["tour", tourText, { "pt-BR": tour, de: deTour }],
 	] as const) {
 		it(name + " supplies every message without relying on the English fallback", () => {
-			checkCopy(read("en"), raw, name);
-			expect(read("pt-BR")).toEqual(raw);
+			for (const locale of ["pt-BR", "de"] as const) {
+				checkCopy(read("en"), raw[locale], locale + "." + name);
+				expect(read(locale)).toEqual(raw[locale]);
+			}
 		});
 	}
 

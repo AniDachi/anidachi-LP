@@ -1,3 +1,4 @@
+import { de } from "./de/tour";
 import { ptBR } from "./pt-BR/tour";
 import { defineMessages } from "./locale";
 
@@ -56,4 +57,4 @@ const en = {
 	copy: "Copy invite",
 };
 
-export const tourText = defineMessages(en, { "pt-BR": ptBR });
+export const tourText = defineMessages(en, { de, "pt-BR": ptBR });

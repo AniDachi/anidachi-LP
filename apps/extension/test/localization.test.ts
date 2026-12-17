@@ -51,6 +51,7 @@ describe("extension language", () => {
 	it("checks translated keys and parameters and keeps a runtime fallback", () => {
 		const en = { join: "Join", count: (n: number) => `${n} people` };
 		const messages = defineMessages(en, {
+			de: { join: "Beitreten", count: (n) => String(n) },
 			"pt-BR": { join: "Entrar", count: (n) => `Pessoas: ${n}` },
 		});
 		expect(messages("pt-BR").count(2)).toBe("Pessoas: 2");
@@ -58,10 +59,10 @@ describe("extension language", () => {
 		// @ts-expect-error Missing enabled domains are rejected even though runtime falls back.
 		expect(defineMessages(en, {})("pt-BR")).toBe(en);
 		// @ts-expect-error A shipped translation must supply every English key.
-		const incomplete = defineMessages(en, { "pt-BR": { join: "Entrar" } });
+		const incomplete = defineMessages(en, { de: en, "pt-BR": { join: "Entrar" } });
 		expect(incomplete("pt-BR").count(3)).toBe("3 people");
 		// @ts-expect-error Formatters must accept the same arguments.
-		defineMessages(en, { "pt-BR": { join: "Entrar", count: (n: string) => n } });
+		defineMessages(en, { de: en, "pt-BR": { join: "Entrar", count: (n: string) => n } });
 	});
 
 	it("preserves names, leading zeroes, and English count and time labels", () => {
@@ -74,4 +75,18 @@ describe("extension language", () => {
 		expect(historyText().duration(60)).toBe("1 h");
 		expect(historyText().duration(98)).toBe("1 h 38 min");
 	});
+});
+
+it("recognizes regional German, respecting manual choices and unrelated browser settings", () => {
+	for (const lang of ["de", "de-DE", "de_AT", "DE-ch"]) {
+		expect(resolveLocale("auto", lang)).toBe("de");
+		expect(resolveLocale("en", lang)).toBe("en");
+	}
+	expect(resolveLocale("de", "pt-BR")).toBe("de");
+	expect(resolveLocale("auto", "pt-PT")).toBe("en");
+	expect(roomText("de").copyDigits("001 023")).toBe("Raumcode 001 023 kopieren");
+	expect(notificationsText("de").together("João & 李")).toBe("João & 李 lädt dich zum gemeinsamen Schauen ein");
+	expect(friendsText("de").memberCount(1)).toBe("1 Mitglied");
+	expect(friendsText("de").memberCount(2)).toBe("2 Mitglieder");
+	expect(historyText("de").duration(98)).toBe("1 Std. 38 Min.");
 });

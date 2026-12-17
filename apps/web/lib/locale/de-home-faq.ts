@@ -26,7 +26,7 @@ export const deHomeFAQ = [
     // "mit Freunden schauen" phrasing has none (ANI-113).
     question: "Wie starte ich eine Crunchyroll-Watchparty?",
     answer:
-      "Installiere AniDachi in Chrome auf dem Computer und öffne eine Folge auf Crunchyroll. Öffne das AniDachi-Panel, klicke auf „Create room“ und teile den Einladungslink. Deine Freunde brauchen die Erweiterung und eigenen Zugriff auf die Folge.",
+      "Installiere AniDachi in Chrome auf dem Computer und öffne eine Folge auf Crunchyroll. Öffne das AniDachi-Panel, klicke auf „Raum erstellen“ und teile den Einladungslink. Deine Freunde brauchen die Erweiterung und eigenen Zugriff auf die Folge.",
   },
   {
     question: "Brauchen alle meine Freunde ein AniDachi-Abo?",

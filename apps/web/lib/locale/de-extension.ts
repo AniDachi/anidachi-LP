@@ -13,7 +13,7 @@ export const deExtensionUsingSteps = [
   },
   {
     name: "Raum erstellen",
-    text: `Wähle „Create room“, um deinen Raum zu starten. ${DE_PRICING_FREE20_SUMMARY}`,
+    text: `Wähle „Raum erstellen“, um deinen Raum zu starten. ${DE_PRICING_FREE20_SUMMARY}`,
   },
   {
     name: "Freunde einladen",
@@ -21,11 +21,11 @@ export const deExtensionUsingSteps = [
   },
   {
     name: "Mikrofon- und Kameraplätze",
-    text: "Unter „People“ steuert der Gastgeber mit dem runden Knopf, wer Mikrofon und Kamera nutzen darf: weiß heißt an, grau heißt aus. Gäste ohne Freigabe können trotzdem zuhören und chatten. Bis zu vier Kameras können gleichzeitig an sein.",
+    text: "Unter „Teilnehmer“ steuert der Gastgeber mit dem runden Knopf, wer Mikrofon und Kamera nutzen darf: weiß heißt an, grau heißt aus. Gäste ohne Freigabe können trotzdem zuhören und chatten. Bis zu vier Kameras können gleichzeitig an sein.",
   },
   {
     name: "Reaktionen",
-    text: "Schalte unter „Settings → Reactions“ die „Quick reactions“ ein. Drücke 1–9 oder 0, um das passende Emoji zu senden. Klicke auf ein Emoji, um es zu ändern.",
+    text: "Schalte unter „Einstellungen → Reaktionen“ die „Schnellreaktionen“ ein. Drücke 1–9 oder 0, um das passende Emoji zu senden. Klicke auf ein Emoji, um es zu ändern.",
   },
   {
     name: "Nachricht senden",
@@ -33,7 +33,7 @@ export const deExtensionUsingSteps = [
   },
   {
     name: "Layout",
-    text: "Zieh unter „Settings → Layout“ die Kameras und den Chat dorthin, wo du sie haben willst. Pass die Größe an und wähle „Apply“, um dein Layout zu speichern.",
+    text: "Zieh unter „Einstellungen → Layout“ die Kameras und den Chat dorthin, wo du sie haben willst. Pass die Größe an und wähle „Übernehmen“, um dein Layout zu speichern.",
   },
   {
     name: "Mikrofon und Kamera",
@@ -41,18 +41,18 @@ export const deExtensionUsingSteps = [
   },
   {
     name: "Oberfläche",
-    text: "Lege unter „Settings → Interface“ fest, wann die Steuerung erscheint. „Auto hide“ zeigt die Kapsel, wenn du in die Nähe des Player-Rands kommst. „Smart“ zeigt die Teilnehmer, wenn jemand spricht oder du über den Rand fährst.",
+    text: "Lege unter „Einstellungen → Anzeige“ fest, wann die Steuerung erscheint. Mit „Automatisch“ erscheint die Kapsel, wenn du den Mauszeiger zum Rand des Players bewegst. „Intelligent“ zeigt die Teilnehmer, wenn jemand spricht oder du über den Rand fährst.",
   },
   {
     name: "Raum",
-    text: "Lege unter „Settings → Room“ fest, wie Mikrofon und Kamera starten. Mit „Last used“ merkt sich AniDachi deine letzte Wahl, oder du wählst einen festen Modus.",
+    text: "Lege unter „Einstellungen → Raum“ fest, wie Mikrofon und Kamera starten. Mit „Zuletzt verwendet“ merkt sich AniDachi deine letzte Wahl, oder du wählst einen festen Modus.",
   },
 ] as const;
 
 export const deExtensionInstallFaq = [
   {
     question: "Wo gebe ich den Raumcode ein?",
-    answer: "Gib die sechs Ziffern im Tab „Room“ der Erweiterung oder auf der AniDachi-Website ein. Öffne dann die Einladung. Der Code gilt nur, solange der Raum offen ist.",
+    answer: "Gib die sechs Ziffern im Tab „Raum“ der Erweiterung oder auf der AniDachi-Website ein. Öffne dann die Einladung. Der Code gilt nur, solange der Raum offen ist.",
   },
   {
     question: "Auf welchen Streamingdiensten können wir gemeinsam schauen?",

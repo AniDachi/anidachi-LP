@@ -1,3 +1,4 @@
+import { localizedPath } from "@/lib/hreflang";
 
 import { translator } from "@/lib/locale/messages";
 import { requestLanguage } from "@/lib/locale/server";
@@ -41,7 +42,8 @@ const ERROR_MESSAGES: Record<string, import("@/lib/locale/messages").MessageId> 
 };
 
 export default async function LoginPage({ searchParams }: Props) {
-  const tr = translator(await requestLanguage());
+  const locale = await requestLanguage();
+  const tr = translator(locale);
   const { next, error } = await searchParams;
   const sanitizedNext = sanitizeAuthReturnTo(next);
   const session = await getSession();
@@ -67,7 +69,7 @@ export default async function LoginPage({ searchParams }: Props) {
     return (
       <InviteTicket details={details ?? { title: tr("Watch together") }}>
         <RoomInviteExtensionStep extensionId={readApprovedExtensionClientId()} initialMobile={isMobile}>
-          <InviteSignIn error={errorMessage} returnTo={sanitizedNext} emailEnabled={emailLoginEnabled()} />
+          <InviteSignIn locale={locale} error={errorMessage} returnTo={sanitizedNext} emailEnabled={emailLoginEnabled()} />
         </RoomInviteExtensionStep>
       </InviteTicket>
     );
@@ -105,16 +107,16 @@ export default async function LoginPage({ searchParams }: Props) {
           {emailLoginEnabled() ? <LoginEmailForm returnTo={sanitizedNext} /> : null}
 
           <p className="mt-5 text-center text-xs text-foreground/45">
-            {tr("Watch with friends on")} <a href="/watch-party-app" className="underline">{tr("supported streaming services")}</a>.
+            {tr("Watch with friends on")} <a href={localizedPath("/watch-party-app", locale)} className="underline">{tr("supported streaming services")}</a>.
           </p>
 
           <p className="mt-6 text-center text-xs text-foreground/45">
             {tr("By continuing you agree to our")}{" "}
-            <a href="/terms" className="underline underline-offset-2 hover:text-foreground/70">
+            <a href={localizedPath("/terms", locale)} className="underline underline-offset-2 hover:text-foreground/70">
               {tr("Terms")}
             </a>{" "}
             {tr("and")}{" "}
-            <a href="/privacy" className="underline underline-offset-2 hover:text-foreground/70">
+            <a href={localizedPath("/privacy", locale)} className="underline underline-offset-2 hover:text-foreground/70">
               {tr("Privacy Policy")}
             </a>
             .

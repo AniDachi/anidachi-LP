@@ -1,3 +1,4 @@
+import type { MessageId } from "./locale/messages";
 import type { HostingAccess, PlanCode } from "@anidachi/protocol";
 
 export const BILLING_OWNER_HEADER = "X-Anidachi-Billing-Owner";
@@ -113,17 +114,17 @@ export function billingDisplayValidityMs(
 
 export function subscriptionStatusLabel(
 	subscription: BillingSubscription,
-): string {
+): MessageId {
 	if (
 		subscription.trial?.mode === "cardless" &&
 		subscription.trial.stage !== "paid"
 	) {
-		return {
+		return ({
 			trial: "Access active",
 			ended: "Access ended",
 			processing: "First payment processing",
 			payment_required: "Payment needs attention",
-		}[subscription.trial.stage];
+		} as const)[subscription.trial.stage];
 	}
 	if (subscription.cancelAtPeriodEnd && subscription.status !== "canceled") {
 		return "Renewal canceled";
@@ -134,7 +135,7 @@ export function subscriptionStatusLabel(
 		return "Payment needs attention";
 	if (subscription.trial?.stage === "ended") return "Access ended";
 	if (subscription.trial?.stage === "trial") return "Access active";
-	const labels: Record<string, string> = {
+	const labels: Partial<Record<string, MessageId>> = {
 		active: "Active",
 		trialing: "Access active",
 		past_due: "Payment overdue",
@@ -149,7 +150,7 @@ export function subscriptionStatusLabel(
 
 export function subscriptionDateLabel(
 	subscription: BillingSubscription,
-): string {
+): MessageId {
 	if (
 		subscription.trial?.mode === "cardless" &&
 		subscription.trial.stage !== "paid"

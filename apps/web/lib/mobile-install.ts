@@ -1,5 +1,5 @@
 import { INSTALL_HUB_PATH, installHubHref } from "./install-cta";
-import { localizedHref } from "./hreflang";
+import { localizedHref, localizedPaths } from "./hreflang";
 import type { SiteLanguage } from "./locale/site";
 import { isMobileUserAgent } from "./mobile-user-agent";
 
@@ -18,7 +18,7 @@ export function desktopInstallUrl(href: string, origin: string, locale: SiteLang
   const fallback = new URL(localizedHref(INSTALL_HUB_PATH, locale), origin);
   try {
     const target = new URL(href, origin);
-    if (target.origin !== fallback.origin || ![INSTALL_HUB_PATH,"/pt-br/extensao","/de/erweiterung"].includes(target.pathname)) {
+    if (target.origin !== fallback.origin || !Object.values(localizedPaths(INSTALL_HUB_PATH)).includes(target.pathname)) {
       return fallback.href;
     }
     const safe = new URL(installHubHref(target.searchParams.get("next")), origin);

@@ -1,3 +1,4 @@
+import { de } from "./de/history";
 import { ptBR } from "./pt-BR/history";
 import { defineMessages } from "./locale";
 
@@ -146,7 +147,7 @@ const en = {
 	progress: (value: string) => `Watch progress: ${value}`,
 };
 
-export const historyText = defineMessages(en, { "pt-BR": ptBR });
+export const historyText = defineMessages(en, { de, "pt-BR": ptBR });
 
 // Providers and older history entries can supply generic English labels.
 // Format only these exact placeholders for display. Keep titles, identifiers,

@@ -1,6 +1,6 @@
 /**
  * Interface text shared by the marketing templates, per page language.
- * English stays the default; German is the localization pilot (docs/superpowers/plans/2026-11-12-german-localization-pilot.md).
+ * English stays the default. Every supported language must supply the same labels.
  */
 export type PageLocale = import("./site").SiteLanguage;
 

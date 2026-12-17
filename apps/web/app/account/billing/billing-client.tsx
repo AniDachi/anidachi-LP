@@ -1,5 +1,7 @@
 "use client";
 import {useSiteHref} from "@/components/site-language";
+import { translator } from "@/lib/locale/messages";
+import type { SiteLanguage } from "@/lib/locale/site";
 import {useSiteLanguage} from "@/components/site-language";
 import { useTranslate } from "@/components/message";
 
@@ -85,16 +87,17 @@ function cardlessRenewalContext(subscription: BillingSubscription): string {
 
 function subscriptionPriceLabel(
 	subscription: BillingSubscription,
+	locale: SiteLanguage,
 ): string | null {
 	const price = subscription.price ?? subscription.monthlyPrice;
 	return price
-		? `${formatMonthlyPrice(price)}/${billingPeriodUnit(subscription.price?.billingPeriod ?? "monthly")}`
+		? `${formatMonthlyPrice(price, locale)}/${translator(locale)(billingPeriodUnit(subscription.price?.billingPeriod ?? "monthly"))}`
 		: null;
 }
 
-function formatDate(value: string | null, timeZone: string) {
-	if (!value || !Number.isFinite(Date.parse(value))) return "Date unavailable";
-	return new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone }).format(
+function formatDate(value: string | null, timeZone: string, locale: SiteLanguage) {
+	if (!value || !Number.isFinite(Date.parse(value))) return translator(locale)("Date unavailable");
+	return new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone }).format(
 		new Date(value),
 	);
 }
@@ -1258,11 +1261,11 @@ export function BillingView({
 										<div>
 											<h3>{PLAN_NAMES[subscription.planCode]} {tr("subscription")}</h3>
 											<p>
-												{subscriptionPriceLabel(subscription) ??
+												{subscriptionPriceLabel(subscription, displayLocale) ??
 													tr("Price unavailable")}
 											</p>
 										</div>
-										<span>{subscriptionStatusLabel(subscription)}</span>
+										<span>{tr(subscriptionStatusLabel(subscription))}</span>
 									</div>
 								))}
 							</div>
@@ -1334,7 +1337,7 @@ function SubscriptionFacts({
 		return <PaidSubscriptionFacts subscription={subscription} timeZone={timeZone} />;
 	}
 	const showTrialDeadline = inTrial || (cardless && trial.stage !== "paid");
-	const price = subscriptionPriceLabel(subscription);
+	const price = subscriptionPriceLabel(subscription, displayLocale);
 	const paymentPeriod =
 		subscription.price?.billingPeriod ??
 		(subscription.monthlyPrice ? "monthly" : "subscription");
@@ -1343,7 +1346,7 @@ function SubscriptionFacts({
 		(cardless
 			? trial.renewalState === "enabled"
 			: !subscription.cancelAtPeriodEnd)
-			? tr("First {0} payment", paymentPeriod)
+			? tr("First {0} payment", tr(paymentPeriod))
 			: tr("Plan price");
 	return (
 		<>
@@ -1354,12 +1357,12 @@ function SubscriptionFacts({
 							? inTrial
 								? tr("Access ends")
 								: tr("Access ended")
-							: subscriptionDateLabel(subscription)}
+							: tr(subscriptionDateLabel(subscription))}
 					</dt>
 					<dd>
 						{showTrialDeadline
 							? formatBillingTime(trial.endsAt, timeZone,displayLocale)
-							: formatDate(subscription.currentPeriodEnd, timeZone)}
+							: formatDate(subscription.currentPeriodEnd, timeZone, displayLocale)}
 					</dd>
 					{showTrialDeadline && (
 						<dd className="billing-timezone">{tr("Your local time")}</dd>

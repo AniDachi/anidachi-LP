@@ -1,3 +1,4 @@
+import { websiteForViewer } from "./i18n/website";
 import { richText } from "./i18n/rich";
 import { popupText } from "./i18n/popup";
 import { ArrowUpRight } from "lucide-react";
@@ -72,7 +73,7 @@ export function PopupWelcome({ active, fullscreen = false, onDismiss }: {
       </ol>
       <div className="popup-welcome-footer">
         <button type="button" className="popup-welcome-done" onClick={acknowledge}>{popupText().gotIt}</button>
-        <a className="popup-welcome-guide" href={new URL("/extension#using", WEB_HTTP_BASE).toString()} target="_blank" rel="noopener noreferrer">
+        <a className="popup-welcome-guide" href={websiteForViewer(new URL("/extension#using", WEB_HTTP_BASE))} target="_blank" rel="noopener noreferrer">
           {popupText().guide}<ArrowUpRight size={7} viewBox="6 6 12 12" strokeWidth={1.7} aria-hidden="true" />
         </a>
       </div>

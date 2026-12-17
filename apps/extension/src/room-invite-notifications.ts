@@ -1,3 +1,4 @@
+import { websiteForViewer } from "./i18n/website";
 import { startLanguageSync } from "./i18n/storage";
 import { notificationsText } from "./i18n/notifications";
 import {
@@ -566,7 +567,7 @@ export async function handleRoomInviteNotificationClick(notificationId: string):
       }),
     openPopup: (options) => chrome.action.openPopup(options),
     openWebInbox: async () => {
-      await chrome.tabs.create({ url: new URL("/account/invites", WEB_HTTP_BASE).toString() });
+      await chrome.tabs.create({ url: websiteForViewer(new URL("/account/invites", WEB_HTTP_BASE)) });
     },
   });
 }

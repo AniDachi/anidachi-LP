@@ -279,6 +279,17 @@
   color: var(--ani-text);
 }
 
+.marketing-article :is(h1, h2, p, li):lang(de) {
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 400px) {
+  .marketing-article h1:lang(de) {
+    font-size: clamp(1.75rem, 8.9vw, 2.25rem);
+  }
+}
+
 .marketing-article-updated {
   margin: 0 0 2.5rem;
   font-size: 0.875rem;

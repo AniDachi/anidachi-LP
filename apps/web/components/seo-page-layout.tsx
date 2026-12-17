@@ -1,3 +1,4 @@
+import { localizedPath } from "@/lib/hreflang";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { FAQSection, type FAQItem } from "@/components/faq-section";
@@ -86,12 +87,12 @@ export function EditorialByline({
         : null}
       {" · "}
       {t.bylineBy}{" "}
-      <Link href="/about" className="text-ani-text underline decoration-ani-line underline-offset-2 hover:text-ani-primary">
+      <Link href={localizedPath("/about", locale)} className="text-ani-text underline decoration-ani-line underline-offset-2 hover:text-ani-primary">
         AniDachi
       </Link>
       {" · "}
       <Link
-        href="/editorial-policy"
+        href={localizedPath("/editorial-policy", locale)}
         className="text-ani-text underline decoration-ani-line underline-offset-2 hover:text-ani-primary"
       >
         {t.bylineEditorialPolicy}

@@ -1,3 +1,4 @@
+import { languageAlternates } from "@/lib/hreflang";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MarketingArticle } from "@/components/marketing-article";
@@ -6,7 +7,7 @@ export const metadata: Metadata = {
   title: "Editorial Policy",
   description:
     "How AniDachi researches, updates, sources, and corrects product and watch-together guidance on anidachi.app.",
-  alternates: { canonical: "/editorial-policy" },
+  alternates: languageAlternates({ en: "/editorial-policy" }, "en"),
   openGraph: {
     images: [
       {

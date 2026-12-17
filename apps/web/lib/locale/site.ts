@@ -7,16 +7,12 @@ export type SiteLanguage = keyof typeof languages;
 export const preferenceCookie = "ani_language";
 export const visitCookie = "ani_visit_language";
 
+export const supportedLanguages = Object.keys(languages) as SiteLanguage[];
+
 export function language(value: unknown): SiteLanguage | undefined {
 	if (typeof value !== "string") return;
-	switch (value.toLowerCase()) {
-		case "en":
-			return "en";
-		case "de":
-			return "de";
-		case "pt-br":
-			return "pt-BR";
-	}
+	const normalized = value.toLowerCase();
+	return supportedLanguages.find((code) => code.toLowerCase() === normalized);
 }
 
 export function browserLanguage(header: string | null): SiteLanguage {
@@ -24,9 +20,10 @@ export function browserLanguage(header: string | null): SiteLanguage {
 		const [tag, ...params] = item.trim().split(";");
 		const q = params.find((p) => /^\s*q=/i.test(p));
 		const weight = q ? Number(q.split("=")[1]) : 1;
-		const base = tag.toLowerCase().split("-")[0];
+		const normalized = tag.replaceAll("_", "-").toLowerCase();
+		const base = normalized.split("-")[0];
 		return {
-			lang: base === "pt" ? ("pt-BR" as const) : language(base),
+			lang: language(normalized) ?? language(base) ?? (base === "pt" ? ("pt-BR" as const) : undefined),
 			weight,
 		};
 	});
@@ -38,14 +35,13 @@ export function browserLanguage(header: string | null): SiteLanguage {
 }
 
 export function pathLanguage(path: string): SiteLanguage {
-	return /^\/pt-br(?:\/|$)/.test(path)
-		? "pt-BR"
-		: /^\/de(?:\/|$)/.test(path)
-			? "de"
-			: "en";
+	return language(path.split("/", 2)[1]) ?? "en";
 }
 
-export const sharedPage = (path: string) =>
+// The post-checkout welcome reads the viewer's access and stays on one private URL.
+// The public install page at the same path has localized, indexable equivalents.
+export const sharedPage = (path: string, params?: Pick<URLSearchParams, "get">) =>
+	(path === "/extension" && params?.get("welcome") === "1") ||
 	/^\/(account|login|room|room-code|friend|friends|checkout|success|uninstall|contact|feature-requests|extension\/(connect|logout))(\/|$)/.test(
 		path,
 	);
