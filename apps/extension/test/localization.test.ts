@@ -52,6 +52,7 @@ describe("extension language", () => {
 	it("checks translated keys and parameters and keeps a runtime fallback", () => {
 		const en = { join: "Join", count: (n: number) => `${n} people` };
 		const messages = defineMessages(en, {
+			ko: { join: "참여", count: (n) => String(n) },
 			fr: { join: "Rejoindre", count: (n) => String(n) },
 			es: { join: "Unirme", count: (n) => String(n) },
 			de: { join: "Beitreten", count: (n) => String(n) },
@@ -62,10 +63,10 @@ describe("extension language", () => {
 		// @ts-expect-error Missing enabled domains are rejected even though runtime falls back.
 		expect(defineMessages(en, {})("pt-BR")).toBe(en);
 		// @ts-expect-error A shipped translation must supply every English key.
-		const incomplete = defineMessages(en, { de: en, es: en, fr: en, "pt-BR": { join: "Entrar" } });
+		const incomplete = defineMessages(en, { de: en, es: en, fr: en, ko: en, "pt-BR": { join: "Entrar" } });
 		expect(incomplete("pt-BR").count(3)).toBe("3 people");
 		// @ts-expect-error Formatters must accept the same arguments.
-		defineMessages(en, { de: en, es: en, fr: en, "pt-BR": { join: "Entrar", count: (n: string) => n } });
+		defineMessages(en, { de: en, es: en, fr: en, ko: en, "pt-BR": { join: "Entrar", count: (n: string) => n } });
 	});
 
 	it("preserves names, leading zeroes, and English count and time labels", () => {
@@ -81,7 +82,7 @@ describe("extension language", () => {
 });
 
 it("describes diagnostic export modes in the selected language", () => {
-	for (const locale of ["de", "es", "fr", "pt-BR"] as const) {
+	for (const locale of ["de", "es", "fr", "ko", "pt-BR"] as const) {
 		const copy = settingsText(locale);
 		expect(copy.diagnostics("light")).not.toBe(copy.diagnostics("full"));
 		for (const mode of ["light", "full"]) {
@@ -129,4 +130,17 @@ it("uses French across regions and preserves manual choices, names and leading z
 	expect(friendsText("fr").friendCount(1)).toBe("1 ami");
 	expect(friendsText("fr").friendCount(2)).toBe("2 amis");
 	expect(historyText("fr").duration(98)).toBe("1 h 38 min");
+});
+
+it("uses Korean consistently for regional settings, names, counters and room codes", () => {
+	for (const tag of ["ko", "ko-KR", "KO_kr"]) {
+		expect(resolveLocale("auto", tag)).toBe("ko");
+		expect(resolveLocale("es", tag)).toBe("es");
+	}
+	expect(resolveLocale("ko", "en-US")).toBe("ko");
+	expect(roomText("ko").copyDigits("001 023")).toBe("방 코드 001 023 복사");
+	expect(notificationsText("ko").together("지민 & Zoé")).toContain("지민 & Zoé");
+	expect(friendsText("ko").friendCount(2)).toBe("친구 2명");
+	expect(historyText("ko").duration(98)).toBe("1시간 38분");
+	expect(historyText("ko").duration(60)).toBe("1시간");
 });

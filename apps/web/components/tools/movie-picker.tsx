@@ -23,7 +23,7 @@ import {
   type MovieFilters,
 } from "@/lib/movie-picker";
 import { episodeText, filterSeries, seriesFromOldHash, type Series, type SeriesFilters } from "@/lib/anime-picker";
-import { animeDe, animeEs, animeFr, animePt, movieDe, movieEs, movieFr, moviePt, pickerCopy, type PickerLocale } from "@/lib/locale/picker";
+import { animeDe, animeEs, animeFr, animeKo, animePt, movieDe, movieEs, movieFr, movieKo, moviePt, pickerCopy, type PickerLocale } from "@/lib/locale/picker";
 import { localizedPath } from "@/lib/hreflang";
 import { SUPPORTED_PLATFORMS } from "@/lib/product-facts";
 import { WATCHROOM_CTA, type Watchroom } from "@/lib/watchroom-cta";
@@ -231,8 +231,8 @@ const SPANISH_ANIME_KIT = { ...ANIME_KIT, ...animeEs };
 const GERMAN_MOVIE_KIT = { ...MOVIE_KIT, ...movieDe };
 const GERMAN_ANIME_KIT = { ...ANIME_KIT, ...animeDe };
 
-const movieKits = { en: MOVIE_KIT, de: GERMAN_MOVIE_KIT, es: SPANISH_MOVIE_KIT, fr: { ...MOVIE_KIT, ...movieFr }, "pt-BR": { ...MOVIE_KIT, ...moviePt } };
-const animeKits = { en: ANIME_KIT, de: GERMAN_ANIME_KIT, es: SPANISH_ANIME_KIT, fr: { ...ANIME_KIT, ...animeFr }, "pt-BR": { ...ANIME_KIT, ...animePt } };
+const movieKits = { en: MOVIE_KIT, de: GERMAN_MOVIE_KIT, es: SPANISH_MOVIE_KIT, ko: { ...MOVIE_KIT, ...movieKo }, fr: { ...MOVIE_KIT, ...movieFr }, "pt-BR": { ...MOVIE_KIT, ...moviePt } };
+const animeKits = { en: ANIME_KIT, de: GERMAN_ANIME_KIT, es: SPANISH_ANIME_KIT, ko: { ...ANIME_KIT, ...animeKo }, fr: { ...ANIME_KIT, ...animeFr }, "pt-BR": { ...ANIME_KIT, ...animePt } };
 
 export function MoviePicker(props: PickerProps<Movie, MovieListId>) {
   return <Picker kit={movieKits[props.locale ?? "en"]} {...props} />;
@@ -525,6 +525,8 @@ function Picker<T extends Entry>({
   const platform = SUPPORTED_PLATFORMS.find((item) => item.id === chosen);
   const guide = current ? kit.guide(current) : undefined;
   const room = kit.services.find((item) => item.id === chosen)?.room;
+  const count = ready ? pool.length : total;
+  const noun = kit.nouns[count === 1 ? 0 : 1];
 
   return (
     <section data-movie-picker aria-labelledby="movie-picker-heading" className={styles.scene}>
@@ -585,7 +587,7 @@ function Picker<T extends Entry>({
             ) : null}
           </div>
           <span className={styles.count}>
-            {(ready ? pool.length : total).toLocaleString(locale)} {kit.nouns[ready && pool.length === 1 ? 0 : 1]}
+            {locale === "ko" ? `${noun} ${count.toLocaleString(locale)}편` : `${count.toLocaleString(locale)} ${noun}`}
           </span>
         </div>
 

@@ -112,6 +112,7 @@ describe("time-zone switch", () => {
     assert.equal(presetForZone("Europe/Madrid", CRUNCHYROLL_WEEK)?.id, "cet");
     assert.equal(presetForZone("Europe/Dublin", CRUNCHYROLL_WEEK)?.id, "uk");
     assert.equal(presetForZone("Asia/Tokyo", CRUNCHYROLL_WEEK)?.id, "jst");
+    assert.equal(presetForZone("Asia/Seoul", CRUNCHYROLL_WEEK)?.id, "kst");
     assert.equal(presetForZone("Australia/Sydney", CRUNCHYROLL_WEEK), undefined);
   });
 

@@ -98,6 +98,8 @@ export function hreflangPairFor(path: string): HreflangPair | undefined {
 
 // One table per translated locale. The same lookup drives navigation, alternates and sitemap.
 const translations = {
+	// Use stable ASCII slugs under the Korean prefix for every shared public page.
+	ko: Object.fromEntries(HREFLANG_PAIRS.map(({ en }) => [en, en === "/" ? "/ko" : "/ko" + en])),
 	fr: {
 		"/": "/fr",
 		"/netflix-watch-party": "/fr/regarder-netflix-ensemble",

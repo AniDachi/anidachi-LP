@@ -42,6 +42,13 @@ const stepsDe = [
   { icon: MessageSquare, title: "Zusammen schauen", description: "Schaut synchron, chattet und reagiert gemeinsam." },
 ];
 
+const stepsKo = [
+  { icon: Chrome, title: "AniDachi 설치", description: "Chrome 웹 스토어에서 Chrome에 확장 프로그램을 추가하세요." },
+  { icon: LogIn, title: "로그인", description: "Chrome 도구 모음에서 AniDachi를 열고 로그인하세요." },
+  { icon: Users, title: "방 만들기", description: "방 탭에서 플랫폼을 선택하고 ‘방 만들기’를 누르세요. 플레이어에서도 만들 수 있습니다." },
+  { icon: Play, title: "친구 초대", description: "링크나 6자리 코드를 보내세요. 친구는 방 탭이나 AniDachi 사이트에서 코드를 입력할 수 있습니다." },
+  { icon: MessageSquare, title: "함께 보기", description: "영상을 재생하고 친구와 채팅하거나 리액션을 보내세요." },
+];
 const stepsFr = [
   { icon: Chrome, title: "Installe AniDachi", description: "Ajoute l’extension à Chrome depuis le Chrome Web Store." },
   { icon: LogIn, title: "Connecte-toi", description: "Ouvre AniDachi dans la barre d’outils de Chrome et connecte-toi." },
@@ -49,6 +56,7 @@ const stepsFr = [
   { icon: Play, title: "Invite tes amis", description: "Envoie le lien ou le code à six chiffres. Tes amis peuvent saisir le code dans l’onglet Salon ou sur le site AniDachi." },
   { icon: MessageSquare, title: "Regardez ensemble", description: "Lance la vidéo pour tout le monde, discute et envoie des réactions pendant la séance." },
 ];
+export const howToStepsKo = stepsKo.map(({ title: name, description: text }) => ({ name, text }));
 export const howToStepsFr = stepsFr.map(({ title: name, description: text }) => ({ name, text }));
 
 const stepsEs = [
@@ -69,6 +77,7 @@ const stepsPt = [
 ];
 export const howToStepsPt = stepsPt.map(({title:name,description:text})=>({name,text}));
 const COPY = {
+  ko: { heading: "AniDachi 사용 방법", storeBefore: "설치 페이지", asyncTitle: "나중에 보기", soon: "출시 예정", asyncBody: "친구들이 본 영상을 내 일정에 맞춰 시청하세요." },
   fr: { heading: "Comment fonctionne AniDachi", storeBefore: "Installe l’extension depuis le", asyncTitle: "En différé", soon: "Bientôt disponible", asyncBody: "Rattrape les séances de tes amis à ton rythme." },
   es: { heading: "Cómo funciona AniDachi", storeBefore: "Instala la extensión desde", asyncTitle: "A tu ritmo", soon: "Próximamente", asyncBody: "Ponte al día con tus amigos cuando quieras." },
   "pt-BR":{heading:"Como funciona o AniDachi",storeBefore:"Instale a extensão pela",asyncTitle:"Assista no seu tempo",soon:"Em breve",asyncBody:"Acompanhe seus amigos no seu ritmo."},
@@ -78,7 +87,7 @@ const COPY = {
 
 export function HowItWorks({ locale = "en" }: { locale?: PageLocale } = {}) {
   const copy = COPY[locale];
-  const list = { en: steps, de: stepsDe, fr: stepsFr, es: stepsEs, "pt-BR": stepsPt }[locale];
+  const list = { en: steps, de: stepsDe, ko: stepsKo, fr: stepsFr, es: stepsEs, "pt-BR": stepsPt }[locale];
   return (
     <section id="how-it-works" className="bg-ani-canvas py-16 lg:py-24">
       <div className="container mx-auto px-4">
@@ -114,7 +123,7 @@ export function HowItWorks({ locale = "en" }: { locale?: PageLocale } = {}) {
                 <p className="text-[0.95rem] leading-relaxed text-ani-muted">
                   {i === 0 ? (
                     <>
-                      {copy.storeBefore}{" "}
+                      {locale !== "ko" && <>{copy.storeBefore}{" "}</>}
                       <InstallLink
                         href={chromeWebStoreUrlFor(locale)}
                         storePlacement="home_how_it_works"
@@ -122,8 +131,8 @@ export function HowItWorks({ locale = "en" }: { locale?: PageLocale } = {}) {
                         rel="noopener noreferrer"
                         className="font-medium text-ani-progress underline-offset-4 hover:underline"
                       >
-                        Chrome Web Store
-                      </InstallLink>.
+                        {locale === "ko" ? "Chrome 웹 스토어" : "Chrome Web Store"}
+                      </InstallLink>{locale === "ko" ? "에서 확장 프로그램을 설치하세요." : "."}
                     </>
                   ) : (
                     step.description

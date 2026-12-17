@@ -1,4 +1,4 @@
-# German, Spanish and French website and extension candidate
+# German, Spanish, French and Korean website and extension candidate
 
 This local candidate extends the [website language plan](2026-12-09-website-localization.md) and supersedes the limited scope of the [German pilot](2026-11-12-german-localization-pilot.md). Public and Store publication are separate decisions.
 
@@ -30,3 +30,10 @@ This local candidate extends the [website language plan](2026-12-09-website-loca
 - Check /fr, /fr/extension, /fr/tarifs, /room-code?lang=fr and the picker pages. Verify links both ways and compare installation instructions with the loaded extension. Check manual language persistence separately from the browser default and the streaming service language.
 - Apply `20261217130000_french_site_language.sql` after the Spanish migration. It accepts fr in `users_site_locale_check` without rewriting accounts. Verify a saved account preference on gated staging. French uses USD. New French checkout reservations store `pricingReturn` as `fr_v1` and return to /fr/tarifs with the selected billing period on cancellation. Older retries retain the original parameters.
 - Keep deployment limited to staging pending the combined multilingual release. To roll back, restore the previous extension and web build, preserving the expanded database constraint and the fr_v1 mapping through the retry window. Keep saved language choices intact.
+
+## Korean coverage and release checks
+
+- Use `ko` (한국어) for the site and extension. Accept browser variants such as `ko-KR` and `KO_kr`. The 26 translated public routes use `/ko` plus the English path, with the homepage at `/ko`. Keep originals for third-party titles, untranslated editorial articles, user messages and diagnostics. Use Korean for product screens, account and invitation flows, sign-in and installation emails, the seven streaming guides, tool controls and Store copy.
+- Check /ko, /ko/extension, /ko/pricing, /room-code?lang=ko and all four pickers. Verify the language switcher, reciprocal alternates, Korean word wrapping, 6-digit codes starting with zero, and Chrome automatic/manual selection after restart. Check the guide against the extension’s actual controls. Keep provider preferences independent.
+- Apply `20261217190000_korean_site_language.sql` after the French migration. This extends `users_site_locale_check` without rewriting accounts. Verify a saved Korean preference on gated staging. Keep USD pricing and existing entitlements. New Korean checkout reservations use `ko_v1` for cancellation back to /ko/pricing with the selected period. Preserve original parameters on older retries.
+- Deliver only to staging. For rollback restore the prior extension and web build, retain the expanded database constraint and saved choices, and keep the ko_v1 mapping available throughout the retry window. Native review of billing, policy and listing copy and a separate release decision remain before public or Store publication.

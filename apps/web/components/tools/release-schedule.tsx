@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   DEFAULT_ZONE,
-  ZONE_PRESETS,
+  SCHEDULE_ZONE_PRESETS,
   groupByLocalDay,
   presetForZone,
   slotAnchor,
@@ -30,6 +30,12 @@ const LABELS = {
     untilLoaded: " até o navegador identificar seu fuso horário",
     next: "Próximo lançamento", passed: "O horário previsto já passou",
   },
+  ko: {
+    // Node and Chromium translate Korean day periods differently during hydration.
+    intl: "ko-KR-u-hc-h23", myTime: "내 시간", timeZone: "시간대", shownIn: "표시 시간대",
+    untilLoaded: " (기기의 시간대를 확인하는 중입니다)",
+    next: "다음 공개", passed: "예정 시각이 지났습니다",
+  },
   fr: {
     intl: "fr-FR", myTime: "Mon heure", timeZone: "Fuseau horaire", shownIn: "Horaires en",
     untilLoaded: " en attendant la détection de ton fuseau horaire",
@@ -52,6 +58,8 @@ const LABELS = {
 } as const;
 
 function zoneName(timeZone: string, intl: string): string {
+  // ICU versions disagree on the Korean name of the server's initial time zone.
+  if (intl === LABELS.ko.intl && timeZone === DEFAULT_ZONE) return "미국 동부 시간";
   const part = new Intl.DateTimeFormat(intl, { timeZone, timeZoneName: "long" })
     .formatToParts(new Date())
     .find((p) => p.type === "timeZoneName");
@@ -127,7 +135,7 @@ export function ReleaseSchedule({
     storeZone(zone);
   };
   const options = [
-    ...ZONE_PRESETS.map((preset) => ({ label: preset.label, timeZone: preset.timeZone })),
+    ...SCHEDULE_ZONE_PRESETS,
     ...(localZone ? [{ label: t.myTime, timeZone: localZone }] : []),
   ];
 

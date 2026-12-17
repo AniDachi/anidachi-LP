@@ -72,8 +72,8 @@ export function AccountOverview({
           <div>
             <h2>{tr("Friends & Groups")}</h2>
             <p>
-              {friendCount} {tr("friend")}{friendCount === 1 ? "" : "s"} · {groupCount}{" "}
-              {tr("group")}{groupCount === 1 ? "" : "s"}
+              {tr(friendCount === 1 ? "{0} friend" : "{0} friends", friendCount)} ·{" "}
+              {tr(groupCount === 1 ? "{0} group" : "{0} groups", groupCount)}
             </p>
           </div>
           <ArrowRight aria-hidden />

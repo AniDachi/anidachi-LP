@@ -1,5 +1,6 @@
 import { de } from "./de/settings";
 import { es } from "./es/settings";
+import { ko } from "./ko/settings";
 import { fr } from "./fr/settings";
 import { ptBR } from "./pt-BR/settings";
 import { defineMessages } from "./locale";
@@ -99,4 +100,4 @@ const en = {
 	debugNote: "Debug logging is temporarily always on. Media transport is P2P-only.",
 };
 
-export const settingsText = defineMessages(en, { de, es, fr, "pt-BR": ptBR });
+export const settingsText = defineMessages(en, { de, es, fr, ko, "pt-BR": ptBR });

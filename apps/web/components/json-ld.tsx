@@ -81,6 +81,13 @@ const appCopy = {
     free: "Unirse es gratis. Con Free puedes organizar salas de hasta cuatro personas durante 30 minutos al día.",
     monthly: (plan: string) => "Suscripción mensual a " + plan + ". También puedes elegir la facturación anual en Precios.",
   },
+  ko: {
+    sync: "재생 동기화 지원 서비스 ",
+    features: ["채팅 및 리액션", "음성 및 영상 통화", "링크로 초대", "개인 시청 기록"],
+    description: "친구와 영화와 드라마를 같은 장면부터 보며 채팅과 통화를 즐기세요. Free에서는 하루 30분씩 최대 4명이 함께 시청합니다. 기록을 저장하려면 Plus 또는 Pro를 이용하고 확장 프로그램에서 저장을 허용하세요.",
+    free: "친구의 방에 무료로 참여하세요. Free에서는 매일 30분씩 최대 4명이 참여하는 방을 만들 수 있습니다.",
+    monthly: (plan: string) => "월간 구독 " + plan + ". 연간 결제도 가능합니다.",
+  },
   fr: {
     sync: "Lecture synchronisée sur ",
     features: ["Chat et réactions", "Appels audio et vidéo", "Invitations par lien", "Historique personnel"],

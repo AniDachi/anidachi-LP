@@ -171,7 +171,7 @@ export function HubLandingLayout({
               finePrint={heroFinePrint}
               demoHref="#product-demo"
               align="center"
-              ctaLabel={heroCtaLabel ?? (de ? DE_INSTALL_CTA_LABEL : pt ? "Adicionar ao Chrome" : locale === "fr" ? "Ajouter à Chrome" : locale === "es" ? "Añadir a Chrome" : undefined)}
+              ctaLabel={heroCtaLabel ?? (de ? DE_INSTALL_CTA_LABEL : pt ? "Adicionar ao Chrome" : locale === "ko" ? "Chrome에 추가" : locale === "fr" ? "Ajouter à Chrome" : locale === "es" ? "Añadir a Chrome" : undefined)}
               ctaHref={localizedPath("/extension", locale)}
               worksOn={heroWorksOn}
               worksOnLabel={heroWorksOnLabel}

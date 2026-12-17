@@ -6,7 +6,7 @@ import { localizedPath } from "@/lib/hreflang";
 import type { ReactNode } from "react";
 import { SUPPORTED_PLATFORMS, platformGuidePath } from "@/lib/product-facts";
 
-export function PlatformLinks({ current, locale, hulu }: { current?: string; locale: "es" | "fr" | "pt-BR"; hulu: string }) {
+export function PlatformLinks({ current, locale, hulu }: { current?: string; locale: "es" | "fr" | "ko" | "pt-BR"; hulu: string }) {
   return (
     <ul className="list-disc space-y-2 pl-6">
       {SUPPORTED_PLATFORMS.filter((platform) => platform.hubPath !== current).map((platform) => (
@@ -37,7 +37,7 @@ export function WatchGuideLayout({
   locale, home, steps, faq, headings, children,
 }: {
   guide: WatchGuideProps;
-  locale: "es" | "fr" | "pt-BR";
+  locale: "es" | "fr" | "ko" | "pt-BR";
   home: string;
   steps: { name: string; text: string }[];
   faq: { question: string; answer: string }[];

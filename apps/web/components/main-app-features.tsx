@@ -7,6 +7,19 @@ import { ArrowDown, Plus } from "lucide-react";
 import type { PageLocale } from "@/lib/locale/ui-strings";
 
 const COPY = {
+	ko: {
+		title: "매일 30분 무료.",
+		accent: "친구는 무료로 참여해요.",
+		body: "본인을 포함해 최대 4명이 함께 볼 수 있는 방을 만드세요. Plus 또는 Pro로 시간 제한 없이 더 많은 친구를 초대할 수 있습니다.",
+		planLink: "요금제 찾기",
+		access: "각자 AniDachi 확장 프로그램을 설치하고 영상을 재생할 수 있어야 합니다.",
+		figure: "유료 요금제별 참여 인원",
+		selector: "요금제를 선택해 참여 인원을 확인하세요",
+		host: "방장",
+		friendsJoin: "친구는",
+		free: "무료 참여",
+		caption: (plan: string, guests: number) => plan + "에서는 방장 외에 최대 " + guests + "명이 무료로 참여할 수 있습니다.",
+	},
 	fr: {
 		title: "30 minutes gratuites par jour.",
 		accent: "Tes amis te rejoignent gratuitement.",

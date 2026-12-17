@@ -160,6 +160,74 @@ export const animeEs = {
   guide: () => undefined,
 };
 
+const koLabels: Record<string, string> = {
+  Genre: "장르", Animation: "애니메이션", Musical: "뮤지컬", Isekai: "이세계", Action: "액션", Adventure: "모험", Comedy: "코미디", Family: "가족", Fantasy: "판타지",
+  Horror: "공포", "Sci-fi": "SF", "War/Western": "전쟁/서부극", Drama: "드라마", Romance: "로맨스",
+  "Thriller/Crime": "스릴러/범죄", Sports: "스포츠", "Live action": "실사",
+  "Mystery/Thriller": "미스터리/스릴러", "Slice of life": "일상", Pixar: "픽사",
+  "Disney animation": "디즈니 애니메이션", "Before 1990": "1990년 이전",
+  "Under 90 min": "90분 미만", "90 to 120 min": "90~120분", "Over 120 min": "120분 초과",
+  "Up to 13 episodes": "13화 이하", "14 to 26 episodes": "14~26화",
+  "27 to 100 episodes": "27~100화", "Over 100 episodes": "100화 초과",
+  "G only": "G만", "PG or lower": "PG 이하", "PG-13 or lower": "PG-13 이하",
+};
+function koLabel(value: string) {
+  return koLabels[value] ?? value.replace(/^(\d{4})s$/, "$1년대");
+}
+function koEpisodes(s: Series) {
+  return s.episodes.toLocaleString("ko") + "화" + (s.ongoing ? " 이상" : "");
+}
+const ko: typeof en = {
+  option: koLabel,
+  onlyMatch: "조건에 맞는 작품이 하나뿐입니다. 조건을 넓혀 보세요.",
+  accept: (name) => "좋아! 우리 같이 ‘" + name + "’ 보자!",
+  offer: (name, invite) => invite + " · " + name + ". 같이 볼래? 다른 걸 고를까?",
+  accepted: "답변을 복사했습니다. 채팅에 붙여넣어 수락해 주세요.",
+  copied: () => "링크와 제목을 복사했습니다. 친구가 제안을 수락하거나 작품을 제외할 수 있습니다.",
+  manual: "이 문구를 복사해 친구에게 보내세요.",
+  watchTogether: "친구와 함께 보기", watch: "시청하기", startOver: "처음부터",
+  again: "다시 뽑기", roll: "주사위 굴리기", keep: "수락하고 답장", send: "공유",
+  collection: "컬렉션", anyGenre: "모든 장르", anyCollection: "모든 컬렉션",
+  decade: "연대", anyDecade: "모든 연대", length: "길이", anyLength: "모든 길이",
+  age: "관람 등급", rating: "등급", anyRating: "모든 등급",
+  kept: "친구가 이 작품을 수락했어요", offered: "친구가 이 작품을 제안했어요",
+  result: "추천 작품", prompt: "오늘은 뭘 볼까요?",
+  empty: () => "조건에 맞는 작품이 없습니다", widen: () => "조건을 넓히거나 전체 작품에서 다시 시작하세요.",
+  failed: () => "목록을 불러오지 못했습니다. 페이지를 새로고침하세요.",
+  link: "추천 작품 링크", hidden: "이 필터를 사용하면 목록에 미국 관람 등급이 없는 영화는 제외됩니다.",
+  veto: "제외", vetoed: "제외한 작품", clear: "제외 취소",
+  watchTitle: (title) => "친구와 ‘" + title + "’ 함께 보기",
+  price: "Free에서는 하루 30분 동안 최대 4명이 함께 볼 수 있습니다. Plus와 Pro는 하루 시간 제한이 없습니다. 친구는 무료로 참여합니다.",
+  plans: "요금제 보기", where: "어디에서 시청할까요?",
+  access: (platform) => "실시간 제공 여부는 확인하지 않습니다. 모두 " + platform + "에서 이 작품을 재생할 수 있는지 먼저 확인하세요.",
+  install: "컴퓨터의 Chrome에 AniDachi를 설치하세요.",
+  open: (title, platform, hulu) => (hulu ? "Disney+의 Hulu 메뉴" : platform) + "에서 ‘" + title + "’ 작품을 여세요. 각자 시청 권한이 있어야 합니다.",
+  create: "플레이어에서 방을 만들고 친구에게 링크를 보내세요. AniDachi가 재생을 동기화합니다.",
+  cta: () => "AniDachi 설치",
+};
+const koSummaries: Record<string, string> = {
+  q208108: "조종사와 의사, 변호사로 신분을 위장한 청년을 FBI 요원이 뒤쫓습니다.",
+  q170035: "요리에 열정이 넘치는 쥐와 주방 보조 청년이 파리의 유명 레스토랑에서 힘을 합칩니다.",
+  q111433290: "괴물 사냥꾼과 몰래 배에 올라탄 소녀가 거대한 생명체를 찾아 바다로 떠납니다.",
+  t209867: "동료들을 먼저 떠나보낸 엘프가 그들을 더 깊이 이해하기 위해 새로운 여정에 나섭니다.",
+};
+export const movieKo = {
+  nouns: ["영화", "영화"] as [string, string],
+  invite: "함께 볼 영화 추천",
+  facts: (m: Movie) => [m.year, m.minutes + "분", m.rating, koLabel(m.genre)],
+  announce: (m: Movie) => "추천 영화 · " + m.title + " (" + m.year + ")",
+  runtime: (m: Movie) => "상영 시간은 " + m.minutes + "분입니다.",
+  summary: (m: Movie) => koSummaries[m.id] ?? "이 영화를 보려면 " + m.minutes + "분이 필요합니다.",
+};
+export const animeKo = {
+  nouns: ["애니메이션", "애니메이션"] as [string, string],
+  invite: "함께 볼 애니메이션 추천",
+  facts: (s: Series) => [s.year, koEpisodes(s), s.genres.map(koLabel).join(", ")],
+  announce: (s: Series) => "추천 애니메이션 · " + s.title + " (" + s.year + "), " + koEpisodes(s),
+  runtime: () => "보통 한 편에 약 24분입니다.",
+  summary: (s: Series) => koSummaries[s.id] ?? (s.ongoing ? "방영 중이거나 새 에피소드가 예정된 작품입니다." : "하루 세 편씩 보면 " + Math.ceil(s.episodes / 3) + "일이 걸립니다."),
+  guide: () => undefined,
+};
 const frLabels: Record<string, string> = {
   Genre: "Genre", Adventure: "Aventure", Comedy: "Comédie", Family: "Famille", Fantasy: "Fantastique",
   Horror: "Horreur", "Sci-fi": "Science-fiction", "War/Western": "Guerre ou western", Drama: "Drame",
@@ -298,7 +366,7 @@ export const animePt = {
   summary: (s: Series) => ptSummaries[s.id] ?? (s.ongoing ? "A série está em andamento ou tem novos episódios anunciados." : "A três episódios por noite, você termina em " + Math.ceil(s.episodes / 3) + (s.episodes > 3 ? " noites." : " noite.")),
   guide: () => undefined,
 };
-export const pickerCopy = { en, de, es, fr, "pt-BR": pt };
+export const pickerCopy = { en, de, es, fr, ko, "pt-BR": pt };
 export type PickerLocale = keyof typeof pickerCopy;
 
 export const movieDe = {

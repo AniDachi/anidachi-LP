@@ -21,6 +21,9 @@ import { installLinkEmail } from "../install-link-email";
 import { de as germanRoom } from "../../../extension/src/i18n/de/room";
 import { fr as frenchRoom } from "../../../extension/src/i18n/fr/room";
 import { fr as frenchHistory } from "../../../extension/src/i18n/fr/history";
+import { ko as koreanRoom } from "../../../extension/src/i18n/ko/room";
+import { ko as koreanHistory } from "../../../extension/src/i18n/ko/history";
+import { koreanMetadata } from "./ko-metadata";
 import { frenchMetadata } from "./fr-metadata";
 import { es as spanishRoom } from "../../../extension/src/i18n/es/room";
 import { es as spanishHistory } from "../../../extension/src/i18n/es/history";
@@ -82,7 +85,7 @@ test("the website and extension agree on supported languages and personal destin
 	}
 });
 test("browser locale detection agrees with the extension for a single language", () => {
-	for (const tag of ["en-GB", "de-CH", "fr-CA", "es-419", "pt-BR", "PT_br", "pt-PT", "pt", "pt-AO", "it"]) {
+	for (const tag of ["ko-KR", "KO_kr", "en-GB", "de-CH", "fr-CA", "es-419", "pt-BR", "PT_br", "pt-PT", "pt", "pt-AO", "it"]) {
 		assert.equal(browserLanguage(tag), resolveLocale("auto", tag), tag);
 	}
 });
@@ -202,4 +205,28 @@ test("localized transactional messages retain expiry, validated code and the sto
 	assert.match(installLinkEmail("de").text, /chromewebstore.google.com/);
 	assert.match(installLinkEmail("pt-BR").html, /Instalar o AniDachi/);
 	assert.match(installLinkEmail("pt-BR").text, /chromewebstore.google.com/);
+});
+
+test("Korean choices, help, personal links and transactional emails agree", () => {
+	for (const tag of ["ko", "ko-KR", "KO_kr"]) assert.equal(browserLanguage(tag), "ko");
+	assert.equal(browserLanguage("ko;q=0,fr-CA"), "fr");
+	assert.equal(requestLanguageFromHeaders(new Headers({ "accept-language": "fr" }), "ko"), "ko");
+	assert.equal(switchPath("/fr/tarifs", "?billing=monthly", "#plus", "ko"), "/ko/pricing?billing=monthly#plus");
+	assert.equal(switchPath("/extension", "?welcome=1", "#using", "ko"), "/extension?welcome=1&lang=ko#using");
+	assert.equal(switchPath("/room-code", "?code=001234", "", "ko"), "/room-code?code=001234&lang=ko");
+	assert.equal(koreanMetadata("/pricing", "요금제", "요금제 비교").alternates?.canonical, "/ko/pricing");
+	const tr = translator("ko");
+	assert.equal(tr("{0} friends", 5), "친구 5명");
+	assert.equal(tr("Up to {0} friends", 5), "친구 최대 5명");
+	assert.equal(tr("{0} groups", 2), "그룹 2개");
+	assert.equal(translator("de")("{0} groups", 2), "2 Gruppen");
+	assert.ok(tr("Click the AniDachi capsule. If playback is blocked, click Resume sync.").includes(koreanRoom.resumeSync));
+	assert.ok(tr("Turn on Allow recording in AniDachi, then start watching. Your progress will appear here.").includes(koreanHistory.save));
+	const mail = emailCodeMessage("001237", "ko");
+	for (const body of [mail.html, mail.text]) {
+		assert.match(body, /001237/);
+		assert.match(body, /10분/);
+		assert.match(body, /절대/);
+	}
+	assert.match(installLinkEmail("ko").text, /AniDachi 설치/);
 });
