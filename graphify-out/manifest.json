@@ -12522,9 +12522,9 @@
     "semantic_hash": ""
   },
   "apps/web/lib/locale/de-extension.ts": {
-    "mtime": 1797475175.3167877,
-    "seen": 1797476848.190773,
-    "ast_hash": "62d911f8a3d60cfc0672ac287dc600da",
+    "mtime": 1797478432.7762232,
+    "seen": 1797478449.3254158,
+    "ast_hash": "22f6af7a5b0047ce1a7719d3e1bf83f9",
     "semantic_hash": ""
   },
   "apps/extension/src/source-adapters/primevideo/catalog-episodes.ts": {
@@ -15372,15 +15372,15 @@
     "semantic_hash": ""
   },
   "apps/extension/src/i18n/de/settings.ts": {
-    "mtime": 1797474815.9872303,
-    "seen": 1797476848.1906078,
-    "ast_hash": "4070d108b1d47c1f46fbf3b95592db99",
+    "mtime": 1797478432.7759519,
+    "seen": 1797478449.325405,
+    "ast_hash": "a5aa3540e8cb79a93b762828132dfa6b",
     "semantic_hash": ""
   },
   "apps/extension/src/i18n/de/tour.ts": {
-    "mtime": 1797474816.0297353,
-    "seen": 1797476848.190609,
-    "ast_hash": "e8a7e3db3537cfad2ea04a5f7dc4c40f",
+    "mtime": 1797478432.7760937,
+    "seen": 1797478449.325412,
+    "ast_hash": "dce2823c076e76f96bd3d583d8d811a7",
     "semantic_hash": ""
   },
   "apps/web/app/de/anleitungen/page.tsx": {

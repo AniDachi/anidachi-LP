@@ -41,7 +41,7 @@ export const deExtensionUsingSteps = [
   },
   {
     name: "Oberfläche",
-    text: "Lege unter „Einstellungen → Anzeige“ fest, wann die Steuerung erscheint. „Automatisch ausblenden“ zeigt die Kapsel, wenn du in die Nähe des Player-Rands kommst. „Intelligent“ zeigt die Teilnehmer, wenn jemand spricht oder du über den Rand fährst.",
+    text: "Lege unter „Einstellungen → Anzeige“ fest, wann die Steuerung erscheint. Mit „Automatisch“ erscheint die Kapsel, wenn du den Mauszeiger zum Rand des Players bewegst. „Intelligent“ zeigt die Teilnehmer, wenn jemand spricht oder du über den Rand fährst.",
   },
   {
     name: "Raum",

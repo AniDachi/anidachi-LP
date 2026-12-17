@@ -43,7 +43,7 @@ Noch ${minutes} ${minutes === 1 ? "Minute" : "Minuten"} für bis zu 4 Personen.`
 	hideCapsule: "Du kannst das Menü ausblenden",
 	settings: "Einstellungen",
 	interface: "Anzeige",
-	autoHide: "Automatisch ausblenden",
+	autoHide: "Automatisch",
 	step: (current: number, total: number) => `Schritt ${current} von ${total}`,
 	skip: "Tour überspringen",
 	you: "Du",

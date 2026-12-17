@@ -65,7 +65,7 @@ export const de = {
 	watchScene: "Schau dir die Szene an.",
 	you: "Du",
 	closeCall: "Das war knapp.",
-	autoHide: "Automatisch ausblenden",
+	autoHide: "Automatisch",
 	smart: "Intelligent",
 	alwaysVisible: "Immer sichtbar",
 	mainControl: "Hauptmenü",
