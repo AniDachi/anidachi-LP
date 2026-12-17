@@ -25,6 +25,11 @@ const LABELS = {
     next: "Next scheduled:",
     passed: "Scheduled time passed",
   },
+  fr: {
+    intl: "fr-FR", myTime: "Mon heure", timeZone: "Fuseau horaire", shownIn: "Horaires en",
+    untilLoaded: " en attendant la détection de ton fuseau horaire",
+    next: "Prochaine sortie", passed: "L’heure prévue est passée",
+  },
   es: {
     intl: "es", myTime: "Mi hora", timeZone: "Zona horaria", shownIn: "Horarios en",
     untilLoaded: " hasta que el navegador detecte tu zona horaria",

@@ -1,4 +1,4 @@
-# German and Spanish website and extension candidate
+# German, Spanish and French website and extension candidate
 
 This local candidate extends the [website language plan](2026-12-09-website-localization.md) and supersedes the limited scope of the [German pilot](2026-11-12-german-localization-pilot.md). Public and Store publication are separate decisions.
 
@@ -23,3 +23,10 @@ This local candidate extends the [website language plan](2026-12-09-website-loca
 - Test /es, /es/extension, /es/precios, /room-code?lang=es and language switching in both directions. Verify the install guide and the loaded extension use the same labels. Manual language choice, automatic browser detection and the streaming service language remain independent.
 - Apply `20261217120000_spanish_site_language.sql` before accepting account preferences. It extends `users_site_locale_check` to allow es and preserves existing rows. Verify persistence with a test account. Spanish keeps the standard USD prices. New Spanish checkout reservations set `pricingReturn` to `es_v1`. Cancellation returns to /es/precios with the selected billing period. Keep previous parameters for retries.
 - Test each new revision on gated staging. Keep production and Store publication together for a later owner-approved multilingual release. On rollback restore the previous extension and web revision, retaining the expanded constraint and the return mapping during the retry window. Do not remove stored language choices.
+
+## French coverage and release checks
+
+- Use one `fr` catalog for French, including fr-FR, fr-CA, fr-BE and fr-CH. French covers the same 26 public routes, shared product screens, login and installation emails, the Chrome interface and a draft listing. Original editorial content, video titles, third-party text and user input keep their source language. Spanish and French use the same guide layout and metadata builder.
+- Check /fr, /fr/extension, /fr/tarifs, /room-code?lang=fr and the picker pages. Verify links both ways and compare installation instructions with the loaded extension. Check manual language persistence separately from the browser default and the streaming service language.
+- Apply `20261217130000_french_site_language.sql` after the Spanish migration. It accepts fr in `users_site_locale_check` without rewriting accounts. Verify a saved account preference on gated staging. French uses USD. New French checkout reservations store `pricingReturn` as `fr_v1` and return to /fr/tarifs with the selected billing period on cancellation. Older retries retain the original parameters.
+- Keep deployment limited to staging pending the combined multilingual release. To roll back, restore the previous extension and web build, preserving the expanded database constraint and the fr_v1 mapping through the retry window. Keep saved language choices intact.

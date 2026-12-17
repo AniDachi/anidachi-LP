@@ -280,6 +280,56 @@ const PT: Copy = {
 	],
 };
 
+const frFree = "Chat écrit gratuit. Voix et vidéo avec Premium";
+const FR: Copy = {
+	heading: "Comment regarder ensemble sur chaque plateforme",
+	tablist: "Choisis une plateforme",
+	title: (name) => <>Regardez {name} ensemble.<br /><span>Commence gratuitement.</span></>,
+	guide: (name) => "Guide " + name,
+	compare: (name) => "Solutions pour regarder " + name + " ensemble",
+	ours: <><strong>Formule Free</strong> avec appels dans Chrome sur ordinateur</>,
+	note: "Informations issues de l’aide de Teleparty consultée le 15 décembre 2026.",
+	platforms: [
+		{
+			id: "netflix", name: "Netflix", hub: "/fr/regarder-netflix-ensemble",
+			description: "Ouvrez le même film sur vos comptes respectifs. AniDachi synchronise la lecture et ajoute le chat, les réactions et les appels. Free inclut 30 minutes par jour pour 4 personnes maximum.",
+			teleparty: frFree,
+			own: { label: "Netflix", value: "Pas de fonction intégrée. Netflix Party était une extension indépendante qui s’appelle aujourd’hui Teleparty." },
+			secondary: { href: "/fr/netflix-sur-discord", label: "Regarder Netflix avec Discord" },
+		},
+		{
+			id: "prime-video", name: "Prime Video", hub: "/fr/regarder-prime-video-ensemble",
+			description: "Choisis un titre disponible pour tout le groupe et partage le lien. Chacun lance la vidéo depuis son propre compte Prime Video.",
+			teleparty: frFree,
+			own: { label: "Amazon Watch Party", value: "Retiré de Prime Video en 2024" },
+		},
+		{
+			id: "crunchyroll", name: "Crunchyroll", hub: "/fr/regarder-crunchyroll-ensemble",
+			description: "Partage l’épisode avec tes amis. Chacun choisit sa piste audio et ses sous-titres, AniDachi synchronise les lecteurs.",
+			teleparty: "Premium est nécessaire pour créer un salon Crunchyroll",
+			own: { label: "SharePlay sur Crunchyroll", value: "Uniquement sur iPhone, iPad et Apple TV lors d’un appel FaceTime" },
+		},
+		{
+			id: "disney-plus", name: "Disney+", hub: "/fr/regarder-disney-plus-ensemble",
+			description: "Crée un salon sur Disney+ avec l’extension Chrome. Discute et réagis sur la vidéo sans changer d’onglet.",
+			teleparty: frFree,
+			own: { label: "GroupWatch de Disney+", value: "Retiré en septembre 2023" },
+		},
+		{
+			id: "youtube", name: "YouTube", hub: "/fr/regarder-youtube-ensemble",
+			description: "Ouvre la page complète d’une vidéo YouTube et invite tes amis. La lecture se resynchronise après les publicités.",
+			teleparty: frFree,
+			own: { label: "SharePlay sur YouTube", value: "Uniquement sur iPhone et iPad. Un membre Premium lance la séance." },
+		},
+		{
+			id: "hbo-max", name: "HBO Max", hub: "/fr/regarder-hbo-max-ensemble",
+			description: "Regarde une série avec tes amis. Chacun doit avoir accès au même épisode dans sa région.",
+			teleparty: frFree,
+			own: { label: "SharePlay sur HBO Max", value: "Uniquement sur les appareils Apple avec un abonnement sans publicité" },
+		},
+	],
+};
+
 const esFree = "Gratis con chat de texto. Voz y video con Premium";
 const ES: Copy = {
 	heading: "Cómo ver videos juntos en cada plataforma",
@@ -330,7 +380,7 @@ const ES: Copy = {
 	],
 };
 
-const COPY: Record<PageLocale, Copy> = { es: ES, en: EN, de: DE, "pt-BR": PT };
+const COPY: Record<PageLocale, Copy> = { fr: FR, es: ES, en: EN, de: DE, "pt-BR": PT };
 export function PlatformWatchParty({ locale = "en" }: { locale?: PageLocale } = {}) {
 	const copy = COPY[locale];
 	const platforms = copy.platforms;

@@ -98,6 +98,34 @@ export function hreflangPairFor(path: string): HreflangPair | undefined {
 
 // One table per translated locale. The same lookup drives navigation, alternates and sitemap.
 const translations = {
+	fr: {
+		"/": "/fr",
+		"/netflix-watch-party": "/fr/regarder-netflix-ensemble",
+		"/guides/how-to-screen-share-netflix-on-discord": "/fr/netflix-sur-discord",
+		"/watch-youtube-together": "/fr/regarder-youtube-ensemble",
+		"/watch-crunchyroll-together": "/fr/regarder-crunchyroll-ensemble",
+		"/guides/watch2gether-alternatives-for-anime": "/fr/alternatives-a-watch2gether",
+		"/tools/crunchyroll-schedule": "/fr/outils/calendrier-crunchyroll",
+		"/pricing": "/fr/tarifs",
+		"/extension": "/fr/extension",
+		"/prime-video-watch-party": "/fr/regarder-prime-video-ensemble",
+		"/disney-plus-watch-party": "/fr/regarder-disney-plus-ensemble",
+		"/hbo-max-watch-party": "/fr/regarder-hbo-max-ensemble",
+		"/hulu-watch-party": "/fr/regarder-hulu-ensemble",
+		"/terms": "/fr/conditions",
+		"/privacy": "/fr/confidentialite",
+		"/security": "/fr/securite",
+		"/watch-party-app": "/fr/regarder-des-films-ensemble",
+		"/discord-watch-party": "/fr/regarder-des-videos-sur-discord",
+		"/about": "/fr/a-propos",
+		"/editorial-policy": "/fr/politique-editoriale",
+		"/guides": "/fr/guides",
+		"/tools": "/fr/outils",
+		"/tools/random-movie-generator": "/fr/outils/film-aleatoire",
+		"/tools/random-anime-generator": "/fr/outils/anime-aleatoire",
+		"/tools/random-netflix-movie-generator": "/fr/outils/film-netflix-aleatoire",
+		"/tools/random-disney-movie-generator": "/fr/outils/film-disney-aleatoire"
+	},
 	es: {
 		"/": "/es",
 		"/netflix-watch-party": "/es/ver-netflix-juntos",

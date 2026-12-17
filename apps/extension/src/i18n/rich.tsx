@@ -2,6 +2,7 @@
 import * as React from "react";
 import { de } from "./de/rich";
 import { es } from "./es/rich";
+import { fr } from "./fr/rich";
 import { ptBR } from "./pt-BR/rich";
 import { defineMessages } from "./locale";
 
@@ -72,4 +73,4 @@ const en = {
 	pushToTalk: <>Hold <kbd>V</kbd> to talk</>,
 };
 
-export const richText = defineMessages(en, { de, es, "pt-BR": ptBR });
+export const richText = defineMessages(en, { de, es, fr, "pt-BR": ptBR });

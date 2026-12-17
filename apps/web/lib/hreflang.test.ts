@@ -16,7 +16,7 @@ describe("hreflang pairs", () => {
     const pair = { en: "/netflix-watch-party", de: "/de/netflix-watchparty" };
     assert.deepEqual(languageAlternates(pair, "de"), {
       canonical: "/de/netflix-watchparty",
-      languages: { en: "/netflix-watch-party", es: "/es/ver-netflix-juntos", de: "/de/netflix-watchparty", "pt-BR": "/pt-br/netflix-watch-party", "x-default": "/netflix-watch-party" },
+      languages: { en: "/netflix-watch-party", es: "/es/ver-netflix-juntos", fr: "/fr/regarder-netflix-ensemble", de: "/de/netflix-watchparty", "pt-BR": "/pt-br/netflix-watch-party", "x-default": "/netflix-watch-party" },
     });
     assert.equal(languageAlternates(pair, "en").canonical, "/netflix-watch-party");
   });
@@ -27,22 +27,26 @@ describe("hreflang pairs", () => {
     assert.equal(new Set(HREFLANG_PAIRS.map((pair) => pair.en)).size, german.length);
   });
 
-  it("pairs every Spanish page with its English and German versions in both directions", () => {
-    const spanish = discoverStaticSitemapUrlPaths().filter((path) => path === "/es" || path.startsWith("/es/"));
-    assert.deepEqual(HREFLANG_PAIRS.map(({ en }) => localizedPath(en, "es")).sort(), spanish.sort());
-    for (const { en, de } of HREFLANG_PAIRS) {
-      const es = localizedPath(en, "es");
-      const metadata = languageAlternates({ en }, "es");
-      assert.equal(metadata.canonical, es);
-      assert.equal(metadata.languages?.de, de);
-      assert.equal(metadata.languages?.es, es);
-      assert.equal(localizedPath(es, "en"), en);
-      assert.equal(localizedPath(de, "es"), es);
-      const [entry] = staticPathsToSitemapEntries("https://example.org", [es], () => null);
-      assert.equal(entry.alternates?.languages?.es, "https://example.org" + es);
-      assert.equal(entry.alternates?.languages?.en, "https://example.org" + en);
-    }
-  });
+  for (const locale of ["es", "fr"] as const) {
+    it("pairs every " + locale + " page with its counterparts in both directions", () => {
+      const prefix = "/" + locale;
+      const paths = discoverStaticSitemapUrlPaths().filter((path) => path === prefix || path.startsWith(prefix + "/"));
+      assert.deepEqual(HREFLANG_PAIRS.map(({ en }) => localizedPath(en, locale)).sort(), paths.sort());
+      for (const { en, de } of HREFLANG_PAIRS) {
+        const path = localizedPath(en, locale);
+        const metadata = languageAlternates({ en }, locale);
+        assert.equal(metadata.canonical, path);
+        assert.equal(metadata.languages?.de, de);
+        assert.equal(metadata.languages?.[locale], path);
+        assert.equal(localizedPath(path, "en"), en);
+        assert.equal(localizedPath(de, locale), path);
+        assert.equal(localizedPath(localizedPath(en, locale === "es" ? "fr" : "es"), locale), path);
+        const [entry] = staticPathsToSitemapEntries("https://example.org", [path], () => null);
+        assert.equal(entry.alternates?.languages?.[locale], "https://example.org" + path);
+        assert.equal(entry.alternates?.languages?.en, "https://example.org" + en);
+      }
+    });
+  }
 
   it("points both pages of every pair at each other in their metadata", () => {
     for (const pair of HREFLANG_PAIRS) {
@@ -79,6 +83,7 @@ describe("hreflang pairs", () => {
     assert.deepEqual(paired.alternates?.languages, {
       en: "https://www.anidachi.app/",
       es: "https://www.anidachi.app/es",
+      fr: "https://www.anidachi.app/fr",
       de: "https://www.anidachi.app/de",
       "pt-BR": "https://www.anidachi.app/pt-br",
       "x-default": "https://www.anidachi.app/",

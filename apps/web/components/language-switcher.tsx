@@ -19,11 +19,13 @@ const suggestions: Record<SiteLanguage, string> = {
 	en: "View in English",
 	de: "Auf Deutsch ansehen",
 	es: "Ver en español",
+	fr: "Voir en français",
 	"pt-BR": "Ver em português",
 };
-const labels = { en: "Language", de: "Sprache", es: "Idioma", "pt-BR": "Idioma" };
+const labels = { en: "Language", de: "Sprache", es: "Idioma", fr: "Langue", "pt-BR": "Idioma" };
 const errors = {
 	en: "Could not save your language. Try again.",
+	fr: "Impossible d’enregistrer ta langue. Réessaie.",
 	es: "No se pudo guardar el idioma. Inténtalo de nuevo.",
 	de: "Sprache konnte nicht gespeichert werden. Bitte erneut versuchen.",
 	"pt-BR": "Não foi possível salvar o idioma. Tente de novo.",
@@ -121,7 +123,7 @@ export function LanguageSwitcher({
 				>
 					{languages[lang]}
 					{homeOnly
-						? " · " + { en: "Home", de: "Startseite", es: "Inicio", "pt-BR": "Início" }[lang]
+						? " · " + { en: "Home", de: "Startseite", es: "Inicio", fr: "Accueil", "pt-BR": "Início" }[lang]
 						: ""}
 					{compact && lang === current && <Check size={16} aria-hidden />}
 				</a>

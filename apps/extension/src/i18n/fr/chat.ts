@@ -1,0 +1,15 @@
+export const fr = {
+	sample: "Salut, on regarde quelque chose ensemble ? 🍿",
+	add: (emoji: string) => `Ajouter ${emoji}`,
+	continueSend: "Envoyer et poursuivre la visite",
+	clickSend: "Clique sur Envoyer !",
+	closeHint: "Fermer sans envoyer",
+	reopen: "Rouvrir le chat",
+	chooseEmoji: "Choisir un emoji",
+	message: "Message AniDachi",
+	placeholder: "Écris une réaction rapide",
+	send: "Envoyer le message",
+	close: "Fermer le message",
+	closeMac: "Fermer sans envoyer (⌥ Option + C)",
+	closeOther: "Fermer sans envoyer (Alt + C)",
+};

@@ -13,6 +13,7 @@ import {
 } from "@/lib/extension-artifact";
 import { extensionInstallFaq } from "@/lib/extension-install-faq";
 import { ptFAQ } from "@/lib/locale/pt";
+import { frExtensionInstallFaq } from "@/lib/locale/fr-extension";
 import { esExtensionInstallFaq } from "@/lib/locale/es-extension";
 import { localizedPath } from "@/lib/hreflang";
 import { deExtensionInstallFaq } from "@/lib/locale/de-extension";
@@ -126,6 +127,20 @@ function ChromePinMock() {
 
 /** Localized Chrome Web Store installation. The inactive sideload path stays English. */
 const COPY = {
+	fr: {
+		titleMobile: "Regarde des vidéos avec tes amis sur ton ordinateur",
+		title: "Ajoute AniDachi à Chrome",
+		mobileNote: "Ouvre cette page dans Chrome sur ton ordinateur pour installer AniDachi.",
+		buttonMobile: "Installer AniDachi",
+		button: "Ajouter à Chrome",
+		browserNote: "Utilise Chrome ou Edge sur ordinateur pour installer l’extension.",
+		linkShared: "Lien d’installation partagé",
+		linkCopied: "Lien d’installation copié",
+		returnLabel: "Retour à l’invitation",
+		returnText: "L’extension est déjà installée ? Ton invitation est prête.",
+		returnLink: "Ouvrir le salon",
+		faqTitle: "Questions fréquentes",
+	},
 	es: {
 		titleMobile: "Ve videos con tus amigos desde tu computadora",
 		title: "Añade AniDachi a Chrome",
@@ -527,10 +542,10 @@ export function ExtensionInstallHub({
 			<FAQSection
 				title={copy.faqTitle}
 				questions={
-					locale === "es" ? esExtensionInstallFaq : pt ? ptFAQ : de ? deExtensionInstallFaq : extensionInstallFaq
+					{ fr: frExtensionInstallFaq, es: esExtensionInstallFaq, "pt-BR": ptFAQ, de: deExtensionInstallFaq, en: extensionInstallFaq }[locale]
 				}
-				moreLabel={locale === "es" ? "Más preguntas" : pt ? "Mais perguntas" : de ? "Mehr Fragen" : undefined}
-				fewerLabel={locale === "es" ? "Menos preguntas" : pt ? "Menos perguntas" : de ? "Weniger Fragen" : undefined}
+				moreLabel={locale === "fr" ? "Plus de questions" : locale === "es" ? "Más preguntas" : pt ? "Mais perguntas" : de ? "Mehr Fragen" : undefined}
+				fewerLabel={locale === "fr" ? "Moins de questions" : locale === "es" ? "Menos preguntas" : pt ? "Menos perguntas" : de ? "Weniger Fragen" : undefined}
 				compact
 			/>
 		</div>

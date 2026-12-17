@@ -19,12 +19,26 @@ import { staticPathsToSitemapEntries } from "../sitemap-discovery";
 import { emailCodeMessage } from "../anidachi-auth/email-login-mail";
 import { installLinkEmail } from "../install-link-email";
 import { de as germanRoom } from "../../../extension/src/i18n/de/room";
+import { fr as frenchRoom } from "../../../extension/src/i18n/fr/room";
+import { fr as frenchHistory } from "../../../extension/src/i18n/fr/history";
+import { frenchMetadata } from "./fr-metadata";
 import { es as spanishRoom } from "../../../extension/src/i18n/es/room";
 import { es as spanishHistory } from "../../../extension/src/i18n/es/history";
 import { spanishMetadata } from "./es-metadata";
 import { de as germanHistory } from "../../../extension/src/i18n/de/history";
 import { formatMonthlyPrice, subscriptionDateLabel, subscriptionStatusLabel } from "../billing-view";
 import { getLoginContext } from "../login-context";
+
+test("French help matches the controls and localized links retain the visitor's context", () => {
+	const tr = translator("fr");
+	assert.ok(tr("Click the AniDachi capsule. If playback is blocked, click Resume sync.").includes(frenchRoom.resumeSync));
+	assert.ok(tr("Turn on Allow recording in AniDachi, then start watching. Your progress will appear here.").includes(frenchHistory.save));
+	assert.equal(switchPath("/de/preise", "?billing=monthly", "#plus", "fr"), "/fr/tarifs?billing=monthly#plus");
+	assert.equal(switchPath("/extension", "?welcome=1", "#using", "fr"), "/extension?welcome=1&lang=fr#using");
+	assert.equal(switchPath("/login", "?next=%2Froom%2Fa", "", "fr"), "/login?next=%2Froom%2Fa&lang=fr");
+	assert.deepEqual(frenchMetadata("/extension", "Installer AniDachi", "Guide").title, { absolute: "Installer AniDachi" });
+	assert.equal(frenchMetadata("/pricing", "Tarifs", "Offres").alternates?.canonical, "/fr/tarifs");
+});
 
 test("Spanish help matches the controls and localized links retain the visitor's context", () => {
 	const tr = translator("es");
@@ -68,7 +82,7 @@ test("the website and extension agree on supported languages and personal destin
 	}
 });
 test("visitor override, own account, remembered choice, then supported browser language", () => {
-	const h = new Headers({ "accept-language": "fr,pt-BR;q=0.8,de;q=0.4" });
+	const h = new Headers({ "accept-language": "it,pt-BR;q=0.8,de;q=0.4" });
 	assert.equal(requestLanguageFromHeaders(h), "pt-BR");
 	h.set("cookie", preferenceCookie + "=en");
 	assert.equal(requestLanguageFromHeaders(h), "en");
@@ -82,8 +96,12 @@ test("visitor override, own account, remembered choice, then supported browser l
 	for (const tag of ["es", "es-MX", "ES_ar", "es-419", "es-ES"]) {
 		assert.equal(browserLanguage(tag), "es");
 	}
+	for (const tag of ["fr", "fr-CA", "fr-BE", "FR_fr", "fr-CH"]) {
+		assert.equal(browserLanguage(tag), "fr");
+	}
+	assert.equal(browserLanguage("fr;q=0,es"), "es");
 	assert.equal(browserLanguage("es;q=0,de"), "de");
-	assert.equal(browserLanguage("fr,ja"), "en");
+	assert.equal(browserLanguage("it,ja"), "en");
 	assert.equal(language("pt-br"), "pt-BR");
 	assert.equal(language("__proto__"), undefined);
 });
@@ -152,6 +170,13 @@ test("localized transactional messages retain expiry, validated code and the sto
 		assert.match(text, /Nunca compartilhe/);
 	}
 	assert.throws(() => emailCodeMessage("<html>", "pt-BR"));
+	const french = emailCodeMessage("001237", "fr");
+	for (const content of [french.html, french.text]) {
+		assert.match(content, /001237/);
+		assert.match(content, /10 minutes/);
+		assert.match(content, /Ne partage jamais/);
+	}
+	assert.match(installLinkEmail("fr").text, /Installer AniDachi/);
 	const spanish = emailCodeMessage("001237", "es");
 	for (const text of [spanish.text, spanish.html]) {
 		assert.match(text, /001237/);

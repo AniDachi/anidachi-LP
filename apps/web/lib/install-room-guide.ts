@@ -93,6 +93,42 @@ export const installRoomGuide = {
 		watching: "Assistindo com o anfitrião",
 		replay: "Rever exemplo",
 	},
+	fr: {
+		title: "Comment regarder des vidéos ensemble",
+		create: "Créer un salon",
+		toolbar: {
+			title: "Depuis l’extension Chrome",
+			text: "Dans n’importe quel onglet, ouvre AniDachi depuis le menu Extensions de Chrome ou son icône épinglée. Dans Salon, choisis une plateforme et clique sur Créer un salon.",
+		},
+		site: {
+			title: "Depuis la capsule AniDachi",
+			text: "Dans le catalogue ou le lecteur d’une plateforme compatible, ouvre la capsule flottante et clique sur Créer un salon.",
+		},
+		invite: {
+			title: "Invite un ami",
+			intro: "Ouvre la capsule dans le lecteur. Le code et le lien figurent aussi dans l’onglet Salon de l’extension.",
+			actions: [
+				{ id: "copy", label: "Partager le code ou le lien", text: "Clique sur l’icône de lien verte. Copie le code à six chiffres ou le lien d’invitation et envoie-le à tes amis." },
+				{ id: "friends", label: "Inviter des amis et des groupes", text: "Ouvre Amis ou Groupes et clique sur Inviter à côté du nom." },
+			],
+		},
+		join: {
+			title: "Rejoindre avec un code ou un lien",
+			text: "Saisis les six chiffres dans l’onglet Salon et clique sur la flèche. Tu peux aussi le faire sur le site. Si tu as reçu un lien, ouvre-le directement.",
+			hint: "Suis les instructions de l’invitation. Si nécessaire, installe l’extension, connecte-toi et rouvre l’invitation. Le code fonctionne tant que le salon est ouvert.",
+			link: "Saisir le code du salon",
+		},
+		guest: {
+			title: "Retrouve la vidéo de l’hôte",
+			text: "Tu peux quitter la vidéo sans quitter le salon. Clique sur « Revenir à la vidéo » à côté de la capsule pour reprendre la lecture au même endroit que l’hôte.",
+		},
+		host: "Si tu es l’hôte, clique sur Synchroniser dans la capsule pour ramener tout le groupe à ta position dans la vidéo.",
+		controls: "Commandes du lecteur",
+		guestView: "Vue de l’invité",
+		returnHint: "Si tu vois uniquement l’icône de lecture verte, survole-la pour afficher « Revenir à la vidéo ».",
+		watching: "Lecture avec l’hôte",
+		replay: "Revoir l’exemple",
+	},
 	es: {
 		title: "Cómo ver videos juntos",
 		create: "Crear una sala",

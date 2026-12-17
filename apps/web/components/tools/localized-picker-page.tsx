@@ -1,3 +1,4 @@
+import { localizedPath } from "@/lib/hreflang";
 import Link from "next/link";
 import { AnimePicker, MoviePicker, type MovieListId } from "./movie-picker";
 import { ToolWebAppJsonLd } from "./tool-json-ld";
@@ -12,7 +13,7 @@ const lists = { main: MAIN_MOVIES, disney: DISNEY_MOVIES, netflix: NETFLIX_MOVIE
 const initial = { main: "q208108", disney: "q170035", netflix: "q111433290", anime: "t209867" };
 
 export function LocalizedPickerPage({ locale, list, heading, path, description, hint }: {
-  locale: "es" | "de";
+  locale: "es" | "de" | "fr";
   list: MovieListId | "anime";
   heading: [string, string];
   path: string;
@@ -20,6 +21,7 @@ export function LocalizedPickerPage({ locale, list, heading, path, description, 
   hint: string;
 }) {
   const es = locale === "es";
+  const fr = locale === "fr";
   const name = heading.join(" ");
   const id = initial[list];
   const first = list === "anime" ? firstAnimePoster(id) : firstPoster(id);
@@ -28,7 +30,7 @@ export function LocalizedPickerPage({ locale, list, heading, path, description, 
   return (
     <main id="main-content" className="min-h-screen bg-ani-canvas">
       <ToolWebAppJsonLd name={name} description={description} url={path} />
-      <BreadcrumbJsonLd items={[{ name: es ? "Inicio" : "Startseite", url: es ? "/es" : "/de" }, { name: es ? "Herramientas" : "Tools", url: es ? "/es/herramientas" : "/de/tools" }, { name, url: path }]} />
+      <BreadcrumbJsonLd items={[{ name: fr ? "Accueil" : es ? "Inicio" : "Startseite", url: localizedPath("/", locale) }, { name: fr ? "Outils" : es ? "Herramientas" : "Tools", url: localizedPath("/tools", locale) }, { name, url: path }]} />
       <div className="mx-auto max-w-5xl px-4 py-10">
         {list === "anime" || !movies ? (
           <AnimePicker {...shared} first={seriesById(id)} total={ANIME_SERIES.length} showLength
@@ -43,7 +45,15 @@ export function LocalizedPickerPage({ locale, list, heading, path, description, 
         )}
         <div className="marketing-article-body mx-auto mt-8 max-w-3xl">
           <TmdbCredit poster={first} locale={locale} />
-          {es ? <>
+          {fr ? <>
+            <h2>Comment choisir le prochain titre</h2>
+            <p>{description} {hint}</p>
+            <p>Clique sur « Lancer les dés » pour une suggestion. « Relancer » laisse le titre dans la liste. « Écarter » le retire de ce tirage. Tu peux le récupérer avec « Rétablir les titres ».</p>
+            <h2>Décidez ensemble</h2>
+            <p>Clique sur « Partager » et envoie le lien au groupe. Tes amis verront la même suggestion et pourront l’accepter ou l’écarter. Crée ensuite un salon pour regarder la vidéo.</p>
+            <p>Vérifie que chacun peut ouvrir le même titre. La liste ne tient pas compte des disponibilités actuelles par pays ou par abonnement. <Link href="/fr/regarder-des-films-ensemble">Comment synchroniser la lecture</Link>.</p>
+            <p><Link href="/fr/outils">Tous les outils</Link></p>
+          </> : es ? <>
             <h2>Cómo elegir el próximo título</h2>
             <p>{description} {hint}</p>
             <p>Pulsa «Tirar los dados» para recibir una propuesta. Con «Volver a tirar» el título sigue en la lista. «Descartar» lo quita de esta ronda. Puedes recuperarlo con «Recuperar descartados».</p>

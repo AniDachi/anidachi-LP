@@ -105,6 +105,7 @@ test("the public install guide shows both room entry points, invitation and retu
   for (const [locale, toolbar, capsule, invite] of [
     ["en", "From the Chrome extension", "From the AniDachi capsule", "Invite a friend"],
     ["pt-BR", "Pela extensão do Chrome", "Pela cápsula do AniDachi", "Convide seus amigos"],
+    ["fr", "Depuis l’extension Chrome", "Depuis la capsule AniDachi", "Invite un ami"],
     ["es", "Desde la extensión de Chrome", "Desde la cápsula de AniDachi", "Invita a un amigo"],
     ["de", "Über die Chrome-Erweiterung", "Über die AniDachi-Kapsel", "Freunde einladen"],
   ] as const) {
@@ -114,18 +115,18 @@ test("the public install guide shows both room entry points, invitation and retu
     assert.equal(guide?.querySelector("#using-open-the-bubble")?.textContent, capsule);
     assert.equal(guide?.querySelector("#using-invite-a-friend h3")?.textContent, invite);
     const pt = locale === "pt-BR";
-    assert.match(guide?.querySelector("#return-to-video")?.textContent ?? "", pt ? /Voltar ao vídeo/ : locale === "de" ? /Zurück zum Video/ : locale === "es" ? /Volver al video/ : /Back to video/);
+    assert.match(guide?.querySelector("#return-to-video")?.textContent ?? "", pt ? /Voltar ao vídeo/ : locale === "de" ? /Zurück zum Video/ : locale === "fr" ? /Revenir à la vidéo/ : locale === "es" ? /Volver al video/ : /Back to video/);
     assert.equal(currentLocale(), locale);
     const join = guide!.querySelector("#join-with-code")!;
     assert.equal(join.querySelector("a")?.getAttribute("href"), `/room-code?lang=${locale}`);
     assert.match(join.textContent!, /234 556/);
-    assert.match(join.textContent!, pt ? /Criar sala/ : locale === "de" ? /Raum erstellen/ : locale === "es" ? /Crear sala/ : /Create room/);
+    assert.match(join.textContent!, pt ? /Criar sala/ : locale === "de" ? /Raum erstellen/ : locale === "fr" ? /Créer un salon/ : locale === "es" ? /Crear sala/ : /Create room/);
     const steps = installRoomHowToSteps(locale);
     assert.equal(steps.length, 4);
     assert.equal(steps[2].name, join.querySelector("h3")?.textContent);
     const panel = guide!.querySelector("#using-invite-a-friend [data-extension-example]")!.shadowRoot!;
     const menu = () => panel.querySelector(".room-share-menu");
-    assert.match(menu()!.textContent!, pt ? /Código da sala234 556Copiar link do convite/ : locale === "de" ? /Raumcode234 556Einladungslink kopieren/ : locale === "es" ? /Código de sala234 556Copiar enlace de invitación/ : /Room code234 556Copy invite link/);
+    assert.match(menu()!.textContent!, pt ? /Código da sala234 556Copiar link do convite/ : locale === "de" ? /Raumcode234 556Einladungslink kopieren/ : locale === "fr" ? /Code du salon234 556Copier le lien d’invitation/ : locale === "es" ? /Código de sala234 556Copiar enlace de invitación/ : /Room code234 556Copy invite link/);
     await act(async () => panel.querySelector<HTMLButtonElement>("[data-friends-toggle]")!.click());
     assert.equal(menu(), null);
     await act(async () => panel.querySelector<HTMLButtonElement>(".room-share-trigger")!.click());

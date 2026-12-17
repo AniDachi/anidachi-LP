@@ -160,7 +160,76 @@ export const animeEs = {
   guide: () => undefined,
 };
 
-export const pickerCopy = { en, de, es };
+const frLabels: Record<string, string> = {
+  Genre: "Genre", Adventure: "Aventure", Comedy: "Comédie", Family: "Famille", Fantasy: "Fantastique",
+  Horror: "Horreur", "Sci-fi": "Science-fiction", "War/Western": "Guerre ou western", Drama: "Drame",
+  "Thriller/Crime": "Thriller ou policier", Sports: "Sport", "Live action": "Prises de vues réelles",
+  "Mystery/Thriller": "Mystère ou thriller", "Slice of life": "Tranche de vie",
+  "Disney animation": "Animation Disney", "Before 1990": "Avant 1990",
+  "Under 90 min": "Moins de 90 min", "90 to 120 min": "De 90 à 120 min", "Over 120 min": "Plus de 120 min",
+  "Up to 13 episodes": "Jusqu’à 13 épisodes", "14 to 26 episodes": "De 14 à 26 épisodes",
+  "27 to 100 episodes": "De 27 à 100 épisodes", "Over 100 episodes": "Plus de 100 épisodes",
+  "G only": "G uniquement", "PG or lower": "PG ou moins", "PG-13 or lower": "PG-13 ou moins",
+};
+function frLabel(value: string) {
+  return frLabels[value] ?? value.replace(/^(\d{4})s$/, "Années $1");
+}
+function frEpisodes(s: Series) {
+  return s.episodes.toLocaleString("fr") + (s.ongoing ? "+" : "") +
+    (s.episodes === 1 && !s.ongoing ? " épisode" : " épisodes");
+}
+const fr: typeof en = {
+  option: frLabel,
+  onlyMatch: "Un seul résultat. Élargis les filtres.",
+  accept: (name) => "D’accord pour regarder " + name + " !",
+  offer: (name, invite) => invite + " · " + name + ". Tu es partant ou tu passes ?",
+  accepted: "Réponse copiée. Colle-la dans le chat pour confirmer.",
+  copied: () => "Lien et titre copiés. Tes amis peuvent accepter ou écarter ta suggestion.",
+  manual: "Copie ce texte et envoie-le à tes amis.",
+  watchTogether: "Voir entre amis", watch: "Regarder", startOver: "Recommencer",
+  again: "Relancer", roll: "Lancer les dés", keep: "Accepter et répondre", send: "Partager",
+  collection: "Collection", anyGenre: "Tous les genres", anyCollection: "Toutes les collections",
+  decade: "Décennie", anyDecade: "Toutes les décennies", length: "Durée", anyLength: "Toutes les durées",
+  age: "Classification par âge", rating: "Classification", anyRating: "Toutes les classifications",
+  kept: "Ton ami a accepté ta suggestion", offered: "Un ami te propose ce titre",
+  result: "Notre suggestion", prompt: "On regarde quoi ce soir ?",
+  empty: () => "Aucun résultat", widen: () => "Élargis les filtres ou recommence avec tous les titres.",
+  failed: () => "Impossible de charger la liste. Recharge la page pour réessayer.",
+  link: "Lien vers la suggestion", hidden: "Ce filtre masque les films sans classification américaine dans notre liste.",
+  vetoed: "Titres écartés", clear: "Rétablir les titres",
+  watchTitle: (title) => "Regarder " + title + " avec des amis",
+  price: "Free inclut 30 minutes par jour pour 4 personnes maximum. Avec Plus ou Pro, la durée quotidienne est illimitée. Tes amis te rejoignent gratuitement.",
+  plans: "Voir les formules", where: "Sur quelle plateforme ?",
+  access: (platform) => "Le catalogue n’est pas vérifié en direct. Assure-toi que tout le monde peut ouvrir le titre sur " + platform + ".",
+  install: "Installe AniDachi dans Chrome sur ton ordinateur.",
+  open: (title, platform, hulu) => "Ouvre " + title + (hulu ? " dans la rubrique Hulu de Disney+" : " sur " + platform) + ". Chacun doit avoir son propre accès.",
+  create: "Crée un salon depuis le lecteur et envoie le lien à tes amis. AniDachi synchronise les vidéos.",
+  cta: () => "Installer AniDachi",
+};
+const frSummaries: Record<string, string> = {
+  q208108: "Un jeune homme se fait passer pour un pilote, un médecin et un avocat. Un agent du FBI se lance à sa poursuite.",
+  q170035: "Un rat passionné de cuisine et un jeune commis font équipe dans un grand restaurant parisien.",
+  q111433290: "Un chasseur de monstres et une passagère clandestine partent à la recherche de créatures géantes en pleine mer.",
+  t209867: "Une elfe survit à ses amis. Elle entreprend un nouveau voyage pour mieux comprendre ses anciens compagnons.",
+};
+export const movieFr = {
+  nouns: ["film", "films"] as [string, string],
+  invite: "Proposition pour notre soirée cinéma",
+  facts: (m: Movie) => [m.year, m.minutes + " min", m.rating, frLabel(m.genre)],
+  announce: (m: Movie) => "Film tiré au sort · " + m.title + " (" + m.year + ")",
+  runtime: (m: Movie) => "Ce film dure " + m.minutes + " minutes.",
+  summary: (m: Movie) => frSummaries[m.id] ?? "Prévois " + m.minutes + " minutes pour ce film.",
+};
+export const animeFr = {
+  nouns: ["série", "séries"] as [string, string],
+  invite: "Proposition pour notre soirée animé",
+  facts: (s: Series) => [s.year, frEpisodes(s), s.genres.map(frLabel).join(", ")],
+  announce: (s: Series) => "Série tirée au sort · " + s.title + " (" + s.year + "), " + frEpisodes(s),
+  runtime: () => "La plupart des épisodes durent environ 24 minutes.",
+  summary: (s: Series) => frSummaries[s.id] ?? (s.ongoing ? "La série est en cours ou de nouveaux épisodes sont annoncés." : "À trois épisodes par soir, compte " + Math.ceil(s.episodes / 3) + (s.episodes > 3 ? " soirées." : " soirée.")),
+  guide: () => undefined,
+};
+export const pickerCopy = { en, de, es, fr };
 export type PickerLocale = keyof typeof pickerCopy;
 
 export const movieDe = {
