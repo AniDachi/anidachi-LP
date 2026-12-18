@@ -1,3 +1,4 @@
+import { localizedPath } from "@/lib/hreflang";
 import Link from "next/link";
 import { MarketingArticle } from "@/components/marketing-article";
 import { spanishMetadata } from "@/lib/locale/es-metadata";
@@ -8,7 +9,7 @@ export const metadata = spanishMetadata("/editorial-policy", title, "Cómo escri
 export default function Page() {
   return (
     <MarketingArticle path="/es/politica-editorial" title={title} updated="15 de septiembre de 2026" locale="es">
-      <p>Esta política se aplica a las páginas públicas de producto y ayuda de <Link href="/es">anidachi.app</Link>, incluidas las guías, comparaciones, entradas del glosario y explicaciones del producto. Queremos ofrecer respuestas fiables. No publicamos páginas con el único fin de influir en los resultados de búsqueda.</p>
+      <p>Esta política se aplica a las páginas públicas de producto y ayuda de <Link href={localizedPath("/", "es")}>anidachi.app</Link>, incluidas las guías, comparaciones, entradas del glosario y explicaciones del producto. Queremos ofrecer respuestas fiables. No publicamos páginas con el único fin de influir en los resultados de búsqueda.</p>
       <h2>¿Quién escribe los artículos?</h2>
       <p>El <Link href="/es/nosotros">equipo de AniDachi</Link> firma los artículos. Enlazamos a la página del equipo y no inventamos perfiles de expertos.</p>
       <h2>¿Cómo elegimos las fuentes?</h2>

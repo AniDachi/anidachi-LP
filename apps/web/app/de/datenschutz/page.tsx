@@ -1,3 +1,4 @@
+import { localizedPath } from "@/lib/hreflang";
 import Link from "next/link";
 import { MarketingArticle } from "@/components/marketing-article";
 import { languageAlternates } from "@/lib/hreflang";
@@ -16,7 +17,7 @@ export default function Page() {
 	return (
 		<MarketingArticle path={path} title={title} updated="6. November 2026" locale="de">
 			<h2>1. AniDachi und dein Konto</h2>
-			<p>AniDachi betreibt diese Website und die Chrome-Erweiterung für synchrones Schauen, Anrufe, Einladungen und den persönlichen Wiedergabeverlauf auf <Link href="/de/watchparty-app">unterstützten Videodiensten</Link>. Wenn du dich mit Google oder Discord anmeldest, erhalten wir deine Kontokennung beim Anbieter, deine E-Mail-Adresse, deinen Anzeigenamen und, soweit verfügbar, dein Profilbild. Damit verwalten wir dein Konto und deinen Abozugang und zeigen den Personen, mit denen du interagierst, wer du bist.</p>
+			<p>AniDachi betreibt diese Website und die Chrome-Erweiterung für synchrones Schauen, Anrufe, Einladungen und den persönlichen Wiedergabeverlauf auf <Link href={localizedPath("/watch-party-app", "de")}>unterstützten Videodiensten</Link>. Wenn du dich mit Google oder Discord anmeldest, erhalten wir deine Kontokennung beim Anbieter, deine E-Mail-Adresse, deinen Anzeigenamen und, soweit verfügbar, dein Profilbild. Damit verwalten wir dein Konto und deinen Abozugang und zeigen den Personen, mit denen du interagierst, wer du bist.</p>
 			<p>AniDachi speichert eigene Sitzungstoken im Browser. Um dein Konto auf der Website mit der Erweiterung zu verbinden, liest die Erweiterung das Sitzungscookie der AniDachi-Website. Sie erfasst keine Cookies anderer Websites.</p>
 			<h2>2. Videoinformationen und persönlicher Verlauf</h2>
 			<p>Die Erweiterung liest auf Seiten unterstützter Streamingdienste Videoinformationen und den Wiedergabestatus, um einen Raum zu synchronisieren oder deinen Fortschritt zu speichern. Dazu gehören die Video-URL, Kennungen des Anbieters, Titel, Titelbild, Angaben zu Folge und Staffel, Wiedergabeposition, Dauer und Zeitstempel. Deinen allgemeinen Browserverlauf erfasst sie nicht.</p>

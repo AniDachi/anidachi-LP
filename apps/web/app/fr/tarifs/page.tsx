@@ -1,3 +1,4 @@
+import { localizedPath } from "@/lib/hreflang";
 import Link from "next/link";
 import { FAQSection } from "@/components/faq-section";
 import { BreadcrumbJsonLd, FAQPageJsonLd } from "@/components/json-ld";
@@ -14,11 +15,11 @@ const t = UI_STRINGS.fr;
 export default function FrenchPricingPage() {
   return (
     <>
-      <BreadcrumbJsonLd items={[{ name: "Accueil", url: "/fr" }, { name: "Tarifs", url: "/fr/tarifs" }]} />
+      <BreadcrumbJsonLd items={[{ name: "Accueil", url: localizedPath("/", "fr") }, { name: "Tarifs", url: "/fr/tarifs" }]} />
       <FAQPageJsonLd questions={frPricingFAQ} />
       <main id="main-content" className="min-h-screen bg-ani-canvas">
         <nav aria-label={t.breadcrumb} className="container mx-auto border-b border-ani-line px-4 py-3.5 text-sm text-ani-muted">
-          <Link href="/fr">Accueil</Link> / Tarifs
+          <Link href={localizedPath("/", "fr")}>Accueil</Link> / Tarifs
         </nav>
         <PricingSelection headingLevel={1} showPlanMatrix />
         <StoreReviews locale="fr" title={t.reviewsTitle} />

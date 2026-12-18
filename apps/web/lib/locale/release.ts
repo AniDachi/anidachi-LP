@@ -3,8 +3,8 @@ import type { SiteLanguage } from "./site";
 /**
  * Release switch for localized pages (ANI-116, plan ANI-115/ANI-124).
  *
- * Every localized page has a release wave. Production shows a page only once its wave is
- * released: until then the address returns 404 and the page is left out of the sitemap, hreflang,
+ * Product routes work in every supported language. Other pages follow their SEO wave.
+ * Until then the address returns 404 and the page is left out of the sitemap, hreflang,
  * navigation, footers and related links. Staging, previews and local builds show every page.
  *
  * To release the next wave, raise RELEASED_WAVE by one.
@@ -19,8 +19,9 @@ const PICKERS = [
 	"/tools/random-netflix-movie-generator",
 	"/tools/random-disney-movie-generator",
 ];
-/** Linked from every footer and menu, so they go with a language's first wave. */
-const SUPPORT = ["/terms", "/privacy", "/security", "/about", "/editorial-policy", "/guides", "/tools"];
+const POLICIES = ["/terms", "/privacy", "/security", "/about", "/editorial-policy"];
+const SUPPORT = [...POLICIES, "/guides", "/tools"];
+const PRODUCT_PAGES = new Set(["/pricing", "/extension", ...POLICIES]);
 const CORE = [
 	"/",
 	"/netflix-watch-party",
@@ -127,10 +128,5 @@ export function releaseGateOn(): boolean {
 export function isReleased(lang: SiteLanguage, en: string): boolean {
 	if (lang === "en" || !releaseGateOn()) return true;
 	const wave = releaseWave(lang, en);
-	return wave !== undefined && wave <= RELEASED_WAVE;
-}
-
-/** A language is offered (switcher, detection, shared screens) once its homepage is released. */
-export function isLanguageReleased(lang: SiteLanguage): boolean {
-	return isReleased(lang, "/");
+	return wave !== undefined && (PRODUCT_PAGES.has(en) || wave <= RELEASED_WAVE);
 }

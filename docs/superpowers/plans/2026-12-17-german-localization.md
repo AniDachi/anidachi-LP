@@ -44,3 +44,9 @@ This local candidate extends the [website language plan](2026-12-09-website-loca
 - Check singular and plural counts, decimal commas, automatic and manual language selection, six-digit invitations with leading zeroes, email codes, return paths, help and actual Chrome controls.
 - Apply 20261217210000_italian_site_language.sql after the Korean migration. It adds it to users_site_locale_check without changing existing rows. Verify the account preference on gated staging. Keep USD pricing and the selected billing period. Only new Italian checkout reservations use it_v1 to return to /it/prezzi.
 - Staging only. For rollback restore the last accepted website and extension builds, retaining the expanded database constraint, saved choices and it_v1 through the checkout retry window. Review policy, billing and Store wording with a native speaker before public release.
+
+## Seven-language product release on staging
+
+- Keep the existing SEO schedule and all its route entries. Product locale selection, saved preferences, browser detection, sign-in, account, invitations, checkout and the extension welcome flow support en, de, pt-BR, es, fr, it and ko regardless of the marketing wave.
+- Serve the translated pricing, installation, privacy, terms, security, about and editorial policy pages independently of the wave. Use the shared URL resolver for links and breadcrumbs to scheduled pages. A public language choice requires an available equivalent or a published home destination.
+- Compare the gated route matrix, sitemap, alternates, page links and Store descriptions against the previous wave. Check the normal staging preview separately. Keep the existing account constraint and checkout retry mappings. Roll back by restoring the previous staged website and listing text. No production promotion or Store upload is part of this step.

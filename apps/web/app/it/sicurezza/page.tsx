@@ -1,3 +1,4 @@
+import { localizedPath } from "@/lib/hreflang";
 import Link from "next/link";
 import { MarketingArticle } from "@/components/marketing-article";
 import { italianMetadata } from "@/lib/locale/it-metadata";
@@ -14,7 +15,7 @@ export default function Page() {
       <p>Per accedere ad AniDachi usa le opzioni via email o OAuth proposte sul sito. Stripe gestisce i pagamenti degli abbonamenti. Non conserviamo i numeri completi delle carte. Consulta la nostra <Link href="/it/privacy">informativa sulla privacy</Link> per saperne di più.</p>
       <h2>Estensione per Chrome</h2>
       <p>La nostra <Link href="/it/estensione">pagina di installazione</Link> rimanda alla scheda ufficiale sul Chrome Web Store. Usa quella scheda ed evita i download offerti da terzi.</p>
-      <p>Sulle pagine supportate l’estensione mostra i comandi della stanza e rileva lo stato del lettore per sincronizzare la riproduzione. Le versioni distribuite tramite lo store usano autorizzazioni specifiche per le <Link href="/it/app-per-vedere-film-insieme">piattaforme supportate</Link>, il sito AniDachi e i domini dei nostri Worker.</p>
+      <p>Sulle pagine supportate l’estensione mostra i comandi della stanza e rileva lo stato del lettore per sincronizzare la riproduzione. Le versioni distribuite tramite lo store usano autorizzazioni specifiche per le <Link href={localizedPath("/watch-party-app", "it")}>piattaforme supportate</Link>, il sito AniDachi e i domini dei nostri Worker.</p>
       <p>L’estensione legge informazioni su titolo, episodio e riproduzione per mantenere la sincronizzazione. Se attivi la cronologia personale con il tuo accesso Plus o Pro, invia anche i dati supportati sui progressi al tuo account AniDachi, sia che tu guardi da solo sia in una stanza. YouTube ha un’impostazione separata. L’estensione non deve mai ricevere chiavi con ruolo di servizio o segreti dei client OAuth, di Stripe o di TURN.</p>
       <h2>Stanze in tempo reale</h2>
       <p>Il Worker della nostra API gestisce lo stato e la segnalazione della stanza tramite Durable Objects. Quando possibile, usiamo WebRTC per le comunicazioni audio e video tra amici. Possiamo fornire accesso a ICE e TURN per stabilire la connessione. I token delle stanze hanno breve durata e funzionano solo nella stanza in cui entri.</p>

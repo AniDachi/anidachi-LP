@@ -1,3 +1,4 @@
+import { localizedPath } from "@/lib/hreflang";
 import Link from "next/link";
 import { MarketingArticle } from "@/components/marketing-article";
 import { koreanMetadata } from "@/lib/locale/ko-metadata";
@@ -9,7 +10,7 @@ export default function Page() {
   return (
     <MarketingArticle path="/ko/privacy" title={title} updated="2026년 11월 6일" locale="ko">
       <h2>1. AniDachi와 계정</h2>
-      <p>AniDachi는 이 웹사이트와 Chrome 확장 프로그램을 통해 <Link href="/ko/guides">지원 플랫폼</Link>에서 재생 동기화, 통화, 초대 및 개인 시청 기록 기능을 제공합니다. Google 또는 Discord로 로그인하면 해당 서비스의 계정 식별자, 이메일 주소, 표시 이름과 가능한 경우 프로필 사진을 받습니다. 계정과 구독을 관리하고 다른 이용자에게 본인을 표시하는 데 사용합니다.</p>
+      <p>AniDachi는 이 웹사이트와 Chrome 확장 프로그램을 통해 <Link href={localizedPath("/guides", "ko")}>지원 플랫폼</Link>에서 재생 동기화, 통화, 초대 및 개인 시청 기록 기능을 제공합니다. Google 또는 Discord로 로그인하면 해당 서비스의 계정 식별자, 이메일 주소, 표시 이름과 가능한 경우 프로필 사진을 받습니다. 계정과 구독을 관리하고 다른 이용자에게 본인을 표시하는 데 사용합니다.</p>
       <p>AniDachi는 자체 세션 토큰을 브라우저에 보관합니다. 확장 프로그램은 웹사이트 계정과 연결하기 위해 AniDachi 세션 쿠키를 읽습니다. 다른 사이트의 쿠키는 수집하지 않습니다.</p>
       <h2>2. 영상 정보와 개인 시청 기록</h2>
       <p>확장 프로그램은 방의 동기화 또는 진행률 저장을 위해 지원 페이지에서 영상 정보와 플레이어 상태를 읽습니다. 영상 URL, 서비스의 콘텐츠 식별자, 제목, 썸네일, 시즌과 에피소드, 재생 위치, 길이, 시간 정보가 포함됩니다. 일반 웹 방문 기록은 수집하지 않습니다.</p>
@@ -50,7 +51,7 @@ export default function Page() {
       <p>관련 법률에 따라 개인정보를 열람, 정정, 내보내기 또는 삭제할 권리가 있을 수 있습니다. 계정 삭제나 권리 행사 관련 도움은 다음 주소로 요청하세요. <a href="mailto:anidachi.app@gmail.com">anidachi.app@gmail.com</a>.</p>
       <h2>7. 변경 사항 및 문의</h2>
       <p>정보 처리 방식이 바뀌면 이 페이지를 업데이트합니다. 새 안내 또는 선택이 필요한 경우 해당 정보를 수집하기 전에 제품에서 먼저 안내하고 선택할 수 있도록 합니다.</p>
-      <p>개인정보 관련 문의는 다음 주소로 보내 주세요. <a href="mailto:anidachi.app@gmail.com">anidachi.app@gmail.com</a>. 언제든지 <Link href="/ko">AniDachi</Link> 홈으로 돌아갈 수 있습니다.</p>
+      <p>개인정보 관련 문의는 다음 주소로 보내 주세요. <a href="mailto:anidachi.app@gmail.com">anidachi.app@gmail.com</a>. 언제든지 <Link href={localizedPath("/", "ko")}>AniDachi</Link> 홈으로 돌아갈 수 있습니다.</p>
       <p><Link href="/privacy" lang="en">English</Link> · <Link href="/ko/terms">이용약관</Link> · <Link href="/ko/security">보안</Link></p>
     </MarketingArticle>
   );

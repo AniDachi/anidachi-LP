@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { localizedHref } from "@/lib/hreflang";
 import { platformLabel } from "@/lib/home-platforms";
 import { Button } from "@/components/ui/button";
 
@@ -36,7 +37,7 @@ export function WatchPlatformLinks({
         </a>
       </Button>
       <Button asChild variant="creamOutline" size="control">
-        <Link href={href}>{services}</Link>
+        <Link href={localizedHref(href, locale)}>{services}</Link>
       </Button>
     </div>
   );

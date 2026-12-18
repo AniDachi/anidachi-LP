@@ -1,3 +1,4 @@
+import { localizedPath } from "@/lib/hreflang";
 import Link from "next/link";
 import { MarketingArticle } from "@/components/marketing-article";
 import { frenchMetadata } from "@/lib/locale/fr-metadata";
@@ -10,9 +11,9 @@ export default function Page() {
   return (
     <MarketingArticle path="/fr/conditions" title={title} updated="6 novembre 2026" locale="fr">
       <h2>1. Acceptation des conditions</h2>
-      <p>En accédant à AniDachi (le « Service ») ou en l’utilisant, y compris notre site <Link href="/fr">anidachi.app</Link> et l’extension AniDachi pour Chrome, tu acceptes ces conditions. Si tu les refuses, n’utilise pas le Service.</p>
+      <p>En accédant à AniDachi (le « Service ») ou en l’utilisant, y compris notre site <Link href={localizedPath("/", "fr")}>anidachi.app</Link> et l’extension AniDachi pour Chrome, tu acceptes ces conditions. Si tu les refuses, n’utilise pas le Service.</p>
       <h2>2. Description du Service</h2>
-      <p>Via une extension Chrome et un site web, AniDachi propose des salons pour synchroniser la lecture sur les <Link href="/fr/regarder-des-films-ensemble">plateformes compatibles</Link>, un chat, des réactions et d’autres fonctions sociales. {frFree}</p>
+      <p>Via une extension Chrome et un site web, AniDachi propose des salons pour synchroniser la lecture sur les <Link href={localizedPath("/watch-party-app", "fr")}>plateformes compatibles</Link>, un chat, des réactions et d’autres fonctions sociales. {frFree}</p>
       <p>Tes minutes sont décomptées tant qu’au moins un invité est présent dans ton salon, même si la vidéo est en pause. Attendre seul ne consomme aucune minute. La limite est commune à tous tes salons et appareils et se réinitialise chaque jour à 00:00 UTC. Les minutes inutilisées ne se cumulent pas. Rejoindre le salon de quelqu’un d’autre ne consomme pas tes minutes. Tes amis te rejoignent gratuitement.</p>
       <p>Pour enregistrer et modifier ta progression personnelle, tu dois disposer de ton propre accès Plus ou Pro. Tu dois également autoriser l’extension à l’enregistrer. YouTube dispose d’un réglage distinct. Avec Free, tu peux consulter ton historique, reprendre la lecture et supprimer des entrées. Nous pouvons annoncer des fonctions à venir sans garantir leur disponibilité avant leur lancement.</p>
       <p>Installe l’extension depuis la fiche officielle du Chrome Web Store accessible sur notre <Link href="/fr/extension">page d’installation</Link>. Télécharge-la uniquement auprès d’AniDachi ou depuis cette fiche.</p>

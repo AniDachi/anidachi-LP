@@ -1,3 +1,4 @@
+import { localizedPath } from "@/lib/hreflang";
 import Link from "next/link";
 import { MarketingArticle } from "@/components/marketing-article";
 import { spanishMetadata } from "@/lib/locale/es-metadata";
@@ -14,7 +15,7 @@ export default function Page() {
       <p>Para acceder a tu cuenta de AniDachi utilizas las opciones de inicio de sesión por correo electrónico u OAuth que ofrece el sitio. Stripe procesa los pagos de las suscripciones. No guardamos números de tarjeta completos. Consulta la <Link href="/es/privacidad">política de privacidad</Link> para conocer los detalles.</p>
       <h2>Extensión de Chrome</h2>
       <p>Nuestra <Link href="/es/extension">página de instalación</Link> te lleva a la ficha oficial de Chrome Web Store. Usa esa ficha y evita las descargas de terceros.</p>
-      <p>En las páginas compatibles, la extensión muestra los controles de la sala y detecta el estado del reproductor para sincronizar la reproducción. Las versiones de la tienda usan permisos específicos para las <Link href="/es/app-para-ver-peliculas-juntos">plataformas compatibles</Link>, el sitio de AniDachi y los dominios de nuestros Workers.</p>
+      <p>En las páginas compatibles, la extensión muestra los controles de la sala y detecta el estado del reproductor para sincronizar la reproducción. Las versiones de la tienda usan permisos específicos para las <Link href={localizedPath("/watch-party-app", "es")}>plataformas compatibles</Link>, el sitio de AniDachi y los dominios de nuestros Workers.</p>
       <p>La extensión consulta información del título, el episodio y la reproducción para mantener la sincronización. Si activas el historial personal y tienes acceso propio a Plus o Pro, también envía a tu cuenta de AniDachi los datos de progreso compatibles, tanto si ves algo a solas como en una sala. YouTube tiene su propia opción en los ajustes. La extensión nunca debe recibir claves de rol de servicio ni secretos de clientes OAuth, Stripe o TURN.</p>
       <h2>Salas en tiempo real</h2>
       <p>El Worker de nuestra API gestiona el estado de la sala y la señalización mediante Durable Objects. Cuando está disponible, usamos WebRTC para el audio y el video entre amigos. Podemos facilitar acceso a ICE y TURN para establecer la conexión. Los tokens de sala duran poco tiempo y solo sirven para la sala a la que te unes.</p>

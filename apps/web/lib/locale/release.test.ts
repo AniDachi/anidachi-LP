@@ -1,14 +1,17 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { afterEach, describe, it } from "node:test";
+import { readFileSync } from "node:fs";
 import { NextRequest } from "next/server";
+import { languages as extensionLanguages } from "../../../extension/src/i18n/locale";
+import { requestLanguageFromHeaders } from "./server";
 import { middleware } from "../../middleware";
 import { allLocalizedPages, isUnreleasedPath, languageAlternates, localizedHref, localizedPath, localizedPaths, switchPath } from "../hreflang";
 import { discoverStaticSitemapUrlPaths, staticPathsToSitemapEntries } from "../sitemap-discovery";
 import { localizedMetadata } from "./public-metadata";
 import { brazilMetadata } from "./pt-metadata";
 import { RELEASED_WAVE, RELEASE_WAVES, isReleased, releaseGateOn, releaseWave } from "./release";
-import { browserLanguage, language, releasedLanguages, supportedLanguages } from "./site";
+import { browserLanguage, language, supportedLanguages } from "./site";
 
 const GATE = "NEXT_PUBLIC_ANIDACHI_RELEASE_GATE";
 const original = process.env[GATE];
@@ -30,12 +33,12 @@ describe("release waves", () => {
 		assert.equal(listed.length, pages.length, "a wave lists a page that isn't built");
 	});
 
-	it("matches the ANI-124 plan: 21 live pages, then 135 new ones in 10 waves", () => {
+	it("preserves the original ANI-124 wave sizes", () => {
 		const sizes = RELEASE_WAVES.map((wave) => Object.values(wave).reduce((sum, paths) => sum + paths!.length, 0));
 		assert.deepEqual(sizes, [21, 17, 14, 17, 17, 17, 17, 9, 9, 9, 9]);
 	});
 
-	it("starts each language with its homepage and the pages its footer and menus link to", () => {
+	it("retains the original wave assignments for product and footer pages", () => {
 		for (const lang of ["de", "es", "fr", "it", "ko", "pt-BR"] as const) {
 			const home = releaseWave(lang, "/")!;
 			for (const en of ["/pricing", "/extension"]) assert.equal(releaseWave(lang, en), home, lang + en);
@@ -51,7 +54,7 @@ describe("staging and local builds", () => {
 		staging();
 		assert.equal(releaseGateOn(), false);
 		assert.equal(unreleased().length, 0);
-		assert.deepEqual(releasedLanguages(), supportedLanguages);
+		for (const lang of supportedLanguages) assert.equal(language(lang), lang);
 		const sitemap = new Set(discoverStaticSitemapUrlPaths());
 		for (const { path } of pages) {
 			assert.ok(sitemap.has(path), path);
@@ -62,10 +65,20 @@ describe("staging and local builds", () => {
 });
 
 describe("production", () => {
-	it("hides every page of an unreleased wave", () => {
+	const product = ["/pricing", "/extension", "/privacy", "/terms", "/security", "/about", "/editorial-policy"];
+
+	it("keeps every marketing page on its scheduled wave and unknown routes closed", () => {
+		production();
+		for (const { lang, en, path } of pages) {
+			const expected = product.includes(en) || releaseWave(lang, en)! <= RELEASED_WAVE;
+			assert.equal(isReleased(lang, en), expected, path);
+		}
+		assert.equal(isReleased("fr", "/new-page"), false);
+	});
+
+	it("hides unreleased marketing pages", () => {
 		production();
 		const hidden = unreleased();
-		assert.equal(hidden.length, RELEASE_WAVES.slice(RELEASED_WAVE + 1).flatMap((w) => Object.values(w).flat()).length);
 		const sitemap = new Set(discoverStaticSitemapUrlPaths());
 		for (const { lang, en, path } of hidden) {
 			assert.equal(isUnreleasedPath(path), true, path);
@@ -84,7 +97,6 @@ describe("production", () => {
 		production();
 		const sitemap = new Set(discoverStaticSitemapUrlPaths());
 		const live = pages.filter((page) => isReleased(page.lang, page.en));
-		assert.equal(live.length, 21);
 		for (const { lang, en, path } of live) {
 			assert.ok(sitemap.has(path), path);
 			assert.equal(localizedPath(en, lang), path);
@@ -94,26 +106,51 @@ describe("production", () => {
 		}
 	});
 
-	it("offers a language only once its homepage is released", () => {
+	it("supports every product language independently of the homepage", () => {
 		production();
-		assert.deepEqual(releasedLanguages(), ["en", "de", "pt-BR"]);
-		for (const code of ["es", "fr", "it", "ko"]) assert.equal(language(code), undefined, code);
-		assert.equal(browserLanguage("ko-KR,ko;q=0.9"), "en");
-		assert.equal(browserLanguage("fr-FR,de;q=0.5"), "de");
+		for (const code of supportedLanguages) {
+			const headers = new Headers({ "accept-language": "en" });
+			assert.equal(requestLanguageFromHeaders(headers, code), code);
+			headers.set("cookie", "ani_visit_language=" + code);
+			assert.equal(requestLanguageFromHeaders(headers, "en"), code);
+			assert.equal(localizedPaths("/pricing")[code], extensionLanguages[code].pricing);
+			assert.equal(localizedPaths("/extension")[code], extensionLanguages[code].install);
+			assert.equal(language(code.toUpperCase()), code);
+			assert.equal(browserLanguage(code + ",en;q=0.5"), code);
+			assert.equal(switchPath("/login", "?next=%2Faccount", "", code), "/login?next=%2Faccount&lang=" + code);
+			assert.equal(switchPath("/extension", "?welcome=1", "#using", code), "/extension?welcome=1&lang=" + code + "#using");
+			for (const en of product) assert.ok(localizedPaths(en)[code], code + en);
+		}
+		assert.equal(browserLanguage("ko-KR,ko;q=0.9"), "ko");
+		assert.equal(browserLanguage("fr-FR,de;q=0.5"), "fr");
+		assert.equal(browserLanguage("pt-PT,xx;q=0.5"), "en");
 	});
 
-	it("answers unreleased pages with 404 and sends the extension's pricing and install links to English", async () => {
+	it("keeps links from every Store description on available pages", () => {
+		production();
+		const listings = readFileSync(new URL("../../docs/chrome-web-store-listing.md", import.meta.url), "utf8");
+		const descriptions = [...listings.matchAll(/```text\n([\s\S]+?)\n```/g)];
+		assert.equal(descriptions.length, supportedLanguages.length);
+		for (const [, text] of descriptions) {
+			const links = text.match(/https:\/\/www\.anidachi\.app\/[^\s]+/g) ?? [];
+			assert.ok(links.length > 0);
+			for (const href of links) {
+				const { pathname } = new URL(href);
+				assert.ok(pathname === "/room-code" || pathname === "/watch-party-app" ||
+					pages.some((p) => p.path === pathname && isReleased(p.lang, p.en)), href);
+			}
+		}
+	});
+
+	it("blocks unreleased URLs but keeps the extension’s pricing and install links in their language", async () => {
 		production();
 		const get = (path: string) => middleware(new NextRequest("https://www.anidachi.app" + path));
-		const missing = await get("/es/netflix-watch-party");
-		assert.equal(missing.headers.get("x-middleware-rewrite"), "https://www.anidachi.app/__anidachi/not-released");
-		assert.equal(missing.headers.get("X-Robots-Tag"), "noindex, nofollow");
-		for (const [path, en] of [["/ko/pricing", "/pricing"], ["/es/extension?utm_source=extension", "/extension?utm_source=extension"], ["/it/prezzi", "/pricing"]]) {
-			const response = await get(path);
-			assert.equal(response.status, 307, path);
-			assert.equal(response.headers.get("location"), "https://www.anidachi.app" + en, path);
+		for (const { path } of unreleased()) {
+			const missing = await get(path);
+			assert.equal(missing.headers.get("x-middleware-rewrite"), "https://www.anidachi.app/__anidachi/not-released", path);
+			assert.equal(missing.headers.get("X-Robots-Tag"), "noindex, nofollow", path);
 		}
-		for (const path of ["/de/netflix-watchparty", "/pt-br/planos", "/netflix-watch-party"]) {
+		for (const path of ["/de/netflix-watchparty", "/pt-br/planos", "/netflix-watch-party", "/ko/pricing", "/es/extension?utm_source=extension", "/it/prezzi"]) {
 			const response = await get(path);
 			assert.equal(response.headers.get("x-middleware-rewrite"), null, path);
 			assert.equal(response.headers.get("location"), null, path);

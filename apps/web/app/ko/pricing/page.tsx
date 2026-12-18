@@ -1,3 +1,4 @@
+import { localizedPath } from "@/lib/hreflang";
 import Link from "next/link";
 import { FAQSection } from "@/components/faq-section";
 import { BreadcrumbJsonLd, FAQPageJsonLd } from "@/components/json-ld";
@@ -14,11 +15,11 @@ const t = UI_STRINGS.ko;
 export default function KoreanPricingPage() {
   return (
     <>
-      <BreadcrumbJsonLd items={[{ name: "홈", url: "/ko" }, { name: "요금제", url: "/ko/pricing" }]} />
+      <BreadcrumbJsonLd items={[{ name: "홈", url: localizedPath("/", "ko") }, { name: "요금제", url: "/ko/pricing" }]} />
       <FAQPageJsonLd questions={koPricingFAQ} />
       <main id="main-content" className="min-h-screen bg-ani-canvas">
         <nav aria-label={t.breadcrumb} className="container mx-auto border-b border-ani-line px-4 py-3.5 text-sm text-ani-muted">
-          <Link href="/ko">홈</Link> / 요금제
+          <Link href={localizedPath("/", "ko")}>홈</Link> / 요금제
         </nav>
         <PricingSelection headingLevel={1} showPlanMatrix />
         <StoreReviews locale="ko" title={t.reviewsTitle} />
