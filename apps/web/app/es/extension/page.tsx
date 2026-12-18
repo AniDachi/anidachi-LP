@@ -1,3 +1,4 @@
+import { localizedPath } from "@/lib/hreflang";
 import { Suspense } from "react";
 import Link from "next/link";
 import { ExtensionInstallHub } from "@/components/extension-install-hub";
@@ -19,7 +20,7 @@ export default function SpanishExtensionInstallPage() {
     <>
       <BreadcrumbJsonLd
         items={[
-          { name: "Inicio", url: "/es" },
+          { name: "Inicio", url: localizedPath("/", "es") },
           { name: "Extensión de Chrome", url: "/es/extension" },
         ]}
       />
@@ -39,7 +40,7 @@ export default function SpanishExtensionInstallPage() {
           <div className="container mx-auto px-4 py-3.5 text-sm text-ani-muted">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
-                <Link href="/es" className="hover:text-ani-text">
+                <Link href={localizedPath("/", "es")} className="hover:text-ani-text">
                   Inicio
                 </Link>
               </li>

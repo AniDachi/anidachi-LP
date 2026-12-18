@@ -1,3 +1,4 @@
+import { localizedPath } from "@/lib/hreflang";
 import Link from "next/link";
 import { MarketingArticle } from "@/components/marketing-article";
 import { koreanMetadata } from "@/lib/locale/ko-metadata";
@@ -8,7 +9,7 @@ export const metadata = koreanMetadata("/editorial-policy", title, "AniDachi 팀
 export default function Page() {
   return (
     <MarketingArticle path="/ko/editorial-policy" title={title} updated="2026년 9월 15일" locale="ko">
-      <p>이 방침은 <Link href="/ko">anidachi.app</Link>의 가이드, 비교 자료, 용어 설명, 사용법 등 정보 및 도움말 페이지에 적용돼요.</p>
+      <p>이 방침은 <Link href={localizedPath("/", "ko")}>anidachi.app</Link>의 가이드, 비교 자료, 용어 설명, 사용법 등 정보 및 도움말 페이지에 적용돼요.</p>
       <h2>누가 글을 작성하나요?</h2>
       <p>모든 글에는 <Link href="/ko/about">AniDachi 팀</Link>을 작성자로 표시해요. 팀 소개 페이지를 연결하며 가상의 전문가 프로필은 만들지 않아요.</p>
       <h2>출처는 어떻게 선택하나요?</h2>

@@ -1,4 +1,4 @@
-import { englishPath, isUnreleasedPath } from "./lib/hreflang";
+import { isUnreleasedPath } from "./lib/hreflang";
 import { language, sharedPage, visitCookie } from "./lib/locale/site";
 import { parseMaintenanceMode, maintenanceHttpResponse } from "@anidachi/protocol";
 import { type NextRequest, NextResponse } from "next/server";
@@ -249,19 +249,9 @@ function maintenanceResponse(request: NextRequest): NextResponse {
   );
 }
 
-/**
- * Production answers a localized page whose release wave isn't out (lib/locale/release.ts) with 404.
- * The extension links each language's pricing and install page, so those open in English instead.
- */
+/** Keep unreleased marketing pages out of search and normal request handling. */
 function unreleasedPageResponse(request: NextRequest): NextResponse | undefined {
-  const pathname = request.nextUrl.pathname;
-  if (!isUnreleasedPath(pathname)) return;
-  const en = englishPath(pathname);
-  if (en === "/pricing" || en === "/extension") {
-    const url = request.nextUrl.clone();
-    url.pathname = en;
-    return withNoindexHeaders(NextResponse.redirect(url, 307));
-  }
+  if (!isUnreleasedPath(request.nextUrl.pathname)) return;
   return withNoindexHeaders(NextResponse.rewrite(new URL("/__anidachi/not-released", request.url)));
 }
 

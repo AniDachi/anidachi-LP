@@ -1,3 +1,4 @@
+import { localizedPath } from "@/lib/hreflang";
 import Link from "next/link";
 import { MarketingArticle } from "@/components/marketing-article";
 import { spanishMetadata } from "@/lib/locale/es-metadata";
@@ -10,9 +11,9 @@ export default function Page() {
   return (
     <MarketingArticle path="/es/terminos" title={title} updated="6 de noviembre de 2026" locale="es">
       <h2>1. Aceptación de los términos</h2>
-      <p>Al acceder a AniDachi (el «Servicio») o utilizarlo, incluidos nuestro sitio web <Link href="/es">anidachi.app</Link> y la extensión de AniDachi para Chrome, aceptas estos términos. Si no estás de acuerdo, no utilices el Servicio.</p>
+      <p>Al acceder a AniDachi (el «Servicio») o utilizarlo, incluidos nuestro sitio web <Link href={localizedPath("/", "es")}>anidachi.app</Link> y la extensión de AniDachi para Chrome, aceptas estos términos. Si no estás de acuerdo, no utilices el Servicio.</p>
       <h2>2. Descripción del Servicio</h2>
-      <p>AniDachi ofrece, a través de una extensión de Chrome y un sitio web, salas para sincronizar la reproducción en <Link href="/es/app-para-ver-peliculas-juntos">plataformas compatibles</Link>, chat, reacciones y otras funciones sociales. {esFree}</p>
+      <p>AniDachi ofrece, a través de una extensión de Chrome y un sitio web, salas para sincronizar la reproducción en <Link href={localizedPath("/watch-party-app", "es")}>plataformas compatibles</Link>, chat, reacciones y otras funciones sociales. {esFree}</p>
       <p>Tus minutos cuentan mientras compartes tu sala con al menos un invitado, incluso si pausas el video. Esperar a solas no consume tiempo. El límite se comparte entre todas tus salas y dispositivos y se restablece cada día a las 00:00 UTC. Los minutos sin usar no se acumulan. Unirte a la sala de otra persona no consume tus minutos. Tus amigos se unen gratis.</p>
       <p>Para guardar y editar tu progreso personal necesitas acceso propio a Plus o Pro. También debes permitir que la extensión lo guarde. YouTube tiene un ajuste independiente. Con Free puedes consultar tu historial, reanudar la reproducción y borrar entradas. Podemos anunciar próximas funciones, aunque no garantizamos su disponibilidad hasta su lanzamiento.</p>
       <p>Instala la extensión desde la ficha oficial de Chrome Web Store que encontrarás en nuestra <Link href="/es/extension">página de instalación</Link>. Descárgala únicamente de AniDachi o de esa ficha.</p>

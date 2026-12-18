@@ -1,3 +1,4 @@
+import { localizedPath } from "@/lib/hreflang";
 import { Suspense } from "react";
 import Link from "next/link";
 import { ExtensionInstallHub } from "@/components/extension-install-hub";
@@ -19,7 +20,7 @@ export default function KoreanExtensionInstallPage() {
     <>
       <BreadcrumbJsonLd
         items={[
-          { name: "홈", url: "/ko" },
+          { name: "홈", url: localizedPath("/", "ko") },
           { name: "Chrome 확장 프로그램", url: "/ko/extension" },
         ]}
       />
@@ -39,7 +40,7 @@ export default function KoreanExtensionInstallPage() {
           <div className="container mx-auto px-4 py-3.5 text-sm text-ani-muted">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
-                <Link href="/ko" className="hover:text-ani-text">
+                <Link href={localizedPath("/", "ko")} className="hover:text-ani-text">
                   홈
                 </Link>
               </li>

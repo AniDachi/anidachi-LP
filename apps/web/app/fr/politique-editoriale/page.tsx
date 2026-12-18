@@ -1,3 +1,4 @@
+import { localizedPath } from "@/lib/hreflang";
 import Link from "next/link";
 import { MarketingArticle } from "@/components/marketing-article";
 import { frenchMetadata } from "@/lib/locale/fr-metadata";
@@ -8,7 +9,7 @@ export const metadata = frenchMetadata("/editorial-policy", title, "Comment l’
 export default function Page() {
   return (
     <MarketingArticle path="/fr/politique-editoriale" title={title} updated="15 septembre 2026" locale="fr">
-      <p>Cette politique couvre les pages publiques de présentation et d’aide d’<Link href="/fr">anidachi.app</Link>, y compris les guides, comparatifs, définitions du glossaire et explications du produit. Nous voulons fournir des réponses fiables. Nous ne publions pas de pages dans le seul but d’influencer le classement des résultats de recherche.</p>
+      <p>Cette politique couvre les pages publiques de présentation et d’aide d’<Link href={localizedPath("/", "fr")}>anidachi.app</Link>, y compris les guides, comparatifs, définitions du glossaire et explications du produit. Nous voulons fournir des réponses fiables. Nous ne publions pas de pages dans le seul but d’influencer le classement des résultats de recherche.</p>
       <h2>Qui rédige les articles ?</h2>
       <p>L’<Link href="/fr/a-propos">équipe AniDachi</Link> signe les articles. Nous indiquons un lien vers la page de l’équipe et ne créons pas de profils d’experts fictifs.</p>
       <h2>Comment choisissons-nous nos sources ?</h2>

@@ -1,3 +1,4 @@
+import { localizedPath } from "@/lib/hreflang";
 import Link from "next/link";
 import { MarketingArticle } from "@/components/marketing-article";
 import { koreanMetadata } from "@/lib/locale/ko-metadata";
@@ -10,9 +11,9 @@ export default function Page() {
   return (
     <MarketingArticle path="/ko/terms" title={title} updated="2026년 11월 6일" locale="ko">
       <h2>1. 약관 동의</h2>
-      <p>AniDachi 웹사이트(<Link href="/ko">anidachi.app</Link>) 또는 Chrome 확장 프로그램을 포함한 AniDachi 서비스(이하 ‘서비스’)에 접속하거나 이를 이용하면 이 약관에 동의하는 것으로 봅니다. 동의하지 않는 경우 서비스를 이용하지 마세요.</p>
+      <p>AniDachi 웹사이트(<Link href={localizedPath("/", "ko")}>anidachi.app</Link>) 또는 Chrome 확장 프로그램을 포함한 AniDachi 서비스(이하 ‘서비스’)에 접속하거나 이를 이용하면 이 약관에 동의하는 것으로 봅니다. 동의하지 않는 경우 서비스를 이용하지 마세요.</p>
       <h2>2. 서비스 설명</h2>
-      <p>AniDachi는 Chrome 확장 프로그램과 웹사이트를 통해 <Link href="/ko/guides">지원 플랫폼</Link>에서 재생을 동기화할 수 있는 방과 채팅, 리액션 등 소셜 기능을 제공합니다. Free에서는 하루 30분 동안 방장을 포함해 최대 {getPlanPolicy("free").maxParticipants}명이 함께 시청할 수 있습니다. Plus와 Pro는 하루 시간 제한이 없습니다.</p>
+      <p>AniDachi는 Chrome 확장 프로그램과 웹사이트를 통해 <Link href={localizedPath("/guides", "ko")}>지원 플랫폼</Link>에서 재생을 동기화할 수 있는 방과 채팅, 리액션 등 소셜 기능을 제공합니다. Free에서는 하루 30분 동안 방장을 포함해 최대 {getPlanPolicy("free").maxParticipants}명이 함께 시청할 수 있습니다. Plus와 Pro는 하루 시간 제한이 없습니다.</p>
       <p>방에 초대받은 사람이 한 명이라도 있으면 일시 정지 중에도 시간이 차감됩니다. 혼자 기다릴 때는 차감되지 않습니다. 한도는 모든 방과 기기에 공통으로 적용되고 매일 UTC 00시에 초기화됩니다. 남은 시간은 이월되지 않습니다. 다른 사람이 만든 방에 참여해도 내 시간은 차감되지 않습니다. 초대받은 친구는 무료로 참여합니다.</p>
       <p>개인 시청 진행률을 저장하고 편집하려면 본인의 Plus 또는 Pro 이용 권한이 있어야 하며 확장 프로그램에서 저장을 허용해야 합니다. YouTube는 별도로 설정합니다. Free에서도 기존 기록을 확인하고 이어 보거나 삭제할 수 있습니다. 출시 예정인 기능은 미리 안내할 수 있으나 출시 전에는 제공 여부를 보장하지 않습니다.</p>
       <p>확장 프로그램은 AniDachi 또는 <Link href="/ko/extension">설치 페이지</Link>에서 연결되는 Chrome 웹 스토어 공식 등록 페이지에서만 다운로드하세요.</p>

@@ -1,3 +1,4 @@
+import { localizedPath } from "@/lib/hreflang";
 import Link from "next/link";
 import { MarketingArticle } from "@/components/marketing-article";
 import { italianMetadata } from "@/lib/locale/it-metadata";
@@ -9,7 +10,7 @@ export default function Page() {
   return (
     <MarketingArticle path="/it/privacy" title={title} updated="6 novembre 2026" locale="it">
       <h2>1. AniDachi e il tuo account</h2>
-      <p>AniDachi gestisce questo sito e l’estensione per Chrome per sincronizzare la riproduzione, effettuare chiamate, inviare inviti e salvare la cronologia personale sulle <Link href="/it/app-per-vedere-film-insieme">piattaforme supportate</Link>. Quando accedi con Google o Discord riceviamo l’identificativo del tuo account presso il servizio, l’indirizzo email, il nome visualizzato e, se disponibile, la foto del profilo. Questi dati servono per gestire account e abbonamento e permettere alle persone con cui interagisci di riconoscerti.</p>
+      <p>AniDachi gestisce questo sito e l’estensione per Chrome per sincronizzare la riproduzione, effettuare chiamate, inviare inviti e salvare la cronologia personale sulle <Link href={localizedPath("/watch-party-app", "it")}>piattaforme supportate</Link>. Quando accedi con Google o Discord riceviamo l’identificativo del tuo account presso il servizio, l’indirizzo email, il nome visualizzato e, se disponibile, la foto del profilo. Questi dati servono per gestire account e abbonamento e permettere alle persone con cui interagisci di riconoscerti.</p>
       <p>AniDachi conserva i propri token di sessione nel browser. Per collegare l’account del sito all’estensione, quest’ultima legge il cookie di sessione di AniDachi. Non raccoglie cookie di altri siti.</p>
       <h2>2. Informazioni sui video e cronologia personale</h2>
       <p>Nelle pagine supportate l’estensione legge le informazioni sul video e lo stato del lettore per sincronizzare la stanza o salvare i progressi. I dati includono URL del video, identificativi del servizio, titolo, miniatura, stagione ed episodio, posizione di riproduzione, durata e riferimenti temporali. L’estensione non raccoglie la cronologia generale di navigazione.</p>
@@ -50,7 +51,7 @@ export default function Page() {
       <p>In base alla legge applicabile, potresti avere il diritto di consultare, correggere, esportare o cancellare i tuoi dati personali. Per eliminare il tuo account o chiedere aiuto nell’esercizio di questi diritti, scrivi a <a href="mailto:anidachi.app@gmail.com">anidachi.app@gmail.com</a>.</p>
       <h2>7. Modifiche e contatti</h2>
       <p>Aggiorneremo questa pagina quando cambierà il trattamento dei dati. Se una modifica richiede una nuova comunicazione o una tua scelta, le presenteremo nel prodotto prima di iniziare a raccogliere i dati interessati.</p>
-      <p>Per domande sulla privacy, scrivi a <a href="mailto:anidachi.app@gmail.com">anidachi.app@gmail.com</a>. Puoi tornare su <Link href="/it">AniDachi</Link> in qualsiasi momento.</p>
+      <p>Per domande sulla privacy, scrivi a <a href="mailto:anidachi.app@gmail.com">anidachi.app@gmail.com</a>. Puoi tornare su <Link href={localizedPath("/", "it")}>AniDachi</Link> in qualsiasi momento.</p>
       <p><Link href="/privacy" lang="en">English</Link> · <Link href="/it/termini">Termini di utilizzo</Link> · <Link href="/it/sicurezza">Sicurezza</Link></p>
     </MarketingArticle>
   );

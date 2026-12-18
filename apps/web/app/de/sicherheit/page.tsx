@@ -1,3 +1,4 @@
+import { localizedPath } from "@/lib/hreflang";
 import Link from "next/link";
 import { MarketingArticle } from "@/components/marketing-article";
 import { languageAlternates } from "@/lib/hreflang";
@@ -21,7 +22,7 @@ export default function Page() {
 			<p>Für dein AniDachi-Konto nutzt du unser Anmeldesystem mit den auf der Website angebotenen Optionen per E-Mail oder OAuth. Zahlungen für Abos verarbeitet Stripe. Wir speichern keine vollständigen Kartennummern. Einzelheiten findest du in der <Link href="/de/datenschutz">Datenschutzerklärung</Link>.</p>
 			<h2>Chrome-Erweiterung</h2>
 			<p>Über die <Link href="/de/erweiterung">Installationsseite</Link> kommst du zum offiziellen Eintrag im Chrome Web Store. Bevorzuge diesen Eintrag gegenüber Downloads von Drittanbietern.</p>
-			<p>Die Erweiterung blendet auf unterstützten Seiten die Raumsteuerung ein und erkennt den Wiedergabestatus, damit ihr synchron schauen könnt. Store-Versionen nutzen seitenspezifische Berechtigungen für die <Link href="/de/watchparty-app">unterstützten Streamingdienste</Link>, die AniDachi-Website und unsere Worker-Hosts.</p>
+			<p>Die Erweiterung blendet auf unterstützten Seiten die Raumsteuerung ein und erkennt den Wiedergabestatus, damit ihr synchron schauen könnt. Store-Versionen nutzen seitenspezifische Berechtigungen für die <Link href={localizedPath("/watch-party-app", "de")}>unterstützten Streamingdienste</Link>, die AniDachi-Website und unsere Worker-Hosts.</p>
 			<p>Zur Synchronisierung liest die Erweiterung Angaben zu Titel, Folge und Wiedergabe. Wenn du das Speichern des persönlichen Verlaufs einschaltest und einen eigenen Plus- oder Pro-Zugang hast, sendet sie unterstützte Fortschrittsdaten auch beim alleinigen Schauen und in Räumen an dein AniDachi-Konto. Für YouTube gibt es einen eigenen Schalter in den Einstellungen. Die Erweiterung darf niemals Service-Role-Schlüssel, OAuth-Client-Geheimnisse, Stripe-Geheimnisse oder TURN-Geheimnisse erhalten.</p>
 			<h2>Räume in Echtzeit</h2>
 			<p>Den aktuellen Raumstatus und die Signalisierung verwaltet unser API-Worker mit Durable Objects. Für Medien zwischen Freunden verwenden wir, soweit verfügbar, WebRTC. Zur Verbindung können wir ICE- und TURN-Zugang bereitstellen. Raumtoken sind kurz gültig und nur für den Raum bestimmt, dem du beitrittst.</p>

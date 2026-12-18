@@ -1,3 +1,4 @@
+import { localizedPath } from "@/lib/hreflang";
 import Link from "next/link";
 import { MarketingArticle } from "@/components/marketing-article";
 import { languageAlternates } from "@/lib/hreflang";
@@ -19,7 +20,7 @@ export default function Page() {
 			<h2>1. Zustimmung zu den Bedingungen</h2>
 			<p>Indem du auf AniDachi (den „Dienst“) zugreifst oder den Dienst nutzt, einschließlich unserer Website <Link href="/de">anidachi.app</Link> und der Chrome-Erweiterung von AniDachi, erklärst du dich mit diesen Nutzungsbedingungen einverstanden. Wenn du nicht einverstanden bist, nutze den Dienst bitte nicht.</p>
 			<h2>2. Beschreibung des Dienstes</h2>
-			<p>AniDachi bietet über eine Chrome-Erweiterung und eine Website Räume zum synchronen Schauen auf <Link href="/de/watchparty-app">unterstützten Streamingdiensten</Link> sowie Chat, Reaktionen und weitere soziale Funktionen. {DE_PRICING_FREE20_SUMMARY}</p>
+			<p>AniDachi bietet über eine Chrome-Erweiterung und eine Website Räume zum synchronen Schauen auf <Link href={localizedPath("/watch-party-app", "de")}>unterstützten Streamingdiensten</Link> sowie Chat, Reaktionen und weitere soziale Funktionen. {DE_PRICING_FREE20_SUMMARY}</p>
 			<p>Deine Minuten zählen, solange du mit mindestens einem Gast in deinem Raum bist, auch wenn das Video pausiert. Wenn du allein wartest, verbrauchst du keine Zeit. Das Kontingent gilt gemeinsam für alle deine Räume und Geräte. Es wird täglich um 00:00 UTC zurückgesetzt. Ungenutzte Minuten verfallen. Der Beitritt zum Raum einer anderen Person verbraucht keine deiner Minuten. Freunde treten kostenlos bei.</p>
 			<p>Zum Speichern und Bearbeiten deines persönlichen Wiedergabefortschritts brauchst du einen eigenen Plus- oder Pro-Zugang. Das Speichern setzt auch deine Erlaubnis in der Erweiterung voraus, für YouTube gibt es eine eigene Einstellung. Mit Free kannst du deinen gespeicherten Verlauf weiterhin ansehen, die Wiedergabe fortsetzen und Einträge löschen. Geplante Funktionen können als demnächst verfügbar angekündigt werden. Bis zur Veröffentlichung sind sie nicht garantiert.</p>
 			<p>Installiere die Erweiterung über den offiziellen Eintrag im Chrome Web Store, den du auf unserer <Link href="/de/erweiterung">Installationsseite</Link> findest. Lade sie nur von AniDachi oder über diesen Eintrag herunter.</p>

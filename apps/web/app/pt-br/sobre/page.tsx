@@ -1,3 +1,4 @@
+import { localizedPath } from "@/lib/hreflang";
 import { PUBLIC_SOCIAL_LINKS } from "@/lib/public-social-links";
 import Link from "next/link";
 import { MarketingArticle } from "@/components/marketing-article";
@@ -9,7 +10,7 @@ export const metadata = brazilMetadata("/about", title, "Conheça a equipe que d
 export default function Page() {
   return (
     <MarketingArticle path="/pt-br/sobre" title={title} updated="1º de outubro de 2026" locale="pt-BR">
-      <p>O AniDachi (アニ友) combina uma extensão do Chrome e um site para assistir a filmes e séries com outras pessoas. Nossos <Link href="/pt-br/guias">guias</Link> mostram como criar uma sala e sincronizar a reprodução com seus amigos. Vocês podem conversar no chat, enviar reações e fazer chamadas de voz e vídeo em tempo real.</p>
+      <p>O AniDachi (アニ友) combina uma extensão do Chrome e um site para assistir a filmes e séries com outras pessoas. Nossos <Link href={localizedPath("/guides", "pt-BR")}>guias</Link> mostram como criar uma sala e sincronizar a reprodução com seus amigos. Vocês podem conversar no chat, enviar reações e fazer chamadas de voz e vídeo em tempo real.</p>
       <p>Cada pessoa usa o próprio acesso ao serviço de streaming. Você pode criar salas com Free, Plus ou Pro. Seus amigos podem entrar em uma sala ativa com o Free. Para salvar o histórico pessoal, você precisa ter acesso ao Plus ou Pro na própria conta e permitir o registro. O histórico do YouTube tem uma opção separada. Planejamos oferecer recursos para colocar os episódios em dia em outro horário e acompanhar o progresso do grupo.</p>
       <h2>Quem faz o AniDachi?</h2>
       <p>A equipe do AniDachi mantém o produto e publica as páginas de ajuda. Assinamos os artigos em nome da equipe com um link para esta página, sem criar perfis fictícios. Veja como verificamos as informações e corrigimos os artigos na <Link href="/pt-br/politica-editorial">política editorial</Link>.</p>

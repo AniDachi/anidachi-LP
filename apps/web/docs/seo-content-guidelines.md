@@ -170,6 +170,10 @@ Attribution: first-touch `seo_landing_path` is stored in session storage and sen
 
 ---
 
+## Product languages and scheduled pages
+
+The seven-language product release supersedes the shared-screen and English redirect rules in the original ANI-116 decision below. The product accepts all supported languages independently of marketing waves. Pricing, installation, privacy, terms, security, about and editorial policy use the explicit product list in `lib/locale/release.ts`. The original wave map still governs every other localized page. The switcher offers only reachable destinations. Check a local build with `ANIDACHI_RELEASE_GATE=on` as well as the unrestricted language preview on gated staging.
+
 ## Decisions log
 
 Owner-approved exceptions to the safety rules above, newest first.

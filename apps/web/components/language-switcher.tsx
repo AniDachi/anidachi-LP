@@ -8,7 +8,7 @@ import {
 	browserLanguage,
 	language,
 	languages,
-	releasedLanguages,
+	supportedLanguages,
 	preferenceCookie,
 	sharedPage,
 	type SiteLanguage,
@@ -106,10 +106,13 @@ export function LanguageSwitcher({
 		}
 	}
 	function links() {
-		return releasedLanguages().map((lang) => {
-			const url = new URL(suffix || "/", "https://local.invalid/");
-			const homeOnly =
-				!sharedPage(path, url.searchParams) && !localizedPaths(englishPath(path))[lang];
+		const url = new URL(suffix || "/", "https://local.invalid/");
+		const shared = sharedPage(path, url.searchParams);
+		const equivalents = localizedPaths(englishPath(path));
+		const homes = localizedPaths("/");
+		return supportedLanguages.map((lang) => {
+			const homeOnly = !shared && !equivalents[lang];
+			if (homeOnly && !homes[lang]) return null;
 			return (
 				<a
 					key={lang}

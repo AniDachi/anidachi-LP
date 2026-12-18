@@ -226,6 +226,8 @@ function NavMenu({
 		return () => window.removeEventListener("keydown", onKeyDown);
 	}, [open, variant]);
 
+	if (!footerLink && groups.every((group) => group.links.length === 0)) return null;
+
 	if (variant === "mobile") {
 		return (
 			<li>

@@ -1,4 +1,3 @@
-import { isLanguageReleased } from "./release";
 export const languages = {
 	en: "English",
 	de: "Deutsch",
@@ -14,19 +13,11 @@ export const visitCookie = "ani_visit_language";
 
 export const supportedLanguages = Object.keys(languages) as SiteLanguage[];
 
-/**
- * Parse a language from a path, cookie, account or browser. Production treats a language as
- * unknown until its homepage wave is released (lib/locale/release.ts), so it falls back to English.
- */
+/** Product preferences are independent of the publication schedule for public pages. */
 export function language(value: unknown): SiteLanguage | undefined {
 	if (typeof value !== "string") return;
 	const normalized = value.toLowerCase();
-	return releasedLanguages().find((code) => code.toLowerCase() === normalized);
-}
-
-/** Languages production offers: in the switcher, detection and shared screens. */
-export function releasedLanguages(): SiteLanguage[] {
-	return supportedLanguages.filter(isLanguageReleased);
+	return supportedLanguages.find((code) => code.toLowerCase() === normalized);
 }
 
 export function browserLanguage(header: string | null): SiteLanguage {
