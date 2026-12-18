@@ -33,8 +33,8 @@ const LABELS = {
   ko: {
     // Node and Chromium translate Korean day periods differently during hydration.
     intl: "ko-KR-u-hc-h23", myTime: "내 시간", timeZone: "시간대", shownIn: "표시 시간대",
-    untilLoaded: " (기기의 시간대를 확인하는 중입니다)",
-    next: "다음 공개", passed: "예정 시각이 지났습니다",
+    untilLoaded: " (기기의 시간대를 확인하는 중이에요)",
+    next: "다음 공개", passed: "예정 시각이 지났어요",
   },
   it: {
     intl: "it-IT", myTime: "Ora locale", timeZone: "Fuso orario", shownIn: "Orari in",

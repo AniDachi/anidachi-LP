@@ -15,7 +15,7 @@ import {
 	type LucideIcon,
 } from "lucide-react";
 import { AnidachiLogo } from "@/components/anidachi-logo";
-import { trackConversion } from "@/lib/conversion-events";
+import { inferPageTemplateFromPath, trackConversion } from "@/lib/conversion-events";
 import type { PageLocale } from "@/lib/locale/ui-strings";
 import styles from "./compare-table.module.css";
 
@@ -134,7 +134,7 @@ const rowsPt = [
 ].map(([feature,anidachi,teleparty,watch2gether,discord])=>({feature,values:{anidachi,teleparty,watch2gether,discord}}));
 
 const rowsKo = [
-  ["플랫폼", homePlatformList("ko"), "Netflix, Disney+, Hulu, HBO Max, Amazon, YouTube 등", "YouTube, Vimeo 등. 확장 프로그램으로 Netflix, Amazon, Disney+ 지원", "앱 또는 화면 공유"],
+  ["플랫폼", homePlatformList("ko"), "넷플릭스, 디즈니+, Amazon, 유튜브 등", "유튜브, Vimeo 등. 확장 프로그램으로 넷플릭스, Amazon, 디즈니+ 지원", "앱 또는 화면 공유"],
   ["재생", "플레이어 동기화", "플레이어 동기화", "방 내 플레이어", "화면 공유"],
   ["채팅 및 리액션", "영상 위에 표시", "사이드 채팅 및 Premium 맞춤 설정", "방 채팅", "채널 또는 개인 메시지"],
   ["음성 및 영상 통화", "기본 제공", "Premium", "웹캠", "기본 제공"],
@@ -169,14 +169,14 @@ const rowsEs = [
 
 const COPY = {
 	ko: {
-		title: "함께 보기 서비스 비교",
+		title: "같이 보기 서비스 비교",
 		compareWith: "AniDachi와 비교할 서비스",
 		comparing: (name: string) => "AniDachi와 " + name + " 비교",
-		caption: "AniDachi, Teleparty, Watch2Gether, Discord 화면 공유 기능 비교",
+		caption: "AniDachi, Teleparty, Watch2Gether, 디스코드 화면 공유 기능 비교",
 		feature: "기능",
 		sources: "출처 및 세부 내용",
-		note1: "Teleparty와 Discord는 2026년 11월 30일, Watch2Gether는 2026년 11월 23일에 확인했습니다. ‘명시되지 않음’은 해당 출처에서 이 기능을 언급하지 않았다는 뜻입니다.",
-		note2: "Plus와 Pro에서는 시청 진행률을 저장합니다. Free에서도 기존 기록을 확인하고 이어 볼 수 있습니다. 재생을 동기화하려면 참여자 모두 해당 작품을 재생할 수 있어야 합니다.",
+		note1: "Teleparty와 디스코드는 2026년 11월 30일, Watch2Gether는 2026년 11월 23일에 확인했어요. ‘명시되지 않음’은 해당 출처에서 이 기능을 언급하지 않았다는 뜻이에요.",
+		note2: "Plus와 Pro에서는 시청 진행률을 저장해요. Free에서도 기존 기록을 확인하고 이어 볼 수 있어요. 재생을 동기화하려면 참여자 모두 해당 작품을 재생할 수 있어야 해요.",
 		sourcesList: "비교 자료 출처",
 		plans: "요금제 보기",
 		plansHref: "/ko/pricing",
@@ -388,7 +388,7 @@ export function CompareTable({ locale = "en" }: { locale?: PageLocale } = {}) {
 										target="_blank"
 										rel="noopener noreferrer"
 									>
-										Discord reactions
+										{locale === "ko" ? "디스코드 리액션" : "Discord reactions"}
 									</a>
 								</li>
 							</ul>
@@ -400,7 +400,7 @@ export function CompareTable({ locale = "en" }: { locale?: PageLocale } = {}) {
 						onClick={() => {
 							trackConversion("cta_click", {
 								page_path: locale === "en" ? "/" : "/" + locale.toLowerCase(),
-								page_template: locale==="pt-BR" ? "pt_br" : de ? "de_pilot" : "home",
+								page_template: inferPageTemplateFromPath(locale === "en" ? "/" : "/" + locale.toLowerCase()),
 								placement: "home_compare",
 								cta_variant: "compare_pricing",
 							});

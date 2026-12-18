@@ -45,9 +45,9 @@ const stepsDe = [
 const stepsKo = [
   { icon: Chrome, title: "AniDachi 설치", description: "Chrome 웹 스토어에서 Chrome에 확장 프로그램을 추가하세요." },
   { icon: LogIn, title: "로그인", description: "Chrome 도구 모음에서 AniDachi를 열고 로그인하세요." },
-  { icon: Users, title: "방 만들기", description: "방 탭에서 플랫폼을 선택하고 ‘방 만들기’를 누르세요. 플레이어에서도 만들 수 있습니다." },
-  { icon: Play, title: "친구 초대", description: "링크나 6자리 코드를 보내세요. 친구는 방 탭이나 AniDachi 사이트에서 코드를 입력할 수 있습니다." },
-  { icon: MessageSquare, title: "함께 보기", description: "영상을 재생하고 친구와 채팅하거나 리액션을 보내세요." },
+  { icon: Users, title: "방 만들기", description: "방 탭에서 플랫폼을 선택하고 ‘방 만들기’를 누르세요. 플레이어에서도 만들 수 있어요." },
+  { icon: Play, title: "친구 초대", description: "링크나 6자리 코드를 보내세요. 친구는 방 탭이나 AniDachi 사이트에서 코드를 입력할 수 있어요." },
+  { icon: MessageSquare, title: "같이 보기", description: "영상을 재생하고 친구와 채팅하거나 리액션을 보내세요." },
 ];
 const stepsIt = [
   { icon: Chrome, title: "Installa AniDachi", description: "Aggiungi l’estensione a Chrome dal Chrome Web Store." },

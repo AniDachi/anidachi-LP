@@ -1,5 +1,6 @@
 import { LocalizedPlatform } from "@/components/localized-platform";
 import { languageAlternates } from "@/lib/hreflang";
+import { deLanding } from "@/lib/locale/de-hubs";
 import { dePlatforms } from "@/lib/locale/de-platforms";
 
 const page = dePlatforms["hbo-max"];
@@ -18,6 +19,5 @@ export const metadata = {
 export default function Page() {
 	return <LocalizedPlatform page={page} path={path} locale="de" date="2026-12-17"
 		home="Startseite" plans="Tarife vergleichen" install="AniDachi installieren"
-		related={Object.entries(dePlatforms).filter(([, other]) => other !== page)
-			.map(([id, other]) => ({ href: "/de/" + id + "-watchparty", label: other.title }))} />;
+		related={[...deLanding.links]} />;
 }

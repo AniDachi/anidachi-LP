@@ -1,6 +1,7 @@
 import type { SiteLanguage } from "@/lib/locale/site";
 import { translator } from "@/lib/locale/messages";
 import Link from "next/link";
+import { platformLabel } from "@/lib/home-platforms";
 import { localizedPath } from "@/lib/hreflang";
 import { AnidachiLogoLink } from "./anidachi-logo";
 import { LanguageSwitcher } from "./language-switcher";
@@ -20,13 +21,13 @@ export function LocalizedFooter({ lang }: { lang: Exclude<SiteLanguage, "en"> })
 		[
 			tr("Platforms"),
 			[
-				["/netflix-watch-party", "Netflix"],
-				["/watch-youtube-together", "YouTube"],
-				["/watch-crunchyroll-together", "Crunchyroll"],
+				["/netflix-watch-party", platformLabel("Netflix", lang)],
+				["/watch-youtube-together", platformLabel("YouTube", lang)],
+				["/watch-crunchyroll-together", platformLabel("Crunchyroll", lang)],
 				["/prime-video-watch-party", "Prime Video"],
-				["/disney-plus-watch-party", "Disney+"],
-				["/hulu-watch-party", "Hulu"],
-				["/hbo-max-watch-party", "HBO Max"],
+				["/disney-plus-watch-party", platformLabel("Disney+", lang)],
+				// HBO Max and Hulu aren't sold in South Korea.
+				...(lang === "ko" ? [] : [["/hulu-watch-party", platformLabel("Hulu", lang)], ["/hbo-max-watch-party", "HBO Max"]] as const),
 			],
 		],
 		[

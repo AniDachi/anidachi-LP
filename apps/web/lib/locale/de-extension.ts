@@ -56,7 +56,7 @@ export const deExtensionInstallFaq = [
   },
   {
     question: "Auf welchen Streamingdiensten können wir gemeinsam schauen?",
-    answer: `AniDachi unterstützt ${homePlatformList("de")}. Hulu-Titel öffnet ihr in Disney+. Alle brauchen Zugriff auf denselben Titel beim selben Dienst.`,
+    answer: `AniDachi unterstützt ${homePlatformList("de")}. Alle brauchen Zugriff auf denselben Titel beim selben Dienst.`,
   },
   {
     question: "Wo kann ich AniDachi installieren?",

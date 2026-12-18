@@ -4,8 +4,8 @@ import { FAQPageJsonLd, HowToJsonLd, SoftwareApplicationJsonLd } from "@/compone
 import { frHomeFAQ } from "@/lib/locale/fr-home";
 import { frenchMetadata } from "@/lib/locale/fr-metadata";
 
-export const metadata = frenchMetadata("/", "Regarder des films, des séries et des animés ensemble à distance",
-  "Regarde Netflix, Prime Video, Disney+, Crunchyroll et bien plus avec tes amis dans Chrome. Synchronise la vidéo, discute et active la caméra.");
+export const metadata = frenchMetadata("/", "Watch Party à distance : films, séries et animés",
+  "Organise une watch party à distance dans Chrome : Netflix, Prime Video, Disney+, Crunchyroll et bien plus, synchronisés, avec chat, micro et caméra.");
 export const revalidate = 300;
 
 export default function FrenchHomePage() {

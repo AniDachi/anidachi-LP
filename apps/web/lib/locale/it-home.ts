@@ -17,7 +17,7 @@ export const itPricingFAQ = [
 ];
 export const itHomeFAQ = [
   { question: "Come guardare un film insieme a distanza?", answer: "Installa AniDachi in Chrome, apri il film e fai clic su Crea stanza nella capsula del lettore. Condividi il link o il codice a sei cifre. Gli amici aprono lo stesso titolo e la riproduzione si sincronizza." },
-  { question: "Quali piattaforme sono supportate?", answer: "Puoi guardare video on demand su " + homePlatformList("it") + ". Per Hulu usa Disney+. La disponibilità dipende dall’area geografica e dall’account di ciascuno." },
+  { question: "Quali piattaforme sono supportate?", answer: "Puoi guardare video on demand su " + homePlatformList("it") + ". La disponibilità dipende dall’area geografica e dall’account di ciascuno." },
   itPricingFAQ[0], itPricingFAQ[2], itPricingFAQ[6],
   { question: "AniDachi condivide il mio schermo?", answer: "No. Ogni browser riproduce il video sulla piattaforma di origine. AniDachi sincronizza i lettori e aggiunge chat, reazioni e comandi al video." },
   { question: "Posso partecipare dal cellulare?", answer: "Per guardare insieme serve l’estensione per Chrome sul computer. Se ricevi un invito sul cellulare, copia il link e aprilo sul computer." },

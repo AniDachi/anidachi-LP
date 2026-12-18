@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { Chrome, Copy, Download, EllipsisVertical, Pin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FAQSection } from "@/components/faq-section";
-import { trackConversion } from "@/lib/conversion-events";
+import { inferPageTemplateFromPath, trackConversion } from "@/lib/conversion-events";
 import {
 	formatZipBytes,
 	type PublicExtensionArtifact,
@@ -130,7 +130,7 @@ function ChromePinMock() {
 /** Localized Chrome Web Store installation. The inactive sideload path stays English. */
 const COPY = {
 	ko: {
-		titleMobile: "컴퓨터에서 친구와 함께 시청하세요",
+		titleMobile: "컴퓨터에서 친구와 같이 보세요",
 		title: "Chrome에 AniDachi 추가",
 		mobileNote: "컴퓨터의 Chrome에서 이 페이지를 열어 AniDachi를 설치하세요.",
 		buttonMobile: "AniDachi 설치",
@@ -250,7 +250,7 @@ export function ExtensionInstallHub({
 	const copy = COPY[locale];
 	const pt = locale === "pt-BR";
 	const hubPath = localizedPath(INSTALL_HUB_PATH, locale);
-	const hubTemplate = pt ? "pt_br" : de ? "de_pilot" : "install";
+	const hubTemplate = inferPageTemplateFromPath(hubPath);
 	const searchParams = useSearchParams();
 	const nextPath = isSafeInstallNextPath(searchParams.get("next"));
 	const [isMobile, setIsMobile] = useState(false);
@@ -409,7 +409,7 @@ export function ExtensionInstallHub({
 								>
 									<Chrome className="size-6" aria-hidden="true" />
 									{isMobile ? copy.buttonMobile : copy.button}
-									<span className="sr-only"> — Chrome Web Store</span>
+									<span className="sr-only">{locale === "ko" ? ", Chrome 웹 스토어" : " — Chrome Web Store"}</span>
 								</InstallLink>
 							</Button>
 						) : isMobile ? (
@@ -574,8 +574,8 @@ export function ExtensionInstallHub({
 				questions={
 					{ ko: koExtensionInstallFaq, it: itExtensionInstallFaq, fr: frExtensionInstallFaq, es: esExtensionInstallFaq, "pt-BR": ptFAQ, de: deExtensionInstallFaq, en: extensionInstallFaq }[locale]
 				}
-				moreLabel={locale === "it" ? "Altre domande" : locale === "ko" ? "질문 더 보기" : locale === "fr" ? "Plus de questions" : locale === "es" ? "Más preguntas" : pt ? "Mais perguntas" : de ? "Mehr Fragen" : undefined}
-				fewerLabel={locale === "it" ? "Meno domande" : locale === "ko" ? "질문 접기" : locale === "fr" ? "Moins de questions" : locale === "es" ? "Menos preguntas" : pt ? "Menos perguntas" : de ? "Weniger Fragen" : undefined}
+				moreLabel={locale === "ko" ? "질문 더 보기" : locale === "fr" ? "Plus de questions" : locale === "it" ? "Altre domande" : locale === "es" ? "Más preguntas" : pt ? "Mais perguntas" : de ? "Mehr Fragen" : undefined}
+				fewerLabel={locale === "ko" ? "질문 접기" : locale === "fr" ? "Moins de questions" : locale === "it" ? "Meno domande" : locale === "es" ? "Menos preguntas" : pt ? "Menos perguntas" : de ? "Weniger Fragen" : undefined}
 				compact
 			/>
 		</div>

@@ -6,7 +6,7 @@ import { HowToJsonLd } from "@/components/json-ld";
 import { ResponsiveCompareTable } from "@/components/responsive-compare-table";
 import { SeoGuideBulletList, SeoGuideNote, SeoGuideRelated } from "@/components/seo-guide-blocks";
 import type { TocHeading } from "@/components/table-of-contents";
-import { homePlatforms } from "@/lib/home-platforms";
+import { homePlatforms, platformLabel } from "@/lib/home-platforms";
 import { languageAlternates } from "@/lib/hreflang";
 import { DE_INSTALL_HUB_PATH } from "@/lib/install-cta";
 import {
@@ -24,7 +24,7 @@ const PAGE_TITLE = "Netflix Party & Watchparty: zusammen schauen";
 const PAGE_DESCRIPTION =
   "Netflix Party heißt heute Teleparty, und Netflix selbst hat keine Watchparty. Mit AniDachi schaut ihr Netflix synchron zusammen, jeder im eigenen Konto.";
 const CTA_LABEL = "Netflix Watchparty starten";
-const otherPlatforms = homePlatforms.filter(name => name !== "Netflix");
+const otherPlatforms = homePlatforms.filter(name => name !== "Netflix").map(name => platformLabel(name, "de"));
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -358,6 +358,8 @@ locale="de"
             { href: "/de", label: "Watchparty mit AniDachi" },
             { href: "/de/tools/netflix-zufallsfilm", label: "Netflix-Film auslosen" },
             { href: "/de/netflix-auf-discord-streamen", label: "Netflix auf Discord streamen" },
+            { href: "/de/prime-video-watchparty", label: "Prime Video Watchparty" },
+            { href: "/de/disney-plus-watchparty", label: "Disney Plus Watchparty" },
             { href: "/de/youtube-watchparty", label: "YouTube Watchparty" },
             { href: "/de/crunchyroll-watchparty", label: "Crunchyroll Watchparty" },
             { href: "/de/watch2gether-alternative", label: "Watch2Gether Alternative" },

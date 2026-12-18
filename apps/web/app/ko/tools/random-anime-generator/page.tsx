@@ -6,5 +6,5 @@ export const metadata = koreanMetadata("/tools/random-anime-generator", "애니�
 
 export default function Page() {
   return <LocalizedPickerPage locale="ko" list="anime" path="/ko/tools/random-anime-generator" heading={["애니메이션", "무작위 추천"]}
-    description={description} hint="방영 중인 작품은 에피소드 수가 달라질 수 있습니다." />;
+    description={description} hint="방영 중인 작품은 에피소드 수가 달라질 수 있어요." />;
 }

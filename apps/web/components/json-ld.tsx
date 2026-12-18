@@ -2,7 +2,7 @@ import { localizedPath } from "@/lib/hreflang";
 import type { SiteLanguage } from "@/lib/locale/site";
 import { getSeoSiteOrigin } from "@/lib/site-url";
 import { CHROME_WEB_STORE_URL } from "@/lib/install-cta";
-import { homePlatforms } from "@/lib/home-platforms";
+import { homePlatformsFor, platformLabel } from "@/lib/home-platforms";
 import { publishedPricing } from "@/lib/pricing-tiers";
 import { PRICING_FREE20_SUMMARY } from "@/lib/pricing-copy";
 import { WATCH_PARTY_FEATURES } from "@/lib/product-facts";
@@ -84,9 +84,9 @@ const appCopy = {
   ko: {
     sync: "재생 동기화 지원 서비스 ",
     features: ["채팅 및 리액션", "음성 및 영상 통화", "링크로 초대", "개인 시청 기록"],
-    description: "친구와 영화와 드라마를 같은 장면부터 보며 채팅과 통화를 즐기세요. Free에서는 하루 30분씩 최대 4명이 함께 시청합니다. 기록을 저장하려면 Plus 또는 Pro를 이용하고 확장 프로그램에서 저장을 허용하세요.",
-    free: "친구의 방에 무료로 참여하세요. Free에서는 매일 30분씩 최대 4명이 참여하는 방을 만들 수 있습니다.",
-    monthly: (plan: string) => "월간 구독 " + plan + ". 연간 결제도 가능합니다.",
+    description: "친구와 영화와 드라마를 같은 장면부터 보며 채팅과 통화를 즐기세요. Free에서는 하루 30분씩 최대 4명이 같이 봐요. 기록을 저장하려면 Plus 또는 Pro를 이용하고 확장 프로그램에서 저장을 허용하세요.",
+    free: "친구의 방에 무료로 참여하세요. Free에서는 매일 30분씩 최대 4명이 참여하는 방을 만들 수 있어요.",
+    monthly: (plan: string) => "월간 구독 " + plan + ". 연간 결제도 가능해요.",
   },
   it: {
     sync: "Riproduzione sincronizzata su ",
@@ -123,7 +123,7 @@ export function SoftwareApplicationJsonLd({locale = "en"}: {locale?: SiteLanguag
     applicationCategory: "EntertainmentApplication",
     operatingSystem: "Chrome, Web",
     inLanguage: locale,
-    featureList: [...homePlatforms.map(name => copy.sync + name), ...copy.features],
+    featureList: [...homePlatformsFor(locale).map(name => copy.sync + platformLabel(name, locale)), ...copy.features],
     installUrl: CHROME_WEB_STORE_URL,
     description: copy.description,
     url: locale === "en" ? siteUrl : siteUrl + localizedPath("/", locale),

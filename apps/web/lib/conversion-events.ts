@@ -46,7 +46,15 @@ export type PageTemplateId =
   /** German localization pilot pages (/de and /de/*). */
   | "de_pilot"
   /** Brazilian Portuguese pages (/pt-br and /pt-br/*). */
-  | "pt_br";
+  | "pt_br"
+  /** Spanish pages (/es and /es/*). */
+  | "es"
+  /** French pages (/fr and /fr/*). */
+  | "fr"
+  /** Italian pages (/it and /it/*). */
+  | "it"
+  /** Korean pages (/ko and /ko/*). */
+  | "ko";
 
 export function getExperimentVariant(): string {
   if (typeof process === "undefined") return "control";
@@ -60,6 +68,10 @@ export function inferPageTemplateFromPath(path: string): PageTemplateId {
   if (path === "/") return "home";
   if (path === "/de" || path.startsWith("/de/")) return "de_pilot";
   if (path === "/pt-br" || path.startsWith("/pt-br/")) return "pt_br";
+  if (path === "/es" || path.startsWith("/es/")) return "es";
+  if (path === "/fr" || path.startsWith("/fr/")) return "fr";
+  if (path === "/it" || path.startsWith("/it/")) return "it";
+  if (path === "/ko" || path.startsWith("/ko/")) return "ko";
   if (path.startsWith("/watch/") && path.includes("-with-friends")) {
     return "anime";
   }

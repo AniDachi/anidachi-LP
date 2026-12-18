@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { homePlatforms } from "@/lib/home-platforms";
+import { homePlatformsFor, platformLabel } from "@/lib/home-platforms";
 import { localizedPath } from "@/lib/hreflang";
 import type { PageLocale } from "@/lib/locale/ui-strings";
 import { PLATFORM_GLYPHS } from "@/lib/platforms";
@@ -22,18 +22,21 @@ const germanGuides: Record<string, string> = {
   Netflix: "/de/netflix-watchparty",
   YouTube: "/de/youtube-watchparty",
 };
-const rows = homePlatforms.length > 3
-  ? [homePlatforms.filter((_, i) => i % 2 === 0), homePlatforms.filter((_, i) => i % 2 === 1)]
-  : [homePlatforms];
+function platformRows(locale: PageLocale) {
+  const names = homePlatformsFor(locale);
+  return names.length > 3
+    ? [names.filter((_, i) => i % 2 === 0), names.filter((_, i) => i % 2 === 1)]
+    : [names];
+}
 
-function Wordmark({ name }: { name: string }) {
+function Wordmark({ name, locale }: { name: string; locale: PageLocale }) {
   const mark = marks[name];
-  if (mark) return <Image src={`/platforms/${mark[0]}`} width={mark[1]} height={mark[2]} alt={name} className={styles.logo} />;
+  if (mark) return <Image src={`/platforms/${mark[0]}`} width={mark[1]} height={mark[2]} alt={platformLabel(name, locale)} className={styles.logo} />;
   const glyph = PLATFORM_GLYPHS[name];
   return <span className={styles.wordmark}>
     {glyph && <svg viewBox={glyph.viewBox} aria-hidden="true" fill={glyph.color}>
       {glyph.paths.map(path => <path key={path} d={path} />)}
-    </svg>}{name}
+    </svg>}{platformLabel(name, locale)}
   </span>;
 }
 
@@ -46,6 +49,7 @@ function platformHub(name: string, locale: PageLocale): string | undefined {
   const hub = SUPPORTED_PLATFORMS.find(p => p.name === name)?.hubPath;
   if (locale === "en" || !hub) return hub;
   const localized = localizedPath(hub, locale);
+  // An unreleased hub resolves to the English page, so it shows its logo without a link.
   return localized === hub ? undefined : localized;
 }
 
@@ -55,11 +59,11 @@ function platformHub(name: string, locale: PageLocale): string | undefined {
  */
 function CompactPlatforms({ locale }: { locale: PageLocale }) {
   return <aside className={styles.compact} aria-labelledby="supported-platforms-title">
-    <h2 id="supported-platforms-title">{{ en: "Works on", ko: "지원 플랫폼", it: "Compatibile con", fr: "Compatible avec", es: "Compatible con", de: "Funktioniert auf", "pt-BR": "Funciona em" }[locale]}</h2>
+    <h2 id="supported-platforms-title">{{ en: "Works on", ko: "지원 플랫폼", fr: "Compatible avec", it: "Compatibile con", es: "Compatible con", de: "Funktioniert auf", "pt-BR": "Funciona em" }[locale]}</h2>
     <ul>
-      {homePlatforms.map(name => {
+      {homePlatformsFor(locale).map(name => {
         const hub = platformHub(name, locale);
-        return <li key={name}>{hub ? <Link href={hub}><Wordmark name={name} /></Link> : <Wordmark name={name} />}</li>;
+        return <li key={name}>{hub ? <Link href={hub}><Wordmark name={name} locale={locale} /></Link> : <Wordmark name={name} locale={locale} />}</li>;
       })}
     </ul>
     {locale !== "en" ? null : <Link href="/watch-party-app" className={styles.compactLink}>All supported services <span aria-hidden="true">→</span></Link>}
@@ -71,21 +75,21 @@ export function UpcomingPlatforms({ locale = "en", compact = false }: { locale?:
   const pt = locale === "pt-BR";
   if (compact) return <CompactPlatforms locale={locale} />;
   return <aside id="platforms" className={styles.section} aria-labelledby="supported-platforms-title">
-    <h2 id="supported-platforms-title">{locale === "it" ? "Guarda con gli amici su" : locale === "ko" ? "친구와 함께 볼 수 있는 서비스" : locale === "fr" ? "Regarde avec tes amis sur" : locale === "es" ? "Ve videos con tus amigos en" : pt ? "Assista com amigos em" : de ? "Gemeinsam streamen auf" : "Watch together on"}</h2>
+    <h2 id="supported-platforms-title">{locale === "ko" ? "친구와 같이 볼 수 있는 서비스" : locale === "fr" ? "Regarde avec tes amis sur" : locale === "it" ? "Guarda con gli amici su" : locale === "es" ? "Ve videos con tus amigos en" : pt ? "Assista com amigos em" : de ? "Gemeinsam streamen auf" : "Watch together on"}</h2>
     <div className={styles.window}>
-      {rows.map((row, i) => <div key={i} className={styles.track} style={{ "--row-size": row.length } as CSSProperties}>
+      {platformRows(locale).map((row, i) => <div key={i} className={styles.track} style={{ "--row-size": row.length } as CSSProperties}>
         {[0, 1, 2].map(copy => <ul key={copy} aria-hidden={copy > 0 || undefined} className={styles.group}>
           {row.map(name => {
             const hub = platformHub(name, locale);
             return <li key={name}>{hub
-              ? <Link href={hub} tabIndex={copy ? -1 : undefined}><Wordmark name={name} /></Link>
-              : <Wordmark name={name} />}</li>;
+              ? <Link href={hub} tabIndex={copy ? -1 : undefined}><Wordmark name={name} locale={locale} /></Link>
+              : <Wordmark name={name} locale={locale} />}</li>;
           })}
         </ul>)}
       </div>)}
     </div>
     <div className={styles.links}>
-      {locale === "it" ? <Link href="/it/guardare-film-insieme">Vedi tutte le piattaforme ↗</Link> : locale === "ko" ? <Link href="/ko/watch-party-app">모든 플랫폼 보기 ↗</Link> : locale === "fr" ? <Link href="/fr/regarder-des-films-ensemble">Voir toutes les plateformes ↗</Link> : locale === "es" ? <Link href="/es/ver-peliculas-juntos">Ver todas las plataformas ↗</Link> : pt ? <Link href="/pt-br/extensao">Como assistir com amigos ↗</Link> : de ? <>
+      {locale === "ko" ? <Link href="/ko/guides">플랫폼별 가이드 보기 ↗</Link> : locale === "fr" ? <Link href="/fr/regarder-des-films-ensemble">Voir toutes les plateformes ↗</Link> : locale === "it" ? <Link href="/it/app-per-vedere-film-insieme">Vedi tutte le piattaforme ↗</Link> : locale === "es" ? <Link href="/es/app-para-ver-peliculas-juntos">Ver todas las plataformas ↗</Link> : pt ? <Link href="/pt-br/extensao">Como assistir com amigos ↗</Link> : de ? <>
         <Link href="/de/tools/crunchyroll-kalender">Crunchyroll Kalender</Link>
         <Link href="/de/netflix-auf-discord-streamen">Netflix auf Discord streamen</Link>
         <Link href="/de/watch2gether-alternative">Watch2Gether Alternative</Link>

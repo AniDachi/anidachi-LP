@@ -22,7 +22,7 @@ export default async function AccountHelpPage() {
   const locale = await accountLanguage();
   const allowance = locale === "pt-BR"
     ? "No Free, você pode criar salas para até 4 pessoas, incluindo você, e assistir por 30 minutos por dia. Plus e Pro não têm limite diário."
-    : locale === "it" ? itFree : locale === "ko" ? koFree : locale === "fr" ? frFree : locale === "es" ? esFree : locale === "de" ? DE_PRICING_FREE20_SUMMARY : PRICING_FREE20_SUMMARY;
+    : locale === "ko" ? koFree : locale === "fr" ? frFree : locale === "it" ? itFree : locale === "es" ? esFree : locale === "de" ? DE_PRICING_FREE20_SUMMARY : PRICING_FREE20_SUMMARY;
   return (
     <div className="ac-page profile-page help-page">
       <header className="ac-page-header profile-heading">

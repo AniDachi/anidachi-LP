@@ -4,8 +4,8 @@ import { FAQPageJsonLd, HowToJsonLd, SoftwareApplicationJsonLd } from "@/compone
 import { esHomeFAQ } from "@/lib/locale/es-home";
 import { spanishMetadata } from "@/lib/locale/es-metadata";
 
-export const metadata = spanishMetadata("/", "Ver películas, series y anime juntos a distancia",
-  "Sincroniza Netflix, Prime Video, Disney+, Crunchyroll y más con tus amigos en Chrome. Crea una sala con chat, voz y cámara.");
+export const metadata = spanishMetadata("/", "Watch Party: ver películas, series y anime juntos",
+  "Crea una watch party a distancia: sincroniza Netflix, Prime Video, Disney+, Crunchyroll y más en Chrome, con chat, voz y cámara.");
 export const revalidate = 300;
 
 export default function SpanishHomePage() {

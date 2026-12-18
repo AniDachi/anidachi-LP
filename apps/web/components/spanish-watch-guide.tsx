@@ -3,7 +3,7 @@ import { esFree } from "@/lib/locale/es-home";
 import { PlatformLinks, WatchGuideLayout, type WatchGuideProps } from "./localized-watch-guide";
 
 export function SpanishPlatformLinks({ current }: { current?: string }) {
-  return <PlatformLinks current={current} locale="es" hulu="Hulu a través de Disney+" />;
+  return <PlatformLinks current={current} locale="es" />;
 }
 
 export function SpanishWatchGuide(guide: WatchGuideProps) {

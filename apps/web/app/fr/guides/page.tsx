@@ -15,7 +15,7 @@ export default function Page() {
       <h2>Guides par plateforme</h2>
       <FrenchPlatformLinks />
       <h2>Appels, son et problèmes de lecture</h2>
-      <p>Si l’écran reste noir quand tu partages Netflix, consulte le <Link href="/fr/netflix-sur-discord">guide de Netflix sur Discord</Link>. Si vous êtes déjà dans un salon vocal, vous pouvez <Link href="/fr/regarder-des-videos-sur-discord">utiliser Discord et AniDachi ensemble</Link>.</p>
+      <p>Si l’écran reste noir quand tu partages Netflix, consulte le <Link href="/fr/netflix-sur-discord">guide de Netflix sur Discord</Link>. Si vous êtes déjà dans un salon vocal, vous pouvez <Link href="/fr/discord-watch-party">utiliser Discord et AniDachi ensemble</Link>.</p>
       <p>Si tu entends un écho, utilise un seul chat vocal et un casque. Si le micro ou la caméra manque, vérifie les autorisations du navigateur et du système. Les <Link href="/fr/extension#using">commandes du lecteur</Link> te permettent de choisir tes appareils.</p>
       <p>Si un ami ne trouve pas un épisode, comparez la saison, le numéro, la version et les droits de chaque compte. Ouvrez la vidéo séparément puis réutilisez l’invitation. Si le problème persiste, <Link href="/contact?lang=fr">écris-nous</Link> sans envoyer de code de connexion ni de lien privé vers un salon.</p>
       <h2>Que regarder ce soir ?</h2>

@@ -159,7 +159,9 @@ async function verifyPlatformCopy(stagingCookie) {
       .map(match => JSON.parse(match[1]));
     const answers = schemas.filter(schema => schema["@type"] === "FAQPage")
       .flatMap(schema => schema.mainEntity.map(question => question.acceptedAnswer.text));
-    if (!answers.some(answer => platforms.every(name => answer.includes(name)))) {
+    // Korean copy uses Hangul names and leaves out HBO Max and Hulu, which aren't sold there.
+    const expected = path.startsWith("/ko/") ? ["크런치롤", "넷플릭스", "유튜브", "디즈니+", "Prime Video"] : platforms;
+    if (!answers.some(answer => expected.every(name => answer.includes(name)))) {
       throw new Error(`${path}: missing supported service in the published FAQ`);
     }
   }

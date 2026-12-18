@@ -33,7 +33,7 @@ export function LocalizedPickerPage({ locale, list, heading, path, description, 
   return (
     <main id="main-content" className="min-h-screen bg-ani-canvas">
       <ToolWebAppJsonLd name={name} description={description} url={path} />
-      <BreadcrumbJsonLd items={[{ name: pt ? "Início" : it ? "Home" : ko ? "홈" : fr ? "Accueil" : es ? "Inicio" : "Startseite", url: localizedPath("/", locale) }, { name: pt ? "Ferramentas" : it ? "Strumenti" : ko ? "도구" : fr ? "Outils" : es ? "Herramientas" : "Tools", url: localizedPath("/tools", locale) }, { name, url: path }]} />
+      <BreadcrumbJsonLd items={[{ name: pt ? "Início" : ko ? "홈" : fr ? "Accueil" : it ? "Home" : es ? "Inicio" : "Startseite", url: localizedPath("/", locale) }, { name: pt ? "Ferramentas" : ko ? "도구" : fr ? "Outils" : it ? "Strumenti" : es ? "Herramientas" : "Tools", url: localizedPath("/tools", locale) }, { name, url: path }]} />
       <div className="mx-auto max-w-5xl px-4 py-10">
         {list === "anime" || !movies ? (
           <AnimePicker {...shared} first={seriesById(id)} total={ANIME_SERIES.length} showLength
@@ -62,15 +62,15 @@ export function LocalizedPickerPage({ locale, list, heading, path, description, 
             <p>Fai clic su «Tira i dadi» per un suggerimento. «Riprova» lascia il titolo nella lista. «Scarta» lo esclude da questa selezione. Puoi recuperarlo con «Ripristina titoli».</p>
             <h2>Decidete insieme</h2>
             <p>Fai clic su «Condividi» e invia il link al gruppo. Gli amici vedranno lo stesso suggerimento e potranno accettarlo o scartarlo. Poi crea una stanza per guardarlo insieme.</p>
-            <p>Controllate che tutti possano aprire lo stesso titolo. La lista non verifica in tempo reale la disponibilità per Paese o abbonamento. <Link href="/it/guardare-film-insieme">Come sincronizzare la riproduzione</Link>.</p>
+            <p>Controllate che tutti possano aprire lo stesso titolo. La lista non verifica in tempo reale la disponibilità per Paese o abbonamento. <Link href="/it/app-per-vedere-film-insieme">Come sincronizzare la riproduzione</Link>.</p>
             <p><Link href="/it/strumenti">Tutti gli strumenti</Link></p>
           </> : ko ? <>
             <h2>작품 고르는 방법</h2>
-            <p>{description} 필터를 선택한 다음 주사위를 굴리세요. 마음에 들지 않는 작품은 제외하고 다시 뽑을 수 있습니다.</p>
+            <p>{description} 필터를 선택한 다음 주사위를 굴리세요. 마음에 들지 않는 작품은 제외하고 다시 뽑을 수 있어요.</p>
             <p>{hint}</p>
-            <h2>친구와 함께 보려면</h2>
-            <p>링크를 공유하면 친구에게 같은 작품이 표시됩니다. 친구가 수락하거나 다른 작품을 제안할 수 있습니다.</p>
-            <p>현재 지역별 제공 여부는 반영되지 않습니다. 모두 같은 작품을 볼 수 있는지 먼저 확인하세요.</p>
+            <h2>친구와 같이 보려면</h2>
+            <p>링크를 공유하면 친구에게 같은 작품이 표시돼요. 친구가 수락하거나 다른 작품을 제안할 수 있어요.</p>
+            <p>현재 지역별 제공 여부는 반영되지 않아요. 모두 같은 작품을 볼 수 있는지 먼저 확인하세요.</p>
             <p><Link href="/ko/tools">모든 도구</Link></p>
           </> : fr ? <>
             <h2>Comment choisir le prochain titre</h2>
@@ -86,7 +86,7 @@ export function LocalizedPickerPage({ locale, list, heading, path, description, 
             <p>Pulsa «Tirar los dados» para recibir una propuesta. Con «Volver a tirar» el título sigue en la lista. «Descartar» lo quita de esta ronda. Puedes recuperarlo con «Recuperar descartados».</p>
             <h2>Decidan juntos</h2>
             <p>Pulsa «Compartir» y envía el enlace al grupo. Tus amigos verán la misma propuesta y podrán aceptarla o descartarla. Para ver el video, crea una sala aparte.</p>
-            <p>Comprueba que todos puedan abrir el mismo título. La lista no refleja la disponibilidad actual por país o suscripción. <Link href="/es/ver-peliculas-juntos">Cómo sincronizar el video</Link>.</p>
+            <p>Comprueba que todos puedan abrir el mismo título. La lista no refleja la disponibilidad actual por país o suscripción. <Link href="/es/app-para-ver-peliculas-juntos">Cómo sincronizar el video</Link>.</p>
             <p><Link href="/es/herramientas">Ver todas las herramientas</Link></p>
           </> : <>
           <h2>So findet ihr euren nächsten Titel</h2>

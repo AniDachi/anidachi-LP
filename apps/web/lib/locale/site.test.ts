@@ -27,6 +27,7 @@ import { italianMetadata } from "./it-metadata";
 import { ko as koreanRoom } from "../../../extension/src/i18n/ko/room";
 import { ko as koreanHistory } from "../../../extension/src/i18n/ko/history";
 import { koreanMetadata } from "./ko-metadata";
+import { homePlatformList } from "../home-platforms";
 import { frenchMetadata } from "./fr-metadata";
 import { es as spanishRoom } from "../../../extension/src/i18n/es/room";
 import { es as spanishHistory } from "../../../extension/src/i18n/es/history";
@@ -145,9 +146,9 @@ test("every Brazilian page has a self canonical and reciprocal English and sitem
 	for (const [en, pt] of Object.entries(brazilPaths)) {
 		const m = brazilMetadata(en, "Title", "Description");
 		assert.equal(m.alternates?.canonical, pt);
+		assert.equal(localizedPaths(en)["pt-BR"], pt);
 		assert.equal(m.alternates?.languages?.en, en);
 		assert.equal(m.alternates?.languages?.["x-default"], en);
-		assert.equal(localizedPaths(en)["pt-BR"], pt);
 		for (const item of staticPathsToSitemapEntries(
 			"https://example.org",
 			[pt, en],
@@ -226,6 +227,8 @@ test("Korean choices, help, personal links and transactional emails agree", () =
 	assert.equal(tr("{0} groups", 2), "그룹 2개");
 	assert.equal(translator("de")("{0} groups", 2), "2 Gruppen");
 	assert.ok(tr("Click the AniDachi capsule. If playback is blocked, click Resume sync.").includes(koreanRoom.resumeSync));
+	// HBO Max and Hulu aren't sold in South Korea, and Koreans search brands in Hangul.
+	assert.equal(homePlatformList("ko"), "넷플릭스, 크런치롤, 유튜브, 디즈니+, Prime Video");
 	assert.ok(tr("Turn on Allow recording in AniDachi, then start watching. Your progress will appear here.").includes(koreanHistory.save));
 	const mail = emailCodeMessage("001237", "ko");
 	for (const body of [mail.html, mail.text]) {
