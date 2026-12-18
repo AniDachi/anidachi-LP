@@ -82,7 +82,7 @@ const COPY = {
     h1Accent: "synchron",
     lead: (
       <>
-        Lade deine Freunde zum gemeinsamen Filmabend ein, egal wo ihr seid.
+        Lade deine Freunde zur Watchparty ein, egal wo ihr seid.
         <br className="hidden md:inline" /> Einmal Play drücken, und alle schauen mit. Freunde sind gratis dabei.
       </>
     ),

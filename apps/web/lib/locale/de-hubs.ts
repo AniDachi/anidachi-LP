@@ -57,6 +57,8 @@ export const deLanding: LandingLocale = {
 		{ href: "/de/netflix-watchparty", label: "Netflix Watchparty" },
 		{ href: "/de/prime-video-watchparty", label: "Prime Video Watchparty" },
 		{ href: "/de/disney-plus-watchparty", label: "Disney Plus Watchparty" },
+		{ href: "/de/hbo-max-watchparty", label: "HBO Max Watchparty" },
+		{ href: "/de/hulu-watchparty", label: "Hulu über Disney+" },
 		{ href: "/de/crunchyroll-watchparty", label: "Crunchyroll Watchparty" },
 		{ href: "/de/youtube-watchparty", label: "YouTube Watchparty" },
 		{ href: DISCORD_GUIDE, label: "Netflix auf Discord streamen" },

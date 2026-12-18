@@ -33,7 +33,7 @@ export default function Install() {
 				steps={installRoomHowToSteps("pt-BR")}
 			/>
 			<div className="container mx-auto max-w-6xl px-4">
-				<Suspense fallback={<p>Carregando…</p>}>
+				<Suspense fallback={<h1 className="py-16 text-center text-4xl font-semibold">Instale o AniDachi no Chrome</h1>}>
 					<ExtensionInstallHub artifact={artifact} locale="pt-BR" />
 				</Suspense>
 			</div>

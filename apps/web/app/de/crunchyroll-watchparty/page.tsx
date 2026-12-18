@@ -20,7 +20,7 @@ import { getSeoSiteOrigin } from "@/lib/site-url";
 const PAGE_PATH = "/de/crunchyroll-watchparty";
 const PAGE_TITLE = "Crunchyroll Watchparty & Watch Together";
 const PAGE_DESCRIPTION =
-  "Crunchyroll hat keine Watchparty. Mit AniDachi schaut ihr Crunchyroll zusammen und synchron in Chrome, jeder im eigenen Konto, mit Chat und Sprache.";
+  "Crunchyroll hat keine Watchparty, die bekannte Erweiterung Crunchyroll Party ist weg. Mit AniDachi schaut ihr synchron in Chrome, jeder im eigenen Konto.";
 const CTA_LABEL = "Crunchyroll Watchparty starten";
 
 export const metadata: Metadata = {
@@ -91,7 +91,17 @@ const faq = [
   {
     question: "Funktioniert Teleparty mit Crunchyroll?",
     answer:
-      "Teleparty nennt Crunchyroll als unterstützten Dienst, aber nach Player-Updates kann die Synchronisation schwanken. AniDachi ist für Anime-Gruppen auf Crunchyroll gebaut und unterstützt auch andere Streamingdienste.",
+      "Nur mit Teleparty Premium: Der Gastgeber zahlt laut FAQ von Teleparty (geprüft am 17. Dezember 2026) 6,59 $ im Monat oder 47,88 $ im Jahr, Gäste treten kostenlos bei. Mit AniDachi geht Crunchyroll schon im kostenlosen Plan, Anrufe inklusive.",
+  },
+  {
+    question: "Gibt es die Erweiterung Crunchyroll Party noch?",
+    answer:
+      "Die bekannteste Erweiterung mit diesem Namen ist seit dem 29. März 2025 nicht mehr im Chrome Web Store. Crunchyroll Party war nie ein Produkt von Crunchyroll. Es gibt noch kleinere Erweiterungen mit ähnlichen Namen; prüfe vor der Installation, wer sie anbietet.",
+  },
+  {
+    question: "Können wir mit Untertiteln und Synchro gemischt schauen?",
+    answer:
+      "Ja. Jeder wählt Audio und Untertitel, die Crunchyroll in seinem Land anbietet. Prüft vorher, ob alle Fassungen gleich lang sind, sonst laufen die Szenen auseinander.",
   },
   {
     question: "Geht eine Crunchyroll Watchparty am Handy?",
@@ -101,7 +111,13 @@ const faq = [
 
 const tocHeadings: TocHeading[] = [
   { id: "step-by-step", label: "Crunchyroll zusammen schauen", level: 2 },
+  { id: "own-feature", label: "Hat Crunchyroll eine Watchparty?", level: 2 },
+  { id: "crunchyroll-party", label: "Die Erweiterung Crunchyroll Party", level: 2 },
   { id: "what-works", label: "Was funktioniert", level: 2 },
+  { id: "compare", label: "Vergleich", level: 2 },
+  { id: "teleparty", label: "Teleparty", level: 2 },
+  { id: "account", label: "Braucht jeder ein Abo?", level: 2 },
+  { id: "phone", label: "Handy oder Fernseher", level: 2 },
   { id: "discord", label: "Crunchyroll auf Discord", level: 2 },
   { id: "weekly", label: "Jede Woche die neue Folge", level: 2 },
   { id: "faq", label: "Häufige Fragen", level: 2 },
@@ -125,7 +141,7 @@ export default function GermanCrunchyrollWatchPartyPage() {
         description={PAGE_DESCRIPTION}
         url={PAGE_PATH}
         datePublished="2026-11-12"
-        dateModified="2026-11-20"
+        dateModified="2026-12-18"
         faq={faq}
         headings={tocHeadings}
         articleImage={`${getSeoSiteOrigin()}/opengraph-image.png`}
@@ -152,6 +168,28 @@ export default function GermanCrunchyrollWatchPartyPage() {
           items: howToSteps,
         }}
       >
+        <h2 id="own-feature" className="scroll-mt-24">
+          Hat Crunchyroll eine eigene Watchparty?
+        </h2>
+        <p className="mb-6 leading-relaxed text-ani-muted">
+          Im Browser nicht. Die Crunchyroll-Apps für iPhone, iPad und Apple TV unterstützen SharePlay in
+          einem FaceTime-Anruf. Dafür braucht jeder ein Apple-Gerät und ein eigenes Crunchyroll-Abo. Am
+          Computer gibt es keinen Knopf zum gemeinsamen Schauen, dort braucht ihr eine
+          Chrome-Erweiterung wie AniDachi.
+        </p>
+
+        <h2 id="crunchyroll-party" className="scroll-mt-24">
+          Was ist aus Crunchyroll Party geworden?
+        </h2>
+        <p className="mb-6 leading-relaxed text-ani-muted">
+          Crunchyroll Party war der Name mehrerer inoffizieller Erweiterungen. Von Crunchyroll selbst
+          kam keine davon. Die bekannteste, mit rund 10.000 Nutzern, verschwand am 29. März 2025 aus dem
+          Chrome Web Store; Chrome-Stats nennt Malware als Grund. Es gibt noch kleinere Erweiterungen mit
+          ähnlichen Namen. Prüfe vor der Installation, wer sie anbietet und welche Berechtigungen sie
+          verlangt. AniDachi synchronisiert Crunchyroll ebenfalls und hat Chat, dazu Sprach- und
+          Videoanrufe im Raum.
+        </p>
+
         <h2 id="what-works" className="scroll-mt-24">
           Was bei Crunchyroll funktioniert
         </h2>
@@ -178,6 +216,54 @@ locale="de"
             },
           ]}
         />
+        <h2 id="compare" className="scroll-mt-24">
+          AniDachi, Teleparty, SharePlay oder Discord für Crunchyroll?
+        </h2>
+        <ResponsiveCompareTable
+          locale="de"
+          columns={[
+            { id: "anidachi", label: "AniDachi", highlight: true },
+            { id: "teleparty", label: "Teleparty" },
+            { id: "shareplay", label: "SharePlay" },
+            { id: "discord", label: "Discord Go Live" },
+          ]}
+          rows={[
+            { feature: "Wo es läuft", values: { anidachi: "Chrome auf dem Computer", teleparty: "Erweiterung, nur mit Premium", shareplay: "iPhone, iPad und Apple TV in FaceTime", discord: "Anruf am Computer" } },
+            { feature: "Bild von Crunchyroll", values: { anidachi: "Eigener Player bei jedem", teleparty: "Eigener Player bei jedem", shareplay: "Eigener Player bei jedem", discord: "Oft schwarz (Video mit DRM)" } },
+            { feature: "Sprach- und Videoanruf", values: { anidachi: "Im Raum enthalten", teleparty: "Nur mit Premium", shareplay: "Über FaceTime", discord: "Ja, im Anruf" } },
+            { feature: "Preis für den Gastgeber", values: { anidachi: "30 Min. am Tag kostenlos, Plus und Pro ohne Limit", teleparty: "Premium 6,59 $ im Monat", shareplay: "Crunchyroll-Abo von jedem", discord: "Kostenlos, Nitro für bessere Qualität" } },
+          ]}
+        />
+
+        <h2 id="teleparty" className="scroll-mt-24">
+          Teleparty für Crunchyroll
+        </h2>
+        <p className="mb-6 leading-relaxed text-ani-muted">
+          Teleparty funktioniert mit Crunchyroll nur, wenn der Gastgeber Teleparty Premium bezahlt: laut
+          FAQ von Teleparty am 17. Dezember 2026 6,59 $ im Monat oder 47,88 $ im Jahr. Gäste treten
+          kostenlos bei. AniDachi funktioniert mit Crunchyroll schon im kostenlosen Plan, und Sprach-
+          und Videoanrufe sind im Raum enthalten.
+        </p>
+
+        <h2 id="account" className="scroll-mt-24">
+          Braucht jeder ein eigenes Crunchyroll-Abo?
+        </h2>
+        <p className="mb-6 leading-relaxed text-ani-muted">
+          Ja. AniDachi synchronisiert getrennte Player, niemand bekommt das Video eines anderen
+          weitergeleitet. Jeder braucht deshalb ein eigenes Crunchyroll-Abo, und die Folge muss in
+          seinem Land verfügbar sein. Das günstigste Abo, Fan, reicht aus. Ein Konto für zwei Personen
+          funktioniert nicht zuverlässig, weil Crunchyroll die gleichzeitigen Streams je Abo begrenzt.
+        </p>
+
+        <h2 id="phone" className="scroll-mt-24">
+          Geht das am Handy oder Fernseher?
+        </h2>
+        <p className="mb-6 leading-relaxed text-ani-muted">
+          {DE_DESKTOP_ONLY} Wer die Einladung am Handy bekommt, öffnet denselben Link am Computer. Wenn
+          alle ein iPhone, iPad oder Apple TV haben, könnt ihr stattdessen SharePlay in FaceTime
+          nutzen.
+        </p>
+
         <h2 id="discord" className="scroll-mt-24">
           Crunchyroll auf Discord streamen
         </h2>
@@ -216,6 +302,18 @@ locale="de"
           zeigt der <Link href="/de/tools/crunchyroll-kalender">Crunchyroll Kalender</Link>.
         </p>
 
+        <p className="mb-6 text-sm leading-relaxed text-ani-muted">
+          Quellen, geprüft zwischen dem 30. November und dem 17. Dezember 2026:{" "}
+          <a href="https://www.crunchyroll.com/news/latest/2022/2/28/crunchyroll-ios-app-lets-you-watch-together-with-shareplay-support" target="_blank" rel="noopener noreferrer" className="text-brand-orange hover:underline">
+            Crunchyroll News zu SharePlay (Englisch)
+          </a>
+          ,{" "}
+          <a href="https://www.teleparty.com/support" target="_blank" rel="noopener noreferrer" className="text-brand-orange hover:underline">FAQ von Teleparty</a>,{" "}
+          <a href="https://chrome-stats.com/d/doiccohjdlfcjejcpoddcolekfgipkna" target="_blank" rel="noopener noreferrer" className="text-brand-orange hover:underline">
+            Chrome-Stats zur entfernten Erweiterung Crunchyroll Party
+          </a>
+          . AniDachi ist nicht mit Crunchyroll oder Teleparty verbunden.
+        </p>
         <HubCtaBand
           pagePath={PAGE_PATH}
           href={DE_INSTALL_HUB_PATH}

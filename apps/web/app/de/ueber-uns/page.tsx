@@ -6,7 +6,7 @@ import { languageAlternates } from "@/lib/hreflang";
 
 const path = "/de/ueber-uns";
 const title = "Über AniDachi";
-const description = "Das Team hinter AniDachi, unterstützte Streamingdienste und Kontaktmöglichkeiten.";
+const description = "Wer hinter AniDachi steht, welche Streamingdienste unterstützt werden und wie du uns erreichst.";
 export const metadata = {
 	title: { absolute: "Über AniDachi" },
 	description,

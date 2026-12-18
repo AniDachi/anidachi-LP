@@ -7,18 +7,39 @@ import { DECADES } from "@/lib/anime-picker";
 import { ANIME_SERIES, firstAnimePoster, seriesById } from "@/lib/anime-picker/list";
 import { MAIN_MOVIES, DISNEY_MOVIES, NETFLIX_MOVIES, movieById } from "@/lib/movies";
 import { firstPoster } from "@/lib/movies/posters";
-import { BreadcrumbJsonLd } from "@/components/json-ld";
+import { BreadcrumbJsonLd, FAQPageJsonLd } from "@/components/json-ld";
+import { AnimeList } from "./anime-list";
+import { MovieList } from "./movie-list";
+import { localTitle, type PickerPageCopy } from "@/lib/locale/picker-pages";
+import { pickerEpisodes, pickerLabel } from "@/lib/locale/picker";
+
+const toolsPath = { de: "/de/tools", es: "/es/herramientas", fr: "/fr/outils", it: "/it/strumenti", ko: "/ko/tools", "pt-BR": "/pt-br/ferramentas" };
+const toolsLabel = { de: "Alle Tools für euren Filmabend", es: "Ver todas las herramientas", fr: "Tous les outils", it: "Tutti gli strumenti", ko: "모든 도구", "pt-BR": "Todas as ferramentas" };
+
+/** A paragraph with [text](href) links. */
+function Rich({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(\[[^\]]+\]\([^)]+\))/g).map((part, i) => {
+        const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
+        return link ? <Link key={i} href={link[2]}>{link[1]}</Link> : <span key={i}>{part}</span>;
+      })}
+    </>
+  );
+}
 
 const lists = { main: MAIN_MOVIES, disney: DISNEY_MOVIES, netflix: NETFLIX_MOVIES };
 const initial = { main: "q208108", disney: "q170035", netflix: "q111433290", anime: "t209867" };
 
-export function LocalizedPickerPage({ locale, list, heading, path, description, hint }: {
+export function LocalizedPickerPage({ locale, list, heading, path, description, hint, copy }: {
   locale: "es" | "de" | "fr" | "it" | "ko" | "pt-BR";
   list: MovieListId | "anime";
   heading: [string, string];
   path: string;
   description: string;
   hint: string;
+  /** The fuller page (ANI-122). Without it, the short how-to below is shown. */
+  copy?: PickerPageCopy;
 }) {
   const pt = locale === "pt-BR";
   const es = locale === "es";
@@ -48,7 +69,33 @@ export function LocalizedPickerPage({ locale, list, heading, path, description, 
         )}
         <div className="marketing-article-body mx-auto mt-8 max-w-3xl">
           <TmdbCredit poster={first} locale={locale} />
-          {pt ? <>
+          {copy ? <>
+            {copy.sections.map((section, sectionIndex) => (
+              <section key={section.id}>
+                <h2 id={section.id} className="scroll-mt-24">{section.heading}</h2>
+                {section.paras.map((para, i) => (
+                  <p key={i} id={sectionIndex === 0 && i === 0 ? "answer" : undefined}><Rich text={para} /></p>
+                ))}
+              </section>
+            ))}
+            <h2 id={copy.list.id} className="scroll-mt-24">{copy.list.heading}</h2>
+            <p><Rich text={copy.list.intro} /></p>
+            {list === "anime" || !movies ? (
+              <AnimeList series={ANIME_SERIES} titleOf={(item) => localTitle(item.id, item.title, locale)}
+                labelOf={pickerLabel[locale]} episodesOf={pickerEpisodes[locale]} />
+            ) : (
+              <MovieList movies={movies} titleOf={(movie) => localTitle(movie.id, movie.title, locale)} labelOf={pickerLabel[locale]} />
+            )}
+            <FAQPageJsonLd questions={[...copy.faq]} />
+            <h2 id="faq" className="scroll-mt-24">{copy.faqHeading}</h2>
+            {copy.faq.map((item) => (
+              <div key={item.question}>
+                <h3>{item.question}</h3>
+                <p>{item.answer}</p>
+              </div>
+            ))}
+            <p><Link href={toolsPath[locale]}>{toolsLabel[locale]}</Link></p>
+          </> : pt ? <>
             <h2>Como escolher o próximo título</h2>
             <p>{description} {hint}</p>
             <p>Clique em “Jogar os dados” para receber uma sugestão. “Jogar de novo” mantém o título na lista. “Descartar” remove o título deste sorteio. Para desfazer, clique em “Restaurar títulos”.</p>

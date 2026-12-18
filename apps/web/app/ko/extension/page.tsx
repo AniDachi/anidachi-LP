@@ -53,9 +53,9 @@ export default function KoreanExtensionInstallPage() {
           <Suspense
             fallback={
               <div className="mx-auto max-w-4xl py-16 text-center">
-                <p className="text-4xl font-semibold tracking-[-0.035em] text-ani-text">
+                <h1 className="text-4xl font-semibold tracking-[-0.035em] text-ani-text">
                   Chrome에 AniDachi 추가
-                </p>
+                </h1>
               </div>
             }
           >
