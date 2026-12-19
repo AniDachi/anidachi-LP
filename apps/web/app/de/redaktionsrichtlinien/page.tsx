@@ -4,7 +4,7 @@ import { languageAlternates } from "@/lib/hreflang";
 
 const path = "/de/redaktionsrichtlinien";
 const title = "Redaktionsrichtlinien";
-const description = "Wie das AniDachi-Team Quellen auswählt, Inhalte überprüft und Fehler korrigiert.";
+const description = "Wie das AniDachi-Team Quellen auswählt, Inhalte überprüft, Seiten aktuell hält und Fehler korrigiert.";
 export const metadata = {
 	title: title,
 	description,

@@ -10,6 +10,7 @@ export const metadata = italianMetadata("/terms", title, "Condizioni di utilizzo
 export default function Page() {
   return (
     <MarketingArticle path="/it/termini" title={title} updated="6 novembre 2026" locale="it">
+      <p><strong>Questa pagina è una traduzione fornita per comodità. Fanno fede i <Link href="/terms" lang="en">termini in inglese</Link>: in caso di differenze tra le due versioni, prevale la versione inglese.</strong></p>
       <h2>1. Accettazione dei termini</h2>
       <p>Accedendo ad AniDachi (il «Servizio») o utilizzandolo, inclusi il nostro sito <Link href={localizedPath("/", "it")}>anidachi.app</Link> e l’estensione AniDachi per Chrome, accetti questi termini. Se non li accetti, non utilizzare il Servizio.</p>
       <h2>2. Descrizione del Servizio</h2>

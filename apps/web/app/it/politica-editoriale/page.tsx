@@ -4,7 +4,7 @@ import { MarketingArticle } from "@/components/marketing-article";
 import { italianMetadata } from "@/lib/locale/it-metadata";
 
 const title = "Politica editoriale";
-export const metadata = italianMetadata("/editorial-policy", title, "Come il team di AniDachi verifica le fonti, aggiorna le guide e corregge gli errori.");
+export const metadata = italianMetadata("/editorial-policy", title, "Come il team di AniDachi sceglie e verifica le fonti, aggiorna le guide e corregge gli errori.");
 
 export default function Page() {
   return (

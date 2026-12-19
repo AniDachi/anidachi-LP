@@ -218,6 +218,11 @@ export default function TermsPage() {
                 registered users of material changes by email. Continued use
                 after changes constitutes acceptance.
               </p>
+              <p className="mt-4">
+                We also publish these terms in other languages for convenience.
+                The English version is binding: if a translation differs from
+                it, the English version prevails.
+              </p>
             </section>
 
             <section>

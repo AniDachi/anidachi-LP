@@ -7,7 +7,10 @@
  * filme junto online" 260; "site para assistir filme junto" 70. Facts and check dates come from
  * the English partner of each page.
  */
+import { getPlanPolicy } from "@anidachi/protocol";
 import type { PtHub } from "./pt-hubs";
+
+const FREE_ROOM = getPlanPolicy("free").maxParticipants;
 
 const install = {
 	name: "Instale o AniDachi",
@@ -220,6 +223,7 @@ export const ptPages = {
 				{ href: "/pt-br/netflix-watch-party", label: "Watch party Netflix" },
 				{ href: "/pt-br/discord-watch-party", label: "Discord tela preta" },
 				{ href: "/pt-br/app-para-assistir-filme-junto", label: "App para assistir filme junto" },
+				{ href: "/pt-br/alternativas-ao-watch2gether", label: "Watch2Gether e alternativas" },
 			],
 		},
 		itemList: [
@@ -459,6 +463,7 @@ export const ptPages = {
 				{ href: "/pt-br/prime-video-watch-party", label: "Watch party no Prime Video" },
 				{ href: "/pt-br/crunchyroll-watch-party", label: "Crunchyroll party" },
 				{ href: "/pt-br/app-para-assistir-filme-junto", label: "App para assistir filme junto" },
+				{ href: "/pt-br/alternativas-ao-watch2gether", label: "Watch2Gether e alternativas" },
 			],
 		},
 		itemList: [
@@ -625,9 +630,11 @@ export const ptPages = {
 				{ href: "/pt-br/prime-video-watch-party", label: "Watch party no Prime Video" },
 				{ href: "/pt-br/disney-plus-watch-party", label: "Watch party Disney Plus" },
 				{ href: "/pt-br/hbo-max-watch-party", label: "Watch party HBO Max" },
+				{ href: "/pt-br/hulu-watch-party", label: "Watch party Hulu" },
 				{ href: "/pt-br/youtube-watch-party", label: "Watch party no YouTube" },
 				{ href: "/pt-br/crunchyroll-watch-party", label: "Crunchyroll party" },
 				{ href: "/pt-br/discord-watch-party", label: "Discord tela preta" },
+				{ href: "/pt-br/alternativas-ao-watch2gether", label: "Watch2Gether e alternativas" },
 			],
 		},
 		itemList: [
@@ -638,5 +645,340 @@ export const ptPages = {
 			{ name: "Watch party no YouTube", url: "/pt-br/youtube-watch-party" },
 			{ name: "Crunchyroll party", url: "/pt-br/crunchyroll-watch-party" },
 		],
+	},
+
+	watch2gether: {
+		en: "/guides/watch2gether-alternatives-for-anime",
+		name: "Watch2Gether",
+		title: "Watch2Gether: alternativas para Netflix e anime",
+		description:
+			"O que o Watch2Gether faz bem, onde ele para com Netflix e Crunchyroll, e alternativas ao Watch2Gether: AniDachi, Kosmi, SyncUp e Teleparty.",
+		h1: "Watch2Gether: o que faz bem e quais alternativas usar",
+		heroLead: "O Watch2Gether é ótimo para ver YouTube sem conta. Para Netflix e anime na Crunchyroll, compare as alternativas.",
+		cta: "Adicionar ao Chrome",
+		answer: {
+			strong:
+				"O Watch2Gether é um site grátis para assistir a vídeos do YouTube junto, sem conta e sem instalar nada. Para a Netflix, ele precisa da própria extensão, e não cita a Crunchyroll. A melhor alternativa depende do grupo: AniDachi para Netflix ou Crunchyroll com chamadas, Kosmi para videochamada grátis em qualquer aparelho, SyncUp para salas grátis com extensão para streaming e Teleparty para ter mais serviços.",
+			rest: "As informações de cada app vêm do próprio site, conferido em 23 de novembro de 2026, a não ser onde aparece outra data.",
+		},
+		howto: {
+			heading: "Netflix ou anime junto, passo a passo",
+			toc: "Passo a passo",
+			steps: [
+				install,
+				{ name: "Abra o episódio ou o filme", text: "Entre na Netflix, na Crunchyroll ou em outro serviço compatível e comece o título no Chrome do computador." },
+				{ name: "Crie a sala", text: "Clique na cápsula do AniDachi, no canto superior direito do player, e escolha Criar sala." },
+				{
+					name: "Envie o convite",
+					text: "Mande o link ou o código de seis dígitos. Os amigos entram de graça, abrem o mesmo título na própria conta e assistem em sincronia.",
+				},
+			],
+		},
+		before: [
+			{
+				id: "what",
+				heading: "O que é o Watch2Gether e o que ele faz bem",
+				toc: "O que é o Watch2Gether",
+				paras: [
+					"O Watch2Gether (w2g.tv) cria uma sala sem cadastro. Você compartilha o link e o grupo coloca na fila vídeos do YouTube, do Vimeo e de outros sites, com chat de texto e webcams. Ele abre no navegador, inclusive no celular, e é grátis.",
+					"Para uma playlist do YouTube com os amigos, é difícil ser melhor: ninguém instala nada e a sala fica pronta em segundos. O site grátis mostra anúncios do próprio Watch2Gether, e a página de upgrade dele diz que os anúncios do YouTube ainda podem aparecer, mesmo no plano pago. Conferimos essas páginas em 19 de novembro de 2026.",
+				],
+			},
+			{
+				id: "netflix-anime",
+				heading: "O Watch2Gether funciona com Netflix e Crunchyroll?",
+				toc: "Netflix e Crunchyroll",
+				paras: [
+					"Com a Netflix, sim, mas pela extensão. O Watch2Gether diz que Netflix, Amazon e Disney+ funcionam com a extensão dele para Chrome, Firefox, Opera e Edge. Cada pessoa precisa da própria conta da Netflix.",
+					"O site não cita a Crunchyroll nem o HBO Max. Os episódios de anime licenciados tocam na conta da Crunchyroll de cada pessoa, então é preciso uma ferramenta que funcione no próprio player da Crunchyroll.",
+				],
+			},
+			{
+				id: "compare",
+				heading: "Watch2Gether e alternativas: comparação",
+				toc: "Comparação",
+				paras: [
+					"Em todas estas ferramentas, cada pessoa ainda precisa do próprio acesso ao serviço de streaming. O que muda é onde cada uma funciona, quais serviços cobre e quanto custam as chamadas.",
+				],
+				compare: {
+					columns: [
+						{ id: "anidachi", label: "AniDachi", highlight: true },
+						{ id: "kosmi", label: "Kosmi" },
+						{ id: "syncup", label: "SyncUp" },
+						{ id: "teleparty", label: "Teleparty" },
+						{ id: "w2g", label: "Watch2Gether" },
+					],
+					rows: [
+						{ feature: "Como funciona", values: { anidachi: "Extensão do Chrome, player de cada pessoa", kosmi: "Site com navegador compartilhado", syncup: "Site; extensão para serviços de streaming", teleparty: "Extensão; apps de celular", w2g: "Site, sem conta" } },
+						{ feature: "Celular", values: { anidachi: "no", kosmi: "yes", syncup: "Sim, para YouTube e vídeos da web", teleparty: "Apps com menos serviços", w2g: "No navegador" } },
+						{ feature: "Netflix", values: { anidachi: "yes", kosmi: "Diz que qualquer serviço", syncup: "Pela extensão", teleparty: "Grátis", w2g: "Pela extensão" } },
+						{ feature: "Crunchyroll", values: { anidachi: "yes", kosmi: "Não citado", syncup: "Pela extensão", teleparty: "Só no Premium", w2g: "Não citado" } },
+						{ feature: "Voz e vídeo", values: { anidachi: "Voz e vídeo, ao lado do player", kosmi: "Voz e vídeo, grátis", syncup: "Voz, 1 hora por dia grátis", teleparty: "Só no Premium", w2g: "Webcams e chat de texto" } },
+						{ feature: "Preço", values: { anidachi: "{FREE}", kosmi: "Grátis; Premium opcional", syncup: "Grátis; Plus US$ 3,99/mês", teleparty: "Grátis; Premium US$ 6,59/mês", w2g: "Grátis com anúncios; planos pagos" } },
+					],
+				},
+			},
+			{
+				id: "picks",
+				heading: "Alternativas ao Watch2Gether e para quem serve cada uma",
+				toc: "Alternativas",
+				bullets: [
+					{
+						title: "AniDachi: chamadas no player e Crunchyroll",
+						body: "Sincroniza o player de cada pessoa na Netflix, Crunchyroll, YouTube, Prime Video, Disney+, Hulu no Disney+ e HBO Max, no Chrome do computador. Os amigos entram de graça, com chat, reações e chamadas de voz e vídeo ao lado do player. O Free inclui 30 minutos por dia para salas de até {FREE_ROOM} pessoas; Plus e Pro não têm limite diário.",
+					},
+					{
+						title: "Kosmi: salas grátis com videochamada",
+						body: "Uma sala que abre por um link. O Kosmi diz que é grátis, sem cartão, com voz, vídeo e mensagens, e que dá para ver Netflix, YouTube ou qualquer serviço pelo navegador compartilhado. Tem app de celular, mas recomenda computador ou tablet. O Premium é opcional.",
+					},
+					{
+						title: "SyncUp: salas grátis na web e uma extensão para streaming",
+						body: "Salas grátis e sem conta para YouTube, Twitch e outros vídeos da web, no computador e no celular. A extensão para computador (Chrome, Firefox, Safari e Edge) adiciona Netflix, Disney+, HBO Max, Prime Video, Hulu, Paramount+, Peacock, Apple TV+ e Crunchyroll. Tem chat de voz: uma hora por dia e salas de até 5 pessoas no plano grátis. O Plus (US$ 3,99/mês ou US$ 39,99/ano) tira o limite de voz e aumenta as salas para 50. O site não fala de videochamada.",
+					},
+					{
+						title: "Teleparty: o maior número de serviços",
+						body: "A extensão que antes se chamava Netflix Party, para Chrome, Edge, Safari e Opera. É grátis na Netflix, YouTube, Disney+, Hulu, HBO Max e Prime Video, com chat de texto. Crunchyroll, Paramount+, ESPN+ e as chamadas de voz e vídeo pedem o Premium: US$ 6,59/mês ou US$ 47,88/ano, segundo a FAQ do Teleparty em 17 de dezembro de 2026. Os apps de celular têm menos serviços que a extensão.",
+					},
+					{
+						title: "Rave: um app para Android e computador",
+						body: "A FAQ do Rave cita YouTube, Netflix, Prime Video, Disney+, HBO Max, Crunchyroll e outros, chat de voz e texto, grupos sem limite de tamanho e um app grátis com anúncios. Tem apps para Android, Windows, Mac, Linux e Chromebook. O site do Rave diz que a Apple tirou o app da App Store. Títulos alugados ou comprados no YouTube e na Amazon não funcionam.",
+					},
+					{
+						title: "Discord: a chamada, não o vídeo",
+						body: "A atividade Watch Together do Discord só toca YouTube, e compartilhar Netflix ou outro serviço pago pelo Go Live costuma dar tela preta. Fiquem na chamada do Discord e sincronizem o vídeo com uma ferramenta feita para isso. Veja [Discord tela preta](/pt-br/discord-watch-party).",
+					},
+				],
+			},
+			{
+				id: "by-platform",
+				heading: "Sites como o Watch2Gether, por plataforma",
+				toc: "Por plataforma",
+				subs: [
+					{
+						id: "netflix",
+						heading: "Netflix",
+						paras: [
+							"O Watch2Gether diz que a Netflix funciona pela extensão dele e que cada pessoa precisa da própria conta. Se o grupo quer conversar enquanto assiste, o AniDachi põe as chamadas de voz e vídeo ao lado do player, e o Teleparty é grátis na Netflix com chat de texto. Como fazer: [watch party Netflix](/pt-br/netflix-watch-party).",
+						],
+					},
+					{
+						id: "anime",
+						heading: "Crunchyroll e anime",
+						paras: [
+							"O Watch2Gether não cita a Crunchyroll. O AniDachi sincroniza o player da Crunchyroll de cada pessoa, e os amigos entram de graça. O Rave e a extensão do SyncUp também citam a Crunchyroll. Como fazer: [Crunchyroll party](/pt-br/crunchyroll-watch-party).",
+						],
+					},
+					{
+						id: "youtube",
+						heading: "YouTube",
+						paras: [
+							"Para playlists rápidas, o Watch2Gether é difícil de superar, e o SyncUp é o mais parecido de graça. O Watch Together do Discord toca YouTube dentro de uma chamada. Com o AniDachi, cada pessoa abre a página youtube.com/watch na própria conta, com Premium se tiver, e com chamadas ao lado do player. Como fazer: [watch party no YouTube](/pt-br/youtube-watch-party).",
+						],
+					},
+				],
+			},
+			{
+				id: "stay",
+				heading: "Quando ficar no Watch2Gether",
+				toc: "Quando ficar",
+				paras: [
+					"Se o grupo assiste mais a YouTube, não quer conta nem instalar nada e fica bem com chat de texto e webcams, o Watch2Gether já resolve de graça, inclusive no celular.",
+					"Vale trocar quando o filme está na Netflix ou o anime na Crunchyroll e vocês querem conversar enquanto assistem. Aí funciona melhor uma ferramenta que trabalhe no player de cada pessoa.",
+				],
+			},
+		],
+		after: [],
+		ctaBand: {
+			heading: "Assistam Netflix e anime juntos",
+			body: "Instale o AniDachi, abra o episódio e envie o convite. Os amigos entram de graça.",
+		},
+		faq: [
+			{
+				question: "Qual é a melhor alternativa ao Watch2Gether?",
+				answer:
+					"Para Netflix ou Crunchyroll com chamadas de voz e vídeo no player, o AniDachi. Para salas grátis com videochamada em qualquer aparelho, o Kosmi. Para salas grátis na web com uma extensão para streaming, o SyncUp. Para o maior número de serviços com chat de texto, o Teleparty.",
+			},
+			{
+				question: "O Watch2Gether funciona com a Netflix?",
+				answer:
+					"O Watch2Gether diz que Netflix, Amazon e Disney+ funcionam com a extensão dele para o navegador (conferido em 23 de novembro de 2026). Cada pessoa precisa da própria conta da Netflix. AniDachi, Teleparty e a extensão do SyncUp também sincronizam a Netflix.",
+			},
+			{
+				question: "Dá para assistir anime no Watch2Gether?",
+				answer:
+					"O site do Watch2Gether não cita a Crunchyroll. Para a Crunchyroll, o AniDachi sincroniza o player de cada pessoa e os amigos entram de graça. O Rave e a extensão do SyncUp também citam a Crunchyroll, e o Teleparty pede o Premium.",
+			},
+			{
+				question: "O Watch2Gether é grátis?",
+				answer: "Sim. Dá para criar salas sem conta. O site grátis mostra anúncios do próprio Watch2Gether, e existem planos pagos.",
+			},
+			{
+				question: "Existe um site grátis parecido com o Watch2Gether?",
+				answer: `Sim. O Kosmi é grátis e tem voz e videochamada, e o SyncUp tem salas grátis e sem conta para YouTube e vídeos da web. No AniDachi, os amigos entram de graça, e um anfitrião Free tem 30 minutos por dia para até ${FREE_ROOM} pessoas.`,
+			},
+		],
+		sources: [
+			{ href: "https://w2g.tv", label: "Watch2Gether" },
+			{ href: "https://kosmi.io/", label: "Kosmi" },
+			{ href: "https://kosmi.io/teleparty-alternative/", label: "Kosmi: alternativa ao Teleparty (em inglês)" },
+			{ href: "https://syncup.tv/faq", label: "FAQ do SyncUp" },
+			{ href: "https://syncup.tv/extension", label: "Extensão do SyncUp" },
+			{ href: "https://syncup.tv/plus", label: "SyncUp Plus" },
+			{ href: "https://www.teleparty.com/support", label: "FAQ de suporte do Teleparty" },
+			{ href: "https://rave.io/faq", label: "FAQ do Rave" },
+			{ href: "https://rave.io/", label: "Site do Rave (aviso da App Store)" },
+			DISCORD_WATCH_TOGETHER,
+		],
+		checked: "entre 19 de novembro e 17 de dezembro de 2026",
+		anchor: "Watch2Gether",
+		breadcrumbName: "Watch2Gether",
+		worksOn: ["Netflix", "Crunchyroll", "YouTube", "Prime Video", "Disney+", "HBO Max"],
+		notAffiliated: "ao Watch2Gether, ao Kosmi, ao SyncUp, ao Teleparty, ao Rave nem ao Discord",
+		more: {
+			heading: "Mais guias",
+			intro: "Para escolher entre todos os apps, veja o [app para assistir filme junto](/pt-br/app-para-assistir-filme-junto). Para começar pelo básico, veja como [assistir filmes juntos a distância](/pt-br).",
+			links: [
+				{ href: "/pt-br/app-para-assistir-filme-junto", label: "App para assistir filme junto" },
+				{ href: "/pt-br/netflix-watch-party", label: "Watch party Netflix" },
+				{ href: "/pt-br/crunchyroll-watch-party", label: "Crunchyroll party" },
+				{ href: "/pt-br/youtube-watch-party", label: "Watch party no YouTube" },
+				{ href: "/pt-br/discord-watch-party", label: "Discord tela preta" },
+			],
+		},
+	},
+	hulu: {
+		en: "/hulu-watch-party",
+		name: "Hulu",
+		title: "Hulu Watch Party: assistir Hulu com amigos no Disney+",
+		description:
+			"O Hulu não é vendido à parte no Brasil: os títulos ficam no Disney+. Veja como fazer uma watch party do Hulu no Chrome, cada um na própria conta.",
+		h1: "Hulu Watch Party",
+		heroLead: "No Brasil, o Hulu fica dentro do Disney+. O AniDachi sincroniza esses títulos no Chrome do computador, cada um na própria conta.",
+		cta: "Começar Hulu watch party",
+		answer: {
+			strong:
+				"No Brasil, o Hulu não é vendido como serviço separado. Desde 8 de outubro de 2025, os títulos dele ficam na área Hulu do Disney+. Para fazer uma Hulu watch party, abra o título no Disney+ e o AniDachi sincroniza no Chrome do computador, com cada pessoa na própria conta.",
+			rest: "O recurso Watch Party do próprio Hulu não existe mais. A sala do AniDachi tem chat, reações e chamadas de voz e vídeo.",
+		},
+		howto: {
+			heading: "Como assistir títulos do Hulu com amigos: passo a passo",
+			toc: "Passo a passo",
+			steps: [
+				install,
+				{
+					name: "Abra o título no Disney+",
+					text: "Entre em disneyplus.com no Chrome, abra a área Hulu e comece o filme ou episódio, para que o player apareça na tela.",
+				},
+				{ name: "Crie a sala", text: "Clique na cápsula do AniDachi, no canto superior direito do player, e escolha Criar sala." },
+				{
+					name: "Envie o convite",
+					text: "Mande o link ou o código de seis dígitos. Os amigos entram de graça, abrem o mesmo título no próprio Disney+ e assistem em sincronia.",
+				},
+			],
+		},
+		before: [
+			{
+				id: "where",
+				heading: "Dá para assistir Hulu no Brasil?",
+				toc: "Hulu no Brasil",
+				paras: [
+					"Não como serviço próprio. O Hulu não é vendido à parte no Brasil, mas as séries e os filmes dele ficam dentro do Disney+.",
+					"Em 8 de outubro de 2025, a Disney trocou a área Star do Disney+ por uma área chamada Hulu. O conteúdo continuou o mesmo; só o nome mudou.",
+					"Então, se você procura algo do Hulu no Brasil, procure no Disney+. O que antes ficava no Star agora fica no Hulu.",
+				],
+			},
+			{
+				id: "together",
+				heading: "Como assistir Hulu junto no Disney+",
+				toc: "Assistir Hulu junto",
+				paras: [
+					"Como os títulos do Hulu tocam no Disney+, dá para assistir junto do mesmo jeito que qualquer título do Disney+. Cada pessoa abre o mesmo filme ou episódio na própria conta, no Chrome do computador, e o AniDachi deixa os players no mesmo ponto. Quando o anfitrião pausa ou volta, o player de todo mundo acompanha.",
+					"Tudo o que vale para o Disney+ vale aqui: planos com anúncios, comparação com o Teleparty e problemas comuns. Veja a [watch party Disney Plus](/pt-br/disney-plus-watch-party).",
+				],
+				grid: [
+					{ title: "Cada um com seu Disney+", body: "Todos precisam da própria assinatura do Disney+ e do mesmo título no catálogo." },
+					{ title: "Chamadas incluídas", body: "Chat, reações, voz e vídeo ficam ao lado do player, sem plano extra." },
+					{ title: "Amigos entram grátis", body: "Só o plano do anfitrião define o tamanho da sala." },
+				],
+			},
+			{
+				id: "what-happened",
+				heading: "O que aconteceu com o Hulu Watch Party?",
+				toc: "Hulu Watch Party",
+				paras: [
+					"Ele não existe mais. Conferimos com uma conta do Hulu em 25 de novembro de 2026. O Hulu lançou o recurso em maio de 2020 para o plano sem anúncios e abriu para todos os assinantes em dezembro de 2020. Ele sincronizava até oito pessoas no computador, com um chat compartilhado, mas sem voz nem vídeo.",
+					"O Disney+ também tirou o GroupWatch em 2023. Hoje nenhum dos dois tem um botão para assistir junto, e os grupos usam uma extensão como o AniDachi ou o Teleparty.",
+				],
+			},
+			{
+				id: "not-working",
+				heading: "A Hulu watch party não funciona?",
+				toc: "Se não funcionar",
+				bullets: [
+					{
+						title: "A área Hulu não aparece",
+						body: "Confira na sua conta do Disney+ se o seu plano e o seu país incluem a área. Se não aparecer, escolham um título do Disney+ que todos consigam abrir.",
+					},
+					{
+						title: "Um amigo não acha o título",
+						body: "O catálogo do Disney+ muda de país para país. Mande o nome exato antes de começar para todo mundo conferir.",
+					},
+					{
+						title: "Você abriu o hulu.com",
+						body: "O AniDachi não funciona no hulu.com. Abra o título pela área Hulu do Disney+.",
+					},
+					{
+						title: "A cápsula não aparece",
+						body: "Confira se o AniDachi está ativado no Chrome e recarregue a guia do Disney+. O AniDachi não funciona nos apps do Disney+.",
+					},
+				],
+			},
+		],
+		after: [
+			{
+				id: "discord",
+				heading: "Hulu no Discord",
+				toc: "Hulu no Discord",
+				paras: [
+					"Compartilhar um título do Hulu em uma chamada do Discord costuma mostrar uma tela preta para os amigos, porque o vídeo tem DRM. Fiquem no Discord para a voz e deixem cada pessoa tocar o título no próprio Disney+, em sincronia com o AniDachi. Veja [Discord tela preta](/pt-br/discord-watch-party#disney-plus).",
+				],
+			},
+		],
+		ctaBand: {
+			heading: "Assistam juntos à próxima série do Hulu",
+			body: "Abra o episódio na área Hulu do Disney+ e envie o convite para os amigos.",
+		},
+		faq: [
+			{
+				question: "O Hulu ainda tem Watch Party?",
+				answer: "Não. O Watch Party do Hulu não existe mais (conferimos em 25 de novembro de 2026). Para assistir Hulu junto hoje, use uma extensão como o AniDachi.",
+			},
+			{
+				question: "Onde assisto Hulu no Brasil?",
+				answer: "No Disney+. Desde 8 de outubro de 2025, a área Star do Disney+ se chama Hulu. Abra essa área no Chrome do computador e comece o título por lá.",
+			},
+			{
+				question: "Preciso de uma conta do Hulu?",
+				answer: "Não. No Brasil basta o Disney+. Cada pessoa precisa da própria conta do Disney+ e do título no catálogo.",
+			},
+			{
+				question: "Funciona no plano do Disney+ com anúncios?",
+				answer: "Sim. O AniDachi mantém a sala em sincronia durante os anúncios.",
+			},
+			{
+				question: "Quem controla a reprodução?",
+				answer:
+					"O anfitrião. Quando ele dá o play, pausa ou avança, o vídeo acompanha para todos na sala. Os convidados avisam pelo chat ou pela chamada.",
+			},
+		],
+		sources: [
+			{ href: "https://techcrunch.com/2020/05/28/hulu-launches-a-new-watch-party-feature-for-virtual-viewing-parties-and-chat/", label: "TechCrunch: Hulu lança o Watch Party (em inglês)" },
+			{ href: "https://www.macrumors.com/2020/12/02/hulu-watch-party-now-available/", label: "MacRumors: Watch Party para todos (em inglês)" },
+			{ href: "https://www.tvinsider.com/1243201/when-is-hulu-shutting-down-2026/", label: "TV Insider: Hulu e Disney+ se juntam (em inglês)" },
+		],
+		checked: "entre 25 de novembro e 18 de dezembro de 2026",
+		anchor: "Hulu watch party",
+		worksOn: ["Hulu no Disney+", "Disney+", "Netflix", "Prime Video", "HBO Max", "YouTube", "Crunchyroll"],
+		notAffiliated: "ao Hulu, à Disney nem ao Teleparty",
 	},
 } satisfies Record<string, PtHub>;

@@ -1,4 +1,9 @@
+import { getPlanPolicy } from "@anidachi/protocol";
 import type { LandingBlock, LandingPage } from "./landing";
+
+const FREE_ROOM = getPlanPolicy("free").maxParticipants;
+const PLUS_ROOM = getPlanPolicy("plus").maxParticipants;
+const PRO_ROOM = getPlanPolicy("pro").maxParticipants;
 
 /**
  * Brazilian platform hubs, built on the same blocks as the English hubs (ANI-43 template:
@@ -193,7 +198,41 @@ export const ptHubs: Record<PtHubKey, PtHub> = {
 				answer:
 					"Com o AniDachi, não. Ele funciona no Chrome do computador e não tem app de celular. O Teleparty lista apps para Android e iOS na página de suporte, se o grupo precisar de celular.",
 			},
-			hostQuestion,
+			{
+				question: "Quantas pessoas podem entrar numa watch party Netflix?",
+				answer:
+					`Até ${FREE_ROOM} pessoas contando com o anfitrião no Free, ${PLUS_ROOM} no Plus e ${PRO_ROOM} no Pro. Os amigos entram de graça. Até quatro câmeras podem ficar ligadas ao mesmo tempo.`,
+			},
+			{
+				question: "Dá para assistir Netflix junto com chamada de vídeo?",
+				answer:
+					"Dá. As salas do AniDachi têm chamada de voz e vídeo ao lado do player sincronizado, então todo mundo se vê e se ouve durante o filme.",
+			},
+			{
+				question: "Meus amigos podem pausar o filme?",
+				answer:
+					"No AniDachi, o anfitrião controla play, pausa e avanço para a sala toda. Os amigos pedem uma pausa pelo chat ou pela chamada, e o anfitrião pausa para todos.",
+			},
+			{
+				question: "Um grupo pode usar uma só conta da Netflix?",
+				answer:
+					"Só se as pessoas moram na mesma casa. A Central de Ajuda da Netflix diz que a conta não pode ser compartilhada fora da residência, e cada plano limita quantas telas assistem ao mesmo tempo. Amigos em outras casas usam cada um a própria Netflix.",
+			},
+			{
+				question: "Todo mundo precisa de Netflix para usar o Teleparty?",
+				answer:
+					"Precisa. O FAQ do Teleparty diz que cada participante precisa de acesso a uma conta do serviço usado na sessão, além da extensão ou do app do Teleparty. Com o AniDachi vale a mesma regra.",
+			},
+			{
+				question: "Por que a Netflix fica preta quando compartilho a tela?",
+				answer:
+					"A Netflix protege o vídeo contra captura. Por isso, ao compartilhar a tela no Discord, no Zoom ou em apps parecidos, os outros costumam ver um quadro preto. Se cada pessoa usa o próprio player da Netflix, sincronizado, o problema some.",
+			},
+			{
+				question: "Onde encontro a extensão da Netflix Party?",
+				answer:
+					"Procure Teleparty na Chrome Web Store: a página se chama “Netflix Party is now Teleparty”. Outras extensões com nomes parecidos são de outros desenvolvedores, então confira se a página leva a teleparty.com. O AniDachi é uma extensão diferente.",
+			},
 		],
 		sources: [
 			TELEPARTY_SUPPORT,

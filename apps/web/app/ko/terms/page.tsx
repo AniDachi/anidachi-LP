@@ -10,6 +10,7 @@ export const metadata = koreanMetadata("/terms", title, "AniDachi 웹사이트, 
 export default function Page() {
   return (
     <MarketingArticle path="/ko/terms" title={title} updated="2026년 11월 6일" locale="ko">
+      <p><strong>이 페이지는 이해를 돕기 위한 번역본이에요. 법적 효력은 <Link href="/terms" lang="en">영어 원문 이용약관</Link>에 있으며, 두 내용이 다르면 영어 원문이 우선해요.</strong></p>
       <h2>1. 약관 동의</h2>
       <p>AniDachi 웹사이트(<Link href={localizedPath("/", "ko")}>anidachi.app</Link>) 또는 Chrome 확장 프로그램을 포함한 AniDachi 서비스(이하 ‘서비스’)에 접속하거나 이를 이용하면 이 약관에 동의하는 것으로 봅니다. 동의하지 않는 경우 서비스를 이용하지 마세요.</p>
       <h2>2. 서비스 설명</h2>

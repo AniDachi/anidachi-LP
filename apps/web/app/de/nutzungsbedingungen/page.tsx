@@ -17,6 +17,7 @@ export const metadata = {
 export default function Page() {
 	return (
 		<MarketingArticle path={path} title={title} updated="6. November 2026" locale="de">
+			<p><strong>Diese Seite ist eine Übersetzung, die dir das Lesen erleichtern soll. Rechtlich maßgeblich sind die <Link href="/terms" lang="en">englischen Nutzungsbedingungen</Link>. Weichen beide Fassungen voneinander ab, gilt die englische.</strong></p>
 			<h2>1. Zustimmung zu den Bedingungen</h2>
 			<p>Indem du auf AniDachi (den „Dienst“) zugreifst oder den Dienst nutzt, einschließlich unserer Website <Link href="/de">anidachi.app</Link> und der Chrome-Erweiterung von AniDachi, erklärst du dich mit diesen Nutzungsbedingungen einverstanden. Wenn du nicht einverstanden bist, nutze den Dienst bitte nicht.</p>
 			<h2>2. Beschreibung des Dienstes</h2>

@@ -21,7 +21,8 @@ export default function ItalianPricingPage() {
         <nav aria-label={t.breadcrumb} className="container mx-auto border-b border-ani-line px-4 py-3.5 text-sm text-ani-muted">
           <Link href={localizedPath("/", "it")}>Home</Link> / Prezzi
         </nav>
-        <PricingSelection headingLevel={1} showPlanMatrix />
+        <h1 className="sr-only">Prezzi di AniDachi: Free, Plus e Pro</h1>
+        <PricingSelection showPlanMatrix />
         <StoreReviews locale="it" title={t.reviewsTitle} />
         <FAQSection title="Domande frequenti sui piani" questions={itPricingFAQ} moreLabel={t.faqMore} fewerLabel={t.faqFewer} />
         <div className="pb-16 text-center"><Link className="underline" href="/it/estensione">Come installare AniDachi</Link></div>

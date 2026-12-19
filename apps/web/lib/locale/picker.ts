@@ -457,3 +457,7 @@ export const animeDe = {
   summary: (s: Series) => summaries[s.id] ?? (s.ongoing ? "Die Serie läuft noch oder weitere Folgen sind angekündigt." : "Bei drei Folgen pro Abend braucht ihr für die Serie " + Math.ceil(s.episodes / 3) + (s.episodes > 3 ? " Abende." : " Abend.")),
   guide: () => undefined,
 };
+
+/** Genre, length and episode labels for the localized title lists (ANI-122). */
+export const pickerLabel = { de: deLabel, es: esLabel, fr: frLabel, it: itLabel, ko: koLabel, "pt-BR": ptLabel };
+export const pickerEpisodes = { de: episodeCount, es: esEpisodes, fr: frEpisodes, it: itEpisodes, ko: koEpisodes, "pt-BR": ptEpisodes };

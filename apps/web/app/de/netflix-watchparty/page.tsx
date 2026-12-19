@@ -20,7 +20,7 @@ import {
 import { getSeoSiteOrigin } from "@/lib/site-url";
 
 const PAGE_PATH = "/de/netflix-watchparty";
-const PAGE_TITLE = "Netflix Party & Watchparty: zusammen schauen";
+const PAGE_TITLE = "Netflix Watchparty: Netflix zusammen schauen";
 const PAGE_DESCRIPTION =
   "Netflix Party heißt heute Teleparty, und Netflix selbst hat keine Watchparty. Mit AniDachi schaut ihr Netflix synchron zusammen, jeder im eigenen Konto.";
 const CTA_LABEL = "Netflix Watchparty starten";
@@ -107,6 +107,21 @@ const faq = [
       "Netflix schützt sein Video vor Aufnahmen. Beim Bildschirmteilen in Discord, Zoom oder ähnlichen Apps sehen die anderen deshalb oft nur ein schwarzes Bild. Wenn jeder Netflix selbst abspielt und nur die Wiedergabe synchronisiert wird, tritt das Problem nicht auf.",
   },
   {
+    question: "Kann man Netflix mit Videoanruf zusammen schauen?",
+    answer:
+      "Ja. AniDachi-Räume haben Sprach- und Videoanruf direkt neben dem synchronen Netflix-Player. Ihr seht und hört euch, während der Film läuft.",
+  },
+  {
+    question: "Braucht jeder Netflix für Teleparty?",
+    answer:
+      "Ja. Laut Teleparty-FAQ braucht jeder Teilnehmer Zugang zu einem Konto des Streamingdienstes und die Teleparty-Erweiterung oder -App. Bei AniDachi gilt dieselbe Regel.",
+  },
+  {
+    question: "War Netflix Party von Netflix, und wo finde ich die Erweiterung?",
+    answer:
+      "Nein, Netflix Party kam von einem anderen Anbieter und heißt heute Teleparty. Such im Chrome Web Store nach Teleparty: Der Eintrag heißt „Netflix Party is now Teleparty“. Erweiterungen mit ähnlichen Namen stammen von anderen Entwicklern, prüfe also, ob der Eintrag auf teleparty.com verweist. AniDachi ist eine eigene Erweiterung.",
+  },
+  {
     question: "Können meine Freunde den Film pausieren?",
     answer:
       "Bei AniDachi steuert der Gastgeber Abspielen, Pause und Spulen für den ganzen Raum. Die anderen sagen im Chat oder per Sprache Bescheid, und der Gastgeber pausiert für alle.",
@@ -115,11 +130,14 @@ const faq = [
 
 const tocHeadings: TocHeading[] = [
   { id: "how-it-works", label: "Netflix zusammen schauen", level: 2 },
+  { id: "with-friends", label: "Mit Freunden woanders", level: 2 },
   { id: "what-works", label: "Was geht, was nicht", level: 2 },
   { id: "account", label: "Braucht jeder Netflix?", level: 2 },
   { id: "not-working", label: "Wenn es nicht klappt", level: 2 },
   { id: "netflix-party", label: "Was ist Netflix Party?", level: 2 },
+  { id: "teleparty", label: "Teleparty auf Netflix", level: 2 },
   { id: "vs-teleparty", label: "AniDachi vs. Teleparty", level: 2 },
+  { id: "discord", label: "Netflix auf Discord", level: 2 },
   { id: "faq", label: "Häufige Fragen", level: 2 },
 ];
 
@@ -141,7 +159,7 @@ export default function GermanNetflixWatchPartyPage() {
         description={PAGE_DESCRIPTION}
         url={PAGE_PATH}
         datePublished="2026-11-12"
-        dateModified="2026-11-20"
+        dateModified="2026-12-18"
         faq={faq}
         headings={tocHeadings}
         articleImage={`${getSeoSiteOrigin()}/opengraph-image.png`}
@@ -150,7 +168,7 @@ export default function GermanNetflixWatchPartyPage() {
           { name: "Watch2Gether Alternative", url: "/de/watch2gether-alternative", position: 2 },
           { name: "YouTube Watchparty", url: "/de/youtube-watchparty", position: 3 },
         ]}
-        h1="Netflix Party & Watchparty: Netflix zusammen schauen"
+        h1="Netflix Watchparty: Netflix zusammen schauen"
         heroLead="Netflix hat keinen Watchparty-Knopf. AniDachi bringt ihn mit."
         heroCtaLabel={CTA_LABEL}
         heroWorksOn={["Netflix", ...otherPlatforms]}
@@ -173,6 +191,21 @@ export default function GermanNetflixWatchPartyPage() {
           items: howToSteps,
         }}
       >
+        <h2 id="with-friends" className="scroll-mt-24">
+          Netflix mit Freunden in anderen Wohnungen schauen
+        </h2>
+        <p className="mb-4 leading-relaxed text-ani-muted">
+          Ihr wohnt in verschiedenen Städten oder Ländern? Dann öffnet jeder denselben Film in
+          Chrome auf dem eigenen Computer, und der Gastgeber schickt den Raum-Link. Sobald alle im
+          Raum sind, startet der Gastgeber den Film, und alle Player laufen an derselben Stelle.
+        </p>
+        <p className="mb-6 leading-relaxed text-ani-muted">
+          Redet über den Sprach- und Videoanruf im Raum oder bleibt in eurem gewohnten
+          Discord-Anruf. Mit Free passen {DE_FREE_ROOM} Personen inklusive Gastgeber in einen Raum.
+          Wenn ihr in verschiedenen Zeitzonen lebt, macht eine Uhrzeit aus und öffnet den Titel ein
+          paar Minuten vorher. Prüft dabei, ob der Film in allen Ländern verfügbar ist.
+        </p>
+
         <h2 id="what-works" className="scroll-mt-24">
           Was heute geht, und was nicht
         </h2>
@@ -294,6 +327,18 @@ locale="de"
           Teleparty oder mit AniDachi. Der Vergleich unten zeigt die Unterschiede.
         </p>
 
+        <h2 id="teleparty" className="scroll-mt-24">
+          Teleparty auf Netflix
+        </h2>
+        <p className="mb-6 leading-relaxed text-ani-muted">
+          Teleparty synchronisiert Netflix schon in der kostenlosen Stufe und hat einen Textchat.
+          Für Sprach- und Videochat braucht der Gastgeber Teleparty Premium: 6,59 $ im Monat oder
+          47,88 $ im Jahr, laut Support-FAQ am 17. Dezember 2026. Auch bei Teleparty braucht jeder
+          Teilnehmer ein eigenes Netflix-Konto, weil jeder Browser den Film selbst abspielt. Wenn
+          Teleparty bei euch hakt, helfen dieselben Punkte wie oben: gleiche Folge, Player-Seite,
+          Seite neu laden.
+        </p>
+
         <h2 id="vs-teleparty" className="scroll-mt-24">
           AniDachi oder Teleparty für Netflix?
         </h2>
@@ -340,6 +385,17 @@ locale="de"
           beim Schauen sehen und hören wollt, ohne dass alle für Sprachchat bezahlen, und wenn ihr
           auch YouTube oder Anime auf Crunchyroll schaut. Ihr nutzt bisher Watch2Gether? Dann lies{" "}
           <Link href="/de/watch2gether-alternative">Watch2Gether Alternative für Netflix</Link>.
+        </p>
+
+        <h2 id="discord" className="scroll-mt-24">
+          Netflix auf Discord
+        </h2>
+        <p className="mb-6 leading-relaxed text-ani-muted">
+          Wer Netflix in einem Discord-Anruf teilt, sieht bei den anderen meist ein schwarzes Bild,
+          während der Ton durchkommt. Das liegt am Kopierschutz (DRM) von Netflix. Bleibt einfach
+          im Discord-Anruf, um zu reden, und lasst jeden Netflix selbst abspielen, synchron über
+          AniDachi. Einstellungen, die manchmal helfen, und ihre Grenzen stehen unter{" "}
+          <Link href="/de/netflix-auf-discord-streamen">Netflix auf Discord streamen</Link>.
         </p>
 
         <HubCtaBand
