@@ -9,7 +9,7 @@ import type { SiteLanguage } from "./site";
  *
  * To release the next wave, raise RELEASED_WAVE by one.
  */
-export const RELEASED_WAVE = 1;
+export const RELEASED_WAVE = 2;
 
 type Locale = Exclude<SiteLanguage, "en">;
 
@@ -35,14 +35,10 @@ const CORE = [
 	"/extension",
 	...SUPPORT,
 ];
-const REST = [
-	"/hbo-max-watch-party",
-	"/hulu-watch-party",
-	"/discord-watch-party",
-	"/guides/watch2gether-alternatives-for-anime",
-	"/tools/crunchyroll-schedule",
-	...PICKERS,
-];
+/** Core pages link to these, so they go live with a language's core wave (19 Dec 2026). */
+const LINKED_FROM_CORE = ["/discord-watch-party", "/tools/crunchyroll-schedule", ...PICKERS];
+const W2G = "/guides/watch2gether-alternatives-for-anime";
+const REST = ["/hbo-max-watch-party", "/hulu-watch-party", W2G];
 
 /** English paths per wave and language. Wave 0 is what production already showed on 18 Dec 2026. */
 export const RELEASE_WAVES: ReadonlyArray<Partial<Record<Locale, readonly string[]>>> = [
@@ -85,7 +81,7 @@ export const RELEASE_WAVES: ReadonlyArray<Partial<Record<Locale, readonly string
 			...SUPPORT,
 		],
 	},
-	{ es: CORE },
+	{ es: [...CORE, ...LINKED_FROM_CORE] },
 	{
 		"pt-BR": [
 			"/tools/crunchyroll-schedule",
@@ -95,13 +91,13 @@ export const RELEASE_WAVES: ReadonlyArray<Partial<Record<Locale, readonly string
 			...SUPPORT,
 		],
 	},
-	{ fr: CORE },
-	{ it: CORE },
-	{ ko: CORE },
+	{ fr: [...CORE, ...LINKED_FROM_CORE] },
+	{ it: [...CORE, ...LINKED_FROM_CORE] },
+	{ ko: [...CORE, ...LINKED_FROM_CORE, W2G] },
 	{ es: REST },
 	{ fr: REST },
 	{ it: REST },
-	{ ko: REST },
+	{ ko: REST.filter((en) => en !== W2G) },
 ];
 
 const waveByPage = new Map<string, number>();

@@ -982,7 +982,7 @@ export const frPages = {
 						id: "hbo-max",
 						heading: "HBO Max et Hulu sur Discord",
 						paras: [
-							"Les deux s’affichent en noir dans un partage. HBO Max se lit sur hbomax.com, et les titres Hulu s’ouvrent dans Disney+, là où ils sont proposés. La suite : [regarder HBO Max ensemble](/fr/hbo-max-watch-party).",
+							"Les deux s’affichent en noir dans un partage. HBO Max se lit sur hbomax.com, et les titres Hulu s’ouvrent dans Disney+, là où ils sont proposés.",
 						],
 					},
 				],
