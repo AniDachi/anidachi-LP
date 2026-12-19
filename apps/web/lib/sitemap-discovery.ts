@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { MetadataRoute } from "next";
 import { INTERNAL_TOOL_APP_SEGMENTS } from "@/lib/internal-tool-routes";
-import { englishPath, localizedPaths } from "@/lib/hreflang";
+import { englishPath, isUnreleasedPath, localizedPaths } from "@/lib/hreflang";
 import { getStaticPageContentDate } from "@/lib/sitemap-lastmod";
 
 const APP_DIR = path.join(process.cwd(), "app");
@@ -29,6 +29,7 @@ const EXCLUDED_URL_PREFIXES = ["/account", "/dev", "/login"];
 export function isExcludedFromSitemap(urlPath: string): boolean {
   return (
     EXCLUDED_URL_PATHS.has(urlPath) ||
+    isUnreleasedPath(urlPath) ||
     EXCLUDED_URL_PREFIXES.some((prefix) => urlPath === prefix || urlPath.startsWith(`${prefix}/`))
   );
 }

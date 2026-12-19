@@ -75,7 +75,7 @@ const howToSteps = [
   },
   {
     name: "Raum erstellen und Einladung in Discord posten",
-    text: "Der Gastgeber mit Free, Plus oder Pro klickt oben rechts im Player auf die AniDachi-Kapsel, wählt „Create room“ und postet den Einladungslink im Discord-Chat. Freunde treten kostenlos bei, und Abspielen, Pause und Spulen bleiben synchron.",
+    text: "Der Gastgeber mit Free, Plus oder Pro klickt oben rechts im Player auf die AniDachi-Kapsel, wählt „Raum erstellen“ und postet den Einladungslink im Discord-Chat. Freunde treten kostenlos bei, und Abspielen, Pause und Spulen bleiben synchron.",
   },
 ];
 
@@ -380,6 +380,7 @@ locale="de"
         </p>
         <SeoGuideRelated
           links={[
+            { href: "/de/discord-watchparty", label: "Watchparty im Discord-Sprachkanal" },
             { href: "/de/netflix-watchparty", label: "Netflix Watchparty" },
             { href: "/de", label: "Watchparty mit AniDachi" },
             { href: "/de/crunchyroll-watchparty", label: "Crunchyroll Watchparty" },

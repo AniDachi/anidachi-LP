@@ -1,7 +1,7 @@
 "use client";
 import {useSiteHref} from "@/components/site-language";
 import { useSiteLanguage } from "./site-language";
-import type { MessageId } from "@/lib/locale/messages";
+import type { MessageId, Translate } from "@/lib/locale/messages";
 import { useTranslate } from "@/components/message";
 
 import { pricingFreeTier, pricingMatrixRows } from "@/lib/pricing-tiers";
@@ -60,6 +60,22 @@ function FeatureList({ features }: { features: string[] }) {
 			))}
 		</ul>
 	);
+}
+
+// Numeric limits come from policy. Keep them as parameters in every language.
+function pricingLabel(text: string, tr: Translate) {
+	const limit = /^Up to (\d+)$/.exec(text);
+	if (limit) return tr("Up to {0}", limit[1]);
+	const minutes = /^(\d+) min\/day$/.exec(text);
+	if (minutes) return tr("{0} min/day", minutes[1]);
+	const host = /^Host your own room: (\d+) min\/day$/.exec(text);
+	if (host) return tr("Host your own room: {0} min/day", host[1]);
+	const people = /^Up to (\d+) people \(incl\. host\)$/.exec(text);
+	if (people) return tr("Up to {0} people (incl. host)", people[1]);
+	const media = /^Up to (\d+) cameras & (\d+) mics$/.exec(text);
+	if (media) return tr("Up to {0} cameras & {1} mics", media[1], media[2]);
+	if (["yes", "no", "partial", "Free"].includes(text)) return text;
+	return tr(text as MessageId);
 }
 
 export function Pricing({
@@ -572,7 +588,7 @@ export function Pricing({
 					</p>
 				) : period === "monthly" && (
 					<p className="pricing-plans__yearly-benefit">
-						<span className="pricing-plans__sale">HOLIDAY DEAL</span>
+						<span className="pricing-plans__sale">{tr("HOLIDAY DEAL")}</span>
 					</p>
 				)}
 
@@ -651,27 +667,18 @@ export function Pricing({
 							{tr("Plan limits at a glance")}
 						</h3>
 						<ResponsiveCompareTable
+							locale={locale}
 							columns={[...PRICING_PLAN_MATRIX_COLUMNS]}
-							rows={pricingMatrixRows(hostingModel).map((row) =>
-								row.feature === "Price"
-									? {
-											...row,
-											values: {
-												...row.values,
-												plus: displayPrices
-													? period === "yearly"
-														? tr("{0}/year", formatMonthlyPrice(displayPrices.plus,locale))
-														: tr("{0}/mo", formatMonthlyPrice(displayPrices.plus,locale))
-													: "—",
-												pro: displayPrices
-													? period === "yearly"
-														? tr("{0}/year", formatMonthlyPrice(displayPrices.pro,locale))
-														: tr("{0}/mo", formatMonthlyPrice(displayPrices.pro,locale))
-													: "—",
-											},
-										}
-									: row,
-							)}
+							rows={pricingMatrixRows(hostingModel).map((row) => ({
+								feature: pricingLabel(row.feature, tr),
+								values: Object.fromEntries(Object.entries(row.values).map(([key, value]) => {
+									if (row.feature === "Price" && (key === "plus" || key === "pro")) {
+										return [key, tr(period === "yearly" ? "{0}/year" : "{0}/mo",
+											formatMonthlyPrice(displayPrices[key], locale))];
+									}
+									return [key, pricingLabel(value, tr)];
+								})),
+							}))}
 						/>
 					</div>
 				) : null}
@@ -722,7 +729,7 @@ function TierCardBody({
 				tr("Friend groups & direct invitations"),
 				...(tier.id === "pro" ? [tr("Priority support")] : []),
 			]
-		: tier.features.map(label=>tr(label as MessageId));
+		: tier.features.map(label => pricingLabel(label, tr));
 	const yearly = period === "yearly" && !!paidTier;
 	const selectedPrice = paidTier && prices ? prices[paidTier] : null;
 	const reference = paidTier && selectedPrice ? comparisonPrice(period, paidTier, selectedPrice) : null;
@@ -889,7 +896,7 @@ function TierCardBody({
 						)
 					) : (
 						<>
-							{tr("Up to")} <strong>{policy.maxParticipants - 1} {tr("friends")}</strong> {tr("join free")}
+							<strong>{tr("Up to {0} friends", policy.maxParticipants - 1)}</strong> {tr("join free")}
 						</>
 					)}
 				</p>

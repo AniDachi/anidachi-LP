@@ -1,3 +1,4 @@
+import { isUnreleasedPath } from "./lib/hreflang";
 import { language, sharedPage, visitCookie } from "./lib/locale/site";
 import { parseMaintenanceMode, maintenanceHttpResponse } from "@anidachi/protocol";
 import { type NextRequest, NextResponse } from "next/server";
@@ -173,7 +174,7 @@ function withStagingNoindexHeaders(response: NextResponse): NextResponse {
 // Never write preferences on prefetch, API, auth callbacks or blocked requests.
 function nextPage(request: NextRequest): NextResponse {
   const lang = language(request.nextUrl.searchParams.get("lang"));
-  if (!lang || !sharedPage(request.nextUrl.pathname) || request.method !== "GET" ||
+  if (!lang || !sharedPage(request.nextUrl.pathname, request.nextUrl.searchParams) || request.method !== "GET" ||
       request.headers.has("next-router-prefetch") || request.headers.has("rsc") ||
       request.headers.get("purpose") === "prefetch") return NextResponse.next();
   // The code entry form reads its own language parameter and has historically
@@ -248,11 +249,19 @@ function maintenanceResponse(request: NextRequest): NextResponse {
   );
 }
 
+/** Keep unreleased marketing pages out of search and normal request handling. */
+function unreleasedPageResponse(request: NextRequest): NextResponse | undefined {
+  if (!isUnreleasedPath(request.nextUrl.pathname)) return;
+  return withNoindexHeaders(NextResponse.rewrite(new URL("/__anidachi/not-released", request.url)));
+}
+
 export async function middleware(request: NextRequest) {
   // No staging, auth refresh, cookies or application handler runs while closed.
   if (parseMaintenanceMode(process.env.ANIDACHI_MAINTENANCE_MODE) === "closed") {
     return maintenanceResponse(request);
   }
+  const unreleased = unreleasedPageResponse(request);
+  if (unreleased) return unreleased;
   const pathname = request.nextUrl.pathname;
   const currentPath = `${pathname}${request.nextUrl.search}`;
   const config = await getStagingAccessConfig();

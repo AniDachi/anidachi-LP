@@ -1,6 +1,6 @@
 "use client";
 import {useSiteHref} from "@/components/site-language";
-import { useSiteLanguage } from "./site-language";
+import { useTranslate } from "./message";
 
 import { Button } from "@/components/ui/button";
 import { InstallLink } from "@/components/install-link";
@@ -12,8 +12,7 @@ import { INSTALL_CTA_LABEL, INSTALL_HUB_PATH } from "@/lib/install-cta";
 
 export function NavPricingButton() {
  const siteHref=useSiteHref();
-  const lang=useSiteLanguage();
-  const action=lang==="pt-BR"?"Criar uma sala":lang==="de"?"Raum erstellen":INSTALL_CTA_LABEL;
+  const action = useTranslate()(INSTALL_CTA_LABEL);
   return (
     <Button asChild variant="cream" size="control">
       <InstallLink

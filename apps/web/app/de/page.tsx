@@ -37,16 +37,11 @@ export const metadata: Metadata = {
 
 export const revalidate = 300;
 
-/**
- * German homepage: the same sections as `/` (app/page.tsx) in German. The product demo and the
- * store review quotes stay English, and the pricing cards keep their English plan details and
- * checkout.
- */
 export default function GermanHomePage() {
   return (
     <>
       <HomeClient locale="de" />
-      <SoftwareApplicationJsonLd />
+      <SoftwareApplicationJsonLd locale="de" />
       <FAQPageJsonLd questions={deHomeFAQ} />
       <HowToJsonLd
         name="So schaut ihr mit AniDachi zusammen"

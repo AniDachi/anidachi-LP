@@ -6,19 +6,23 @@ import { useSearchParams } from "next/navigation";
 import { Chrome, Copy, Download, EllipsisVertical, Pin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FAQSection } from "@/components/faq-section";
-import { trackConversion } from "@/lib/conversion-events";
+import { inferPageTemplateFromPath, trackConversion } from "@/lib/conversion-events";
 import {
 	formatZipBytes,
 	type PublicExtensionArtifact,
 } from "@/lib/extension-artifact";
 import { extensionInstallFaq } from "@/lib/extension-install-faq";
 import { ptFAQ } from "@/lib/locale/pt";
+import { itExtensionInstallFaq } from "@/lib/locale/it-extension";
+import { koExtensionInstallFaq } from "@/lib/locale/ko-extension";
+import { frExtensionInstallFaq } from "@/lib/locale/fr-extension";
+import { esExtensionInstallFaq } from "@/lib/locale/es-extension";
+import { localizedPath } from "@/lib/hreflang";
 import { deExtensionInstallFaq } from "@/lib/locale/de-extension";
 import type { PageLocale } from "@/lib/locale/ui-strings";
 import {
 	CHROME_EXTENSIONS_PAGE,
 	chromeWebStoreUrlFor,
-	DE_INSTALL_HUB_PATH,
 	EXTENSION_DOWNLOAD_PATH,
 	EXTENSION_INSTALL_MODE,
 	INSTALL_HUB_PATH,
@@ -123,8 +127,64 @@ function ChromePinMock() {
 	);
 }
 
-/** German text for /de/erweiterung (Chrome Web Store mode). The sideload path stays English. */
+/** Localized Chrome Web Store installation. The inactive sideload path stays English. */
 const COPY = {
+	ko: {
+		titleMobile: "컴퓨터에서 친구와 같이 보세요",
+		title: "Chrome에 AniDachi 추가",
+		mobileNote: "컴퓨터의 Chrome에서 이 페이지를 열어 AniDachi를 설치하세요.",
+		buttonMobile: "AniDachi 설치",
+		button: "Chrome에 추가",
+		browserNote: "컴퓨터의 Chrome 또는 Edge에서 확장 프로그램을 설치하세요.",
+		linkShared: "설치 링크 공유 완료",
+		linkCopied: "설치 링크 복사 완료",
+		returnLabel: "초대로 돌아가기",
+		returnText: "이미 설치하셨나요? 초대받은 방에 참여하세요.",
+		returnLink: "방 열기",
+		faqTitle: "자주 묻는 질문",
+	},
+	it: {
+		titleMobile: "Guarda video con gli amici sul computer",
+		title: "Aggiungi AniDachi a Chrome",
+		mobileNote: "Apri questa pagina in Chrome sul computer per installare AniDachi.",
+		buttonMobile: "Installa AniDachi",
+		button: "Aggiungi a Chrome",
+		browserNote: "Usa Chrome o Edge sul computer per installare l’estensione.",
+		linkShared: "Link di installazione condiviso",
+		linkCopied: "Link di installazione copiato",
+		returnLabel: "Torna all’invito",
+		returnText: "L’estensione è già installata? Il tuo invito è pronto.",
+		returnLink: "Apri stanza",
+		faqTitle: "Domande frequenti",
+	},
+	fr: {
+		titleMobile: "Regarde des vidéos avec tes amis sur ton ordinateur",
+		title: "Ajoute AniDachi à Chrome",
+		mobileNote: "Ouvre cette page dans Chrome sur ton ordinateur pour installer AniDachi.",
+		buttonMobile: "Installer AniDachi",
+		button: "Ajouter à Chrome",
+		browserNote: "Utilise Chrome ou Edge sur ordinateur pour installer l’extension.",
+		linkShared: "Lien d’installation partagé",
+		linkCopied: "Lien d’installation copié",
+		returnLabel: "Retour à l’invitation",
+		returnText: "L’extension est déjà installée ? Ton invitation est prête.",
+		returnLink: "Ouvrir le salon",
+		faqTitle: "Questions fréquentes",
+	},
+	es: {
+		titleMobile: "Ve videos con tus amigos desde tu computadora",
+		title: "Añade AniDachi a Chrome",
+		mobileNote: "Abre esta página en Chrome desde tu computadora para instalar AniDachi.",
+		buttonMobile: "Instalar AniDachi",
+		button: "Añadir a Chrome",
+		browserNote: "Usa Chrome o Edge en una computadora para instalar la extensión.",
+		linkShared: "Enlace de instalación compartido",
+		linkCopied: "Enlace de instalación copiado",
+		returnLabel: "Volver a la invitación",
+		returnText: "¿Ya la instalaste? Tu invitación está lista.",
+		returnLink: "Abrir la sala",
+		faqTitle: "Preguntas frecuentes",
+	},
 	"pt-BR": {
 		titleMobile: "Assista com amigos no computador",
 		title: "Adicione o AniDachi ao Chrome",
@@ -183,18 +243,14 @@ export function ExtensionInstallHub({
 	artifact: PublicExtensionArtifact;
 	welcome?: ExtensionWelcome;
 	extensionId?: string | null;
-	/** German text on /de/erweiterung; the post-install welcome flow stays on /extension. */
+	/** The post-install welcome flow stays on /extension. */
 	locale?: PageLocale;
 }) {
 	const de = locale === "de";
 	const copy = COPY[locale];
 	const pt = locale === "pt-BR";
-	const hubPath = pt
-		? "/pt-br/extensao"
-		: de
-			? DE_INSTALL_HUB_PATH
-			: INSTALL_HUB_PATH;
-	const hubTemplate = pt ? "pt_br" : de ? "de_pilot" : "install";
+	const hubPath = localizedPath(INSTALL_HUB_PATH, locale);
+	const hubTemplate = inferPageTemplateFromPath(hubPath);
 	const searchParams = useSearchParams();
 	const nextPath = isSafeInstallNextPath(searchParams.get("next"));
 	const [isMobile, setIsMobile] = useState(false);
@@ -353,7 +409,7 @@ export function ExtensionInstallHub({
 								>
 									<Chrome className="size-6" aria-hidden="true" />
 									{isMobile ? copy.buttonMobile : copy.button}
-									<span className="sr-only"> — Chrome Web Store</span>
+									<span className="sr-only">{locale === "ko" ? ", Chrome 웹 스토어" : " — Chrome Web Store"}</span>
 								</InstallLink>
 							</Button>
 						) : isMobile ? (
@@ -516,10 +572,10 @@ export function ExtensionInstallHub({
 			<FAQSection
 				title={copy.faqTitle}
 				questions={
-					pt ? ptFAQ : de ? deExtensionInstallFaq : extensionInstallFaq
+					{ ko: koExtensionInstallFaq, it: itExtensionInstallFaq, fr: frExtensionInstallFaq, es: esExtensionInstallFaq, "pt-BR": ptFAQ, de: deExtensionInstallFaq, en: extensionInstallFaq }[locale]
 				}
-				moreLabel={pt ? "Mais perguntas" : de ? "Mehr Fragen" : undefined}
-				fewerLabel={pt ? "Menos perguntas" : de ? "Weniger Fragen" : undefined}
+				moreLabel={locale === "ko" ? "질문 더 보기" : locale === "fr" ? "Plus de questions" : locale === "it" ? "Altre domande" : locale === "es" ? "Más preguntas" : pt ? "Mais perguntas" : de ? "Mehr Fragen" : undefined}
+				fewerLabel={locale === "ko" ? "질문 접기" : locale === "fr" ? "Moins de questions" : locale === "it" ? "Meno domande" : locale === "es" ? "Menos preguntas" : pt ? "Menos perguntas" : de ? "Weniger Fragen" : undefined}
 				compact
 			/>
 		</div>

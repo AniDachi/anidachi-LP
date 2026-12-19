@@ -58,7 +58,7 @@ afterEach(async () => {
   else process.env.NEXT_PUBLIC_AMPLITUDE_API_KEY = originalAmplitudeKey;
 });
 
-async function renderHub(value = artifact, next = "/room/test-room", locale: "en" | "de" | "pt-BR" = "en") {
+async function renderHub(value = artifact, next = "/room/test-room", locale: import("./locale/site").SiteLanguage = "en") {
   await act(async () => root!.render(React.createElement(
     SearchParamsContext.Provider,
     { value: new URLSearchParams({ next }) },
@@ -105,6 +105,10 @@ test("the public install guide shows both room entry points, invitation and retu
   for (const [locale, toolbar, capsule, invite] of [
     ["en", "From the Chrome extension", "From the AniDachi capsule", "Invite a friend"],
     ["pt-BR", "Pela extensão do Chrome", "Pela cápsula do AniDachi", "Convide seus amigos"],
+    ["it", "Dall’estensione per Chrome", "Dalla capsula AniDachi", "Invita un amico"],
+    ["ko", "Chrome 확장 프로그램에서", "AniDachi 캡슐에서", "친구 초대"],
+    ["fr", "Depuis l’extension Chrome", "Depuis la capsule AniDachi", "Invite un ami"],
+    ["es", "Desde la extensión de Chrome", "Desde la cápsula de AniDachi", "Invita a un amigo"],
     ["de", "Über die Chrome-Erweiterung", "Über die AniDachi-Kapsel", "Freunde einladen"],
   ] as const) {
     await renderHub(artifact, "", locale);
@@ -113,18 +117,18 @@ test("the public install guide shows both room entry points, invitation and retu
     assert.equal(guide?.querySelector("#using-open-the-bubble")?.textContent, capsule);
     assert.equal(guide?.querySelector("#using-invite-a-friend h3")?.textContent, invite);
     const pt = locale === "pt-BR";
-    assert.match(guide?.querySelector("#return-to-video")?.textContent ?? "", pt ? /Voltar ao vídeo/ : /Back to video/);
-    assert.equal(currentLocale(), pt ? "pt-BR" : "en");
+    assert.match(guide?.querySelector("#return-to-video")?.textContent ?? "", pt ? /Voltar ao vídeo/ : locale === "de" ? /Zurück zum Video/ : locale === "ko" ? /영상으로 돌아가기/ : locale === "fr" ? /Revenir à la vidéo/ : locale === "it" ? /Torna al video/ : locale === "es" ? /Volver al video/ : /Back to video/);
+    assert.equal(currentLocale(), locale);
     const join = guide!.querySelector("#join-with-code")!;
     assert.equal(join.querySelector("a")?.getAttribute("href"), `/room-code?lang=${locale}`);
     assert.match(join.textContent!, /234 556/);
-    assert.match(join.textContent!, pt ? /Criar sala/ : /Create room/);
+    assert.match(join.textContent!, pt ? /Criar sala/ : locale === "de" ? /Raum erstellen/ : locale === "ko" ? /방 만들기/ : locale === "fr" ? /Créer un salon/ : locale === "it" ? /Crea stanza/ : locale === "es" ? /Crear sala/ : /Create room/);
     const steps = installRoomHowToSteps(locale);
     assert.equal(steps.length, 4);
     assert.equal(steps[2].name, join.querySelector("h3")?.textContent);
     const panel = guide!.querySelector("#using-invite-a-friend [data-extension-example]")!.shadowRoot!;
     const menu = () => panel.querySelector(".room-share-menu");
-    assert.match(menu()!.textContent!, pt ? /Código da sala234 556Copiar link do convite/ : /Room code234 556Copy invite link/);
+    assert.match(menu()!.textContent!, pt ? /Código da sala234 556Copiar link do convite/ : locale === "de" ? /Raumcode234 556Einladungslink kopieren/ : locale === "ko" ? /방 코드234 556초대 링크 복사/ : locale === "fr" ? /Code du salon234 556Copier le lien d’invitation/ : locale === "it" ? /Codice stanza234 556Copia link di invito/ : locale === "es" ? /Código de sala234 556Copiar enlace de invitación/ : /Room code234 556Copy invite link/);
     await act(async () => panel.querySelector<HTMLButtonElement>("[data-friends-toggle]")!.click());
     assert.equal(menu(), null);
     await act(async () => panel.querySelector<HTMLButtonElement>(".room-share-trigger")!.click());

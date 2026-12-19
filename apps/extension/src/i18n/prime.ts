@@ -1,3 +1,8 @@
+import { de } from "./de/prime";
+import { es } from "./es/prime";
+import { it } from "./it/prime";
+import { ko } from "./ko/prime";
+import { fr } from "./fr/prime";
 import { ptBR } from "./pt-BR/prime";
 import { defineMessages } from "./locale";
 
@@ -12,4 +17,4 @@ const en = {
 	expired: "This launch expired. Open the invitation or Resume again.",
 };
 
-export const primeText = defineMessages(en, { "pt-BR": ptBR });
+export const primeText = defineMessages(en, { de, es, fr, it, ko, "pt-BR": ptBR });

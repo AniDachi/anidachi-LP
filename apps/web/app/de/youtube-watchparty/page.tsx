@@ -6,7 +6,7 @@ import { HowToJsonLd } from "@/components/json-ld";
 import { ResponsiveCompareTable } from "@/components/responsive-compare-table";
 import { SeoGuideRelated } from "@/components/seo-guide-blocks";
 import type { TocHeading } from "@/components/table-of-contents";
-import { homePlatforms } from "@/lib/home-platforms";
+import { homePlatforms, platformLabel } from "@/lib/home-platforms";
 import { languageAlternates } from "@/lib/hreflang";
 import { DE_INSTALL_HUB_PATH } from "@/lib/install-cta";
 import {
@@ -50,7 +50,7 @@ const howToSteps = [
   },
   {
     name: "Raum erstellen",
-    text: "Klicke oben rechts im Player auf die AniDachi-Kapsel und wähle „Create room“.",
+    text: "Klicke oben rechts im Player auf die AniDachi-Kapsel und wähle „Raum erstellen“.",
   },
   {
     name: "Link teilen",
@@ -127,7 +127,7 @@ export default function GermanYouTubeWatchPartyPage() {
         h1="YouTube Watch Together: YouTube zusammen schauen"
         heroLead="Videos gemeinsam schauen und darüber reden, als würdet ihr nebeneinander sitzen."
         heroCtaLabel={CTA_LABEL}
-        heroWorksOn={["YouTube", ...homePlatforms.filter(name => name !== "YouTube")]}
+        heroWorksOn={["YouTube", ...homePlatforms.filter(name => name !== "YouTube").map(name => platformLabel(name, "de"))]}
         answer={
           <>
             <strong>
@@ -219,6 +219,7 @@ locale="de"
         </h2>
         <SeoGuideRelated links={[
             { href: "/de", label: "Watchparty mit AniDachi" },
+            { href: "/de/discord-watchparty", label: "Watchparty auf Discord starten" },
             { href: "/de/netflix-watchparty", label: "Netflix Watchparty" },
             { href: "/de/crunchyroll-watchparty", label: "Crunchyroll Watchparty" },
             { href: "/de/watch2gether-alternative", label: "Watch2Gether Alternative" },

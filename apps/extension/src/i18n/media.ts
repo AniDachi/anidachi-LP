@@ -1,3 +1,8 @@
+import { de } from "./de/media";
+import { es } from "./es/media";
+import { it } from "./it/media";
+import { ko } from "./ko/media";
+import { fr } from "./fr/media";
 import { ptBR } from "./pt-BR/media";
 import { defineMessages } from "./locale";
 
@@ -106,4 +111,4 @@ const en = {
 	medium: "Medium",
 };
 
-export const mediaText = defineMessages(en, { "pt-BR": ptBR });
+export const mediaText = defineMessages(en, { de, es, fr, it, ko, "pt-BR": ptBR });

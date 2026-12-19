@@ -1,3 +1,8 @@
+import { de } from "./de/friends";
+import { es } from "./es/friends";
+import { it } from "./it/friends";
+import { ko } from "./ko/friends";
+import { fr } from "./fr/friends";
 import { ptBR } from "./pt-BR/friends";
 import { defineMessages } from "./locale";
 
@@ -106,4 +111,4 @@ const en = {
 	ended: "Ended",
 };
 
-export const friendsText = defineMessages(en, { "pt-BR": ptBR });
+export const friendsText = defineMessages(en, { de, es, fr, it, ko, "pt-BR": ptBR });

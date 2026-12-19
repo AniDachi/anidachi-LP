@@ -22,3 +22,14 @@ it("passes an explicit preference only for personal navigation, retaining OAuth 
 		"https://example.org/account?lang=en",
 	);
 });
+
+it("keeps the selected plan and room destination on German navigation", () => {
+	applyLanguage("de");
+	const open = (path: string) => websiteForViewer(new URL(path, "https://example.org"));
+	expect(open("/pricing?billing=yearly#plans")).toBe("https://example.org/de/preise?billing=yearly#plans");
+	expect(open("/room/123?lobby=x")).toBe("https://example.org/room/123?lobby=x&lang=de");
+	expect(open("/checkout?plan=plus")).toBe("https://example.org/checkout?plan=plus&lang=de");
+	expect(open("/extension#using")).toBe("https://example.org/de/erweiterung#using");
+	expect(open("/account")).toBe("https://example.org/account?lang=de");
+	expect(open("/extension/connect?state=a%2Bb")).toBe("https://example.org/extension/connect?state=a%2Bb&lang=de");
+});

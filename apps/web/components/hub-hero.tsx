@@ -8,7 +8,8 @@ import { StoreRatingLine } from "@/components/store-rating-line";
 import { inferPageTemplateFromPath, trackConversion } from "@/lib/conversion-events";
 import { INSTALL_CTA_LABEL, INSTALL_HUB_PATH } from "@/lib/install-cta";
 import { DE_PLATFORM_HUBS, UI_STRINGS, type PageLocale } from "@/lib/locale/ui-strings";
-import { localizedPath } from "@/lib/hreflang";
+import { platformLabel } from "@/lib/home-platforms";
+import { isUnreleasedPath, localizedPath } from "@/lib/hreflang";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 
@@ -70,13 +71,13 @@ export function HubHero({
   const t = UI_STRINGS[locale];
   const hubs =
     locale === "de"
-      ? DE_PLATFORM_HUBS
-      : locale === "pt-BR"
-        ? // Brazilian pages link only to Brazilian hubs; a platform without one stays plain text.
+      ? Object.fromEntries(Object.entries(DE_PLATFORM_HUBS).filter(([, path]) => !isUnreleasedPath(path)))
+      : locale !== "en"
+        ? // Keep platforms without a localized hub as plain text.
           Object.fromEntries(
             Object.entries(PLATFORM_HUBS)
-              .map(([name, path]) => [name, localizedPath(path, "pt-BR")] as const)
-              .filter(([, path]) => path.startsWith("/pt-br")),
+              .map(([name, path]) => [platformLabel(name, locale), localizedPath(path, locale)] as const)
+              .filter(([, path]) => path.startsWith("/" + locale.toLowerCase() + "/")),
           )
         : PLATFORM_HUBS;
   const pageTemplate = inferPageTemplateFromPath(pagePath);
@@ -107,7 +108,7 @@ export function HubHero({
           centered && "sm:justify-center",
         )}
       >
-        <Button variant="cream" size="control" className="px-8 text-sm sm:w-auto" asChild>
+        <Button variant="cream" size="control" className="h-auto min-h-11 max-w-full whitespace-normal px-4 py-3 text-balance text-sm sm:w-auto sm:px-8" asChild>
           <InstallLink
             href={ctaHref}
             storePlacement={placement}
@@ -124,7 +125,7 @@ export function HubHero({
           </InstallLink>
         </Button>
         {demoHref ? (
-          <Button asChild variant="creamOutline" size="control" className="px-8 text-sm sm:w-auto">
+          <Button asChild variant="creamOutline" size="control" className="h-auto min-h-11 max-w-full whitespace-normal px-4 py-3 text-balance text-sm sm:w-auto sm:px-8">
             <a href={demoHref}>
               <ArrowDown className="h-4 w-4" aria-hidden="true" />
               {t.seeItInAction}

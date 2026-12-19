@@ -1,0 +1,15 @@
+export const de = {
+	sample: "Zusammen schauen? 🍿",
+	add: (emoji: string) => `${emoji} hinzufügen`,
+	continueSend: "Senden und Tour fortsetzen",
+	clickSend: "Klicke auf „Senden“!",
+	closeHint: "Ohne Senden schließen",
+	reopen: "Chat erneut öffnen",
+	chooseEmoji: "Emoji auswählen",
+	message: "AniDachi-Nachricht",
+	placeholder: "Schreib eine kurze Reaktion",
+	send: "Nachricht senden",
+	close: "Nachricht schließen",
+	closeMac: "Ohne Senden schließen (⌥ Option + C)",
+	closeOther: "Ohne Senden schließen (Alt + C)",
+};

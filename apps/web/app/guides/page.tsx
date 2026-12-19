@@ -1,3 +1,4 @@
+import { languageAlternates } from "@/lib/hreflang";
 import type { Metadata } from "next";
 import { SectionIndexPage } from "@/components/section-index-page";
 import { getGuideGroups } from "@/lib/section-index";
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   title: "Anime Watch Party Guides and How-Tos",
   description:
     "Every AniDachi guide in one place: Crunchyroll, Netflix, YouTube and Discord watch parties, long-distance nights, and what anime to watch together.",
-  alternates: { canonical: url },
+  alternates: languageAlternates({ en: "/guides" }, "en"),
   openGraph: {
     title: "Anime Watch Party Guides and How-Tos",
     description: "Every AniDachi guide: Crunchyroll, Netflix, YouTube, Discord and long-distance watch parties.",

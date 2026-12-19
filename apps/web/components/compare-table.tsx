@@ -15,7 +15,7 @@ import {
 	type LucideIcon,
 } from "lucide-react";
 import { AnidachiLogo } from "@/components/anidachi-logo";
-import { trackConversion } from "@/lib/conversion-events";
+import { inferPageTemplateFromPath, trackConversion } from "@/lib/conversion-events";
 import type { PageLocale } from "@/lib/locale/ui-strings";
 import styles from "./compare-table.module.css";
 
@@ -133,7 +133,93 @@ const rowsPt = [
   ["Progresso","Salvo no Plus e no Pro","Não informado","Não informado","Não informado"],
 ].map(([feature,anidachi,teleparty,watch2gether,discord])=>({feature,values:{anidachi,teleparty,watch2gether,discord}}));
 
+const rowsKo = [
+  ["플랫폼", homePlatformList("ko"), "넷플릭스, 디즈니+, Amazon, 유튜브 등", "유튜브, Vimeo 등. 확장 프로그램으로 넷플릭스, Amazon, 디즈니+ 지원", "앱 또는 화면 공유"],
+  ["재생", "플레이어 동기화", "플레이어 동기화", "방 내 플레이어", "화면 공유"],
+  ["채팅 및 리액션", "영상 위에 표시", "사이드 채팅 및 Premium 맞춤 설정", "방 채팅", "채널 또는 개인 메시지"],
+  ["음성 및 영상 통화", "기본 제공", "Premium", "웹캠", "기본 제공"],
+  ["초대", "코드, 링크, 친구 및 그룹", "링크", "계정 없이 링크로 참여", "서버 또는 통화"],
+  ["시청 진행률", "Plus 또는 Pro로 저장", "명시되지 않음", "명시되지 않음", "명시되지 않음"],
+].map(([feature, anidachi, teleparty, watch2gether, discord]) => ({ feature, values: { anidachi, teleparty, watch2gether, discord } }));
+const rowsIt = [
+  ["Piattaforme", homePlatformList("it"), "Netflix, Disney+, Hulu, HBO Max, Amazon, YouTube e altre", "YouTube, Vimeo e altre. Netflix, Amazon e Disney+ con l’estensione", "App o condivisione dello schermo"],
+  ["Riproduzione", "Lettori sincronizzati", "Lettori sincronizzati", "Lettore della stanza", "Condivisione dello schermo"],
+  ["Chat e reazioni", "Sul video", "Chat laterale e personalizzazione con Premium", "Chat della stanza", "Canale o messaggi privati"],
+  ["Voce e video", "Integrati", "Premium", "Webcam", "Integrati"],
+  ["Inviti", "Codice, link, amici e gruppi", "Link", "Link senza account", "Server o chiamata"],
+  ["Progressi", "Salvati con Plus o Pro", "Non specificato", "Non specificato", "Non specificato"],
+].map(([feature, anidachi, teleparty, watch2gether, discord]) => ({ feature, values: { anidachi, teleparty, watch2gether, discord } }));
+const rowsFr = [
+  ["Plateformes", homePlatformList("fr"), "Netflix, Disney+, Hulu, HBO Max, Amazon, YouTube et d’autres", "YouTube, Vimeo et d’autres. Netflix, Amazon et Disney+ avec l’extension", "Application ou partage d’écran"],
+  ["Lecture", "Lecteurs synchronisés", "Lecteurs synchronisés", "Lecteur du salon", "Partage d’écran"],
+  ["Chat et réactions", "Sur la vidéo", "Chat latéral et personnalisation avec Premium", "Chat du salon", "Canal ou messages privés"],
+  ["Voix et vidéo", "Intégrées", "Premium", "Webcams", "Intégrées"],
+  ["Invitations", "Code, lien, amis et groupes", "Lien", "Lien sans compte", "Serveur ou appel"],
+  ["Progression", "Enregistrée avec Plus ou Pro", "Non précisé", "Non précisé", "Non précisé"],
+].map(([feature, anidachi, teleparty, watch2gether, discord]) => ({ feature, values: { anidachi, teleparty, watch2gether, discord } }));
+
+const rowsEs = [
+  ["Plataformas", homePlatformList("es"), "Netflix, Disney+, Hulu, HBO Max, Amazon, YouTube y otras", "YouTube, Vimeo y otras. Netflix, Amazon y Disney+ con la extensión", "Aplicación o pantalla compartida"],
+  ["Cómo se ve", "Reproductores sincronizados", "Reproductores sincronizados", "Reproductor de la sala", "Pantalla compartida"],
+  ["Chat y reacciones", "Sobre el video", "Chat lateral y chat personalizado en Premium", "Chat de la sala", "Canal o mensajes directos"],
+  ["Voz y video", "Integrados", "Premium", "Cámaras web", "Integrados"],
+  ["Invitaciones", "Código, enlace, amigos y grupos", "Enlace", "Enlace sin cuenta", "Servidor o llamada"],
+  ["Progreso", "Se guarda con Plus o Pro", "Sin información", "Sin información", "Sin información"],
+].map(([feature, anidachi, teleparty, watch2gether, discord]) => ({ feature, values: { anidachi, teleparty, watch2gether, discord } }));
+
 const COPY = {
+	ko: {
+		title: "같이 보기 서비스 비교",
+		compareWith: "AniDachi와 비교할 서비스",
+		comparing: (name: string) => "AniDachi와 " + name + " 비교",
+		caption: "AniDachi, Teleparty, Watch2Gether, 디스코드 화면 공유 기능 비교",
+		feature: "기능",
+		sources: "출처 및 세부 내용",
+		note1: "Teleparty와 디스코드는 2026년 11월 30일, Watch2Gether는 2026년 11월 23일에 확인했어요. ‘명시되지 않음’은 해당 출처에서 이 기능을 언급하지 않았다는 뜻이에요.",
+		note2: "Plus와 Pro에서는 시청 진행률을 저장해요. Free에서도 기존 기록을 확인하고 이어 볼 수 있어요. 재생을 동기화하려면 참여자 모두 해당 작품을 재생할 수 있어야 해요.",
+		sourcesList: "비교 자료 출처",
+		plans: "요금제 보기",
+		plansHref: "/ko/pricing",
+	},
+	it: {
+		title: "Confronta le soluzioni per guardare video insieme",
+		compareWith: "Confronta AniDachi con",
+		comparing: (name: string) => "Confronto tra AniDachi e " + name,
+		caption: "Funzioni di AniDachi, Teleparty, Watch2Gether e condivisione dello schermo su Discord.",
+		feature: "Funzione",
+		sources: "Fonti e dettagli",
+		note1: "Abbiamo consultato Teleparty e Discord il 30 novembre 2026 e Watch2Gether il 23 novembre 2026. «Non specificato» indica che la fonte citata non menziona la funzione.",
+		note2: "Plus e Pro salvano i progressi. Con Free puoi consultare la cronologia e riprendere un video. Per sincronizzare i lettori tutti devono avere accesso al contenuto.",
+		sourcesList: "Fonti del confronto",
+		plans: "Vedi i piani",
+		plansHref: "/it/prezzi",
+	},
+	fr: {
+		title: "Compare les solutions pour regarder des vidéos ensemble",
+		compareWith: "Comparer AniDachi avec",
+		comparing: (name: string) => "Comparaison entre AniDachi et " + name,
+		caption: "Fonctionnalités d’AniDachi, de Teleparty, de Watch2Gether et du partage d’écran sur Discord.",
+		feature: "Fonctionnalité",
+		sources: "Sources et détails",
+		note1: "Nous avons consulté Teleparty et Discord le 30 novembre 2026 et Watch2Gether le 23 novembre 2026. « Non précisé » indique que la source citée ne mentionne pas cette fonction.",
+		note2: "Plus et Pro enregistrent ta progression. Avec Free, tu peux consulter ton historique et reprendre une vidéo. Chaque personne doit avoir accès au contenu pour synchroniser les lecteurs.",
+		sourcesList: "Sources du comparatif",
+		plans: "Voir les formules",
+		plansHref: "/fr/tarifs",
+	},
+	es: {
+		title: "Compara AniDachi con otras opciones para ver videos juntos",
+		compareWith: "Comparar AniDachi con",
+		comparing: (name: string) => "Comparación de AniDachi con " + name,
+		caption: "Funciones de AniDachi, Teleparty, Watch2Gether y pantalla compartida de Discord.",
+		feature: "Función",
+		sources: "Fuentes y detalles",
+		note1: "Consultamos Teleparty y Discord el 30 de noviembre de 2026 y Watch2Gether el 23 de noviembre de 2026. «Sin información» indica que la fuente enlazada no documenta esa función.",
+		note2: "Plus y Pro guardan tu progreso. Con Free puedes consultar el historial guardado y reanudar videos. Cada participante necesita acceso al contenido para sincronizar los reproductores.",
+		sourcesList: "Fuentes de la comparación",
+		plans: "Ver planes",
+		plansHref: "/es/precios",
+	},
 	en: {
 		title: "How AniDachi compares on Netflix, Crunchyroll and more",
 		compareWith: "Compare AniDachi with",
@@ -172,7 +258,8 @@ const COPY = {
 export function CompareTable({ locale = "en" }: { locale?: PageLocale } = {}) {
 	const copy = COPY[locale];
 	const de = locale === "de";
-	const shownRows = rows.map((row, i) => (locale==="pt-BR" ? {...row,...rowsPt[i]} : de ? { ...row, ...ROWS_DE[i] } : row));
+	const translated = { ko: rowsKo, it: rowsIt, fr: rowsFr, es: rowsEs, de: ROWS_DE, "pt-BR": rowsPt, en: undefined }[locale];
+	const shownRows = translated ? rows.map((row, i) => ({ ...row, ...translated[i] })) : rows;
 	const [selected, setSelected] = useState<Alternative>("teleparty");
 	const selectedLabel = alternatives.find(
 		(item) => item.id === selected,
@@ -301,7 +388,7 @@ export function CompareTable({ locale = "en" }: { locale?: PageLocale } = {}) {
 										target="_blank"
 										rel="noopener noreferrer"
 									>
-										Discord reactions
+										{locale === "ko" ? "디스코드 리액션" : "Discord reactions"}
 									</a>
 								</li>
 							</ul>
@@ -312,8 +399,8 @@ export function CompareTable({ locale = "en" }: { locale?: PageLocale } = {}) {
 						className={styles.planLink}
 						onClick={() => {
 							trackConversion("cta_click", {
-								page_path: locale==="pt-BR" ? "/pt-br" : de ? "/de" : "/",
-								page_template: locale==="pt-BR" ? "pt_br" : de ? "de_pilot" : "home",
+								page_path: locale === "en" ? "/" : "/" + locale.toLowerCase(),
+								page_template: inferPageTemplateFromPath(locale === "en" ? "/" : "/" + locale.toLowerCase()),
 								placement: "home_compare",
 								cta_variant: "compare_pricing",
 							});

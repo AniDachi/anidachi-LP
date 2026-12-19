@@ -1,45 +1,45 @@
+import type { SiteLanguage } from "@/lib/locale/site";
+import { translator } from "@/lib/locale/messages";
 import Link from "next/link";
+import { platformLabel } from "@/lib/home-platforms";
 import { localizedPath } from "@/lib/hreflang";
 import { AnidachiLogoLink } from "./anidachi-logo";
 import { LanguageSwitcher } from "./language-switcher";
 
-export function LocalizedFooter({ lang }: { lang: "de" | "pt-BR" }) {
-	const pt = lang === "pt-BR";
+export function LocalizedFooter({ lang }: { lang: Exclude<SiteLanguage, "en"> }) {
+	const tr = translator(lang);
 	const groups = [
 		[
 			"AniDachi",
 			[
-				["/extension", pt ? "Instalar extensão" : "Erweiterung installieren"],
-				["/room-code", pt ? "Entrar em uma sala" : "Raum beitreten"],
-				["/pricing", pt ? "Planos" : "Preise"],
-				["/account", pt ? "Minha conta" : "Mein Konto"],
+				["/extension", tr("Install extension")],
+				["/room-code", tr("Join a room")],
+				["/pricing", tr("Pricing")],
+				["/account", tr("My account")],
 			],
 		],
 		[
-			pt ? "Plataformas" : "Plattformen",
+			tr("Platforms"),
 			[
-				["/netflix-watch-party", "Netflix"],
-				["/watch-youtube-together", "YouTube"],
-				["/watch-crunchyroll-together", "Crunchyroll"],
-				...(pt
-					? ([
-							["/prime-video-watch-party", "Prime Video"],
-							["/disney-plus-watch-party", "Disney+"],
-							["/hulu-watch-party", "Hulu"],
-							["/hbo-max-watch-party", "HBO Max"],
-						] as const)
-					: []),
+				["/netflix-watch-party", platformLabel("Netflix", lang)],
+				["/watch-youtube-together", platformLabel("YouTube", lang)],
+				["/watch-crunchyroll-together", platformLabel("Crunchyroll", lang)],
+				["/prime-video-watch-party", "Prime Video"],
+				["/disney-plus-watch-party", platformLabel("Disney+", lang)],
+				// HBO Max and Hulu aren't sold in South Korea.
+				...(lang === "ko" ? [] : [["/hulu-watch-party", platformLabel("Hulu", lang)], ["/hbo-max-watch-party", "HBO Max"]] as const),
 			],
 		],
 		[
-			pt ? "Ajuda" : "Hilfe",
+			tr("Help"),
 			[
-				["/contact", pt ? "Contato" : "Kontakt"],
-				["/guides", pt ? "Guias (inglês)" : "Anleitungen (Englisch)"],
-				["/privacy", pt ? "Privacidade (inglês)" : "Datenschutz (Englisch)"],
+				["/contact", tr("Contact")],
+				["/guides", tr("All guides")],
+				...(localizedPath("/tools", lang) !== "/tools" ? [["/tools", tr("Tools")], ["/about", tr("About us")], ["/security", tr("Security")]] as const : []),
+				["/privacy", tr("Privacy")],
 				[
 					"/terms",
-					pt ? "Termos de uso (inglês)" : "Nutzungsbedingungen (Englisch)",
+					tr("Terms of use"),
 				],
 			],
 		],

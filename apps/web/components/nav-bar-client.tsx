@@ -1,4 +1,5 @@
 "use client";
+import { platformLabel } from "@/lib/home-platforms";
 import { localizedPath } from "@/lib/hreflang";
 import { useSiteLanguage } from "./site-language";
 import { useTranslate } from "@/components/message";
@@ -225,6 +226,8 @@ function NavMenu({
 		return () => window.removeEventListener("keydown", onKeyDown);
 	}, [open, variant]);
 
+	if (!footerLink && groups.every((group) => group.links.length === 0)) return null;
+
 	if (variant === "mobile") {
 		return (
 			<li>
@@ -382,7 +385,7 @@ function NavMenu({
 export function NavBarClient({ user: initialUser }: { user?: NavUser | null }) {
 	const tr = useTranslate();
 	const lang = useSiteLanguage();
-	const pt = lang === "pt-BR";
+
 	const en = lang === "en";
 	const groups = en
 		? platformGroups
@@ -394,13 +397,18 @@ export function NavBarClient({ user: initialUser }: { user?: NavUser | null }) {
 						.filter(
 							(link) =>
 								link.href !== "/watch-anime-together" &&
+								// HBO Max and Hulu aren't sold in South Korea.
+								!(lang === "ko" && /hulu|hbo/.test(link.href)) &&
 								localizedPath(link.href, lang) !== link.href,
 						)
 						.map((link) => ({
 							href: localizedPath(link.href, lang),
-							label: link.label
-								.replace(/^Watch | Together$| Watch Party$/g, "")
-								.replace("Disney Plus", "Disney+"),
+							label: platformLabel(
+								link.label
+									.replace(/^Watch | Together$| Watch Party$/g, "")
+									.replace("Disney Plus", "Disney+"),
+								lang,
+							),
 						})),
 				},
 			];
@@ -412,18 +420,17 @@ export function NavBarClient({ user: initialUser }: { user?: NavUser | null }) {
 					links: [
 						{
 							href: localizedPath("/extension", lang),
-							label: pt ? "Como instalar" : "Installation",
+							label: tr("How to install"),
 						},
 						{
 							href: "/room-code",
-							label: pt ? "Entrar em uma sala" : "Raum beitreten",
+							label: tr("Join a room"),
 						},
 						{
-							href: "/guides",
-							label: pt
-								? "Todos os guias (inglês)"
-								: "Alle Anleitungen (Englisch)",
+							href: localizedPath("/guides", lang),
+							label: tr("All guides"),
 						},
+						...(localizedPath("/tools", lang) !== "/tools" ? [{ href: localizedPath("/tools", lang), label: tr("Find movies and anime") }] : []),
 					],
 				},
 			];
@@ -479,9 +486,7 @@ export function NavBarClient({ user: initialUser }: { user?: NavUser | null }) {
 
 	return (
 		<nav
-			aria-label={
-				en ? "Main navigation" : pt ? "Navegação principal" : "Hauptnavigation"
-			}
+			aria-label={tr("Main navigation")}
 			className="sticky top-0 z-[90] flex min-h-14 w-full items-center border-b border-ani-line bg-ani-canvas pt-safe-top"
 		>
 			<div className="container relative z-50 mx-auto flex w-full items-center justify-between gap-2 px-4 py-3">
@@ -512,7 +517,7 @@ export function NavBarClient({ user: initialUser }: { user?: NavUser | null }) {
 					<ul className="hidden items-center gap-4 text-sm xl:flex">
 						<NavMenu
 							id="platforms"
-							label={en ? "Platforms" : pt ? "Plataformas" : "Plattformen"}
+							label={tr("Platforms")}
 							groups={groups}
 							footerLink={en ? platformsFooterLink : undefined}
 							active={isPlatformsPath(pathname)}
@@ -520,7 +525,7 @@ export function NavBarClient({ user: initialUser }: { user?: NavUser | null }) {
 						/>
 						<NavMenu
 							id="guides"
-							label={en ? "Guides" : pt ? "Guias" : "Anleitungen"}
+							label={tr("Guides")}
 							groups={guides}
 							active={isGuidesPath(pathname)}
 							variant="desktop"
@@ -533,13 +538,13 @@ export function NavBarClient({ user: initialUser }: { user?: NavUser | null }) {
 									pathname === pricePath ? "text-ani-text" : "text-ani-muted",
 								)}
 							>
-								{en ? "Pricing" : pt ? "Planos" : "Preise"}
+								{tr("Pricing")}
 							</Link>
 						</li>
 						<li>
 							<JoinDiscordButton
 								label={
-									en ? undefined : pt ? "Entrar no Discord" : "Zum Discord"
+									en ? undefined : tr("Join Discord")
 								}
 								variant="nav"
 								placement="nav"
@@ -564,7 +569,7 @@ export function NavBarClient({ user: initialUser }: { user?: NavUser | null }) {
 					<div className="flex items-center gap-1 xl:hidden">
 						<span className="inline-flex min-h-11 min-w-11 items-center justify-center">
 							<NavPricingLink
-								label={en ? "Install" : pt ? "Instalar" : "Installieren"}
+								label={tr("Install")}
 								className="inline-flex min-h-11 items-center rounded-full border border-ani-control-border px-3 text-sm font-semibold text-ani-text transition-colors hover:bg-ani-hover"
 							/>
 						</span>
@@ -621,17 +626,13 @@ export function NavBarClient({ user: initialUser }: { user?: NavUser | null }) {
 						role="dialog"
 						aria-modal="true"
 						aria-label={
-							en
-								? "Mobile navigation menu"
-								: pt
-									? "Menu de navegação"
-									: "Navigationsmenü"
+							tr("Mobile navigation menu")
 						}
 					>
 						<ul className="flex flex-col gap-1">
 							<NavMenu
 								id="platforms"
-								label={en ? "Platforms" : pt ? "Plataformas" : "Plattformen"}
+								label={tr("Platforms")}
 								groups={groups}
 								footerLink={en ? platformsFooterLink : undefined}
 								active={isPlatformsPath(pathname)}
@@ -640,7 +641,7 @@ export function NavBarClient({ user: initialUser }: { user?: NavUser | null }) {
 							/>
 							<NavMenu
 								id="guides"
-								label={en ? "Guides" : pt ? "Guias" : "Anleitungen"}
+								label={tr("Guides")}
 								groups={guides}
 								active={isGuidesPath(pathname)}
 								variant="mobile"
@@ -652,13 +653,13 @@ export function NavBarClient({ user: initialUser }: { user?: NavUser | null }) {
 									className="flex min-h-11 items-center rounded-lg px-3 text-base text-ani-muted transition-colors hover:bg-ani-hover hover:text-ani-text"
 									onClick={() => setMenuOpen(false)}
 								>
-									{en ? "Pricing" : pt ? "Planos" : "Preise"}
+									{tr("Pricing")}
 								</Link>
 							</li>
 							<li>
 								<JoinDiscordButton
 									label={
-										en ? undefined : pt ? "Entrar no Discord" : "Zum Discord"
+										en ? undefined : tr("Join Discord")
 									}
 									variant="nav"
 									placement="nav_mobile"

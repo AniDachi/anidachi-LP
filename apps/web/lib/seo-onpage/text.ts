@@ -10,14 +10,14 @@ const STOPWORDS = new Set([
   "on", "in", "and", "with", "or", "it", "how",
 ]);
 
-/** Lowercase, spell out "&" and "+" (Disney+), drop apostrophes, keep letters and digits. */
+/** Lowercase, spell out "&" and "+" (Disney+), drop apostrophes, keep letters (Latin and Hangul) and digits. */
 export function normalize(text: string): string {
   return text
     .toLowerCase()
     .replace(/&/g, " and ")
     .replace(/\+/g, " plus ")
     .replace(/['’]/g, "")
-    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/[^a-z0-9\uac00-\ud7a3]+/g, " ")
     .trim();
 }
 
@@ -29,6 +29,9 @@ export function stem(token: string): string {
   // Small words keep their form, so "does" stays a stopword instead of becoming "doe".
   if (token === "series" || token === "species" || STOPWORDS.has(token)) return token;
   if (IE_PLURALS.has(token)) return token.slice(0, -1);
+  // Korean particles and "to do" endings attach to the word: "같이보기는" and "동시시청하기" are the same search.
+  const korean = /^([\uac00-\ud7a3]{2,}?)(?:하려면|하기|하는|이나|은|는|이|가|을|를|로|와|과|의|도|에|에서)$/.exec(token);
+  if (korean) return korean[1];
   if (token.length > 4 && token.endsWith("ies")) return `${token.slice(0, -3)}y`;
   if (token.length > 3 && token.endsWith("s") && !token.endsWith("ss")) return token.slice(0, -1);
   return token;

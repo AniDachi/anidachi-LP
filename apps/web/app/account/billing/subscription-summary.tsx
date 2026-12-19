@@ -97,12 +97,12 @@ export function SubscriptionSummary({
 	const date =
 		rawDate && Number.isFinite(Date.parse(rawDate)) ? new Date(rawDate) : null;
 	const dateText = date
-		? new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone }).format(
+		? new Intl.DateTimeFormat(displayLocale, { dateStyle: "long", timeZone }).format(
 				date,
 			)
 		: tr("Date unavailable");
 	const time = date
-		? new Intl.DateTimeFormat("en", {
+		? new Intl.DateTimeFormat(displayLocale, {
 				hour: "numeric",
 				minute: "2-digit",
 				timeZoneName: "short",
@@ -124,7 +124,7 @@ export function SubscriptionSummary({
 			? off
 				? tr("Renewal off")
 				: tr("Active subscription")
-			: subscriptionStatusLabel(s);
+			: tr(subscriptionStatusLabel(s));
 	const secondary = trial
 		? tr("{0} · Your local time", time)
 		: paid
@@ -346,7 +346,7 @@ export function SubscriptionPresentation({
 					{!cardless && (
 						<header className="billing-management-heading">
 							<p className="billing-summary-status">
-								{subscriptionStatusLabel(subscription)}
+								{tr(subscriptionStatusLabel(subscription))}
 							</p>
 							<h2>
 								{subscription.planCode === "pro"

@@ -1,5 +1,5 @@
 "use client";
-import {useSiteHref} from "@/components/site-language";
+import { useSiteHref, useSiteLanguage } from "@/components/site-language";
 import { useTranslate } from "@/components/message";
 
 import Link from "next/link";
@@ -9,9 +9,9 @@ import { CHROME_WEB_STORE_URL } from "../../lib/install-cta";
 import { UNINSTALL_OFFER_VALID_FOR_MS, type UninstallOffer, type UninstallPlan, type UninstallPrice } from "../../lib/anidachi-auth/uninstall-offer";
 import { UninstallSurvey } from "./uninstall-survey";
 
-const money = (amount: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(amount / 100);
+const money = (amount: number, locale: string) => new Intl.NumberFormat(locale, { style: "currency", currency: "USD" }).format(amount / 100);
 const name = (plan: UninstallPlan) => plan === "pro" ? "Pro" : "Plus";
-const date = (value: string) => new Date(value).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+const date = (value: string, locale: string) => new Date(value).toLocaleDateString(locale, { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 type Dialog = "plans" | "review" | "renewal" | "reinstall" | null;
 const changed = "Your account or offer changed. Review the current offer before continuing.";
 const verificationError = "We couldn’t verify your offer. Please retry.";
@@ -72,11 +72,13 @@ export function UninstallClient({ initialPlan = "plus", stagingInstallation }: {
   initialPlan?: UninstallPlan; stagingInstallation: boolean;
 }) {
  const siteHref=useSiteHref();
+  const locale = useSiteLanguage();
   const tr = useTranslate();
   const [offer, setOffer] = useState<UninstallOffer | null>(null);
   const [loading, setLoading] = useState(true);
   const [checking, setChecking] = useState(false);
   const [error, setError] = useState("");
+  const errorText = error === changed || error === verificationError ? tr(error) : error;
   const [busy, setBusy] = useState(false);
   const [plan, setPlan] = useState<UninstallPlan>(initialPlan);
   const [dialog, setDialog] = useState<Dialog>(null);
@@ -254,7 +256,7 @@ export function UninstallClient({ initialPlan = "plus", stagingInstallation }: {
     } finally { actionLock.current = false; if (alive.current) setBusy(false); }
   }
   return <div className="uninstall-page">
-    <header className="uninstall-header"><Link href="/" className="uninstall-brand"><AnidachiLogo size={32} aria-hidden priority /><span>AniDachi</span></Link><Link href="/" className="uninstall-home">Home <span aria-hidden="true">↗</span></Link></header>
+    <header className="uninstall-header"><Link href={siteHref("/")} className="uninstall-brand"><AnidachiLogo size={32} aria-hidden priority /><span>AniDachi</span></Link><Link href={siteHref("/")} className="uninstall-home">{tr("Home")} <span aria-hidden="true">↗</span></Link></header>
     <main id="main-content" className="uninstall-main">
       <h1 className="sr-only">{tr("AniDachi uninstall feedback")}</h1>
       <article className="uninstall-card" data-survey-only={surveyOnly}>
@@ -263,14 +265,14 @@ export function UninstallClient({ initialPlan = "plus", stagingInstallation }: {
             <h2 id="uninstall-offer-title" tabIndex={-1} className="uninstall-value">{tr("40% off")}</h2>
             <p className="uninstall-subtitle">{first ? tr("One month of Plus or Pro") : tr("Your next month of {0}", name(renewal!.price.planCode))}</p>
             <button className="uninstall-primary" disabled={busy || checking} onClick={() => open(first ? "plans" : "renewal")}>{tr("Get 40% off")} <span aria-hidden="true">→</span></button>
-            <p className="uninstall-terms">{first ? tr("One month only · then the regular monthly price") : <>{tr("One month only · then")} <span className="uninstall-nowrap">{money(renewal!.price.ordinaryAmount)}{tr("/month")}</span></>}</p>
+            <p className="uninstall-terms">{first ? tr("One month only · then the regular monthly price") : <>{tr("One month only · then")} <span className="uninstall-nowrap">{money(renewal!.price.ordinaryAmount, locale)}{tr("/month")}</span></>}</p>
           </> : signedOut ? <>
             <h2 id="uninstall-offer-title" tabIndex={-1} className="uninstall-title">{tr("Check your offer")}</h2>
             <p className="uninstall-description">{tr("Sign in to see whether a one-time discount is available for your account.")}</p>
             <a className="uninstall-primary" href={loginHref}>{tr("Sign in to check your offer")} <span aria-hidden="true">→</span></a>
           </> : claimed ? <>
             <h2 id="uninstall-offer-title" tabIndex={-1} className="uninstall-title">{claimed.state === "accepted" ? tr("40% off your next month") : claimed.state === "applied" ? tr("Your discount was applied") : tr("Check your subscription")}</h2>
-            {claimed.state === "accepted" ? <><p className="uninstall-description">{name(claimed.price.planCode)} · {money(claimed.price.discountedAmount)} {tr("on")} {date(claimed.renewsAt)} (UTC).<br />{tr("Then")} {money(claimed.price.ordinaryAmount)} {tr("/ month, before taxes.")}</p><p className="uninstall-saved" role="status"><span aria-hidden="true">✓</span> {tr("Discount saved for your next renewal")}</p></> : claimed.state === "applied" ? <p className="uninstall-description">{tr("Your one-time discount has been applied to your invoice. View your subscription for current billing details.")}</p> : <p className="uninstall-description">{claimed.state === "reconciliation" ? tr("We’re checking your discount. Please reload the offer or open subscription management.") : tr("This discount is no longer available for the renewal. View your current subscription for details.")}</p>}
+            {claimed.state === "accepted" ? <><p className="uninstall-description">{name(claimed.price.planCode)} · {money(claimed.price.discountedAmount, locale)} {tr("on")} {date(claimed.renewsAt, locale)} (UTC).<br />{tr("Then")} {money(claimed.price.ordinaryAmount, locale)} {tr("/ month, before taxes.")}</p><p className="uninstall-saved" role="status"><span aria-hidden="true">✓</span> {tr("Discount saved for your next renewal")}</p></> : claimed.state === "applied" ? <p className="uninstall-description">{tr("Your one-time discount has been applied to your invoice. View your subscription for current billing details.")}</p> : <p className="uninstall-description">{claimed.state === "reconciliation" ? tr("We’re checking your discount. Please reload the offer or open subscription management.") : tr("This discount is no longer available for the renewal. View your current subscription for details.")}</p>}
             {(claimed.state === "reconciliation" || claimed.state === "ineligible") && <button className="uninstall-secondary" onClick={() => void refresh()}>{tr("Reload offer")}</button>}
           </> : offer?.kind === "manage" ? <>
             <h2 id="uninstall-offer-title" tabIndex={-1} className="uninstall-title">{tr("Your subscription")}</h2>
@@ -282,7 +284,7 @@ export function UninstallClient({ initialPlan = "plus", stagingInstallation }: {
           </>}
           {!loading && (renewal || claimed || offer?.kind === "manage") && <div className="uninstall-subscription-help"><p>{tr("Uninstalling won’t cancel your subscription.")}</p>{offer?.kind !== "manage" && <button className="uninstall-text-link" disabled={busy || checking} onClick={() => void manage()} aria-label={tr("Manage subscription")}>{tr("Manage")} <span aria-hidden="true">↗</span></button>}</div>}
         </section><div className="uninstall-divider" /></> : null}
-        {error && !dialog ? <p role="alert" className="uninstall-error">{error} <a href="/account/billing">{tr("Open your account")}</a></p> : null}
+        {error && !dialog ? <p role="alert" className="uninstall-error">{errorText} <a href="/account/billing">{tr("Open your account")}</a></p> : null}
         <UninstallSurvey />
         <div className="uninstall-links">
           {stagingInstallation ? <button className="uninstall-text-link" onClick={() => open("reinstall")}>{tr("Reinstall staging extension")} <span aria-hidden="true">↗</span></button> : <a className="uninstall-text-link" href={CHROME_WEB_STORE_URL}>{tr("Reinstall extension")} <span aria-hidden="true">↗</span></a>}
@@ -298,7 +300,7 @@ export function UninstallClient({ initialPlan = "plus", stagingInstallation }: {
         <p className="uninstall-dialog-lead">{tr("40% off the first month of your new subscription.")}</p>
         <fieldset className="uninstall-plan-grid" aria-label={tr("Monthly plan")} disabled={checking}>{(["plus", "pro"] as const).map((value) => {
           const price = first?.prices.find((p) => p.planCode === value);
-          return <label className="uninstall-plan" key={value}><input type="radio" name="plan" value={value} checked={plan === value} onChange={() => selectPlan(value)} /><h3>{name(value)}</h3>{price ? <><div className="uninstall-plan-price">{money(price.discountedAmount)}<small>{tr("first month")}</small></div><p className="uninstall-plan-after">{tr("Then")} {money(price.ordinaryAmount)} {tr("/ month")}</p></> : <p className="uninstall-plan-after">{tr("Price confirmed after sign-in")}</p>}</label>;
+          return <label className="uninstall-plan" key={value}><input type="radio" name="plan" value={value} checked={plan === value} onChange={() => selectPlan(value)} /><h3>{name(value)}</h3>{price ? <><div className="uninstall-plan-price">{money(price.discountedAmount, locale)}<small>{tr("first month")}</small></div><p className="uninstall-plan-after">{tr("Then")} {money(price.ordinaryAmount, locale)} {tr("/ month")}</p></> : <p className="uninstall-plan-after">{tr("Price confirmed after sign-in")}</p>}</label>;
         })}</fieldset>
         <button className="uninstall-primary" disabled={checking || !selectedPrice} onClick={() => open("review")}>{tr("Continue")} <span aria-hidden="true">→</span></button>
         <p className="uninstall-dialog-note">{tr("USD · Once per account. No combined discounts.")}</p>
@@ -308,16 +310,17 @@ export function UninstallClient({ initialPlan = "plus", stagingInstallation }: {
         <button className="uninstall-text-link" disabled={busy} onClick={() => open("plans")}>{tr("Change plan")}</button>
         <p className="uninstall-dialog-note">{tr("USD. Renews monthly until canceled. Any applicable taxes are shown at checkout.")}</p>
       </> : dialog === "renewal" && renewal ? <>
-        <p className="uninstall-dialog-lead">{tr("Your existing")} {name(renewal.price.planCode)} {tr("plan. Renews")} {date(renewal.renewsAt)} {tr("(UTC). Your plan and renewal date stay the same.")}</p>
+        <p className="uninstall-dialog-lead">{tr("Your existing {0} plan. Renews {1}", name(renewal.price.planCode), date(renewal.renewsAt, locale))} {tr("(UTC). Your plan and renewal date stay the same.")}</p>
         <PriceReview price={renewal.price} renewal />
         <button className="uninstall-primary" disabled={busy || checking} onClick={() => void transact("claim")}>{busy ? tr("Checking…") : tr("Apply to next renewal")} <span aria-hidden="true">→</span></button>
         <p className="uninstall-dialog-note">{tr("One renewal only. No charge now. No combined discounts. USD, before any applicable taxes.")}</p>
       </> : null}
-      {error ? <p className="uninstall-error" role="alert">{error}</p> : null}
+      {error ? <p className="uninstall-error" role="alert">{errorText}</p> : null}
     </dialog>
   </div>;
 }
 function PriceReview({ price, renewal = false }: { price: UninstallPrice; renewal?: boolean }) {
+  const locale = useSiteLanguage();
   const tr = useTranslate();
-  return <div className="uninstall-review"><div className="uninstall-review-total"><span>{renewal ? tr("Next monthly renewal") : tr("First month")}</span><strong>{money(price.discountedAmount)}</strong></div><div><span>{tr("Then, every month")}</span><strong>{money(price.ordinaryAmount)}</strong></div></div>;
+  return <div className="uninstall-review"><div className="uninstall-review-total"><span>{renewal ? tr("Next monthly renewal") : tr("First month")}</span><strong>{money(price.discountedAmount, locale)}</strong></div><div><span>{tr("Then, every month")}</span><strong>{money(price.ordinaryAmount, locale)}</strong></div></div>;
 }

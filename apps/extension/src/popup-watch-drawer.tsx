@@ -1,3 +1,4 @@
+import { websiteForViewer } from "./i18n/website";
 import { systemNotice } from "./i18n/feedback";
 import { episodeLabel, historyText } from "./i18n/history";
 import type {PrimeNavigation} from "@anidachi/protocol";
@@ -744,7 +745,7 @@ function WatchDrawer({
 						<button
 							type="button"
 							onClick={() =>
-								openUrl(new URL("/pricing", WEB_HTTP_BASE).toString())
+								openUrl(websiteForViewer(new URL("/pricing", WEB_HTTP_BASE)))
 							}
 						>
 							{historyText().plans}
@@ -761,7 +762,7 @@ function WatchDrawer({
 						type="button"
 						onClick={() =>
 							openUrl(
-								new URL("/account/watch-library", WEB_HTTP_BASE).toString(),
+								websiteForViewer(new URL("/account/watch-library", WEB_HTTP_BASE)),
 							)
 						}
 					>
@@ -782,7 +783,7 @@ function WatchDrawer({
 						<strong>{historyText().paused}</strong>
 						<span>{historyText().upgradeHelp}</span>
 					</div>
-					<button type="button" aria-label={historyText().upgradeTitle} onClick={() => openUrl(new URL("/pricing", WEB_HTTP_BASE).toString())}>{historyText().upgrade}</button>
+					<button type="button" aria-label={historyText().upgradeTitle} onClick={() => openUrl(websiteForViewer(new URL("/pricing", WEB_HTTP_BASE)))}>{historyText().upgrade}</button>
 				</aside>
 			) : null}
 			<PopupWatchCapacityNotice ownerUserId={ownerUserId} accountGeneration={accessState.generation}
@@ -960,7 +961,7 @@ function WatchDrawer({
 					type="button"
 					disabled={busy === "open"}
 					onClick={() =>
-						openUrl(new URL("/account/watch-library", WEB_HTTP_BASE).toString())
+						openUrl(websiteForViewer(new URL("/account/watch-library", WEB_HTTP_BASE)))
 					}
 				>
 					{historyText().manageHistory}

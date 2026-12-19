@@ -8,20 +8,33 @@ import {
 	browserLanguage,
 	language,
 	languages,
+	supportedLanguages,
 	preferenceCookie,
 	sharedPage,
 	type SiteLanguage,
 } from "@/lib/locale/site";
 import { remember, savedLanguage, useSiteLanguage } from "./site-language";
 
-const codes = { en: "EN", de: "DE", "pt-BR": "PT" };
-const labels = { en: "Language", de: "Sprache", "pt-BR": "Idioma" };
+const suggestions: Record<SiteLanguage, string> = {
+	en: "View in English",
+	de: "Auf Deutsch ansehen",
+	es: "Ver en español",
+	ko: "한국어로 보기",
+	it: "Visualizza in italiano",
+	fr: "Voir en français",
+	"pt-BR": "Ver em português",
+};
+const labels = { en: "Language", de: "Sprache", es: "Idioma", ko: "언어", fr: "Langue", it: "Lingua", "pt-BR": "Idioma" };
 const errors = {
 	en: "Could not save your language. Try again.",
+	ko: "언어를 저장하지 못했어요. 다시 시도하세요.",
+	it: "Impossibile salvare la lingua. Riprova.",
+	fr: "Impossible d’enregistrer ta langue. Réessaie.",
+	es: "No se pudo guardar el idioma. Inténtalo de nuevo.",
 	de: "Sprache konnte nicht gespeichert werden. Bitte erneut versuchen.",
 	"pt-BR": "Não foi possível salvar o idioma. Tente de novo.",
 };
-const choices = Object.keys(languages) as SiteLanguage[];
+
 
 export function LanguageSwitcher({
 	compact = false,
@@ -54,6 +67,7 @@ export function LanguageSwitcher({
 			);
 		setHint(
 			suggest &&
+				!sharedPage(path, new URLSearchParams(window.location.search)) &&
 				current === "en" &&
 				preferred !== current &&
 				localizedPaths(englishPath(path))[preferred] &&
@@ -92,10 +106,13 @@ export function LanguageSwitcher({
 		}
 	}
 	function links() {
-		return choices.map((lang) => {
-			const homeOnly =
-				!sharedPage(path) && !localizedPaths(englishPath(path))[lang];
-			const url = new URL(suffix || "/", "https://local.invalid/");
+		const url = new URL(suffix || "/", "https://local.invalid/");
+		const shared = sharedPage(path, url.searchParams);
+		const equivalents = localizedPaths(englishPath(path));
+		const homes = localizedPaths("/");
+		return supportedLanguages.map((lang) => {
+			const homeOnly = !shared && !equivalents[lang];
+			if (homeOnly && !homes[lang]) return null;
 			return (
 				<a
 					key={lang}
@@ -113,7 +130,7 @@ export function LanguageSwitcher({
 				>
 					{languages[lang]}
 					{homeOnly
-						? " · " + { en: "Home", de: "Startseite", "pt-BR": "Início" }[lang]
+						? " · " + { en: "Home", de: "Startseite", es: "Inicio", ko: "홈", fr: "Accueil", it: "Home", "pt-BR": "Início" }[lang]
 						: ""}
 					{compact && lang === current && <Check size={16} aria-hidden />}
 				</a>
@@ -164,7 +181,7 @@ export function LanguageSwitcher({
 				className="inline-flex min-h-10 items-center gap-1.5 rounded-full px-2 text-xs font-semibold hover:bg-white/10 focus-visible:outline"
 			>
 				<Globe size={16} aria-hidden />
-				{codes[current]}
+				{current.split("-")[0].toUpperCase()}
 				<ChevronDown size={13} aria-hidden />
 			</button>
 			{open && (
@@ -187,11 +204,11 @@ export function LanguageSwitcher({
 						className="p-2 text-sm"
 						onClick={() => void choose(hint)}
 					>
-						{hint === "de" ? "Auf Deutsch ansehen" : "Ver em português"}
+						{suggestions[hint]}
 					</button>
 					<button
 						type="button"
-						aria-label="Dismiss"
+						aria-label={{ en: "Dismiss", ko: "닫기", fr: "Fermer", it: "Chiudi", es: "Cerrar", de: "Schließen", "pt-BR": "Fechar" }[current]}
 						className="p-2"
 						onClick={() => {
 							document.cookie = "ani_hide_language=1; Path=/; SameSite=Lax";

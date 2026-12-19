@@ -1,4 +1,4 @@
-import { currentLocale, type Locale } from "./locale";
+import { available, currentLocale, type Locale } from "./locale";
 import { errorsText } from "./errors";
 import { friendsText } from "./friends";
 import { historyText } from "./history";
@@ -24,7 +24,8 @@ function fixedNotices(locale: Locale) {
 	const result = new Map<string, string>();
 	for (const catalog of catalogs) {
 		const target: Record<string, unknown> = catalog(locale);
-		for (const source of [catalog(locale === "en" ? "pt-BR" : "en"), target]) {
+		for (const language of available) {
+			const source = catalog(language);
 			for (const [key, value] of Object.entries(source)) {
 				const translated = target[key];
 				if (typeof value === "string" && typeof translated === "string") {
@@ -46,7 +47,7 @@ export function systemNotice<T extends string | null | undefined>(value: T): str
 }
 
 // Keep raw backend details on the error for diagnostics. English retains its
-// existing detail. Unknown remote errors get a useful local action in pt-BR.
+// existing detail. Unknown remote errors get a useful local action in their language.
 export function failureText(error: unknown, fallback: string): string {
 	const { code, status, message } = (error && typeof error === "object" ? error : {}) as {
 		code?: unknown;
@@ -73,5 +74,5 @@ export function failureText(error: unknown, fallback: string): string {
 	if (status === 401) return errorsText().signInAgain;
 	if (status === 426) return roomText().updateRequired;
 	if (status === 429) return popupText().wait;
-	return (detail && fixedNotices("pt-BR").get(detail)) || fallback;
+	return (detail && fixedNotices(currentLocale()).get(detail)) || fallback;
 }

@@ -1,9 +1,12 @@
+import { de } from "./de/popup";
+import { es } from "./es/popup";
+import { it } from "./it/popup";
+import { ko } from "./ko/popup";
+import { fr } from "./fr/popup";
 import { ptBR } from "./pt-BR/popup";
 import { defineMessages } from "./locale";
 
 const en = {
-	english: "English",
-	portuguese: "Português (Brasil)",
 	language: "Language",
 	automatic: "Automatic (Chrome)",
 	languageFailed: "Could not save the language. Try again.",
@@ -84,4 +87,4 @@ const en = {
 	settings: "Settings",
 };
 
-export const popupText = defineMessages(en, { "pt-BR": ptBR });
+export const popupText = defineMessages(en, { de, es, fr, it, ko, "pt-BR": ptBR });

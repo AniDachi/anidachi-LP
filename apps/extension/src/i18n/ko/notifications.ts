@@ -1,0 +1,18 @@
+export const ko = {
+	invitations: (count: number) => `함께 보기 초대 ${count}건`,
+	requests: (count: number) => `친구 요청 ${count}건`,
+	newInvites: (count: number) => `새 초대 ${count}건`,
+	viewAll: "AniDachi를 열어 확인하세요.",
+	friendRequest: (name: string) => `${name} 님이 친구 요청을 보냈어요`,
+	respond: "AniDachi를 열어 답변하세요.",
+	missed: (name: string) => `${name} 님의 함께 보기 초대를 놓쳤어요`,
+	view: "AniDachi를 열어 확인하세요.",
+	group: (name: string) => `${name} 님이 그룹 시청에 초대했어요`,
+	together: (name: string) => `${name} 님이 함께 보기에 초대했어요`,
+	viewInvitation: "AniDachi를 열어 초대를 확인하세요.",
+	readFailed: "알림 설정을 읽지 못했습니다",
+	updateFailed: "알림 설정을 업데이트하지 못했습니다",
+	settingsFailed: "알림 설정 오류",
+	enableFailed: "알림을 켜지 못했습니다",
+	disableFailed: "알림을 끄지 못했습니다",
+};

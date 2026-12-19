@@ -94,6 +94,13 @@ export const ZONE_PRESETS: ZonePreset[] = [
 
 export const DEFAULT_ZONE = ZONE_PRESETS[0].timeZone;
 
+// The interactive schedule remembers the selected zone across languages. Keep
+// Seoul distinct from Tokyo even when all the release times coincide.
+export const SCHEDULE_ZONE_PRESETS: ZonePreset[] = [
+  ...ZONE_PRESETS,
+  { id: "kst", label: "KST", timeZone: "Asia/Seoul" },
+];
+
 /** UTC offset of a zone at an instant, in minutes (New York in October: -240). */
 export function zoneOffsetMinutes(timeZone: string, at: Date): number {
   const name =
@@ -111,11 +118,11 @@ export function zoneOffsetMinutes(timeZone: string, at: Date): number {
  * so a visitor in Toronto lands on ET and one in Madrid on CET. Undefined when none match.
  */
 export function presetForZone(timeZone: string, week: ScheduleWeek): ZonePreset | undefined {
-  const exact = ZONE_PRESETS.find((preset) => preset.timeZone === timeZone);
+  const exact = SCHEDULE_ZONE_PRESETS.find((preset) => preset.timeZone === timeZone);
   if (exact) return exact;
   const instants = week.slots.map((slot) => slotInstant(week, slot));
   if (instants.length === 0) instants.push(new Date(`${week.weekStart}T00:00:00Z`));
-  return ZONE_PRESETS.find((preset) =>
+  return SCHEDULE_ZONE_PRESETS.find((preset) =>
     instants.every((at) => zoneOffsetMinutes(preset.timeZone, at) === zoneOffsetMinutes(timeZone, at)),
   );
 }

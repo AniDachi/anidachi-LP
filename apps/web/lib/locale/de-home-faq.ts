@@ -19,14 +19,14 @@ export const deHomeFAQ = [
   {
     question: "Welche Streamingdienste unterstützt AniDachi?",
     answer:
-      `${homePlatformList("de")} in Chrome auf dem Computer. Hulu-Titel öffnet ihr auf Disney+. AniDachi synchronisiert den Player jeder Person und ergänzt Chat, Reaktionen, Sprach- und Videoanruf. YouTube Shorts und eingebettete Videos werden nicht unterstützt.`,
+      `${homePlatformList("de")} in Chrome auf dem Computer. AniDachi synchronisiert den Player jeder Person und ergänzt Chat, Reaktionen, Sprach- und Videoanruf. YouTube Shorts und eingebettete Videos werden nicht unterstützt.`,
   },
   {
     // "crunchyroll watchparty" 110 searches a month (Keyword Planner, DE/AT/CH, 16 Dec 2026); the
     // "mit Freunden schauen" phrasing has none (ANI-113).
     question: "Wie starte ich eine Crunchyroll-Watchparty?",
     answer:
-      "Installiere AniDachi in Chrome auf dem Computer und öffne eine Folge auf Crunchyroll. Öffne das AniDachi-Panel, klicke auf „Create room“ und teile den Einladungslink. Deine Freunde brauchen die Erweiterung und eigenen Zugriff auf die Folge.",
+      "Installiere AniDachi in Chrome auf dem Computer und öffne eine Folge auf Crunchyroll. Öffne das AniDachi-Panel, klicke auf „Raum erstellen“ und teile den Einladungslink. Deine Freunde brauchen die Erweiterung und eigenen Zugriff auf die Folge.",
   },
   {
     question: "Brauchen alle meine Freunde ein AniDachi-Abo?",

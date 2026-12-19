@@ -1,0 +1,18 @@
+export const de = {
+	invitations: (count: number) => `${count} ${count === 1 ? "Einladung" : "Einladungen"} zum gemeinsamen Schauen`,
+	requests: (count: number) => `${count} ${count === 1 ? "Freundschaftsanfrage" : "Freundschaftsanfragen"}`,
+	newInvites: (count: number) => `${count} neue ${count === 1 ? "Einladung" : "Einladungen"}`,
+	viewAll: "Öffne AniDachi, um sie anzusehen.",
+	friendRequest: (name: string) => `${name} hat dir eine Freundschaftsanfrage geschickt`,
+	respond: "Öffne AniDachi, um zu antworten.",
+	missed: (name: string) => `Du hast eine Einladung von ${name} verpasst`,
+	view: "Öffne AniDachi, um sie anzusehen.",
+	group: (name: string) => `${name} lädt dich zum Schauen in der Gruppe ein`,
+	together: (name: string) => `${name} lädt dich zum gemeinsamen Schauen ein`,
+	viewInvitation: "Öffne AniDachi, um die Einladung anzusehen.",
+	readFailed: "Benachrichtigungseinstellungen konnten nicht gelesen werden",
+	updateFailed: "Benachrichtigungseinstellungen konnten nicht aktualisiert werden",
+	settingsFailed: "Fehler bei den Benachrichtigungseinstellungen",
+	enableFailed: "Benachrichtigungen konnten nicht aktiviert werden",
+	disableFailed: "Benachrichtigungen konnten nicht deaktiviert werden",
+};

@@ -27,18 +27,18 @@ export function AuthMinimalNav({
 			<div className="mx-auto flex min-h-14 max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
 				<AnidachiLogoLink
 					size={28}
-					wordmarkClassName="text-foreground"
+					wordmarkClassName="hidden whitespace-nowrap text-foreground sm:inline"
 					className="min-h-11"
 					priority
 				/>
-				<div className="ml-auto mr-2">
+				<div className="ml-auto mr-2 shrink-0">
 					<LanguageSwitcher compact />
 				</div>
 				<Link
 					href={localizedPath(backHref, lang)}
 					className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-foreground/60 transition-colors hover:text-brand-orange-bright"
 				>
-					<ArrowLeft className="h-4 w-4" aria-hidden />
+					<ArrowLeft className="h-4 w-4 shrink-0" aria-hidden />
 					{!backLabel || backLabel === "Back to home"
 						? tr("Back to home")
 						: backLabel === "Account"

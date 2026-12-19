@@ -115,7 +115,8 @@ async function verifySubscriptionPrices(stagingCookie) {
 
 async function verifyRoomCodeEntry(stagingCookie) {
   const headers = { cookie: stagingCookie };
-  for (const [home, path] of [["/", "/room-code"], ["/de", "/room-code?lang=de"], ["/pt-br", "/room-code?lang=pt-BR"]]) {
+  for (const [home, locale] of [["/", "en"], ["/de", "de"], ["/es", "es"], ["/fr", "fr"], ["/it", "it"], ["/ko", "ko"], ["/pt-br", "pt-BR"]]) {
+    const path = locale === "en" ? "/room-code" : "/room-code?lang=" + locale;
     const landing = await fetchManual(home, { headers });
     assertStatus(landing, 200, home);
     await assertTextIncludes(landing, `href="${path}"`, home);
@@ -124,7 +125,6 @@ async function verifyRoomCodeEntry(stagingCookie) {
     assertHeaderIncludes(form, "x-robots-tag", "noindex", path);
     const html = await assertTextIncludes(form, 'id="room-digits"', path);
     if (home !== "/") {
-      const locale = home === "/de" ? "de" : "pt-BR";
       if (!getSetCookies(form).some(cookie => cookie.includes("ani_visit_language=" + locale))) {
         throw new Error(path + " did not remember the visitor language");
       }
@@ -151,7 +151,7 @@ async function verifyRoomCodeEntry(stagingCookie) {
 async function verifyPlatformCopy(stagingCookie) {
   const platforms = ["Crunchyroll", "Netflix", "YouTube", "Disney+", "HBO Max", "Prime Video", "Hulu"];
   const headers = { cookie: stagingCookie };
-  for (const path of ["/watch-party-app", "/extension", "/de/erweiterung"]) {
+  for (const path of ["/watch-party-app", "/extension", "/de/erweiterung", "/es/extension", "/fr/extension", "/it/estensione", "/ko/extension"]) {
     const page = await fetchManual(path, { headers });
     assertStatus(page, 200, path);
     const body = await page.text();
@@ -159,17 +159,35 @@ async function verifyPlatformCopy(stagingCookie) {
       .map(match => JSON.parse(match[1]));
     const answers = schemas.filter(schema => schema["@type"] === "FAQPage")
       .flatMap(schema => schema.mainEntity.map(question => question.acceptedAnswer.text));
-    if (!answers.some(answer => platforms.every(name => answer.includes(name)))) {
+    // Korean copy uses Hangul names and leaves out HBO Max and Hulu, which aren't sold there.
+    const expected = path.startsWith("/ko/") ? ["크런치롤", "넷플릭스", "유튜브", "디즈니+", "Prime Video"] : platforms;
+    if (!answers.some(answer => expected.every(name => answer.includes(name)))) {
       throw new Error(`${path}: missing supported service in the published FAQ`);
     }
   }
   for (const [path, allowance] of [
     ["/pricing", "Free includes 30 minutes a day"],
+    ["/it/prezzi", "Free include 30 minuti al giorno"],
+    ["/ko/pricing", "Free에서는 하루 30분"],
+    ["/fr/tarifs", "Free inclut 30 minutes par jour"],
+    ["/es/precios", "Free incluye 30 minutos al día"],
     ["/de/preise", "Mit Free hast du 30 Minuten am Tag"],
   ]) {
     const page = await fetchManual(path, { headers });
     assertStatus(page, 200, path);
     const html = await assertTextIncludes(page, allowance, path);
+    if (path === "/it/prezzi" && !["OFFERTA DI NATALE", "4,99", "7,99"].every(text => html.includes(text))) {
+      throw new Error(path + ": missing Italian monthly offer");
+    }
+    if (path === "/ko/pricing" && !["연말 특별 할인", "4.99", "7.99"].every(text => html.includes(text))) {
+      throw new Error(path + ": missing Korean monthly offer");
+    }
+    if (path === "/fr/tarifs" && !["OFFRE DE NOËL", "4,99", "7,99"].every(text => html.includes(text))) {
+      throw new Error(path + ": missing French monthly offer");
+    }
+    if (path === "/es/precios" && !["OFERTA DE NAVIDAD", "4,99", "7,99"].every(text => html.includes(text))) {
+      throw new Error(path + ": missing Spanish monthly offer");
+    }
     if (path === "/de/preise" && !["WEIHNACHTSANGEBOT", "4,99", "7,99"].every(text => html.includes(text))) {
       throw new Error(path + ": missing German monthly offer");
     }
@@ -191,7 +209,7 @@ async function verifyPlatformCopy(stagingCookie) {
   }
   const llms = await fetchManual("/llms.txt", { headers });
   assertStatus(llms, 404, "staging llms.txt indexing guard");
-  console.log("Seven supported streaming services verified on staging in English and German");
+  console.log("Seven supported streaming services verified on staging in English, German, Spanish, French, Italian and Korean");
 }
 
 async function main() {
@@ -358,8 +376,16 @@ async function main() {
   for (const [path, toolbar, capsule, friends, join, back] of [
     ["/extension", "From the Chrome extension", "From the AniDachi capsule",
       "Invite friends and groups", "Join with a code or link", "Back to video"],
+    ["/it/estensione", "Dall’estensione per Chrome", "Dalla capsula AniDachi",
+      "Invita amici e gruppi", "Entra con un codice o un link", "Torna al video"],
+    ["/ko/extension", "Chrome 확장 프로그램에서", "AniDachi 캡슐에서",
+      "친구 및 그룹 초대", "코드 또는 링크로 참여", "영상으로 돌아가기"],
+    ["/fr/extension", "Depuis l’extension Chrome", "Depuis la capsule AniDachi",
+      "Inviter des amis et des groupes", "Rejoindre avec un code ou un lien", "Revenir à la vidéo"],
+    ["/es/extension", "Desde la extensión de Chrome", "Desde la cápsula de AniDachi",
+      "Invitar a amigos y grupos", "Únete con un código o enlace", "Volver al video"],
     ["/de/erweiterung", "Über die Chrome-Erweiterung", "Über die AniDachi-Kapsel",
-      "Freunde und Gruppen einladen", "Mit Code oder Link beitreten", "Back to video"],
+      "Freunde und Gruppen einladen", "Mit Code oder Link beitreten", "Zurück zum Video"],
     ["/pt-br/extensao", "Pela extensão do Chrome", "Pela cápsula do AniDachi",
       "Convide amigos e grupos", "Entre com um código ou link", "Voltar ao vídeo"],
   ]) {
@@ -385,7 +411,7 @@ async function main() {
       }
     }
   }
-  console.log("English, German and Brazilian Portuguese room walkthroughs and Chrome room picker passed");
+  console.log("English, German, Spanish, French, Italian, Korean and Brazilian Portuguese room walkthroughs and Chrome room picker passed");
 
   const apiRooms = await fetchManual("/api/rooms", { method: "POST" });
   assertStatus(apiRooms, 401, "POST /api/rooms without access");

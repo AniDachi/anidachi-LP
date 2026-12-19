@@ -18,11 +18,11 @@ import {
   CHROME_WEB_STORE_URL,
   CHROME_WEB_STORE_URL_DE,
   DE_INSTALL_CTA_LABEL,
-  DE_INSTALL_HUB_PATH,
   DE_INSTALL_HOWTO_STEP_NAME,
   DE_INSTALL_HOWTO_STEP_TEXT,
   INSTALL_HOWTO_STEP_TEXT,
 } from "@/lib/install-cta";
+import { localizedPath } from "@/lib/hreflang";
 import { UI_STRINGS, type PageLocale } from "@/lib/locale/ui-strings";
 
 /** Shared first step for hub HowTo lists; rendered with a link to the Store listing. */
@@ -89,10 +89,7 @@ export interface HubLandingLayoutProps {
   heroWorksOn?: string[];
   /** Lead-in for the platforms line; defaults to "Works on". */
   heroWorksOnLabel?: string;
-  /**
-   * Page language. German pages get German interface labels, and their install buttons link
-   * straight to the store listing because the /extension install page is English.
-   */
+  /** Language for labels, links and article metadata. */
   locale?: PageLocale;
   /** Short answer for featured snippets, shown right under the hero. */
   answer: ReactNode;
@@ -174,8 +171,8 @@ export function HubLandingLayout({
               finePrint={heroFinePrint}
               demoHref="#product-demo"
               align="center"
-              ctaLabel={heroCtaLabel ?? (de ? DE_INSTALL_CTA_LABEL : pt ? "Adicionar ao Chrome" : undefined)}
-              ctaHref={de ? DE_INSTALL_HUB_PATH : pt ? "/pt-br/extensao" : undefined}
+              ctaLabel={heroCtaLabel ?? (de ? DE_INSTALL_CTA_LABEL : pt ? "Adicionar ao Chrome" : locale === "ko" ? "Chrome에 추가" : locale === "fr" ? "Ajouter à Chrome" : locale === "it" ? "Aggiungi a Chrome" : locale === "es" ? "Añadir a Chrome" : undefined)}
+              ctaHref={localizedPath("/extension", locale)}
               worksOn={heroWorksOn}
               worksOnLabel={heroWorksOnLabel}
               locale={locale}
@@ -194,7 +191,7 @@ export function HubLandingLayout({
 
         <LazyExtensionDemo />
 
-        <StoreReviews title={t.reviewsTitle} />
+        <StoreReviews locale={locale} title={t.reviewsTitle} />
 
         <section id={steps.id} className="scroll-mt-20 bg-ani-canvas py-16 lg:py-24">
           <div className="container mx-auto px-4">

@@ -1,3 +1,8 @@
+import { de } from "./de/notifications";
+import { es } from "./es/notifications";
+import { it } from "./it/notifications";
+import { ko } from "./ko/notifications";
+import { fr } from "./fr/notifications";
 import { ptBR } from "./pt-BR/notifications";
 import { defineMessages } from "./locale";
 
@@ -20,4 +25,4 @@ const en = {
 	disableFailed: "Failed to disable notifications",
 };
 
-export const notificationsText = defineMessages(en, { "pt-BR": ptBR });
+export const notificationsText = defineMessages(en, { de, es, fr, it, ko, "pt-BR": ptBR });

@@ -1,3 +1,4 @@
+import { localizedPath } from "@/lib/hreflang";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { FAQSection, type FAQItem } from "@/components/faq-section";
@@ -86,12 +87,12 @@ export function EditorialByline({
         : null}
       {" · "}
       {t.bylineBy}{" "}
-      <Link href="/about" className="text-ani-text underline decoration-ani-line underline-offset-2 hover:text-ani-primary">
+      <Link href={localizedPath("/about", locale)} className="text-ani-text underline decoration-ani-line underline-offset-2 hover:text-ani-primary">
         AniDachi
       </Link>
       {" · "}
       <Link
-        href="/editorial-policy"
+        href={localizedPath("/editorial-policy", locale)}
         className="text-ani-text underline decoration-ani-line underline-offset-2 hover:text-ani-primary"
       >
         {t.bylineEditorialPolicy}
@@ -116,7 +117,7 @@ export function SeoBreadcrumbNav({
       <div className="container mx-auto px-4 py-3.5">
         <ol className="flex flex-wrap items-center gap-2 text-sm tracking-[-0.01em] text-ani-muted">
           {breadcrumbs.map((crumb, i) => (
-            <li key={crumb.url} className="flex items-center gap-2">
+            <li key={crumb.url} className="flex min-w-0 max-w-full items-center gap-2">
               {i > 0 && (
                 <span className="text-ani-line" aria-hidden="true">
                   /

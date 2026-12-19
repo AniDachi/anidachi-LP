@@ -1,3 +1,4 @@
+import { websiteForViewer } from "./i18n/website";
 import { currentLocale } from "./i18n/locale";
 import { quotaText } from "./i18n/quota";
 import { Clock3, Check, RefreshCw, ArrowUpRight } from "lucide-react";
@@ -55,7 +56,7 @@ export function FreeQuotaNotice({ state, onRetry, compact = false, dailyFree = f
     {!ready && <div className="free-quota-footer">
       <span>{quotaText().joinOther}</span>
       {state.kind === "unavailable" ? <button type="button" className="free-quota-retry" onClick={onRetry}><RefreshCw size={13} aria-hidden="true" />{quotaText().retry}</button> : null}
-      <a className="free-quota-plans" href={new URL("/pricing", WEB_HTTP_BASE).href} target="_blank" rel="noopener noreferrer">{quotaText().plans}<ArrowUpRight size={13} aria-hidden="true" /></a>
+      <a className="free-quota-plans" href={websiteForViewer(new URL("/pricing", WEB_HTTP_BASE))} target="_blank" rel="noopener noreferrer">{quotaText().plans}<ArrowUpRight size={13} aria-hidden="true" /></a>
     </div>}
   </section>;
 }

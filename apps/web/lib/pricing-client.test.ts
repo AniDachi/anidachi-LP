@@ -1161,3 +1161,18 @@ test("a confirmed hosting-policy change replaces the Free20 catalog", async () =
 	assert.doesNotMatch(free.textContent!, /30/);
 	assert.match(free.textContent!, /Join friends/);
 });
+
+test("German cards and limits use the common checkout and keep USD pricing", () => {
+	const html = renderToStaticMarkup(jsx(RequestLanguage, {
+		value: "de",
+		children: React.createElement<NonNullable<Parameters<typeof Pricing>[0]>>(Pricing, { showPlanMatrix: true }),
+	} satisfies React.ComponentProps<typeof RequestLanguage>));
+	const page = document.createElement("div");
+	page.innerHTML = html;
+	assert.match(page.textContent!, /WEIHNACHTSANGEBOT/);
+	assert.match(page.textContent!, /4,99\s*\$/);
+	assert.match(page.textContent!, /Tarife im Überblick/);
+	assert.match(page.textContent!, /Kameras gleichzeitig/);
+	assert.doesNotMatch(page.textContent!, /No daily limit|Up to |Watch together|Join only|Check availability|Host’s plan|HOLIDAY DEAL/);
+	assert.equal(page.querySelector('a[href^="/pricing"]'), null);
+});

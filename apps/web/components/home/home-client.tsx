@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import { PricingSelection } from "@/components/pricing-selection";
-import { PricingSectionDe } from "@/components/pricing-section-de";
 import { Hero } from "@/components/hero";
 import { HowItWorks } from "@/components/how-it-works";
 import { UpcomingPlatforms } from "@/components/upcoming-platforms";
@@ -16,7 +15,6 @@ import { useHomeScrollAssist } from "@/lib/use-home-scroll-assist";
 import { UI_STRINGS, type PageLocale } from "@/lib/locale/ui-strings";
 import styles from "./home-sections.module.css";
 
-/** Original review quotes keep their language. */
 export function HomeClient({
 	locale = "en",
 }: { locale?: PageLocale } = {}) {
@@ -30,18 +28,14 @@ export function HomeClient({
 			className={`${styles.page} min-h-screen bg-ani-canvas`}
 		>
 			<Hero locale={locale} />
-			<ChromeExtensionDemo title={locale==="pt-BR" ? "Veja como é assistir com amigos" : de ? "So sieht es aus" : "Watch movies and shows together online"} />
+			<ChromeExtensionDemo title={locale === "ko" ? "친구와 같이 보는 모습" : locale==="fr" ? "Une séance entre amis, en images" : locale==="it" ? "Una serata con gli amici" : locale==="es" ? "Así se ve una sala con tus amigos" : locale==="pt-BR" ? "Veja como é assistir com amigos" : de ? "So sieht es aus" : "Watch movies and shows together online"} />
 			<HowItWorks locale={locale} />
 			<UpcomingPlatforms locale={locale} />
 			<PlatformWatchParty locale={locale} />
 			<CompareTable locale={locale} />
 			<MainAppFeatures locale={locale} />
-			{de ? (
-				<PricingSectionDe pagePath="/de" />
-			) : (
-				<PricingSelection />
-			)}
-			<StoreReviews title={locale==="en" ? undefined : UI_STRINGS[locale].reviewsTitle} />
+			<PricingSelection />
+			<StoreReviews locale={locale} title={locale==="en" ? undefined : UI_STRINGS[locale].reviewsTitle} />
 			<HomeFAQ locale={locale} />
 		</main>
 	);

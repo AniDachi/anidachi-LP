@@ -9,7 +9,7 @@ import {
 	useState,
 	type ReactNode,
 } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import {
 	browserLanguage,
 	language,
@@ -49,11 +49,23 @@ export function remember(lang: SiteLanguage, persistent = false) {
 
 export function SiteLanguageProvider({ children }: { children: ReactNode }) {
 	const path = usePathname() || "/";
+	// Only this dynamic route needs search params. Public pages stay statically renderable.
+	return path === "/extension"
+		? <InstallLanguage>{children}</InstallLanguage>
+		: <LanguageProvider path={path} shared={sharedPage(path)}>{children}</LanguageProvider>;
+}
+
+function InstallLanguage({ children }: { children: ReactNode }) {
+	const shared = sharedPage("/extension", useSearchParams());
+	return <LanguageProvider path="/extension" shared={shared}>{children}</LanguageProvider>;
+}
+
+function LanguageProvider({ path, shared, children }: { path: string; shared: boolean; children: ReactNode }) {
 	const [choice, setChoice] = useState<SiteLanguage>("en");
-	const current = sharedPage(path) ? choice : pathLanguage(path);
+	const current = shared ? choice : pathLanguage(path);
 	useEffect(() => {
 		const explicit =
-			sharedPage(path) &&
+			shared &&
 			language(new URLSearchParams(location.search).get("lang"));
 		const selected =
 			explicit ||
@@ -62,13 +74,13 @@ export function SiteLanguageProvider({ children }: { children: ReactNode }) {
 			browserLanguage(navigator.languages.join(","));
 		setChoice(selected);
 		if (explicit) remember(explicit);
-		else if (!sharedPage(path) && pathLanguage(path) !== "en")
+		else if (!shared && pathLanguage(path) !== "en")
 			remember(pathLanguage(path));
 		const update = (event: Event) =>
 			setChoice(language((event as CustomEvent).detail) ?? selected);
 		window.addEventListener("ani-language", update);
 		return () => window.removeEventListener("ani-language", update);
-	}, [path]);
+	}, [path, shared]);
 	useEffect(() => {
 		document.documentElement.lang = current;
 	}, [current]);

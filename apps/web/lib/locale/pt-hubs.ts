@@ -1,3 +1,5 @@
+import type { LandingBlock, LandingPage } from "./landing";
+
 /**
  * Brazilian platform hubs, built on the same blocks as the English hubs (ANI-43 template:
  * hero, short answer, demo, reviews, steps, the platform's own feature, comparison, Teleparty,
@@ -10,62 +12,8 @@
  */
 export type PtHubKey = "netflix" | "prime-video" | "youtube" | "crunchyroll" | "disney-plus" | "hbo-max";
 
-export type PtBlock = {
-	id: string;
-	heading: string;
-	/** Short label for the "Nesta página" list. */
-	toc: string;
-	paras?: readonly string[];
-	bullets?: readonly { title: string; body: string }[];
-	/** Numbered steps (SeoGuideSteps). */
-	steps?: readonly { name: string; text: string }[];
-	/** A boxed note after the steps. */
-	note?: string;
-	/** H3 subsections. */
-	subs?: readonly { id: string; heading: string; paras: readonly string[] }[];
-	grid?: readonly { title: string; body: string }[];
-	compare?: {
-		columns: readonly { id: string; label: string; highlight?: boolean }[];
-		rows: readonly { feature: string; values: Record<string, string> }[];
-	};
-};
-
-export type PtHub = {
-	/** English partner path; the Brazilian path comes from brazilPaths. */
-	en: string;
-	name: string;
-	title: string;
-	description: string;
-	h1: string;
-	heroLead: string;
-	cta: string;
-	answer: { strong: string; rest: string };
-	howto: { heading: string; toc: string; steps: readonly { name: string; text: string }[] };
-	/** Blocks before the mid-page install band. */
-	before: readonly PtBlock[];
-	/** Blocks after the price and phone sections (Discord). */
-	after: readonly PtBlock[];
-	ctaBand: { heading: string; body: string };
-	faq: readonly { question: string; answer: string }[];
-	sources: readonly { href: string; label: string }[];
-	checked: string;
-	/** Anchor text other hubs use to link here: this page's primary search. */
-	anchor: string;
-	/** Pages that aren't platform hubs (guides, directory). */
-	breadcrumbParent?: { name: string; url: string };
-	breadcrumbName?: string;
-	/** Defaults to true: the shared price and phone sections. */
-	price?: boolean;
-	phone?: boolean;
-	worksOn?: readonly string[];
-	worksOnLabel?: string;
-	/** "Mais guias" heading, intro and links; defaults to the other platform hubs. */
-	more?: { heading: string; intro: string; links: readonly { href: string; label: string }[] };
-	/** Defaults to "ao {name} nem ao Teleparty". */
-	notAffiliated?: string;
-	published?: string;
-	itemList?: readonly { name: string; url: string }[];
-};
+export type PtBlock = LandingBlock;
+export type PtHub = LandingPage;
 
 const install = {
 	name: "Instale o AniDachi",
