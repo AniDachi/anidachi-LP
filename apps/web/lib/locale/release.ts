@@ -85,6 +85,7 @@ export const RELEASE_WAVES: ReadonlyArray<Partial<Record<Locale, readonly string
 			...SUPPORT,
 		],
 	},
+	{ es: CORE },
 	{
 		"pt-BR": [
 			"/tools/crunchyroll-schedule",
@@ -94,7 +95,6 @@ export const RELEASE_WAVES: ReadonlyArray<Partial<Record<Locale, readonly string
 			...SUPPORT,
 		],
 	},
-	{ es: CORE },
 	{ fr: CORE },
 	{ it: CORE },
 	{ ko: CORE },
