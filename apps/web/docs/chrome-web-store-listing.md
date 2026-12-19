@@ -129,7 +129,7 @@ Cómo empezar
 
 Con Plus o Pro puedes guardar tu historial y continuar donde lo dejaste. Para cambiar el idioma de la extensión, abre Ajustes y elige Español, Français, Deutsch, 한국어, English, Italiano, Português (Brasil) o Automático (Chrome).
 
-AniDachi funciona con Netflix, Prime Video, Disney+, YouTube y más. Consulta la lista completa en inglés en https://www.anidachi.app/watch-party-app
+AniDachi funciona con Netflix, Prime Video, Disney+, YouTube y más. Consulta la lista completa en https://www.anidachi.app/es/app-para-ver-peliculas-juntos
 
 Todos necesitan la extensión y acceso propio al video. La disponibilidad depende de la región y de cada suscripción. AniDachi no incluye suscripciones de streaming ni transmite tu pantalla.
 

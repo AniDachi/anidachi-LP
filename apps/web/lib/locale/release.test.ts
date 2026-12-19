@@ -33,9 +33,9 @@ describe("release waves", () => {
 		assert.equal(listed.length, pages.length, "a wave lists a page that isn't built");
 	});
 
-	it("keeps the ANI-124 wave sizes (Spanish core moved to wave 2 on 19 Dec 2026)", () => {
+	it("keeps the ANI-124 wave sizes (Spanish core wave 2; linked pages join core waves, 19 Dec 2026)", () => {
 		const sizes = RELEASE_WAVES.map((wave) => Object.values(wave).reduce((sum, paths) => sum + paths!.length, 0));
-		assert.deepEqual(sizes, [21, 17, 17, 14, 17, 17, 17, 9, 9, 9, 9]);
+		assert.deepEqual(sizes, [21, 17, 23, 14, 23, 23, 24, 3, 3, 3, 2]);
 	});
 
 	it("retains the original wave assignments for product and footer pages", () => {
