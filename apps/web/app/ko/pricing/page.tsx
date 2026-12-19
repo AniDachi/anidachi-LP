@@ -21,7 +21,8 @@ export default function KoreanPricingPage() {
         <nav aria-label={t.breadcrumb} className="container mx-auto border-b border-ani-line px-4 py-3.5 text-sm text-ani-muted">
           <Link href={localizedPath("/", "ko")}>홈</Link> / 요금제
         </nav>
-        <PricingSelection headingLevel={1} showPlanMatrix />
+        <h1 className="sr-only">AniDachi 요금제: Free, Plus, Pro</h1>
+        <PricingSelection showPlanMatrix />
         <StoreReviews locale="ko" title={t.reviewsTitle} />
         <FAQSection title="요금제 자주 묻는 질문" questions={koPricingFAQ} moreLabel={t.faqMore} fewerLabel={t.faqFewer} />
         <div className="pb-16 text-center"><Link className="underline" href="/ko/extension">AniDachi 설치 방법</Link></div>

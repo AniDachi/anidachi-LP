@@ -163,7 +163,7 @@ export default function GermanNetflixDiscordPage() {
         <SeoGuideAnswer>
           <p>
             <strong>
-              Meistens geht es nicht. Netflix schützt sein Video mit DRM. Wenn du es per Discord Go
+              Netflix auf Discord streamen klappt meistens nicht. Netflix schützt sein Video mit DRM. Wenn du es per Discord Go
               Live teilst, sehen deine Freunde ein schwarzes Bild und hören manchmal nur den Ton.
               Was funktioniert: Bleibt im Discord-Call für die Stimmen, und jeder spielt denselben
               Titel im eigenen Netflix-Konto ab, synchron gehalten von einer

@@ -113,7 +113,8 @@ export default function GermanPricingPage() {
           </div>
         </nav>
 
-        <PricingSelection headingLevel={1} showPlanMatrix />
+        <h1 className="sr-only">AniDachi Preise: Free, Plus und Pro</h1>
+        <PricingSelection showPlanMatrix />
         <StoreReviews locale="de" title={t.reviewsTitle} />
         <FAQSection title="Häufige Fragen zu den Preisen" questions={faq} moreLabel={t.faqMore} fewerLabel={t.faqFewer} />
         <section className="container mx-auto max-w-3xl px-4 pb-16 text-center text-sm text-ani-muted">
