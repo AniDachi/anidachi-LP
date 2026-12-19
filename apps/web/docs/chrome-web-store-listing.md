@@ -97,7 +97,7 @@ So startet ihr eure Watchparty
 
 Mit Plus oder Pro kannst du deinen Verlauf speichern und später dort weiterschauen, wo du aufgehört hast. Unter „Einstellungen“ findest du die Sprachauswahl mit Deutsch, 한국어, English, Español, Français, Italiano, Português (Brasil) und „Automatisch (Chrome)“.
 
-AniDachi funktioniert mit Netflix, Prime Video, Disney+, YouTube und weiteren Diensten. Die vollständige Liste findest du auf Englisch unter https://www.anidachi.app/watch-party-app
+AniDachi funktioniert mit Netflix, Prime Video, Disney+, YouTube und weiteren Diensten. Die vollständige Liste findest du auf https://www.anidachi.app/de/watchparty-app
 
 Alle brauchen die Erweiterung und eigenen Zugang zum Video. Die Verfügbarkeit hängt von der Region und dem jeweiligen Abo ab. AniDachi enthält keine Streaming-Abos und überträgt keine Bildschirme.
 
