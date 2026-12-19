@@ -33,9 +33,9 @@ describe("release waves", () => {
 		assert.equal(listed.length, pages.length, "a wave lists a page that isn't built");
 	});
 
-	it("preserves the original ANI-124 wave sizes", () => {
+	it("keeps the ANI-124 wave sizes (Spanish core moved to wave 2 on 19 Dec 2026)", () => {
 		const sizes = RELEASE_WAVES.map((wave) => Object.values(wave).reduce((sum, paths) => sum + paths!.length, 0));
-		assert.deepEqual(sizes, [21, 17, 14, 17, 17, 17, 17, 9, 9, 9, 9]);
+		assert.deepEqual(sizes, [21, 17, 17, 14, 17, 17, 17, 9, 9, 9, 9]);
 	});
 
 	it("retains the original wave assignments for product and footer pages", () => {
@@ -43,7 +43,7 @@ describe("release waves", () => {
 			const home = releaseWave(lang, "/")!;
 			for (const en of ["/pricing", "/extension"]) assert.equal(releaseWave(lang, en), home, lang + en);
 			for (const en of ["/terms", "/privacy", "/security", "/about", "/editorial-policy", "/guides", "/tools"]) {
-				assert.ok(releaseWave(lang, en)! <= Math.max(home, 2), lang + en);
+				assert.ok(releaseWave(lang, en)! <= Math.max(home, 3), lang + en);
 			}
 		}
 	});
