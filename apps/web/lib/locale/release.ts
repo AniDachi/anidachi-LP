@@ -9,7 +9,7 @@ import type { SiteLanguage } from "./site";
  *
  * To release the next wave, raise RELEASED_WAVE by one.
  */
-export const RELEASED_WAVE = 0;
+export const RELEASED_WAVE = 1;
 
 type Locale = Exclude<SiteLanguage, "en">;
 
@@ -85,6 +85,7 @@ export const RELEASE_WAVES: ReadonlyArray<Partial<Record<Locale, readonly string
 			...SUPPORT,
 		],
 	},
+	{ es: CORE },
 	{
 		"pt-BR": [
 			"/tools/crunchyroll-schedule",
@@ -94,7 +95,6 @@ export const RELEASE_WAVES: ReadonlyArray<Partial<Record<Locale, readonly string
 			...SUPPORT,
 		],
 	},
-	{ es: CORE },
 	{ fr: CORE },
 	{ it: CORE },
 	{ ko: CORE },
