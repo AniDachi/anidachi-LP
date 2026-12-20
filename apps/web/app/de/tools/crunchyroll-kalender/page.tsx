@@ -127,7 +127,7 @@ export default function GermanCrunchyrollCalendarPage() {
         description={`Crunchyroll-Simulcasts für ${weekLabel}, in deutscher Zeit.`}
         url={url}
         datePublished="2026-11-12"
-        dateModified="2026-12-13"
+        dateModified="2026-12-20"
         faq={faq}
         headings={headings}
         itemList={itemList}
