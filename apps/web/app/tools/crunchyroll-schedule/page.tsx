@@ -111,7 +111,7 @@ export default function CrunchyrollSchedulePage() {
         description={`Crunchyroll simulcasts for ${weekLabel}, converted to your time zone.`}
         url={url}
         datePublished="2026-10-12"
-        dateModified="2026-12-13"
+        dateModified="2026-12-20"
         faq={faq}
         headings={headings}
         itemList={itemList}
