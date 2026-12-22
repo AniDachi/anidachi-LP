@@ -12,6 +12,20 @@ owners, and verification steps only. Do not add secret values.
   for a fresh deployment before testing.
 - Staging and production must never accidentally share runtime endpoints.
 
+## Rotating database credential on OVH
+
+On the isolated OVH candidate the server loader sets `ANIDACHI_DB_TOKEN_EXPIRES_AT`
+to the expiry of the current service token in Unix seconds. It keeps the deadline
+when it removes an expired token and advances it only with a verified replacement.
+The loader owns both values at runtime. Leave the deadline unset on Vercel and
+never put a service token in the extension or public configuration.
+
+With a valid user session, check `GET /api/me` before expiry, during a missed
+renewal and after replacement. Expect 200, then 503 with `Retry-After: 1` and
+`private, no-store`, then 200 for the same user without a new login. A missing
+static credential remains a configuration error. Keep the Web build and its
+loader together when rolling back.
+
 ## Vercel
 
 Project: Anidachi web app.
