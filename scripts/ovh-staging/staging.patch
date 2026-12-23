@@ -16,7 +16,7 @@ index 85c2fe020fcebdfc23b35f00ef1392c4c34ecbf8..ce514345a8f8c79ac0e6dc0d302e1970
 +  },
 +}).send;
 diff --git a/apps/web/lib/anidachi-auth/device-push.ts b/apps/web/lib/anidachi-auth/device-push.ts
-index 3cdf757db1cb186186f1e71f97da0513c7f99749..e842d9cb3b4cc4688decd420376a9083d6f86ecc 100644
+index 3cdf757db1cb186186f1e71f97da0513c7f99749..c05cb8b9f4eb092cfcf241a8afb69d960161545f 100644
 --- a/apps/web/lib/anidachi-auth/device-push.ts
 +++ b/apps/web/lib/anidachi-auth/device-push.ts
 @@ -1,3 +1,25 @@
@@ -45,7 +45,45 @@ index 3cdf757db1cb186186f1e71f97da0513c7f99749..e842d9cb3b4cc4688decd420376a9083
  import type {
    DevicePushSubscriptionResponse,
    ExtensionPushSubscriptionRequest,
-@@ -300,7 +322,7 @@ export async function sendInboxChangedPushToUsers(
+@@ -90,6 +112,10 @@ export function readVapidConfiguration(
+   return { subject, publicKey, privateKey };
+ }
+
++// The OVH staging writer runs one Web process. Keep the count and write in
++// order for this owner even when two extension installations start together.
++const pendingRegistrations = new Map<string, Promise<DevicePushRegistration>>();
++
+ export async function registerDevicePushSubscription(
+   params: {
+     ownerUserId: string;
+@@ -101,11 +127,22 @@ export async function registerDevicePushSubscription(
+   if (!isAllowedChromePushEndpoint(params.subscription.endpoint)) {
+     throw new DevicePushApiError(400, "Unsupported push subscription endpoint");
+   }
+-  const registration = await repository.register({
+-    ownerUserId: params.ownerUserId,
+-    subscription: params.subscription,
+-    nowIso: (params.now ?? new Date()).toISOString(),
++  const { ownerUserId, subscription } = params;
++  if (staged() && !eligibleStagingPush(subscription.endpoint)) {
++    throw new DevicePushApiError(409, "Update the staging notification subscription");
++  }
++  const register = () => repository.register({
++    ownerUserId, subscription, nowIso: (params.now ?? new Date()).toISOString(),
+   });
++  const prior = pendingRegistrations.get(ownerUserId);
++  const current = prior ? prior.then(register, register) : register();
++  pendingRegistrations.set(ownerUserId, current);
++  let registration: DevicePushRegistration;
++  try {
++    registration = await current;
++  } finally {
++    if (pendingRegistrations.get(ownerUserId) === current) pendingRegistrations.delete(ownerUserId);
++  }
+   return {
+     deviceId: registration.deviceId,
+     notificationsEnabled: true,
+@@ -300,7 +337,7 @@ export async function sendInboxChangedPushToUsers(
    return deliverInboxChangedPush({
      subscriptions,
      vapid,
@@ -54,7 +92,7 @@ index 3cdf757db1cb186186f1e71f97da0513c7f99749..e842d9cb3b4cc4688decd420376a9083
      markDelivered: (deviceId) => repository.markDelivered(deviceId, sentDevice(deviceId)),
      markPermanentFailure: (deviceId, error) =>
        repository.markPermanentFailure(deviceId, error, nowIso, sentDevice(deviceId)),
-@@ -471,7 +493,7 @@ const sendAbortableInboxPush: PushSend = async (subscription, payload, options)
+@@ -471,7 +508,7 @@ const sendAbortableInboxPush: PushSend = async (subscription, payload, options)
    try {
      await withInboxPushTimeout(
        (async () => {
@@ -63,7 +101,33 @@ index 3cdf757db1cb186186f1e71f97da0513c7f99749..e842d9cb3b4cc4688decd420376a9083
            method: details.method,
            headers: details.headers as Record<string, string>,
            body: new Uint8Array(details.body),
-@@ -661,7 +683,7 @@ const defaultDevicePushRepository: DevicePushRepository = {
+@@ -547,7 +584,24 @@ const defaultDevicePushRepository: DevicePushRepository = {
+
+     const needsActiveDeviceSlot =
+       !existing || existing.user_id !== ownerUserId || !existing.notifications_enabled;
+-    if (needsActiveDeviceSlot) {
++    if (staged()) {
++      // Re-registering an eligible device costs no new slot. A formerly
++      // frozen installation must compete for a slot when its key changes.
++      const active = await client
++        .from("devices")
++        .select("id,push_endpoint", { count: "exact" })
++        .eq("user_id", ownerUserId)
++        .eq("notifications_enabled", true)
++        .is("revoked_at", null);
++      if (active.error || !active.data || active.data.length !== active.count) {
++        throw new Error("Incomplete push device count");
++      }
++      const others = active.data.filter(row =>
++        row.id !== existing?.id && row.push_endpoint && eligibleStagingPush(row.push_endpoint));
++      if (others.length >= MAX_ACTIVE_PUSH_DEVICES_PER_USER) {
++        throw new DevicePushApiError(429, "Too many active notification devices");
++      }
++    } else if (needsActiveDeviceSlot) {
+       const activeDevices = await client
+         .from("devices")
+         .select("id", { count: "exact", head: true })
+@@ -661,7 +715,7 @@ const defaultDevicePushRepository: DevicePushRepository = {
      if (error) throw new Error(`Failed to load push subscriptions: ${error.message}`);
 
      return ((data as EnabledDevicePushRow[] | null) ?? []).flatMap((row) =>
@@ -72,6 +136,92 @@ index 3cdf757db1cb186186f1e71f97da0513c7f99749..e842d9cb3b4cc4688decd420376a9083
          ? [
              {
                userId: row.user_id,
+diff --git a/apps/web/lib/anidachi-auth/ovh-device-push.test.ts b/apps/web/lib/anidachi-auth/ovh-device-push.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..6834341135d86b8d4619e77dafe53af1cd41f27a
+--- /dev/null
++++ b/apps/web/lib/anidachi-auth/ovh-device-push.test.ts
+@@ -0,0 +1,80 @@
++import assert from "node:assert/strict";
++import { createHash, randomUUID } from "node:crypto";
++import test from "node:test";
++import { DevicePushApiError, registerDevicePushSubscription } from "./device-push";
++
++test("OVH ignores frozen push slots, preserves their rows and serializes the last slot", async (t) => {
++  const ownerUserId = randomUUID();
++  const endpoint = (id: string) => "https://fcm.googleapis.com/fcm/send/" + id;
++  const rows = Array.from({ length: 5 }, () => ({
++    id: randomUUID(), user_id: ownerUserId, extension_installation_id: randomUUID(),
++    push_endpoint: endpoint(randomUUID()), notifications_enabled: true,
++  }));
++  const frozen = structuredClone(rows);
++  const archived = ["v1", ...rows.map(row =>
++    createHash("sha256").update(row.push_endpoint).digest("base64url"))].join(",");
++  Object.assign(process.env, {
++    ANIDACHI_STAGING_ROUTE: "ovh", VERCEL_ENV: "preview",
++    NEXT_PUBLIC_SITE_URL: "https://staging.anidachi.app",
++    ANIDACHI_STAGING_GATE_ENABLED: "true", NEXT_PUBLIC_ROBOTS_NOINDEX: "true",
++    NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:19997",
++    SUPABASE_SERVICE_ROLE_KEY: "fixture", ANIDACHI_STAGING_OLD_PUSH: archived,
++  });
++
++  let partial = false;
++  let writes = 0;
++  t.mock.method(globalThis, "fetch", async (input: RequestInfo | URL, init?: RequestInit) => {
++    const request = new Request(input, init);
++    const url = new URL(request.url);
++    assert.equal(url.origin + url.pathname, "http://127.0.0.1:19997/rest/v1/devices");
++    const q = url.searchParams;
++    if (request.method === "POST" || request.method === "PATCH") {
++      const body = await request.json();
++      const row = request.method === "PATCH"
++        ? rows.find(r => q.get("id") === "eq." + r.id)
++        : { id: randomUUID(), ...body };
++      assert.ok(row);
++      if (request.method === "POST") rows.push(row);
++      else Object.assign(row, body);
++      writes++;
++      return Response.json({ id: row.id, push_subscription_updated_at: body.push_subscription_updated_at });
++    }
++    if (q.has("user_id")) {
++      assert.equal(q.get("user_id"), "eq." + ownerUserId);
++      assert.equal(q.get("notifications_enabled"), "eq.true");
++      assert.equal(q.get("revoked_at"), "is.null");
++      const count = rows.length;
++      const selected = rows.slice(0, partial ? 2 : count).map(({ id, push_endpoint }) => ({ id, push_endpoint }));
++      await new Promise<void>(resolve => setImmediate(resolve));
++      return Response.json(selected, { headers: { "content-range": "0-" + (selected.length - 1) + "/" + count } });
++    }
++    return Response.json(rows.filter(r => q.get("extension_installation_id") === "eq." + r.extension_installation_id ||
++      q.get("push_endpoint") === "eq." + r.push_endpoint));
++  });
++
++  const add = (id: string = randomUUID(), url = endpoint(id)) => registerDevicePushSubscription({
++    ownerUserId,
++    subscription: { installationId: id, endpoint: url, expirationTime: null, keys: { auth: "test", p256dh: "test" } },
++  });
++  const full = (error: unknown) => error instanceof DevicePushApiError && error.status === 429;
++  await assert.rejects(add(randomUUID(), frozen[0].push_endpoint), DevicePushApiError);
++  assert.equal(writes, 0);
++  const first = randomUUID();
++  const registered = await add(first);
++  for (let index = 0; index < 3; index++) await add();
++  partial = true;
++  await assert.rejects(add(), /incomplete/i);
++  partial = false;
++  const last = await Promise.allSettled([add(), add()]);
++  assert.equal(last.filter(v => v.status === "fulfilled").length, 1);
++  assert.equal(last.filter(v => v.status === "rejected" && full(v.reason)).length, 1);
++  await assert.rejects(add(frozen[0].extension_installation_id), full);
++  await assert.rejects(add(), full);
++  assert.equal((await add(first)).deviceId, registered.deviceId);
++  assert.equal(writes, 6);
++  assert.equal(rows.length, 10);
++  assert.deepEqual(rows.slice(0, 5), frozen);
++  delete process.env.ANIDACHI_STAGING_OLD_PUSH;
++  await assert.rejects(add(), /snapshot/);
++  assert.equal(writes, 6);
++});
 diff --git a/apps/web/lib/anidachi-auth/oauth/discord.ts b/apps/web/lib/anidachi-auth/oauth/discord.ts
 index 6f133dae26228478740785835f3683843bf4b0b9..bcfd7f1c11a2e014ff2fbc6f6a4815efc31fe044 100644
 --- a/apps/web/lib/anidachi-auth/oauth/discord.ts
