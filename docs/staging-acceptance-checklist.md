@@ -7,11 +7,14 @@ password-gated and noindex.
 
 ## Always Check
 
-- [ ] Latest PR/commit on `staging` is known.
+- [ ] Identify the current topic revision and the shared Web build that contains it.
+- [ ] Match both [OVH delivery headers](development-environments.md#staging-website) before and after testing. Record the commit, artifact receipt and workflow URL. Repeat affected checks if the site changes.
+- [ ] For changes to files in `scripts/ovh-staging/staging.patch`, verify the adapter on the combined staging tree. For SQL, align the [migration and recovery procedure](development-environments.md#data-and-releases) with the owner before merge.
 - [ ] Required CI checks passed.
 - [ ] Staging web loads after the staging password.
 - [ ] `robots.txt` disallows indexing on staging.
-- [ ] Staging gate response includes noindex headers.
+- [ ] An unauthenticated page shows the password form with HTTP 200, `noindex` and `private, no-store`. The sitemap is empty.
+- [ ] For SEO, check staged translations and separately verify the current public release wave in an isolated build.
 - [ ] No production SEO/marketing page links to `staging.anidachi.app`.
 
 ## Site / Auth
@@ -21,15 +24,19 @@ password-gated and noindex.
 - [ ] `/api/me` returns the authenticated user after login.
 - [ ] Extension connect flow opens `/extension/connect` and returns to the
       extension.
-- [ ] New OAuth redirect URLs, if any, are documented.
+- [ ] A code sent to an approved test mailbox opens the expected profile. Check an existing session after a restart and after refresh.
+- [ ] New OAuth redirect URLs, if any, are documented for the staging clients.
+- [ ] For billing, verify the Sandbox subscription, entitlement and webhook processing. Use test data and avoid live charges.
 
 ## Extension
 
 - [ ] Build the staging artifact with `pnpm build:extension:staging`.
 - [ ] Validate with `pnpm validate:extension:staging`.
-- [ ] Confirm manifest name is `Anidachi Staging`.
+- [ ] Confirm manifest name is `AniDachi Staging`.
 - [ ] Confirm debug info points at staging web/API/WS bases.
 - [ ] Confirm permissions are narrow unless using the explicit broad local build.
+- [ ] For upgrades, keep a separate existing profile and the same extension ID. Record both versions and ZIP hashes. Check the old client first and then upgrade in place. Use a network-isolated copy for packages with production URLs.
+- [ ] Verify the same account, plan, saved progress and preferences after upgrade. Test a mixed-version room, Free host time and the update message on an unsupported client. Verify Push on a consenting test device when relevant. Record simulations separately from delivery.
 - [ ] Load the artifact in a clean Chrome profile.
 - [ ] Sign in from the extension.
 
@@ -37,12 +44,7 @@ password-gated and noindex.
 
 Minimum for room/P2P changes:
 
-- [ ] Vercel staging has `ANIDACHI_API_INTERNAL_BASE_URL` pointing to the
-      staging Worker.
-- [ ] Vercel staging and the staging Worker have the same
-      `ANIDACHI_INTERNAL_API_SECRET` value.
-- [ ] The staging Worker has `ANIDACHI_WEB_INTERNAL_BASE_URL` pointing to
-      `https://staging.anidachi.app`.
+- [ ] Confirm OVH Web routes internal calls to the staging Worker and the Worker calls back to `https://staging.anidachi.app`. Verify an authenticated lifecycle operation without exposing the shared staging secret.
 - [ ] Host creates a room from a supported video page.
 - [ ] Host can copy invite.
 - [ ] Host can invite a direct friend and a personal group.
@@ -57,7 +59,7 @@ Minimum for room/P2P changes:
 - [ ] Reloading guest recovers without ghost participants.
 - [ ] Host can end room.
 - [ ] Ending a room produces no `ROOM_END_SYNC_FAILED`, persists `ended` in
-      Supabase, and disconnects the room from the Worker.
+      the staging PostgreSQL database, and disconnects the room from the Worker.
 - [ ] Ended room cannot be rejoined.
 
 Preferred media profile:
