@@ -1,10 +1,10 @@
+import { jwtKeys } from "./service-keys";
 import { type NextRequest, NextResponse } from "next/server";
 import { BILLING_OWNER_HEADER } from "../billing-view";
 import { allowTrialAction } from "./cardless-trial-server";
 import {
 	createTrialAbuseTokens,
 	trialBrowserCookieName,
-	TRIAL_BROWSER_MAX_AGE,
 } from "./trial-abuse";
 import { REFRESH_TOKEN_COOKIE } from "./cookies";
 import { resolveWebsiteSession } from "./website-session";
@@ -67,18 +67,17 @@ export function createTrialContextHandler(deps: Deps = {}) {
 			const tokens = (
 				deps.tokens ??
 				((origin) =>
-					createTrialAbuseTokens(process.env.ANIDACHI_JWT_SECRET ?? "", origin))
+					createTrialAbuseTokens(jwtKeys(), origin))
 			)(request.nextUrl.origin);
 			const name = trialBrowserCookieName(request.nextUrl.origin);
 			const previous = request.cookies.get(name)?.value;
-			const hash = tokens.readCookie(previous);
-			const cookie = hash ? previous! : tokens.issueCookie();
+			const { cookie, maxAge } = tokens.browserCookie(previous);
 			const response = json(
 				{
 					state: "ready",
 					ownerUserId: user.id,
 					challenge: tokens.issueChallenge(
-						hash ?? tokens.readCookie(cookie)!,
+						tokens.readCookie(cookie)!,
 						user.id,
 						requestId,
 					),
@@ -86,13 +85,13 @@ export function createTrialContextHandler(deps: Deps = {}) {
 				},
 				200,
 			);
-			if (!hash)
+			if (maxAge !== undefined)
 				response.cookies.set(name, cookie, {
 					httpOnly: true,
 					secure: request.nextUrl.protocol === "https:",
 					sameSite: "lax",
 					path: "/",
-					maxAge: TRIAL_BROWSER_MAX_AGE,
+					maxAge,
 				});
 			return response;
 		} catch {

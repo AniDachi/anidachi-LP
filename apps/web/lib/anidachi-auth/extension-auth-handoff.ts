@@ -1,3 +1,4 @@
+import { jwtKeys } from "./service-keys";
 import { ExtensionAuthInitiationQuerySchema } from "@anidachi/protocol";
 import { hkdfSync } from "node:crypto";
 import { EncryptJWT, jwtDecrypt } from "jose";
@@ -133,8 +134,7 @@ export async function sanitizeOAuthExtensionReturnTo(
 }
 
 function extensionAuthHandoffKey(): Uint8Array {
-  const secret = process.env.ANIDACHI_JWT_SECRET;
-  if (!secret) throw new Error("ANIDACHI_JWT_SECRET is not set");
+  const secret = jwtKeys().active;
   return new Uint8Array(
     hkdfSync(
       "sha256",

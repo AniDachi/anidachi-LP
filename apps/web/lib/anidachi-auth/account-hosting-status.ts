@@ -1,3 +1,4 @@
+import { internalKeys } from "./service-keys";
 import { poolEnabled, poolQuery } from "./web-pool";
 import {
 	ACCOUNT_HOSTING_OWNER_HEADER,
@@ -114,7 +115,7 @@ export async function readLiveFree20Status(
 	request: Free20LiveStatusRequest,
 ): Promise<unknown> {
 	const base = process.env.ANIDACHI_API_INTERNAL_BASE_URL;
-	const secret = process.env.ANIDACHI_INTERNAL_API_SECRET;
+	const secret = internalKeys().active;
 	if (!base || !secret) throw new Error("Live status is not configured");
 	const response = await fetch(
 		new URL(

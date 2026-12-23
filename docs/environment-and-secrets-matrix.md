@@ -227,6 +227,58 @@ put bearer values in cron commands, committed migrations, request IDs, or diagno
 Validate cron execution, HTTP result, and durable outbox completion separately.
 The pg_net request queue is transient and is not a second delivery outbox.
 
+## Optional Web and Worker key rotation
+
+Each row is an independent, server-only pair. Keep matching values in Web and
+Worker within one environment. Use separate random values for each row and
+environment. Never send them to a browser or log them in the rollout record.
+
+| Purpose | Current binding | Candidate binding | Phase binding |
+| --- | --- | --- | --- |
+| Access, room and history signatures, refresh successors and browser markers | `ANIDACHI_JWT_SECRET` | `ANIDACHI_JWT_SECRET_NEXT` | `ANIDACHI_JWT_ROTATION` |
+| Internal Web and Worker requests in both directions | `ANIDACHI_INTERNAL_API_SECRET` | `ANIDACHI_INTERNAL_API_SECRET_NEXT` | `ANIDACHI_INTERNAL_API_ROTATION` |
+
+With the phase **unset**, only the current binding is used. An unset candidate
+is normal. An explicit phase requires 32 new random bytes encoded as 64 lowercase
+hex characters. Invalid configuration stops the affected operation. Keep the
+candidate in the owner's encrypted recovery set and verify recovery before use.
+A deployment alone does not authorize a change of signer.
+
+1. Apply `20261223155500_refresh_token_key_rotation.sql` first. Confirm the
+   service role can call v2 and clients cannot. Keep v1 available. Deploy the
+   compatible code with phases unset. Confirm existing sign-ins and jobs.
+2. Rotate one row at a time. Set the candidate then `prepare` everywhere,
+   including middleware, new and existing room instances, and scheduled jobs.
+   Verify both keys are accepted and only the current one is sent. Exclude
+   older writers before changing the sender. A v1 refresh writer cannot
+   safely retry a successor issued under the other key.
+3. Set `switch` to issue with the candidate while accepting both. Check
+   requests in both directions, unrelated-key rejection, existing rooms,
+   profile, history, billing and website and extension refresh after a lost
+   response. The retry window remains ten seconds. Dedicated drain secrets
+   remain separate. While both keys are installed, return all senders to
+   `prepare` for rollback and restart the overlap clock.
+4. Only after the retirement checks below set `next` everywhere. Only the
+   candidate is now accepted. Copy it to the current binding, verify both
+   runtimes, unset the phase, then remove the candidate binding. Never go
+   straight from `switch` to an unset phase with the old current binding.
+   Keep a compatible rollback build and the current data throughout.
+
+Before **each** JWT sender change, pause new OAuth and extension handoffs and
+finish or expire in-flight transactions (up to ten minutes). Verify outstanding
+email and exchange codes. Drain key-derived room-code and uninstall rate windows
+to avoid resetting counters. Check offer reviews, trial protection, shared devices,
+30-minute Free contexts, and jobs before retiring a key. A valid browser marker
+presented to a trial or Free challenge is re-signed without extending its original
+expiry. An inactive browser can keep an older marker for up to a year. Review
+that remaining exposure before retirement. After the last old signature allow
+at least 24 hours plus clock skew for delayed history receipts, and verify
+pending retries, rooms and queues. A changed signer resets that clock.
+
+These bindings do not rotate OAuth provider credentials, email code secrets,
+Web Push subscriptions, payment keys or database access. Track their recovery
+and acceptance separately.
+
 ## Change Checklist
 
 When changing any dashboard variable or secret:
