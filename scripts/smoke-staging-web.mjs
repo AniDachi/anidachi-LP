@@ -140,8 +140,9 @@ async function verifyRoomCodeEntry(stagingCookie) {
   const lookup = await fetchManual("/api/room-code", { ...invalid, headers: { ...json, ...headers } });
   assertStatus(lookup, 400, "Invalid room code");
   assertHeaderIncludes(lookup, "cache-control", "no-store", "Room code lookup");
+  // Reach the handler on both hosts. The staging proxy rejects single-word placeholders at the gate.
   const issue = await fetchManual("/api/rooms/smoke/code", {
-    method: "POST", headers: { authorization: "Bearer invalid" },
+    method: "POST", headers: { authorization: "Bearer invalid.invalid.invalid" },
   });
   assertStatus(issue, 401, "Issue room code with invalid extension session");
   await assertTextIncludes(issue, "unauthorized", "Room code session check");
@@ -229,7 +230,7 @@ async function main() {
 
   const rejected = await fetchManual(STAGING_ACCESS_PATH, {
     method: "POST",
-    headers: { "content-type": "application/x-www-form-urlencoded" },
+    headers: { "content-type": "application/x-www-form-urlencoded", origin: new URL(baseUrl).origin },
     body: formBody({ password: "wrong-password", next: "/" }),
   });
   assertStatus(rejected, 200, "POST staging access with wrong password");
@@ -244,7 +245,7 @@ async function main() {
 
   const accepted = await fetchManual(STAGING_ACCESS_PATH, {
     method: "POST",
-    headers: { "content-type": "application/x-www-form-urlencoded" },
+    headers: { "content-type": "application/x-www-form-urlencoded", origin: new URL(baseUrl).origin },
     body: formBody({ password: accessCode, next: extensionNext }),
   });
   assertStatus(accepted, 303, "POST staging access with correct password");

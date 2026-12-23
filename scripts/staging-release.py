@@ -103,11 +103,55 @@ def select():
 
 
 def stage_header():
-    # Never send the staging password to a redirect or deployment-provided URL.
-    raw = run("curl", "--silent", "--show-error", "--fail", "--max-time", "15",
-              "--dump-header", "-", "--output", "/dev/null", f"{STAGE}/robots.txt?release={time.time_ns()}")
-    matches = re.findall(r"^x-anidachi-staging-commit:\s*([a-f0-9]{40})\s*$", raw, re.M | re.I)
-    return matches[-1] if matches else None
+    # The reverse proxy sets the release ID only for an admitted database and image.
+    # During an orderly restart we may see a 502 before the new gate is ready.
+    try:
+        raw = run("curl", "-q", "--silent", "--show-error", "--fail", "--max-time", "15",
+                  "--dump-header", "-", "--output", "/dev/null", f"{STAGE}/robots.txt?release={time.time_ns()}",
+                  env={"PATH": os.environ["PATH"]})
+    except subprocess.CalledProcessError:
+        return None
+    headers = raw.replace("\r\n", "\n").split("\n\n")[-1]
+    if not re.match(r"^HTTP/\S+ 200(?:\s|$)", headers):
+        return None
+    def values(field):
+        return [line.partition(":")[2].strip() for line in headers.splitlines()
+                if line.partition(":")[0].lower() == field]
+    sha = values("x-anidachi-staging-commit")
+    receipt = values("x-anidachi-staging-release")
+    if (len(sha) != 1 or len(receipt) != 1 or not re.fullmatch("[a-f0-9]{40}", sha[0])
+            or not re.fullmatch("[a-f0-9]{64}", receipt[0])
+            or "noindex" not in ",".join(values("x-robots-tag")).lower()
+            or "no-store" not in ",".join(values("cache-control")).lower()):
+        return None
+    return sha[0], receipt[0]
+
+
+def web_release(sha):
+    """Require this push, its latest attempt and its unexpired immutable artifact."""
+    runs = api(f"actions/runs?head_sha={sha}&event=push&per_page=100")["workflow_runs"]
+    builds = [r for r in runs if r["path"] == ".github/workflows/staging-web.yml"
+              and r["head_sha"] == sha and r["event"] == "push" and r["head_branch"] == "staging"
+              and r["repository"]["full_name"] == REPO and r["head_repository"]["full_name"] == REPO]
+    if not builds:
+        return None
+    job = max(builds, key=lambda r: (r["run_number"], r["run_attempt"]))
+    if job["status"] != "completed":
+        return None
+    if job["conclusion"] != "success":
+        if job["conclusion"] == "cancelled" and branch_tip("staging") != sha:
+            return None
+        raise ValueError("The staging Web package did not succeed")
+    files = api(f"actions/runs/{job['id']}/artifacts?per_page=100")["artifacts"]
+    prefix = f"ovh-staging-{job['id']}-{job['run_attempt']}-"
+    current = [a for a in files if a["name"].startswith(prefix)]
+    if len(current) != 1 or current[0]["expired"] or not re.fullmatch(
+            r"sha256:[a-f0-9]{64}", current[0].get("digest") or ""):
+        raise ValueError("Expected one current staging Web artifact with a digest")
+    release = current[0]["name"][len(prefix):]
+    if not re.fullmatch("[a-f0-9]{64}", release):
+        raise ValueError("Malformed staging Web release ID")
+    return sha, release
 
 
 def successful_run(workflow, sha, dispatch, requested):
@@ -147,17 +191,6 @@ def smoke(*args, env):
     return True
 
 
-def serve_same_content(verified, current):
-    if verified == current:
-        return True
-    if not verified or not re.fullmatch("[a-f0-9]{40}", verified):
-        return False
-    # A tree-identical integration merge can reuse the actual deployment.
-    if subprocess.run(["git", "cat-file", "-e", verified + "^{commit}"], stderr=subprocess.DEVNULL).returncode:
-        return False
-    return ancestor(verified, current) and run("git", "rev-parse", verified + "^{tree}") == run("git", "rev-parse", current + "^{tree}")
-
-
 def verify_live():
     staged = os.environ["GITHUB_SHA"]
     _, branch, topic, paths = feature_at(staged)
@@ -175,25 +208,25 @@ def verify_live():
             raise ValueError("The original staging merge is no longer on the shared branch")
         require_topic_content(main, current, topic)
         workflows = [("ci.yml", False)]
-        if required["db"]:
-            workflows.append(("db-staging.yml", False))
+        # All releases require the running OVH database to match the migration manifest.
         if required["worker"]:
             workflows.append(("deploy-api.yml", True))
         if required["extension"]:
             workflows.append(("build-extension.yml", True))
         checks = [successful_run(w, current, dispatch, requested) for w, dispatch in workflows]
-        served = stage_header()
-        if all(checks) and serve_same_content(served, current):
+        expected = web_release(current) if all(checks) else None
+        if expected and stage_header() == expected:
             # Only trusted staged code runs here, and subprocesses do not receive a GitHub write token.
-            smoke_env = dict(os.environ, STAGING_WEB_HTTP_BASE=STAGE)
-            smoke_env.pop("GH_TOKEN", None)
+            smoke_env = {"PATH": os.environ["PATH"], "STAGING_WEB_HTTP_BASE": STAGE,
+                         "STAGING_ACCESS_CODE": os.environ["STAGING_ACCESS_CODE"]}
             if not smoke("node", "scripts/smoke-staging-web.mjs", env=smoke_env):
                 continue
             if required["worker"] and not smoke("node", "scripts/smoke-worker.mjs", env={"PATH": os.environ["PATH"]}):
                 continue
-            if stage_header() == served and branch_tip("staging") == current:
-                print(f"Topic {topic}, merged at {staged}, tested on staging {current}, served by {served}.")
-                output(accepted=current)
+            if (stage_header() == expected and branch_tip("staging") == current
+                    and branch_tip(branch) == topic and branch_tip("main") == main):
+                print(f"Topic {topic}, merged at {staged}, tested on staging {current}, OVH receipt {expected[1]}.")
+                output(accepted=current, receipt=expected[1])
                 return
         time.sleep(15)
     raise TimeoutError("No successful live staging acceptance for this revision")
@@ -203,7 +236,10 @@ def publish():
     staged = os.environ["GITHUB_SHA"]
     number, branch, topic, _ = feature_at(staged)
     accepted = os.environ["ACCEPTED_SHA"]
-    if not re.fullmatch("[a-f0-9]{40}", accepted) or branch_tip(branch) != topic:
+    release = os.environ["ACCEPTED_RECEIPT"]
+    if (not re.fullmatch("[a-f0-9]{40}", accepted) or not re.fullmatch("[a-f0-9]{64}", release)
+            or branch_tip(branch) != topic or branch_tip("staging") != accepted
+            or stage_header() != (accepted, release)):
         raise ValueError("The tested revision is no longer the topic head")
     body = ("The required **tested-on-staging** and **isolated-release-ci** checks below link to "
             "the live staging and standalone CI evidence for the current commit. "
@@ -228,7 +264,7 @@ def publish():
     receipt = {"ref": topic, "task": "deploy", "environment": "staging-acceptance",
                "description": f"Accepted staging PR #{number} at {accepted[:12]}",
                "auto_merge": False, "required_contexts": [], "production_environment": False,
-               "payload": {"staging_merge": staged, "accepted_staging": accepted, "run": RUN}}
+               "payload": {"staging_merge": staged, "accepted_staging": accepted, "ovh_receipt": release, "run": RUN}}
     prior = api(f"deployments?sha={topic}&environment=staging-acceptance&per_page=100")
     deployment = next((d for d in prior if d.get("task") == "deploy" and d.get("payload") == receipt["payload"]), None)
     if not deployment:

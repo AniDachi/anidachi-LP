@@ -1,5 +1,7 @@
 # Выпуск одной задачи
 
+[Доставка staging на OVH](ovh-staging-delivery.md) описывает проверку сборки, базу и откат. После слияния сверь оба заголовка на `/robots.txt`. Изменения SQL согласуй с владельцем до слияния.
+
 [English guide for the website developer and their AI assistant](independent-releases.en.md)
 
 У каждой задачи своя ветка и свой выпуск. Общий тестовый сайт находится на staging.anidachi.app.
