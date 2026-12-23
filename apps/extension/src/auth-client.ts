@@ -340,6 +340,13 @@ export async function exchangeExtensionAuthCode(
     ? await commitStoredAuthTokensIfCurrent(continuation, tokens)
     : await replaceStoredAuthTokensIfRevision(revision, tokens);
   if (!commit.committed || !commit.current) {
+    // A new login lost to logout or a different login during the exchange.
+    // Revoke only the unused pair issued for this request.
+    if (!continuation && tokens.refreshToken !== commit.current?.refreshToken) {
+      await runRemoteSignOutStage("refresh-token-revocation", () =>
+        revokeExtensionRefreshToken(tokens.refreshToken),
+      );
+    }
     if (commit.current)
       throw new ExtensionAuthTemporarilyUnavailableError(commit.current);
     throw new Error("Extension auth session changed during sign in");
@@ -859,14 +866,19 @@ type WebsiteSessionReconciliationPass = {
 
 let activeWebsiteReconciliation: WebsiteSessionReconciliationPass | null = null;
 let trailingWebsiteReconciliation: WebsiteSessionReconciliationPass | null = null;
+let interactiveSignIn: Promise<ExtensionAuthTokens | null> | null = null;
 
 async function performWebsiteSessionReconciliation(
   options: { adoptIfMissing: boolean },
   dependencies: WebsiteSessionReconciliationDependencies,
 ): Promise<ExtensionAuthTokens | null> {
+  // OAuth sets the website cookie before Chrome returns the interactive code.
+  // Recheck the latest cookie after that exchange, including removals and switches.
+  const login = interactiveSignIn;
+  if (login) await login.catch(() => null);
   const stored = await dependencies.getStored();
   if (!stored) {
-    return options.adoptIfMissing ? dependencies.signInSilently() : null;
+    return options.adoptIfMissing && !login ? dependencies.signInSilently() : null;
   }
 
   const matchResult = await dependencies.ensureMatches(stored);
@@ -989,6 +1001,7 @@ async function runWebsiteAuthFlow(
     transaction.state,
     redirectUri,
   );
+  if (!interactive && interactiveSignIn) return null;
   return exchangeExtensionAuthCode(
     {
       clientId,
@@ -1003,9 +1016,14 @@ async function runWebsiteAuthFlow(
 }
 
 export async function signInWithWebsite(): Promise<ExtensionAuthTokens> {
-  const tokens = await runWebsiteAuthFlow(true);
-  if (!tokens) throw new Error(errorsText().cancelled);
-  return tokens;
+  const login = interactiveSignIn ??= runWebsiteAuthFlow(true);
+  try {
+    const tokens = await login;
+    if (!tokens) throw new Error(errorsText().cancelled);
+    return tokens;
+  } finally {
+    if (interactiveSignIn === login) interactiveSignIn = null;
+  }
 }
 
 /**
@@ -1020,6 +1038,7 @@ export async function signInWithWebsiteSilently(
   recoveryRevision?: string,
   continuation?: ExtensionAuthTokens,
 ): Promise<ExtensionAuthTokens | null> {
+  if (interactiveSignIn) return null;
   try {
     const tokens = await runWebsiteAuthFlow(false, recoveryRevision, continuation);
     recordDiagnosticEvent(
