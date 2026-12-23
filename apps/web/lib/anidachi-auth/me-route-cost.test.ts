@@ -28,8 +28,9 @@ async function database<T>(run: (calls: Call[]) => Promise<T>, options: {
   errorStatus?: number;
   friendProfileMissing?: boolean;
 } = {}) {
-  const prior = { url: process.env.NEXT_PUBLIC_SUPABASE_URL,
+  const prior = { url: process.env.NEXT_PUBLIC_SUPABASE_URL, expiry: process.env.ANIDACHI_DB_TOKEN_EXPIRES_AT,
     key: process.env.SUPABASE_SERVICE_ROLE_KEY, secret: process.env.ANIDACHI_JWT_SECRET, fetch: globalThis.fetch };
+  delete process.env.ANIDACHI_DB_TOKEN_EXPIRES_AT;
   process.env.NEXT_PUBLIC_SUPABASE_URL = "http://supabase.test";
   process.env.SUPABASE_SERVICE_ROLE_KEY = "local-test-key";
   process.env.ANIDACHI_JWT_SECRET = "local-test-jwt-secret";
@@ -82,7 +83,7 @@ async function database<T>(run: (calls: Call[]) => Promise<T>, options: {
   try { return await run(calls); } finally {
     globalThis.fetch = prior.fetch;
     for (const [key, value] of Object.entries({ NEXT_PUBLIC_SUPABASE_URL: prior.url,
-      SUPABASE_SERVICE_ROLE_KEY: prior.key, ANIDACHI_JWT_SECRET: prior.secret })) {
+      SUPABASE_SERVICE_ROLE_KEY: prior.key, ANIDACHI_DB_TOKEN_EXPIRES_AT: prior.expiry, ANIDACHI_JWT_SECRET: prior.secret })) {
       if (value === undefined) delete process.env[key]; else process.env[key] = value;
     }
   }
@@ -106,6 +107,63 @@ test("account response uses one user read and preserves custom public profile", 
     assert.equal(calls.length, 2);
     assert.equal(calls[0].select, "id,email,display_name,avatar_url,plan,site_locale");
     assert.equal(calls[1].select, "user_id,handle,display_name,avatar_url");
+  });
+});
+
+test("an expired rotating database token keeps the same account session retryable", async () => {
+  await database(async (calls) => {
+    const token = await signExtensionAccessToken({ sub: user.id, email: user.email, plan: user.plan });
+    const request = () => GET(new NextRequest("https://staging.anidachi.app/api/me", {
+      headers: { authorization: `Bearer ${token}` },
+    }));
+    assert.equal((await request()).status, 200);
+    process.env.ANIDACHI_DB_TOKEN_EXPIRES_AT = String(Math.floor(Date.now() / 1000));
+    // Cover the interval before the poll removes the token as well as the gap afterwards.
+    for (const retired of [false, true]) {
+      if (retired) delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+      const response = await request();
+      assert.equal(response.status, 503);
+      assert.equal(response.headers.get("retry-after"), "1");
+      assert.equal(response.headers.get("cache-control"), "private, no-store");
+      assert.equal(response.headers.get("set-cookie"), null);
+      assert.deepEqual(await response.json(), { error: "Account temporarily unavailable" });
+    }
+    assert.equal(calls.length, 2);
+    process.env.SUPABASE_SERVICE_ROLE_KEY = "new-local-test-key";
+    process.env.ANIDACHI_DB_TOKEN_EXPIRES_AT = String(Math.floor(Date.now() / 1000) + 3600);
+    const response = await request();
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).user.id, user.id);
+    assert.equal(calls.length, 4);
+  });
+});
+
+test("a missing static key or URL is still a configuration error", async () => {
+  await database(async (calls) => {
+    delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+    for (const expiry of [undefined, "bad", "", "0", "-1", "1.5", "9999999999"]) {
+      if (expiry === undefined) delete process.env.ANIDACHI_DB_TOKEN_EXPIRES_AT;
+      else process.env.ANIDACHI_DB_TOKEN_EXPIRES_AT = expiry;
+      await assert.rejects(account(), /Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY/);
+    }
+    delete process.env.NEXT_PUBLIC_SUPABASE_URL;
+    process.env.ANIDACHI_DB_TOKEN_EXPIRES_AT = "1700000000";
+    await assert.rejects(account(), /Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY/);
+    assert.deepEqual(calls, []);
+  });
+});
+
+test("a token retired between user and profile reads does not trigger a repair", async () => {
+  await database(async (calls) => {
+    const fetchUser = globalThis.fetch;
+    globalThis.fetch = async (input, init) => {
+      const result = await fetchUser(input, init);
+      delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+      process.env.ANIDACHI_DB_TOKEN_EXPIRES_AT = "1700000000";
+      return result;
+    };
+    assert.equal((await account()).status, 503);
+    assert.deepEqual(calls.map(c => [c.table, c.method]), [["users", "GET"]]);
   });
 });
 
