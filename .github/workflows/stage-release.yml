@@ -51,6 +51,7 @@ jobs:
       pull-requests: read
     outputs:
       accepted: ${{ steps.smoke.outputs.accepted }}
+      receipt: ${{ steps.smoke.outputs.receipt }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -85,4 +86,5 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
           ACCEPTED_SHA: ${{ needs.live.outputs.accepted }}
+          ACCEPTED_RECEIPT: ${{ needs.live.outputs.receipt }}
         run: python3 scripts/staging-release.py publish

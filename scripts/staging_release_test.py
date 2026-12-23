@@ -50,7 +50,8 @@ class StagingAcceptance(TestCase):
                         self.assertFalse(gate.successful_run("build-extension.yml", "abc", False, set()))
 
     def test_missing_deployment_revision_cannot_pass(self):
-        self.assertFalse(gate.serve_same_content(None, "a" * 40))
+        with mock.patch.object(gate, "run", return_value="HTTP/2 200\nx-anidachi-staging-commit: " + "a" * 40):
+            self.assertIsNone(gate.stage_header())
 
     def test_a_reverted_topic_is_rejected_even_when_its_commit_is_an_ancestor(self):
         with mock.patch.object(gate.subprocess, "run", return_value=mock.Mock(returncode=0, stdout="would-reintroduce-topic\n")), \

@@ -1,0 +1,41 @@
+name: Package staging Web
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  # The host admits one platform manifest and its exact config.
+  BUILDX_NO_DEFAULT_ATTESTATIONS: '1'
+
+on:
+  push:
+    branches: [staging]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ovh-staging-build
+  cancel-in-progress: true
+
+jobs:
+  package:
+    if: github.repository == 'AniDachi/anidachi-LP' && github.ref == 'refs/heads/staging' && github.ref_protected
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Build one isolated Web image and its database manifest
+        id: build
+        run: python3 -IBu scripts/ovh-staging/build.py
+      - name: Publish a credential-free staging artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ovh-staging-${{ github.run_id }}-${{ github.run_attempt }}-${{ steps.build.outputs.receipt }}
+          path: |
+            delivery/web.tar.gz
+            delivery/release.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1

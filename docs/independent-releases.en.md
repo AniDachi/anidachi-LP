@@ -1,5 +1,7 @@
 # Release an SEO change
 
+See [staging delivery on OVH](ovh-staging-delivery.md) for build checks, database changes and recovery. Check both headers on `/robots.txt` after merging. Coordinate SQL changes with the owner before merging.
+
 You can ship a website change while another developer is still working on the Prime extension. You share a staging site, and each task has its own release pull request (PR).
 
 Use your own GitHub account with **Write** access to the repository. Get the staging password through the team password manager.
