@@ -31,7 +31,13 @@ password-gated and noindex.
 - [ ] Confirm debug info points at staging web/API/WS bases.
 - [ ] Confirm permissions are narrow unless using the explicit broad local build.
 - [ ] Load the artifact in a clean Chrome profile.
-- [ ] Sign in from the extension.
+- [ ] Start sign-in from the extension. Click twice while the website cookie
+      changes. Check that both clicks reach the same account and create one
+      extension session.
+- [ ] Sign out before the response arrives. The extension stays signed out,
+      and the discarded refresh token cannot be used again.
+- [ ] Cancel the dialog and sign in on the website. Verify that the extension
+      can still pick up the new session.
 
 ## Room / P2P
 
