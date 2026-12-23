@@ -1,3 +1,4 @@
+import { internalKeys } from "./service-keys";
 import { internalServiceAuthorization } from "@/lib/internal-service-auth";
 import {
   EMPTY_ROOM_TIMEOUT_MS,
@@ -131,7 +132,7 @@ export async function syncRoomEndToWorker(
   } = {},
 ): Promise<RoomEndSyncResult> {
   const baseUrl = options.baseUrl ?? process.env.ANIDACHI_API_INTERNAL_BASE_URL;
-  const secret = options.secret ?? process.env.ANIDACHI_INTERNAL_API_SECRET;
+  const secret = options.secret ?? internalKeys().active;
 	if (!baseUrl || !secret)
 		throw new Error("Room lifecycle Worker synchronization is not configured");
   const response = await (options.fetch ?? fetch)(
@@ -189,7 +190,7 @@ export async function syncParticipantDepartureToWorker(
 ): Promise<RoomDepartureAcknowledgement> {
   const parsed = InternalRoomDepartureCommandSchema.parse(command);
   const baseUrl = options.baseUrl ?? process.env.ANIDACHI_API_INTERNAL_BASE_URL;
-  const secret = options.secret ?? process.env.ANIDACHI_INTERNAL_API_SECRET;
+  const secret = options.secret ?? internalKeys().active;
   if (!baseUrl || !secret) {
 		throw new Error(
 			"Participant departure Worker synchronization is not configured",
@@ -234,7 +235,7 @@ export async function syncParticipantDetachToWorker(
 ): Promise<RoomDetachAcknowledgement> {
   const parsed = InternalRoomDetachCommandSchema.parse(command);
   const baseUrl = options.baseUrl ?? process.env.ANIDACHI_API_INTERNAL_BASE_URL;
-  const secret = options.secret ?? process.env.ANIDACHI_INTERNAL_API_SECRET;
+  const secret = options.secret ?? internalKeys().active;
   if (!baseUrl || !secret) {
     throw new Error(
       "Participant detach Worker synchronization is not configured",

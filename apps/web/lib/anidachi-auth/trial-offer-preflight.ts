@@ -1,3 +1,4 @@
+import { jwtKeys } from "./service-keys";
 import { type NextRequest, NextResponse } from "next/server";
 import { BILLING_OWNER_HEADER } from "../billing-view";
 import type { PricingOffer } from "../pricing-offer";
@@ -109,7 +110,7 @@ export function createTrialOfferHandler(deps: Deps = {}) {
 			const tokens = (
 				deps.tokens ??
 				((o) =>
-					createTrialAbuseTokens(process.env.ANIDACHI_JWT_SECRET ?? "", o))
+					createTrialAbuseTokens(jwtKeys(), o))
 			)(origin);
 			let markers: TrialAbuseMarkers;
 			try {

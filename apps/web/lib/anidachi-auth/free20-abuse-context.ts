@@ -1,3 +1,4 @@
+import { jwtKeys } from "./service-keys";
 import {
 	ACCOUNT_HOSTING_OWNER_HEADER,
 	FREE20_CONTEXT_HEADER,
@@ -23,7 +24,7 @@ export function free20AllowedOrigin(
 	);
 }
 export function free20ServerTokens(origin = getResolvedSiteOrigin()) {
-	return createFree20AbuseTokens(process.env.ANIDACHI_JWT_SECRET ?? "", origin);
+	return createFree20AbuseTokens(jwtKeys(), origin);
 }
 /** Invalid/missing evidence is passed as absent to canonical SQL: paid owners and
  * guests bypass proof there, while free admission receives CONTEXT_REQUIRED. */

@@ -1,3 +1,4 @@
+import { internalKeys } from "./internal-auth";
 import { RoomScheduleResultSchema } from "@anidachi/protocol";
 import type { Env } from "./index";
 import { probeRecoveryBatch, recoverRooms } from "./room-recovery";
@@ -49,7 +50,7 @@ export async function runRoomSchedule(env: Partial<Env>): Promise<void> {
   async function readResults() {
     const response = await fetch(url, {
       method: "POST", redirect: "manual", signal: controller.signal,
-      headers: { Authorization: "Bearer " + env.ANIDACHI_INTERNAL_API_SECRET },
+      headers: { Authorization: "Bearer " + internalKeys(env).active },
     });
     if (controller.signal.aborted) return;
     reader = response.body?.getReader();

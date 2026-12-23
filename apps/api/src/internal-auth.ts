@@ -1,13 +1,17 @@
+import { matchesServiceBearer, selectServiceKeys } from "@anidachi/protocol";
+import type { InternalWebLifecycleEnv } from "./internal-web-client";
+
+export function internalKeys(env: InternalWebLifecycleEnv) {
+  return selectServiceKeys(
+    env.ANIDACHI_INTERNAL_API_SECRET,
+    env.ANIDACHI_INTERNAL_API_SECRET_NEXT,
+    env.ANIDACHI_INTERNAL_API_ROTATION,
+  );
+}
+
 export function hasValidInternalAuthorization(
   authorization: string | null,
-  secret: string | undefined,
+  env: InternalWebLifecycleEnv,
 ): boolean {
-  if (!secret || !authorization?.startsWith("Bearer ")) return false;
-  const provided = authorization.slice("Bearer ".length);
-  if (provided.length !== secret.length) return false;
-  let difference = 0;
-  for (let index = 0; index < secret.length; index += 1) {
-    difference |= provided.charCodeAt(index) ^ secret.charCodeAt(index);
-  }
-  return difference === 0;
+  return matchesServiceBearer(authorization, internalKeys(env));
 }

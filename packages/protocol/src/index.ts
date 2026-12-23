@@ -1,5 +1,6 @@
 export * from "./account";
 export * from "./auth";
+export * from "./service-keys";
 export * from "./limits";
 export * from "./room-lifecycle";
 export * from "./room-session";

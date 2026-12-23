@@ -1,3 +1,4 @@
+import { internalKeys } from "./internal-auth";
 import type { Env } from "./index";
 
 export type SchedulerEnv = Pick<
@@ -6,13 +7,15 @@ export type SchedulerEnv = Pick<
 	| "ANIDACHI_ENV"
 	| "ANIDACHI_WEB_INTERNAL_BASE_URL"
 	| "ANIDACHI_INTERNAL_API_SECRET"
+	| "ANIDACHI_INTERNAL_API_SECRET_NEXT"
+	| "ANIDACHI_INTERNAL_API_ROTATION"
 >;
 const DRAIN_TIMEOUT_MS = 40_000;
 const MAX_ACKNOWLEDGEMENT_BYTES = 1024;
 
 export function canonicalWebOrigin(env: SchedulerEnv): string {
 	const base = env.ANIDACHI_WEB_INTERNAL_BASE_URL;
-	if (!base || !env.ANIDACHI_INTERNAL_API_SECRET)
+	if (!base || !internalKeys(env).active)
 		throw new Error("invalid_config");
 	const canonical =
 		env.ANIDACHI_ENV === "staging"
@@ -75,7 +78,7 @@ export async function drainScheduledOutbox(
 					method: "POST",
 					redirect: "manual",
 					headers: {
-						Authorization: `Bearer ${env.ANIDACHI_INTERNAL_API_SECRET}`,
+						Authorization: `Bearer ${internalKeys(env).active}`,
 					},
 					signal: controller.signal,
 				});

@@ -1,4 +1,4 @@
-import { getJwtSecret } from "./jwt";
+import { jwtKeys } from "./service-keys";
 import { getPricingOffer } from "./pricing-offer";
 import { createStripeClient } from "./stripe-env";
 import { subscriptionCheckoutService } from "./subscription-checkout-server";
@@ -15,9 +15,12 @@ import {
 
 export function uninstallService() {
 	const stripe = createStripeClient();
+	const keys = jwtKeys();
+	const encoder = new TextEncoder();
 	return createUninstallService({
 		stripe,
-		secret: getJwtSecret(),
+		secret: encoder.encode(keys.active),
+		alternateSecret: keys.alternate ? encoder.encode(keys.alternate) : undefined,
 		config: uninstallCampaignConfig,
 		catalog: (priceId) => readUninstallCatalog(stripe, priceId),
 		purchaseOffer: getPricingOffer,

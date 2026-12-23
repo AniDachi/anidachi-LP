@@ -2,7 +2,8 @@ import {
 	RoomMediaCapabilityLeaseSchema,
 	type RoomMediaCapabilityLease,
 } from "@anidachi/protocol";
-import { SignJWT, jwtVerify, type JWTPayload } from "jose";
+import { jwtKeys } from "./service-keys";
+import { errors, SignJWT, jwtVerify, type JWTVerifyOptions, type JWTPayload } from "jose";
 import {
   ROOM_TOKEN_AUDIENCE,
   ROOM_TOKEN_ISSUER,
@@ -22,9 +23,24 @@ export const WEBSITE_ACCESS_AUDIENCE = "anidachi-web";
 export const WEBSITE_ACCESS_TYPE = "website_access";
 
 export function getJwtSecret(): Uint8Array {
-  const secret = process.env.ANIDACHI_JWT_SECRET;
-  if (!secret) throw new Error("ANIDACHI_JWT_SECRET is not set");
-  return new TextEncoder().encode(secret);
+  return new TextEncoder().encode(jwtKeys().active);
+}
+
+export async function verifySignedJwt(
+  token: string,
+  options: JWTVerifyOptions,
+  override?: Uint8Array,
+) {
+  if (override !== undefined) return jwtVerify(token, override, options);
+  const keys = jwtKeys();
+  const encoder = new TextEncoder();
+  try {
+    return await jwtVerify(token, encoder.encode(keys.active), options);
+  } catch (error) {
+    if (!keys.alternate || !(error instanceof errors.JWSSignatureVerificationFailed))
+      throw error;
+    return jwtVerify(token, encoder.encode(keys.alternate), options);
+  }
 }
 
 // ---------- Access token ----------
@@ -56,7 +72,7 @@ export async function verifyAccessToken(
 	token: string,
 ): Promise<AccessTokenPayload | null> {
   try {
-    const { payload } = await jwtVerify(token, getJwtSecret(), {
+    const { payload } = await verifySignedJwt(token, {
       algorithms: ["HS256"],
       issuer: ANIDACHI_AUTH_ISSUER,
       audience: WEBSITE_ACCESS_AUDIENCE,
@@ -141,7 +157,7 @@ export async function verifyRoomToken(
 	token: string,
 ): Promise<RoomTokenPayload | null> {
   try {
-    const { payload } = await jwtVerify(token, getJwtSecret(), {
+    const { payload } = await verifySignedJwt(token, {
       algorithms: ["HS256"],
       issuer: ROOM_TOKEN_ISSUER,
       audience: ROOM_TOKEN_AUDIENCE,
