@@ -694,3 +694,142 @@ index 057f7ebf2d5b53d1b5d265445685ad8fd12a12c3..a2f442e11193d2a1d86e3b9d10542c15
 +	if (typeof data.id !== "string" || !data.id)
 +		throw new Error("Email delivery unavailable");
 +}
+diff --git a/apps/web/lib/hbomax-history-poster.ts b/apps/web/lib/hbomax-history-poster.ts
+index d9405f9ca136eb08933a0bd89b8a76168602c9a8..3064a770e60e27e0fa8be96497d005e50cb5efff 100644
+--- a/apps/web/lib/hbomax-history-poster.ts
++++ b/apps/web/lib/hbomax-history-poster.ts
+@@ -1,3 +1,4 @@
++import { catalogFetch } from "./ovh-catalog";
+ import { HBO_MAX_ORIGIN } from "@anidachi/protocol";
+
+ const imageOrigin = "https://beam-images.warnermediacdn.com";
+@@ -49,7 +50,7 @@ async function storefrontPage(path: string, signal: AbortSignal, request: typeof
+   }
+ }
+
+-export async function resolveHboMaxHistoryPoster(kind: "series" | "movie", id: string, request = fetch) {
++export async function resolveHboMaxHistoryPoster(kind: "series" | "movie", id: string, request = catalogFetch) {
+   const path = `/${kind === "series" ? "show" : "movie"}/${id}`;
+   const signal = AbortSignal.timeout(10000);
+   const html = await storefrontPage(path, signal, request);
+diff --git a/apps/web/lib/history-title-portraits.ts b/apps/web/lib/history-title-portraits.ts
+index 1ca293b1962a7cc1c91e892dd854c8f0f7cd97a5..5968f59cdda75d6d5d718d0104dbdef68c26b1a6 100644
+--- a/apps/web/lib/history-title-portraits.ts
++++ b/apps/web/lib/history-title-portraits.ts
+@@ -1,3 +1,4 @@
++import { catalogFetch } from "./ovh-catalog";
+ import { disneyCatalogPortrait, type WatchHistoryResponse } from "@anidachi/protocol";
+ import { unstable_cache } from "next/cache";
+ import { pressPortrait, studioMoviePortrait, titleSlug, type DisneyPressTitle } from "./disney-press-portrait";
+@@ -80,7 +81,7 @@ function disneyStorefrontTitle(html: string, id: string): DisneyPressTitle | nul
+   return slug && slug.length <= 160 ? { slug, synopsis: typeof synopsis === "string" ? synopsis : "", year } : null;
+ }
+
+-export async function resolveHistoryPortrait(key: string, request = fetch, titleHint = "") {
++export async function resolveHistoryPortrait(key: string, request = catalogFetch, titleHint = "") {
+   const netflix = netflixKey.exec(key);
+   if (netflix) {
+     const page = await readPage("https://media.netflix.com/en/only-on-netflix/" + netflix[1], request, AbortSignal.timeout(4200));
+@@ -119,7 +120,7 @@ export async function resolveHistoryPortrait(key: string, request = fetch, title
+ }
+
+ const cachedNetflix = unstable_cache(resolveHistoryPortrait, ["history-netflix-portrait-v1"], { revalidate: 86400 });
+-const discoverDisney = unstable_cache((key: string, hint: string) => resolveHistoryPortrait(key, fetch, hint),
++const discoverDisney = unstable_cache((key: string, hint: string) => resolveHistoryPortrait(key, catalogFetch, hint),
+   ["history-disney-portrait-v3"], { revalidate: 300 });
+
+ async function publisherPortrait(key: string, hint: string) {
+diff --git a/apps/web/lib/ovh-catalog.test.ts b/apps/web/lib/ovh-catalog.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..b88335d4538984d46585ff3b8e9ae847c8bf6510
+--- /dev/null
++++ b/apps/web/lib/ovh-catalog.test.ts
+@@ -0,0 +1,40 @@
++import assert from "node:assert/strict";
++import test from "node:test";
++import { catalogFetch } from "./ovh-catalog";
++
++test("only public poster paths reach the private staging relay", async (t) => {
++  const env = {
++    VERCEL_ENV: "preview", NEXT_PUBLIC_SITE_URL: "https://staging.anidachi.app",
++    ANIDACHI_STAGING_GATE_ENABLED: "true", NEXT_PUBLIC_ROBOTS_NOINDEX: "true",
++    ANIDACHI_STAGING_ROUTE: "ovh",
++  };
++  const original = { ...process.env };
++  t.after(() => { process.env = original; });
++  Object.assign(process.env, env);
++  const received: string[] = [];
++  t.mock.method(globalThis, "fetch", async (input: string, init: RequestInit) => {
++    const request = new Request(input, init);
++    assert.equal(request.method, "GET");
++    assert.equal(request.cache, "no-store");
++    assert.equal(request.redirect, "manual");
++    assert.deepEqual(Array.from(request.headers.keys()), []);
++    received.push(request.url);
++    return new Response("fixture");
++  });
++
++  const base = "https://v3.sg.media-imdb.com/suggestion/x/Test%20Series.json";
++  const manual = { redirect: "manual" } as const;
++  await catalogFetch(base + "?ref=ignore#fragment", {
++    ...manual, headers: { Authorization: "test-only", Cookie: "fixture=yes" },
++  });
++  for (const input of [
++    "https://example.org/", "https://www.hbomax.com.example.org/show/example",
++    "https://user@www.primevideo.com/", "http://media.netflix.com/",
++    "https://www.hulu.com:9443/", "https://127.0.0.1/",
++  ]) await assert.rejects(catalogFetch(input, manual));
++  await assert.rejects(catalogFetch(base, { ...manual, method: "POST" }));
++  await assert.rejects(catalogFetch(base, { redirect: "follow" }));
++  delete process.env.ANIDACHI_STAGING_ROUTE;
++  await assert.rejects(catalogFetch(base, manual));
++  assert.deepEqual(received, ["http://127.0.0.1:18787/catalog/v3.sg.media-imdb.com/suggestion/x/Test%20Series.json"]);
++});
+diff --git a/apps/web/lib/ovh-catalog.ts b/apps/web/lib/ovh-catalog.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..dce61832ecb9e8397ece1ddb49c76b90982d5296
+--- /dev/null
++++ b/apps/web/lib/ovh-catalog.ts
+@@ -0,0 +1,24 @@
++import { validStagingRoute } from "./ovh-auth-transport";
++
++// Kept in the OVH build adapter. The loopback relay validates each catalogue
++// path against its own fixed upstream and sends no account headers or cookies.
++const catalogues = new Set([
++  "media.netflix.com", "www.disneyplus.com", "www.hulu.com", "press.hulu.com",
++  "press.disneyplus.com", "movies.disney.com", "www.20thcenturystudios.com",
++  "www.hbomax.com", "www.primevideo.com", "v3.sg.media-imdb.com",
++]);
++
++export const catalogFetch: typeof fetch = async (input, init) => {
++  if (!validStagingRoute() || typeof input !== "string" || (init?.method ?? "GET") !== "GET"
++    || init?.body != null || (init?.redirect !== "manual" && init?.redirect !== "error")) {
++    throw new Error("Unexpected catalogue request");
++  }
++  const url = new URL(input);
++  if (url.protocol !== "https:" || url.port || url.username || url.password || !catalogues.has(url.hostname)) {
++    throw new Error("Unexpected catalogue origin");
++  }
++  // Only the path identifies the title. Drop tracking parameters from redirects.
++  return fetch("http://127.0.0.1:18787/catalog/" + url.hostname + url.pathname, {
++    redirect: init.redirect, cache: "no-store", signal: init.signal,
++  });
++};
+diff --git a/apps/web/lib/prime-history-poster.ts b/apps/web/lib/prime-history-poster.ts
+index 1d230c636265855caeb2d0c489cb3e705cf85f14..b5d819d57c5b58ad05f30d9be422f00da7710cf3 100644
+--- a/apps/web/lib/prime-history-poster.ts
++++ b/apps/web/lib/prime-history-poster.ts
+@@ -1,3 +1,4 @@
++import { catalogFetch } from "./ovh-catalog";
+ import { isPrimeHistoryPosterKey, isPrimeHistoryPosterUrl } from "@anidachi/protocol";
+
+ function record(value: unknown): Record<string, unknown> {
+@@ -34,7 +35,7 @@ function normalize(value: string) {
+   return value.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+ }
+
+-export async function resolvePrimeHistoryPoster(key: string, request = fetch) {
++export async function resolvePrimeHistoryPoster(key: string, request = catalogFetch) {
+   if (!isPrimeHistoryPosterKey(key)) return null;
+   const [, kind, id] = key.split(":");
+   const signal = AbortSignal.timeout(8000);
