@@ -3,13 +3,21 @@
 This document lists where Anidachi runtime configuration lives. It records names,
 owners, and verification steps only. Do not add secret values.
 
+## Shared staging on OVH
+
+| Owner | Configuration | How to verify |
+| --- | --- | --- |
+| GitHub Actions | The staging build includes the staging URL, noindex and the OVH adapter. Keep runtime credentials on the host. | Match the commit and receipt on `/robots.txt` against the accepted artifact before and after testing. |
+| OVH owner | PostgreSQL through private PostgREST, a separate private R2 CRM and encrypted recovery copies. Keep the direct Web pool disabled. | Check the ledger before replacement. Test account and history reads and a synthetic form with the owner. Web rollback preserves the current data. |
+| OVH owner and staging Worker | Distinct staging session, internal API and notification credentials. Only the public VAPID key goes into the extension. | Exercise sign-in and renewal, a room lifecycle and an opted-in test installation. Keep old subscriptions with a different key out of test sends. |
+| Staging service owners | Dedicated Google and Discord clients, approved test recipients, restricted Resend and Stripe Sandbox credentials. | Verify the account after each login and check the Sandbox event and resulting entitlement. Keep live analytics and payment credentials off staging. |
+
+For a SQL change follow the [staging procedure](development-environments.md#data-and-releases) before merge. Historical Preview and Supabase staging settings below are retained for context only. Do not re-enable those writers or copy their tokens to OVH.
+
 ## Principles
 
-- Secrets live in provider dashboards, not git.
-- Public environment variables may be named here, but sensitive values are never
-  pasted into docs, PRs, issues, or chat.
-- Changing an environment variable affects only new deployments. Trigger or wait
-  for a fresh deployment before testing.
+- Keep secrets in the owning host or provider's protected configuration. Only variable names belong in this guide.
+- Build-time settings require a rebuild. After a runtime rotation, check the effective setting through the affected feature without logging the value.
 - Staging and production must never accidentally share runtime endpoints.
 
 ## Rotating database credential on OVH
@@ -30,56 +38,62 @@ loader together when rolling back.
 
 Project: Anidachi web app.
 
+Vercel hosts the public website.
+
+### Web settings by environment
+
+The table includes shared variable names whose staging values are supplied by the OVH build or runtime. The word `preview` in a runtime compatibility check is independent of where the site runs.
+
 | Variable | Environment | Purpose | Verification |
 | --- | --- | --- | --- |
-| `ANIDACHI_WEB_POOL_ENABLED` | Production and separately Preview / exact branch `staging` | Only `1` routes selected server queries through the shared transaction pooler. All other values keep HTTP. | Follow [pooler rollout and rollback](web-pooler.md). |
-| `ANIDACHI_WEB_POOL_PASSWORD` | Sensitive, server only, independent values for Production and Preview / exact branch `staging` | Independent password for the restricted database login | Verify an isolated account and role statistics in the matching database. |
-| `ANIDACHI_EMAIL_LOGIN_ENABLED` | Preview / exact branch `staging` only; production needs separate approval | Exact `true` exposes email-code sign-in after additive migration `20261115125300`; absent/false leaves Google/Discord available | Code request/verification and unchanged account ID on staging; disable and redeploy to roll back |
-| `RESEND_API_KEY` | Server-only sensitive variable, Preview / exact branch `staging` | Sending-only key restricted to `anidachi.app`; sender is `AniDachi <notifications@anidachi.app>` | Accepted delivery without exposing recipient/code/provider responses in logs; no click/open tracking |
-| `ANIDACHI_EMAIL_OTP_SECRET` | Server-only sensitive variable, Preview / exact branch `staging` | Independent random HMAC secret (at least 32 characters) for code/browser/IP/email hashes | Wrong, expired and reused codes rejected; rotation invalidates pending challenges only |
+| `ANIDACHI_WEB_POOL_ENABLED` | Production only for the hosted pool | Only `1` routes selected server queries through the shared transaction pooler. All other values keep HTTP. | Follow [pooler rollout and rollback](web-pooler.md). |
+| `ANIDACHI_WEB_POOL_PASSWORD` | Production pool, server only | Independent password for the restricted database login | Verify an isolated account and role statistics in the matching database. |
+| `ANIDACHI_EMAIL_LOGIN_ENABLED` | Separate Web runtimes | Exact `true` exposes email-code sign-in after additive migration `20261115125300`; absent/false leaves Google/Discord available | Code request/verification and unchanged account ID on staging; disable and redeploy to roll back |
+| `RESEND_API_KEY` | Server only, separate keys per environment | Sending-only key restricted to `anidachi.app`; sender is `AniDachi <notifications@anidachi.app>` | Accepted delivery without exposing recipient/code/provider responses in logs; no click/open tracking |
+| `ANIDACHI_EMAIL_OTP_SECRET` | Server only, independent secrets | Independent random HMAC secret (at least 32 characters) for code/browser/IP/email hashes | Wrong, expired and reused codes rejected; rotation invalidates pending challenges only |
 | `NEXT_PUBLIC_SITE_URL` | Production-only variable, split from shared Preview scope on November 7 | Canonical public and browser-context origin, exactly `https://www.anidachi.app` | Verify deployed canonical metadata and same-origin `/api/me/free20-context`: 401 without login, not origin-rejection 403. Preserve the exact staging override; redeploy after changes |
-| `NEXT_PUBLIC_SITE_URL` | Preview / `staging` | Staging public site URL, expected `https://staging.anidachi.app` | Load staging after password gate |
+| `NEXT_PUBLIC_SITE_URL` | OVH staging build | Staging origin, expected `https://staging.anidachi.app` | Load staging after password gate |
 | `ANIDACHI_EXTENSION_CLIENT_ID` | Production | Public approved store/ZIP identity `gpkolofebdhfpapbbgdkdkmlmjfidgmn` | After deployment, only this client's exact Chromium `/auth` and `/logout` callbacks are accepted; mismatched clients/paths remain rejected |
-| `ANIDACHI_EXTENSION_CLIENT_ID` | Preview / exact branch `staging` | Public unpacked staging identity `ndkfphbchhfephdodcpehdcoclojagje` | Staging login stays bound to its own identity; production ID is not accepted |
-| `NEXT_PUBLIC_ROBOTS_NOINDEX` | Preview / `staging` | Forces noindex behavior on staging | Check `robots.txt` and `X-Robots-Tag` |
-| `ANIDACHI_STAGING_GATE_ENABLED` | Preview / `staging` | Enables app-level staging password gate | Unauthenticated staging request shows gate |
-| `ANIDACHI_STAGING_GATE_PASSWORD_SHA256` | Preview / `staging` | Hash of staging access password | Gate accepts known password, rejects wrong password |
-| `ANIDACHI_STAGING_GATE_COOKIE_SECRET` | Preview / `staging` | Signs staging access cookie | Gate cookie persists in same browser |
-| `ANIDACHI_API_INTERNAL_BASE_URL` | Preview / `staging` | Server-only Worker origin, expected `https://anidachi-api-staging.vladislav-gul7.workers.dev` | Host room end succeeds and the Worker receives `/internal/rooms/:roomId/end` |
+| `ANIDACHI_EXTENSION_CLIENT_ID` | OVH staging | Public unpacked staging identity `ndkfphbchhfephdodcpehdcoclojagje` | Staging login stays bound to its own identity; production ID is not accepted |
+| `NEXT_PUBLIC_ROBOTS_NOINDEX` | OVH staging build | Forces noindex behavior on staging | Check `robots.txt` and `X-Robots-Tag` |
+| `ANIDACHI_STAGING_GATE_ENABLED` | OVH staging | Enables app-level staging password gate | Unauthenticated staging request shows gate |
+| `ANIDACHI_STAGING_GATE_PASSWORD_SHA256` | OVH staging | Hash of staging access password | Gate accepts known password, rejects wrong password |
+| `ANIDACHI_STAGING_GATE_COOKIE_SECRET` | OVH staging | Signs staging access cookie | Gate cookie persists in same browser |
+| `ANIDACHI_API_INTERNAL_BASE_URL` | OVH staging | Server-only Worker origin, expected `https://anidachi-api-staging.vladislav-gul7.workers.dev` | Host room end succeeds and the Worker receives `/internal/rooms/:roomId/end` |
 | `ANIDACHI_API_INTERNAL_BASE_URL` | Production | Server-only Worker origin, expected `https://anidachi-api-production.vladislav-gul7.workers.dev` | Production host room end reaches the production Worker, never staging |
-| `ANIDACHI_INTERNAL_API_SECRET` | Production / Preview `staging` | Authenticates Web/Worker room lifecycle calls and invitation-outbox recovery; use a distinct matching value in both runtimes per environment | Host room end completes without `ROOM_END_SYNC_FAILED`; authenticated recovery acknowledges a bounded drain; unauthenticated internal requests return `401` |
-| `ANIDACHI_FREE20_ACCOUNTING_ENABLED` | Independent Production and Preview / exact branch `staging`; broad Preview excluded | Exact `true` enables Web Free20 admission, status/warning and credentialed accounting/refresh paths; SQL policy and durable daily-room marker also required | Production enabled November 7 after schema and compatible runtime delivery, then SQL revision 4 activation. Missing/other value fails closed. Follow the [production receipt](releases/free20/production-preparation-2026-11-06.md#production-launch-receipt-november-7-2026); never blindly disable accounting for unsettled rooms |
-| `ANIDACHI_FREE20_ABUSE_ENABLED` | Independent Production and Preview / exact branch `staging`; broad Preview excluded | Exact `true` enables signed context and v5 callers, reusing existing environment-specific cookie/installation and internal credentials; no new Worker abuse flag | Staging revision 5 and production revision 4 have both gates enabled after canonical-origin and compatible-runtime checks. SQL independently fences admission including old RPCs. Missing/other value keeps enrollment unavailable; protected rooms retain accounting after admission enforcement is disabled |
-| `ANIDACHI_TRIAL_EVENT_DRAIN_SECRET` | Candidate: Preview / exact branch `staging`; Production only after separate approval | Dedicated analytics-drain bearer, same environment's Vault name `anidachi_trial_event_drain_secret`. Distinct from room/notification credentials. Never include in Worker or clients | Missing/wrong bearer fails before DB access; initially disabled private scheduler; verify canonical environment and AniDachi Amplitude project `813335` before enabling |
-| `ANIDACHI_NOTIFICATION_DRAIN_SECRET` | Preview / exact branch `staging`; production only after separate promotion | Dedicated server-only authority for the notification drain; same environment's value is stored in Vault as `anidachi_notification_drain_secret`. Never reuse the room/internal secret | Missing/wrong bearer fails before database access; dedicated bearer works only at the drain, not room callbacks; verify after a new web deployment |
-| `ANIDACHI_HOSTING_CUTOVER_DRAIN_SECRET` | Planned Preview / exact branch `staging`, then separately Production | Server-only cutover-drain authority; matching same-environment Vault name `anidachi_hosting_cutover_drain_secret`. Distinct from room and notification keys; never put in Worker or extension | New Web drain accepts only this bearer; room admission rejects it; private SQL recovery remains disabled until verified. Not configured remotely by the local implementation |
-| `ANIDACHI_VAPID_SUBJECT` | Production / Preview `staging` | Server-side contact identity for existing Web Push delivery | Complete VAPID configuration is accepted; unavailable configuration leaves observable retry work |
-| `ANIDACHI_VAPID_PUBLIC_KEY` | Production / Preview `staging` | Public application-server key used by extension push subscription registration | Registered extension subscription and server delivery use the same environment's key |
-| `ANIDACHI_VAPID_PRIVATE_KEY` | Production / Preview `staging` | Server-only Web Push signing key; never include in Worker, extension or browser bundles | Controlled staging invitation records provider acceptance without logging key material |
-| `KREATLI_CRM_PASSWORD` | Production / Preview as needed | Internal CRM access | CRM login works only for authorized users |
-| `KREATLI_CRM_SESSION_SECRET` | Production / Preview as needed | Internal CRM session signing | CRM session survives refresh |
-| `KREATLI_CRM_BLOB_READ_WRITE_TOKEN` | Production / Preview `staging` | Server-only authority for the existing private `kreatli-crm/*` data objects used by the waitlist and public forms | `/api/waitlist-stats` returns the durable nonzero count; a controlled form submission persists across a fresh deployment |
-| `KREATLI_CRM_BLOB_STORE_ID` + `VERCEL_OIDC_TOKEN` | Production / Preview `staging` (optional alternative) | OIDC form of the same CRM-only private Blob authority; do not configure it together with an unrelated store | Origin-fresh read and conditional ETag write succeed against the intended private store |
-| `STRIPE_SECRET_KEY_TEST` | Preview / `staging`, Development | Server-only Stripe sandbox key. Must start with `sk_test_` | Staging checkout creates a test Checkout Session |
+| `ANIDACHI_INTERNAL_API_SECRET` | Separate per environment | Authenticates Web/Worker room lifecycle calls and invitation-outbox recovery; use a distinct matching value in both runtimes per environment | Host room end completes without `ROOM_END_SYNC_FAILED`; authenticated recovery acknowledges a bounded drain; unauthenticated internal requests return `401` |
+| `ANIDACHI_FREE20_ACCOUNTING_ENABLED` | Separate per environment | Exact `true` enables Web Free20 admission, status/warning and credentialed accounting/refresh paths; SQL policy and durable daily-room marker also required | Production enabled November 7 after schema and compatible runtime delivery, then SQL revision 4 activation. Missing/other value fails closed. Follow the [production receipt](releases/free20/production-preparation-2026-11-06.md#production-launch-receipt-november-7-2026); never blindly disable accounting for unsettled rooms |
+| `ANIDACHI_FREE20_ABUSE_ENABLED` | Separate per environment | Exact `true` enables signed context and v5 callers, reusing existing environment-specific cookie/installation and internal credentials; no new Worker abuse flag | Staging revision 5 and production revision 4 have both gates enabled after canonical-origin and compatible-runtime checks. SQL independently fences admission including old RPCs. Missing/other value keeps enrollment unavailable; protected rooms retain accounting after admission enforcement is disabled |
+| `ANIDACHI_TRIAL_EVENT_DRAIN_SECRET` | Hosted scheduler only, subject to approval | Dedicated analytics-drain bearer, same environment's Vault name `anidachi_trial_event_drain_secret`. Distinct from room/notification credentials. Never include in Worker or clients | Missing/wrong bearer fails before DB access; initially disabled private scheduler; verify canonical environment and AniDachi Amplitude project `813335` before enabling |
+| `ANIDACHI_NOTIFICATION_DRAIN_SECRET` | Hosted scheduler only, subject to approval | Dedicated server-only authority for the notification drain; same environment's value is stored in Vault as `anidachi_notification_drain_secret`. Never reuse the room/internal secret | Missing/wrong bearer fails before database access; dedicated bearer works only at the drain, not room callbacks; verify after a new web deployment |
+| `ANIDACHI_HOSTING_CUTOVER_DRAIN_SECRET` | Hosted scheduler only, subject to approval | Server-only cutover-drain authority; matching same-environment Vault name `anidachi_hosting_cutover_drain_secret`. Distinct from room and notification keys; never put in Worker or extension | New Web drain accepts only this bearer; room admission rejects it; private SQL recovery remains disabled until verified. Not configured remotely by the local implementation |
+| `ANIDACHI_VAPID_SUBJECT` | Each Web runtime independently | Server-side contact identity for existing Web Push delivery | Complete VAPID configuration is accepted; unavailable configuration leaves observable retry work |
+| `ANIDACHI_VAPID_PUBLIC_KEY` | Each Web runtime independently | Public application-server key used by extension push subscription registration | Registered extension subscription and server delivery use the same environment's key |
+| `ANIDACHI_VAPID_PRIVATE_KEY` | Each Web runtime independently | Server-only Web Push signing key; never include in Worker, extension or browser bundles | Controlled staging invitation records provider acceptance without logging key material |
+| `KREATLI_CRM_PASSWORD` | Separate per environment | Internal CRM access | CRM login works only for authorized users |
+| `KREATLI_CRM_SESSION_SECRET` | Separate per environment | Internal CRM session signing | CRM session survives refresh |
+| `KREATLI_CRM_BLOB_READ_WRITE_TOKEN` | Vercel only | Server-only authority for the existing private `kreatli-crm/*` data objects used by the waitlist and public forms | `/api/waitlist-stats` returns the durable nonzero count; a controlled form submission persists across a fresh deployment |
+| `KREATLI_CRM_BLOB_STORE_ID` + `VERCEL_OIDC_TOKEN` | Vercel only, optional alternative | OIDC form of the same CRM-only private Blob authority; do not configure it together with an unrelated store | Origin-fresh read and conditional ETag write succeed against the intended private store |
+| `STRIPE_SECRET_KEY_TEST` | OVH staging and development | Server-only Sandbox key. The OVH adapter requires a restricted test key | Staging checkout creates a test Checkout Session |
 | `STRIPE_SECRET_KEY_LIVE` | Production | Server-only Stripe live key. Must start with `sk_live_` | Production checkout creates a live Checkout Session |
-| `STRIPE_WEBHOOK_SECRET_TEST` | Preview / `staging`, Development | Stripe test webhook signing secret for `https://staging.anidachi.app/api/stripe/webhook` | Unsigned POST returns `400 Missing stripe-signature`; signed test event returns 2xx |
+| `STRIPE_WEBHOOK_SECRET_TEST` | OVH staging and development | Stripe test webhook signing secret for `https://staging.anidachi.app/api/stripe/webhook` | Unsigned POST returns `400 Missing stripe-signature`; signed test event returns 2xx |
 | `STRIPE_WEBHOOK_SECRET_LIVE` | Production | Stripe live webhook signing secret for `https://www.anidachi.app/api/stripe/webhook` | Unsigned POST returns `400 Missing stripe-signature`; signed live event returns 2xx |
-| `STRIPE_PRICE_ID_PLUS_TEST` / `STRIPE_PRICE_ID_PRO_TEST` | Preview / `staging`, Development | Stripe test prices for AniDachi Plus/Pro | Test checkout writes `plus`/`pro` subscription state |
+| `STRIPE_PRICE_ID_PLUS_TEST` / `STRIPE_PRICE_ID_PRO_TEST` | OVH staging and development | Stripe test prices for AniDachi Plus/Pro | Test checkout writes `plus`/`pro` subscription state |
 | `STRIPE_PRICE_ID_PLUS_LIVE` / `STRIPE_PRICE_ID_PRO_LIVE` | Production | Stripe live prices for AniDachi Plus/Pro | Live checkout writes `plus`/`pro` subscription state |
-| `STRIPE_PRICE_ID_PLUS_BLACK_FRIDAY_TEST` / `STRIPE_PRICE_ID_PRO_BLACK_FRIDAY_TEST` and corresponding `_LIVE` IDs | Preview branch `staging` uses Sandbox; Production uses LIVE | New monthly subscriptions use recurring USD 4.99 Plus and USD 7.99 Pro until the offer is changed. Standard monthly IDs continue to identify existing subscribers. Each offer price belongs to the same monthly product as the corresponding standard price. Annual prices are separate. | Verify both monthly and annual amounts in the public billing offer and Checkout. When ending the campaign, deploy matching site prices and new-sale settings together. Keep the Black Friday IDs recognizable for subscriptions already sold. |
-| `STRIPE_PRICE_ID_PLUS_YEARLY_TEST` / `STRIPE_PRICE_ID_PRO_YEARLY_TEST` | Development; Preview / exact branch `staging` configured September 30 | AniDachi Sandbox annual prices, USD, year/1, licensed | Annual Checkout uses the full annual charge and the same account-wide trial authority |
+| `STRIPE_PRICE_ID_PLUS_BLACK_FRIDAY_TEST` / `STRIPE_PRICE_ID_PRO_BLACK_FRIDAY_TEST` and corresponding `_LIVE` IDs | Sandbox on staging and LIVE in production | New monthly subscriptions use recurring USD 4.99 Plus and USD 7.99 Pro until the offer is changed. Standard monthly IDs continue to identify existing subscribers. Each offer price belongs to the same monthly product as the corresponding standard price. Annual prices are separate. | Verify both monthly and annual amounts in the public billing offer and Checkout. When ending the campaign, deploy matching site prices and new-sale settings together. Keep the Black Friday IDs recognizable for subscriptions already sold. |
+| `STRIPE_PRICE_ID_PLUS_YEARLY_TEST` / `STRIPE_PRICE_ID_PRO_YEARLY_TEST` | Development and OVH staging | AniDachi Sandbox annual prices, USD, year/1, licensed | Annual Checkout uses the full annual charge and the same account-wide trial authority |
 | `STRIPE_PRICE_ID_PLUS_YEARLY_LIVE` / `STRIPE_PRICE_ID_PRO_YEARLY_LIVE` | Production, updated November 7 | Separate annual sale products: Plus `price_1UZ7J4AGc1Bd58CjRfKFaMtl` USD 76.70/year, Pro `price_1UZ7JNAGc1Bd58CjBXeqXSYM` USD 143.90/year | Fresh LIVE catalog passed app validators; no monthly fallback, existing subscriptions/amounts/anchors unchanged |
 | `STRIPE_PRICE_IDS_PLUS_YEARLY_LEGACY_TEST` / `STRIPE_PRICE_IDS_PRO_YEARLY_LEGACY_TEST`; corresponding `_LIVE` names | Recognition-only aliases, configured separately for TEST and LIVE | Comma-separated archived annual price IDs; LIVE Plus `price_1UM3mvAGc1Bd58CjUnlK9JNl`, Pro `price_1UM3njAGc1Bd58CjaAxFnifl` preserve existing subscription/webhook recognition | App alias validation passed. Neither Checkout nor yearly confirmation selects aliases. Old annual prices archived for new sales before enabling monthly-only retention |
 | `STRIPE_YEARLY_PORTAL_CONFIGURATION_ID_TEST` / `STRIPE_YEARLY_PORTAL_CONFIGURATION_ID_LIVE` | TEST on exact staging; LIVE configured November 7 as `bpc_1UZ7MiAGc1Bd58CjkixI3v4U` | Dedicated non-default immediate monthly-to-yearly confirmation; price only, always invoice, unchanged anchor; only the two new annual products/prices allowed | Existing default and previous annual configurations preserved. New sale targets validated; actual customer conversion acceptance remains separate |
-| `STRIPE_PRODUCT_HUNT_COUPON_ID_TEST` / `STRIPE_PRODUCT_HUNT_COUPON_ID_LIVE` | TEST only on Preview / exact branch `staging`; LIVE must remain unset until accepted promotion | Nonsecret coupon ID for customer-bound ANIHUNT40, 40% repeating 3 months, Plus/Pro products only, redemption cutoff `2026-11-01T17:00:00Z` | Absent disables issuance. Apply campaign-binding migration and annual Checkout/Portal guards before enabling. No unsuffixed fallback should be configured. See [campaign plan](superpowers/plans/2026-10-22-product-hunt-promo.md). |
+| `STRIPE_PRODUCT_HUNT_COUPON_ID_TEST` / `STRIPE_PRODUCT_HUNT_COUPON_ID_LIVE` | TEST only in Sandbox. LIVE requires separate approval | Nonsecret coupon ID for customer-bound ANIHUNT40, 40% repeating 3 months, Plus/Pro products only, redemption cutoff `2026-11-01T17:00:00Z` | Absent disables issuance. Apply campaign-binding migration and annual Checkout/Portal guards before enabling. No unsuffixed fallback should be configured. See [campaign plan](superpowers/plans/2026-10-22-product-hunt-promo.md). |
 | `STRIPE_UNINSTALL_FIRST_ENABLED_TEST` / `STRIPE_UNINSTALL_FIRST_COUPON_ID_TEST`; corresponding `_LIVE` names | Exact `true`, independent resolved mode; LIVE enabled November 7 | One-month 40% for new monthly Plus/Pro, including eligible former subscribers; LIVE template `anidachi_uninstall_first_40_once_live_2026` | Monthly-only coupon and schema validators passed. All uninstall/cancellation paths share one lifetime allowance. No unsuffixed/cross-mode fallback; see [launch receipt](releases/free20/production-preparation-2026-11-06.md#production-launch-receipt-november-7-2026) |
 | `STRIPE_UNINSTALL_RENEWAL_ENABLED_TEST` / `STRIPE_UNINSTALL_RENEWAL_COUPON_ID_TEST`; corresponding `_LIVE` names | Exact `true`, independent resolved mode; LIVE enabled November 7 | One-month 40% next monthly renewal; LIVE template `anidachi_uninstall_renewal_40_once_live_2026`, explicitly owner-approved | Existing LIVE webhook now includes invoice.created with unchanged secret/version. Shared lifetime guard prevents a second allowance across templates. Issuance-off retains accepted fulfillment |
 | `STRIPE_CANCELLATION_RETENTION_ENABLED_TEST`; corresponding `_LIVE` name | Exact `1`, independent resolved mode; LIVE enabled November 7 | Owner-specific private single-use 40% cancellation offer on monthly products only; same lifetime allowance as both uninstall paths | Separate annual products/aliases, archived old sale prices and actual app validators verified. Generic portal has no global coupon. Issuance-off preserves accepted grants and reconciliation |
-| OAuth client vars | Production / Preview | Google/Discord web auth | Login smoke on matching environment |
-| Supabase public vars | Production / Preview | Browser-safe Supabase project config | `/api/me` and room APIs work |
-| `NEXT_PUBLIC_AMPLITUDE_API_KEY` | Production (Preview optional) | Browser Amplitude project key | Client `trackConversion` events reach AniDachi Amplitude |
+| OAuth client vars | Separate applications per environment | Google/Discord web auth | Login smoke on matching environment |
+| Supabase public vars | Vercel only | Browser-safe Supabase project config | `/api/me` and room APIs work |
+| `NEXT_PUBLIC_AMPLITUDE_API_KEY` | Production only | Browser Amplitude project key | Client `trackConversion` events reach AniDachi Amplitude |
 | `AMPLITUDE_API_KEY` | Production (optional; falls back to public key) | Existing Amplitude HTTP publisher for ZIP downloads and the candidate verified trial funnel | Key must belong to AniDachi project `813335`; trial events include explicit environment and immutable insert IDs. No new project or key is provisioned |
-| `EXTENSION_ZIP_URL` | Production (Preview optional) | Sole source: immutable public HTTPS Blob/CDN URL of the approved zip, without credentials or a fragment | `/api/extension/download` redirects only to this URL; no local-file fallback |
+| `EXTENSION_ZIP_URL` | Production only | Sole source: immutable public HTTPS Blob/CDN URL of the approved zip, without credentials or a fragment | `/api/extension/download` redirects only to this URL; no local-file fallback |
 | `EXTENSION_ZIP_VERSION` | Same as zip URL | Semver shown on `/extension` | Hub version matches the built artifact |
 | `EXTENSION_ZIP_SHA256` | Same as zip URL | 64 hex SHA-256 of the zip bytes | `/api/extension/latest` checksum matches downloaded zip during release acceptance |
 | `EXTENSION_ZIP_BYTES` | Same as zip URL | Zip size in bytes for hub copy | Size on `/extension` is honest |
@@ -131,11 +145,12 @@ Repository: `AniDachi/anidachi-LP`.
 | `WXT_WEB_HTTP_BASE` | `staging` env variable | Staging extension web base | Build artifact debug info points to staging |
 | `WXT_API_HTTP_BASE` | `staging` env variable | Staging extension API base | Extension connects to staging Worker |
 | `WXT_API_WS_BASE` | `staging` env variable | Staging extension WS base | Extension WebSocket connects to staging Worker |
-| `STAGING_ACCESS_CODE` | `staging` env secret | Staging smoke gate access | `Staging Smoke` passes |
-| `SUPABASE_MIGRATIONS_TOKEN` | `staging-database` environment, branch `staging` | Scoped Supabase token for the staging project `anidachi` | The staging migration job previews and applies pending migrations over verified TLS |
+| `STAGING_ACCESS_CODE` | `staging` environment secret limited to the staging branch | Staging password for automated checks | Check the live step of Accept a staged feature on the deployed revision |
+| `WXT_VAPID_PUBLIC_KEY` | `staging` environment variable | Public key for the staging channel | Verify an opted-in test device after a key change |
+| `SUPABASE_MIGRATIONS_TOKEN` | Former `staging-database` environment | Retired for OVH | Keep the legacy workflow disabled |
 | `SUPABASE_MIGRATIONS_TOKEN` | `Production` environment, branch `main` | Separate scoped token for `anidachi-prod` | The production job uses the same migration runner on the production project |
 
-Create each token for one project with the **Database → Read-write** permission. Store it only in the corresponding GitHub environment. To rotate, create its replacement, update that environment secret, verify the next migration workflow, then revoke the superseded token. Rotate before the expiry shown in the [Supabase token dashboard](https://supabase.com/dashboard/account/tokens).
+For the remaining hosted project, scope the token to that project with the **Database → Read-write** permission. Store it only in the corresponding GitHub environment. To rotate, create its replacement, update that environment secret, verify the next migration workflow, then revoke the superseded token. Rotate before the expiry shown in the [Supabase token dashboard](https://supabase.com/dashboard/account/tokens).
 
 The migration runner exchanges the scoped token for a short-lived [Supabase CLI login](https://supabase.com/docs/reference/api/v1-create-login-role). The pinned CLI receives only the temporary password via `PGPASSWORD` and verifies the project’s session pooler against the [official CA certificates](https://github.com/supabase/cli/tree/v2.111.0/apps/cli-go/internal/gen/types/templates). Vercel owns the web deployment records. During the transition, keep the old repository secrets until the last workflow using them has been replaced and its successor has passed on the corresponding branch.
 
@@ -163,17 +178,7 @@ Engine is enabled and the GitHub token has the current scopes.
 | Worker env var | `ANIDACHI_WEB_INTERNAL_BASE_URL=https://staging.anidachi.app` | `ANIDACHI_WEB_INTERNAL_BASE_URL=https://www.anidachi.app` | Environment-specific target for room callbacks and invitation-outbox recovery; scheduler rejects a mismatched origin |
 | Worker secret | `ANIDACHI_INTERNAL_API_SECRET` | `ANIDACHI_INTERNAL_API_SECRET` | Must match the Web value for the same environment and differ between staging/production |
 
-The preceding invitation-outbox recovery caller uses the existing internal URL
-and secret. Supabase recovery is active on staging with a separate drain-only
-secret and does not access `ROOMS` or change room lifecycle alarms. The old
-staging invitation cron was disabled after automatic Supabase recovery was
-verified on 2026-09-04. The `*/2 * * * *` Worker schedule handles Free20
-outbox retries and live room recovery under independent flags. Invitations remain on
-Supabase Cron. The corresponding production schedule and accounting flag were
-deployed through the exact-SHA manual gate on November 7; production activation
-is recorded in the Free20 launch receipt. The invitation rollout and acceptance
-boundary are recorded in
-`docs/superpowers/plans/2026-09-04-invitation-delivery-reliability.md`.
+The Worker handles Free20 retries and live room recovery under independent flags. Check invitation delivery separately. Verify the staging queue and receiver on OVH before changing a retry schedule. Never restart the retired Supabase staging job to resolve a failed delivery. The [earlier invitation rollout](superpowers/plans/2026-09-04-invitation-delivery-reliability.md) describes the hosted database design.
 
 Worker secrets are managed with Wrangler/GitHub Actions. Do not store them in
 repo docs. Expected categories:
@@ -198,6 +203,8 @@ do not rotate it.
 
 ## Supabase
 
+The following database instructions apply only to hosted Supabase targets. The OVH staging database has its own owner and scheduler.
+
 Supabase service role key is server-only and must never reach the extension or
 browser client bundles.
 
@@ -206,9 +213,7 @@ columns/RPCs in product code.
 
 Invitation recovery uses pg_cron, pg_net and Vault in the same environment's
 database. Its migration is dormant until an operator sets the environment and
-enables the private singleton. Provision a fresh random drain-only value in
-Vercel Preview `staging` and staging Vault without logging it or adding it to
-local files. Verify effective denial of Vault and private scheduler access before
+enables the private singleton. Use matching credentials only within the same hosted environment. Verify effective denial of Vault and private scheduler access before
 sending a credential-bearing request. Never grant `anon` or `authenticated`
 access to scheduler state or the drain function. Preserve the platform-owned
 pg_net ACLs: Supabase intentionally grants PUBLIC transport access, protected by
@@ -233,7 +238,9 @@ When changing any dashboard variable or secret:
 5. Update this document and `docs/current-development-state.md` if behavior or
    ownership changed.
 
-## Cardless trial candidate: staging rollout
+## Historical cardless trial rollout on Vercel
+
+This section documents the earlier deployment. It does not authorize staging analytics or a scheduler on OVH.
 
 The five October 11 migrations add the disabled `cardless_trials_enabled` policy,
 provider email proof, durable activation/consent records and a disabled analytics
