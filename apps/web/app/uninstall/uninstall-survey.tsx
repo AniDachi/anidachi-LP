@@ -12,7 +12,7 @@ export function UninstallSurvey() {
   const tr = useTranslate();
   const [draft, setDraft] = useState<Draft>({ reason: "", note: "", expanded: false });
   const [restored, setRestored] = useState(false);
-  const [state, setState] = useState<"idle" | "sending" | "saved">("idle");
+  const [state, setState] = useState<"idle" | "sending" | "saved" | "unconfirmed">("idle");
   const [error, setError] = useState("");
   const [height, setHeight] = useState(0);
   const form = useRef<HTMLFormElement>(null);
@@ -35,13 +35,13 @@ export function UninstallSurvey() {
     return () => { mounted.current = false; };
   }, []);
   useEffect(() => {
-    if (!restored || state === "saved") return;
+    if (!restored || state === "saved" || state === "unconfirmed") return;
     try {
       if (!draft.reason && !draft.note) window.sessionStorage.removeItem(KEY);
       else window.sessionStorage.setItem(KEY, JSON.stringify({ version: 1, ...draft }));
     } catch { /* A blocked storage area must not block feedback or login. */ }
   }, [draft, restored, state]);
-  useEffect(() => { if (state === "saved") thanks.current?.focus(); }, [state]);
+  useEffect(() => { if (state === "saved" || state === "unconfirmed") thanks.current?.focus(); }, [state]);
   function update(next: Partial<Draft>) {
     submission.current = null;
     setDraft((old) => ({ ...old, ...next }));
@@ -49,7 +49,7 @@ export function UninstallSurvey() {
   }
   async function send(event: React.FormEvent) {
     event.preventDefault();
-    if (busy.current || !draft.reason || state === "saved") return;
+    if (busy.current || !draft.reason || state !== "idle") return;
     busy.current = true;
     setState("sending"); setError("");
     setHeight(form.current?.getBoundingClientRect().height ?? 0);
@@ -60,17 +60,19 @@ export function UninstallSurvey() {
         body: JSON.stringify({ submissionId: submission.current, reason: draft.reason, ...(draft.note ? { note: draft.note } : {}) }),
       });
       const result = await response.json();
-      if (!response.ok || result.saved !== true) throw new Error();
+      const unconfirmed = response.status === 409 && result?.error === "feedback_unconfirmed";
+      if (!unconfirmed && (!response.ok || result?.saved !== true)) throw new Error();
       if (!mounted.current) return;
       try { window.sessionStorage.removeItem(KEY); } catch { /* optional */ }
-      setState("saved");
+      setState(unconfirmed ? "unconfirmed" : "saved");
     } catch {
       if (mounted.current) { setState("idle"); setError(tr("We couldn’t send your feedback. Please try again.")); }
     } finally { busy.current = false; }
   }
   return <section className="uninstall-survey" aria-labelledby="uninstall-survey-title">
-    {state === "saved" ? <div className="uninstall-thanks" role="status" ref={thanks} tabIndex={-1} style={{ minHeight: height }}>
-      <span className="uninstall-success-icon" aria-hidden="true">✓</span><h2>{tr("Thanks for your feedback.")}</h2>
+    {state === "saved" || state === "unconfirmed" ? <div className="uninstall-thanks" role="status" ref={thanks} tabIndex={-1} style={{ minHeight: height }}>
+      {state === "saved" ? <><span className="uninstall-success-icon" aria-hidden="true">✓</span><h2 id="uninstall-survey-title">{tr("Thanks for your feedback.")}</h2></>
+        : <h2 id="uninstall-survey-title">{tr("We couldn’t confirm your repeat submission. No need to send it again.")}</h2>}
     </div> : <form ref={form} onSubmit={send}>
       <fieldset disabled={state === "sending"}>
         <legend id="uninstall-survey-title">{tr("Why did you uninstall?")}</legend>

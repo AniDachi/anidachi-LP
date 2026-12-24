@@ -2,6 +2,8 @@ import type { ServiceKeys } from "@anidachi/protocol";
 import { contextMac } from "./context-mac";
 import {
 	createHash,
+	createHmac,
+	timingSafeEqual,
 	randomBytes,
 	webcrypto,
 } from "node:crypto";
@@ -27,6 +29,32 @@ export function trialDenialCookieName(origin: string) {
 		? "__Host-anidachi-trial-denial"
 		: "anidachi-trial-denial-local";
 }
+// Optional per-origin trial subkey, never the retired JWT key. It is symmetric
+// secret material. Only the browser path below may use it, after issuer retirement.
+function previousBrowserKey(origin: string, at: number) {
+	const raw = process.env.ANIDACHI_PREVIOUS_BROWSER_MARKER;
+	if (raw === undefined) return null;
+	try {
+		const config = JSON.parse(raw);
+		if (
+			typeof config?.origin !== "string" ||
+			new URL(config.origin).origin !== config.origin ||
+			!config.origin.startsWith("https://") ||
+			!Number.isSafeInteger(config.before) || config.before <= 0 || config.before > at ||
+			typeof config.key !== "string" || !/^[a-f0-9]{64}$/.test(config.key) ||
+			config.key === process.env.ANIDACHI_JWT_SECRET ||
+			config.key === process.env.ANIDACHI_JWT_SECRET_NEXT ||
+			config.key === process.env.ANIDACHI_LIMIT_SECRET
+		) throw new Error();
+		if (config.origin !== origin || at >= config.before + TRIAL_BROWSER_MAX_AGE)
+			return null;
+		return { key: Buffer.from(config.key, "hex"), before: config.before as number };
+	} catch {
+		// Do not propagate JSON parse errors containing secret material.
+		throw new Error("Invalid previous browser marker configuration");
+	}
+}
+
 /** No I/O. Cookies and challenges use an origin/purpose-separated key, not auth tokens. */
 export function createTrialAbuseTokens(
 	secret: string | ServiceKeys,
@@ -36,6 +64,7 @@ export function createTrialAbuseTokens(
 	if (!secret) throw new Error("Trial context unavailable");
 	if (new URL(origin).origin !== origin)
 		throw new Error("Invalid trial origin");
+	const previous = previousBrowserKey(origin, Math.floor(now() / 1000));
 	const { mac, verifies } = contextMac(secret, "anidachi-trial-abuse-v1\0" + origin);
 	const sign = (kind: string, data: Record<string, unknown>, ttl: number) => {
 		const iat = Math.floor(now() / 1000);
@@ -56,8 +85,12 @@ export function createTrialAbuseTokens(
 		)
 			return null;
 		const [body, signature] = value.split(".");
-		if (!verifies(body, signature))
-			return null;
+		const current = verifies(body, signature);
+		if (!current) {
+			if (kind !== "browser" || !previous) return null;
+			const mac = createHmac("sha256", previous.key).update(body).digest("base64url");
+			if (!timingSafeEqual(Buffer.from(mac), Buffer.from(signature))) return null;
+		}
 		try {
 			const p = JSON.parse(Buffer.from(body, "base64url").toString("utf8"));
 			const at = Math.floor(now() / 1000);
@@ -67,6 +100,7 @@ export function createTrialAbuseTokens(
 				!Number.isSafeInteger(p.iat) ||
 				!Number.isSafeInteger(p.exp) ||
 				p.exp - p.iat !== ttl ||
+				(!current && previous && p.iat >= previous.before) ||
 				p.iat > at ||
 				p.exp <= at
 			)

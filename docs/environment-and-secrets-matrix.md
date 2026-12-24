@@ -247,8 +247,8 @@ A deployment alone does not authorize a change of signer.
 
 Before **each** JWT sender change, pause new OAuth and extension handoffs and
 finish or expire in-flight transactions (up to ten minutes). Verify outstanding
-email and exchange codes. Drain key-derived room-code and uninstall rate windows
-to avoid resetting counters. Check offer reviews, trial protection, shared devices,
+email and exchange codes. Preserve room-code and feedback limits as described
+below. Check offer reviews, trial protection, shared devices,
 30-minute Free contexts, and jobs before retiring a key. A valid browser marker
 presented to a trial or Free challenge is re-signed without extending its original
 expiry. An inactive browser can keep an older marker for up to a year. Review
@@ -259,6 +259,48 @@ pending retries, rooms and queues. A changed signer resets that clock.
 These bindings do not rotate OAuth provider credentials, email code secrets,
 Web Push subscriptions, payment keys or database access. Track their recovery
 and acceptance separately.
+
+### Web-only continuity during JWT retirement
+
+Keep all three bindings unset for the legacy deployment. Use separate material
+per environment. Store configured values in the owner's encrypted recovery
+bundle and test recovery. Keep them out of client bundles, logs and Worker
+bindings. This section describes a proposed rollout and grants no access.
+
+1. Apply `20261224052500_limit_identity_transition.sql` after the refresh
+   migration. Check the two new RPCs as service role and confirm anonymous and
+   authenticated clients lack access. Leave the original functions available.
+2. Prepare a fresh `ANIDACHI_LIMIT_SECRET` (32 random bytes in lowercase hex)
+   and a compatible rollback build. Stop all old room-code and uninstall
+   feedback writers before enabling it **together** with
+   `ANIDACHI_LIMIT_IMPORT=1` while the old JWT signer remains active.
+   Confirm the same trusted IP headers and network normalization on both hosts.
+   The first request copies each live counter once. Global counters stay shared.
+   Replays rebind only after the original owner and content checks pass.
+3. Keep import on the old issuer for at least one hour plus clock margin after
+   the final old write. Check active limits and historical member feedback
+   before cutover. Unseen historical member records require a separately
+   verified mapping with the old signer. No bulk change runs in this migration.
+   Remove only the import flag before changing signers. Keep the stable secret
+   on both hosts through every switch and rollback. If the old signer cannot
+   participate, stop writes and drain old windows before enabling stable limits.
+   Never infer authorship from a submission ID. An unverifiable guest retry
+   returns a neutral 409 and sends no event.
+4. For browsers that missed the overlap, prepare the existing origin-specific
+   trial MAC subkey on the old host through a separately approved, encrypted
+   procedure. This symmetric material can sign old trial proofs. Protect it as
+   a secret. Activate `ANIDACHI_PREVIOUS_BROWSER_MARKER` only on the matching
+   Web origin after retiring the old issuer and expiring short-lived proofs.
+   The binding is one JSON object with `origin` (exact HTTPS origin), `before`
+   (exclusive first second after the final old issuance, Unix seconds) and
+   `key` (32-byte trial subkey in lowercase hex). Never supply a JWT signing key.
+   Confirm the binding against a known marker and test rejection of old login
+   tokens, denials and challenges before opening traffic. If the origin or
+   marker proof cannot be verified, stop and review eligibility risk.
+5. The fallback accepts only an unexpired browser marker issued before the
+   cutoff. A replacement keeps its original identity and expiry. Remove the
+   binding and retire its recovery entry once 365 days have elapsed from the
+   cutoff. Before another rotation, account for any remaining legacy markers.
 
 ## Change Checklist
 
