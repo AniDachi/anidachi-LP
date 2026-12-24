@@ -1,8 +1,7 @@
-import { createHmac } from "node:crypto";
+import { limitIdentity } from "./limit-identity";
 import { emitServerEvent } from "../analytics-server-events";
 import { type NextRequest, NextResponse } from "next/server";
 import { REFRESH_TOKEN_COOKIE } from "./cookies";
-import { getJwtSecret } from "./jwt";
 import { SubscriptionCheckoutError } from "./subscription-trial";
 import {
 	UNINSTALL_OFFER_VALID_FOR_MS,
@@ -57,6 +56,7 @@ export function createUninstallHandlers(
 		service?: ReturnType<typeof uninstallService>;
 		getUser?: (request: NextRequest) => Promise<{ id: string } | null>;
 		feedback?: typeof storeUninstallFeedback;
+		emitFeedback?: typeof emitServerEvent;
 		actorHash?: (request: NextRequest, userId: string | null) => string;
 	} = {},
 ) {
@@ -113,36 +113,32 @@ export function createUninstallHandlers(
 						400,
 						"Choose one reason and a note of up to 500 characters.",
 					);
-				const actorHash =
-					deps.actorHash?.(request, ownerUserId) ??
-					createHmac("sha256", getJwtSecret())
-						.update(
+				const actor = deps.actorHash
+					? { current: deps.actorHash(request, ownerUserId), previous: undefined }
+					: limitIdentity(
 							"uninstall-feedback-v1\0" +
 								(ownerUserId
 									? "user:" + ownerUserId
 									: "ip:" +
-										(request.headers
-											.get("x-forwarded-for")
-											?.split(",")[0]
-											?.trim() ||
+										(request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
 											request.headers.get("x-real-ip") ||
 											"unknown")),
-						)
-						.digest("hex");
+						);
 				const stored = await (deps.feedback ?? storeUninstallFeedback)(
 					body as UninstallFeedbackInput,
 					ownerUserId,
-					actorHash,
+					actor.current,
+					actor.previous,
 				);
-				if ((stored as { saved?: unknown } | null)?.saved === true)
-					emitServerEvent({
+				if (stored.saved && !stored.replayed)
+					(deps.emitFeedback ?? emitServerEvent)({
 						eventType: "uninstall_reason_submitted",
 						userId: ownerUserId,
 						request,
 						insertSeed: `uninstall_feedback:${body.submissionId}`,
 						properties: { reason: body.reason, has_note: Boolean(body.note) },
 					});
-				return NextResponse.json(stored, { headers: PRIVATE_HEADERS });
+				return NextResponse.json({ saved: stored.saved }, { headers: PRIVATE_HEADERS });
 			}
 			if (!user) throw new UninstallError(401, "Sign in to review this offer.");
 			if (body.expectedOwnerUserId !== user.id)
