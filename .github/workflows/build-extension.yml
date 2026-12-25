@@ -88,7 +88,8 @@ jobs:
           CONFIGURED_VAPID_PUBLIC_KEY: ${{ vars.WXT_VAPID_PUBLIC_KEY }}
         run: |
           if [[ "$EXTENSION_CHANNEL" == "staging" ]]; then
-            export WXT_EXTENSION_VERSION="${WXT_EXTENSION_VERSION:-0.1.0}"
+            # Keep a stable staging ID and a distinct test version on each run.
+            export WXT_EXTENSION_VERSION="${WXT_EXTENSION_VERSION:-0.1.9.${GITHUB_RUN_NUMBER}}"
           fi
           if [[ -n "${CONFIGURED_VAPID_PUBLIC_KEY}" ]]; then
             export WXT_VAPID_PUBLIC_KEY="${CONFIGURED_VAPID_PUBLIC_KEY}"

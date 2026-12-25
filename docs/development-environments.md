@@ -73,41 +73,21 @@ Production is public and must stay stable. Real users should only use the produc
 https://staging.anidachi.app
 ```
 
-This URL is protected by the app-level staging password gate, not by Vercel
-Authentication. The gate returns HTTP 401 with the `Anidachi staging` password page
-until the viewer enters the shared staging password. A successful login sets the
-`anidachi_staging_access` HttpOnly cookie for roughly 30 days, so the same browser is
-remembered.
+The shared test site runs on OVH. Use the [OVH delivery guide on staging](https://github.com/AniDachi/anidachi-LP/blob/staging/docs/ovh-staging-delivery.md) for the build, SQL and rollback procedure. The former Vercel Preview aliases are retired.
 
-The current password itself is intentionally not stored in git. Vercel stores only the
-SHA-256 hash and the cookie signing secret as branch-scoped Preview environment
-variables:
+1. After the PR merges into `staging`, find **Package staging Web** for the current commit. The host pulls the verified image. A successful build alone does not confirm deployment.
+2. Check `X-AniDachi-Staging-Commit` and `X-AniDachi-Staging-Release` on `/robots.txt` before and after testing. The first is the deployed commit. The second is the final 64 characters of the matching artifact name. If either changes, repeat the affected checks on the new build.
+3. Confirm **Accept a staged feature** covers your current topic. A newer shared build can cover several intact changes. Test your feature there before deciding on your own release PR.
 
-```txt
-ANIDACHI_STAGING_GATE_ENABLED=true
-ANIDACHI_STAGING_GATE_PASSWORD_SHA256=<sha256 hex>
-ANIDACHI_STAGING_GATE_COOKIE_SECRET=<random secret>
-ANIDACHI_STAGING_GATE_COOKIE_MAX_AGE_SECONDS=2592000
-```
+The entry page returns HTTP 200 with a password form until the browser passes the gate. Check for the form, `noindex` and `private, no-store`. After unlock, confirm that the actual page loads. A gate cookie does not sign a user in. Protected API requests without access return 401. The [route and method allowlist](../apps/web/lib/staging-access.ts) defines exceptions for API clients and public assets. Each protected handler still checks its own credentials.
 
-These variables are scoped to the Vercel Preview/staging environment. The
-middleware is also hard-disabled when `VERCEL_ENV=production`, so the staging
-gate cannot appear on `www.anidachi.app` even if the variables are accidentally
-added to Production.
+The OVH owner configures `ANIDACHI_STAGING_GATE_ENABLED`, `ANIDACHI_STAGING_GATE_PASSWORD_SHA256`, `ANIDACHI_STAGING_GATE_COOKIE_SECRET` and the optional `ANIDACHI_STAGING_GATE_COOKIE_MAX_AGE_SECONDS`. A successful unlock sets the HttpOnly `anidachi_staging_access` cookie. Developers use the team password manager. Keep the staging password used for automated checks in the branch-restricted GitHub `staging` environment. Never copy the gate, test logins or credentials between environments.
 
-The gate intentionally bypasses:
+### Data and releases
 
-- `/api/extension/auth/*`, because the extension auth exchange happens before the
-  extension has a bearer token.
-- API requests with `Authorization: Bearer ...`, because the real API route should
-  validate the Anidachi token.
-- Static assets and `OPTIONS`.
-
-Unauthenticated API requests without a bearer token return JSON 401:
-
-```json
-{ "error": "Staging access required" }
-```
+- Web on OVH uses the staging PostgreSQL database through private PostgREST. New staging CRM submissions use a separate private R2 store. Never load shared CRM data into test forms.
+- Before a SQL merge, test the additive migration on empty and upgraded test databases. Agree with the owner on backup, application order and recovery. The host compares the migration ledger and stops on a mismatch. Deploying Web does not apply migrations. Keep `db-staging.yml` disabled.
+- Test localized product screens in all seven languages. Staging shows every SEO wave behind the gate and publishes an empty sitemap. Check the current public wave separately in an isolated build with `ANIDACHI_RELEASE_GATE=on`. Compare routes, canonical URLs, hreflang and sitemap entries. The rollout is controlled by [the release map](../apps/web/lib/locale/release.ts).
 
 ## API Environments
 
@@ -225,7 +205,7 @@ WXT_API_WS_BASE=wss://anidachi-api-production.vladislav-gul7.workers.dev
 
 Production OAuth redirect URLs must remain in Google and Discord.
 
-Staging OAuth redirect URLs must be added before staging login can be tested:
+Verify the following callback URLs in the dedicated staging clients before testing login.
 
 ```txt
 Google:
@@ -235,15 +215,11 @@ Discord:
 https://staging.anidachi.app/api/auth/callback/discord
 ```
 
-Adding staging redirects does not break production as long as production redirects are
-not removed or edited.
-
-See `docs/environment-and-secrets-matrix.md` for the full OAuth, Vercel,
-GitHub, Cloudflare, and Supabase matrix.
+Leave the production clients and redirect lists unchanged. Check the extension ID for the channel separately from the web callbacks. See the [environment and secrets matrix](environment-and-secrets-matrix.md).
 
 ## Staging Acceptance Checklist
 
-Run the full checklist in `docs/staging-acceptance-checklist.md` before
+Run the [acceptance checklist](staging-acceptance-checklist.md) before
 promoting high-risk work to `main`. The short room/P2P smoke is:
 
 ```txt
@@ -273,9 +249,7 @@ promoting high-risk work to `main`. The short room/P2P smoke is:
 
 If the browser profile has never opened staging before, the extension sign-in flow may
 show the password page first. Enter the staging password once, then continue Google or
-Discord sign-in. Existing staging extension zips that point at the stable branch preview
-alias still work with the password gate because the gate lives in the website middleware,
-not in the extension bundle.
+Discord sign-in. Use the latest verified staging ZIP for the shared site. Reuse its ID and test profile when checking an upgrade.
 
 ## Production Release Checklist
 

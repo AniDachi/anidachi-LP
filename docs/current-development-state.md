@@ -1,5 +1,11 @@
 # Current Development State
 
+## Shared staging on OVH, December 23, 2026
+
+Use [shared staging](development-environments.md#staging-website) for integration and the [acceptance checklist](staging-acceptance-checklist.md) for the affected flows. Web and PostgreSQL now run on OVH. The staging Worker stays in Cloudflare. The staging CRM uses separate private storage. Vercel Preview and Supabase staging instructions in earlier entries describe past deployments. Keep the old staging migration workflow disabled.
+
+Start each task from `origin/main`. After its staging PR, check the deployed commit and receipt, exercise the feature and confirm isolated CI for that revision. The author decides when to release the same topic. Production rollout, Store distribution and publication of new SEO waves remain separate decisions.
+
 ## Website localization candidate — December 9, 2026
 
 The [website language plan](superpowers/plans/2026-12-09-website-localization.md) covers Brazilian public pages, shared account and invitation screens, language handoff and rollout order. This candidate targets staging.
@@ -2330,7 +2336,7 @@ pending until their actual deployment results are recorded.
 ## Production extension identity, 2026-09-13
 
 The owner authorized reusing the existing Chrome Web Store item formerly named
-`Anidachi Staging` for production and supplied its RSA public key. The production
+`AniDachi Staging` for production and supplied its RSA public key. The production
 ID is `gpkolofebdhfpapbbgdkdkmlmjfidgmn`; it differs from the unchanged local and
 unpacked staging identities. Production ZIP builds now embed this public key,
 and artifact validation rejects missing or cross-channel keys. The production
@@ -3180,7 +3186,7 @@ from a feature branch. See the production preparation section above.
 
 `staging`:
 
-- Extension name: `Anidachi Staging`
+- Extension name: `AniDachi Staging`
 - Stable unpacked ID: `ndkfphbchhfephdodcpehdcoclojagje`
 - Built as a repository-controlled tester artifact; no store item is required
 - Uses staging web/API endpoints
@@ -3229,7 +3235,7 @@ from commit `50c80a0`:
 Manifest checks:
 
 ```txt
-name: Anidachi Staging
+name: AniDachi Staging
 version_name: 50c80a0-staging-20260730171210
 ```
 
