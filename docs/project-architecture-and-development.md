@@ -124,7 +124,7 @@ Website:
 - shadcn/ui style components
 - Application-owned sessions and PostgreSQL
 - Stripe Checkout and webhook integration
-- OVH staging with private PostgREST and a separate R2 CRM. Production uses Vercel and Supabase.
+- Independent OVH staging and production stacks, each with PostgreSQL, private PostgREST and its own R2 CRM.
 
 Extension:
 
@@ -201,12 +201,7 @@ document.
 
 ## Branch Model
 
-Production delivery currently has an additional
-[35-to-60 history transition gate](releases/personal-history-mvp/production-35-to-60-transition.md).
-The database, Worker and website must be released in the reviewed order after
-preservation and recovery evidence. A staging merge does not execute or unlock
-that transition; existing production deployment controls need separate operator
-verification before a future promotion.
+Use the [OVH production guide](ovh-production-delivery.md). Confirm a migration with the owner before staging and verify the schema before Web. Keep any history reset separate and preserve user data.
 
 Use this development path:
 
@@ -697,7 +692,7 @@ Keep runtime secrets on the owning host or in provider settings. Keep local deve
 
 Use:
 
-- Host-managed runtime secrets for OVH staging and Vercel variables for the production website.
+- Separate host-managed runtime secrets for OVH staging and production.
 - Cloudflare Worker secrets for Worker runtime secrets;
 - The [staging database procedure](development-environments.md#data-and-releases) on OVH and the separate production Supabase procedure.
 - Stripe dashboard for webhook secrets and product/payment configuration;

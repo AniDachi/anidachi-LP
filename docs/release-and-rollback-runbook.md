@@ -13,16 +13,9 @@ dashboard setting, or extension artifact.
 
 ## Web Rollback
 
-For Vercel web regressions:
-
-1. Open the Vercel project deployments.
-2. Find the last known-good deployment for the same environment.
-3. Promote/rollback to that deployment if production is affected.
-4. Verify:
-   - home page loads;
-   - staging gate still works for staging;
-   - login and `/api/me` work if auth was affected.
-5. Open a follow-up PR with the real code fix.
+1. Check the running commit and receipt against the [production release](ovh-production-delivery.md) or [staging release](ovh-staging-delivery.md). Identify the affected environment.
+2. Ask the owner to pause that environment's delivery. Use only the previous compatible Web image with the current database, CRM and credentials. Recheck the receipt, affected route and data reads. Check the staging gate on staging.
+3. Keep automatic delivery paused until the fix goes through staging. Do not repoint DNS, relaunch Vercel, reopen the former Supabase writer or restore stale data. If the schema cannot serve the old client, prepare a forward fix.
 
 ## Worker Rollback
 
@@ -64,10 +57,10 @@ stored artifact.
 For login or redirect failures:
 
 1. Check whether Google/Discord redirect allowlists changed.
-2. Check Vercel env values for the target environment.
+2. Check the target OVH runtime settings with the owner.
 3. Check GitHub Actions env/secret scope if build/deploy changed behavior.
 4. Restore the last known-good dashboard value.
-5. Trigger a fresh deployment if Vercel/Worker env changed.
+5. Reload only the affected service if its settings changed.
 6. Verify login from website and extension.
 
 For room-end synchronization failures, verify the complete server-only bridge
@@ -77,12 +70,11 @@ before changing code:
 2. Worker has `ANIDACHI_WEB_INTERNAL_BASE_URL` for the matching Web deployment.
 3. Web and Worker have the same environment-specific
    `ANIDACHI_INTERNAL_API_SECRET`.
-4. Trigger a fresh Web deployment after Vercel env changes; changing a dashboard
-   value does not update an existing deployment.
+4. Have the owner reload Web after changing its runtime settings.
 5. End a real staging room and verify both Worker acknowledgement and the
-   persisted Supabase `ended` state.
+   persisted PostgreSQL `ended` state.
 
-## Supabase Rollback
+## PostgreSQL recovery on OVH
 
 For schema/data issues:
 
@@ -104,7 +96,7 @@ The migration uses an explicit transaction and acquires a write-conflicting
 lock on `user_watch_settings` before session, participant, and progress sources, matching
 the writer RPC lock order. If the ten-second lock timeout fires, the migration
 rolls back completely: do not repair migration history or partially apply SQL;
-let in-flight playback writes drain and rerun the database workflow.
+let in-flight playback writes drain and have the owner review the OVH migration again.
 
 If only the web consumer is bad, redeploy the prior web commit first. The
 projection/RPC can remain installed while the previous web runtime ignores it.

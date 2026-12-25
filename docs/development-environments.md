@@ -65,7 +65,7 @@ https://www.anidachi.app
 https://anidachi.app
 ```
 
-Production is public and must stay stable. Real users should only use the production site.
+Production is the public [OVH website](ovh-production-delivery.md). It has a dedicated database, CRM, secrets and recovery points. The old Vercel and Supabase copies cannot serve current data.
 
 ### Staging Website
 
@@ -253,7 +253,7 @@ Discord sign-in. Use the latest verified staging ZIP for the shared site. Reuse 
 
 ## Production Release Checklist
 
-After the topic passes isolated CI and live staging acceptance, its author decides when to merge its release PR. Verify the affected production surfaces after that merge. For site changes, check the Vercel deployment and the changed pages. Worker delivery and Chrome Web Store publication follow their own release procedures. For a database or cross-plane migration, also follow its documented deployment order and rollback plan.
+After the topic passes isolated CI and live staging acceptance, its author decides when to merge its release PR. Verify the affected production surfaces after that merge. For site changes, check **Confirm production Web**, the two production headers and the changed pages. Keep both former Supabase workflows disabled. Worker delivery and Chrome Web Store publication follow their own release procedures. For a database or cross-plane migration, also follow its documented deployment order and rollback plan.
 
 ## P2P Scorecard
 

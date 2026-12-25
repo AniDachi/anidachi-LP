@@ -1,0 +1,610 @@
+diff --git a/apps/web/app/uninstall/page.tsx b/apps/web/app/uninstall/page.tsx
+index 33808f8a5c04fbf9aba2ae2289efe00cd0deb106..a8c2e0b245b6d066c9b0a007814c9fbbff9cdabd 100644
+--- a/apps/web/app/uninstall/page.tsx
++++ b/apps/web/app/uninstall/page.tsx
+@@ -0,0 +1 @@
++import { ovhProduction } from "@/lib/ovh-production";
+@@ -18 +19 @@ export default async function UninstallPage({ searchParams }: {
+-  const stagingInstallation = process.env.VERCEL_ENV !== "production" ||
++  const stagingInstallation = (!ovhProduction() && process.env.VERCEL_ENV !== "production") ||
+diff --git a/apps/web/lib/amplitude-server.test.ts b/apps/web/lib/amplitude-server.test.ts
+index 99902df8931bcc6a998796ccd0160ec33f2e1f5f..fe1c16aefe5afc7c645ba681d792803b9ebe3f92 100644
+--- a/apps/web/lib/amplitude-server.test.ts
++++ b/apps/web/lib/amplitude-server.test.ts
+@@ -0,0 +1,3 @@
++Object.assign(process.env, { ANIDACHI_WEB_TARGET: "ovh-production", ANIDACHI_SOURCE_REF: "refs/heads/main",
++  ANIDACHI_RELEASE_GATE: "on", NEXT_PUBLIC_SITE_URL: "https://www.anidachi.app",
++  NEXT_PUBLIC_ROBOTS_NOINDEX: "false", NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:8080" });
+diff --git a/apps/web/lib/amplitude-server.ts b/apps/web/lib/amplitude-server.ts
+index 44ecb251beec92969a685e0bd1cca2ab75ae6260..5f81bd9f1f921c5075592546fcbfa73132ae51dd 100644
+--- a/apps/web/lib/amplitude-server.ts
++++ b/apps/web/lib/amplitude-server.ts
+@@ -0,0 +1 @@
++import { providerFetch } from "./ovh-provider";
+@@ -101 +102 @@ export async function deliverAmplitudeServerEvent(
+-		const response = await fetch(AMPLITUDE_HTTP_API, {
++		const response = await providerFetch(AMPLITUDE_HTTP_API, {
+diff --git a/apps/web/lib/analytics-server-events.ts b/apps/web/lib/analytics-server-events.ts
+index 1b378fed97720706ec7dcec952ec6eb1a8c2a1c8..3fe3d3079b2d6f58e42d6679b0fd34fab60d81af 100644
+--- a/apps/web/lib/analytics-server-events.ts
++++ b/apps/web/lib/analytics-server-events.ts
+@@ -0,0 +1 @@
++import { ovhProduction } from "@/lib/ovh-production";
+@@ -19 +20 @@ export function serverAnalyticsEnabled(
+-  return env.VERCEL_ENV === "production" && env.VERCEL_GIT_COMMIT_REF === "main";
++  return ovhProduction(env) || (env.VERCEL_ENV === "production" && env.VERCEL_GIT_COMMIT_REF === "main");
+diff --git a/apps/web/lib/anidachi-auth/email-login.test.ts b/apps/web/lib/anidachi-auth/email-login.test.ts
+index 152d5742a9ecd0b699cc24f118574d7da1b55875..9b5aaaa496da798d5ab924468e1dfe337b922007 100644
+--- a/apps/web/lib/anidachi-auth/email-login.test.ts
++++ b/apps/web/lib/anidachi-auth/email-login.test.ts
+@@ -0,0 +1,3 @@
++Object.assign(process.env, { ANIDACHI_WEB_TARGET: "ovh-production", ANIDACHI_SOURCE_REF: "refs/heads/main",
++  ANIDACHI_RELEASE_GATE: "on", NEXT_PUBLIC_SITE_URL: "https://www.anidachi.app",
++  NEXT_PUBLIC_ROBOTS_NOINDEX: "false", NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:8080" });
+@@ -296 +299 @@ test("Resend sends to one recipient with idempotency; provider failures expose n
+-			assert.equal(url, "https://api.resend.com/emails");
++			assert.equal(url, "http://127.0.0.1:18789/emails");
+diff --git a/apps/web/lib/anidachi-auth/oauth-routes.test.ts b/apps/web/lib/anidachi-auth/oauth-routes.test.ts
+index 85362203a83d404bdbe707b2371b053bff2b21ad..07e820cb299ddaa8497b3475f1810949bc474b14 100644
+--- a/apps/web/lib/anidachi-auth/oauth-routes.test.ts
++++ b/apps/web/lib/anidachi-auth/oauth-routes.test.ts
+@@ -0,0 +1,3 @@
++Object.assign(process.env, { ANIDACHI_WEB_TARGET: "ovh-production", ANIDACHI_SOURCE_REF: "refs/heads/main",
++  ANIDACHI_RELEASE_GATE: "on", NEXT_PUBLIC_SITE_URL: "https://www.anidachi.app",
++  NEXT_PUBLIC_ROBOTS_NOINDEX: "false", NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:8080" });
+diff --git a/apps/web/lib/anidachi-auth/oauth/discord.ts b/apps/web/lib/anidachi-auth/oauth/discord.ts
+index 6f133dae26228478740785835f3683843bf4b0b9..e4500f9693b2057fedaa74dce4105237826040b7 100644
+--- a/apps/web/lib/anidachi-auth/oauth/discord.ts
++++ b/apps/web/lib/anidachi-auth/oauth/discord.ts
+@@ -0,0 +1 @@
++import { providerFetch } from "../../ovh-provider";
+@@ -58 +59 @@ export async function exchangeDiscordCode(
+-  const tokenRes = await fetch(DISCORD_TOKEN_URL, {
++  const tokenRes = await providerFetch(DISCORD_TOKEN_URL, {
+@@ -78 +79 @@ export async function exchangeDiscordCode(
+-  const userRes = await fetch(DISCORD_USER_URL, {
++  const userRes = await providerFetch(DISCORD_USER_URL, {
+diff --git a/apps/web/lib/anidachi-auth/oauth/google.ts b/apps/web/lib/anidachi-auth/oauth/google.ts
+index eb7c9fbf6cb1e94d6c66721eef3a04ff59f2c420..2b88fc6bc8a1bc5709123c20ef2d815f321dfadf 100644
+--- a/apps/web/lib/anidachi-auth/oauth/google.ts
++++ b/apps/web/lib/anidachi-auth/oauth/google.ts
+@@ -0,0 +1 @@
++import { providerFetch } from "../../ovh-provider";
+@@ -65 +66 @@ export async function exchangeGoogleCode(
+-  const tokenRes = await fetch(GOOGLE_TOKEN_URL, {
++  const tokenRes = await providerFetch(GOOGLE_TOKEN_URL, {
+@@ -85 +86 @@ export async function exchangeGoogleCode(
+-  const userRes = await fetch(GOOGLE_USERINFO_URL, {
++  const userRes = await providerFetch(GOOGLE_USERINFO_URL, {
+diff --git a/apps/web/lib/anidachi-auth/stripe-env.ts b/apps/web/lib/anidachi-auth/stripe-env.ts
+index 7c347fa56261584299ae119b7c31e3447cfb9d4b..e18220bacdca7203bb6b871235a331271457e9b1 100644
+--- a/apps/web/lib/anidachi-auth/stripe-env.ts
++++ b/apps/web/lib/anidachi-auth/stripe-env.ts
+@@ -0,0 +1 @@
++import { ovhProduction } from "@/lib/ovh-production";
+@@ -6 +7 @@ import Stripe from "stripe";
+- * Live Stripe is used ONLY on the Vercel production deployment; every other
++ * Live Stripe is used on the checked OVH target or on Vercel production; every other
+@@ -25 +26 @@ export function resolveStripeMode(): StripeMode {
+-  return process.env.VERCEL_ENV === "production" ? "live" : "test";
++  return ovhProduction() || process.env.VERCEL_ENV === "production" ? "live" : "test";
+@@ -37,0 +39,4 @@ export function stripeEnvForMode(
++  if (ovhProduction()) {
++    if (mode !== "live") throw new StripeConfigError("OVH production requires Live mode");
++    return process.env[`${base}_LIVE`];
++  }
+@@ -64 +69,4 @@ export function createStripeClient(mode: StripeMode = resolveStripeMode()): Stri
+-  return new Stripe(getStripeSecretKey(mode), { apiVersion: STRIPE_API_VERSION });
++  if (!ovhProduction() || mode !== "live") throw new StripeConfigError("Expected the OVH production target");
++  const key = getStripeSecretKey(mode);
++  if (!/^rk_live_[A-Za-z0-9]{18,175}$/.test(key)) throw new StripeConfigError("Restricted Live key required");
++  return new Stripe(key, { apiVersion: STRIPE_API_VERSION, host: "127.0.0.1", port: 18787, protocol: "http" });
+diff --git a/apps/web/lib/anidachi-auth/trial-conversion-events.ts b/apps/web/lib/anidachi-auth/trial-conversion-events.ts
+index 967ab12495355d99f5532d731ec10adab6a3fbc8..9edbe95f025c52bdc82166ceded2864d263f4042 100644
+--- a/apps/web/lib/anidachi-auth/trial-conversion-events.ts
++++ b/apps/web/lib/anidachi-auth/trial-conversion-events.ts
+@@ -0,0 +1 @@
++import { ovhProduction } from "@/lib/ovh-production";
+@@ -44,4 +45 @@ export function resolveTrialAnalyticsEnvironment(
+-	env: Record<string, string | undefined> = {
+-		VERCEL_ENV: process.env.VERCEL_ENV,
+-		VERCEL_GIT_COMMIT_REF: process.env.VERCEL_GIT_COMMIT_REF,
+-	},
++	env: Record<string, string | undefined> = process.env,
+@@ -48,0 +47 @@ export function resolveTrialAnalyticsEnvironment(
++	if (ovhProduction(env)) return "production";
+diff --git a/apps/web/lib/anidachi-auth/web-pool.ts b/apps/web/lib/anidachi-auth/web-pool.ts
+index d310daf81df01c0d6b2daf2b2a1943677809b431..989746bf438e5d7f2b34a1071a4fea3091a628d6 100644
+--- a/apps/web/lib/anidachi-auth/web-pool.ts
++++ b/apps/web/lib/anidachi-auth/web-pool.ts
+@@ -17,0 +18 @@ export function poolTarget(env: NodeJS.ProcessEnv = process.env) {
++	if (env.ANIDACHI_WEB_TARGET) throw new Error("Direct Web pool disabled on OVH");
+diff --git a/apps/web/lib/hbomax-history-poster.ts b/apps/web/lib/hbomax-history-poster.ts
+index d9405f9ca136eb08933a0bd89b8a76168602c9a8..3064a770e60e27e0fa8be96497d005e50cb5efff 100644
+--- a/apps/web/lib/hbomax-history-poster.ts
++++ b/apps/web/lib/hbomax-history-poster.ts
+@@ -0,0 +1 @@
++import { catalogFetch } from "./ovh-catalog";
+@@ -52 +53 @@ async function storefrontPage(path: string, signal: AbortSignal, request: typeof
+-export async function resolveHboMaxHistoryPoster(kind: "series" | "movie", id: string, request = fetch) {
++export async function resolveHboMaxHistoryPoster(kind: "series" | "movie", id: string, request = catalogFetch) {
+diff --git a/apps/web/lib/history-title-portraits.ts b/apps/web/lib/history-title-portraits.ts
+index 1ca293b1962a7cc1c91e892dd854c8f0f7cd97a5..5968f59cdda75d6d5d718d0104dbdef68c26b1a6 100644
+--- a/apps/web/lib/history-title-portraits.ts
++++ b/apps/web/lib/history-title-portraits.ts
+@@ -0,0 +1 @@
++import { catalogFetch } from "./ovh-catalog";
+@@ -83 +84 @@ function disneyStorefrontTitle(html: string, id: string): DisneyPressTitle | nul
+-export async function resolveHistoryPortrait(key: string, request = fetch, titleHint = "") {
++export async function resolveHistoryPortrait(key: string, request = catalogFetch, titleHint = "") {
+@@ -122 +123 @@ const cachedNetflix = unstable_cache(resolveHistoryPortrait, ["history-netflix-p
+-const discoverDisney = unstable_cache((key: string, hint: string) => resolveHistoryPortrait(key, fetch, hint),
++const discoverDisney = unstable_cache((key: string, hint: string) => resolveHistoryPortrait(key, catalogFetch, hint),
+diff --git a/apps/web/lib/install-link-request.test.ts b/apps/web/lib/install-link-request.test.ts
+index bc91e9bd21bb461e95d288d9421d47bb5d5aae98..35f5b7cf9a98c7d4091cdb38927e87e59b5b2492 100644
+--- a/apps/web/lib/install-link-request.test.ts
++++ b/apps/web/lib/install-link-request.test.ts
+@@ -0,0 +1,3 @@
++Object.assign(process.env, { ANIDACHI_WEB_TARGET: "ovh-production", ANIDACHI_SOURCE_REF: "refs/heads/main",
++  ANIDACHI_RELEASE_GATE: "on", NEXT_PUBLIC_SITE_URL: "https://www.anidachi.app",
++  NEXT_PUBLIC_ROBOTS_NOINDEX: "false", NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:8080" });
+@@ -57 +60 @@ test("installed route uses the shared database limit and delivers the ticket via
+-  const env = { NEXT_PUBLIC_SUPABASE_URL: "https://database.example", SUPABASE_SERVICE_ROLE_KEY: "test-only", RESEND_API_KEY: "test-only" };
++  const env = { NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:8080", SUPABASE_SERVICE_ROLE_KEY: "test-only", RESEND_API_KEY: "test-only" };
+@@ -70 +73 @@ test("installed route uses the shared database limit and delivers the ticket via
+-    if (url === "https://database.example/rest/v1/rpc/consume_email_login_limit_v1") {
++    if (url === "http://127.0.0.1:8080/rest/v1/rpc/consume_email_login_limit_v1") {
+@@ -78 +81 @@ test("installed route uses the shared database limit and delivers the ticket via
+-    assert.equal(url, "https://api.resend.com/emails");
++    assert.equal(url, "http://127.0.0.1:18789/emails");
+diff --git a/apps/web/lib/jikan.ts b/apps/web/lib/jikan.ts
+index 45227c0b4961d19dba803724a5d56711d90b87f4..1a0c85c7e25af8d5be6c88b7e7fa08bd535c72d8 100644
+--- a/apps/web/lib/jikan.ts
++++ b/apps/web/lib/jikan.ts
+@@ -1 +1 @@
+-const JIKAN = "https://api.jikan.moe/v4";
++const JIKAN = "http://127.0.0.1:18793/v4";
+@@ -50 +50 @@ async function jikanGet<T>(path: string): Promise<T> {
+-    const res = await fetch(url, fetchOptions);
++    const res = await fetch(url, { ...fetchOptions, redirect: "error" });
+diff --git a/apps/web/lib/kreatli-crm/contact-messages.ts b/apps/web/lib/kreatli-crm/contact-messages.ts
+index e8078a99cb8fb773d89c94400e2b5e08b1e81a4a..282f1ed4e0ecd73544a083aae9f4ab572ddd1caf 100644
+--- a/apps/web/lib/kreatli-crm/contact-messages.ts
++++ b/apps/web/lib/kreatli-crm/contact-messages.ts
+@@ -0,0 +1 @@
++import { reportCrmFailure } from "../ovh-crm";
+@@ -149,2 +150,2 @@ export async function appendContactMessage(
+-  } catch (error) {
+-    console.error("[contact] CRM upsert failed", error);
++  } catch  {
++    await reportCrmFailure();
+diff --git a/apps/web/lib/kreatli-crm/feature-requests.ts b/apps/web/lib/kreatli-crm/feature-requests.ts
+index 4e234f8a3ac6bb76000269c0d1a5d7b952d432ba..350d92a5d0df09d712a5243d698dd8c6909c6444 100644
+--- a/apps/web/lib/kreatli-crm/feature-requests.ts
++++ b/apps/web/lib/kreatli-crm/feature-requests.ts
+@@ -0,0 +1 @@
++import { reportCrmFailure } from "../ovh-crm";
+@@ -152,2 +153,2 @@ export async function appendFeatureRequest(
+-  } catch (error) {
+-    console.error("[feature-requests] CRM upsert failed", error);
++  } catch  {
++    await reportCrmFailure();
+diff --git a/apps/web/lib/kreatli-crm/public-signup-count.ts b/apps/web/lib/kreatli-crm/public-signup-count.ts
+index 35a7f6b2f0f89cac125cdb4cae23190ce70f710e..74b6cfe48000df334882370f6757bff16ba06178 100644
+--- a/apps/web/lib/kreatli-crm/public-signup-count.ts
++++ b/apps/web/lib/kreatli-crm/public-signup-count.ts
+@@ -1,2 +1,2 @@
+-import { readContacts } from "@/lib/kreatli-crm/store";
+-import { countSurveyLeads } from "@/lib/kreatli-crm/survey-lead-shared";
++import { readContacts } from "./store";
++import { countSurveyLeads } from "./survey-lead-shared";
+@@ -4,7 +3,0 @@ import { countSurveyLeads } from "@/lib/kreatli-crm/survey-lead-shared";
+-const PRODUCTION_WAITLIST_STATS = "https://www.anidachi.app/api/waitlist-stats";
+-
+-/**
+- * Public social-proof count (CRM survey / signup leads).
+- * Local file CRM is often empty; fall back to the live production count
+- * unless we are on Vercel or inside an isolated CRM test (`CRM_DATA_DIR`).
+- */
+@@ -12,21 +5 @@ export async function getPublicSignupCount(): Promise<number> {
+-  const contacts = await readContacts();
+-  const count = countSurveyLeads(contacts);
+-  if (count > 0) return count;
+-  if (process.env.VERCEL === "1") return count;
+-  if (process.env.CRM_DATA_DIR) return count;
+-  return fetchProductionSignupCount();
+-}
+-
+-async function fetchProductionSignupCount(): Promise<number> {
+-  try {
+-    const response = await fetch(PRODUCTION_WAITLIST_STATS, {
+-      headers: { accept: "application/json" },
+-      signal: AbortSignal.timeout(2500),
+-      cache: "no-store",
+-    });
+-    if (!response.ok) return 0;
+-    const data = (await response.json()) as { count?: unknown };
+-    return typeof data.count === "number" && data.count > 0 ? data.count : 0;
+-  } catch {
+-    return 0;
+-  }
++  return countSurveyLeads(await readContacts());
+diff --git a/apps/web/lib/kreatli-crm/store.ts b/apps/web/lib/kreatli-crm/store.ts
+index 50092be3808b8bfa7cb74f46b2fbf703a27ece60..6936ad09a7c8bcb4d070c0bafa089f36133a60c6 100644
+--- a/apps/web/lib/kreatli-crm/store.ts
++++ b/apps/web/lib/kreatli-crm/store.ts
+@@ -0,0 +1,2 @@
++import { ovhProduction } from "@/lib/ovh-production";
++import { reportCrmFailure } from "../ovh-crm";
+@@ -36,0 +39 @@ function assertLocalCrmRuntime(): void {
++  if (ovhProduction()) throw new Error("CRM durable storage is not configured on OVH");
+@@ -212,2 +215,2 @@ export async function writeContacts(contacts: Contact[]): Promise<void> {
+-    await writeMeta({ updated_at: new Date().toISOString() }).catch((error) => {
+-      console.error("[kreatli-crm] Failed to update CRM metadata", error);
++    await writeMeta({ updated_at: new Date().toISOString() }).catch(() => {
++      return reportCrmFailure();
+@@ -250,2 +253,2 @@ export async function mutateContacts<T>(
+-        (error) => {
+-          console.error("[kreatli-crm] Failed to update CRM metadata", error);
++        () => {
++          return reportCrmFailure();
+diff --git a/apps/web/lib/ovh-catalog.ts b/apps/web/lib/ovh-catalog.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..a76dd7b71469a20b1906230dfcc2964cb0b0a3e3
+--- /dev/null
++++ b/apps/web/lib/ovh-catalog.ts
+@@ -0,0 +1,24 @@
++import { ovhProduction } from "./ovh-production";
++
++// Kept in the OVH build adapter. The loopback relay validates each catalogue
++// path against its own fixed upstream and sends no account headers or cookies.
++const catalogues = new Set([
++  "media.netflix.com", "www.disneyplus.com", "www.hulu.com", "press.hulu.com",
++  "press.disneyplus.com", "movies.disney.com", "www.20thcenturystudios.com",
++  "www.hbomax.com", "www.primevideo.com", "v3.sg.media-imdb.com",
++]);
++
++export const catalogFetch: typeof fetch = async (input, init) => {
++  if (!ovhProduction() || typeof input !== "string" || (init?.method ?? "GET") !== "GET"
++    || init?.body != null || (init?.redirect !== "manual" && init?.redirect !== "error")) {
++    throw new Error("Unexpected catalogue request");
++  }
++  const url = new URL(input);
++  if (url.protocol !== "https:" || url.port || url.username || url.password || !catalogues.has(url.hostname)) {
++    throw new Error("Unexpected catalogue origin");
++  }
++  // Only the path identifies the title. Drop tracking parameters from redirects.
++  return fetch("http://127.0.0.1:18793/catalog/" + url.hostname + url.pathname, {
++    redirect: init.redirect, cache: "no-store", signal: init.signal,
++  });
++};
+diff --git a/apps/web/lib/ovh-crm.ts b/apps/web/lib/ovh-crm.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..8eee983fa812fc9febc166d4dcd306c494de9f09
+--- /dev/null
++++ b/apps/web/lib/ovh-crm.ts
+@@ -0,0 +1,80 @@
++// Server only. The OVH image cannot select another destination or send a cloud key.
++import { request } from "node:http";
++import { BlobPreconditionFailedError } from "@vercel/blob";
++import type { PrivateIntegrationBlobSdk } from "./private-integration-blob";
++
++const maxBytes = 4 * 1024 * 1024;
++const keys = new Set(["contacts.json", "meta.json", "touches.jsonl",
++  "contact-messages.jsonl", "feature-requests.jsonl"].map(name => "kreatli-crm/" + name));
++
++function exchange(key: string, body?: string, tag?: string) {
++  if (!keys.has(key)) throw Error("Unsupported CRM key");
++  const data = body === undefined ? undefined : Buffer.from(body);
++  if (data && (!data.length || data.length > maxBytes)) throw Error("Invalid CRM size");
++  if (data && tag !== "*" && !/^"[a-f0-9]{32}"$/.test(tag ?? "")) {
++    throw Error("CRM writes require an object version");
++  }
++  return new Promise<{ code: number; bytes: Buffer; etag?: string }>((resolve, reject) => {
++    const req = request({
++      socketPath: "/run/ovh-crm/r2.sock", path: "/" + key, agent: false,
++      method: data ? "PUT" : "GET", signal: AbortSignal.timeout(12_000),
++      headers: data ? { "Content-Length": data.length,
++        ...(tag === "*" ? { "If-None-Match": "*" } : { "If-Match": tag! }) } : {},
++    }, res => {
++      const chunks: Buffer[] = [];
++      let size = 0;
++      res.on("error", reject);
++      res.on("data", (chunk: Buffer) => {
++        size += chunk.length;
++        if (size > maxBytes) res.destroy(Error("CRM response exceeds limit"));
++        else chunks.push(chunk);
++      });
++      res.on("end", () => {
++        if (!res.complete) return reject(Error("Incomplete CRM response"));
++        resolve({ code: res.statusCode ?? 0, bytes: Buffer.concat(chunks), etag: res.headers.etag });
++      });
++    });
++    req.on("error", reject);
++    req.end(data);
++  });
++}
++
++export const ovhCrm: PrivateIntegrationBlobSdk = {
++  async get(pathname) {
++    const { code, bytes, etag } = await exchange(pathname);
++    if (code === 404 && pathname !== "kreatli-crm/contacts.json") return null;
++    if (code !== 200 || !etag || !/^"[a-f0-9]{32}"$/.test(etag)) throw Error("CRM read failed");
++    return { statusCode: 200, stream: new Response(new Uint8Array(bytes)).body,
++      blob: { pathname, etag, size: bytes.length } };
++  },
++  async put(pathname, body, options) {
++    if (typeof body !== "string") throw Error("CRM accepts text only");
++    const tag = options.allowOverwrite ? options.ifMatch : "*";
++    const { code } = await exchange(pathname, body, tag);
++    if (code === 412) throw new BlobPreconditionFailedError();
++    if (code !== 200) throw Error("CRM write failed");
++    return { pathname };
++  },
++  async del() { throw Error("CRM deletion disabled"); },
++};
++
++// A submission is already durable. Leave the response unchanged and report only
++// the need for reconciliation, never the record, error body, address or URL.
++export async function reportCrmFailure(): Promise<void> {
++  try {
++    await new Promise<void>((resolve, reject) => {
++      const req = request({
++        socketPath: "/run/ovh-crm/r2.sock", path: "/review", method: "POST",
++        signal: AbortSignal.timeout(2500), headers: { "Content-Length": 0 },
++      }, res => {
++        res.resume();
++        if (res.statusCode === 204) resolve();
++        else reject();
++      });
++      req.on("error", reject);
++      req.end();
++    });
++  } catch {
++    console.error("OVH CRM review signal unavailable");
++  }
++}
+diff --git a/apps/web/lib/ovh-production.test.ts b/apps/web/lib/ovh-production.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..3f1b632bb2b85138178b6db698d08f0b5e066479
+--- /dev/null
++++ b/apps/web/lib/ovh-production.test.ts
+@@ -0,0 +1,154 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { ovhProduction } from "./ovh-production";
++import { resolveStripeMode, stripeEnvForMode, getStripeSecretKey, createStripeClient } from "./anidachi-auth/stripe-env";
++import { serverAnalyticsEnabled } from "./analytics-server-events";
++import { resolveTrialAnalyticsEnvironment } from "./anidachi-auth/trial-conversion-events";
++import { hasKreatliCrmBlobConfiguration } from "./private-integration-blob";
++import { poolEnabled } from "./anidachi-auth/web-pool";
++
++const prod = { ANIDACHI_WEB_TARGET: "ovh-production", ANIDACHI_SOURCE_REF: "refs/heads/main",
++  ANIDACHI_RELEASE_GATE: "on", NEXT_PUBLIC_SITE_URL: "https://www.anidachi.app",
++  NEXT_PUBLIC_ROBOTS_NOINDEX: "false", NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:8080" };
++test("OVH is explicit and isolated", () => {
++  assert.equal(ovhProduction({NEXT_PUBLIC_SITE_URL:prod.NEXT_PUBLIC_SITE_URL}),false);
++  for (const key of Object.keys(prod)) assert.throws(() => ovhProduction({...prod,[key]:"other"}));
++  for (const key of ["VERCEL_ENV","VERCEL","VERCEL_GIT_COMMIT_REF","ANIDACHI_WEB_POOL_ENABLED",
++    "ANIDACHI_WEB_POOL_PASSWORD","ANIDACHI_STAGING_GATE_ENABLED","ANIDACHI_STAGING_ROUTE",
++    "CRM_DATA_DIR","KREATLI_CRM_BLOB_READ_WRITE_TOKEN"]) assert.throws(() => ovhProduction({...prod,[key]:"1"}));
++  const preview = {VERCEL_ENV:"preview", VERCEL_GIT_COMMIT_REF:"staging"};
++  assert.equal(serverAnalyticsEnabled(preview),false);
++  assert.equal(resolveTrialAnalyticsEnvironment(preview),"staging");
++  assert.equal(ovhProduction(prod),true);
++  assert.equal(serverAnalyticsEnabled(prod),true);
++  assert.equal(resolveTrialAnalyticsEnvironment(prod),"production");
++  assert.equal(poolEnabled({NODE_ENV:"production", ...prod}),false);
++  assert.throws(() => poolEnabled({NODE_ENV:"production", ...prod,ANIDACHI_WEB_POOL_ENABLED:"1"}));
++});
++test("OVH uses CRM socket and only explicit live settings", t => {
++  const saved={...process.env};
++  t.after(()=> {process.env=saved});
++  Object.assign(process.env,prod);
++  assert.equal(hasKreatliCrmBlobConfiguration(),true);
++  assert.equal(resolveStripeMode(),"live");
++  process.env.STRIPE_SECRET_KEY="unused";
++  delete process.env.STRIPE_SECRET_KEY_LIVE;
++  assert.throws(()=>getStripeSecretKey());
++  process.env.STRIPE_SECRET_KEY_LIVE="sk_test_fake";
++  assert.throws(()=>getStripeSecretKey());
++  assert.throws(()=>stripeEnvForMode("STRIPE_SECRET_KEY","test"));
++  process.env.STRIPE_SECRET_KEY_LIVE="sk_live_fake";
++  assert.equal(getStripeSecretKey(), "sk_live_fake");
++});
++
++test("Only the OVH restricted Live key can reach the production gateway", t => {
++  const saved={...process.env};
++  t.after(()=> {process.env=saved});
++  const key = "rk_live_" + "x".repeat(32);
++  Object.assign(process.env, {STRIPE_SECRET_KEY_LIVE:key});
++  assert.throws(()=>createStripeClient("live"),/OVH production target/);
++  Object.assign(process.env,prod);
++  for (const wrong of ["sk_live_", "rk_test_", "rk_live_short"]) {
++    process.env.STRIPE_SECRET_KEY_LIVE=wrong === "rk_live_short" ? wrong : wrong+"x".repeat(32);
++    assert.throws(()=>createStripeClient());
++  }
++  process.env.STRIPE_SECRET_KEY_LIVE=key;
++  assert.throws(()=>createStripeClient("test"));
++  assert.ok(createStripeClient());
++});
++
++import { providerFetch } from "./ovh-provider";
++
++test("Server requests stay on the OVH gateway even on failure", async t => {
++  const saved = {...process.env};
++  t.after(() => { process.env = saved; });
++  const seen: string[] = [];
++  t.mock.method(globalThis, "fetch", async (url: string, init: RequestInit) => {
++    seen.push(url);
++    assert.equal(init.redirect, "error");
++    assert.equal(init.cache, "no-store");
++    assert.ok(init.signal);
++    throw new Error("disconnected");
++  });
++  const token = "https://oauth2.googleapis.com/token";
++  delete process.env.ANIDACHI_WEB_TARGET;
++  assert.throws(() => providerFetch(token, {method:"POST"}));
++  Object.assign(process.env, prod);
++  assert.throws(() => providerFetch(token, {}));
++  assert.throws(() => providerFetch(token + "?extra=1", {method:"POST"}));
++  assert.throws(() => providerFetch("https://discord.com/api/users/@me", {method:"POST"}));
++  assert.throws(() => providerFetch("https://example.invalid/emails", {method:"POST"}));
++  assert.deepEqual(seen, []);
++  await assert.rejects(providerFetch(token, {method:"POST"}), /disconnected/);
++  assert.deepEqual(seen, ["http://127.0.0.1:18789/token"]);
++});
++
++import { catalogFetch } from "./ovh-catalog";
++import { getAnimeById, getAnimeEpisodesPage, getAnimeRecommendations, getTopAnimeByMembers } from "./jikan";
++import { deliverAmplitudeServerEvent } from "./amplitude-server";
++
++test("Only public title paths reach the catalogue socket", async t => {
++  const saved = {...process.env};
++  t.after(() => { process.env = saved; });
++  Object.assign(process.env, prod);
++  const seen: string[] = [];
++  t.mock.method(globalThis, "fetch", async (input: string, init: RequestInit) => {
++    const request = new Request(input, init);
++    assert.equal(request.method, "GET");
++    assert.deepEqual([...request.headers], []);
++    const path = input.replace("http://127.0.0.1:18793", "");
++    seen.push(path);
++    if (path.startsWith("/catalog/")) {
++      assert.equal(request.redirect, "manual");
++      assert.equal(request.cache, "no-store");
++    } else {
++      assert.equal(request.redirect, "error");
++      assert.equal((init as RequestInit & {next?: {revalidate?: number}}).next?.revalidate, 86400);
++    }
++    return Response.json({ data: [], pagination: { last_visible_page: 3 } });
++  });
++  const manual = {redirect:"manual"} as const;
++  const title = "https://v3.sg.media-imdb.com/suggestion/x/Test%20Series.json";
++  await catalogFetch(title+"?ref=drop#fragment", {...manual, headers:{Authorization:"test",Cookie:"a=b"}});
++  for (const url of ["https://other.invalid/", "https://www.hulu.com:9443/",
++    "https://user@www.primevideo.com/", "http://media.netflix.com/", "https://127.0.0.1/"]) {
++    await assert.rejects(catalogFetch(url, manual));
++  }
++  await assert.rejects(catalogFetch(title, {redirect:"follow"}));
++  await assert.rejects(catalogFetch(title, {...manual,method:"POST"}));
++  await getTopAnimeByMembers();
++  await getAnimeById(12);
++  await getAnimeRecommendations(12);
++  assert.equal((await getAnimeEpisodesPage(12,2)).lastPage,3);
++  delete process.env.ANIDACHI_WEB_TARGET;
++  await assert.rejects(catalogFetch(title,manual));
++  assert.deepEqual(seen, ["/catalog/v3.sg.media-imdb.com/suggestion/x/Test%20Series.json",
++    "/v4/anime?order_by=members&sort=desc&limit=25","/v4/anime/12",
++    "/v4/anime/12/recommendations","/v4/anime/12/episodes?page=2"]);
++});
++
++test("Server analytics use only the exact local HTTP API route and preserve the event ID", async t => {
++  const saved = {...process.env};
++  t.after(() => { process.env = saved; });
++  Object.assign(process.env, prod, {AMPLITUDE_API_KEY:"fixture-only"});
++  const insertId = "a5000000-0000-4000-8000-000000000001";
++  const post = {method:"POST"};
++  const remote = "https://api2.amplitude.com/2/httpapi";
++  assert.throws(() => providerFetch(remote,{}));
++  assert.throws(() => providerFetch(remote+"?extra=x",post));
++  const results = [429,200];
++  t.mock.method(globalThis,"fetch",async (url:string, init: RequestInit)=>{
++    assert.equal(url,"http://127.0.0.1:18789/2/httpapi");
++    assert.equal(init.method,"POST");
++    assert.equal(init.redirect,"error");
++    assert.ok(init.signal);
++    const data = JSON.parse(String(init.body));
++    assert.equal(data.api_key,"fixture-only");
++    assert.equal(data.events[0].insert_id,insertId);
++    return Response.json({code:200,events_ingested:1},{status:results.shift()});
++  });
++  const event = {eventType:"rehearsal",insertId};
++  assert.equal(await deliverAmplitudeServerEvent(event),false);
++  assert.equal(await deliverAmplitudeServerEvent(event),true);
++  assert.equal(results.length,0);
++});
+diff --git a/apps/web/lib/ovh-production.ts b/apps/web/lib/ovh-production.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..bdc7dd3fd2c8a11087bbf6f70c041d24b11177c5
+--- /dev/null
++++ b/apps/web/lib/ovh-production.ts
+@@ -0,0 +1,18 @@
++// This module is included only in the exported OVH candidate.
++// A public URL or NODE_ENV alone never enables the production integrations.
++export function ovhProduction(env: Record<string, string | undefined> = process.env): boolean {
++  if (env.ANIDACHI_WEB_TARGET === undefined) return false;
++  if (env.ANIDACHI_WEB_TARGET !== "ovh-production" ||
++      env.ANIDACHI_SOURCE_REF !== "refs/heads/main" ||
++      env.NEXT_PUBLIC_SITE_URL !== "https://www.anidachi.app" ||
++      env.NEXT_PUBLIC_ROBOTS_NOINDEX !== "false" ||
++      env.ANIDACHI_RELEASE_GATE !== "on" ||
++      env.VERCEL_ENV || env.VERCEL || env.VERCEL_GIT_COMMIT_REF ||
++      env.ANIDACHI_STAGING_ROUTE || env.ANIDACHI_STAGING_GATE_ENABLED ||
++      env.ANIDACHI_WEB_POOL_ENABLED === "1" || env.ANIDACHI_WEB_POOL_PASSWORD ||
++      env.CRM_DATA_DIR || env.KREATLI_CRM_BLOB_READ_WRITE_TOKEN ||
++      env.NEXT_PUBLIC_SUPABASE_URL !== "http://127.0.0.1:8080") {
++    throw new Error("Inconsistent OVH production configuration");
++  }
++  return true;
++}
+diff --git a/apps/web/lib/ovh-provider.ts b/apps/web/lib/ovh-provider.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..5e204240ab9bc7d489935ff37b6949bad33c5426
+--- /dev/null
++++ b/apps/web/lib/ovh-provider.ts
+@@ -0,0 +1,22 @@
++// Only the isolated OVH export imports this server-side transport.
++import { ovhProduction } from "./ovh-production";
++
++const routes = new Map([
++  ["POST https://oauth2.googleapis.com/token", "/token"],
++  ["GET https://www.googleapis.com/oauth2/v3/userinfo", "/oauth2/v3/userinfo"],
++  ["POST https://discord.com/api/oauth2/token", "/api/oauth2/token"],
++  ["GET https://discord.com/api/users/@me", "/api/users/@me"],
++  ["POST https://api.resend.com/emails", "/emails"],
++  ["POST https://api2.amplitude.com/2/httpapi", "/2/httpapi"],
++]);
++
++export function providerFetch(url: string, options: RequestInit): Promise<Response> {
++  const path = routes.get((options.method ?? "GET") + " " + url);
++  if (!ovhProduction() || !path) throw new Error("Unapproved OVH provider request");
++  return fetch("http://127.0.0.1:18789" + path, {
++    ...options,
++    cache: "no-store",
++    redirect: "error",
++    signal: options.signal ?? AbortSignal.timeout(8_000),
++  });
++}
+diff --git a/apps/web/lib/prime-history-poster.ts b/apps/web/lib/prime-history-poster.ts
+index 1d230c636265855caeb2d0c489cb3e705cf85f14..b5d819d57c5b58ad05f30d9be422f00da7710cf3 100644
+--- a/apps/web/lib/prime-history-poster.ts
++++ b/apps/web/lib/prime-history-poster.ts
+@@ -0,0 +1 @@
++import { catalogFetch } from "./ovh-catalog";
+@@ -37 +38 @@ function normalize(value: string) {
+-export async function resolvePrimeHistoryPoster(key: string, request = fetch) {
++export async function resolvePrimeHistoryPoster(key: string, request = catalogFetch) {
+diff --git a/apps/web/lib/private-integration-blob.ts b/apps/web/lib/private-integration-blob.ts
+index 67826196451143d35519f4ecfd9e5b8848e83e60..cf381ab8895e9b55d6b4e566b23a9721c5b1e8dc 100644
+--- a/apps/web/lib/private-integration-blob.ts
++++ b/apps/web/lib/private-integration-blob.ts
+@@ -0,0 +1,2 @@
++import { ovhProduction } from "@/lib/ovh-production";
++import { ovhCrm } from "./ovh-crm";
+@@ -269,0 +272,3 @@ function runtimeKreatliCrmClient() {
++  if (ovhProduction()) return createPrivateIntegrationBlobClient({
++    privateAuth: { storeId: "ovh-crm" }, sdk: ovhCrm,
++  });
+@@ -282 +287 @@ export function hasKreatliCrmBlobConfiguration(): boolean {
+-  return runtimeKreatliCrmAuth() !== null;
++  return ovhProduction() || runtimeKreatliCrmAuth() !== null;
+diff --git a/apps/web/lib/transactional-email.ts b/apps/web/lib/transactional-email.ts
+index 057f7ebf2d5b53d1b5d265445685ad8fd12a12c3..ac7ba35111967be0918cd50447648ff982839c06 100644
+--- a/apps/web/lib/transactional-email.ts
++++ b/apps/web/lib/transactional-email.ts
+@@ -0,0 +1 @@
++import { providerFetch } from "./ovh-provider";
+@@ -10 +11 @@ export async function sendTransactionalEmail(
+-	const response = await fetch("https://api.resend.com/emails", {
++	const response = await providerFetch("https://api.resend.com/emails", {

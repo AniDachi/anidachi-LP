@@ -187,7 +187,7 @@ extension builds, and internal docs.
 
 Deployment ownership:
 
-- Web on OVH for [shared staging](development-environments.md#staging-website) and Vercel for production. Each has its own PostgreSQL database.
+- Web on OVH for [shared staging](development-environments.md#staging-website) and [production](ovh-production-delivery.md). Each has its own PostgreSQL database, runtime secrets and private CRM.
 - realtime API: Cloudflare Workers through Wrangler/GitHub workflow;
 - extension: Chrome Web Store upload for staging or production listing.
 
@@ -397,12 +397,7 @@ distributed as the staging candidate.
 
 ## Development Flow
 
-The September 12 [production history transition hold](releases/personal-history-mvp/production-35-to-60-transition.md)
-is an additional release gate: production DB/Worker/Web delivery needs a
-separately reviewed preservation procedure and explicit unlock. Do not treat a
-normal main merge as permission to apply the pending history reset. Staging
-delivery continues normally. Source guards do not prove existing production
-deployments or external Vercel promotion routes are already frozen.
+Web and PostgreSQL run on OVH. The [production guide](ovh-production-delivery.md) describes automatic Web delivery after a protected release merge. Plan database changes with the owner before staging. Keep both former Supabase workflows disabled. A history reset always requires a separate preservation and recovery decision.
 
 Start each task from current `origin/main`. Open a PR from the task branch into
 `staging` and merge it after CI. Staging acceptance checks the actual deployed
@@ -411,14 +406,7 @@ Automation opens or reuses that task's PR into `main`. Its author decides when
 to merge. Every new revision goes through staging again. See the
 [developer and AI handoff](independent-releases.md).
 
-Code promotion follows PR merge. The October 2 local release guard keeps staging
-Worker delivery automatic and requires manual production Worker dispatch from
-main after schema and compatible Web have been verified. Set
-`production_ready_sha` to the exact full main commit being deployed; this is an
-operator acknowledgement, not an automated remote-readiness check. The guard
-must be promoted separately before the full product release. Other workflows
-retain their documented triggers. See the
-[production delivery procedure](releases/paid-hosting-trial/production-preparation-2026-10-02.md).
+The staging Worker deploys automatically on applicable changes. For production verify the schema and compatible Web, then dispatch Deploy API from main with the exact full commit as `production_ready_sha` under separate authorization. A Web merge does not publish the Worker or extension.
 Release workflows must run from `staging` or `main`.
 Do not use manual dispatch from a feature branch as an alternate release path.
 
