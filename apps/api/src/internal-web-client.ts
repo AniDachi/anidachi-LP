@@ -1,3 +1,4 @@
+import { internalKeys } from "./internal-auth";
 import { Free20ContextTransferReceiptSchema, type Free20ContextTransferRequest } from "@anidachi/protocol";
 import {
   FREE20_DISPLAY_VERSION_HEADER,
@@ -25,6 +26,8 @@ import type { EndRoomCommand } from "./room-lifecycle";
 
 export interface InternalWebLifecycleEnv {
   ANIDACHI_INTERNAL_API_SECRET?: string;
+  ANIDACHI_INTERNAL_API_SECRET_NEXT?: string;
+  ANIDACHI_INTERNAL_API_ROTATION?: string;
   ANIDACHI_WEB_INTERNAL_BASE_URL?: string;
 }
 
@@ -330,7 +333,7 @@ function internalWebCallbackConfig(env: InternalWebLifecycleEnv): {
   baseUrl: URL;
   secret: string;
 } {
-  const secret = env.ANIDACHI_INTERNAL_API_SECRET;
+  const secret = internalKeys(env).active;
   const rawBaseUrl = env.ANIDACHI_WEB_INTERNAL_BASE_URL;
   if (!secret || !rawBaseUrl) {
     throw new Error("Room lifecycle Web callback is not configured");

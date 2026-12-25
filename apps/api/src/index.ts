@@ -59,6 +59,7 @@ import {
   type VerifiedRoomToken,
 } from "./auth";
 import { createIceServersPayload } from "./ice-servers";
+import { workerJwtKeys } from "./auth";
 import { hasValidInternalAuthorization } from "./internal-auth";
 import { ROOM_TERMINAL_STORAGE_KEY, roomTerminalRetryAt, parseRoomTerminalIntent, type RoomTerminalIntent } from "./room-terminal";
 import {
@@ -157,8 +158,12 @@ export interface Env {
   CLOUDFLARE_TURN_KEY_API_TOKEN?: string;
   CLOUDFLARE_TURN_TTL_SECONDS?: string;
   ANIDACHI_JWT_SECRET?: string;
+  ANIDACHI_JWT_SECRET_NEXT?: string;
+  ANIDACHI_JWT_ROTATION?: string;
   ANIDACHI_ENV?: string;
   ANIDACHI_INTERNAL_API_SECRET?: string;
+  ANIDACHI_INTERNAL_API_SECRET_NEXT?: string;
+  ANIDACHI_INTERNAL_API_ROTATION?: string;
   ANIDACHI_WEB_INTERNAL_BASE_URL?: string;
   ROOM_ANALYTICS?: AnalyticsEngineDataset;
 }
@@ -201,7 +206,7 @@ app.get("/", (c) => {
 app.post("/internal/rooms/:roomId/free20-context", async (c) => {
   const headers = { "Cache-Control": "private, no-store" };
   const authorization = c.req.header("authorization") ?? null;
-  if (!hasValidInternalAuthorization(authorization, c.env.ANIDACHI_INTERNAL_API_SECRET))
+  if (!hasValidInternalAuthorization(authorization, c.env))
     return c.json({ code: "UNAUTHORIZED" }, 401, headers);
   const command = await parseFree20TransferRequest(c.req.raw);
   if (!command || command.roomId !== c.req.param("roomId"))
@@ -217,7 +222,7 @@ app.post("/internal/rooms/:roomId/free20-context", async (c) => {
 app.post("/internal/rooms/:roomId/free20-refresh", async (c) => {
   const headers = { "Cache-Control": "private, no-store" };
   const authorization = c.req.header("authorization") ?? null;
-  if (!hasValidInternalAuthorization(authorization, c.env.ANIDACHI_INTERNAL_API_SECRET))
+  if (!hasValidInternalAuthorization(authorization, c.env))
     return c.json({ code: "UNAUTHORIZED" }, 401, headers);
   if (c.env.ANIDACHI_FREE20_ACCOUNTING_ENABLED !== "true")
     return c.json({ code: "FREE20_DISABLED" }, 404, headers);
@@ -238,7 +243,7 @@ app.post("/internal/rooms/:roomId/free20-refresh", async (c) => {
 app.post("/internal/rooms/:roomId/free20-status", async (c) => {
   const headers = { "Cache-Control": "private, no-store" };
   const authorization = c.req.header("authorization") ?? null;
-  if (!hasValidInternalAuthorization(authorization, c.env.ANIDACHI_INTERNAL_API_SECRET))
+  if (!hasValidInternalAuthorization(authorization, c.env))
     return c.json({ code: "UNAUTHORIZED" }, 401, headers);
   if (c.env.ANIDACHI_FREE20_ACCOUNTING_ENABLED !== "true")
     return c.json({ code: "FREE20_DISABLED" }, 404, headers);
@@ -261,7 +266,7 @@ app.post("/internal/rooms/:roomId/end", async (c) => {
 	if (
 		!hasValidInternalAuthorization(
     authorization,
-    c.env.ANIDACHI_INTERNAL_API_SECRET,
+    c.env,
 		)
 	) {
 		return c.json(
@@ -303,7 +308,7 @@ app.post("/internal/rooms/:roomId/participants/:userId/depart", async (c) => {
 	if (
 		!hasValidInternalAuthorization(
     authorization,
-    c.env.ANIDACHI_INTERNAL_API_SECRET,
+    c.env,
 		)
 	) {
     return c.json(
@@ -354,7 +359,7 @@ app.post("/internal/rooms/:roomId/participants/:userId/detach", async (c) => {
 	if (
 		!hasValidInternalAuthorization(
     authorization,
-    c.env.ANIDACHI_INTERNAL_API_SECRET,
+    c.env,
 		)
 	) {
     return c.json(
@@ -1849,7 +1854,7 @@ export class RoomDurableObject {
   async fetch(request: Request): Promise<Response> {
     const url = new URL(request.url);
     if (request.method === "POST" && url.pathname === RECOVERY_PATH) {
-      if (!hasValidInternalAuthorization(request.headers.get("authorization"), this.env.ANIDACHI_INTERNAL_API_SECRET))
+      if (!hasValidInternalAuthorization(request.headers.get("authorization"), this.env))
         return new Response(null, { status: 401 });
       const command = RoomRecoveryCandidateSchema.safeParse(await request.json().catch(() => null));
       if (!command.success || command.data.roomId !== this.room.roomId) return new Response(null, { status: 400 });
@@ -1862,7 +1867,7 @@ export class RoomDurableObject {
     }
     if (request.method === "POST" && url.pathname === "/internal/free20-context") {
       const headers = { "Cache-Control": "private, no-store" };
-      if (!hasValidInternalAuthorization(request.headers.get("authorization"), this.env.ANIDACHI_INTERNAL_API_SECRET))
+      if (!hasValidInternalAuthorization(request.headers.get("authorization"), this.env))
         return Response.json({ code: "UNAUTHORIZED" }, { status: 401, headers });
       const command = await parseFree20TransferRequest(request);
       if (!command || command.roomId !== this.room.roomId)
@@ -1873,7 +1878,7 @@ export class RoomDurableObject {
     }
     if (request.method === "POST" && url.pathname === "/internal/free20-refresh") {
       const headers = { "Cache-Control": "private, no-store" };
-      if (!hasValidInternalAuthorization(request.headers.get("authorization"), this.env.ANIDACHI_INTERNAL_API_SECRET))
+      if (!hasValidInternalAuthorization(request.headers.get("authorization"), this.env))
         return Response.json({ code: "UNAUTHORIZED" }, { status: 401, headers });
       if (this.env.ANIDACHI_FREE20_ACCOUNTING_ENABLED !== "true")
         return Response.json({ code: "FREE20_DISABLED" }, { status: 404, headers });
@@ -1884,7 +1889,7 @@ export class RoomDurableObject {
     }
     if (request.method === "POST" && url.pathname === "/internal/free20-status") {
       const headers = { "Cache-Control": "private, no-store" };
-      if (!hasValidInternalAuthorization(request.headers.get("authorization"), this.env.ANIDACHI_INTERNAL_API_SECRET))
+      if (!hasValidInternalAuthorization(request.headers.get("authorization"), this.env))
         return Response.json({ code: "UNAUTHORIZED" }, { status: 401, headers });
       if (this.env.ANIDACHI_FREE20_ACCOUNTING_ENABLED !== "true")
         return Response.json({ code: "FREE20_DISABLED" }, { status: 404, headers });
@@ -1911,7 +1916,7 @@ export class RoomDurableObject {
 			if (
 				!hasValidInternalAuthorization(
         request.headers.get("authorization"),
-        this.env.ANIDACHI_INTERNAL_API_SECRET,
+        this.env,
 				)
 			) {
         return Response.json({ error: "UNAUTHORIZED" }, { status: 401 });
@@ -1927,7 +1932,7 @@ export class RoomDurableObject {
 			if (
 				!hasValidInternalAuthorization(
         request.headers.get("authorization"),
-        this.env.ANIDACHI_INTERNAL_API_SECRET,
+        this.env,
 				)
 			) {
         return Response.json({ error: "UNAUTHORIZED" }, { status: 401 });
@@ -1949,7 +1954,7 @@ export class RoomDurableObject {
 			if (
 				!hasValidInternalAuthorization(
         request.headers.get("authorization"),
-        this.env.ANIDACHI_INTERNAL_API_SECRET,
+        this.env,
 				)
 			) {
         return Response.json({ error: "UNAUTHORIZED" }, { status: 401 });
@@ -3634,11 +3639,14 @@ export class RoomDurableObject {
       return;
     }
 
-    const dedupeHash = await createPrivacySafeHmacId(
-      this.env.ANIDACHI_JWT_SECRET,
-      "anidachi:p2p-replay-dedupe:v1",
-      [getP2PSignalDedupeKey(event)],
+    const keys = workerJwtKeys(this.env);
+    const replayHash = (key: string) => createPrivacySafeHmacId(
+      key, "anidachi:p2p-replay-dedupe:v1", [getP2PSignalDedupeKey(event)],
     );
+    const [dedupeHash, priorHash] = await Promise.all([
+      replayHash(keys.active),
+      keys.alternate ? replayHash(keys.alternate) : undefined,
+    ]);
     if (
       this.endedTombstone ||
       (this.room.mediaSnapshot && !this.isCurrentMediaSignalPair(socket, event)) ||
@@ -3653,7 +3661,10 @@ export class RoomDurableObject {
     ) {
       return;
     }
-    if (this.persistedP2PDedupeHashes.has(dedupeHash)) {
+    if (
+      this.persistedP2PDedupeHashes.has(dedupeHash) ||
+      (priorHash && this.persistedP2PDedupeHashes.has(priorHash))
+    ) {
       return;
     }
 

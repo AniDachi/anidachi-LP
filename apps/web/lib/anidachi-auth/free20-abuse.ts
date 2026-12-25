@@ -1,8 +1,8 @@
+import type { ServiceKeys } from "@anidachi/protocol";
+import { contextMac } from "./context-mac";
 import {
 	createHash,
-	createHmac,
 	randomBytes,
-	timingSafeEqual,
 	webcrypto,
 } from "node:crypto";
 import {
@@ -36,18 +36,14 @@ export class Free20ContextError extends Error {
  * Exact proof replay within TTL is safe: enrollment does not touch any usage ledger.
  */
 export function createFree20AbuseTokens(
-	secret: string,
+	secret: string | ServiceKeys,
 	origin: string,
 	now = Date.now,
 ) {
 	if (!secret || new URL(origin).origin !== origin)
 		throw new Error("Free20 context unavailable");
 	const browserTokens = createTrialAbuseTokens(secret, origin, now);
-	const key = createHmac("sha256", secret)
-		.update("anidachi-free20-abuse-v1\0" + origin)
-		.digest();
-	const mac = (value: string) =>
-		createHmac("sha256", key).update(value).digest("base64url");
+	const { mac, verifies } = contextMac(secret, "anidachi-free20-abuse-v1\0" + origin);
 	const sign = (kind: string, data: Record<string, unknown>, ttl: number) => {
 		const iat = Math.floor(now() / 1000),
 			exp = iat + ttl;
@@ -76,7 +72,7 @@ export function createFree20AbuseTokens(
 		)
 			return null;
 		const [body, signature] = value.split(".");
-		if (!timingSafeEqual(Buffer.from(signature), Buffer.from(mac(body))))
+		if (!verifies(body, signature))
 			return null;
 		try {
 			const p = JSON.parse(Buffer.from(body, "base64url").toString("utf8"));

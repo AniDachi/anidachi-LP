@@ -222,6 +222,100 @@ put bearer values in cron commands, committed migrations, request IDs, or diagno
 Validate cron execution, HTTP result, and durable outbox completion separately.
 The pg_net request queue is transient and is not a second delivery outbox.
 
+## Optional Web and Worker key rotation
+
+Each row is an independent, server-only pair. Keep matching values in Web and
+Worker within one environment. Use separate random values for each row and
+environment. Never send them to a browser or log them in the rollout record.
+
+| Purpose | Current binding | Candidate binding | Phase binding |
+| --- | --- | --- | --- |
+| Access, room and history signatures, refresh successors and browser markers | `ANIDACHI_JWT_SECRET` | `ANIDACHI_JWT_SECRET_NEXT` | `ANIDACHI_JWT_ROTATION` |
+| Internal Web and Worker requests in both directions | `ANIDACHI_INTERNAL_API_SECRET` | `ANIDACHI_INTERNAL_API_SECRET_NEXT` | `ANIDACHI_INTERNAL_API_ROTATION` |
+
+With the phase **unset**, only the current binding is used. An unset candidate
+is normal. An explicit phase requires 32 new random bytes encoded as 64 lowercase
+hex characters. Invalid configuration stops the affected operation. Keep the
+candidate in the owner's encrypted recovery set and verify recovery before use.
+A deployment alone does not authorize a change of signer.
+
+1. Apply `20261223155500_refresh_token_key_rotation.sql` first. Confirm the
+   service role can call v2 and clients cannot. Keep v1 available. Deploy the
+   compatible code with phases unset. Confirm existing sign-ins and jobs.
+2. Rotate one row at a time. Set the candidate then `prepare` everywhere,
+   including middleware, new and existing room instances, and scheduled jobs.
+   Verify both keys are accepted and only the current one is sent. Exclude
+   older writers before changing the sender. A v1 refresh writer cannot
+   safely retry a successor issued under the other key.
+3. Set `switch` to issue with the candidate while accepting both. Check
+   requests in both directions, unrelated-key rejection, existing rooms,
+   profile, history, billing and website and extension refresh after a lost
+   response. The retry window remains ten seconds. Dedicated drain secrets
+   remain separate. While both keys are installed, return all senders to
+   `prepare` for rollback and restart the overlap clock.
+4. Only after the retirement checks below set `next` everywhere. Only the
+   candidate is now accepted. Copy it to the current binding, verify both
+   runtimes, unset the phase, then remove the candidate binding. Never go
+   straight from `switch` to an unset phase with the old current binding.
+   Keep a compatible rollback build and the current data throughout.
+
+Before **each** JWT sender change, pause new OAuth and extension handoffs and
+finish or expire in-flight transactions (up to ten minutes). Verify outstanding
+email and exchange codes. Preserve room-code and feedback limits as described
+below. Check offer reviews, trial protection, shared devices,
+30-minute Free contexts, and jobs before retiring a key. A valid browser marker
+presented to a trial or Free challenge is re-signed without extending its original
+expiry. An inactive browser can keep an older marker for up to a year. Review
+that remaining exposure before retirement. After the last old signature allow
+at least 24 hours plus clock skew for delayed history receipts, and verify
+pending retries, rooms and queues. A changed signer resets that clock.
+
+These bindings do not rotate OAuth provider credentials, email code secrets,
+Web Push subscriptions, payment keys or database access. Track their recovery
+and acceptance separately.
+
+### Web-only continuity during JWT retirement
+
+Keep all three bindings unset for the legacy deployment. Use separate material
+per environment. Store configured values in the owner's encrypted recovery
+bundle and test recovery. Keep them out of client bundles, logs and Worker
+bindings. This section describes a proposed rollout and grants no access.
+
+1. Apply `20261224052500_limit_identity_transition.sql` after the refresh
+   migration. Check the two new RPCs as service role and confirm anonymous and
+   authenticated clients lack access. Leave the original functions available.
+2. Prepare a fresh `ANIDACHI_LIMIT_SECRET` (32 random bytes in lowercase hex)
+   and a compatible rollback build. Stop all old room-code and uninstall
+   feedback writers before enabling it **together** with
+   `ANIDACHI_LIMIT_IMPORT=1` while the old JWT signer remains active.
+   Confirm the same trusted IP headers and network normalization on both hosts.
+   The first request copies each live counter once. Global counters stay shared.
+   Replays rebind only after the original owner and content checks pass.
+3. Keep import on the old issuer for at least one hour plus clock margin after
+   the final old write. Check active limits and historical member feedback
+   before cutover. Unseen historical member records require a separately
+   verified mapping with the old signer. No bulk change runs in this migration.
+   Remove only the import flag before changing signers. Keep the stable secret
+   on both hosts through every switch and rollback. If the old signer cannot
+   participate, stop writes and drain old windows before enabling stable limits.
+   Never infer authorship from a submission ID. An unverifiable guest retry
+   returns a neutral 409 and sends no event.
+4. For browsers that missed the overlap, prepare the existing origin-specific
+   trial MAC subkey on the old host through a separately approved, encrypted
+   procedure. This symmetric material can sign old trial proofs. Protect it as
+   a secret. Activate `ANIDACHI_PREVIOUS_BROWSER_MARKER` only on the matching
+   Web origin after retiring the old issuer and expiring short-lived proofs.
+   The binding is one JSON object with `origin` (exact HTTPS origin), `before`
+   (exclusive first second after the final old issuance, Unix seconds) and
+   `key` (32-byte trial subkey in lowercase hex). Never supply a JWT signing key.
+   Confirm the binding against a known marker and test rejection of old login
+   tokens, denials and challenges before opening traffic. If the origin or
+   marker proof cannot be verified, stop and review eligibility risk.
+5. The fallback accepts only an unexpired browser marker issued before the
+   cutoff. A replacement keeps its original identity and expiry. Remove the
+   binding and retire its recovery entry once 365 days have elapsed from the
+   cutoff. Before another rotation, account for any remaining legacy markers.
+
 ## Change Checklist
 
 When changing any dashboard variable or secret:

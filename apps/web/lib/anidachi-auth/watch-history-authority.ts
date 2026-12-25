@@ -4,7 +4,7 @@ import {
   type RoomHistoryAttestationClaims,
   type WatchSharedRoomAuthority,
 } from "@anidachi/protocol";
-import { jwtVerify } from "jose";
+import { verifySignedJwt } from "./jwt";
 
 const HISTORY_AUTHORITY_ISSUER = "anidachi-worker";
 const HISTORY_AUTHORITY_AUDIENCE = "anidachi-web-history";
@@ -20,12 +20,6 @@ export class WatchHistoryAuthorityError extends Error {
   }
 }
 
-function serverJwtSecret(): Uint8Array {
-  const secret = process.env.ANIDACHI_JWT_SECRET;
-  if (!secret) throw new Error("Watch history authority is unavailable");
-  return new TextEncoder().encode(secret);
-}
-
 export async function verifyWatchHistoryAuthority(params: {
   authenticatedUserId: string;
   authority: WatchSharedRoomAuthority;
@@ -33,9 +27,8 @@ export async function verifyWatchHistoryAuthority(params: {
   now?: Date;
 }): Promise<ValidatedWatchHistoryAuthority> {
   try {
-    const { payload, protectedHeader } = await jwtVerify(
+    const { payload, protectedHeader } = await verifySignedJwt(
       params.authority.attestation,
-      params.secret ?? serverJwtSecret(),
       {
         algorithms: ["HS256"],
         issuer: HISTORY_AUTHORITY_ISSUER,
@@ -44,6 +37,7 @@ export async function verifyWatchHistoryAuthority(params: {
         maxTokenAge: ROOM_HISTORY_OFFLINE_GRACE_SECONDS,
         currentDate: params.now,
       },
+      params.secret,
     );
     const claims = RoomHistoryAttestationClaimsSchema.safeParse(payload);
 

@@ -437,3 +437,15 @@ test("server still rejects an original token when non-displayed snapshot terms c
   assert.equal(posts.length, 1); assert.match(container.textContent!, /changed or expired/);
   assert.doesNotMatch(container.textContent!, /Discount saved/); assert.equal(window.location.pathname, "/uninstall");
 });
+
+test("an unconfirmed guest retry ends without a success claim or another submission", async () => {
+  await mount("plus", signedOut);
+  await act(async () => (container.querySelector('input[value="not_using"]') as HTMLInputElement).click());
+  handlePost = async () => Response.json({ error: "feedback_unconfirmed" }, { status: 409 });
+  await click("Send feedback");
+  assert.equal(posts.length, 1);
+  assert.match(container.textContent!, /No need to send it again/);
+  assert.doesNotMatch(container.textContent!, /Thanks for your feedback|Send feedback|Please try again/);
+  assert.equal(document.activeElement?.getAttribute("role"), "status");
+  assert.equal(dom.sessionStorage.getItem("anidachi.uninstall.feedback.v1"), null);
+});

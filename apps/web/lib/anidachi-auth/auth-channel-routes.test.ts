@@ -1,3 +1,5 @@
+import { hashToken } from "./db";
+import { deriveRefreshTokenSuccessor, rotateRefreshTokenForChannel } from "./tokens";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { NextRequest } from "next/server";
@@ -34,7 +36,7 @@ async function withMockedRefreshAuthority<T>(
     const body = (await request.json()) as Record<string, unknown>;
     calls.push({ name, body });
 
-    if (name === "rotate_refresh_token_family_v1") {
+    if (name === "rotate_refresh_token_family_v1" || name === "rotate_refresh_token_family_v2") {
       return Response.json(
         Object.hasOwn(responses, "rotation")
           ? responses.rotation
@@ -174,4 +176,46 @@ test("website and extension logout routes revoke only their own channel", async 
       ],
     );
   });
+});
+
+test("a retry across keys makes one RPC with hashes and returns only the selected successor", async () => {
+  const previous = { ...process.env };
+  process.env.ANIDACHI_JWT_SECRET_NEXT = "b".repeat(64);
+  process.env.ANIDACHI_JWT_ROTATION = "switch";
+  const row = {
+    user_id: "70000000-0000-4000-8000-000000000099",
+    family_id: "70000000-0000-4000-8000-000000000098",
+    rotation_outcome: "reused", use_other: true,
+  };
+  try {
+    for (const channel of ["website", "extension"] as const) {
+      await withMockedRefreshAuthority(async (calls) => {
+        const original = "synthetic-refresh";
+        const before = deriveRefreshTokenSuccessor(original, channel, process.env.ANIDACHI_JWT_SECRET);
+        const after = deriveRefreshTokenSuccessor(original, channel);
+        assert.notEqual(before, after);
+        assert.deepEqual(await rotateRefreshTokenForChannel(original, channel),
+          { userId: row.user_id, refreshToken: before });
+        assert.deepEqual(calls, [{
+          name: "rotate_refresh_token_family_v2",
+          body: {
+            p_token_hash: hashToken(original), p_channel: channel,
+            p_successor_token_hash: hashToken(after), p_other_hash: hashToken(before),
+          },
+        }]);
+      }, { rotation: [row] });
+      for (const invalid of [[], [row, row], [{ ...row, use_other: 1 }],
+        [{ ...row, rotation_outcome: "rotated" }], [{ ...row, extra: null }]]) {
+        await withMockedRefreshAuthority(async (calls) => {
+          await assert.rejects(rotateRefreshTokenForChannel("synthetic", channel), /Malformed/);
+          assert.equal(calls.length, 1);
+        }, { rotation: invalid });
+      }
+    }
+  } finally {
+    for (const name of ["ANIDACHI_JWT_SECRET_NEXT", "ANIDACHI_JWT_ROTATION"]) {
+      if (previous[name] === undefined) delete process.env[name];
+      else process.env[name] = previous[name];
+    }
+  }
 });

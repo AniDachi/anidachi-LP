@@ -1,5 +1,6 @@
 import { createHmac } from "node:crypto";
-import { getJwtSecret, signAccessToken } from "./jwt";
+import { signAccessToken } from "./jwt";
+import { jwtKeys } from "./service-keys";
 import {
   createRefreshTokenFamily,
   generateRefreshToken,
@@ -20,8 +21,9 @@ const REFRESH_SUCCESSOR_DOMAIN = "anidachi-refresh-successor-v1";
 export function deriveRefreshTokenSuccessor(
   predecessor: string,
   channel: RefreshChannel,
+  key = jwtKeys().active,
 ): string {
-  return createHmac("sha256", getJwtSecret())
+  return createHmac("sha256", key)
     .update(REFRESH_SUCCESSOR_DOMAIN)
     .update("\0")
     .update(channel)
@@ -43,15 +45,21 @@ export async function rotateRefreshTokenForChannel(
   refreshToken: string,
   channel: RefreshChannel,
 ): Promise<{ userId: string; refreshToken: string } | null> {
-  const successor = deriveRefreshTokenSuccessor(refreshToken, channel);
-  const rotation = await rotateRefreshTokenFamily(refreshToken, successor, channel);
+  const keys = jwtKeys();
+  const successor = deriveRefreshTokenSuccessor(refreshToken, channel, keys.active);
+  const alternate = keys.alternate
+    ? deriveRefreshTokenSuccessor(refreshToken, channel, keys.alternate)
+    : undefined;
+  const rotation = await rotateRefreshTokenFamily(refreshToken, successor, channel, alternate);
   if (
     (rotation.rotation_outcome !== "rotated" && rotation.rotation_outcome !== "reused") ||
     !rotation.user_id
   ) {
     return null;
   }
-  return { userId: rotation.user_id, refreshToken: successor };
+  const selected = rotation.use_other ? alternate : successor;
+  if (!selected) throw new Error("Missing refresh successor");
+  return { userId: rotation.user_id, refreshToken: selected };
 }
 
 async function signAccessTokenForUser(userId: string): Promise<string | null> {

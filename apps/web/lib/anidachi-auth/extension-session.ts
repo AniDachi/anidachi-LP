@@ -1,9 +1,9 @@
-import { SignJWT, jwtVerify } from "jose";
+import { SignJWT } from "jose";
 import type { AccountReadBudget } from "./account-read";
 import {
   getUserIdentityById,
 } from "./db";
-import { ANIDACHI_AUTH_ISSUER, getJwtSecret } from "./jwt";
+import { ANIDACHI_AUTH_ISSUER, getJwtSecret, verifySignedJwt } from "./jwt";
 import { normalizePlanCode, type PlanCode } from "./plan-entitlements";
 import { isAcceptedPlanCode } from "./plan-codes";
 import { ACCESS_TOKEN_TTL_SECONDS } from "./token-policy";
@@ -51,7 +51,7 @@ export async function verifyExtensionAccessToken(
   token: string,
 ): Promise<ExtensionAccessTokenPayload | null> {
   try {
-    const { payload } = await jwtVerify(token, getJwtSecret(), {
+    const { payload } = await verifySignedJwt(token, {
       algorithms: ["HS256"],
       issuer: ANIDACHI_AUTH_ISSUER,
       audience: EXTENSION_ACCESS_AUDIENCE,

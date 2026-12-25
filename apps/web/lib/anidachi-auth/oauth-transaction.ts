@@ -1,3 +1,4 @@
+import { jwtKeys } from "./service-keys";
 import { createHash, hkdfSync, randomBytes } from "node:crypto";
 import { db } from "./db";
 import { sanitizeOAuthExtensionReturnTo } from "./extension-auth-handoff";
@@ -146,8 +147,7 @@ export function deriveOAuthPkceVerifier(state: string): string {
   if (!isCanonicalOAuthSecret(state)) {
     throw new Error("Invalid OAuth state");
   }
-  const secret = process.env.ANIDACHI_JWT_SECRET;
-  if (!secret) throw new Error("ANIDACHI_JWT_SECRET is not set");
+  const secret = jwtKeys().active;
 
   return Buffer.from(
     hkdfSync(

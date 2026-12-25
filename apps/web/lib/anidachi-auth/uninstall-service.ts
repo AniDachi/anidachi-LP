@@ -57,6 +57,7 @@ export type UninstallServiceDeps = {
 	stripe: Stripe;
 	now?: () => number;
 	secret: Uint8Array;
+	alternateSecret?: Uint8Array;
 	config: () => { firstCoupon: string | null; renewalCoupon: string | null };
 	catalog: (subscriptionPriceId?: string) => Promise<UninstallCatalog>;
 	purchaseOffer: (
@@ -70,7 +71,7 @@ export type UninstallServiceDeps = {
 export function createUninstallService(deps: UninstallServiceDeps) {
 	const now = deps.now ?? Date.now;
 	const expectedLive = resolveStripeMode() === "live";
-	const revisions = uninstallRevisions(deps.secret, now);
+	const revisions = uninstallRevisions(deps.secret, now, deps.alternateSecret);
 	/** Presentation only: never revoke an accepted obligation or release its
 	 * lifetime allowance. Issuance gates/catalog changes cannot hide a promise. */
 	async function restoredClaim(claim: RetentionClaim): Promise<UninstallOffer> {

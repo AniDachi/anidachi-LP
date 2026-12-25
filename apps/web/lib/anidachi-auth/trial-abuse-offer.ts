@@ -1,3 +1,4 @@
+import { jwtKeys } from "./service-keys";
 import type { NextRequest } from "next/server";
 import type { PricingOffer } from "../pricing-offer";
 import {
@@ -13,7 +14,7 @@ export function browserTrialDenied(
 	const denial = request.cookies.get(trialDenialCookieName(origin))?.value;
 	if (!denial) return false;
 	return createTrialAbuseTokens(
-		process.env.ANIDACHI_JWT_SECRET ?? "",
+		jwtKeys(),
 		origin,
 	).isDenied(
 		request.cookies.get(trialBrowserCookieName(origin))?.value,

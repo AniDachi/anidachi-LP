@@ -1,3 +1,4 @@
+import { internalKeys } from "./service-keys";
 import { createHash } from "node:crypto";
 import {
 	Free20ContextTransferReceiptSchema,
@@ -48,7 +49,7 @@ export async function transferFree20RoomContext(
 	try {
 		const request = Free20ContextTransferRequestSchema.parse(input),
 			base = options.base ?? process.env.ANIDACHI_API_INTERNAL_BASE_URL,
-			secret = options.secret ?? process.env.ANIDACHI_INTERNAL_API_SECRET;
+			secret = options.secret ?? internalKeys().active;
 		if (!base || !secret) throw new Error("Unavailable");
 		return await boundedFree20(
 			Math.max(1, Math.min(10_000, options.timeoutMs ?? 10_000)),

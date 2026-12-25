@@ -1,3 +1,4 @@
+import { jwtKeys } from "./service-keys";
 import {
 	ACCOUNT_HOSTING_OWNER_HEADER,
 	FREE20_CHALLENGE_TTL_SECONDS,
@@ -22,7 +23,6 @@ import {
 import { boundedFree20, readBoundedFree20Json } from "./free20-abuse-http";
 import {
 	createTrialAbuseTokens,
-	TRIAL_BROWSER_MAX_AGE,
 	trialBrowserCookieName,
 } from "./trial-abuse";
 import { getAccountAccessSession } from "./watch-history-access";
@@ -47,9 +47,9 @@ export function createFree20ContextHandler(
 		getSession: getAccountAccessSession,
 		allowRequest: (owner) => allowTrialAction(owner, "context"),
 		tokens: (origin) =>
-			createFree20AbuseTokens(process.env.ANIDACHI_JWT_SECRET ?? "", origin),
+			createFree20AbuseTokens(jwtKeys(), origin),
 		browserTokens: (origin) =>
-			createTrialAbuseTokens(process.env.ANIDACHI_JWT_SECRET ?? "", origin),
+			createTrialAbuseTokens(jwtKeys(), origin),
 		now: Date.now,
 		...overrides,
 	};
@@ -124,8 +124,7 @@ export function createFree20ContextHandler(
 					path: "/",
 				};
 				if (input.action === "challenge") {
-					const valid = browser.readCookie(previous);
-					const cookie = valid ? previous! : browser.issueCookie();
+					const { cookie, maxAge } = browser.browserCookie(previous);
 					const response = json(
 						Free20ContextResponseSchema.parse({
 							action: "challenge",
@@ -140,10 +139,10 @@ export function createFree20ContextHandler(
 						}),
 						200,
 					);
-					if (!valid)
+					if (maxAge !== undefined)
 						response.cookies.set(name, cookie, {
 							...cookieOptions,
-							maxAge: TRIAL_BROWSER_MAX_AGE,
+							maxAge,
 						});
 					return response;
 				}
