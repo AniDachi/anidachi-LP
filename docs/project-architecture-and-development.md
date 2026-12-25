@@ -62,7 +62,7 @@ work should happen in this repository.
 The project has three runtime planes.
 
 ```txt
-Control plane: apps/web + Supabase
+Control plane: apps/web + PostgreSQL
 Live plane:    apps/api + Durable Objects + WebSockets
 Client plane:  apps/extension inside the user's browser
 ```
@@ -70,7 +70,7 @@ Client plane:  apps/extension inside the user's browser
 Ownership rules:
 
 - durable users, profiles, subscriptions, persistent rooms, room memberships,
-  and watch progress belong to `apps/web` and Supabase;
+  and watch progress belong to `apps/web` and PostgreSQL;
 - live room state, playback synchronization, participant presence, reactions,
   chat, and P2P signaling belong to `apps/api`;
 - video-page detection, overlay UI, media capture, player control, keyboard
@@ -122,9 +122,9 @@ Website:
 - React 19
 - Tailwind CSS 4
 - shadcn/ui style components
-- Supabase Auth and Postgres
+- Application-owned sessions and PostgreSQL
 - Stripe Checkout and webhook integration
-- Vercel deployment
+- OVH staging with private PostgREST and a separate R2 CRM. Production uses Vercel and Supabase.
 
 Extension:
 
@@ -260,7 +260,7 @@ environment variables and build scripts.
 
 ```txt
 local      -> local development build
-staging    -> stable unpacked Anidachi Staging tester artifact
+staging    -> stable unpacked AniDachi Staging tester artifact
 production -> future public Anidachi artifact
 ```
 
@@ -285,7 +285,7 @@ Channel rules:
 Before loading or distributing an artifact, inspect the generated
 `manifest.json` and the extension debug panel:
 
-- staging should show `Anidachi Staging` and a `*-staging-*` build id;
+- staging should show `AniDachi Staging` and a `*-staging-*` build id;
 - production should show `Anidachi` and a `*-production-*` build id;
 - staging/production builds must not include broad `<all_urls>` permissions.
 
@@ -320,8 +320,8 @@ private/no-store and retain the internal route's noindex policy.
 
 Current responsibilities:
 
-- user sign-in through Google/Discord;
-- Supabase-backed profile/session state;
+- User sign-in through Google, Discord or an email code.
+- Profiles and sessions in the current environment’s PostgreSQL database.
 - plan/subscription state;
 - room creation records;
 - invite/join pages;
@@ -331,7 +331,7 @@ Room creation for the commercial path is auth-only:
 
 1. The extension opens or talks to the website auth flow.
 2. The signed-in user creates a room through the website/API path.
-3. The website writes durable room data to Supabase.
+3. The website writes durable room data to PostgreSQL.
 4. The website issues a short-lived room token.
 5. The extension uses that token to join the Worker WebSocket room.
 6. The Worker validates the token and derives participant identity from it.
@@ -476,8 +476,8 @@ Current ownership:
 
 - extension detects provider/show/season/episode/movie identity;
 - extension reports meaningful progress checkpoints, not every second;
-- web API validates and writes progress to Supabase;
-- Supabase stores one canonical personal progress row per account and logical
+- web API validates and writes progress to PostgreSQL;
+- PostgreSQL stores one canonical personal progress row per account and logical
   provider episode, plus the verified solo/shared sessions that supplied it;
 - a shared-session browse projection may attach owner-private historical group
   context only when an authenticated group invitation and actual recorded
@@ -485,7 +485,7 @@ Current ownership:
   completion, grant another member history access, or infer history from current
   group membership;
 - Worker may broadcast live progress inside an active room, but durable progress
-  belongs to Supabase.
+  belongs to PostgreSQL.
 
 The Netflix candidate uses provider IDs for series/season/episode identity and a
 separate movie key; it never derives a Crunchyroll identity from Netflix metadata.
@@ -549,7 +549,7 @@ viewer's personal progress from their own eligible playback, combining solo
 and rooms. Plus/Pro access belongs to the viewer; Free does not capture or
 persist history even with a paid host. Groups stay owner-private invite lists.
 
-Supabase/Web remain durable data and entitlement authority. Reviewed local
+Web and PostgreSQL remain durable data and entitlement authority. Reviewed local
 implementation uses a personal writer independent of host-created sessions and
 a durable access epoch, consent epoch and account-generation fence. The extension
 background is the only extension writer; it observes only eligible own-player
@@ -689,19 +689,17 @@ Manual extension checks after relevant changes:
 11. Verify fullscreen overlay behavior.
 12. Verify debug panel shows the expected channel/build id.
 
-For site changes, verify the affected route locally and through the relevant
-Vercel deployment. For auth, billing, rooms, or Supabase changes, also verify the
-database and callback path behavior.
+For site changes, verify the affected route locally and on the [shared OVH deployment](development-environments.md#staging-website). For auth, billing, room or database changes, also verify persistence and callbacks. Coordinate schema changes with the OVH owner before merging.
 
 ## Secrets And Environment Values
 
-Secrets must live in provider dashboards or local ignored env files, not in git.
+Keep runtime secrets on the owning host or in provider settings. Keep local development values in ignored files.
 
 Use:
 
-- Vercel environment variables for website runtime secrets;
+- Host-managed runtime secrets for OVH staging and Vercel variables for the production website.
 - Cloudflare Worker secrets for Worker runtime secrets;
-- Supabase dashboard/CLI for database credentials and migrations;
+- The [staging database procedure](development-environments.md#data-and-releases) on OVH and the separate production Supabase procedure.
 - Stripe dashboard for webhook secrets and product/payment configuration;
 - local `.env.local` files for development only.
 
@@ -748,8 +746,8 @@ Example: improving the website.
 3. Change the relevant `apps/web` files.
 4. Run `pnpm check` and relevant tests.
 5. Open a PR into `staging`.
-6. Verify the Vercel preview/staging behavior.
-7. Merge into `staging`.
+6. Review CI, the staging adapter and any migration plan before merging into `staging`.
+7. Verify the deployed revision, the affected page and the separate automated acceptance result.
 8. Promote to `main` only after the staging behavior is accepted.
 
 Example: adding an extension feature.

@@ -78,7 +78,7 @@ by the app that sends or receives them.
 Think about the system as three planes:
 
 ```txt
-Control plane:  apps/web + Supabase
+Control plane:  apps/web + PostgreSQL
 Live plane:     apps/api + Durable Objects + WebSockets
 Runtime plane:  apps/extension inside the user's browser
 ```
@@ -94,7 +94,7 @@ overlay, reads and controls the local video element, and owns local media captur
 
 When deciding where a new feature belongs, ask which plane should own the truth:
 
-- account, billing, friends, durable progress: `apps/web` and Supabase;
+- account, billing, friends, durable progress: `apps/web` and PostgreSQL;
 - realtime room state, playback sync, signaling: `apps/api`;
 - video-page behavior, overlay UI, media capture: `apps/extension`;
 - shared event shapes: `packages/protocol`.
@@ -112,7 +112,7 @@ When deciding where a new feature belongs, ask which plane should own the truth:
 - Stripe checkout and subscription state;
 - friends, profiles, and watch-progress persistence.
 
-Supabase access lives server-side in the web app. The service role key must never
+Database access lives server-side in the web app. The service role key must never
 be exposed to the extension or browser client code.
 
 `apps/api` owns live room state:
@@ -187,20 +187,19 @@ extension builds, and internal docs.
 
 Deployment ownership:
 
-- web app: Vercel through GitHub;
+- Web on OVH for [shared staging](development-environments.md#staging-website) and Vercel for production. Each has its own PostgreSQL database.
 - realtime API: Cloudflare Workers through Wrangler/GitHub workflow;
 - extension: Chrome Web Store upload for staging or production listing.
 
 ## How Login Works
 
-The website uses custom auth backed by Supabase tables. It does not use Supabase
-Auth as the primary auth product.
+The website uses application-owned sessions backed by PostgreSQL. Staging runs on OVH with its own OAuth clients.
 
 Website login:
 
-1. User signs in with Google or Discord on the web app.
+1. For OAuth, the user chooses Google or Discord on the web app. Email code login is a separate flow.
 2. The website validates OAuth state.
-3. The website upserts the user in Supabase.
+3. The website upserts the user in the environment’s database.
 4. The website issues its own access and refresh tokens.
 5. Website tokens are stored in HttpOnly cookies.
 
@@ -255,7 +254,7 @@ Room creation flow:
 4. User clicks `Create room`.
 5. The extension sends room metadata to `POST /api/rooms` on the web app:
    current URL, video fingerprint, title, and later provider-specific IDs.
-6. The website writes durable room data to Supabase.
+6. The website writes durable room data to PostgreSQL.
 7. The website returns:
    - `roomId`;
    - `roomToken`;
@@ -361,7 +360,7 @@ The same source code builds three extension channels.
 
 `staging`:
 
-- name: `Anidachi Staging`;
+- name: `AniDachi Staging`;
 - stable repository-controlled unpacked build for founders/testers;
 - points at staging web and staging Worker endpoints;
 - should use narrow host permissions;
@@ -423,29 +422,7 @@ retain their documented triggers. See the
 Release workflows must run from `staging` or `main`.
 Do not use manual dispatch from a feature branch as an alternate release path.
 
-The approved October 8 Netflix staging plan has one ordered-delivery exception:
-the reviewed additive DB workflow can run from the frozen feature ref against
-the guarded staging project before runtime merge. Web, Worker and extension
-artifacts still deliver from `staging`. This does not authorize a general
-feature-ref release or production migration. See
-[the exact staging procedure](netflix-staging-verification.md#ordered-staging-delivery).
-
-The owner-authorized November1 Free20 staging cutover has the same narrowly
-bounded schema-first requirement: after its exact readiness PR head is reviewed
-and CI is green, only `db-staging.yml` may run from that frozen feature ref to
-install additive v4 admission dependencies before Web switches callers. Verify
-the run SHA, fixed staging target, pending migration list and deployed grants.
-Web/Worker/extension still deliver from `staging`; runtime flags and SQL policy
-activation follow separate checks. This is not a general feature-ref release
-permission or production approval. See the
-[Free20 activation runbook](superpowers/plans/2026-11-01-free20-staging-activation-runbook.md).
-
-The owner-authorized November 16 Prime Video staging delivery has the same
-bounded schema-first exception. After review and green CI, only `db-staging.yml`
-may run from its frozen feature ref against `cyppqpprkygjloyfvvvj`. First verify
-the current staging migration baseline and the sole additive Prime migration;
-Web/Worker/extension still deliver from `staging`. This grants no production or
-Store release permission. See [the Prime delivery procedure](prime-video-adapter-notes.md#ordered-delivery-and-rollback).
+For staging SQL, coordinate the backup, migration and rollback with the OVH owner before merging. The host checks the ledger before replacing Web. The Web artifact cannot apply SQL. The former feature-branch exceptions for Netflix, Free20 and Prime Video were limited to their original Supabase rollouts. Keep `db-staging.yml` disabled. See [staging data and releases](development-environments.md#data-and-releases).
 
 Never push risky changes directly to `main`. Never mix unrelated P2P, billing,
 auth, UI, and migration changes in one large PR unless the change cannot be split.
@@ -463,7 +440,7 @@ branch, gets checked and reviewed through a PR, then lands in `staging` for
 testing. Only after it is accepted does the same code move to `main`.
 
 An extension feature follows the same path, but testers load the separate,
-reviewed `Anidachi Staging` unpacked artifact before any future production
+reviewed `AniDachi Staging` unpacked artifact before any future production
 publication decision.
 
 ## Everyday Development Loop
@@ -510,9 +487,9 @@ pnpm exec wrangler deploy --env staging --dry-run --outdir /tmp/anidachi-worker-
 Promotion:
 
 1. Merge the feature PR into `staging`.
-2. Confirm Vercel staging is Ready.
+2. Confirm the [deployed OVH commit and receipt](development-environments.md#staging-website) before and after testing.
 3. Run staging smoke when web/auth/staging-gate behavior changed.
-4. Build/upload `Anidachi Staging` if testers need extension changes.
+4. Build/upload `AniDachi Staging` if testers need extension changes.
 5. Test on at least one clean browser profile or new PC when auth changes.
 6. Automation opens or updates the task's release PR after successful staging acceptance.
 7. The author merges after mandatory checks. A teammate can review on request.
@@ -582,7 +559,7 @@ Before uploading staging extension:
 - `pnpm build:extension:staging` succeeds;
 - `pnpm validate:extension:staging` succeeds;
 - staging smoke passes after deploy if auth/web behavior changed;
-- manifest name is `Anidachi Staging`;
+- manifest name is `AniDachi Staging`;
 - debug build id contains `staging`;
 - host permissions are not broad;
 - web/API endpoints point to staging.
@@ -681,7 +658,7 @@ immediate follow-up PR.
 
 ## How Watch Progress Fits The MVP Target
 
-Watch progress is durable personal product data owned by Web/Supabase. The
+Watch progress is durable personal product data owned by Web and PostgreSQL. The
 [September 8 specification](superpowers/specs/2026-09-08-personal-history-and-plans-mvp-design.md)
 and [implementation plan](superpowers/plans/2026-09-08-personal-history-and-plans-mvp.md)
 are the current target; shared friend/group progress proposals are deferred.
