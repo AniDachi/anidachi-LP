@@ -22,7 +22,7 @@ For a SQL change follow the [staging procedure](development-environments.md#data
 
 ## Rotating database credential on OVH
 
-On the isolated OVH candidate the server loader sets `ANIDACHI_DB_TOKEN_EXPIRES_AT`
+On each OVH website the server loader sets `ANIDACHI_DB_TOKEN_EXPIRES_AT`
 to the expiry of the current service token in Unix seconds. It keeps the deadline
 when it removes an expired token and advances it only with a verified replacement.
 The loader owns both values at runtime. Leave the deadline unset on Vercel and
@@ -36,9 +36,9 @@ loader together when rolling back.
 
 ## Vercel
 
-Project: Anidachi web app.
+Retired web host. The settings below also document older deployments. Neither Vercel nor the hosted pool serves the current product. Keep the hosted pool disabled. Each OVH environment owns its application, PostgREST and CRM credentials. Keep them off GitHub and out of Web artifacts.
 
-Vercel hosts the public website.
+The [production package](ovh-production-delivery.md) reads the public browser setting `OVH_PUBLIC_AMPLITUDE` from repository variables. The host checks its digest before activation. Never substitute an Amplitude secret or an admin key. An Actions read-only credential scoped to this repository is used on the host for downloads.
 
 ### Web settings by environment
 
