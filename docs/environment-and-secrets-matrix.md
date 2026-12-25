@@ -98,6 +98,12 @@ The table includes shared variable names whose staging values are supplied by th
 | `EXTENSION_ZIP_SHA256` | Same as zip URL | 64 hex SHA-256 of the zip bytes | `/api/extension/latest` checksum matches downloaded zip during release acceptance |
 | `EXTENSION_ZIP_BYTES` | Same as zip URL | Zip size in bytes for hub copy | Size on `/extension` is honest |
 
+The Stripe Live row describes the deployed Vercel release. The updated Web
+client accepts `rk_live_` with the required permissions as well as the current
+`sk_live_`. Development accepts `sk_test_` and `rk_test_`. OVH staging requires
+`STRIPE_SECRET_KEY_TEST` with `rk_test_` and the staging gateway. Verify pricing
+and Checkout in Sandbox before promoting the change. Keep existing keys in place.
+
 All four `EXTENSION_ZIP_*` values above must be valid before the page and APIs
 declare a download available. `available` is configuration readiness, not a live
 storage health check. Before enabling a release, verify the actual hosted file,

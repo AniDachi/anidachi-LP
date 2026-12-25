@@ -22,6 +22,11 @@ HEADERS = (f"HTTP/2 200\r\nX-AniDachi-Staging-Commit: {SHA}\r\n"
 
 
 class Packaging(TestCase):
+    def test_staging_adapter_applies_to_the_checked_out_commit(self):
+        # Catch drift in patched sources before merging, without a Docker build or secrets.
+        with tempfile.TemporaryDirectory() as directory:
+            build.prepare(Path(directory), build.git("rev-parse", "HEAD"))
+
     def test_only_a_protected_push_of_this_repository_is_a_release(self):
         env = dict(GITHUB_REPOSITORY=gate.REPO, GITHUB_REPOSITORY_ID="1021053009",
                    GITHUB_REF="refs/heads/staging", GITHUB_SHA=SHA, GITHUB_EVENT_NAME="push",
