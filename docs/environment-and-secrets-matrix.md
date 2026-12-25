@@ -60,8 +60,8 @@ The table includes shared variable names whose staging values are supplied by th
 | `KREATLI_CRM_SESSION_SECRET` | Separate per environment | Internal CRM session signing | CRM session survives refresh |
 | `KREATLI_CRM_BLOB_READ_WRITE_TOKEN` | Vercel only | Server-only authority for the existing private `kreatli-crm/*` data objects used by the waitlist and public forms | `/api/waitlist-stats` returns the durable nonzero count; a controlled form submission persists across a fresh deployment |
 | `KREATLI_CRM_BLOB_STORE_ID` + `VERCEL_OIDC_TOKEN` | Vercel only, optional alternative | OIDC form of the same CRM-only private Blob authority; do not configure it together with an unrelated store | Origin-fresh read and conditional ETag write succeed against the intended private store |
-| `STRIPE_SECRET_KEY_TEST` | OVH staging and development | OVH staging requires a restricted `rk_test_` key and its local gateway. The base build also accepts `sk_test_` for development | Staging checkout creates a test Checkout Session |
-| `STRIPE_SECRET_KEY_LIVE` | Production | Server-only live key. Use `rk_live_` with the required permissions. The base build still accepts existing `sk_live_` keys | Production checkout creates a live Checkout Session |
+| `STRIPE_SECRET_KEY_TEST` | OVH staging and development | Server-only Sandbox key. The OVH adapter requires a restricted test key | Staging checkout creates a test Checkout Session |
+| `STRIPE_SECRET_KEY_LIVE` | Production | Server-only Stripe live key. Must start with `sk_live_` | Production checkout creates a live Checkout Session |
 | `STRIPE_WEBHOOK_SECRET_TEST` | OVH staging and development | Stripe test webhook signing secret for `https://staging.anidachi.app/api/stripe/webhook` | Unsigned POST returns `400 Missing stripe-signature`; signed test event returns 2xx |
 | `STRIPE_WEBHOOK_SECRET_LIVE` | Production | Stripe live webhook signing secret for `https://www.anidachi.app/api/stripe/webhook` | Unsigned POST returns `400 Missing stripe-signature`; signed live event returns 2xx |
 | `STRIPE_PRICE_ID_PLUS_TEST` / `STRIPE_PRICE_ID_PRO_TEST` | OVH staging and development | Stripe test prices for AniDachi Plus/Pro | Test checkout writes `plus`/`pro` subscription state |
@@ -83,6 +83,12 @@ The table includes shared variable names whose staging values are supplied by th
 | `EXTENSION_ZIP_VERSION` | Same as zip URL | Semver shown on `/extension` | Hub version matches the built artifact |
 | `EXTENSION_ZIP_SHA256` | Same as zip URL | 64 hex SHA-256 of the zip bytes | `/api/extension/latest` checksum matches downloaded zip during release acceptance |
 | `EXTENSION_ZIP_BYTES` | Same as zip URL | Zip size in bytes for hub copy | Size on `/extension` is honest |
+
+The Stripe Live row describes the deployed Vercel release. The updated Web
+client accepts `rk_live_` with the required permissions as well as the current
+`sk_live_`. Development accepts `sk_test_` and `rk_test_`. OVH staging requires
+`STRIPE_SECRET_KEY_TEST` with `rk_test_` and the staging gateway. Verify pricing
+and Checkout in Sandbox before promoting the change. Keep existing keys in place.
 
 All four `EXTENSION_ZIP_*` values above must be valid before the page and APIs
 declare a download available. `available` is configuration readiness, not a live
