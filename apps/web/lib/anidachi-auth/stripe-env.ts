@@ -44,12 +44,10 @@ export function getStripeSecretKey(mode: StripeMode = resolveStripeMode()): stri
     throw new StripeConfigError(`Stripe secret key is not configured for ${mode} mode`);
   }
 
-  const expectedPrefix = mode === "live" ? "sk_live" : "sk_test";
-  if (!key.startsWith(expectedPrefix)) {
-    // Fail closed: never let a live key run in a test context (or vice versa).
-    throw new StripeConfigError(
-      `Stripe secret key mode mismatch: ${mode} mode requires a "${expectedPrefix}…" key`,
-    );
+  // Both standard and restricted keys must match the selected environment.
+  const keyMode = /^(?:sk|rk)_(test|live)_\S+$/.exec(key)?.[1];
+  if (keyMode !== mode) {
+    throw new StripeConfigError(`Stripe secret key mode mismatch: expected a ${mode} secret key`);
   }
 
   return key;

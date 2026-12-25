@@ -277,7 +277,7 @@ index eb7c9fbf6cb1e94d6c66721eef3a04ff59f2c420..da8fcd5769824a6a928467fd3076d81d
    });
 
 diff --git a/apps/web/lib/anidachi-auth/stripe-env.ts b/apps/web/lib/anidachi-auth/stripe-env.ts
-index af5c4cdba876840bc7cdbfab8001081832f41c41..2fcd9e964bf17ca2a915c2e8d5b196823f305670 100644
+index 7c347fa56261584299ae119b7c31e3447cfb9d4b..22159a70b12f9d6577dca6fa029b125188f106e5 100644
 --- a/apps/web/lib/anidachi-auth/stripe-env.ts
 +++ b/apps/web/lib/anidachi-auth/stripe-env.ts
 @@ -1,3 +1,4 @@
@@ -285,21 +285,27 @@ index af5c4cdba876840bc7cdbfab8001081832f41c41..2fcd9e964bf17ca2a915c2e8d5b19682
  import Stripe from "stripe";
 
  /**
-@@ -44,6 +45,13 @@ export function getStripeSecretKey(mode: StripeMode = resolveStripeMode()): stri
-     throw new StripeConfigError(`Stripe secret key is not configured for ${mode} mode`);
-   }
+@@ -39,27 +40,22 @@ export function stripeEnvForMode(
+ }
 
-+  if (process.env.ANIDACHI_STAGING_ROUTE || key.startsWith("rk_")) {
-+    if (mode !== "test" || !validStagingRoute() ||
-+        key !== process.env.STRIPE_SECRET_KEY_TEST || !/^rk_test_[0-9a-zA-Z]{18,175}$/.test(key)) {
-+      throw new StripeConfigError("Staging requires its restricted sandbox key");
-+    }
-+    return key;
-+  }
-   const expectedPrefix = mode === "live" ? "sk_live" : "sk_test";
-   if (!key.startsWith(expectedPrefix)) {
-     // Fail closed: never let a live key run in a test context (or vice versa).
-@@ -58,10 +66,11 @@ export function getStripeSecretKey(mode: StripeMode = resolveStripeMode()): stri
+ export function getStripeSecretKey(mode: StripeMode = resolveStripeMode()): string {
+-  const key = stripeEnvForMode("STRIPE_SECRET_KEY", mode);
+-  if (!key) {
+-    throw new StripeConfigError(`Stripe secret key is not configured for ${mode} mode`);
++  const key = process.env.STRIPE_SECRET_KEY_TEST;
++  if (mode !== "test" || !validStagingRoute() || !key || !/^rk_test_[0-9a-zA-Z]{18,175}$/.test(key)) {
++    throw new StripeConfigError("Staging requires its restricted sandbox key");
+   }
+-
+-  // Both standard and restricted keys must match the selected environment.
+-  const keyMode = /^(?:sk|rk)_(test|live)_\S+$/.exec(key)?.[1];
+-  if (keyMode !== mode) {
+-    throw new StripeConfigError(`Stripe secret key mode mismatch: expected a ${mode} secret key`);
+-  }
+-
+   return key;
+ }
+
  export function getStripeWebhookSecret(
    mode: StripeMode = resolveStripeMode(),
  ): string | undefined {
@@ -310,9 +316,56 @@ index af5c4cdba876840bc7cdbfab8001081832f41c41..2fcd9e964bf17ca2a915c2e8d5b19682
  /** Creates a Stripe client for the resolved mode; throws (fail closed) on misconfig. */
  export function createStripeClient(mode: StripeMode = resolveStripeMode()): Stripe {
 -  return new Stripe(getStripeSecretKey(mode), { apiVersion: STRIPE_API_VERSION });
-+  if (mode !== "test" || !validStagingRoute()) throw new StripeConfigError("Connected staging only");
-+  return new Stripe(getStripeSecretKey(mode), { apiVersion: STRIPE_API_VERSION, host: "127.0.0.1", port: 18787, protocol: "http" });
++  return new Stripe(getStripeSecretKey(mode), {
++    apiVersion: STRIPE_API_VERSION, host: "127.0.0.1", port: 18787, protocol: "http",
++  });
  }
+diff --git a/apps/web/lib/anidachi-auth/ovh-stripe.test.ts b/apps/web/lib/anidachi-auth/ovh-stripe.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..c3ce44e4350fecac83096269893bf4ae9ae3cbf5
+--- /dev/null
++++ b/apps/web/lib/anidachi-auth/ovh-stripe.test.ts
+@@ -0,0 +1,40 @@
++import assert from "node:assert/strict";
++import test from "node:test";
++import { createStripeClient, getStripeSecretKey, getStripeWebhookSecret, StripeConfigError } from "./stripe-env";
++
++test("the OVH staging export only accepts its dedicated Sandbox credentials", () => {
++  const sandbox = "rk_test_" + "S".repeat(24);
++  const live = "rk_live_" + "L".repeat(24);
++  Object.assign(process.env, {
++    VERCEL_ENV: "preview", ANIDACHI_STAGING_ROUTE: "ovh",
++    NEXT_PUBLIC_SITE_URL: "https://staging.anidachi.app",
++    NEXT_PUBLIC_ROBOTS_NOINDEX: "true", ANIDACHI_STAGING_GATE_ENABLED: "true",
++    STRIPE_SECRET_KEY_TEST: sandbox, STRIPE_SECRET_KEY: sandbox, STRIPE_SECRET_KEY_LIVE: live,
++    STRIPE_WEBHOOK_SECRET_TEST: "test-signature", STRIPE_WEBHOOK_SECRET: "fallback-signature",
++    STRIPE_WEBHOOK_SECRET_LIVE: "live-signature",
++  });
++  assert.equal(getStripeSecretKey(), sandbox);
++  assert.doesNotThrow(() => createStripeClient());
++  assert.equal(getStripeWebhookSecret(), "test-signature");
++  assert.throws(() => createStripeClient("live"), StripeConfigError);
++  assert.equal(getStripeWebhookSecret("live"), undefined);
++
++  delete process.env.STRIPE_WEBHOOK_SECRET_TEST;
++  assert.equal(getStripeWebhookSecret(), undefined);
++  delete process.env.STRIPE_SECRET_KEY_TEST;
++  assert.throws(() => createStripeClient(), StripeConfigError);
++  for (const key of [live, sandbox.replace("rk_", "sk_"), "rk_test_short", sandbox + " "]) {
++    process.env.STRIPE_SECRET_KEY_TEST = key;
++    assert.throws(() => createStripeClient(), StripeConfigError);
++  }
++  process.env.STRIPE_SECRET_KEY_TEST = sandbox;
++  process.env.STRIPE_WEBHOOK_SECRET_TEST = "test-signature";
++  for (const variable of ["ANIDACHI_STAGING_ROUTE", "VERCEL_ENV", "NEXT_PUBLIC_SITE_URL",
++                          "NEXT_PUBLIC_ROBOTS_NOINDEX", "ANIDACHI_STAGING_GATE_ENABLED"]) {
++    const original = process.env[variable]!;
++    delete process.env[variable];
++    assert.throws(() => getStripeSecretKey("test"), StripeConfigError);
++    assert.equal(getStripeWebhookSecret("test"), undefined);
++    process.env[variable] = original;
++  }
++});
 diff --git a/apps/web/lib/install-link-request.ts b/apps/web/lib/install-link-request.ts
 index 35213f61a422ad9819a4668242ad27a3c7fbca82..4d58565dafd209c8ab1aa442a2e094771d583e08 100644
 --- a/apps/web/lib/install-link-request.ts
