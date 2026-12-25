@@ -1,0 +1,59 @@
+name: Confirm production Web
+
+on:
+  workflow_run:
+    workflows: [Package production Web]
+    branches: [main]
+    types: [completed]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: ovh-production-confirm
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    if: >-
+      github.repository == 'AniDachi/anidachi-LP' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.path == '.github/workflows/production-web.yml' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 26
+    steps:
+      - name: Check the running commit and image receipt on www
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.event.workflow_run.id }}
+          ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          COMMIT: ${{ github.event.workflow_run.head_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY"
+          prefix="ovh-production-$RUN-$ATTEMPT-"
+          receipt=$(gh api "$api/actions/runs/$RUN/artifacts?per_page=100" \
+            --jq ".artifacts[] | select(.expired == false and (.name | startswith(\"$prefix\"))) | .name")
+          receipt=${receipt#"$prefix"}
+          [[ "$receipt" =~ ^[0-9a-f]{64}$ && "$COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          for attempt in {1..60}; do
+            if [[ "$(gh api "$api/git/ref/heads/main" --jq .object.sha)" != "$COMMIT" ]]; then
+              echo 'Superseded by a newer main commit. No receipt claimed.'
+              exit 0
+            fi
+            headers=$(curl -q -fsS --max-time 8 --dump-header - --output /dev/null \
+              "https://www.anidachi.app/robots.txt?release=$RUN-$ATTEMPT-$attempt" | tr -d '\r' || true)
+            if grep -Eq '^HTTP/[^ ]+ 200( |$)' <<< "$headers" &&
+               grep -ixF "x-anidachi-production-commit: $COMMIT" <<< "$headers" &&
+               grep -ixF "x-anidachi-production-release: $receipt" <<< "$headers"; then
+              echo "OVH serves $COMMIT with receipt $receipt" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 16
+          done
+          echo "::error::No matching production receipt. Check CI, approved schema, backup and OVH delivery."
+          exit 1

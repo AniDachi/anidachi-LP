@@ -1,0 +1,44 @@
+name: Package production Web
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+
+concurrency:
+  group: ovh-production-build
+  cancel-in-progress: true
+
+jobs:
+  package:
+    if: github.repository == 'AniDachi/anidachi-LP' && github.ref == 'refs/heads/main' && github.ref_protected
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      BUILDX_NO_DEFAULT_ATTESTATIONS: '1'
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Require independent staging acceptance and package the exact main tree
+        id: web
+        env:
+          BEFORE: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+          OVH_PUBLIC_AMPLITUDE: ${{ vars.OVH_PUBLIC_AMPLITUDE }}
+        run: python3 -IBu scripts/ovh-production/package.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ovh-production-${{ github.run_id }}-${{ github.run_attempt }}-${{ steps.web.outputs.receipt }}
+          path: |
+            delivery/web.tar.gz
+            delivery/release.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1

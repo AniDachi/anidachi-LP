@@ -1,5 +1,9 @@
 # Current Development State
 
+## Production on OVH, December 25, 2026 UTC
+
+The public website and the private test site use separate OVH stacks. Use [production delivery](ovh-production-delivery.md) and the [team guide](independent-releases.en.md). The protected release merge starts packaging. Confirm the served revision and receipt before reporting delivery. SQL needs a separate owner-reviewed operation. Keep both Supabase workflows disabled. Prior Vercel deployments and the old database are historical and cannot receive current writes.
+
 ## Shared staging on OVH, December 23, 2026
 
 Use [shared staging](development-environments.md#staging-website) for integration and the [acceptance checklist](staging-acceptance-checklist.md) for the affected flows. Web and PostgreSQL now run on OVH. The staging Worker stays in Cloudflare. The staging CRM uses separate private storage. Vercel Preview and Supabase staging instructions in earlier entries describe past deployments. Keep the old staging migration workflow disabled.
