@@ -46,9 +46,17 @@ export function databaseResultOrThrow<T>(
   return result.data;
 }
 
+export class DatabaseTokenExpired extends Error {}
+
 function getSupabaseServiceClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  // Only the rotating server credential has a deadline. The supervisor removes
+  // the key on expiry and keeps its deadline until a replacement is verified.
+  const expiresAt = Number(process.env.ANIDACHI_DB_TOKEN_EXPIRES_AT);
+  if (url && Number.isSafeInteger(expiresAt) && expiresAt > 0 && expiresAt <= Math.floor(Date.now() / 1000)) {
+    throw new DatabaseTokenExpired("Database service token expired");
+  }
   if (!url || !key) {
     throw new Error(
 			"Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY",
