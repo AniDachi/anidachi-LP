@@ -1,5 +1,6 @@
-import { SignJWT, jwtVerify } from "jose";
+import { errors, SignJWT, jwtVerify, type JWTVerifyOptions } from "jose";
 import {
+  selectServiceKeys,
   MAX_DISPLAY_NAME_CHARS,
   MAX_PARTICIPANT_ID_CHARS,
   MAX_ROOM_ID_CHARS,
@@ -17,6 +18,8 @@ import {
 
 export interface WorkerAuthEnv {
   ANIDACHI_JWT_SECRET?: string;
+  ANIDACHI_JWT_SECRET_NEXT?: string;
+  ANIDACHI_JWT_ROTATION?: string;
 }
 
 export interface VerifiedRoomToken {
@@ -39,10 +42,30 @@ export interface RoomHistoryAttestationClaims {
   sourceGeneration: number;
 }
 
+export function workerJwtKeys(env: WorkerAuthEnv) {
+  const keys = selectServiceKeys(
+    env.ANIDACHI_JWT_SECRET,
+    env.ANIDACHI_JWT_SECRET_NEXT,
+    env.ANIDACHI_JWT_ROTATION,
+  );
+  if (!keys.active) throw new Error("ANIDACHI_JWT_SECRET is not set");
+  return keys;
+}
+
 function getSecret(env: WorkerAuthEnv): Uint8Array {
-  const secret = env.ANIDACHI_JWT_SECRET;
-  if (!secret) throw new Error("ANIDACHI_JWT_SECRET is not set");
-  return new TextEncoder().encode(secret);
+  return new TextEncoder().encode(workerJwtKeys(env).active);
+}
+
+async function verifySignedJwt(token: string, env: WorkerAuthEnv, options: JWTVerifyOptions) {
+  const keys = workerJwtKeys(env);
+  const encoder = new TextEncoder();
+  try {
+    return await jwtVerify(token, encoder.encode(keys.active), options);
+  } catch (error) {
+    if (!keys.alternate || !(error instanceof errors.JWSSignatureVerificationFailed))
+      throw error;
+    return jwtVerify(token, encoder.encode(keys.alternate), options);
+  }
 }
 
 export async function verifyRoomToken(
@@ -52,7 +75,7 @@ export async function verifyRoomToken(
 ): Promise<VerifiedRoomToken | null> {
   try {
     if (!isBoundedId(expectedRoomId, MAX_ROOM_ID_CHARS)) return null;
-    const { payload } = await jwtVerify(token, getSecret(env), {
+    const { payload } = await verifySignedJwt(token, env, {
       algorithms: ["HS256"],
       issuer: ROOM_TOKEN_ISSUER,
       audience: ROOM_TOKEN_AUDIENCE,

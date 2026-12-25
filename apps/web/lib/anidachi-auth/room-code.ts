@@ -1,4 +1,4 @@
-import { createHmac } from "node:crypto";
+import { limitIdentity } from "./limit-identity";
 import {
 	RoomCodeDestinationSchema,
 	RoomCodeSchema,
@@ -7,7 +7,6 @@ import {
 import { db } from "./db";
 import { emailRequestIp } from "./email-login";
 import { getExtensionSessionFromAuthorization } from "./extension-session";
-import { getJwtSecret } from "./jwt";
 
 function json(body: unknown, status = 200) {
 	return Response.json(body, {
@@ -90,15 +89,14 @@ export async function resolveRoomCode(request: Request) {
 	);
 	if (!input.success) return json({ error: "invalid" }, 400);
 	try {
-		const network = createHmac("sha256", getJwtSecret())
-			.update(
-				"room-code-v1:" + roomCodeNetwork(emailRequestIp(request.headers)),
-			)
-			.digest("hex");
+		const network = limitIdentity(
+			"room-code-v1:" + roomCodeNetwork(emailRequestIp(request.headers)),
+		);
 		const { data, error } = await db()
-			.rpc("resolve_room_code_v1", {
+			.rpc(network.previous ? "resolve_room_code_v2" : "resolve_room_code_v1", {
 				p_code: input.data.code,
-				p_network: network,
+				p_network: network.current,
+				...(network.previous ? { p_previous_network: network.previous } : {}),
 			})
 			.abortSignal(AbortSignal.timeout(4000));
 		if (error) return unavailable();

@@ -1,3 +1,4 @@
+import { jwtKeys } from "./service-keys";
 import { CardlessTrialError } from "./cardless-trial";
 import type { TrialAbuseMarkers } from "./trial-abuse";
 import {
@@ -132,7 +133,7 @@ function createCardlessTrialHandler(
 				action === "start"
 					? await start(user.id, body as TrialStartInput, async () => {
 							const tokens = createTrialAbuseTokens(
-								process.env.ANIDACHI_JWT_SECRET ?? "",
+								jwtKeys(),
 								request.nextUrl.origin,
 							);
 							try {
@@ -166,7 +167,7 @@ function createCardlessTrialHandler(
 			if (result.state === "trial_used" && verifiedMarkers) {
 				const origin = request.nextUrl.origin;
 				const tokens = createTrialAbuseTokens(
-					process.env.ANIDACHI_JWT_SECRET ?? "",
+					jwtKeys(),
 					origin,
 				);
 				response.cookies.set(

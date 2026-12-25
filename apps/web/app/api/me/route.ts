@@ -4,6 +4,7 @@ import {
   getExtensionSessionFromAuthorization,
   getExtensionUserProfile,
 } from "@/lib/anidachi-auth/extension-session";
+import { DatabaseTokenExpired } from "@/lib/anidachi-auth/db";
 import { getSession } from "@/lib/anidachi-auth/session";
 import { ensureProfileForUser, publicProfileFromRows } from "@/lib/anidachi-auth/social";
 
@@ -23,7 +24,7 @@ export async function GET(request: NextRequest) {
   try {
     return await loadAccount(userId);
   } catch (error) {
-    if (!(error instanceof AccountReadUnavailable)) throw error;
+    if (!(error instanceof AccountReadUnavailable || error instanceof DatabaseTokenExpired)) throw error;
     return NextResponse.json({ error: "Account temporarily unavailable" }, {
       status: 503,
       headers: { "Cache-Control": "private, no-store", "Retry-After": "1" },

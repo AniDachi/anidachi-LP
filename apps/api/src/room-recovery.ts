@@ -1,3 +1,4 @@
+import { internalKeys } from "./internal-auth";
 import {
   RoomRecoveryBatchSchema, RoomRecoveryReceiptSchema, type RoomRecoveryCandidate,
 } from "@anidachi/protocol";
@@ -12,7 +13,7 @@ export const PENDING_KEY = "empty_room_finalize_pending_v1";
 async function requestWeb(env: Partial<Env>, payload: "claim" | RoomRecoveryCandidate): Promise<unknown> {
   const { response, body } = await fetchAndReadJsonWithBoundedTimeout(fetch, new URL("/api/internal/rooms/recovery", canonicalWebOrigin(env)), {
     method: "POST", redirect: "manual",
-    headers: { Authorization: "Bearer " + env.ANIDACHI_INTERNAL_API_SECRET, "Content-Type": "application/json" },
+    headers: { Authorization: "Bearer " + internalKeys(env).active, "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   }, 6000, 65536);
   if (response.status !== 200) throw new Error("Room recovery unavailable");
@@ -36,7 +37,7 @@ export async function probeRecoveryBatch(env: Partial<Env>, batch: RoomRecoveryC
     const stub = rooms.get(rooms.idFromName(candidate.roomId));
     const response = await stub.fetch("https://room.internal" + RECOVERY_PATH, {
       method: "POST",
-      headers: { Authorization: "Bearer " + env.ANIDACHI_INTERNAL_API_SECRET, "Content-Type": "application/json" },
+      headers: { Authorization: "Bearer " + internalKeys(env).active, "Content-Type": "application/json" },
       body: JSON.stringify(candidate),
     });
     await response.body?.cancel();

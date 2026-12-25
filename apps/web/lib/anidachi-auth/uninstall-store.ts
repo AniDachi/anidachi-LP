@@ -215,14 +215,25 @@ export async function storeUninstallFeedback(
 	input: UninstallFeedbackInput,
 	userId: string | null,
 	actorHash: string,
+	previous?: string | null,
 ) {
-	const result = await rpc("submit_uninstall_feedback_v1", {
-		p_submission_id: input.submissionId,
-		p_actor_hash: actorHash,
-		p_user_id: userId,
-		p_reason: input.reason,
-		p_note: input.note ?? "",
-	});
+	const { data: result, error } = await db()
+		.rpc(previous === undefined ? "submit_uninstall_feedback_v1" : "submit_uninstall_feedback_v2", {
+			p_submission_id: input.submissionId,
+			p_actor_hash: actorHash,
+			p_user_id: userId,
+			p_reason: input.reason,
+			p_note: input.note ?? "",
+			...(previous === undefined ? {} : { p_previous_actor_hash: previous }),
+		})
+		.abortSignal(signal());
+	if (error) {
+		if (userId === null && error.code === "P0001" && error.message === "FEEDBACK_IDENTITY_MISMATCH")
+			throw new UninstallError(409, "feedback_unconfirmed");
+		throw new Error("Feedback storage unavailable.");
+	}
+	if (previous !== undefined && result === "already_saved")
+		return { saved: true as const, replayed: true };
 	if (result === "rate_limited")
 		throw new UninstallError(
 			429,

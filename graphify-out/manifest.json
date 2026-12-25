@@ -1008,9 +1008,9 @@
     "semantic_hash": "80a3611591931a20d39814eea6b0f2ff"
   },
   "apps/web/app/api/me/route.ts": {
-    "mtime": 1797416132.7825248,
-    "seen": 1797417194.314573,
-    "ast_hash": "10e37c178cda29fa10dbb96aa65a37be",
+    "mtime": 1797916190.968378,
+    "seen": 1797916314.3432488,
+    "ast_hash": "87e010b23c827315950c16a1bd059b3b",
     "semantic_hash": ""
   },
   "apps/web/app/api/media/[...path]/route.ts": {
@@ -2046,9 +2046,9 @@
     "semantic_hash": "1828197cc2e734653c06fe7fde317041"
   },
   "apps/web/lib/anidachi-auth/db.ts": {
-    "mtime": 1796804004.8129992,
-    "seen": 1796805659.7245271,
-    "ast_hash": "3e7e1eaf0d5609c399ce5cd648bf17c9",
+    "mtime": 1797916190.9666355,
+    "seen": 1797916314.343252,
+    "ast_hash": "68e576924f37c45830f45ab6eababc06",
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/extension-codes.ts": {
@@ -3318,10 +3318,10 @@
     "semantic_hash": "870dc0f643f962e6b708fa43b84a914c"
   },
   "docs/environment-and-secrets-matrix.md": {
-    "mtime": 1796619730.6476815,
-    "seen": 1796619783.0766091,
+    "mtime": 1797916191.0746593,
+    "seen": 1797916314.438438,
     "ast_hash": "05f5620e79ae61a5a1287c4fbb207054",
-    "semantic_hash": "088f247b0e38c231663478742a988871"
+    "semantic_hash": "f133b2216ce2e870011ef9c20c741764"
   },
   "docs/experimental-features.md": {
     "mtime": 1789490459.005333,
@@ -9780,9 +9780,9 @@
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/me-route-cost.test.ts": {
-    "mtime": 1796805023.7110462,
-    "seen": 1796805659.7245288,
-    "ast_hash": "5f6b9df80ab0ac9d050551d1bc3b95b9",
+    "mtime": 1797916190.9699328,
+    "seen": 1797916314.343254,
+    "ast_hash": "44125f4aa0126c4dc5346418eb3c55e3",
     "semantic_hash": ""
   },
   "apps/web/lib/anidachi-auth/room-source-route.test.ts": {

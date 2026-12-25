@@ -1,3 +1,4 @@
+import { internalKeys } from "./service-keys";
 import {
 	Free20RoomRefreshRequestSchema,
 	Free20RoomRefreshReceiptSchema,
@@ -160,7 +161,7 @@ export async function deliverFree20RefreshToWorker(
 	signal: AbortSignal,
 ): Promise<unknown> {
 	const baseUrl = process.env.ANIDACHI_API_INTERNAL_BASE_URL,
-		secret = process.env.ANIDACHI_INTERNAL_API_SECRET;
+		secret = internalKeys().active;
 	if (!baseUrl || !secret) throw new Error("Free20 delivery is not configured");
 	const response = await fetch(
 		new URL(
