@@ -147,7 +147,7 @@ export default function GermanWatchPartyAppPage() {
         description={PAGE_DESCRIPTION}
         url={PAGE_PATH}
         datePublished="2026-12-17"
-        dateModified="2026-12-18"
+        dateModified="2026-12-26"
         faq={faq}
         headings={tocHeadings}
         articleImage={`${getSeoSiteOrigin()}/opengraph-image.png`}
@@ -414,8 +414,8 @@ export default function GermanWatchPartyAppPage() {
               body: (
                 <>
                   Teilt einen Vorschlag aus dem{" "}
-                  <Link href="/de/tools/zufallsfilm">Zufallsgenerator für Filme</Link> oder probiert den{" "}
-                  <Link href="/de/tools/zufallsanime">Anime-Generator</Link>.
+                  <Link href="/de/tools/zufallsfilm">Film-Zufallsgenerator</Link> oder probiert den{" "}
+                  <Link href="/de/tools/zufallsanime">Anime-Zufallsgenerator</Link>.
                 </>
               ),
             },

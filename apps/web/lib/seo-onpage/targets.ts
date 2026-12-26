@@ -301,14 +301,14 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     path: "/es",
     kind: "home",
     ticket: "Locale pre-launch fixes, 17 Dec 2026",
-    primary: g(4800, "watch party"),
-    secondary: [g(80, "ver videos juntos")],
+    primary: g(4400, "watch party"),
+    secondary: [g(70, "ver videos juntos")],
     questions: [
       { id: "what", label: "Cómo funciona", headingPhrases: ["cómo funciona", "cómo ver"] },
       { id: "services", label: "En qué plataformas funciona", headingPhrases: ["plataforma"] },
       { id: "price", label: "Cuánto cuesta", headingPhrases: ["gratis", "planes", "precio"] },
     ],
-    ownedElsewhere: [{ phrases: ["netflix watch party", "watch party de netflix"], owner: "/es/netflix-watch-party" }, { phrases: ["app para ver películas juntos"], owner: "/es/app-para-ver-peliculas-juntos" }],
+    ownedElsewhere: [{ phrases: ["netflix watch party", "watch party de netflix"], owner: "/es/netflix-watch-party" }, { phrases: ["app para ver películas con amigos", "app para ver películas juntos"], owner: "/es/app-para-ver-peliculas-juntos" }],
     parentLinks: [],
     exceptions: [
       { rule: "h1-primary", reason: "The H1 translates the owner-fixed English homepage H1; the title carries the primary search.", ref: "ANI-36" },
@@ -318,8 +318,8 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     path: "/es/netflix-watch-party",
     kind: "hub",
     ticket: "Locale pre-launch fixes, 17 Dec 2026",
-    primary: g(430, "watch party de netflix", "netflix watch party", "watch party netflix"),
-    secondary: [g(290, "ver netflix con amigos"), g(20, "ver netflix a distancia")],
+    primary: g(260, "netflix watch party", "watch party netflix", "watch party de netflix"),
+    secondary: [g(260, "ver netflix con amigos"), g(20, "ver netflix a distancia")],
     questions: [
       { id: "howto", label: "Paso a paso", headingPhrases: ["paso a paso"] },
       { id: "account", label: "¿Cada persona necesita una cuenta?", headingPhrases: ["cuenta", "suscripción"] },
@@ -333,8 +333,8 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     path: "/es/como-transmitir-netflix-en-discord",
     kind: "guide",
     ticket: "Locale pre-launch fixes, 17 Dec 2026",
-    primary: g(1070, "cómo transmitir netflix en discord"),
-    secondary: [g(990, "discord pantalla negra", "pantalla negra en discord")],
+    primary: g(1000, "cómo transmitir netflix en discord"),
+    secondary: [g(1000, "discord pantalla negra", "pantalla negra en discord"), g(480, "compartir netflix en discord"), g(260, "ver netflix en discord")],
     questions: [
       { id: "steps", label: "Paso a paso", headingPhrases: ["paso a paso"] },
       { id: "black", label: "Por qué sale la pantalla negra", headingPhrases: ["pantalla negra"] },
@@ -347,8 +347,8 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     path: "/es/crunchyroll-watch-party",
     kind: "hub",
     ticket: "Locale pre-launch fixes, 17 Dec 2026",
-    primary: g(130, "crunchyroll party"),
-    secondary: [g(80, "teleparty crunchyroll", "teleparty para crunchyroll"), g(50, "crunchyroll watch party"), g(20, "ver anime con amigos")],
+    primary: g(140, "crunchyroll party"),
+    secondary: [g(70, "teleparty crunchyroll", "teleparty para crunchyroll"), g(50, "crunchyroll watch party"), g(20, "ver anime con amigos")],
     questions: [
       { id: "howto", label: "Paso a paso", headingPhrases: ["paso a paso"] },
       { id: "account", label: "¿Cada persona necesita una cuenta?", headingPhrases: ["cuenta", "suscripción"] },
@@ -400,7 +400,7 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     kind: "hub",
     ticket: "ANI-118",
     primary: g(40, "disney plus watch party", "disney+ watch party"),
-    secondary: [g(40, "disney plus party"), g(20, "groupwatch")],
+    secondary: [g(40, "disney plus party"), g(320, "groupwatch")],
     questions: [
       { id: "howto", label: "Paso a paso", headingPhrases: ["paso a paso"] },
       { id: "has", label: "¿Qué pasó con GroupWatch?", headingPhrases: ["groupwatch"] },
@@ -415,8 +415,8 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     path: "/es/app-para-ver-peliculas-juntos",
     kind: "directory",
     ticket: "Locale pre-launch fixes, 17 Dec 2026",
-    primary: g(120, "app para ver películas juntos"),
-    secondary: [g(160, "ver películas con amigos online"), g(110, "ver películas juntos a distancia")],
+    primary: g(880, "app para ver películas con amigos"),
+    secondary: [g(390, "ver películas con amigos"), g(140, "app para ver películas juntos"), g(110, "ver películas juntos a distancia")],
     questions: [
       { id: "services", label: "En qué servicios funciona", headingPhrases: ["servicios"] },
       { id: "compare", label: "Comparación con otras apps", headingPhrases: ["comparación"] },
@@ -432,7 +432,7 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     path: "/fr",
     kind: "home",
     ticket: "Locale pre-launch fixes, 17 Dec 2026",
-    primary: g(5400, "watch party"),
+    primary: g(2900, "watch party"),
     secondary: [],
     questions: [
       { id: "what", label: "Comment ça marche", headingPhrases: ["comment"] },
@@ -449,7 +449,7 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     path: "/fr/netflix-watch-party",
     kind: "hub",
     ticket: "Locale pre-launch fixes, 17 Dec 2026",
-    primary: g(1780, "watch party netflix", "netflix watch party"),
+    primary: g(320, "watch party netflix", "netflix watch party"),
     secondary: [g(10, "regarder netflix ensemble"), g(10, "regarder netflix à distance")],
     questions: [
       { id: "howto", label: "Étape par étape", headingPhrases: ["étape par étape"] },
@@ -464,8 +464,8 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     path: "/fr/netflix-sur-discord",
     kind: "guide",
     ticket: "Locale pre-launch fixes, 17 Dec 2026",
-    primary: g(110, "stream netflix sur discord"),
-    secondary: [g(140, "discord écran noir", "écran noir"), g(50, "partager netflix sur discord")],
+    primary: g(480, "comment stream netflix sur discord", "stream netflix sur discord"),
+    secondary: [g(90, "discord écran noir", "écran noir"), g(40, "partager netflix sur discord")],
     questions: [
       { id: "steps", label: "Étape par étape", headingPhrases: ["étape par étape"] },
       { id: "black", label: "Pourquoi l’écran est noir", headingPhrases: ["écran noir"] },
@@ -478,8 +478,8 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     path: "/fr/crunchyroll-watch-party",
     kind: "hub",
     ticket: "Locale pre-launch fixes, 17 Dec 2026",
-    primary: g(70, "crunchyroll watch party"),
-    secondary: [g(40, "crunchyroll party"), g(30, "teleparty crunchyroll", "teleparty pour crunchyroll")],
+    primary: g(20, "crunchyroll watch party"),
+    secondary: [g(30, "crunchyroll party"), g(20, "teleparty crunchyroll", "teleparty pour crunchyroll")],
     questions: [
       { id: "howto", label: "Étape par étape", headingPhrases: ["étape par étape"] },
       { id: "account", label: "Faut-il un compte ?", headingPhrases: ["compte", "abonnement"] },
@@ -511,7 +511,7 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     path: "/fr/prime-video-watch-party",
     kind: "hub",
     ticket: "ANI-118",
-    primary: g(50, "prime video watch party"),
+    primary: g(110, "watch party prime video", "prime video watch party"),
     secondary: [g(40, "amazon prime watch party"), g(20, "prime video party"), g(10, "amazon prime party")],
     questions: [
       { id: "howto", label: "Étape par étape", headingPhrases: ["étape par étape"] },
@@ -528,8 +528,8 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     path: "/fr/disney-plus-watch-party",
     kind: "hub",
     ticket: "ANI-118",
-    primary: g(20, "disney plus watch party", "disney+ watch party"),
-    secondary: [g(10, "disney plus party"), g(10, "groupwatch")],
+    primary: g(50, "watch party disney plus", "disney plus watch party", "disney+ watch party"),
+    secondary: [g(10, "disney plus party"), g(40, "groupwatch")],
     questions: [
       { id: "howto", label: "Étape par étape", headingPhrases: ["étape par étape"] },
       { id: "has", label: "Qu’est devenu GroupWatch ?", headingPhrases: ["groupwatch"] },
@@ -545,7 +545,7 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     kind: "directory",
     ticket: "Locale pre-launch fixes, 17 Dec 2026",
     primary: g(50, "regarder un film ensemble à distance"),
-    secondary: [g(10, "regarder un film à distance")],
+    secondary: [g(0, "regarder un film à distance")],
     questions: [
       { id: "services", label: "Services compatibles", headingPhrases: ["services"] },
       { id: "compare", label: "Comparatif", headingPhrases: ["comparatif"] },
@@ -577,8 +577,8 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     path: "/it/netflix-watch-party",
     kind: "hub",
     ticket: "Locale batch, 17 Dec 2026",
-    primary: g(280, "watch party netflix", "netflix watch party"),
-    secondary: [g(30, "guardare netflix insieme")],
+    primary: g(140, "watch party netflix", "netflix watch party"),
+    secondary: [g(20, "guardare netflix insieme")],
     questions: [
       { id: "howto", label: "Passo per passo", headingPhrases: ["passo per passo"] },
       { id: "account", label: "Serve un account?", headingPhrases: ["account", "abbonamento"] },
@@ -592,7 +592,7 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     path: "/it/prime-video-watch-party",
     kind: "hub",
     ticket: "Locale batch, 17 Dec 2026",
-    primary: g(290, "watch party prime video", "prime video watch party", "amazon prime watch party"),
+    primary: g(110, "watch party prime video", "prime video watch party", "amazon prime watch party"),
     secondary: [],
     questions: [
       { id: "howto", label: "Passo per passo", headingPhrases: ["passo per passo"] },
@@ -640,8 +640,8 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     path: "/it/disney-plus-watch-party",
     kind: "hub",
     ticket: "ANI-118",
-    primary: g(20, "disney plus watch party", "disney+ watch party"),
-    secondary: [g(20, "disney plus party"), g(10, "groupwatch")],
+    primary: g(40, "watch party disney plus", "disney plus watch party", "disney+ watch party"),
+    secondary: [g(20, "disney plus party"), g(50, "groupwatch")],
     questions: [
       { id: "howto", label: "Passo per passo", headingPhrases: ["passo per passo"] },
       { id: "has", label: "Che fine ha fatto GroupWatch?", headingPhrases: ["groupwatch"] },
@@ -657,7 +657,7 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     kind: "guide",
     ticket: "Locale batch, 17 Dec 2026",
     primary: g(90, "come streammare netflix su discord", "streammare netflix su discord"),
-    secondary: [g(30, "condividere netflix su discord")],
+    secondary: [g(10, "condividere netflix su discord")],
     questions: [
       { id: "steps", label: "Passo per passo", headingPhrases: ["passo per passo"] },
       { id: "black", label: "Perché lo schermo è nero", headingPhrases: ["schermo nero"] },
@@ -670,8 +670,8 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     path: "/it/app-per-vedere-film-insieme",
     kind: "directory",
     ticket: "Locale batch, 17 Dec 2026",
-    primary: g(280, "app per vedere film insieme", "app per vedere film insieme a distanza"),
-    secondary: [],
+    primary: g(70, "app per vedere film insieme", "app per vedere film insieme a distanza"),
+    secondary: [g(90, "come guardare un film insieme a distanza", "guardare un film insieme a distanza")],
     questions: [
       { id: "services", label: "Servizi compatibili", headingPhrases: ["servizi"] },
       { id: "compare", label: "Confronto", headingPhrases: ["confronto"] },
@@ -686,14 +686,14 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     path: "/ko",
     kind: "home",
     ticket: "Locale batch, 17 Dec 2026",
-    primary: g(70, "애니 같이보기", "같이보기"),
-    secondary: [],
+    primary: g(320, "같이보기", "온라인 같이보기"),
+    secondary: [g(140, "워치파티", "watch party")],
     questions: [
       { id: "what", label: "사용 방법", headingPhrases: ["방법"] },
-      { id: "services", label: "지원 플랫폼", headingPhrases: ["플랫폼"] },
+      { id: "services", label: "지원 플랫폼", headingPhrases: ["플랫폼", "친구와 같이 볼 수 있는 서비스"] },
       { id: "price", label: "요금", headingPhrases: ["무료", "요금"] },
     ],
-    ownedElsewhere: [{ phrases: ["넷플릭스 같이보기"], owner: "/ko/netflix-watch-party" }],
+    ownedElsewhere: [{ phrases: ["넷플릭스 같이보기"], owner: "/ko/netflix-watch-party" }, { phrases: ["애니 같이보기"], owner: "/ko/watch-crunchyroll-together" }],
     parentLinks: [],
     exceptions: [
       { rule: "h1-primary", reason: "The H1 translates the owner-fixed English homepage H1; the title carries the primary search.", ref: "ANI-36" },
@@ -747,11 +747,11 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     path: "/ko/watch-crunchyroll-together",
     kind: "hub",
     ticket: "Locale batch, 17 Dec 2026",
-    primary: g(10, "크런치롤 같이보기", "크런치롤 같이 보기"),
+    primary: g(0, "크런치롤 같이보기", "크런치롤 같이 보기"),
     secondary: [g(70, "애니 같이보기", "애니 같이 보기")],
     questions: [
       { id: "howto", label: "단계별 방법", headingPhrases: ["방법"] },
-      { id: "account", label: "계정이 필요해요?", headingPhrases: ["계정", "이용권", "구독"] },
+      { id: "account", label: "계정이 필요해요?", headingPhrases: ["계정", "이용권", "구독", "모두 크런치롤을 구독해야 하나요"] },
       { id: "price", label: "무료예요?", headingPhrases: ["무료"] },
       { id: "phone", label: "휴대폰", headingPhrases: ["휴대폰", "모바일"] },
     ],
@@ -814,7 +814,7 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     kind: "hub",
     ticket: "Locale pre-launch fixes, 17 Dec 2026",
     primary: g(210, "disney plus watchparty"),
-    secondary: [g(10, "groupwatch")],
+    secondary: [g(50, "groupwatch")],
     questions: [
       { id: "howto", label: "Anleitung", headingPhrases: ["so schaut ihr"] },
       { id: "account", label: "Eigenes Konto?", headingPhrases: ["konto"] },
@@ -830,7 +830,7 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     path: "/de/youtube-watchparty",
     kind: "hub",
     ticket: "ANI-117",
-    primary: g(140, "youtube together", "youtube watch together"),
+    primary: g(480, "youtube watch together", "youtube together"),
     secondary: [g(140, "youtube watch party", "youtube watchparty"), g(90, "youtube zusammen schauen")],
     questions: [
       { id: "howto", label: "Anleitung", headingPhrases: ["so schaut ihr"] },
@@ -1579,7 +1579,7 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     path: "/es/discord-watch-party",
     kind: "hub",
     ticket: "ANI-120",
-    primary: g(150, "cómo ver películas en discord", "ver películas en discord"),
+    primary: g(170, "cómo ver películas en discord", "ver películas en discord"),
     secondary: [g(20, "discord watch together"), g(10, "discord watch party")],
     questions: [
       { id: "howto", label: "Paso a paso", headingPhrases: ["paso a paso"] },
@@ -1591,7 +1591,7 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     ],
     ownedElsewhere: [
       { phrases: ["cómo transmitir netflix en discord", "discord pantalla negra"], owner: "/es/como-transmitir-netflix-en-discord" },
-      { phrases: ["app para ver películas juntos"], owner: "/es/app-para-ver-peliculas-juntos" },
+      { phrases: ["app para ver películas con amigos", "app para ver películas juntos"], owner: "/es/app-para-ver-peliculas-juntos" },
     ],
     parentLinks: ["/es"],
   },
@@ -1600,7 +1600,7 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     kind: "guide",
     ticket: "ANI-120",
     primary: g(9900, "watch2gether"),
-    secondary: [g(10, "alternativas a watch2gether", "alternativa a watch2gether")],
+    secondary: [g(0, "alternativas a watch2gether", "alternativa a watch2gether")],
     questions: [
       { id: "what", label: "Qué es Watch2Gether", headingPhrases: ["qué es watch2gether"] },
       { id: "netflix", label: "¿Funciona con Netflix?", headingPhrases: ["netflix"] },
@@ -1683,7 +1683,7 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     kind: "guide",
     ticket: "ANI-120",
     primary: g(2900, "watch2gether"),
-    secondary: [g(10, "alternativa a watch2gether", "alternative a watch2gether")],
+    secondary: [g(0, "alternativa a watch2gether", "alternative a watch2gether")],
     questions: [
       { id: "what", label: "Cos’è Watch2Gether", headingPhrases: ["cos’è watch2gether"] },
       { id: "compared", label: "Confronto", headingPhrases: ["alternative a confronto"] },
@@ -2008,7 +2008,7 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
       { id: "horror", label: "Terror al azar", headingPhrases: ["películas de terror al azar"] },
       { id: "watch", label: "Verla juntos", headingPhrases: ["ver la película juntos"] },
     ],
-    ownedElsewhere: [{ phrases: ["netflix roulette"], owner: "/es/herramientas/pelicula-aleatoria-netflix" }, { phrases: ["ruleta disney"], owner: "/es/herramientas/pelicula-aleatoria-disney" }],
+    ownedElsewhere: [{ phrases: ["netflix roulette"], owner: "/es/herramientas/pelicula-aleatoria-netflix" }, { phrases: ["ruleta de películas de disney", "ruleta disney"], owner: "/es/herramientas/pelicula-aleatoria-disney" }],
     parentLinks: ["/es/herramientas"],
   },
   {
@@ -2028,7 +2028,7 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
   {
     path: "/es/herramientas/pelicula-aleatoria-netflix", kind: "hub", ticket: "ANI-122",
     primary: g(70, "netflix roulette"),
-    secondary: [g(20, "netflix aleatoria", "netflix aleatorio")],
+    secondary: [g(30, "netflix aleatoria", "netflix aleatorio")],
     questions: [
       { id: "roulette", label: "Solo originales", headingPhrases: ["netflix roulette, solo con originales"] },
       { id: "filters", label: "Filtros", headingPhrases: ["filtros para una película de netflix aleatoria"] },
@@ -2040,10 +2040,10 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
   },
   {
     path: "/es/herramientas/pelicula-aleatoria-disney", kind: "hub", ticket: "ANI-122",
-    primary: g(20, "ruleta disney"),
-    secondary: [],
+    primary: g(390, "ruleta de películas de disney", "ruleta de peliculas de disney"),
+    secondary: [g(110, "ruleta disney")],
     questions: [
-      { id: "wheel", label: "Ruleta ya rellena", headingPhrases: ["una ruleta disney ya rellena"] },
+      { id: "wheel", label: "Ruleta ya rellena", headingPhrases: ["una ruleta disney con las películas ya puestas"] },
       { id: "filters", label: "Filtros", headingPhrases: ["filtros: colección, década y edad"] },
       { id: "group", label: "En familia", headingPhrases: ["elegir en familia o con amigos"] },
       { id: "watch", label: "Verla en Disney+", headingPhrases: ["ver la película juntos en disney+"] },
@@ -2149,7 +2149,7 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
   {
     path: "/it/strumenti/film-casuale-disney", kind: "hub", ticket: "ANI-122",
     // No Keyword Planner volume for the Italian Disney picker.
-    primary: g(0, "film disney random"),
+    primary: g(10, "film disney random"),
     secondary: [],
     questions: [
       { id: "how", label: "Come funziona", headingPhrases: ["come funziona il generatore di film disney random"] },
@@ -2164,11 +2164,11 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
   {
     path: "/de/tools/zufallsfilm", kind: "hub", ticket: "ANI-122",
     primary: g(40, "film zufallsgenerator", "film-zufallsgenerator"),
-    secondary: [g(10, "zufallsfilm")],
+    secondary: [g(590, "welchen film soll ich schauen"), g(140, "film roulette", "film-roulette"), g(10, "zufallsfilm")],
     questions: [
       { id: "how", label: "So funktioniert's", headingPhrases: ["so funktioniert der film-zufallsgenerator"] },
       { id: "group", label: "Mit der Gruppe", headingPhrases: ["für die gruppe"] },
-      { id: "roulette", label: "Roulette oder Glücksrad", headingPhrases: ["filmroulette oder glücksrad"] },
+      { id: "roulette", label: "Roulette oder Glücksrad", headingPhrases: ["film-roulette oder glücksrad"] },
       { id: "horror", label: "Horrorfilm", headingPhrases: ["horrorfilm"] },
       { id: "together", label: "Zusammen schauen", headingPhrases: ["zusammen schauen"] },
     ],
@@ -2178,7 +2178,7 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
   {
     path: "/de/tools/zufallsanime", kind: "hub", ticket: "ANI-122",
     primary: g(10, "anime zufallsgenerator", "anime-zufallsgenerator"),
-    secondary: [],
+    secondary: [g(260, "welchen anime soll ich schauen")],
     questions: [
       { id: "how", label: "So funktioniert's", headingPhrases: ["so funktioniert der anime-zufallsgenerator"] },
       { id: "group", label: "Mit Freunden", headingPhrases: ["mit freunden auswählen"] },
@@ -2232,7 +2232,7 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
   {
     path: "/ko/tools/random-anime-generator", kind: "hub", ticket: "ANI-122",
     // No measurable Korean volume.
-    primary: g(0, "랜덤 애니", "랜덤 애니 추천"),
+    primary: g(10, "랜덤 애니", "랜덤 애니 추천"),
     secondary: [],
     questions: [
       { id: "how", label: "작동 방식", headingPhrases: ["작동해요"] },
@@ -2260,8 +2260,8 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
   {
     path: "/ko/tools/random-disney-movie-generator", kind: "hub", ticket: "ANI-122",
     // No measurable Korean volume.
-    primary: g(0, "랜덤 디즈니 영화", "디즈니 영화 추천"),
-    secondary: [],
+    primary: g(0, "랜덤 디즈니 영화"),
+    secondary: [g(720, "디즈니 영화 추천")],
     questions: [
       { id: "wheel", label: "디즈니 돌림판", headingPhrases: ["돌림판"] },
       { id: "marathon", label: "연대별 마라톤", headingPhrases: ["연대별"] },
@@ -2339,10 +2339,10 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
   },
   {
     path: "/es/herramientas/calendario-crunchyroll", kind: "hub", ticket: "ANI-123",
-    primary: g(320, "calendario crunchyroll", "calendario de crunchyroll", "crunchyroll calendario"),
-    secondary: [g(260, "calendario anime"), g(90, "estrenos crunchyroll")],
+    primary: g(1000, "calendario crunchyroll", "calendario de crunchyroll", "crunchyroll calendario"),
+    secondary: [g(1000, "calendario anime"), g(320, "estrenos crunchyroll"), g(1900, "estrenos anime", "estrenos de anime"), g(110, "horario crunchyroll", "horario de crunchyroll")],
     questions: [
-      { id: "times", label: "Horarios", headingPhrases: ["cómo leer los horarios"] },
+      { id: "times", label: "Horarios", headingPhrases: ["horario de crunchyroll"] },
       { id: "dub", label: "Subtítulos o doblaje", headingPhrases: ["subtítulos o doblaje"] },
       { id: "together", label: "Verlo juntos", headingPhrases: ["ver el estreno juntos"] },
     ],
@@ -2352,7 +2352,7 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
   {
     path: "/fr/outils/calendrier-crunchyroll", kind: "hub", ticket: "ANI-123",
     primary: g(720, "calendrier crunchyroll", "crunchyroll calendrier"),
-    secondary: [g(590, "planning anime"), g(480, "calendrier anime"), g(320, "simulcast crunchyroll"), g(260, "planning crunchyroll", "crunchyroll planning")],
+    secondary: [g(590, "planning anime"), g(480, "calendrier anime"), g(320, "simulcast crunchyroll"), g(260, "planning crunchyroll", "crunchyroll planning"), g(1600, "sortie anime", "sorties anime"), g(260, "sortie crunchyroll")],
     questions: [
       { id: "times", label: "Horaires", headingPhrases: ["comment lire les horaires"] },
       { id: "dub", label: "VOSTFR ou VF", headingPhrases: ["vostfr ou vf"] },

@@ -138,7 +138,7 @@ export default function GermanYouTubeWatchPartyPage() {
         description={PAGE_DESCRIPTION}
         url={PAGE_PATH}
         datePublished="2026-11-12"
-        dateModified="2026-12-18"
+        dateModified="2026-12-26"
         faq={faq}
         headings={tocHeadings}
         articleImage={`${getSeoSiteOrigin()}/opengraph-image.png`}
@@ -346,6 +346,7 @@ locale="de"
         </h2>
         <SeoGuideRelated links={[
             { href: "/de", label: "Watchparty mit AniDachi" },
+            { href: "/de/watchparty-app", label: "Watchparty-App im Vergleich" },
             { href: "/de/discord-watchparty", label: "Watchparty auf Discord starten" },
             { href: "/de/netflix-watchparty", label: "Netflix Watchparty" },
             { href: "/de/crunchyroll-watchparty", label: "Crunchyroll Watchparty" },

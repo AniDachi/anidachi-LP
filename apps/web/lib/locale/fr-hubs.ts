@@ -76,11 +76,11 @@ export const frLanding: LandingLocale = {
 		{ href: "/fr/netflix-watch-party", label: "Watch party Netflix" },
 		{ href: "/fr/crunchyroll-watch-party", label: "Crunchyroll watch party" },
 		{ href: "/fr/youtube-watch-party", label: "YouTube together" },
-		{ href: "/fr/prime-video-watch-party", label: "Prime Video watch party" },
-		{ href: "/fr/disney-plus-watch-party", label: "Disney Plus watch party" },
+		{ href: "/fr/prime-video-watch-party", label: "Watch party Prime Video" },
+		{ href: "/fr/disney-plus-watch-party", label: "Watch party Disney Plus" },
 		{ href: "/fr/hbo-max-watch-party", label: "HBO Max watch party" },
 		{ href: "/fr/hulu-watch-party", label: "Hulu watch party" },
-		{ href: DISCORD_GUIDE, label: "Stream Netflix sur Discord" },
+		{ href: DISCORD_GUIDE, label: "Comment stream Netflix sur Discord" },
 		{ href: "/fr/regarder-des-films-ensemble", label: "Regarder un film ensemble à distance" },
 		{ href: "/fr/discord-watch-party", label: "Discord watch party" },
 		{ href: "/fr/alternatives-a-watch2gether", label: "Watch2Gether et ses alternatives" },
@@ -569,15 +569,15 @@ export const frPages = {
 	"prime-video": {
 		en: "/prime-video-watch-party",
 		name: "Prime Video",
-		title: "Prime Video Watch Party : Amazon Prime entre amis",
+		title: "Watch Party Prime Video : Amazon Prime entre amis",
 		description:
-			"L’Amazon Prime Watch Party n’existe plus. Voici comment faire une Prime Video watch party dans Chrome, chacun sur son compte, avec chat et appels.",
-		h1: "Prime Video Watch Party",
+			"L’Amazon Prime Watch Party n’existe plus. Voici comment faire une watch party Prime Video dans Chrome, chacun sur son compte, avec chat et appels.",
+		h1: "Watch Party Prime Video",
 		heroLead: "Amazon a retiré la Watch Party de Prime Video en 2024. Avec AniDachi, vous pouvez de nouveau regarder Prime Video ensemble, dans Chrome.",
-		cta: "Lancer une Prime Video watch party",
+		cta: "Lancer une watch party Prime Video",
 		answer: {
 			strong:
-				"Amazon a retiré sa Watch Party de Prime Video en 2024. Pour faire aujourd’hui une Prime Video watch party, on passe par une extension comme AniDachi : chacun lance le film sur son propre compte et la lecture reste synchronisée.",
+				"Amazon a retiré sa Watch Party de Prime Video en 2024. Pour faire aujourd’hui une watch party Prime Video, on passe par une extension comme AniDachi : chacun lance le film sur son propre compte et la lecture reste synchronisée.",
 			rest: "Le salon a un chat, des réactions et des appels audio et vidéo. Tes amis entrent gratuitement.",
 		},
 		howto: {
@@ -659,7 +659,7 @@ export const frPages = {
 			},
 			{
 				id: "not-working",
-				heading: "La Prime Video watch party ne marche pas ?",
+				heading: "La watch party Prime Video ne marche pas ?",
 				toc: "Si ça ne marche pas",
 				bullets: [
 					{ title: "Mauvais site", body: "Ouvre Prime Video sur primevideo.com, pas sur la boutique Amazon. Connecte-toi et clique de nouveau sur le lien d’invitation." },
@@ -703,21 +703,21 @@ export const frPages = {
 			TELEPARTY_SUPPORT,
 		],
 		checked: CHECKED,
-		anchor: "Prime Video watch party",
+		anchor: "Watch party Prime Video",
 	},
 
 	"disney-plus": {
 		en: "/disney-plus-watch-party",
 		name: "Disney+",
-		title: "Disney Plus Watch Party : regarder Disney+ entre amis",
+		title: "Watch Party Disney Plus : regarder Disney+ entre amis",
 		description:
-			"Le GroupWatch de Disney+ a pris fin en 2023. Fais une Disney Plus watch party dans Chrome : chacun sur son compte, synchronisé, avec chat et appels.",
-		h1: "Disney Plus Watch Party",
+			"Le GroupWatch de Disney+ a pris fin en 2023. Fais une watch party Disney Plus dans Chrome : chacun sur son compte, synchronisé, avec chat et appels.",
+		h1: "Watch Party Disney Plus",
 		heroLead: "Disney+ a retiré GroupWatch en 2023. Avec AniDachi, vous pouvez de nouveau regarder Disney+ ensemble, dans Chrome sur ordinateur.",
-		cta: "Lancer une Disney Plus watch party",
+		cta: "Lancer une watch party Disney Plus",
 		answer: {
 			strong:
-				"Disney+ a retiré GroupWatch en 2023. Pour faire aujourd’hui une Disney Plus watch party, AniDachi synchronise le film ou l’épisode dans Chrome sur ordinateur, et chacun regarde sur son propre compte.",
+				"Disney+ a retiré GroupWatch en 2023. Pour faire aujourd’hui une watch party Disney Plus, AniDachi synchronise le film ou l’épisode dans Chrome sur ordinateur, et chacun regarde sur son propre compte.",
 			rest: "Le salon reste synchronisé pendant les publicités et a un chat, des réactions et des appels audio et vidéo.",
 		},
 		howto: {
@@ -799,7 +799,7 @@ export const frPages = {
 			},
 			{
 				id: "not-working",
-				heading: "La Disney Plus watch party ne marche pas ?",
+				heading: "La watch party Disney Plus ne marche pas ?",
 				toc: "Si ça ne marche pas",
 				bullets: [
 					{ title: "Profil", body: "Vérifiez si un profil enfant ou le contrôle parental bloque le titre." },
@@ -843,7 +843,7 @@ export const frPages = {
 			TELEPARTY_SUPPORT,
 		],
 		checked: CHECKED,
-		anchor: "Disney Plus watch party",
+		anchor: "Watch party Disney Plus",
 	},
 
 	"discord-party": {
@@ -1025,14 +1025,14 @@ export const frPages = {
 						id: "prime-video",
 						heading: "Prime Video sur Discord",
 						paras: [
-							"Prime Video protège sa vidéo, donc un partage s’affiche souvent en noir. Chacun ouvre le titre sur son compte Amazon, et chacun loue lui-même un film en location. La suite : [Prime Video watch party](/fr/prime-video-watch-party).",
+							"Prime Video protège sa vidéo, donc un partage s’affiche souvent en noir. Chacun ouvre le titre sur son compte Amazon, et chacun loue lui-même un film en location. La suite : [watch party Prime Video](/fr/prime-video-watch-party).",
 						],
 					},
 					{
 						id: "disney-plus",
 						heading: "Disney+ sur Discord",
 						paras: [
-							"Disney+ a arrêté GroupWatch en 2023, et un partage s’affiche en noir. Chacun lance le titre sur son propre Disney+, même avec un abonnement avec publicité. La suite : [Disney Plus watch party](/fr/disney-plus-watch-party).",
+							"Disney+ a arrêté GroupWatch en 2023, et un partage s’affiche en noir. Chacun lance le titre sur son propre Disney+, même avec un abonnement avec publicité. La suite : [watch party Disney Plus](/fr/disney-plus-watch-party).",
 						],
 					},
 					{
@@ -1115,15 +1115,15 @@ export const frPages = {
 			heading: "D’autres guides",
 			intro: "Chaque service a son pas à pas. Pour comparer les outils, lis [regarder un film ensemble à distance](/fr/regarder-des-films-ensemble). Pour débuter, commence par la [page d’accueil](/fr).",
 			links: [
-				{ href: DISCORD_GUIDE, label: "Stream Netflix sur Discord" },
+				{ href: DISCORD_GUIDE, label: "Comment stream Netflix sur Discord" },
 				{ href: "/fr/netflix-watch-party", label: "Watch party Netflix" },
 				{ href: "/fr/crunchyroll-watch-party", label: "Crunchyroll watch party" },
 				{ href: "/fr/youtube-watch-party", label: "YouTube together" },
-				{ href: "/fr/prime-video-watch-party", label: "Prime Video watch party" },
+				{ href: "/fr/prime-video-watch-party", label: "Watch party Prime Video" },
 			],
 		},
 		itemList: [
-			{ name: "Stream Netflix sur Discord", url: DISCORD_GUIDE },
+			{ name: "Comment stream Netflix sur Discord", url: DISCORD_GUIDE },
 			{ name: "Crunchyroll watch party", url: "/fr/crunchyroll-watch-party" },
 			{ name: "YouTube together", url: "/fr/youtube-watch-party" },
 		],
@@ -1505,7 +1505,7 @@ export const frPages = {
 				toc: "Regarder ensemble",
 				paras: [
 					"AniDachi fonctionne sur Disney+ dans Chrome, donc aussi sur les titres de la vignette Hulu. Chacun ouvre le même titre sur son propre compte Disney+, et AniDachi garde les lecteurs au même moment. Quand l’hôte met en pause ou revient en arrière, le lecteur de tout le monde suit.",
-					"Chaque personne a besoin de son abonnement Disney+ et du même titre dans son pays. Les offres avec publicités fonctionnent : le salon se resynchronise après les coupures. Les réglages et les problèmes courants sont sur la page [Disney Plus watch party](/fr/disney-plus-watch-party).",
+					"Chaque personne a besoin de son abonnement Disney+ et du même titre dans son pays. Les offres avec publicités fonctionnent : le salon se resynchronise après les coupures. Les réglages et les problèmes courants sont sur la page [watch party Disney Plus](/fr/disney-plus-watch-party).",
 				],
 				grid: roomGrid,
 			},
@@ -1578,10 +1578,10 @@ export const frPages = {
 	discord: {
 		en: "/guides/how-to-screen-share-netflix-on-discord",
 		name: "Netflix",
-		title: "Stream Netflix sur Discord sans écran noir",
+		title: "Comment stream Netflix sur Discord sans écran noir",
 		description:
-			"Stream Netflix sur Discord étape par étape, pourquoi l’écran reste noir et comment regarder le film en même temps tout en parlant sur Discord.",
-		h1: "Stream Netflix sur Discord",
+			"Comment stream Netflix sur Discord étape par étape, pourquoi l’écran reste noir et comment regarder le film ensemble tout en parlant sur Discord.",
+		h1: "Comment stream Netflix sur Discord",
 		heroLead: "Sur Discord, Netflix s’affiche souvent en écran noir. Gardez Discord pour parler et regardez le film en même temps, chacun sur son compte.",
 		cta: "Regarder Netflix ensemble",
 		answer: {
@@ -1718,7 +1718,7 @@ export const frPages = {
 			{ href: "https://help.netflix.com/fr/node/27451", label: "Aide Netflix : erreur M7701-1003 (Widevine dans Chrome)" },
 		],
 		checked: "le 1er décembre 2026",
-		anchor: "Stream Netflix sur Discord",
+		anchor: "Comment stream Netflix sur Discord",
 		breadcrumbParent: { name: "Watch Party Netflix", url: "/fr/netflix-watch-party" },
 		worksOn: ["ton appel Discord", "Netflix"],
 		worksOnLabel: "Compatible avec",

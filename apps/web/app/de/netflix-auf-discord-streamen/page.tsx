@@ -20,7 +20,7 @@ import { getSeoSiteOrigin } from "@/lib/site-url";
 const PAGE_PATH = "/de/netflix-auf-discord-streamen";
 const PAGE_TITLE = "Netflix auf Discord streamen (ohne Schwarzbild)";
 const PAGE_DESCRIPTION =
-  "Netflix auf Discord streamen zeigt Freunden oft nur ein schwarzes Bild. Warum das so ist und wie ihr Netflix trotzdem zusammen schaut, mit Discord für Sprache.";
+  "Netflix auf Discord streamen zeigt oft nur ein schwarzes Bild. Warum das so ist und was hilft, wenn ihr Netflix über Discord streamen wollt.";
 const h2Class = "mt-10 scroll-mt-24 text-2xl font-bold text-ani-text";
 
 export const metadata: Metadata = {
@@ -61,6 +61,26 @@ const SOURCES = [
   },
   { href: "https://help.netflix.com/legal/termsofuse", label: "Netflix-Nutzungsbedingungen" },
   { href: "https://help.netflix.com/de/node/27451", label: "Netflix-Hilfe: Fehler M7701-1003 (Widevine in Chrome)" },
+];
+
+/** Same steps as the English guide (Discord help, checked 20 Oct 2026). */
+const goLiveSteps = [
+  {
+    name: "Sprachkanal oder Anruf öffnen",
+    text: "Tritt auf dem Server einem Sprachkanal bei, in dem du streamen darfst. In einer Direktnachricht startest du oben einen Anruf.",
+  },
+  {
+    name: "Netflix in Chrome abspielen",
+    text: "Öffne den Film oder die Folge in einem Chrome-Fenster. Den Ton überträgt Discord unter Windows und macOS, unter Linux nicht.",
+  },
+  {
+    name: "Auf das Bildschirm-Symbol klicken",
+    text: "Auf dem Server findest du es unten links im Feld des Sprachkanals. Im Anruf heißt es „Bildschirm teilen“.",
+  },
+  {
+    name: "Chrome-Fenster wählen und Go Live starten",
+    text: "Wähle das Chrome-Fenster oder den ganzen Bildschirm und die Qualität, ohne Nitro bis 720p und 30 fps. Dann startest du Go Live.",
+  },
 ];
 
 const howToSteps = [
@@ -119,6 +139,7 @@ const faq = [
 const tocHeadings: TocHeading[] = [
   { id: "answer", label: "Kurz gesagt", level: 2 },
   { id: "why-black", label: "Warum Netflix schwarz bleibt", level: 2 },
+  { id: "go-live", label: "Go Live Schritt für Schritt", level: 2 },
   { id: "hardware", label: "Hardwarebeschleunigung ausschalten?", level: 2 },
   { id: "what-people-try", label: "Was viele versuchen", level: 2 },
   { id: "watch-in-sync", label: "Stattdessen synchron schauen", level: 2 },
@@ -148,7 +169,7 @@ export default function GermanNetflixDiscordPage() {
         description="Warum Netflix auf Discord ein schwarzes Bild zeigt, was viele versuchen und wie ihr synchron schaut, mit Discord für die Stimmen."
         url={PAGE_PATH}
         datePublished="2026-11-12"
-        dateModified="2026-11-20"
+        dateModified="2026-12-26"
         faq={faq}
         headings={tocHeadings}
         articleImage={`${getSeoSiteOrigin()}/opengraph-image.png`}
@@ -198,6 +219,16 @@ export default function GermanNetflixDiscordPage() {
           Discord-Installation, keine fehlende Berechtigung und kein schlechter Grafiktreiber. Der
           Streamingdienst schützt sein Video, und das funktioniert wie vorgesehen.
         </p>
+
+        <h2 id="go-live" className={h2Class}>
+          Netflix mit Go Live teilen: Schritt für Schritt
+        </h2>
+        <p className="mb-4 leading-relaxed text-ani-muted">
+          Go Live funktioniert im Sprachkanal und im privaten Anruf gleich. Nutze die Discord-App am
+          Computer, damit deine Freunde auch den Ton hören. Das Bild bleibt bei Netflix trotzdem oft
+          schwarz.
+        </p>
+        <SeoGuideSteps steps={goLiveSteps} />
 
         <h2 id="hardware" className={h2Class}>
           Hardwarebeschleunigung in Discord ausschalten: hilft das?
@@ -251,7 +282,7 @@ export default function GermanNetflixDiscordPage() {
         </SeoGuideNote>
 
         <h2 id="watch-in-sync" className={h2Class}>
-          Stattdessen synchron schauen: Stimmen über Discord, Video über AniDachi
+          Netflix über Discord streamen, ohne Schwarzbild
         </h2>
         <p className="mb-4 leading-relaxed text-ani-muted">
           Die Lösung: Das Video läuft gar nicht mehr über Discord. Discord macht weiter, was es gut
@@ -385,6 +416,7 @@ locale="de"
             { href: "/de", label: "Watchparty mit AniDachi" },
             { href: "/de/crunchyroll-watchparty", label: "Crunchyroll Watchparty" },
             { href: "/de/watch2gether-alternative", label: "Watch2Gether Alternative" },
+            { href: "/de/watchparty-app", label: "Watchparty-Apps im Vergleich" },
           ]}
         />
       </SeoPageLayout>

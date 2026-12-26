@@ -283,7 +283,7 @@ export const frPickerPages: PickerPages = {
 				id: "regarder",
 				heading: "Regarder le film ensemble sur Disney+",
 				paras: [
-					"La famille habite dans une autre ville ? Lance une [Disney Plus watch party](/fr/disney-plus-watch-party) avec AniDachi dans Chrome sur ordinateur. Chaque foyer lance le film avec son propre accès Disney+, et la lecture, la pause et l’avance restent synchronisées.",
+					"La famille habite dans une autre ville ? Lance une [watch party Disney Plus](/fr/disney-plus-watch-party) avec AniDachi dans Chrome sur ordinateur. Chaque foyer lance le film avec son propre accès Disney+, et la lecture, la pause et l’avance restent synchronisées.",
 					`${frFree} Un film entier dure plus longtemps, alors vérifie la formule avant la soirée.`,
 				],
 			},

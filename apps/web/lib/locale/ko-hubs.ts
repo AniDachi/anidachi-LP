@@ -1,5 +1,5 @@
 import { getPlanPolicy } from "@anidachi/protocol";
-import { koHomeFAQ } from "./ko-home";
+import { koScreenQuestion } from "./ko-home";
 import type { LandingBlock, LandingLocale, LandingPage } from "./landing";
 
 /**
@@ -58,6 +58,7 @@ export const koLanding: LandingLocale = {
 	home: "홈",
 	faqLabel: "자주 묻는 질문",
 	date: "2026-12-17",
+	modified: "2026-12-26",
 	rooms: `최대 ${FREE_ROOM}명(Free), ${PLUS_ROOM}명(Plus), ${PRO_ROOM}명(Pro)`,
 	free: `Free는 하루 30분, 최대 ${FREE_ROOM}명. Plus와 Pro는 하루 시간 제한 없음`,
 	price: {
@@ -76,11 +77,12 @@ export const koLanding: LandingLocale = {
 			"아니요. AniDachi는 컴퓨터의 Chrome에서만 작동하고, 휴대폰이나 TV용 앱은 없어요. 휴대폰으로 초대를 받았다면 같은 링크를 컴퓨터에서 열어 주세요.",
 		],
 	},
-	faq: [koHomeFAQ[5], koHomeFAQ[7], koHomeFAQ[8]],
+	// Each page answers its own questions, as the English hubs do.
+	faq: [],
 	more: {
 		heading: "다른 서비스도 같이 보기",
 		intro:
-			"AniDachi는 Prime Video와 디즈니+에서도 쓸 수 있어요. 라프텔, 티빙, 쿠팡플레이, 웨이브, 왓챠는 지원하지 않아요. 처음이라면 [영화, 드라마, 애니 같이보기](/ko)부터 읽어 보세요.",
+			"AniDachi는 Prime Video와 디즈니+에서도 쓸 수 있어요. 라프텔, 티빙, 쿠팡플레이, 웨이브, 왓챠는 지원하지 않아요. 처음이라면 [온라인 같이보기 시작하기](/ko)부터 읽어 보세요.",
 	},
 	links: [
 		{ href: NETFLIX, label: "넷플릭스 같이보기" },
@@ -118,7 +120,7 @@ export const koPages = {
 		name: "넷플릭스",
 		title: "넷플릭스 같이보기: 친구와 동시시청하는 법",
 		description:
-			"넷플릭스 같이보기 방법을 알려 드려요. 친구와 각자 자기 계정으로 Chrome에서 동시시청하고 채팅과 통화도 할 수 있어요. 친구는 무료로 참여해요.",
+			"넷플릭스 같이보기 방법을 알려 드려요. 각자 자기 계정으로 Chrome에서 친구와 넷플릭스 동시시청을 하고 채팅과 통화도 할 수 있어요. 친구는 무료로 참여해요.",
 		h1: "넷플릭스 같이보기",
 		heroLead: "넷플릭스에는 같이보기 버튼이 없어요. AniDachi를 설치하면 멀리 있는 친구와 같은 장면을 동시에 볼 수 있어요.",
 		cta: "넷플릭스 같이보기 시작",
@@ -410,6 +412,22 @@ export const koPages = {
 				question: "더빙과 자막을 각자 고를 수 있나요?",
 				answer: "네. 크런치롤이 그 지역에서 제공하는 음성과 자막 중에 각자 고르면 돼요. 버전마다 길이가 같은지만 확인하세요.",
 			},
+			{
+				question: "크런치롤에서 SharePlay를 쓸 수 있나요?",
+				answer: "네, Apple 기기에서 돼요. FaceTime 통화를 시작하고 iPhone, iPad, Apple TV의 크런치롤 앱에서 에피소드를 고르세요. 각자 구독이 필요해요. Windows, Android, 브라우저에서는 SharePlay가 작동하지 않아요.",
+			},
+			{
+				question: "계정 하나로 두 명이 크런치롤을 볼 수 있나요?",
+				answer: "같이보기를 할 때는 기대하지 않는 게 좋아요. 계정은 한 가구용이고, 동시에 볼 수 있는 화면 수도 요금제마다 정해져 있어요. 친구마다 자기 계정으로 에피소드를 여세요.",
+			},
+			{
+				question: "크런치롤을 무료로 같이 볼 수 있나요?",
+				answer: "AniDachi는 무료로 쓸 수 있어요. Free는 하루 30분이고 친구는 무료로 들어와요. 하지만 에피소드를 열려면 각자 크런치롤 구독이 필요해요.",
+			},
+			{
+				question: "텔레파티가 크런치롤에서 왜 안 맞나요?",
+				answer: "먼저 방장이 Teleparty Premium을 쓰는지 확인하세요. 크런치롤에는 꼭 필요해요. 그다음 각자 연 에피소드가 같은지 보고, 다른 스트리밍 확장 프로그램을 끄고 탭을 새로고침하세요.",
+			},
 			hostQuestion,
 		],
 		sources: [
@@ -428,7 +446,7 @@ export const koPages = {
 		name: "유튜브",
 		title: "유튜브 같이보기: 친구와 동시시청하는 법",
 		description:
-			"유튜브 같이보기 방법과 사이트를 비교했어요. 친구와 Chrome에서 같은 영상을 동시시청하면서 채팅과 통화를 해 보세요. 친구는 무료로 참여해요.",
+			"유튜브 같이보기 방법과 유튜브 같이 보는 사이트를 비교했어요. 친구와 Chrome에서 같은 영상을 동시시청하면서 채팅과 통화를 해 보세요. 친구는 무료로 참여해요.",
 		h1: "유튜브 같이보기",
 		heroLead: "각자 자기 유튜브 탭에서 보면 돼요. 재생, 멈춤, 장면 이동은 AniDachi가 맞춰 주고 채팅과 통화도 할 수 있어요.",
 		cta: "유튜브 같이보기 시작",
@@ -554,6 +572,14 @@ export const koPages = {
 				question: "유튜브 프리미엄이 있어야 하나요?",
 				answer: "아니요. 일반 영상은 프리미엄 없이도 재생돼요. 각자 평소처럼 자기 플레이어에서 보면 돼요.",
 			},
+			{
+				question: "친구와 유튜브를 같이 보기에 가장 좋은 앱은 무엇인가요?",
+				answer: "상황에 따라 달라요. 컴퓨터의 Chrome이라면 AniDachi가 각자 계정의 영상을 맞춰 주고 통화도 포함돼요. 설치하기 싫다면 브라우저에서 열리는 Watch2Gether가 있어요. iPhone과 iPad에서는 유튜브가 SharePlay를 지원하는데, 시작하는 사람에게 유튜브 프리미엄이 있어야 해요.",
+			},
+			{
+				question: "텔레파티는 유튜브에서도 되나요?",
+				answer: "네. 무료 버전은 영상을 맞추고 텍스트 채팅을 제공해요. 음성 및 영상 통화는 Teleparty Premium이 필요해요. AniDachi는 모든 방에 통화가 포함돼 있어요.",
+			},
 			hostQuestion,
 		],
 		sources: [
@@ -578,7 +604,7 @@ export const koPages = {
 		cta: "프라임 비디오 같이보기 시작",
 		answer: {
 			strong:
-				"Amazon은 2024년에 Prime Video의 Watch Party를 없앴어요. 지금 프라임 비디오 같이보기를 하려면 AniDachi 같은 확장 프로그램을 써요. 각자 자기 계정으로 영화를 틀고 재생은 같이 맞춰져요.",
+				"Amazon은 2024년에 Prime Video의 Watch Party를 없앴어요. 지금 프라임 비디오(아마존 프라임) 같이보기를 하려면 AniDachi 같은 확장 프로그램을 써요. 각자 자기 계정으로 영화를 틀고 재생은 같이 맞춰져요.",
 			rest: "방에서 채팅, 리액션, 음성 및 영상 통화를 할 수 있어요. 친구는 무료로 들어와요.",
 		},
 		howto: {
@@ -688,6 +714,14 @@ export const koPages = {
 			{
 				question: "광고가 있는 작품도 같이 볼 수 있나요?",
 				answer: "네. 광고 시작 시점은 서로 다를 수 있어요. 광고가 끝나면 AniDachi가 영화나 에피소드를 다시 맞춰요.",
+			},
+			{
+				question: "Amazon 계정 하나를 같이 써도 되나요?",
+				answer: "두 명까지는 돼요. Prime Video는 계정 하나로 최대 세 곳에서 동시에 볼 수 있지만, 같은 작품은 두 기기까지만 돼요. 세 번째 사람은 자기 계정이 필요해요.",
+			},
+			{
+				question: "디스코드로 프라임 비디오를 공유할 수 있나요?",
+				answer: "화면을 공유할 수는 있지만 DRM으로 보호된 영상이라 친구에게는 검게 보일 때가 많아요. 대화는 디스코드로 하고 작품은 각자 자기 계정으로 여세요.",
 			},
 			hostQuestion,
 		],
@@ -811,6 +845,18 @@ export const koPages = {
 			{
 				question: "디즈니플러스 파티와 같은 건가요?",
 				answer: "아니요. 디즈니플러스 파티는 보통 계정 하나를 여러 명이 나눠 쓰는 걸 말해요. AniDachi는 각자 자기 계정으로 보면서 재생만 맞춰 줘요.",
+			},
+			{
+				question: "광고가 있는 요금제에서도 되나요?",
+				answer: "네. 광고가 나와도 AniDachi가 방의 재생을 맞춰 줘요.",
+			},
+			{
+				question: "텔레파티는 디즈니+에서도 되나요?",
+				answer: "네. 무료 버전은 디즈니+ 재생을 맞추고 텍스트 채팅을 제공해요. 음성 및 영상 통화는 Teleparty Premium이 필요해요. AniDachi는 모든 방에 통화가 포함돼 있어요.",
+			},
+			{
+				question: "디스코드로 디즈니+를 공유할 수 있나요?",
+				answer: "화면을 공유할 수는 있지만 DRM으로 보호된 영상이라 소리만 들리고 검게 보일 때가 많아요. 대화는 디스코드로 하고 작품은 각자 자기 계정으로 여세요.",
 			},
 			hostQuestion,
 		],
@@ -1083,7 +1129,7 @@ export const koPages = {
 		notAffiliated: "디스코드, 넷플릭스, 크런치롤, 유튜브",
 		more: {
 			heading: "다른 같이보기 가이드",
-			intro: "서비스마다 방법을 따로 정리했어요. 어떤 도구를 쓸지 고민이라면 [영화 같이보기 앱](/ko/watch-party-app) 비교를, 처음이라면 [영화, 드라마, 애니 같이보기](/ko)를 읽어 보세요.",
+			intro: "서비스마다 방법을 따로 정리했어요. 어떤 도구를 쓸지 고민이라면 [영화 같이보기 앱](/ko/watch-party-app) 비교를, 처음이라면 [온라인 같이보기 시작하기](/ko)를 읽어 보세요.",
 			links: [
 				{ href: DISCORD_GUIDE, label: "디스코드 넷플릭스 화면공유" },
 				{ href: YOUTUBE, label: "유튜브 같이보기" },
@@ -1389,7 +1435,7 @@ export const koPages = {
 				heading: "상황별로 필요한 것",
 				toc: "상황별",
 				bullets: [
-					{ title: "장거리 연애나 멀리 사는 친구", body: "둘이서 보거나 최대 {FREE_ROOM}명이라면 Free 방으로 충분해요. 처음이라면 [영화, 드라마, 애니 같이보기](/ko)부터 읽어 보세요." },
+					{ title: "장거리 연애나 멀리 사는 친구", body: "둘이서 보거나 최대 {FREE_ROOM}명이라면 Free 방으로 충분해요. 처음이라면 [온라인 같이보기 시작하기](/ko)부터 읽어 보세요." },
 					{ title: "애니 보는 밤", body: "crunchyroll.com에서 같은 에피소드를 열고 [크런치롤 같이보기](/ko/watch-crunchyroll-together) 방을 만드세요." },
 					{ title: "디스코드 친구들", body: "통화는 디스코드로 계속하고 영상은 AniDachi로 맞추세요. [디스코드 유튜브 같이보기](/ko/discord-watch-party)에서 방법을 골라 보세요." },
 					{ title: "영화 한 편을 끝까지", body: "Free는 하루 30분이에요. 영화 한 편을 다 보려면 [Plus와 Pro 요금제](/ko/pricing)를 확인하세요." },
@@ -1428,6 +1474,10 @@ export const koPages = {
 			{
 				question: "화면을 공유해야 하나요?",
 				answer: "아니요. 각자 스트리밍 서비스에서 영화를 틀고 AniDachi는 재생만 맞춰요. 그래서 친구에게 검은 화면이 보이지 않아요.",
+			},
+			{
+				question: "모든 서비스에서 되는 같이보기 확장 프로그램이 있나요?",
+				answer: "아직 없어요. AniDachi는 넷플릭스, 디즈니+, Prime Video, 유튜브, 크런치롤에서 같은 확장 프로그램 하나로 작동해요.",
 			},
 		],
 		sources: [
@@ -1767,6 +1817,7 @@ export const koPages = {
 			body: "통화는 디스코드로 계속하고, 영화에서 AniDachi 방을 만드세요.",
 		},
 		faq: [
+			koScreenQuestion,
 			{
 				question: "디스코드에서 넷플릭스가 왜 검은 화면으로 나오나요?",
 				answer: "넷플릭스가 Widevine으로 영상을 보호하기 때문이에요. 디스코드는 창을 캡처하지만 보호된 영상은 캡처하지 못해요. 그래서 친구에게 소리는 들려도 화면은 검게 나와요.",

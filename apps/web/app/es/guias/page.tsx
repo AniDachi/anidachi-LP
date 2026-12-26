@@ -25,17 +25,17 @@ const GROUPS: GuideDirectoryGroup[] = [
 		items: [
 			{ href: "/es/como-transmitir-netflix-en-discord", label: "Cómo transmitir Netflix en Discord", text: "por qué la pantalla se ve negra y qué ajustes probar." },
 			{ href: "/es/alternativas-a-watch2gether", label: "Alternativas a Watch2Gether para anime", text: "qué usar cuando Watch2Gether no abre Crunchyroll ni Netflix." },
-			{ href: "/es/app-para-ver-peliculas-juntos", label: "App para ver películas juntos", text: "en qué servicios funciona AniDachi y dónde abrir cada película o serie." },
+			{ href: "/es/app-para-ver-peliculas-juntos", label: "App para ver películas con amigos", text: "en qué servicios funciona AniDachi y dónde abrir cada película o serie." },
 		],
 	},
 	{
 		heading: "Herramientas para elegir qué ver",
 		items: [
 			{ href: "/es/herramientas/calendario-crunchyroll", label: "Calendario Crunchyroll", text: "los episodios nuevos de la semana, con la hora en tu zona horaria." },
-			{ href: "/es/herramientas/anime-aleatorio", label: "Anime aleatorio", text: "un anime al azar según el género y la duración que elijan." },
-			{ href: "/es/herramientas/pelicula-aleatoria", label: "Película aleatoria", text: "una película al azar para la noche de cine." },
-			{ href: "/es/herramientas/pelicula-aleatoria-netflix", label: "Película aleatoria de Netflix", text: "una película original de Netflix al azar." },
-			{ href: "/es/herramientas/pelicula-aleatoria-disney", label: "Película aleatoria de Disney", text: "una película al azar de Disney." },
+			{ href: "/es/herramientas/anime-aleatorio", label: "Ruleta de anime", text: "un anime al azar según el género y la duración que elijan." },
+			{ href: "/es/herramientas/pelicula-aleatoria", label: "Ruleta de películas", text: "una película al azar para la noche de cine." },
+			{ href: "/es/herramientas/pelicula-aleatoria-netflix", label: "Netflix Roulette", text: "una película original de Netflix al azar." },
+			{ href: "/es/herramientas/pelicula-aleatoria-disney", label: "Ruleta de películas de Disney", text: "una película al azar de Disney." },
 		],
 	},
 	{
@@ -49,7 +49,7 @@ const GROUPS: GuideDirectoryGroup[] = [
 
 export default function Page() {
   return (
-    <MarketingArticle path="/es/guias" title={title} updated="18 de diciembre de 2026" locale="es">
+    <MarketingArticle path="/es/guias" title={title} updated="26 de diciembre de 2026" locale="es">
       <h2>Cómo crear una sala o entrar con una invitación</h2>
       <p>Instalen la <Link href="/es/extension">extensión de Chrome</Link> en sus computadoras. Cada persona debe iniciar sesión en AniDachi y en la plataforma elegida. Abre el video y selecciona «Crear sala». Encontrarás el enlace y el código de invitación en el reproductor o en la pestaña «Sala» de la extensión.</p>
       <p>Abre el enlace de invitación en la computadora. Si te enviaron un código, <Link href="/room-code?lang=es">introdúcelo aquí</Link>. Escribe los seis dígitos, incluidos los ceros iniciales. Comparte la invitación solo con tu grupo.</p>

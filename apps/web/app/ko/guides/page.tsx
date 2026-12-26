@@ -23,7 +23,7 @@ const GROUPS: GuideDirectoryGroup[] = [
 		items: [
 			{ href: "/ko/guides/how-to-screen-share-netflix-on-discord", label: "디스코드 넷플릭스 화면공유", text: "화면이 검게 나오는 이유와 시도해 볼 설정." },
 			{ href: "/ko/guides/watch2gether-alternatives-for-anime", label: "Watch2Gether 대안", text: "Watch2Gether로 크런치롤이나 넷플릭스가 안 열릴 때 쓸 도구." },
-			{ href: "/ko/watch-party-app", label: "같이보기 앱", text: "AniDachi가 작동하는 서비스와 작품별로 여는 곳." },
+			{ href: "/ko/watch-party-app", label: "영화 같이보기 앱", text: "AniDachi가 작동하는 서비스와 작품별로 여는 곳." },
 		],
 	},
 	{
@@ -32,8 +32,8 @@ const GROUPS: GuideDirectoryGroup[] = [
 			{ href: "/ko/tools/crunchyroll-schedule", label: "크런치롤 편성표", text: "이번 주 새 에피소드와 공개 시간." },
 			{ href: "/ko/tools/random-anime-generator", label: "랜덤 애니 추천", text: "장르와 길이를 고르면 애니를 무작위로 골라 줘요." },
 			{ href: "/ko/tools/random-movie-generator", label: "랜덤 영화 추천", text: "오늘 같이 볼 영화를 무작위로 골라 줘요." },
-			{ href: "/ko/tools/random-netflix-movie-generator", label: "넷플릭스 랜덤 영화", text: "넷플릭스 오리지널 영화 중에서 무작위로 골라 줘요." },
-			{ href: "/ko/tools/random-disney-movie-generator", label: "디즈니 랜덤 영화", text: "디즈니 영화 중에서 무작위로 골라 줘요." },
+			{ href: "/ko/tools/random-netflix-movie-generator", label: "넷플릭스 룰렛", text: "넷플릭스 오리지널 영화 중에서 무작위로 골라 줘요." },
+			{ href: "/ko/tools/random-disney-movie-generator", label: "랜덤 디즈니 영화 추천", text: "디즈니 영화 중에서 무작위로 골라 줘요." },
 		],
 	},
 	{
@@ -47,7 +47,7 @@ const GROUPS: GuideDirectoryGroup[] = [
 
 export default function Page() {
   return (
-    <MarketingArticle path="/ko/guides" title={title} updated="2026년 12월 18일" locale="ko">
+    <MarketingArticle path="/ko/guides" title={title} updated="2026년 12월 26일" locale="ko">
       <h2>방 만들기 및 참여</h2>
       <p>각자 컴퓨터에 <Link href="/ko/extension">Chrome 확장 프로그램</Link>을 설치하고 AniDachi와 스트리밍 서비스에 로그인하세요. 영상을 열고 ‘방 만들기’를 누르세요. 초대 링크와 코드는 플레이어 또는 확장 프로그램의 방 탭에 있어요.</p>
       <p>컴퓨터에서 링크를 여세요. 코드를 받았다면 <Link href="/room-code?lang=ko">여기에 숫자 6자리를 입력하세요</Link>. 앞자리 0도 포함하세요. 같이 볼 친구에게만 초대를 공유하세요.</p>

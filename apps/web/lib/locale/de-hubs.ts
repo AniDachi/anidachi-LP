@@ -25,6 +25,7 @@ export const deLanding: LandingLocale = {
 	home: "Startseite",
 	faqLabel: "Häufige Fragen",
 	date: "2026-12-17",
+	modified: "2026-12-26",
 	rooms: `Bis zu ${DE_FREE_ROOM} (Free), ${DE_PLUS_ROOM} (Plus) oder ${DE_PRO_ROOM} (Pro)`,
 	free: `Free: 30 Minuten am Tag für bis zu ${DE_FREE_ROOM} Personen; Plus und Pro ohne Tageslimit`,
 	price: {
@@ -39,16 +40,8 @@ export const deLanding: LandingLocale = {
 		toc: "Handy oder TV",
 		paras: [`Mit AniDachi nicht. ${DE_DESKTOP_ONLY} Wer die Einladung auf dem Handy bekommt, öffnet denselben Link einfach am Computer.`],
 	},
-	faq: [
-		{
-			question: "Wer steuert die Wiedergabe?",
-			answer: "Der Gastgeber. Wenn er abspielt, pausiert oder spult, folgt das Video bei allen im Raum. Die anderen sagen im Chat oder im Anruf Bescheid, wenn sie eine Pause brauchen.",
-		},
-		{
-			question: "Überträgt AniDachi meinen Bildschirm?",
-			answer: "Nein. Jeder Browser spielt das Video direkt beim Streamingdienst ab. AniDachi gleicht nur die Wiedergabe ab und ergänzt Chat, Reaktionen und Anrufe.",
-		},
-	],
+	// Each page answers its own questions, as the English hubs do.
+	faq: [],
 	more: {
 		heading: "Mehr Watchpartys",
 		intro: "Mit derselben Erweiterung schaut ihr auch bei anderen Diensten zusammen. Die Grundlagen stehen unter [Watchparty mit AniDachi](/de).",
@@ -62,6 +55,10 @@ export const deLanding: LandingLocale = {
 		{ href: "/de/crunchyroll-watchparty", label: "Crunchyroll Watchparty" },
 		{ href: "/de/youtube-watchparty", label: "YouTube Watchparty" },
 		{ href: DISCORD_GUIDE, label: "Netflix auf Discord streamen" },
+		{ href: "/de/discord-watchparty", label: "Discord Watch Together" },
+		{ href: "/de/watchparty-app", label: "Filme zusammen schauen online" },
+		{ href: "/de/watch2gether-alternative", label: "Watch2Gether Alternative" },
+		{ href: "/de/tools/crunchyroll-kalender", label: "Crunchyroll Kalender" },
 	],
 	huluLabel: "Hulu über Disney+",
 	sources: (checked) => `Quellen, geprüft ${checked}:`,
@@ -204,6 +201,22 @@ export const dePages = {
 				question: "Funktioniert es mit Leihfilmen?",
 				answer: "Ja, auch mit gekauften Filmen. Jede Person muss den Film aber im eigenen Konto ausleihen oder kaufen.",
 			},
+			{
+				question: "Wie kann man Prime Video heute mit Freunden schauen?",
+				answer: "Installiert AniDachi in Chrome auf dem Computer, öffnet den Titel bei Prime Video und erstellt einen Raum. Schickt den Link herum. Jeder spielt denselben Titel im eigenen Konto ab, und der Gastgeber steuert die Wiedergabe.",
+			},
+			{
+				question: "Können wir uns ein Amazon-Konto teilen?",
+				answer: "Zu zweit ja. Prime Video erlaubt bis zu drei Streams gleichzeitig pro Konto, denselben Titel aber nur auf zwei Geräten. Die dritte Person braucht einen eigenen Zugang.",
+			},
+			{
+				question: "Funktioniert die Prime Video Watchparty mit Werbung?",
+				answer: "Ja. Nach der Werbung läuft der Raum wieder synchron weiter.",
+			},
+			{
+				question: "Kann man Prime Video auf Discord streamen?",
+				answer: "Ihr könnt den Bildschirm teilen, aber das Bild bleibt wegen des Kopierschutzes (DRM) oft schwarz. Redet über Discord, und jeder öffnet den Titel im eigenen Konto.",
+			},
 		],
 		sources: [
 			{ href: "https://www.howtogeek.com/prime-video-watch-party-shutdown/", label: "How-To Geek: Watch Party aus Prime Video entfernt" },
@@ -273,6 +286,14 @@ export const dePages = {
 			},
 			teleparty("Disney+", "/guides/teleparty-disney-plus"),
 			{
+				id: "hulu",
+				heading: "Hulu-Titel in Disney+",
+				toc: "Hulu in Disney+",
+				paras: [
+					"Seit Oktober 2025 heißt die frühere Kachel „Star“ in Disney+ „Hulu“. AniDachi funktioniert mit diesen Titeln genauso: Öffnet die Serie in Disney+ und erstellt einen Raum. Mehr dazu steht unter [Hulu Watch Party in Deutschland](/de/hulu-watchparty).",
+				],
+			},
+			{
 				id: "account",
 				heading: "Braucht jeder ein eigenes Disney+-Konto?",
 				toc: "Eigenes Konto?",
@@ -308,6 +329,22 @@ export const dePages = {
 			{
 				question: "Funktioniert es mit dem Werbe-Abo von Disney+?",
 				answer: "Ja. Nach der Werbung läuft der Raum wieder synchron weiter.",
+			},
+			{
+				question: "Braucht jeder Disney+ für eine Watchparty?",
+				answer: "Ja. Jeder spielt den Titel im eigenen Disney+-Konto ab. Dem AniDachi-Raum treten Freunde kostenlos bei.",
+			},
+			{
+				question: "Kann man Hulu-Titel in einer Disney Plus Watchparty schauen?",
+				answer: "Ja. In Deutschland liegen die Hulu-Titel direkt in Disney+. Öffnet den Titel dort und erstellt den Raum wie gewohnt.",
+			},
+			{
+				question: "Funktioniert Teleparty mit Disney+?",
+				answer: "Ja. Die kostenlose Version synchronisiert Disney+ und hat einen Textchat. Sprach- und Videochat brauchen Teleparty Premium. Bei AniDachi sind Anrufe in jedem Raum dabei.",
+			},
+			{
+				question: "Kann man Disney+ auf Discord streamen?",
+				answer: "Ihr könnt den Bildschirm teilen, aber oft hört man nur den Ton, und das Bild bleibt wegen des Kopierschutzes (DRM) schwarz. Redet über Discord, und jeder öffnet den Titel im eigenen Konto.",
 			},
 		],
 		sources: [

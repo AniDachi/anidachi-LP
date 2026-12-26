@@ -11,7 +11,7 @@ import { getSeoSiteOrigin } from "@/lib/site-url";
 const PAGE_PATH = "/de/watch2gether-alternative";
 const PAGE_TITLE = "Watch2Gether Alternative für Netflix";
 const PAGE_DESCRIPTION =
-  "Mit Watch2Gether braucht ihr für Netflix eine zusätzliche Erweiterung. So funktionieren gemeinsame Filmabende mit AniDachi und Watch2Gether im Vergleich.";
+  "Watch2Gether Alternative gesucht? Für Netflix braucht Watch2Gether eine Erweiterung. AniDachi, Teleparty, Kosmi, SyncUp und Rave im Vergleich.";
 const h2Class = "text-2xl font-bold text-foreground mt-10 mb-4 scroll-mt-24";
 
 // Above the metadata so the title guard reads the page title, not these card titles.
@@ -161,7 +161,7 @@ export default function GermanWatch2GetherAlternativePage() {
       description="Netflix, Crunchyroll und YouTube zusammen schauen: AniDachi und Watch2Gether im Vergleich."
       url={PAGE_PATH}
       datePublished="2026-11-12"
-      dateModified="2026-12-18"
+      dateModified="2026-12-26"
       faq={faq}
       headings={headings}
       articleImage={`${getSeoSiteOrigin()}/opengraph-image.png`}
@@ -342,6 +342,16 @@ locale="de"
         <li>
           <Link href="/de/netflix-auf-discord-streamen" className="hover:underline">
             Netflix auf Discord streamen
+          </Link>
+        </li>
+        <li>
+          <Link href="/de/watchparty-app" className="hover:underline">
+            Watchparty-Apps im Vergleich
+          </Link>
+        </li>
+        <li>
+          <Link href="/de/discord-watchparty" className="hover:underline">
+            Discord Watch Together
           </Link>
         </li>
         <li>
