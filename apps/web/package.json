@@ -26,7 +26,8 @@
     "test": "tsx --test \"lib/**/*.test.ts\""
   },
   "dependencies": {
-    "@amplitude/unified": "^1.1.1",
+    "@amplitude/analytics-browser": "^2.55.3",
+    "@amplitude/plugin-session-replay-browser": "^1.40.1",
     "@anidachi/protocol": "workspace:*",
     "@radix-ui/react-slot": "^1.2.3",
     "@supabase/supabase-js": "^2.106.2",

@@ -1,6 +1,6 @@
 "use client";
 
-import { createInstance, Identify } from "@amplitude/unified";
+import { createInstance, Identify } from "@amplitude/analytics-browser";
 import { AMPLITUDE_DEVICE_COOKIE } from "@/lib/amplitude-ids";
 import { isLikelyBot, isProductionAnalyticsHost } from "@/lib/analytics-env";
 
@@ -21,8 +21,35 @@ const ANALYTICS_OPTIONS = {
   },
 } as const;
 
-/** Share of sessions that get a Session Replay recording. */
+/** Share of desktop sessions that get a Session Replay recording. */
 const SESSION_REPLAY_SAMPLE_RATE = 0.25;
+
+/**
+ * Session Replay records on desktop only (mouse or trackpad). On phones it
+ * doubled main-thread blocking during load and slowed taps (ANI-125, mobile INP
+ * 480 ms). Installs happen on desktop, so phone recordings add little.
+ */
+function sessionReplayAllowed(): boolean {
+  try {
+    return window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  } catch {
+    return false;
+  }
+}
+
+/** Loaded on demand, so phones never download the replay code. */
+async function startSessionReplay(): Promise<void> {
+  try {
+    const { sessionReplayPlugin } = await import(
+      "@amplitude/plugin-session-replay-browser"
+    );
+    await amplitude.add(
+      sessionReplayPlugin({ sampleRate: SESSION_REPLAY_SAMPLE_RATE }),
+    ).promise;
+  } catch {
+    // Replay is optional; analytics keeps working without it.
+  }
+}
 
 /** Amplitude runs on the production host only, and never for automated visits. */
 function analyticsAllowed(): boolean {
@@ -49,19 +76,20 @@ function startInit(): void {
   if (!apiKey) return;
   if (!analyticsAllowed()) return;
   if (initPromise === null) {
+    // Analytics plus (desktop only) Session Replay. Not `@amplitude/unified`:
+    // its initAll always adds Guides & Surveys (about 23 extra scripts, one of
+    // them 525 KB) and Experiment, which AniDachi does not use (ANI-125).
     initPromise = amplitude
-      .initAll(apiKey, {
-        analytics: ANALYTICS_OPTIONS,
-        sessionReplay: { sampleRate: SESSION_REPLAY_SAMPLE_RATE },
-      })
-      .then(() => {
+      .init(apiKey, ANALYTICS_OPTIONS)
+      .promise.then(async () => {
         persistDeviceId();
+        if (sessionReplayAllowed()) await startSessionReplay();
       });
   }
 }
 
 /**
- * Initialize Amplitude analytics plus Session Replay.
+ * Initialize Amplitude analytics plus Session Replay (desktop only).
  * Only runs in the browser when `NEXT_PUBLIC_AMPLITUDE_API_KEY` is set.
  */
 export function initAmplitudeClient(): void {
