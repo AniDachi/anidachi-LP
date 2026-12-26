@@ -65,7 +65,7 @@ One room maps to one Durable Object instance. Live playback state lives in memor
 Room creation is auth-only for the commercial product:
 
 - the extension signs in through the website;
-- `apps/web` creates durable Supabase room rows and issues short-lived room tokens;
+- `apps/web` creates durable PostgreSQL room rows and issues short-lived room tokens;
 - the Worker accepts WebSocket joins only with a valid `roomToken`;
 - the Worker derives participant id/name/avatar/role from the room token and does not trust client-provided identity fields.
 
@@ -182,7 +182,7 @@ Start local website:
 pnpm --filter @anidachi/web dev
 ```
 
-For auth-only local testing, configure `apps/web/.env.local` with Supabase, OAuth, and `ANIDACHI_JWT_SECRET`. The same JWT secret must be set for the Worker.
+For auth-only local testing, configure `apps/web/.env.local` with a local database (`SUPABASE_*` variables), OAuth, and `ANIDACHI_JWT_SECRET`. The same JWT secret must be set for the Worker.
 
 ## Extension Builds
 
@@ -454,7 +454,7 @@ Plain `1-6` intentionally override YouTube number seek behavior because the curr
 
 - The local development extension may use broader permissions for adapter
   experiments; staging and production store builds must stay narrowly scoped.
-- Auth, Supabase-backed room records, Stripe wiring, and extension auth exchange
+- Auth, PostgreSQL-backed room records, Stripe wiring, and extension auth exchange
   exist, but friends and durable social watch progress are still future work.
 - P2P media is still an experimental area and needs more reconnect/asymmetric
   join hardening before it should be treated as fully solved.

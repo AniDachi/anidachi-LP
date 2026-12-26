@@ -67,12 +67,14 @@ pnpm --filter @anidachi/web seo:onpage --base http://localhost:3003 --pages <cha
 - **List** every warning in the QA comment that is new since the last run. Either fix
   it or say why it stays. The last run is stored outside the repo
   (`~/.cache/anidachi-seo-onpage/`), so comparing needs no commit.
-- **Staging is password-protected:** the check stops there. Use a local server or
-  the PR's Vercel preview (`--base <preview URL>`).
+- **Staging is password-protected:** the check stops there. Before the PR, use a
+  local server (`--base http://localhost:3003`). Vercel previews are retired and do
+  not show the site we ship.
 - **Targets first:** a new page, or a page changing what it targets, gets its entry
   in `targets.ts` before writing. That entry lists its primary and secondary search
   groups, the questions it answers, and the searches other pages own.
-- **After release:** run the check against production. Add `--gsc <export>` to see
+- **After release:** once **Confirm production Web** passes, run the check against
+  production. Add `--gsc <export>` to see
   cannibalization and enrichment ideas from Search Console.
 
 The check covers title width, meta, H1, the first 100 words, heading structure and
@@ -116,7 +118,7 @@ the directory or the homepage lists some live platforms but leaves others out
 - `pnpm --filter @anidachi/web exec eslint <changed files>` has no errors.
   Pass paths relative to `apps/web`, for example `app/watch-youtube-together/page.tsx`,
   not repository-root paths such as `apps/web/app/watch-youtube-together/page.tsx`.
-  `next build` (Vercel) fails on lint errors such as a raw `'` in JSX text
+  `next build` (the OVH staging and production builds) fails on lint errors such as a raw `'` in JSX text
   (`react/no-unescaped-entities`); use `&apos;`.
 - Relevant tests pass (title guard, section index, link tests).
 

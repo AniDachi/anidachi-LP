@@ -18,10 +18,10 @@ For the complete architecture and development workflow, use
 - **Extension:** WXT, React, TypeScript
 - **Realtime API:** Cloudflare Workers, Durable Objects, Hono, WebSocket
 - **Shared protocol:** TypeScript + Zod
-- **Database/auth:** Supabase-backed website auth and room records
+- **Database/auth:** PostgreSQL on our own OVH server, reached through a private PostgREST. The code keeps the Supabase client library and `SUPABASE_*` variable names
 - **Payments:** Stripe Checkout
 - **Analytics:** Google Analytics 4
-- **Hosting:** Vercel for web, Cloudflare Workers for API
+- **Hosting:** Our own OVH server for web ([staging](docs/ovh-staging-delivery.md), [production](docs/ovh-production-delivery.md)), Cloudflare Workers for API. Vercel and the hosted Supabase projects are retired
 
 ## Local Development
 
@@ -64,7 +64,7 @@ pnpm smoke:worker:staging
 
 ```
 apps/
-  web/                        # anidachi.app website, auth, rooms, Stripe, SEO, Supabase migrations
+  web/                        # anidachi.app website, auth, rooms, Stripe, SEO, SQL migrations
   extension/                  # WXT Chrome extension
   api/                        # Cloudflare Worker + Durable Objects room server
   demo/                       # Local HTML5 video demo page
@@ -98,8 +98,8 @@ Every page includes:
 
 See `apps/web/.env.example` for website variables. Key ones:
 
-- `NEXT_PUBLIC_SITE_URL` — canonical origin for metadata, sitemap, robots, JSON-LD (production: `https://www.anidachi.app`; on Vercel previews, `VERCEL_URL` is used when this is unset)
-- `NEXT_PUBLIC_ROBOTS_NOINDEX` / `VERCEL_ENV` — see `.env.example`; preview hosts avoid indexing via `lib/site-url.ts`
+- `NEXT_PUBLIC_SITE_URL` — canonical origin for metadata, sitemap, robots, JSON-LD (production: `https://www.anidachi.app`, staging: `https://staging.anidachi.app`; the OVH builds set it)
+- `NEXT_PUBLIC_ROBOTS_NOINDEX` — `true` in the staging build, so staging is never indexed (see `lib/site-url.ts` and `.env.example`). `VERCEL_ENV` remains in the code only as a compatibility check
 - Optional: `NEXT_PUBLIC_DISALLOW_AI_TRAINING_BOTS` — opt-in AI crawler blocks in `app/robots.ts`
 - `KREATLI_CRM_PASSWORD` / `KREATLI_CRM_SESSION_SECRET` — internal tools
 - Stripe and Google API keys for payments and CRM
@@ -110,7 +110,7 @@ See `apps/web/.env.example` for website variables. Key ones:
 - `staging` is the shared test environment.
 - Create one branch per task from current `origin/main`.
 - Open PRs into `staging` first.
-- After live staging acceptance, automation opens or updates that task's release PR into `main`. Each author chooses when to merge. See [the developer and AI handoff](docs/independent-releases.md).
+- After live staging acceptance, automation opens or updates that task's release PR into `main`. Each author chooses when to merge, with **Create a merge commit**. The change is live only after **Confirm production Web** passes. See [the developer and AI handoff](docs/independent-releases.md).
 - Do not commit generated extension folders.
 - Build extension artifacts through CI or `pnpm build:extension:public`.
 

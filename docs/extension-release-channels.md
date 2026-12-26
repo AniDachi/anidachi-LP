@@ -203,7 +203,7 @@ pnpm validate:extension:production
 
 The production VAPID public key must match the production web app's
 `ANIDACHI_VAPID_PUBLIC_KEY`. Keep `ANIDACHI_VAPID_PRIVATE_KEY` server-only in
-Vercel Production. GitHub Actions reads the public key from the
+the OVH production host settings. GitHub Actions reads the public key from the
 `WXT_VAPID_PUBLIC_KEY` variable in the `production` environment and refuses to
 build the `main` artifact when that variable is missing. Staging uses its own
 key and remains isolated from production subscriptions.

@@ -460,7 +460,7 @@ Owner-approved exceptions to the safety rules above, newest first.
     - `/guides/how-to-remove-anime-from-continue-watching-on-crunchyroll` → `/guides/how-to-remove-shows-from-continue-watching-on-crunchyroll`
     - `/guides/how-to-stream-anime-on-discord` → `/guides/how-to-watch-anime-with-friends-on-discord`
   - **Bare watch slugs** (`/watch/naruto`) 308 to `/watch/naruto-with-friends`.
-  - **Sitemap:** no `lastmod` from file mtimes (they reset on every Vercel build); real content dates were added 2026-11-07, no private or `/dev` routes, and `/extension` is included.
+  - **Sitemap:** no `lastmod` from file mtimes (they reset on every build); real content dates were added 2026-11-07, no private or `/dev` routes, and `/extension` is included.
   - **Watch pages** don't publish MyAnimeList ratings as `AggregateRating`.
   - **Until about 2026-11-02**, don't change titles, H1s or URLs on `/`, `/watch-anime-together` or `/guides/best-anime-to-watch-with-friends` while Google moves them from the apex to www.
   - ~~Keep `/force-index-sitemap.xml` until the host move settles.~~ Removed 2026-11-07 (ANI-25).

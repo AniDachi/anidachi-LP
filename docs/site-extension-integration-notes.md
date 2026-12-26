@@ -4,6 +4,10 @@ The June 2026 research below is retained as historical architecture context. It
 is not a statement of the current implementation or remaining work; the
 current operational authority is `docs/current-development-state.md`.
 
+Since December 25, 2026 the website and its PostgreSQL database run on our own
+OVH server. Where this document says Supabase or Vercel, it describes the former
+hosts. The ownership rules are unchanged: PostgreSQL is the durable authority.
+
 Research date: 2026-06-02
 Website repo inspected: `https://github.com/George-Kreatli/anidachi-LP`
 Inspected website commit: `942a8de Add new anime guides for group viewing in 2026`

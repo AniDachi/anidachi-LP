@@ -88,7 +88,7 @@ state and social events only.
 apps/
   web/
     Next.js app for anidachi.app, auth, Stripe, room records, invite/join pages,
-    Supabase integration, landing pages, and SEO pages.
+    PostgreSQL access, landing pages, and SEO pages.
 
   extension/
     WXT Chrome extension. Injects the overlay into supported video pages,
@@ -694,7 +694,7 @@ Use:
 
 - Separate host-managed runtime secrets for OVH staging and production.
 - Cloudflare Worker secrets for Worker runtime secrets;
-- The [staging database procedure](development-environments.md#data-and-releases) on OVH and the separate production Supabase procedure.
+- The [staging database procedure](development-environments.md#data-and-releases) on OVH and the separate owner-approved [production SQL procedure](ovh-production-delivery.md#when-a-release-needs-the-owner).
 - Stripe dashboard for webhook secrets and product/payment configuration;
 - local `.env.local` files for development only.
 
