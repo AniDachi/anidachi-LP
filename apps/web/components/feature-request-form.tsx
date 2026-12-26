@@ -4,6 +4,7 @@ import { useTranslate } from "@/components/message";
 
 import { useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
+import { revealFormConfirmation } from "@/lib/reveal-form-confirmation";
 import {
   FEATURE_REQUEST_CATEGORIES,
   type FeatureRequestCategory,
@@ -95,6 +96,7 @@ export function FeatureRequestForm({
             ? "ac-empty ac-form-success"
             : "rounded-[20px] border border-ani-line bg-ani-panel px-6 py-8 text-center"
         }
+        ref={variant === "public" ? revealFormConfirmation : undefined}
         role="status"
       >
         <p className="text-lg font-semibold tracking-[-0.01em] text-ani-text">

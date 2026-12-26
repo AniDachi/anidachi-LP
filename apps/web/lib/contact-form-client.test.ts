@@ -254,3 +254,26 @@ for (const idea of [false, true]) {
     assert.notEqual(keys[0], keys[2]);
   });
 }
+
+test("both public forms reveal an acknowledgement obscured by sticky navigation", async (t) => {
+  const nav = document.createElement("nav");
+  document.body.appendChild(nav);
+  t.mock.method(nav, "getBoundingClientRect", () => ({ bottom: 68 }));
+  const revealed: Element[] = [];
+  t.mock.method(HTMLElement.prototype, "scrollIntoView", function (this: HTMLElement) {
+    revealed.push(this);
+  });
+  globalThis.fetch = async () => Response.json({ ok: true });
+  await mount("public");
+  await submit();
+  const message = container.querySelector('[role="status"]');
+  assert.ok(message);
+  assert.ok(revealed[0] === message);
+  const { FeatureRequestForm } = await import("../components/feature-request-form");
+  await act(async () => root?.render(React.createElement(FeatureRequestForm)));
+  await submit();
+  const idea = container.querySelector('[role="status"]');
+  assert.ok(idea);
+  assert.ok(revealed[1] === idea);
+  assert.equal(revealed.length, 2);
+});

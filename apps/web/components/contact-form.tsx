@@ -4,6 +4,7 @@ import { useTranslate } from "@/components/message";
 
 import { useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
+import { revealFormConfirmation } from "@/lib/reveal-form-confirmation";
 import {
   CONTACT_CATEGORIES,
   type ContactCategory,
@@ -110,6 +111,7 @@ export function ContactForm({
             ? "ac-empty ac-form-success"
             : "rounded-[20px] border border-ani-line bg-ani-panel px-6 py-8 text-center"
         }
+        ref={variant === "public" ? revealFormConfirmation : undefined}
         role="status"
       >
         <p
