@@ -495,6 +495,94 @@ describe("review regressions at the production session boundary", () => {
     return launch;
   }
 
+  const signIn = () => handleAuthMessage({ type: "ANIDACHI_AUTH", command: "sign-in" });
+
+  it("does one interactive exchange even when the website cookie, a second click and a silent probe race it", async () => {
+    const launch = enableWebsiteAdoption();
+    const exchange = deferred<Response>();
+    const paths: string[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+      const path = new URL(url).pathname;
+      paths.push(path);
+      if (path.endsWith("/exchange")) return paths.length === 1 ? exchange.promise : Response.json(tokens);
+      return Response.json({ user: tokens.user });
+    }));
+    const first = signIn();
+    await vi.waitFor(() => expect(paths).toHaveLength(1));
+    const cookie = handleWebsiteAuthCookieChange(cookieSet);
+    const second = signIn();
+    const silent = handleAuthMessage({ type: "ANIDACHI_AUTH", command: "sign-in-silent" });
+    exchange.resolve(Response.json(tokens));
+    const [a, b] = await Promise.all([first, second, cookie, silent]);
+    expect(launch).toHaveBeenCalledTimes(1);
+    expect(paths.filter(path => path.endsWith("/exchange"))).toHaveLength(1);
+    expect(paths).toContain("/api/extension/auth/website-session");
+    expect(a.ok && b.ok).toBe(true);
+    expect(a.tokens?.authSessionId).toEqual(expect.any(String));
+    expect(b.tokens?.authSessionId).toBe(a.tokens?.authSessionId);
+    expect((await getStoredAuthTokens())?.authSessionId).toBe(a.tokens?.authSessionId);
+  });
+
+  it("still processes website logout while the interactive window is returning", async () => {
+    const launch = enableWebsiteAdoption();
+    Object.assign(chrome, { cookies: { get: vi.fn(async () => null) } });
+    const exchange = deferred<Response>();
+    const revoked: string[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (url: string, init: RequestInit) => {
+      const path = new URL(url).pathname;
+      if (path.endsWith("/exchange")) return exchange.promise;
+      if (path.endsWith("/logout")) {
+        revoked.push(JSON.parse(String(init.body)).refreshToken);
+        return Response.json({ ok: true });
+      }
+      return new Response(null, { status: 401 });
+    }));
+    const first = signIn();
+    await vi.waitFor(() => expect(fetch).toHaveBeenCalledOnce());
+    launch.mockRejectedValueOnce(new Error("No website session"));
+    const removed = handleWebsiteAuthCookieChange({ ...cookieSet, removed: true });
+    exchange.resolve(Response.json(tokens));
+    await Promise.all([first, removed]);
+    expect(chrome.cookies.get).toHaveBeenCalledOnce();
+    expect(revoked).toEqual([tokens.refreshToken]);
+    expect(await getStoredAuthTokens()).toBeNull();
+  });
+
+  it("does not undo a local logout with a delayed cookie or exchange and revokes the discarded pair", async () => {
+    const launch = enableWebsiteAdoption();
+    const exchange = deferred<Response>();
+    const revoked: string[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (url: string, init: RequestInit) => {
+      if (new URL(url).pathname.endsWith("/logout")) {
+        revoked.push(JSON.parse(String(init.body)).refreshToken);
+        return Response.json({ ok: true });
+      }
+      return exchange.promise;
+    }));
+    const first = signIn();
+    await vi.waitFor(() => expect(fetch).toHaveBeenCalledOnce());
+    const cookie = handleWebsiteAuthCookieChange(cookieSet);
+    await clearStoredAuthTokens();
+    exchange.resolve(Response.json(tokens));
+    const [result] = await Promise.all([first, cookie]);
+    expect(result.ok).toBe(false);
+    expect(launch).toHaveBeenCalledOnce();
+    expect(revoked).toEqual([tokens.refreshToken]);
+    expect(await getStoredAuthTokens()).toBeNull();
+  });
+
+  it("releases a cancelled sign-in so a subsequent website login can be adopted", async () => {
+    const launch = enableWebsiteAdoption();
+    launch.mockRejectedValueOnce(new Error("Cancelled"));
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json(tokens)));
+    expect((await signIn()).ok).toBe(false);
+    expect(await getStoredAuthTokens()).toBeNull();
+    await handleWebsiteAuthCookieChange(cookieSet);
+    expect(await getStoredAuthTokens()).toMatchObject(tokens);
+    expect(launch).toHaveBeenCalledTimes(2);
+    expect(fetch).toHaveBeenCalledOnce();
+  });
+
   it.each(["same-owner", "different-owner"] as const)("cookie browser repair preserves logical login only for %s", async scenario => {
     await setStoredAuthTokens(tokens);
     const before = (await getStoredAuthTokens())!;

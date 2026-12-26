@@ -38,7 +38,13 @@ password-gated and noindex.
 - [ ] For upgrades, keep a separate existing profile and the same extension ID. Record both versions and ZIP hashes. Check the old client first and then upgrade in place. Use a network-isolated copy for packages with production URLs.
 - [ ] Verify the same account, plan, saved progress and preferences after upgrade. Test a mixed-version room, Free host time and the update message on an unsupported client. Verify Push on a consenting test device when relevant. Record simulations separately from delivery.
 - [ ] Load the artifact in a clean Chrome profile.
-- [ ] Sign in from the extension.
+- [ ] Start sign-in from the extension. Click twice while the website cookie
+      changes. Check that both clicks reach the same account and create one
+      extension session.
+- [ ] Sign out before the response arrives. The extension stays signed out,
+      and the discarded refresh token cannot be used again.
+- [ ] Cancel the dialog and sign in on the website. Verify that the extension
+      can still pick up the new session.
 
 ## Room / P2P
 
