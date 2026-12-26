@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 import {
   appendFeatureRequest,
+  listFeatureRequests,
   isFeatureRequestCategory,
 } from "@/lib/kreatli-crm/feature-requests";
 import type { FeatureRequestCategory } from "@/lib/kreatli-crm/feature-request-shared";
@@ -11,6 +12,10 @@ import {
 } from "@/lib/kreatli-crm/gmail";
 import { readGmailTokens } from "@/lib/kreatli-crm/gmail-tokens";
 import { isValidEmail, normalizeEmail } from "@/lib/kreatli-crm/validation";
+import {
+  readSubmissionKey,
+  storeFormSubmission,
+} from "@/lib/kreatli-crm/form-submission";
 import { getResolvedSiteOrigin } from "@/lib/site-url";
 
 const MAX_NAME = 120;
@@ -90,6 +95,7 @@ export async function handleFeatureRequestPost(
     );
   }
 
+  let key: string | null;
   let name: string;
   let email: string;
   let title: string;
@@ -127,6 +133,7 @@ export async function handleFeatureRequestPost(
       );
     }
 
+    key = readSubmissionKey(request);
     name = body.name.trim().slice(0, MAX_NAME);
     email = normalizeEmail(body.email.trim());
     title = body.title.trim().slice(0, MAX_TITLE);
@@ -144,13 +151,14 @@ export async function handleFeatureRequestPost(
   }
 
   try {
-    await dependencies.appendFeatureRequest({
+    const stored = await storeFormSubmission(key, {
       name,
       email,
       title,
       description,
       category: category as FeatureRequestCategory,
-    });
+    }, listFeatureRequests, dependencies.appendFeatureRequest);
+    if (!stored) return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("[feature-requests] Failed to store request", error);
     return NextResponse.json(

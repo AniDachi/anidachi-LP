@@ -218,3 +218,39 @@ test("public contact retains its topics, unprefixed subject and post-send reset"
   assert.equal(field("Name").value, "");
   assert.equal(field("Email").value, "");
 });
+
+for (const idea of [false, true]) {
+  test(`${idea ? "idea" : "report"} keeps its key after a lost response until acknowledged`, async () => {
+    const keys: (string | null)[] = [];
+    globalThis.fetch = async (_url, init) => {
+      keys.push(new Headers(init?.headers).get("Idempotency-Key"));
+      if (keys.length === 1) throw new TypeError("response lost");
+      return Response.json({ ok: true });
+    };
+    if (idea) {
+      const { FeatureRequestForm } = await import("../components/feature-request-form");
+      container = document.createElement("div");
+      document.body.appendChild(container);
+      root = createRoot(container);
+      await act(async () => root?.render(React.createElement(FeatureRequestForm, {
+        variant: "account", initialContact: contact,
+      })));
+    } else {
+      await mount();
+    }
+    const draft = async () => {
+      await fill("Short title", "Hello");
+      await fill(idea ? "Describe the request" : "What happened?", "Same draft");
+    };
+    await draft();
+    await submit();
+    await submit();
+    await click(idea ? "Submit another idea" : "Report another bug");
+    await draft();
+    await submit();
+    assert.equal(keys.length, 3);
+    assert.ok(keys[0] && keys[2]);
+    assert.equal(keys[0], keys[1]);
+    assert.notEqual(keys[0], keys[2]);
+  });
+}

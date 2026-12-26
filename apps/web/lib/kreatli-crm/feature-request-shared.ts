@@ -19,6 +19,7 @@ export type FeatureRequestCategory =
 
 export type FeatureRequestRecord = {
   id: string;
+  submission_id?: string;
   created_at: string;
   name: string;
   email: string;
