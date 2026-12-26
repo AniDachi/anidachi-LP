@@ -10,6 +10,8 @@ human judgment.
 - Check branch and worktree state before editing.
 - Keep intended changes separate from pre-existing dirty files.
 - Run `pnpm dev:check` before opening a PR, then run the recommended profile.
+- For Web changes, also run both OVH adapter checks from the
+  [production delivery guide](ovh-production-delivery.md#ordinary-web-changes).
 - Update docs in the same PR when behavior, ownership, endpoints, env, release
   flow, protocol, or user-facing workflow changes.
 - Use Graphify before broad cross-plane work. Run `pnpm graph:update:code`

@@ -154,9 +154,11 @@ Repository: `AniDachi/anidachi-LP`.
 | `STAGING_ACCESS_CODE` | `staging` environment secret limited to the staging branch | Staging password for automated checks | Check the live step of Accept a staged feature on the deployed revision |
 | `WXT_VAPID_PUBLIC_KEY` | `staging` environment variable | Public key for the staging channel | Verify an opted-in test device after a key change |
 | `SUPABASE_MIGRATIONS_TOKEN` | Former `staging-database` environment | Retired for OVH | Keep the legacy workflow disabled |
-| `SUPABASE_MIGRATIONS_TOKEN` | `Production` environment, branch `main` | Separate scoped token for `anidachi-prod` | The production job uses the same migration runner on the production project |
+| `SUPABASE_MIGRATIONS_TOKEN` | Former `Production` environment, branch `main` | Retired for OVH | Keep the legacy workflow disabled |
 
-For the remaining hosted project, scope the token to that project with the **Database → Read-write** permission. Store it only in the corresponding GitHub environment. To rotate, create its replacement, update that environment secret, verify the next migration workflow, then revoke the superseded token. Rotate before the expiry shown in the [Supabase token dashboard](https://supabase.com/dashboard/account/tokens).
+Both hosted projects are retired since December 25, 2026. Production SQL follows the [owner procedure](ovh-production-delivery.md#when-a-release-needs-the-owner). The next two paragraphs describe the former setup and are kept for context only.
+
+For a hosted project, scope the token to that project with the **Database → Read-write** permission. Store it only in the corresponding GitHub environment. To rotate, create its replacement, update that environment secret, verify the next migration workflow, then revoke the superseded token. Rotate before the expiry shown in the [Supabase token dashboard](https://supabase.com/dashboard/account/tokens).
 
 The migration runner exchanges the scoped token for a short-lived [Supabase CLI login](https://supabase.com/docs/reference/api/v1-create-login-role). The pinned CLI receives only the temporary password via `PGPASSWORD` and verifies the project’s session pooler against the [official CA certificates](https://github.com/supabase/cli/tree/v2.111.0/apps/cli-go/internal/gen/types/templates). Vercel owns the web deployment records. During the transition, keep the old repository secrets until the last workflow using them has been replaced and its successor has passed on the corresponding branch.
 
@@ -209,7 +211,7 @@ do not rotate it.
 
 ## Supabase
 
-The following database instructions apply only to hosted Supabase targets. The OVH staging database has its own owner and scheduler.
+Historical. Both hosted Supabase projects are retired, and the OVH staging and production databases have their own owner and scheduler. The scheduler instructions below apply only to hosted Supabase targets. The key and access rules still hold: the variables keep their `SUPABASE_*` names on OVH.
 
 Supabase service role key is server-only and must never reach the extension or
 browser client bundles.

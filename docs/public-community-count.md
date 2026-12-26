@@ -29,7 +29,7 @@ existing service client and an exact HEAD count, without downloading emails or
 account rows. No schema migration, auth-flow change, additional secret, Worker,
 or extension change is needed.
 
-Each deployment reads its own configured Supabase database. Staging uses the
+Each deployment reads its own configured database. Staging uses the
 same display baseline plus new staging registrations for testing; it never
 reads production account data. Production uses production registrations after
 the original measurement, including any made before this code is released.

@@ -17,7 +17,7 @@ telemetry.
 - The Worker must verify authenticated room identity and room tokens; do not
   trust client-provided identity for authenticated rooms.
 - Durable Object state is the live room authority. Durable account/product state
-  belongs to `apps/web`/Supabase.
+  belongs to `apps/web` and its PostgreSQL database.
 - Room event shapes, snapshots, generation counters, and signaling payloads must
   stay compatible with `packages/protocol` and extension consumers.
 - Keep TURN/ICE credentials short-lived and authenticated. Do not add anonymous

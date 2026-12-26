@@ -57,7 +57,7 @@ change is introduced.
 ## Stripe configuration
 
 No new environment variable is needed. The existing mode-safe Stripe client uses
-TEST outside Vercel production and LIVE only in production. Runtime reads the
+TEST outside production and LIVE only in production. Runtime reads the
 active default Customer Portal configuration and passes that exact ID when
 creating the session. It never creates or edits a configuration.
 

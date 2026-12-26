@@ -12,7 +12,8 @@ Added 2026-11-08 after the funnel audit. Code-only: no database, link or extensi
 - **Amplitude (browser):** production host only. Autocapture limited to page views, sessions and
   marketing attribution. Session Replay samples 25%. `web_vital` goes to GA4 only.
 - **Amplitude (server):** `lib/analytics-server-events.ts`, `emitServerEvent()`. Only when
-  `VERCEL_ENV=production` and the commit ref is `main`. Fire-and-forget through `after()`, no retry
+  the OVH production settings are present (`lib/ovh-production.ts`, added by the production
+  adapter); the older Vercel condition stays as a fallback. Fire-and-forget through `after()`, no retry
   queue, so a small loss is expected. Dedupe uses a deterministic insert id.
 
 ## Server events (Amplitude)
@@ -42,7 +43,7 @@ Added 2026-11-08 after the funnel audit. Code-only: no database, link or extensi
 `captureFirstLandingPath()` also writes a first-party cookie `anidachi_first_touch`
 (`{p: path, r: referrer host, u: utm}`, 90 days, written once). The server reads it at sign-up.
 
-New accounts also save it in Supabase, in `public.user_first_touch` (one row per user,
+New accounts also save it in the database, in `public.user_first_touch` (one row per user,
 service role only): `provider`, `flow`, `landing_path`, `referrer_host`, `utm`,
 `captured_at`. Both sign-in paths write it (`handle-oauth-callback.ts` and
 `email-login-routes.ts`). The write runs after the response is sent

@@ -1,7 +1,8 @@
 # @anidachi/web
 
 Next.js website for Anidachi: marketing pages, auth, rooms, extension auth, billing,
-SEO content, and Supabase migrations.
+SEO content, and SQL migrations. It runs on our own OVH server; see
+[production delivery](../../docs/ovh-production-delivery.md).
 
 Run from the monorepo root:
 
