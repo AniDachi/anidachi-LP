@@ -24,7 +24,7 @@ const linkedShows = week.slots.filter((slot) => slot.watchSlug);
 
 // The layout appends " | AniDachi" (11 characters): 49 + 11 = 60. The week goes in the H1.
 const pageTitle = "Crunchyroll Release Schedule & Simulcast Calendar";
-const pageDescription = `Crunchyroll release schedule for ${shortWeekLabel}: ${showCount} simulcast episodes with unlock times in ET, PT, UK, CET, IST or JST, plus this week's English dubs.`;
+const pageDescription = `Crunchyroll release schedule for ${shortWeekLabel}: ${showCount} simulcast episodes with times in ET, PT, UK, CET, IST or JST, plus this week's English dubs.`;
 
 export const metadata: Metadata = {
   title: "Crunchyroll Release Schedule & Simulcast Calendar",
@@ -57,7 +57,7 @@ const faq = [
   {
     question: "When do English dubs come out on Crunchyroll?",
     answer: dubsCurrent
-      ? `This week ${dubs.total} English dub episodes are scheduled. ${dubs.sameDay} release the same day as the sub; most others trail it by about ${dubs.typicalGap ?? 2} episodes. The Crunchyroll dub schedule lists every dub time.`
+      ? `This week ${dubs.total} English dub episodes are scheduled. ${dubs.sameDay} ${dubs.sameDay === 1 ? "releases" : "release"} the same day as the sub; most others trail it by about ${dubs.typicalGap ?? 2} episodes. The Crunchyroll dub schedule lists every dub time.`
       : "Some dubs release the same day as the sub; most others trail it by a few weeks. The Crunchyroll dub schedule lists every dub time.",
   },
   {
@@ -111,7 +111,7 @@ export default function CrunchyrollSchedulePage() {
         description={`Crunchyroll simulcasts for ${weekLabel}, converted to your time zone.`}
         url={url}
         datePublished="2026-10-12"
-        dateModified="2026-12-13"
+        dateModified="2026-12-26"
         faq={faq}
         headings={headings}
         itemList={itemList}
@@ -153,7 +153,7 @@ export default function CrunchyrollSchedulePage() {
               <strong className="text-ani-text">
                 {dubs.total} English dub episodes are scheduled on Crunchyroll this week.
               </strong>{" "}
-              {dubs.sameDay} of them release the same day as the subtitled episode, and most of the
+              {dubs.sameDay} of them {dubs.sameDay === 1 ? "releases" : "release"} the same day as the subtitled episode, and most of the
               rest trail it by about {dubs.typicalGap ?? 2} episodes. The{" "}
               <Link href="/tools/crunchyroll-dub-schedule">English dub schedule</Link> lists every dub
               time in your zone, including One Piece, which is back with episode{" "}

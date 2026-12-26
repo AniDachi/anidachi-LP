@@ -57,7 +57,7 @@ const lagRows = [...week.slots]
 
 // Layout appends " | AniDachi": 48 + 11 = 59 characters.
 const pageTitle = "Crunchyroll Dub Schedule: English Dubs This Week";
-const pageDescription = `Crunchyroll dub schedule for ${shortWeekLabel}: ${lag.total} English dub episodes with release times in your zone, and the next One Piece dub (Tuesdays, 9 a.m. PT).`;
+const pageDescription = `Crunchyroll dub schedule for ${shortWeekLabel}: ${lag.total} English dub episodes with times in your zone, and the next One Piece dub (Tuesdays, 9 a.m. PT).`;
 
 export const metadata: Metadata = {
   title: "Crunchyroll Dub Schedule: English Dubs This Week",
@@ -80,7 +80,7 @@ export const metadata: Metadata = {
 const faq = [
   {
     question: "When do dubs come out on Crunchyroll?",
-    answer: `Each English dub has a weekly slot. This week ${lag.sameDay} of ${lag.total} dubs release at the same time as the subtitled episode, and most of the others trail the sub by about ${typicalGap} episodes. The schedule above lists every dub time in your zone.`,
+    answer: `Each English dub has a weekly slot. This week ${lag.sameDay} of ${lag.total} dubs ${lag.sameDay === 1 ? "releases" : "release"} at the same time as the subtitled episode, and most of the others trail the sub by about ${typicalGap} episodes. The schedule above lists every dub time in your zone.`,
   },
   {
     question: "When is the next One Piece dub episode?",
@@ -92,7 +92,7 @@ const faq = [
   },
   {
     question: "Does Crunchyroll release dubs the same day as subs?",
-    answer: `Some. Crunchyroll calls these same-day releases: the dub streams alongside the Japanese version. This week that applies to ${lag.sameDay} shows${sameDayTitles.length ? `, including ${sameDayTitles.join(" and ")}` : ""}. Other dubs start a week or more after the sub.`,
+    answer: `Some. Crunchyroll calls these same-day releases: the dub streams alongside the Japanese version. This week that applies to ${lag.sameDay === 1 ? "one show" : `${lag.sameDay} shows`}${sameDayTitles.length ? `, ${lag.sameDay > sameDayTitles.length ? "including " : ""}${sameDayTitles.join(" and ")}` : ""}. Other dubs start a week or more after the sub.`,
   },
   {
     question: "How long after the sub does the English dub come out?",
@@ -143,7 +143,7 @@ export default function CrunchyrollDubSchedulePage() {
         description={`English dub episodes on Crunchyroll for ${weekLabel}, converted to your time zone.`}
         url={url}
         datePublished="2026-10-20"
-        dateModified="2026-12-13"
+        dateModified="2026-12-26"
         faq={faq}
         headings={headings}
         itemList={itemList}
@@ -155,7 +155,7 @@ export default function CrunchyrollDubSchedulePage() {
             <strong>
               {lag.total} English dub episodes are scheduled on Crunchyroll for {weekLabel}.
             </strong>{" "}
-            {lag.sameDay} release the same day as the subtitled episode; most others run about{" "}
+            {lag.sameDay} {lag.sameDay === 1 ? "releases" : "release"} the same day as the subtitled episode; most others run about{" "}
             {typicalGap} episodes behind it. New One Piece dub episodes stream every Tuesday at{" "}
             {ONE_PIECE_DUB.releaseTime}, starting with episode {ONE_PIECE_DUB.thisWeekEpisode} on{" "}
             {ONE_PIECE_DUB.thisWeekDate}. Last checked {week.checked}.
@@ -224,8 +224,9 @@ export default function CrunchyrollDubSchedulePage() {
           Crunchyroll releases English dubs on two patterns. Same-day dubs stream alongside the
           Japanese version, so the sub and dub land at the same minute every week.
           The others premiere a few weeks into the season and then keep a weekly pace, so they stay
-          the same number of episodes behind until the season ends. This week {lag.sameDay} dubs
-          are same-day and {lag.behind} trail the sub, most by {typicalGap} episodes. Read{" "}
+          the same number of episodes behind until the season ends. This week{" "}
+          {lag.sameDay === 1 ? "1 dub is" : `${lag.sameDay} dubs are`} same-day and {lag.behind} trail
+          a sub that is still running, by about {typicalGap} episodes. Read{" "}
           <Link href="/glossary/anime-simulcast" className={linkClass}>
             what a simulcast is
           </Link>{" "}
