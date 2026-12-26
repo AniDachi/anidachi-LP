@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FAQSection } from "@/components/faq-section";
 import { BreadcrumbJsonLd, FAQPageJsonLd } from "@/components/json-ld";
+import { RelatedTools } from "@/components/tools/related-tools";
 import { ReleaseSchedule } from "@/components/tools/release-schedule";
 import { ToolWebAppJsonLd } from "@/components/tools/tool-json-ld";
 import { localizedPath } from "@/lib/hreflang";
@@ -59,6 +60,7 @@ export function LocalizedCalendar({ locale }: { locale: CalendarLocale }) {
 			</Link>
 			<h1 className="my-6 text-4xl font-bold">{copy.title}</h1>
 			<p className="mb-6">{copy.intro(range, week.slots.length, checked)}</p>
+			<h2 className={h2}>{copy.listHeading(range)}</h2>
 			<ReleaseSchedule week={week} locale={locale} defaultZone={copy.zone} />
 			{copy.sections.map((section) => (
 				<section key={section.heading}>
@@ -78,7 +80,13 @@ export function LocalizedCalendar({ locale }: { locale: CalendarLocale }) {
 				</Link>
 				.
 			</p>
-			<FAQSection questions={[...copy.faq]} title={UI_STRINGS[locale].faqTitle} />
+			<RelatedTools locale={locale} page={EN} headingClassName={h2} />
+			<FAQSection
+				questions={[...copy.faq]}
+				title={UI_STRINGS[locale].faqTitle}
+				moreLabel={UI_STRINGS[locale].faqMore}
+				fewerLabel={UI_STRINGS[locale].faqFewer}
+			/>
 		</main>
 	);
 }

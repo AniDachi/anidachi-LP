@@ -1,5 +1,5 @@
 import { getPlanPolicy } from "@anidachi/protocol";
-import { frHomeFAQ } from "./fr-home";
+import { frScreenQuestion } from "./fr-home";
 import type { LandingBlock, LandingLocale, LandingPage } from "./landing";
 
 /**
@@ -46,7 +46,7 @@ export const frLanding: LandingLocale = {
 	locale: "fr",
 	home: "Accueil",
 	faqLabel: "Questions fréquentes",
-	date: "2026-12-17",
+	date: "2026-12-26",
 	rooms: `Jusqu’à ${FREE_ROOM} (Free), ${PLUS_ROOM} (Plus) ou ${PRO_ROOM} (Pro)`,
 	free: `Free : 30 minutes par jour pour ${FREE_ROOM} personnes maximum ; Plus et Pro sans limite quotidienne`,
 	price: {
@@ -65,11 +65,12 @@ export const frLanding: LandingLocale = {
 			"Avec AniDachi, non. L’extension fonctionne dans Chrome sur ordinateur, et il n’existe pas d’application pour téléphone ou téléviseur. Si quelqu’un reçoit l’invitation sur son téléphone, il peut ouvrir le même lien sur son ordinateur.",
 		],
 	},
-	faq: [frHomeFAQ[5], frHomeFAQ[7], frHomeFAQ[8]],
+	// Each page answers its own questions, as the English hubs do.
+	faq: [],
 	more: {
 		heading: "D’autres façons de regarder ensemble",
 		intro:
-			"AniDachi fonctionne aussi avec Prime Video, Disney+, HBO Max et YouTube. Si tu débutes, commence par [regarder des films, des séries et des animés ensemble](/fr).",
+			"AniDachi fonctionne aussi avec Prime Video, Disney+, HBO Max et YouTube. Si tu débutes, commence par [organiser une watch party à distance](/fr).",
 	},
 	links: [
 		{ href: "/fr/netflix-watch-party", label: "Watch party Netflix" },
@@ -107,7 +108,7 @@ export const frPages = {
 		name: "Netflix",
 		title: "Watch Party Netflix : regarder Netflix ensemble à distance",
 		description:
-			"Organise une watch party Netflix dans Chrome : chacun regarde sur son compte, en même temps, avec chat et appels. Tes amis entrent gratuitement.",
+			"Organise une watch party Netflix dans Chrome pour regarder Netflix ensemble, chacun sur son compte, avec chat et appels. Tes amis entrent gratuitement.",
 		h1: "Watch Party Netflix",
 		heroLead: "Netflix n’a pas de bouton watch party. AniDachi en ajoute un pour regarder Netflix ensemble à distance.",
 		cta: "Créer une watch party Netflix",
@@ -351,6 +352,18 @@ export const frPages = {
 				],
 				grid: [{ title: "L’abonnement Fan suffit", body: "Pas besoin d’un abonnement Crunchyroll supérieur pour utiliser le salon." }, ...roomGrid.slice(1)],
 			},
+			{
+				id: "not-working",
+				heading: "La Crunchyroll watch party ne se synchronise pas ?",
+				toc: "Si ça ne marche pas",
+				bullets: [
+					{ title: "Autre épisode", body: "Comparez la saison et le numéro. Une même série peut avoir plusieurs versions dans le catalogue." },
+					{ title: "VF et VOSTFR", body: "Les versions n’ont pas toujours la même durée. Si la scène ne correspond pas, choisissez tous la même version." },
+					{ title: "Autre pays", body: "L’épisode peut manquer dans le pays d’un ami. Choisissez-en un que tout le monde peut ouvrir." },
+					{ title: "Autre extension", body: "Si vous utilisez une autre extension de watch party, désactivez-en une et rechargez l’onglet Crunchyroll." },
+					{ title: "La capsule n’apparaît pas", body: "Vérifie qu’AniDachi est activé dans Chrome et recharge l’onglet Crunchyroll. AniDachi ne marche pas dans les applis Crunchyroll." },
+				],
+			},
 		],
 		after: [discordBlock("Crunchyroll")],
 		ctaBand: {
@@ -365,6 +378,22 @@ export const frPages = {
 			{
 				question: "Peut-on regarder en VF ou en VOSTFR ?",
 				answer: "Oui. Chacun choisit l’audio et les sous-titres que Crunchyroll propose dans sa région. Vérifiez que les versions ont la même durée.",
+			},
+			{
+				question: "Peut-on utiliser SharePlay avec Crunchyroll ?",
+				answer: "Oui, sur les appareils Apple. Lance un appel FaceTime, ouvre l’application Crunchyroll sur iPhone, iPad ou Apple TV et choisis l’épisode. Chacun a besoin de son abonnement. SharePlay ne fonctionne ni sur Windows, ni sur Android, ni dans un navigateur.",
+			},
+			{
+				question: "Peut-on regarder Crunchyroll à deux sur un seul compte ?",
+				answer: "Mieux vaut ne pas compter dessus pour une watch party. Un compte est réservé à un seul foyer, et Crunchyroll limite le nombre d’écrans en même temps selon l’abonnement. Chaque ami ouvre l’épisode sur son propre compte.",
+			},
+			{
+				question: "Peut-on regarder Crunchyroll ensemble gratuitement ?",
+				answer: "Côté AniDachi, oui : Free inclut 30 minutes par jour et tes invités entrent gratuitement. Mais chacun a besoin de son abonnement Crunchyroll pour ouvrir l’épisode.",
+			},
+			{
+				question: "Pourquoi Teleparty ne se synchronise-t-il pas sur Crunchyroll ?",
+				answer: "Vérifie d’abord que l’hôte a Teleparty Premium, obligatoire pour Crunchyroll. Ensuite, comparez l’épisode ouvert par chacun, désactivez les autres extensions de streaming et rechargez l’onglet.",
 			},
 			hostQuestion,
 		],
@@ -516,6 +545,14 @@ export const frPages = {
 				question: "Mon historique YouTube est-il enregistré quand je rejoins un salon ?",
 				answer: "Rejoindre un salon n’active pas l’historique YouTube. Pour garder ta progression dans AniDachi, il faut Plus ou Pro, l’enregistrement de l’historique et l’option YouTube.",
 			},
+			{
+				question: "Quelle est la meilleure application pour regarder YouTube avec des amis ?",
+				answer: "Cela dépend du groupe. Dans Chrome sur ordinateur, AniDachi synchronise la vidéo sur le compte de chacun, appels compris. Pour ne rien installer, Watch2Gether s’ouvre dans le navigateur. Sur iPhone et iPad, YouTube prend en charge SharePlay, et la personne qui lance la session doit avoir YouTube Premium.",
+			},
+			{
+				question: "Teleparty fonctionne-t-il avec YouTube ?",
+				answer: "Oui. La version gratuite synchronise la vidéo et ajoute un chat écrit. Les appels audio et vidéo demandent Teleparty Premium. Avec AniDachi, ils sont inclus dans chaque salon.",
+			},
 			hostQuestion,
 		],
 		sources: [
@@ -650,6 +687,14 @@ export const frPages = {
 				question: "Peut-on regarder un titre avec des publicités ?",
 				answer: "Oui. Les publicités peuvent commencer à des moments différents. AniDachi resynchronise le film ou l’épisode à la fin de la coupure.",
 			},
+			{
+				question: "Un groupe peut-il partager un seul compte Amazon ?",
+				answer: "À deux, oui. Prime Video autorise jusqu’à trois flux en même temps par compte, mais le même titre sur deux appareils au maximum. La troisième personne a besoin de son propre compte.",
+			},
+			{
+				question: "Peut-on diffuser Prime Video sur Discord ?",
+				answer: "Tu peux partager ton écran, mais tes amis voient souvent une image noire, car la vidéo est protégée par DRM. Gardez Discord pour parler et ouvrez le titre chacun sur votre compte.",
+			},
 			hostQuestion,
 		],
 		sources: [
@@ -777,6 +822,18 @@ export const frPages = {
 			{
 				question: "Est-ce que ça marche avec l’offre avec publicités ?",
 				answer: "Oui. AniDachi garde le salon synchronisé pendant les publicités.",
+			},
+			{
+				question: "Peut-on regarder Hulu dans une watch party Disney+ ?",
+				answer: "Oui. Les titres Hulu se lisent dans Disney+, et AniDachi les synchronise comme les autres. Chacun doit avoir le titre sur son propre compte Disney+.",
+			},
+			{
+				question: "Teleparty fonctionne-t-il avec Disney+ ?",
+				answer: "Oui. La version gratuite synchronise Disney+ et ajoute un chat écrit. Les appels audio et vidéo demandent Teleparty Premium. Avec AniDachi, ils sont inclus dans chaque salon.",
+			},
+			{
+				question: "Peut-on diffuser Disney+ sur Discord ?",
+				answer: "Tu peux partager ton écran, mais tes amis voient souvent une image noire avec le son, car la vidéo est protégée par DRM. Gardez Discord pour parler et ouvrez le titre chacun sur votre compte.",
 			},
 			hostQuestion,
 		],
@@ -1635,6 +1692,7 @@ export const frPages = {
 			body: "Restez sur Discord pour parler et ouvrez un salon AniDachi sur le film.",
 		},
 		faq: [
+			frScreenQuestion,
 			{
 				question: "Pourquoi Netflix est-il noir sur Discord ?",
 				answer: "Netflix protège la vidéo avec Widevine. Discord capture la fenêtre, mais pas la vidéo protégée. Tes amis voient donc un rectangle noir, même s’ils entendent le son.",
@@ -1760,6 +1818,14 @@ export const frPages = {
 			body: "Installe AniDachi, ouvre le film et envoie l’invitation à tes amis.",
 		},
 		faq: [
+			{
+				question: "Existe-t-il une extension de watch party pour tous les services ?",
+				answer: "Pas encore. AniDachi fonctionne avec Netflix, Prime Video, Disney+, HBO Max, YouTube et Crunchyroll, ainsi qu’avec les titres Hulu dans Disney+. La même extension sert partout.",
+			},
+			{
+				question: "AniDachi fonctionne-t-il avec les offres avec publicité ?",
+				answer: "Oui, sur Prime Video, Disney+ et HBO Max. Les publicités peuvent commencer à des moments différents ; le salon se resynchronise à la fin de la coupure.",
+			},
 			{
 				question: "Quelle application pour regarder un film ensemble ?",
 				answer: "Cela dépend du groupe. Sur ordinateur, avec Netflix, Prime Video, Disney+, HBO Max, YouTube ou Crunchyroll et des appels inclus, AniDachi. Sur téléphone, Kosmi, ou Rave sur Android. Pour YouTube seul, sans rien installer, Watch2Gether.",

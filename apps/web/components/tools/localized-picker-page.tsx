@@ -1,4 +1,4 @@
-import { localizedPath } from "@/lib/hreflang";
+import { englishPath, localizedPath } from "@/lib/hreflang";
 import Link from "next/link";
 import { AnimePicker, MoviePicker, type MovieListId } from "./movie-picker";
 import { ToolWebAppJsonLd } from "./tool-json-ld";
@@ -10,6 +10,7 @@ import { firstPoster } from "@/lib/movies/posters";
 import { BreadcrumbJsonLd, FAQPageJsonLd } from "@/components/json-ld";
 import { AnimeList } from "./anime-list";
 import { MovieList } from "./movie-list";
+import { RelatedTools } from "./related-tools";
 import { localTitle, type PickerPageCopy } from "@/lib/locale/picker-pages";
 import { pickerEpisodes, pickerLabel } from "@/lib/locale/picker";
 
@@ -86,6 +87,7 @@ export function LocalizedPickerPage({ locale, list, heading, path, description, 
             ) : (
               <MovieList movies={movies} titleOf={(movie) => localTitle(movie.id, movie.title, locale)} labelOf={pickerLabel[locale]} />
             )}
+            <RelatedTools locale={locale} page={englishPath(path)} headingClassName="scroll-mt-24" />
             <FAQPageJsonLd questions={[...copy.faq]} />
             <h2 id="faq" className="scroll-mt-24">{copy.faqHeading}</h2>
             {copy.faq.map((item) => (

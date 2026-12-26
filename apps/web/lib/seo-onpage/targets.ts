@@ -437,7 +437,7 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     questions: [
       { id: "what", label: "Comment ça marche", headingPhrases: ["comment"] },
       { id: "services", label: "Plateformes compatibles", headingPhrases: ["plateforme"] },
-      { id: "price", label: "Combien ça coûte", headingPhrases: ["gratuit", "formules", "offres", "prix"] },
+      { id: "price", label: "Combien ça coûte", headingPhrases: ["gratuit", "gratuites", "formules", "offres", "prix"] },
     ],
     ownedElsewhere: [{ phrases: ["netflix watch party", "watch party netflix"], owner: "/fr/netflix-watch-party" }, { phrases: ["regarder un film ensemble à distance"], owner: "/fr/regarder-des-films-ensemble" }],
     parentLinks: [],

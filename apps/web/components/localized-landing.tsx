@@ -132,7 +132,7 @@ export function LocalizedLanding({ page, config }: { page: LandingPage; config: 
 			description={page.description}
 			url={path}
 			datePublished={page.published ?? config.date}
-			dateModified={config.date}
+			dateModified={config.modified ?? config.date}
 			faq={faq}
 			headings={headings}
 			articleImage={`${getSeoSiteOrigin()}/opengraph-image.png`}

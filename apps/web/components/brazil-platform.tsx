@@ -1,7 +1,6 @@
 import { getPlanPolicy } from "@anidachi/protocol";
 import { LocalizedLanding } from "@/components/localized-landing";
 import type { LandingLocale } from "@/lib/locale/landing";
-import { ptFAQ } from "@/lib/locale/pt";
 import { ptHubOrder, ptHubs, type PtHub, type PtHubKey } from "@/lib/locale/pt-hubs";
 import { brazilPaths } from "@/lib/locale/site";
 
@@ -14,6 +13,7 @@ const brazil: LandingLocale = {
 	home: "Início",
 	faqLabel: "Perguntas frequentes",
 	date: "2026-12-09",
+	modified: "2026-12-26",
 	rooms: `Até ${FREE_ROOM} (Free), ${PLUS_ROOM} (Plus) ou ${PRO_ROOM} (Pro)`,
 	free: `Free: 30 minutos por dia para até ${FREE_ROOM} pessoas; Plus e Pro sem limite diário`,
 	price: {
@@ -32,16 +32,24 @@ const brazil: LandingLocale = {
 			"Com o AniDachi, não. Ele funciona no Chrome do computador e não tem app de celular nem de TV. Se alguém recebeu o convite no celular, basta abrir o mesmo link no computador.",
 		],
 	},
-	faq: [ptFAQ[2], ptFAQ[5], ptFAQ[6]],
+	// Each page answers its own questions, as the English hubs do.
+	faq: [],
 	more: {
 		heading: "Watch party em outras plataformas",
 		intro:
 			"O AniDachi funciona com Netflix, Prime Video, Disney+, HBO Max, YouTube e Crunchyroll, além dos títulos do Hulu no Disney+. Para começar pelo básico, veja como [assistir filmes juntos a distância](/pt-br).",
 	},
-	links: ptHubOrder.map((key) => ({ href: brazilPaths[ptHubs[key].en], label: ptHubs[key].anchor })),
+	links: [
+		...ptHubOrder.map((key) => ({ href: brazilPaths[ptHubs[key].en], label: ptHubs[key].anchor })),
+		{ href: "/pt-br/como-transmitir-netflix-no-discord", label: "Como transmitir Netflix no Discord" },
+		{ href: "/pt-br/discord-watch-party", label: "Discord tela preta" },
+		{ href: "/pt-br/app-para-assistir-filme-junto", label: "App para assistir filme junto" },
+		{ href: "/pt-br/alternativas-ao-watch2gether", label: "Watch2Gether e alternativas" },
+		{ href: "/pt-br/ferramentas/calendario-crunchyroll", label: "Calendário Crunchyroll" },
+	],
 	worksOnLabel: "Funciona hoje em",
 	huluLabel: "Hulu no Disney+",
-	sources: (checked) => `Fontes, conferidas em ${checked}:`,
+	sources: (checked) => `Fontes, conferidas ${checked.startsWith("entre") ? "" : "em "}${checked}:`,
 	disclaimer: (names) => `O AniDachi não é afiliado ${names}.`,
 	affiliates: (name) => `ao ${name} nem ao Teleparty`,
 };

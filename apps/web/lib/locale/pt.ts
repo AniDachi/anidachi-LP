@@ -105,6 +105,31 @@ export const ptControls = [
 ].map(([name, text]) => ({ name, text }));
 
 
+const plus = getPlanPolicy("plus");
+const pro = getPlanPolicy("pro");
+
+/** The pricing page's questions, matching the English and French pricing pages. */
+export const ptPricingFAQ = [
+	ptFAQ[0],
+	{
+		question: "Como os minutos grátis são contados?",
+		answer:
+			"O tempo conta enquanto há pelo menos um convidado na sua sala, mesmo com o vídeo pausado. Esperar sozinho não gasta nada. O saldo vale para todas as suas salas, é renovado às 00:00 UTC e não acumula. Entrar na sala de outra pessoa não gasta os seus minutos.",
+	},
+	ptFAQ[4],
+	{
+		question: "Qual é a diferença entre Plus e Pro?",
+		answer: `O Plus aceita até ${plus.maxParticipants} pessoas e ${plus.maxMicrophones} microfones. O Pro aceita até ${pro.maxParticipants} pessoas e ${pro.maxMicrophones} microfones, com suporte prioritário. O anfitrião conta no total. Nenhum dos dois tem limite diário de tempo, e os dois salvam o seu histórico.`,
+	},
+	ptFAQ[9],
+	ptFAQ[10],
+	{
+		question: "Como cancelo a assinatura?",
+		answer:
+			"Abra Conta → Assinatura e escolha Cancelar renovação. Você mantém o acesso até o fim do período atual, e a assinatura não é renovada.",
+	},
+];
+
 /**
  * Brazilian homepage FAQ: the shared questions plus two platform questions after "Quais
  * plataformas são compatíveis?" (ANI-113). Keyword Planner, Brazil, 16 Dec 2026: "netflix party"
@@ -122,6 +147,21 @@ export const ptHomeFAQ = [
 		question: "Como fazer uma Crunchyroll party?",
 		answer:
 			"Instale o AniDachi no Chrome do computador e abra um episódio na Crunchyroll. Crie uma sala e envie o link. Cada pessoa precisa da extensão e da própria conta da Crunchyroll. O site da Crunchyroll não tem watch party própria; o SharePlay só funciona nos apps de iPhone, iPad e Apple TV, em uma chamada do FaceTime.",
+	},
+	{
+		question: "O que é uma watch party?",
+		answer:
+			"É assistir ao mesmo filme ou episódio ao mesmo tempo, cada pessoa na sua casa. Cada um usa a própria tela e a própria conta. Uma ferramenta como o AniDachi mantém play, pausa e avanço em sincronia, e vocês conversam enquanto assistem.",
+	},
+	{
+		question: "Netflix, Prime Video e Disney+ têm watch party própria?",
+		answer:
+			"Hoje, não. A Netflix nunca teve. O Prime Video tirou a Watch Party em 2024, e o Disney+ acabou com o GroupWatch em setembro de 2023. O HBO Max tem o SharePlay, mas só em aparelhos Apple e em planos sem anúncios. O AniDachi funciona nos quatro, no Chrome do computador.",
+	},
+	{
+		question: "Qual é a diferença entre o AniDachi e o Teleparty?",
+		answer:
+			"O Teleparty é grátis na Netflix, no YouTube e na maioria dos serviços, com chat de texto. A Crunchyroll e as chamadas de voz e vídeo exigem o Teleparty Premium. No AniDachi, chat, reações e chamadas vêm em toda sala, até no Free.",
 	},
 	...ptFAQ.slice(4),
 ];

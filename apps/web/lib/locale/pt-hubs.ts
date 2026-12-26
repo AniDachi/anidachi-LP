@@ -35,7 +35,7 @@ const invite = (title: string) => ({
 
 const TELEPARTY_SUPPORT = { href: "https://www.teleparty.com/support", label: "FAQ de suporte do Teleparty" };
 const teleparty = (service: string, guide: string, anchor = `Teleparty no ${service} (em inglês)`) =>
-	`O Teleparty, que começou como Netflix Party, faz sessões de ${service} na versão grátis, com reprodução sincronizada e chat de texto. As chamadas de voz e vídeo exigem o Teleparty Premium: US$ 6,59 por mês ou US$ 47,88 por ano, segundo a FAQ de suporte em 30 de novembro de 2026. Escolha o Teleparty se o grupo precisa de celular ou de uma sessão muito grande. Escolha o AniDachi se quer as chamadas incluídas. Configuração e soluções: [${anchor}](${guide}).`;
+	`O Teleparty, que começou como Netflix Party, faz sessões de ${service} na versão grátis, com reprodução sincronizada e chat de texto. As chamadas de voz e vídeo exigem o Teleparty Premium: US$ 6,59 por mês ou US$ 47,88 por ano, segundo a FAQ de suporte em 26 de dezembro de 2026. Escolha o Teleparty se o grupo precisa de celular ou de uma sessão muito grande. Escolha o AniDachi se quer as chamadas incluídas. Configuração e soluções: [${anchor}](${guide}).`;
 const discord = (service: string, guide: string) => [
 	`Compartilhar o ${service} em uma chamada do Discord costuma mostrar uma tela preta para os amigos, com o som ainda tocando. A causa é o DRM que protege o vídeo. Deixe o Discord aberto para a voz e deixe cada pessoa reproduzir o título na própria conta, em sincronia.`,
 	`O passo a passo está em [como transmitir ${service} no Discord](${guide}), e o que fazer com a tela preta em qualquer serviço em [Discord tela preta](/pt-br/discord-watch-party).`,
@@ -239,7 +239,7 @@ export const ptHubs: Record<PtHubKey, PtHub> = {
 			{ href: "https://chromewebstore.google.com/detail/netflix-party-is-now-tele/oocalimimngaihdkbihfgmpkcpnmlaoa", label: "Teleparty na Chrome Web Store" },
 			{ href: "https://help.netflix.com/pt/node/123277", label: "Central de Ajuda da Netflix: compartilhar a conta" },
 		],
-		checked: "30 de novembro de 2026",
+		checked: "entre 30 de novembro e 26 de dezembro de 2026",
 		anchor: "Watch party Netflix",
 	},
 	"prime-video": {
@@ -326,6 +326,17 @@ export const ptHubs: Record<PtHubKey, PtHub> = {
 					"Funciona em primevideo.com e em amazon.com, em todos os países com Prime Video, e mantém a sala em sincronia durante os anúncios. Filmes alugados, comprados, canais do Prime Video e eventos ao vivo também funcionam. Para um aluguel, cada pessoa aluga o título na própria conta.",
 				],
 			},
+			{
+				id: "not-working",
+				heading: "A watch party no Prime Video não funciona?",
+				toc: "Não funciona?",
+				bullets: [
+					{ title: "Página errada", body: "Abram o título no player do Prime Video, não na página da loja da Amazon. Depois, cliquem de novo no link do convite." },
+					{ title: "Outra versão", body: "Alguns filmes aparecem mais de uma vez. Comparem o ano, a duração e o idioma com o anfitrião." },
+					{ title: "Catálogo do país", body: "Os títulos mudam de país para país. Antes da sessão, confiram se todos conseguem abrir o filme." },
+					{ title: "A cápsula não aparece", body: "Confira se o AniDachi está ativo no Chrome e atualize a aba do Prime Video. O AniDachi não funciona no Safari, no Firefox nem nos apps de celular." },
+				],
+			},
 		],
 		after: [discordBlock("Prime Video", "/pt-br/discord-watch-party#prime-video")],
 		ctaBand: {
@@ -343,6 +354,18 @@ export const ptHubs: Record<PtHubKey, PtHub> = {
 				answer:
 					"Sim. O AniDachi sincroniza aluguéis e compras além dos títulos do Prime. Como o aluguel fica em uma única conta, cada pessoa aluga o título na própria conta antes da sessão.",
 			},
+			{
+				question: "A watch party no Prime Video funciona com anúncios?",
+				answer: "Sim. Os anúncios podem começar em momentos diferentes, e o AniDachi volta a sincronizar a sala quando eles terminam. Amigos com e sem anúncios assistem juntos.",
+			},
+			{
+				question: "Um grupo pode usar uma só conta da Amazon?",
+				answer: "Só até duas pessoas. O Prime Video permite até três transmissões ao mesmo tempo por conta, mas o mesmo título em no máximo dois aparelhos. A terceira pessoa precisa da própria conta.",
+			},
+			{
+				question: "Dá para transmitir Prime Video no Discord?",
+				answer: "Dá para compartilhar, mas os amigos costumam ver uma tela preta, porque o vídeo tem DRM. Deixem o Discord para a voz e abram o título cada um na própria conta.",
+			},
 			hostQuestion,
 		],
 		sources: [
@@ -350,7 +373,7 @@ export const ptHubs: Record<PtHubKey, PtHub> = {
 			{ href: "https://www.primevideo.com/help?nodeId=G202095500", label: "Regras de uso do Prime Video" },
 			TELEPARTY_SUPPORT,
 		],
-		checked: "30 de novembro de 2026",
+		checked: "entre 30 de novembro e 26 de dezembro de 2026",
 		anchor: "Watch party no Prime Video",
 	},
 	youtube: {
@@ -429,6 +452,14 @@ export const ptHubs: Record<PtHubKey, PtHub> = {
 				paras: [teleparty("YouTube", "/guides/teleparty-not-working-youtube")],
 			},
 			{
+				id: "extension",
+				heading: "Existe extensão de watch party para o YouTube?",
+				toc: "Extensão para o YouTube",
+				paras: [
+					"Sim. O AniDachi é uma extensão da Chrome Web Store que sincroniza a página completa do vídeo no YouTube. A mesma extensão funciona na Netflix, no Prime Video, no Disney+, no HBO Max e na Crunchyroll. O Teleparty é outra extensão conhecida. Também existem extensões pequenas com nomes parecidos com “YouTube Watch Party”: antes de instalar, veja quem publica, quantos usuários tem e quais permissões pede.",
+				],
+			},
+			{
 				id: "account",
 				heading: "Precisa de conta ou de YouTube Premium?",
 				toc: "Precisa de conta?",
@@ -439,6 +470,18 @@ export const ptHubs: Record<PtHubKey, PtHub> = {
 					{ title: "Sua conta, seu Premium", body: "Cada pessoa assiste com a própria conta e as próprias configurações." },
 					{ title: "Chamadas incluídas", body: "Chat, reações, voz e vídeo ficam ao lado do player." },
 					{ title: "Amigos entram grátis", body: "Só o plano do anfitrião define o tamanho da sala." },
+				],
+			},
+			{
+				id: "not-working",
+				heading: "A watch party no YouTube não sincroniza?",
+				toc: "Não sincroniza?",
+				bullets: [
+					{ title: "Página errada", body: "O endereço precisa começar com youtube.com/watch. Shorts e vídeos incorporados em outros sites não sincronizam." },
+					{ title: "Outro vídeo", body: "Comparem o código do vídeo no endereço. Pode ser outro vídeo com título parecido." },
+					{ title: "Vídeo restrito", body: "Vejam se o vídeo é privado, tem limite de idade ou não está liberado em algum país." },
+					{ title: "Anúncios", body: "Se alguém está vendo um anúncio, esperem terminar. Depois a sala volta ao mesmo ponto." },
+					{ title: "A cápsula não aparece", body: "Confira se o AniDachi está ativo no Chrome e atualize a aba do YouTube. O AniDachi não funciona no Safari, no Firefox nem nos apps de celular." },
 				],
 			},
 		],
@@ -465,10 +508,22 @@ export const ptHubs: Record<PtHubKey, PtHub> = {
 				question: "Precisa de YouTube Premium?",
 				answer: "Não. Vídeos normais tocam sem Premium. Cada pessoa vê o vídeo no próprio player, como de costume.",
 			},
+			{
+				question: "Qual o melhor app para assistir YouTube com amigos?",
+				answer: "Depende do grupo. No Chrome do computador, o AniDachi sincroniza o vídeo na conta de cada pessoa e inclui chamadas. Para não instalar nada, o Watch2Gether abre no navegador. No iPhone e no iPad, o YouTube funciona com o SharePlay, e quem inicia a sessão precisa do YouTube Premium.",
+			},
+			{
+				question: "Dá para assistir YouTube junto sem instalar nada?",
+				answer: "Dá, com um site como o Watch2Gether, que funciona no navegador. O AniDachi pede a extensão no Chrome do computador, mas cada pessoa assiste na própria conta do YouTube.",
+			},
+			{
+				question: "O Teleparty funciona no YouTube?",
+				answer: "Sim. A versão grátis sincroniza o vídeo e tem chat de texto. As chamadas de voz e vídeo exigem o Teleparty Premium. No AniDachi, as chamadas vêm incluídas em toda sala.",
+			},
 			hostQuestion,
 		],
 		sources: [TELEPARTY_SUPPORT, { href: "https://w2g.tv", label: "Watch2Gether" }],
-		checked: "30 de novembro de 2026",
+		checked: "entre 30 de novembro e 26 de dezembro de 2026",
 		anchor: "Watch party no YouTube",
 	},
 	crunchyroll: {
@@ -519,7 +574,7 @@ export const ptHubs: Record<PtHubKey, PtHub> = {
 				toc: "Com amigos online",
 				paras: [
 					"Para assistir anime com amigos online, todos abrem o mesmo episódio na própria conta da Crunchyroll, no Chrome do computador. Uma pessoa cria a sala e envia o convite. Os amigos entram de graça, e a sala mantém todos no mesmo ponto, com chat, reações e chamadas.",
-					"Cada pessoa escolhe o áudio e as legendas disponíveis na sua região. Combinem antes se vão ver dublado ou legendado.",
+					"Cada pessoa escolhe o áudio e as legendas disponíveis na sua região. Combinem antes se vão ver dublado ou legendado. Para escolher o próximo episódio, vejam o [calendário da Crunchyroll](/pt-br/ferramentas/calendario-crunchyroll).",
 				],
 			},
 			{
@@ -541,7 +596,7 @@ export const ptHubs: Record<PtHubKey, PtHub> = {
 				heading: "Teleparty na Crunchyroll",
 				toc: "Teleparty",
 				paras: [
-					"O Teleparty só funciona na Crunchyroll com o Teleparty Premium. A FAQ de suporte lista a Crunchyroll entre os serviços premium, e as chamadas de voz e vídeo também exigem o Premium: US$ 6,59 por mês ou US$ 47,88 por ano quando conferimos, em 23 de novembro de 2026. Os convidados entram de graça na sessão de um anfitrião Premium. O AniDachi funciona na Crunchyroll no plano Free, com chamadas incluídas.",
+					"O Teleparty só funciona na Crunchyroll com o Teleparty Premium. A FAQ de suporte lista a Crunchyroll entre os serviços premium, e as chamadas de voz e vídeo também exigem o Premium: US$ 6,59 por mês ou US$ 47,88 por ano quando conferimos, em 26 de dezembro de 2026. Os convidados entram de graça na sessão de um anfitrião Premium. O AniDachi funciona na Crunchyroll no plano Free, com chamadas incluídas.",
 				],
 			},
 			{
@@ -555,6 +610,18 @@ export const ptHubs: Record<PtHubKey, PtHub> = {
 					{ title: "O Fan basta", body: "O plano mais barato da Crunchyroll já funciona na sala." },
 					{ title: "Chamadas incluídas", body: "Chat, reações, voz e vídeo ficam ao lado do player." },
 					{ title: "Amigos entram grátis", body: "Só o plano do anfitrião define o tamanho da sala." },
+				],
+			},
+			{
+				id: "not-working",
+				heading: "A Crunchyroll party não sincroniza?",
+				toc: "Não sincroniza?",
+				bullets: [
+					{ title: "Episódio diferente", body: "Confirmem a temporada e o número do episódio. A mesma série pode ter mais de uma versão no catálogo." },
+					{ title: "Dublado e legendado", body: "As versões podem ter durações diferentes. Se a cena não bate, escolham todos o mesmo áudio." },
+					{ title: "Catálogo do país", body: "O episódio pode não estar disponível no país de alguém. Escolham um que todos consigam abrir." },
+					{ title: "Outra extensão", body: "Se vocês usam outra extensão de watch party, desliguem uma delas e atualizem a aba da Crunchyroll." },
+					{ title: "A cápsula não aparece", body: "Confira se o AniDachi está ativo no Chrome e atualize a aba da Crunchyroll. O AniDachi não funciona no Safari, no Firefox nem nos apps de celular." },
 				],
 			},
 		],
@@ -572,6 +639,22 @@ export const ptHubs: Record<PtHubKey, PtHub> = {
 				question: "Dá para ver anime dublado ou legendado?",
 				answer: "Sim. Cada pessoa escolhe o áudio e as legendas disponíveis na própria conta. Combinem antes se vão ver dublado ou legendado.",
 			},
+			{
+				question: "Dá para usar o SharePlay na Crunchyroll?",
+				answer: "Sim, em aparelhos Apple. Comece uma chamada do FaceTime, abra o app da Crunchyroll no iPhone, iPad ou Apple TV e escolha o episódio. Todos precisam da própria assinatura. No Windows, no Android e no navegador, o SharePlay não funciona.",
+			},
+			{
+				question: "Duas pessoas podem assistir Crunchyroll na mesma conta?",
+				answer: "Não conte com isso para uma watch party. A conta é para uma só casa, e a Crunchyroll limita quantas telas assistem ao mesmo tempo em cada plano. Cada amigo abre o episódio na própria conta.",
+			},
+			{
+				question: "Dá para assistir Crunchyroll junto de graça?",
+				answer: "No AniDachi, sim: o Free inclui 30 minutos por dia, e os convidados entram de graça. Mas cada pessoa ainda precisa da própria assinatura da Crunchyroll para abrir o episódio.",
+			},
+			{
+				question: "Por que o Teleparty não sincroniza na Crunchyroll?",
+				answer: "Primeiro, confira se o anfitrião tem o Teleparty Premium, que é obrigatório na Crunchyroll. Depois, vejam se todos abriram o mesmo episódio, desliguem outras extensões de streaming e atualizem a aba.",
+			},
 			hostQuestion,
 		],
 		sources: [
@@ -579,7 +662,7 @@ export const ptHubs: Record<PtHubKey, PtHub> = {
 			TELEPARTY_SUPPORT,
 			{ href: "https://chrome-stats.com/d/doiccohjdlfcjejcpoddcolekfgipkna", label: "Chrome-Stats sobre a extensão Crunchyroll Party removida" },
 		],
-		checked: "30 de novembro de 2026",
+		checked: "entre 30 de novembro e 26 de dezembro de 2026",
 		anchor: "Crunchyroll party",
 	},
 	"disney-plus": {
@@ -666,6 +749,17 @@ export const ptHubs: Record<PtHubKey, PtHub> = {
 					"O AniDachi funciona com os títulos do Hulu disponíveis dentro do Disney+. Se o seu plano tem conteúdo do Hulu, abra no Disney+ e crie a sala como de costume. O catálogo depende da região e da assinatura.",
 				],
 			},
+			{
+				id: "not-working",
+				heading: "A watch party Disney Plus não funciona?",
+				toc: "Não funciona?",
+				bullets: [
+					{ title: "Perfil", body: "Um perfil infantil ou o controle parental pode bloquear o título. Troquem para um perfil que mostre o filme." },
+					{ title: "Outra versão", body: "Extras, trailers e versões alternativas têm outra duração. Comparem a duração com o anfitrião." },
+					{ title: "Catálogo do país", body: "O catálogo do Disney+ muda de país para país. Confiram antes se todos conseguem abrir o título." },
+					{ title: "A cápsula não aparece", body: "Confira se o AniDachi está ativo no Chrome e atualize a aba do Disney+. O AniDachi não funciona no Safari, no Firefox nem nos apps de celular." },
+				],
+			},
 		],
 		after: [discordBlock("Disney Plus", "/pt-br/discord-watch-party#disney-plus")],
 		ctaBand: {
@@ -681,6 +775,18 @@ export const ptHubs: Record<PtHubKey, PtHub> = {
 				question: "Funciona no plano com anúncios?",
 				answer: "Sim. O AniDachi mantém a sala em sincronia durante os anúncios.",
 			},
+			{
+				question: "Dá para assistir Hulu em uma watch party do Disney+?",
+				answer: "Sim. Os títulos do Hulu tocam dentro do Disney+, e o AniDachi sincroniza como qualquer outro título. Cada pessoa precisa do título na própria conta do Disney+.",
+			},
+			{
+				question: "O Teleparty funciona no Disney+?",
+				answer: "Sim. A versão grátis sincroniza o Disney+ e tem chat de texto. As chamadas de voz e vídeo exigem o Teleparty Premium. No AniDachi, as chamadas vêm incluídas em toda sala.",
+			},
+			{
+				question: "Dá para transmitir Disney+ no Discord?",
+				answer: "Dá para compartilhar, mas os amigos costumam ver uma tela preta com som, porque o vídeo tem DRM. Deixem o Discord para a voz e abram o título cada um na própria conta.",
+			},
 			hostQuestion,
 		],
 		sources: [
@@ -688,7 +794,7 @@ export const ptHubs: Record<PtHubKey, PtHub> = {
 			{ href: "https://thestreamable.com/disney-plus-discontinues-groupwatch-feature-is-move-intended-to-get-more-customers-on-disney-plus-basic", label: "The Streamable: fim do GroupWatch" },
 			TELEPARTY_SUPPORT,
 		],
-		checked: "30 de novembro de 2026",
+		checked: "entre 30 de novembro e 26 de dezembro de 2026",
 		anchor: "Watch party Disney Plus",
 	},
 	"hbo-max": {
@@ -760,6 +866,17 @@ export const ptHubs: Record<PtHubKey, PtHub> = {
 					{ title: "Amigos entram grátis", body: "Só o plano do anfitrião define o tamanho da sala." },
 				],
 			},
+			{
+				id: "not-working",
+				heading: "A watch party HBO Max não funciona?",
+				toc: "Não funciona?",
+				bullets: [
+					{ title: "Endereço errado", body: "O AniDachi funciona em hbomax.com. Entre na sua conta por lá e comece o título antes de criar a sala." },
+					{ title: "Perfil", body: "Um perfil infantil pode esconder o título. Troquem para um perfil adulto." },
+					{ title: "Catálogo do país", body: "O catálogo do HBO Max muda de país para país. Confiram antes se todos conseguem abrir o título." },
+					{ title: "A cápsula não aparece", body: "Confira se o AniDachi está ativo no Chrome e atualize a aba do HBO Max. O AniDachi não funciona no Safari, no Firefox nem nos apps de celular." },
+				],
+			},
 		],
 		after: [discordBlock("HBO Max", "/pt-br/discord-watch-party#hbo-max")],
 		ctaBand: {
@@ -775,6 +892,18 @@ export const ptHubs: Record<PtHubKey, PtHub> = {
 				question: "A watch party HBO Max funciona com anúncios?",
 				answer: "Sim. O AniDachi mantém a sala em sincronia nos planos com anúncios do HBO Max. O SharePlay, a opção do próprio HBO Max, exige um plano sem anúncios.",
 			},
+			{
+				question: "Todo mundo precisa de HBO Max para assistir junto?",
+				answer: "Sim. Cada pessoa reproduz o título na própria conta, e ele precisa estar disponível no país dela. A entrada na sala do AniDachi é grátis para os convidados.",
+			},
+			{
+				question: "O Teleparty funciona no HBO Max?",
+				answer: "Sim. A versão grátis sincroniza o HBO Max e tem chat de texto. As chamadas de voz e vídeo exigem o Teleparty Premium. No AniDachi, as chamadas vêm incluídas em toda sala.",
+			},
+			{
+				question: "Dá para transmitir HBO Max no Discord?",
+				answer: "Dá para compartilhar, mas os amigos costumam ver uma tela preta com som, porque o vídeo tem DRM. Deixem o Discord para a voz e abram o título cada um na própria conta.",
+			},
 			hostQuestion,
 		],
 		sources: [
@@ -782,7 +911,7 @@ export const ptHubs: Record<PtHubKey, PtHub> = {
 			{ href: "https://www.engadget.com/maxs-shareplay-feature-for-ios-is-now-available-to-all-ad-free-subscribers-040624031.html", label: "Engadget: SharePlay para planos sem anúncios" },
 			TELEPARTY_SUPPORT,
 		],
-		checked: "30 de novembro de 2026",
+		checked: "entre 30 de novembro e 26 de dezembro de 2026",
 		anchor: "Watch party HBO Max",
 	},
 };

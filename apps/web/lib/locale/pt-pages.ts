@@ -8,6 +8,7 @@
  * the English partner of each page.
  */
 import { getPlanPolicy } from "@anidachi/protocol";
+import { ptFAQ } from "./pt";
 import type { PtHub } from "./pt-hubs";
 
 const FREE_ROOM = getPlanPolicy("free").maxParticipants;
@@ -181,6 +182,7 @@ export const ptPages = {
 			body: "Fiquem no Discord para a voz e abram a sala do AniDachi no filme escolhido.",
 		},
 		faq: [
+			ptFAQ[6],
 			{
 				question: "Por que a Netflix fica com tela preta no Discord?",
 				answer:
@@ -418,6 +420,10 @@ export const ptPages = {
 		},
 		faq: [
 			{
+				question: "Dá para transmitir Netflix ou Crunchyroll no Discord?",
+				answer: "Dá para começar o Go Live, mas a imagem costuma ficar preta, porque o vídeo tem DRM. Para todos verem o filme, fiquem na chamada do Discord e abram o título cada um na própria conta, em sincronia com o AniDachi.",
+			},
+			{
 				question: "Como fazer uma watch party no Discord?",
 				answer:
 					"Há três jeitos. Para YouTube, a atividade Watch Together em uma chamada de voz. Para mostrar qualquer coisa na tela, o Go Live. Para filmes e séries em streaming, fiquem na chamada do Discord para a voz e sincronizem o player de cada pessoa com o AniDachi no Chrome do computador.",
@@ -589,6 +595,10 @@ export const ptPages = {
 			body: "Instale o AniDachi, abra o filme e envie o convite para os amigos.",
 		},
 		faq: [
+			{
+				question: "Existe uma extensão de watch party para todos os streamings?",
+				answer: "Ainda não. O AniDachi funciona na Netflix, no Prime Video, no Disney+, no HBO Max, no YouTube e na Crunchyroll, além dos títulos do Hulu no Disney+. A mesma extensão serve para todos eles.",
+			},
 			{
 				question: "Qual o melhor app para assistir filme junto?",
 				answer:

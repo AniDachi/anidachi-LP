@@ -178,6 +178,14 @@ The seven-language product release supersedes the shared-screen and English redi
 
 Owner-approved exceptions to the safety rules above, newest first.
 
+- **2026-12-26, Portuguese and French pages aligned with the English ones (owner in chat, ANI-124):**
+  - **Hub questions:** the three generic questions repeated on every pt-BR and fr hub are gone. Each hub answers its own, as the English hubs do.
+  - **pt-BR hubs:** Prime Video, Disney+, HBO Max, YouTube and Crunchyroll get a troubleshooting section, and YouTube an extension section. French Crunchyroll gets troubleshooting too.
+  - **Tools:** pt-BR and fr tool pages get the "Related" list. Every localized calendar has a heading above the episode list.
+  - **pt-BR pricing and extension:** breadcrumbs, and the pricing questions the English page has.
+  - Teleparty prices and Prime Video usage rules checked again on 26 Dec 2026. URLs, titles and H1s are unchanged.
+  - **Rollback:** revert the commit.
+
 - **2026-12-18, English terms are binding (owner in chat, "English is binding, add the clause", ANI-123):** each translated terms page (de, es, fr, it, ko, pt-BR) opens with a bold line saying it is a translation for convenience and that the English terms, linked, prevail where they differ. The English terms say the same in section 11. Local consumer rights still apply; the clause only settles which wording counts. Not reviewed by a lawyer.
 
 - **2026-12-18, cross-check of all 156 localized pages (owner in chat, "proceed to the next step", ANI-123):**

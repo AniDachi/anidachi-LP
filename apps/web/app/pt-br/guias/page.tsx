@@ -15,7 +15,7 @@ const GROUPS: GuideDirectoryGroup[] = [
 			{ href: "/pt-br/disney-plus-watch-party", label: "Watch party Disney Plus", text: "o fim do GroupWatch e como assistir Disney+ junto, com ou sem anúncios." },
 			{ href: "/pt-br/hulu-watch-party", label: "Hulu no Disney+", text: "como abrir os títulos do Hulu dentro do Disney+ e assistir na mesma sala." },
 			{ href: "/pt-br/hbo-max-watch-party", label: "Watch party HBO Max", text: "SharePlay ou AniDachi, e como assistir HBO Max junto em qualquer plano." },
-			{ href: "/pt-br/crunchyroll-watch-party", label: "Watch party Crunchyroll", text: "assistir anime junto, cada um na própria conta, até no plano grátis." },
+			{ href: "/pt-br/crunchyroll-watch-party", label: "Watch party Crunchyroll", text: "assistir anime junto, cada um na própria conta, até no plano Free do AniDachi." },
 			{ href: "/pt-br/youtube-watch-party", label: "Watch party YouTube", text: "assistir YouTube junto e quando vale o Watch2Gether, o Teleparty ou o Discord." },
 			{ href: "/pt-br/discord-watch-party", label: "Watch party no Discord", text: "usar o Discord para conversar e o AniDachi para sincronizar o vídeo." },
 		],
@@ -49,7 +49,7 @@ const GROUPS: GuideDirectoryGroup[] = [
 
 export default function Page() {
   return (
-    <MarketingArticle path="/pt-br/guias" title={title} updated="18 de dezembro de 2026" locale="pt-BR">
+    <MarketingArticle path="/pt-br/guias" title={title} updated="26 de dezembro de 2026" locale="pt-BR">
       <h2>Como criar uma sala ou aceitar um convite</h2>
       <p>Instalem a <Link href="/pt-br/extensao">extensão do Chrome</Link> no computador. Cada pessoa deve entrar no AniDachi e na plataforma escolhida. Abra o vídeo e clique em “Criar sala”. O link e o código ficam no player e na aba “Sala” da extensão.</p>
       <p>Abra o link do convite no computador. Se você recebeu um código, <Link href="/room-code?lang=pt-BR">digite os seis números aqui</Link>, inclusive os zeros no início. Compartilhe o convite somente com o grupo.</p>
