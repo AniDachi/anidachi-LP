@@ -59,7 +59,7 @@ AniDachi is a monorepo for:
 - a Chrome extension that runs on supported video sites;
 - a Cloudflare Worker realtime API with Durable Object rooms;
 - shared room/event protocol schemas;
-- Supabase persistence, Stripe billing, OAuth login, and internal tooling.
+- PostgreSQL persistence on our own OVH server, Stripe billing, OAuth login, and internal tooling.
 
 The product lets people watch provider-hosted video together. AniDachi does not
 host, proxy, record, or redistribute source video. Every user watches the source
@@ -71,7 +71,7 @@ chat/reactions, push-to-talk audio, and ultra-light P2P camera bubbles.
 Think about every feature as one of three planes:
 
 ```txt
-Control plane: apps/web + Supabase
+Control plane: apps/web + PostgreSQL (OVH)
 Live plane:    apps/api + Durable Objects + WebSockets
 Runtime plane: apps/extension inside the user's browser
 ```
@@ -84,7 +84,7 @@ Runtime plane: apps/extension inside the user's browser
 - invite/join pages;
 - friends, groups, inbox, watch library, and dashboard data;
 - Stripe checkout, webhooks, subscriptions, and entitlements;
-- Supabase access through server-side code only.
+- database access through server-side code only.
 
 `apps/api` owns live room state:
 
@@ -487,8 +487,8 @@ Do not commit local Graphify scratch outputs. Only team graph artifacts from
 
 Use Context7 MCP for current documentation when the task involves a library,
 framework, SDK, API, CLI tool, or cloud service. This includes React, Next.js,
-WXT, Chrome extension APIs, Cloudflare Workers/Durable Objects, Vercel,
-Supabase, Stripe, Playwright, and similar dependencies.
+WXT, Chrome extension APIs, Cloudflare Workers/Durable Objects,
+the Supabase client, Stripe, Playwright, and similar dependencies.
 
 For WebRTC/browser behavior, prefer primary sources such as MDN, W3C WebRTC
 specs, Chrome extension docs, Cloudflare docs, and provider docs. Treat blogs as

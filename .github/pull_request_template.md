@@ -14,7 +14,7 @@ What does this PR change, and why?
 
 ## Affected Planes
 
-- [ ] Durable product state (`apps/web` / Supabase / Stripe)
+- [ ] Durable product state (`apps/web` / PostgreSQL / Stripe)
 - [ ] Live room state (`apps/api` / Durable Objects / WebSockets)
 - [ ] Browser runtime (`apps/extension`)
 - [ ] Shared contracts (`packages/protocol`)
@@ -30,6 +30,7 @@ What does this PR change, and why?
 
 - Gate profile from `docs/development-quality-gates.md`:
 - `pnpm dev:check` result:
+- OVH adapter checks for Web changes (staging / production):
 - Required manual/staging acceptance: yes / no / not applicable
 
 ## Verification

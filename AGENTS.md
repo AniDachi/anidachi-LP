@@ -74,8 +74,8 @@ commands with `fnm exec --using="$(cat .node-version)"`.
 
 ## Project Planes
 
-- `apps/web`: durable product state, auth, OAuth callbacks, rooms, Supabase,
-  Stripe, invite/join pages, SEO, internal CRM tools.
+- `apps/web`: durable product state, auth, OAuth callbacks, rooms, PostgreSQL on
+  our OVH server, Stripe, invite/join pages, SEO, internal CRM tools.
 - `apps/api`: Cloudflare Worker, Durable Objects, WebSocket room state, live
   sync, P2P signaling, ICE/TURN access.
 - `apps/extension`: WXT Chrome extension, content scripts, overlay, video

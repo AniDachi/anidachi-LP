@@ -1,5 +1,8 @@
 # PostgreSQL pooler
 
+> Historical. This pooler served the retired Vercel and Supabase hosts. Keep it
+> disabled on OVH, as the [settings matrix](environment-and-secrets-matrix.md#vercel) requires.
+
 The server checks the Vercel environment, Git branch and Supabase URL before
 opening a connection. Each combination has a fixed endpoint and its own password.
 
