@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { ExtensionInstallHub } from "@/components/extension-install-hub";
-import { FAQPageJsonLd, HowToJsonLd } from "@/components/json-ld";
+import Link from "next/link";
+import { BreadcrumbJsonLd, FAQPageJsonLd, HowToJsonLd } from "@/components/json-ld";
 import {
 	getExtensionArtifact,
 	toPublicExtensionArtifact,
@@ -8,6 +9,7 @@ import {
 import { installRoomHowToSteps } from "@/lib/install-room-guide";
 import { ptFAQ, ptInstallSteps } from "@/lib/locale/pt";
 import { brazilMetadata } from "@/lib/locale/pt-metadata";
+import { UI_STRINGS } from "@/lib/locale/ui-strings";
 
 export const metadata = brazilMetadata(
 	"/extension",
@@ -21,6 +23,7 @@ export default function Install() {
 			id="main-content"
 			className="min-h-screen bg-ani-canvas text-ani-text"
 		>
+			<BreadcrumbJsonLd items={[{ name: "Início", url: "/pt-br" }, { name: "Extensão para Chrome", url: "/pt-br/extensao" }]} />
 			<FAQPageJsonLd questions={ptFAQ} />
 			<HowToJsonLd
 				name="Instalar o AniDachi"
@@ -32,6 +35,11 @@ export default function Install() {
 				description="Crie uma sala e compartilhe o convite."
 				steps={installRoomHowToSteps("pt-BR")}
 			/>
+			<nav aria-label={UI_STRINGS["pt-BR"].breadcrumb} className="border-b border-ani-line">
+				<div className="container mx-auto px-4 py-3.5 text-sm text-ani-muted">
+					<Link href="/pt-br">Início</Link> / Extensão para Chrome
+				</div>
+			</nav>
 			<div className="container mx-auto max-w-6xl px-4">
 				<Suspense fallback={<h1 className="py-16 text-center text-4xl font-semibold">Instale o AniDachi no Chrome</h1>}>
 					<ExtensionInstallHub artifact={artifact} locale="pt-BR" />
