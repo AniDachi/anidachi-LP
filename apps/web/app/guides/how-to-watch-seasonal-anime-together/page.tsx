@@ -33,6 +33,8 @@ const PICKS: { title: string; why: string }[] = [
   { title: "Overgeared", why: "Game-world isekai with easy-to-follow stakes" },
   { title: "Magic Knight Rayearth (2026)", why: "New take on a classic, good for mixed-age groups" },
   { title: "Case Closed (Detective Conan)", why: "Long runner; guess the culprit before the reveal" },
+  { title: "Star Detective Precure!", why: "Light magical-girl mysteries that suit mixed-age groups" },
+  { title: "From Far Away", why: "Classic fantasy romance with one ongoing story to follow" },
 ];
 const picks = PICKS.flatMap((pick) => {
   const slot = week.slots.find((s) => s.title === pick.title);
