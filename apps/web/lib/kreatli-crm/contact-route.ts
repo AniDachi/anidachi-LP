@@ -2,6 +2,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import type { ContactCategory } from "@/lib/kreatli-crm/contact-message-shared";
 import {
   appendContactMessage,
+  listContactMessages,
   isContactCategory,
 } from "@/lib/kreatli-crm/contact-messages";
 import {
@@ -11,6 +12,10 @@ import {
 } from "@/lib/kreatli-crm/gmail";
 import { readGmailTokens } from "@/lib/kreatli-crm/gmail-tokens";
 import { isValidEmail, normalizeEmail } from "@/lib/kreatli-crm/validation";
+import {
+  readSubmissionKey,
+  storeFormSubmission,
+} from "@/lib/kreatli-crm/form-submission";
 import { getResolvedSiteOrigin } from "@/lib/site-url";
 
 const MAX_NAME = 120;
@@ -68,6 +73,7 @@ export async function handleContactPost(
     );
   }
 
+  let key: string | null;
   let name: string;
   let email: string;
   let subject: string;
@@ -107,6 +113,7 @@ export async function handleContactPost(
       );
     }
 
+    key = readSubmissionKey(request);
     name = body.name.trim().slice(0, MAX_NAME);
     email = normalizeEmail(body.email.trim());
     subject = body.subject.trim().slice(0, MAX_SUBJECT);
@@ -124,13 +131,14 @@ export async function handleContactPost(
   }
 
   try {
-    await dependencies.appendContactMessage({
+    const stored = await storeFormSubmission(key, {
       name,
       email,
       subject,
       message,
       category: category as ContactCategory,
-    });
+    }, listContactMessages, dependencies.appendContactMessage);
+    if (!stored) return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("[contact] Failed to store message", error);
     return NextResponse.json(

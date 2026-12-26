@@ -218,3 +218,62 @@ test("public contact retains its topics, unprefixed subject and post-send reset"
   assert.equal(field("Name").value, "");
   assert.equal(field("Email").value, "");
 });
+
+for (const idea of [false, true]) {
+  test(`${idea ? "idea" : "report"} keeps its key after a lost response until acknowledged`, async () => {
+    const keys: (string | null)[] = [];
+    globalThis.fetch = async (_url, init) => {
+      keys.push(new Headers(init?.headers).get("Idempotency-Key"));
+      if (keys.length === 1) throw new TypeError("response lost");
+      return Response.json({ ok: true });
+    };
+    if (idea) {
+      const { FeatureRequestForm } = await import("../components/feature-request-form");
+      container = document.createElement("div");
+      document.body.appendChild(container);
+      root = createRoot(container);
+      await act(async () => root?.render(React.createElement(FeatureRequestForm, {
+        variant: "account", initialContact: contact,
+      })));
+    } else {
+      await mount();
+    }
+    const draft = async () => {
+      await fill("Short title", "Hello");
+      await fill(idea ? "Describe the request" : "What happened?", "Same draft");
+    };
+    await draft();
+    await submit();
+    await submit();
+    await click(idea ? "Submit another idea" : "Report another bug");
+    await draft();
+    await submit();
+    assert.equal(keys.length, 3);
+    assert.ok(keys[0] && keys[2]);
+    assert.equal(keys[0], keys[1]);
+    assert.notEqual(keys[0], keys[2]);
+  });
+}
+
+test("both public forms reveal an acknowledgement obscured by sticky navigation", async (t) => {
+  const nav = document.createElement("nav");
+  document.body.appendChild(nav);
+  t.mock.method(nav, "getBoundingClientRect", () => ({ bottom: 68 }));
+  const revealed: Element[] = [];
+  t.mock.method(HTMLElement.prototype, "scrollIntoView", function (this: HTMLElement) {
+    revealed.push(this);
+  });
+  globalThis.fetch = async () => Response.json({ ok: true });
+  await mount("public");
+  await submit();
+  const message = container.querySelector('[role="status"]');
+  assert.ok(message);
+  assert.ok(revealed[0] === message);
+  const { FeatureRequestForm } = await import("../components/feature-request-form");
+  await act(async () => root?.render(React.createElement(FeatureRequestForm)));
+  await submit();
+  const idea = container.querySelector('[role="status"]');
+  assert.ok(idea);
+  assert.ok(revealed[1] === idea);
+  assert.equal(revealed.length, 2);
+});
