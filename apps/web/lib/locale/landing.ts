@@ -65,7 +65,10 @@ export type LandingLocale = {
 	locale: Exclude<import("./site").SiteLanguage, "en">;
 	home: string;
 	faqLabel: string;
+	/** Published date of pages without their own. */
 	date: string;
+	/** Last real change to the pages' content; defaults to `date`. */
+	modified?: string;
 	rooms: string;
 	free: string;
 	price: LandingBlock;

@@ -10,6 +10,8 @@ interface CalendarCopy {
 	title: string;
 	description: (range: string, count: number) => string;
 	intro: (range: string, count: number, checked: string) => string;
+	/** Heading above the episode list. */
+	listHeading: (range: string) => string;
 	home: string;
 	tools: string;
 	/** Time zone in the server-rendered list; the browser then switches to the visitor's own. */
@@ -28,6 +30,7 @@ export const CALENDARS: Record<CalendarLocale, CalendarCopy> = {
 			`Calendario de Crunchyroll del ${range}: ${count} episodios nuevos, un calendario anime con día y hora en tu zona horaria. Lo revisamos cada lunes.`,
 		intro: (range, count, checked) =>
 			`El calendario de Crunchyroll para la semana del ${range} incluye ${count} episodios nuevos con subtítulos, cada uno con su hora prevista en tu zona horaria. Lo revisamos cada lunes; la última vez fue el ${checked}.`,
+		listHeading: (range) => `Calendario anime de la semana: ${range}`,
 		home: "Inicio",
 		tools: "Herramientas",
 		zone: "Europe/Madrid",
@@ -68,7 +71,8 @@ export const CALENDARS: Record<CalendarLocale, CalendarCopy> = {
 		description: (range, count) =>
 			`Calendrier Crunchyroll du ${range} : ${count} nouveaux épisodes, le planning anime de la semaine à l’heure de ton fuseau. Vérifié chaque lundi.`,
 		intro: (range, count, checked) =>
-			`Le calendrier Crunchyroll de la semaine du ${range} compte ${count} nouveaux épisodes sous-titrés, chacun avec son heure prévue dans ton fuseau horaire. Nous le vérifions chaque lundi, la dernière fois le ${checked}.`,
+			`Le calendrier Crunchyroll de la semaine du ${range} compte ${count} nouveaux épisodes sous-titrés. Ce planning anime donne l’heure prévue de chacun dans ton fuseau horaire. Nous le vérifions chaque lundi, la dernière fois le ${checked}.`,
+		listHeading: (range) => `Planning anime de la semaine : ${range}`,
 		home: "Accueil",
 		tools: "Outils",
 		zone: "Europe/Paris",
@@ -76,7 +80,7 @@ export const CALENDARS: Record<CalendarLocale, CalendarCopy> = {
 		finalEpisode: "Dernier épisode",
 		sections: [
 			{
-				heading: "Comment lire les horaires",
+				heading: "Comment lire les horaires du planning Crunchyroll",
 				paras: [
 					"Crunchyroll met en ligne la plupart des épisodes peu après leur diffusion au Japon. La liste s’affiche d’abord à l’heure de Paris, puis passe à celle de ton appareil. Les boutons permettent de choisir un autre fuseau.",
 					"Le Japon ne change pas d’heure. Quand ton pays passe à l’heure d’hiver ou d’été, la même série peut donc sortir une heure plus tôt ou plus tard. Un horaire peut aussi bouger au dernier moment : ouvre l’épisode sur Crunchyroll avant de prévenir ton groupe.",
@@ -85,7 +89,7 @@ export const CALENDARS: Record<CalendarLocale, CalendarCopy> = {
 			{
 				heading: "VOSTFR ou VF ?",
 				paras: [
-					"Ce calendrier montre les épisodes sous-titrés. Crunchyroll annonce les VF de chaque saison sur son site d’actualités et donne souvent les dates plus tard, à part. La VF commence après la sortie en VOSTFR et toutes les séries n’en ont pas. Si ton groupe préfère la VF, vérifiez sur Crunchyroll jusqu’à quel épisode elle est disponible.",
+					"Ce calendrier anime montre les épisodes sous-titrés. Crunchyroll annonce les VF de chaque saison sur son site d’actualités et donne souvent les dates plus tard, à part. La VF commence après la sortie en VOSTFR et toutes les séries n’en ont pas. Si ton groupe préfère la VF, vérifiez sur Crunchyroll jusqu’à quel épisode elle est disponible.",
 				],
 			},
 		],
@@ -110,6 +114,7 @@ export const CALENDARS: Record<CalendarLocale, CalendarCopy> = {
 			`Calendario Crunchyroll ${range}: ${count} nuovi episodi, le uscite anime della settimana con giorno e ora nel tuo fuso. Lo controlliamo ogni lunedì.`,
 		intro: (range, count, checked) =>
 			`Il calendario Crunchyroll per la settimana ${range} comprende ${count} nuovi episodi con sottotitoli, ognuno con l’orario previsto nel tuo fuso. Lo controlliamo ogni lunedì, l’ultima volta il ${checked}.`,
+		listHeading: (range) => `Uscite anime della settimana: ${range}`,
 		home: "Home",
 		tools: "Strumenti",
 		zone: "Europe/Rome",
@@ -151,6 +156,7 @@ export const CALENDARS: Record<CalendarLocale, CalendarCopy> = {
 			`크런치롤 편성표: ${range} 공개 일정이에요. 새 에피소드 ${count}개의 요일과 시간을 내 시간대로 확인하고, 친구와 같이 볼 애니를 골라 보세요. 매주 월요일에 확인해요.`,
 		intro: (range, count, checked) =>
 			`이번 주 크런치롤 편성표: ${range}에 공개될 자막판 새 에피소드는 ${count}개예요. 예정 시간은 내 시간대로 보여 드려요. 매주 월요일에 확인하고, 마지막 확인일은 ${checked}이에요.`,
+		listHeading: (range) => `이번 주 애니 공개 일정: ${range}`,
 		home: "홈",
 		tools: "도구",
 		zone: "Asia/Seoul",
@@ -205,6 +211,7 @@ export const CALENDARS: Record<CalendarLocale, CalendarCopy> = {
 			`Calendário da Crunchyroll de ${range}: ${count} lançamentos de anime com dia e hora no seu fuso. Conferimos toda segunda-feira.`,
 		intro: (range, count, checked) =>
 			`O calendário da Crunchyroll para a semana de ${range} tem ${count} lançamentos de anime com legendas, cada um com o horário previsto no seu fuso. Conferimos a lista toda segunda-feira; a última vez foi em ${checked}.`,
+		listHeading: (range) => `Lançamentos de anime da semana: ${range}`,
 		home: "Início",
 		tools: "Ferramentas",
 		zone: "America/Sao_Paulo",
