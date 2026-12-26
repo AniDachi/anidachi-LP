@@ -202,9 +202,9 @@ export const CALENDARS: Record<CalendarLocale, CalendarCopy> = {
 	"pt-BR": {
 		title: "Calendário Crunchyroll: lançamentos da semana",
 		description: (range, count) =>
-			`Calendário da Crunchyroll de ${range}: ${count} episódios novos com dia e hora no seu fuso horário. Conferimos a lista toda segunda-feira.`,
+			`Calendário da Crunchyroll de ${range}: ${count} lançamentos de anime com dia e hora no seu fuso. Conferimos toda segunda-feira.`,
 		intro: (range, count, checked) =>
-			`O calendário da Crunchyroll para a semana de ${range} tem ${count} episódios novos com legendas, cada um com o horário previsto no seu fuso. Conferimos a lista toda segunda-feira; a última vez foi em ${checked}.`,
+			`O calendário da Crunchyroll para a semana de ${range} tem ${count} lançamentos de anime com legendas, cada um com o horário previsto no seu fuso. Conferimos a lista toda segunda-feira; a última vez foi em ${checked}.`,
 		home: "Início",
 		tools: "Ferramentas",
 		zone: "America/Sao_Paulo",
@@ -212,7 +212,7 @@ export const CALENDARS: Record<CalendarLocale, CalendarCopy> = {
 		finalEpisode: "Último episódio",
 		sections: [
 			{
-				heading: "Como ler os horários",
+				heading: "Como ler os horários dos lançamentos de anime",
 				paras: [
 					"A Crunchyroll publica a maioria dos episódios pouco depois da exibição no Japão. A lista começa no horário de Brasília e muda para o do seu aparelho. Você também pode escolher outro fuso nos botões.",
 					"O Brasil e o Japão não usam horário de verão, então o horário de cada série costuma ser o mesmo toda semana. Mesmo assim, ele pode mudar na última hora: abra o episódio na Crunchyroll antes de avisar o grupo.",
@@ -221,7 +221,7 @@ export const CALENDARS: Record<CalendarLocale, CalendarCopy> = {
 			{
 				heading: "Legendado ou dublado?",
 				paras: [
-					"Este calendário mostra os episódios legendados. A Crunchyroll anuncia as dublagens de cada temporada no site de notícias e costuma divulgar as datas depois, separadamente. A dublagem começa depois da estreia legendada, e nem toda série tem. Se o seu grupo prefere dublado, confiram na Crunchyroll até qual episódio a dublagem já saiu.",
+					"Este calendário de anime mostra os episódios legendados. A Crunchyroll anuncia as dublagens de cada temporada no site de notícias e costuma divulgar as datas depois, separadamente. A dublagem começa depois da estreia legendada, e nem toda série tem. Se o seu grupo prefere dublado, confiram na Crunchyroll até qual episódio a dublagem já saiu.",
 				],
 			},
 		],
