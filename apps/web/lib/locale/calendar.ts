@@ -29,7 +29,7 @@ export const CALENDARS: Record<CalendarLocale, CalendarCopy> = {
 		description: (range, count) =>
 			`Calendario de Crunchyroll del ${range}: ${count} episodios nuevos, un calendario anime con día y hora en tu zona horaria. Lo revisamos cada lunes.`,
 		intro: (range, count, checked) =>
-			`El calendario de Crunchyroll para la semana del ${range} incluye ${count} episodios nuevos con subtítulos, cada uno con su hora prevista en tu zona horaria. Lo revisamos cada lunes; la última vez fue el ${checked}.`,
+			`El calendario semanal de Crunchyroll, del ${range}, reúne ${count} estrenos de anime con subtítulos, cada uno con su hora prevista en tu zona horaria. Lo revisamos cada lunes; la última vez fue el ${checked}.`,
 		listHeading: (range) => `Calendario anime de la semana: ${range}`,
 		home: "Inicio",
 		tools: "Herramientas",
@@ -38,7 +38,7 @@ export const CALENDARS: Record<CalendarLocale, CalendarCopy> = {
 		finalEpisode: "Último episodio",
 		sections: [
 			{
-				heading: "Cómo leer los horarios",
+				heading: "Horario de Crunchyroll: cómo leerlo",
 				paras: [
 					"Crunchyroll publica la mayoría de los episodios poco después de su emisión en Japón. La lista empieza con la hora de España y cambia a la de tu dispositivo al cargar. También puedes elegir otra zona con los botones.",
 					"Japón no cambia la hora en invierno ni en verano. Por eso, cuando tu país cambia el reloj, la misma serie puede salir una hora antes o después. Un horario también puede moverse a última hora: abre el episodio en Crunchyroll antes de avisar a tu grupo.",
@@ -71,7 +71,7 @@ export const CALENDARS: Record<CalendarLocale, CalendarCopy> = {
 		description: (range, count) =>
 			`Calendrier Crunchyroll du ${range} : ${count} nouveaux épisodes, le planning anime de la semaine à l’heure de ton fuseau. Vérifié chaque lundi.`,
 		intro: (range, count, checked) =>
-			`Le calendrier Crunchyroll de la semaine du ${range} compte ${count} nouveaux épisodes sous-titrés. Ce planning anime donne l’heure prévue de chacun dans ton fuseau horaire. Nous le vérifions chaque lundi, la dernière fois le ${checked}.`,
+			`Le calendrier Crunchyroll de la semaine du ${range} compte ${count} sorties anime en VOSTFR. Ce planning anime donne l’heure prévue de chaque sortie Crunchyroll dans ton fuseau horaire. Nous le vérifions chaque lundi, la dernière fois le ${checked}.`,
 		listHeading: (range) => `Planning anime de la semaine : ${range}`,
 		home: "Accueil",
 		tools: "Outils",
@@ -111,7 +111,7 @@ export const CALENDARS: Record<CalendarLocale, CalendarCopy> = {
 	it: {
 		title: "Calendario Crunchyroll: uscite della settimana",
 		description: (range, count) =>
-			`Calendario Crunchyroll ${range}: ${count} nuovi episodi, le uscite anime della settimana con giorno e ora nel tuo fuso. Lo controlliamo ogni lunedì.`,
+			`Calendario Crunchyroll ${range}: ${count} nuovi episodi, le uscite anime della settimana con giorno e ora nel tuo fuso. Controllato ogni lunedì.`,
 		intro: (range, count, checked) =>
 			`Il calendario Crunchyroll per la settimana ${range} comprende ${count} nuovi episodi con sottotitoli, ognuno con l’orario previsto nel tuo fuso. Lo controlliamo ogni lunedì, l’ultima volta il ${checked}.`,
 		listHeading: (range) => `Uscite anime della settimana: ${range}`,
@@ -131,7 +131,7 @@ export const CALENDARS: Record<CalendarLocale, CalendarCopy> = {
 			{
 				heading: "Sottotitoli o doppiaggio?",
 				paras: [
-					"Questo calendario mostra gli episodi con sottotitoli. Crunchyroll annuncia i doppiaggi di ogni stagione sul suo sito di notizie e spesso comunica le date più tardi, a parte. Il doppiaggio inizia dopo l’uscita con i sottotitoli e non tutte le serie ce l’hanno. Se il tuo gruppo preferisce il doppiaggio, controllate su Crunchyroll fino a quale episodio è disponibile.",
+					"Questo calendario anime mostra gli episodi con sottotitoli. Crunchyroll annuncia i doppiaggi di ogni stagione sul suo sito di notizie e spesso comunica le date più tardi, a parte. Il doppiaggio inizia dopo l’uscita con i sottotitoli e non tutte le serie ce l’hanno. Se il tuo gruppo preferisce il doppiaggio, controllate su Crunchyroll fino a quale episodio è disponibile.",
 				],
 			},
 		],
@@ -153,7 +153,7 @@ export const CALENDARS: Record<CalendarLocale, CalendarCopy> = {
 	ko: {
 		title: "크런치롤 편성표: 이번 주 공개 일정",
 		description: (range, count) =>
-			`크런치롤 편성표: ${range} 공개 일정이에요. 새 에피소드 ${count}개의 요일과 시간을 내 시간대로 확인하고, 친구와 같이 볼 애니를 골라 보세요. 매주 월요일에 확인해요.`,
+			`크런치롤 편성표: ${range} 공개 일정이에요. 새 에피소드 ${count}개를 요일과 시간별로 정리한 애니 편성표, 내 시간대로 확인하고 친구와 같이 보세요. 매주 월요일에 확인해요.`,
 		intro: (range, count, checked) =>
 			`이번 주 크런치롤 편성표: ${range}에 공개될 자막판 새 에피소드는 ${count}개예요. 예정 시간은 내 시간대로 보여 드려요. 매주 월요일에 확인하고, 마지막 확인일은 ${checked}이에요.`,
 		listHeading: (range) => `이번 주 애니 공개 일정: ${range}`,

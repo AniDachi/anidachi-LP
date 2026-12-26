@@ -5,7 +5,7 @@ import { esHomeFAQ } from "@/lib/locale/es-home";
 import { spanishMetadata } from "@/lib/locale/es-metadata";
 
 export const metadata = spanishMetadata("/", "Watch Party: ver películas, series y anime juntos",
-  "Crea una watch party a distancia: sincroniza Netflix, Prime Video, Disney+, Crunchyroll y más en Chrome, con chat, voz y cámara.");
+  "Crea una watch party para ver videos juntos a distancia: Netflix, Prime Video, Disney+, Crunchyroll y más, en sincronía, con chat, voz y cámara.");
 export const revalidate = 300;
 
 export default function SpanishHomePage() {

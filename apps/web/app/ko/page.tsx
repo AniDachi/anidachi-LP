@@ -4,8 +4,8 @@ import { FAQPageJsonLd, HowToJsonLd, SoftwareApplicationJsonLd } from "@/compone
 import { koHomeFAQ } from "@/lib/locale/ko-home";
 import { koreanMetadata } from "@/lib/locale/ko-metadata";
 
-export const metadata = koreanMetadata("/", "영화·드라마·애니 같이보기: 친구와 온라인 동시시청",
-  "넷플릭스, 유튜브, 디즈니+, 크런치롤, Prime Video를 멀리 있는 친구와 같이 보세요. Chrome에서 재생을 맞추고 채팅과 통화를 할 수 있어요.");
+export const metadata = koreanMetadata("/", "온라인 같이보기: 친구와 영화·드라마·애니 워치파티",
+  "멀리 있는 친구와 온라인 같이보기, 워치파티를 시작하세요. 넷플릭스, 유튜브, 디즈니+, 크런치롤, Prime Video를 Chrome에서 동시에 보며 채팅과 통화를 할 수 있어요.");
 export const revalidate = 300;
 
 export default function KoreanHomePage() {

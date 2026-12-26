@@ -12,7 +12,7 @@ const GROUPS: GuideDirectoryGroup[] = [
 		items: [
 			{ href: "/it/netflix-watch-party", label: "Watch party Netflix", text: "guardare Netflix con gli amici a distanza, che fine ha fatto Netflix Party e cosa fare se non si sincronizza." },
 			{ href: "/it/prime-video-watch-party", label: "Watch party Prime Video", text: "la fine della Watch Party di Amazon e come guardare Prime Video insieme oggi, anche a noleggio." },
-			{ href: "/it/disney-plus-watch-party", label: "Disney Plus watch party", text: "la fine di GroupWatch e come guardare Disney+ insieme, con o senza pubblicità." },
+			{ href: "/it/disney-plus-watch-party", label: "Watch party Disney Plus", text: "la fine di GroupWatch e come guardare Disney+ insieme, con o senza pubblicità." },
 			{ href: "/it/hulu-watch-party", label: "Hulu su Disney+", text: "aprire i titoli Hulu dentro Disney+ e guardarli nella stessa stanza." },
 			{ href: "/it/hbo-max-watch-party", label: "Watch party HBO Max", text: "SharePlay o AniDachi, e come guardare HBO Max insieme con qualsiasi piano." },
 			{ href: "/it/crunchyroll-watch-party", label: "Crunchyroll party", text: "guardare anime insieme, ognuno con il proprio account, anche con il piano gratuito." },
@@ -32,10 +32,10 @@ const GROUPS: GuideDirectoryGroup[] = [
 		heading: "Strumenti per scegliere cosa guardare",
 		items: [
 			{ href: "/it/strumenti/calendario-crunchyroll", label: "Calendario Crunchyroll", text: "i nuovi episodi della settimana, con l’orario nel tuo fuso." },
-			{ href: "/it/strumenti/anime-casuale", label: "Anime casuale", text: "un anime estratto a sorte per genere e durata." },
-			{ href: "/it/strumenti/film-casuale", label: "Film casuale", text: "un film estratto a sorte per la serata." },
-			{ href: "/it/strumenti/film-casuale-netflix", label: "Film casuale Netflix", text: "un film originale Netflix estratto a sorte." },
-			{ href: "/it/strumenti/film-casuale-disney", label: "Film casuale Disney", text: "un film Disney estratto a sorte." },
+			{ href: "/it/strumenti/anime-casuale", label: "Anime random", text: "un anime estratto a sorte per genere e durata." },
+			{ href: "/it/strumenti/film-casuale", label: "Film random", text: "un film estratto a sorte per la serata." },
+			{ href: "/it/strumenti/film-casuale-netflix", label: "Netflix Roulette", text: "un film originale Netflix estratto a sorte." },
+			{ href: "/it/strumenti/film-casuale-disney", label: "Film Disney random", text: "un film Disney estratto a sorte." },
 		],
 	},
 	{
@@ -49,7 +49,7 @@ const GROUPS: GuideDirectoryGroup[] = [
 
 export default function Page() {
   return (
-    <MarketingArticle path="/it/guide" title={title} updated="18 dicembre 2026" locale="it">
+    <MarketingArticle path="/it/guide" title={title} updated="26 dicembre 2026" locale="it">
       <h2>Creare una stanza o unirsi agli amici</h2>
       <p>Installate sul computer l’<Link href="/it/estensione">estensione per Chrome</Link>. Ognuno deve accedere ad AniDachi e alla piattaforma scelta. Apri il video e fai clic su «Crea stanza». Il link e il codice di invito sono nel lettore o nella scheda «Stanza» dell’estensione.</p>
       <p>Apri il link sul computer. Se hai ricevuto un codice, <Link href="/room-code?lang=it">inserisci qui le sei cifre</Link>, inclusi gli eventuali zeri iniziali. Condividi l’invito solo con il tuo gruppo.</p>
