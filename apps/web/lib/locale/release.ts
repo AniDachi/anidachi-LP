@@ -9,7 +9,7 @@ import type { SiteLanguage } from "./site";
  *
  * To release the next wave, raise RELEASED_WAVE by one.
  */
-export const RELEASED_WAVE = 2;
+export const RELEASED_WAVE = 3;
 
 type Locale = Exclude<SiteLanguage, "en">;
 
