@@ -60,7 +60,17 @@ export const deHomeFAQ = [
   {
     question: "Was unterscheidet AniDachi von Teleparty?",
     answer:
-      "AniDachi synchronisiert den Player jeder Person beim gemeinsamen Schauen. Chat, Reaktionen, Sprach- und Videoanruf liegen direkt auf dem Video. Plus und Pro speichern außerdem deinen persönlichen Schaufortschritt.",
+      "Teleparty ist auf Netflix, YouTube und den meisten anderen Diensten kostenlos und hat einen Textchat. Für Crunchyroll sowie Sprach- und Videochat braucht ihr Teleparty Premium. Bei AniDachi sind Chat, Reaktionen und Anrufe in jedem Raum dabei, auch mit Free.",
+  },
+  {
+    question: "Was ist eine Watchparty?",
+    answer:
+      "Bei einer Watchparty schaut ihr denselben Film oder dieselbe Folge gleichzeitig, jeder bei sich zu Hause und im eigenen Konto. Viele sagen dazu auch Watch Together. Ein Tool wie AniDachi hält Abspielen, Pause und Spulen synchron, und ihr redet oder chattet nebenbei.",
+  },
+  {
+    question: "Haben Netflix, Prime Video und Disney+ eine eigene Watchparty?",
+    answer:
+      "Heute nicht. Netflix hatte nie eine. Prime Video hat seine Watch Party 2024 entfernt, Disney+ hat GroupWatch im September 2023 beendet. AniDachi funktioniert mit allen drei Diensten in Chrome auf dem Computer.",
   },
   {
     question: "Funktioniert AniDachi auf dem Handy?",

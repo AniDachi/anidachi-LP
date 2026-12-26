@@ -196,7 +196,7 @@ export default function GermanHboMaxWatchPartyPage() {
         description={PAGE_DESCRIPTION}
         url={PAGE_PATH}
         datePublished="2026-12-17"
-        dateModified="2026-12-18"
+        dateModified="2026-12-26"
         faq={faq}
         headings={tocHeadings}
         articleImage={`${getSeoSiteOrigin()}/opengraph-image.png`}
@@ -391,6 +391,7 @@ export default function GermanHboMaxWatchPartyPage() {
             { href: "/de/youtube-watchparty", label: "YouTube Watchparty" },
             { href: "/de/erweiterung", label: "AniDachi zu Chrome hinzufügen" },
             { href: "/de", label: "Watchparty mit AniDachi" },
+            { href: "/de/watchparty-app", label: "Filme zusammen schauen online" },
           ]}
         />
         <p className="mt-6 text-sm leading-relaxed text-ani-muted">

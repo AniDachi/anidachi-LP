@@ -117,6 +117,7 @@ const tocHeadings: TocHeading[] = [
   { id: "compare", label: "Vergleich", level: 2 },
   { id: "teleparty", label: "Teleparty", level: 2 },
   { id: "account", label: "Braucht jeder ein Abo?", level: 2 },
+  { id: "not-working", label: "Wenn es nicht synchron läuft", level: 2 },
   { id: "phone", label: "Handy oder Fernseher", level: 2 },
   { id: "discord", label: "Crunchyroll auf Discord", level: 2 },
   { id: "weekly", label: "Jede Woche die neue Folge", level: 2 },
@@ -141,7 +142,7 @@ export default function GermanCrunchyrollWatchPartyPage() {
         description={PAGE_DESCRIPTION}
         url={PAGE_PATH}
         datePublished="2026-11-12"
-        dateModified="2026-12-18"
+        dateModified="2026-12-26"
         faq={faq}
         headings={tocHeadings}
         articleImage={`${getSeoSiteOrigin()}/opengraph-image.png`}
@@ -255,6 +256,19 @@ locale="de"
           funktioniert nicht zuverlässig, weil Crunchyroll die gleichzeitigen Streams je Abo begrenzt.
         </p>
 
+        <h2 id="not-working" className="scroll-mt-24">
+          Crunchyroll Watchparty läuft nicht synchron?
+        </h2>
+        <SeoGuideBulletList
+          items={[
+            { title: "Andere Folge", body: "Vergleicht Staffel und Folge. Manche Serien stehen in mehreren Fassungen im Katalog." },
+            { title: "Untertitel und Synchro", body: "Die Fassungen sind nicht immer gleich lang. Passt die Szene nicht, wählt alle dieselbe." },
+            { title: "Anderes Land", body: "Die Folge kann im Land eines Freundes fehlen. Nehmt eine, die alle öffnen können." },
+            { title: "Andere Erweiterung", body: "Läuft noch eine zweite Watchparty-Erweiterung? Schaltet eine davon aus und ladet den Crunchyroll-Tab neu." },
+            { title: "Kapsel fehlt", body: "Prüfe, ob AniDachi in Chrome aktiviert ist, und lade den Tab neu. In den Crunchyroll-Apps läuft AniDachi nicht." },
+          ]}
+        />
+
         <h2 id="phone" className="scroll-mt-24">
           Geht das am Handy oder Fernseher?
         </h2>
@@ -327,10 +341,12 @@ locale="de"
         </h2>
         <SeoGuideRelated links={[
             { href: "/de", label: "Watchparty mit AniDachi" },
-            { href: "/de/tools/zufallsanime", label: "Zufälligen Anime finden" },
+            { href: "/de/tools/zufallsanime", label: "Anime-Zufallsgenerator" },
             { href: "/de/tools/crunchyroll-kalender", label: "Crunchyroll Kalender" },
             { href: "/de/netflix-watchparty", label: "Netflix Watchparty" },
             { href: "/de/youtube-watchparty", label: "YouTube Watchparty" },
+            { href: "/de/discord-watchparty", label: "Discord Watchparty" },
+            { href: "/de/watchparty-app", label: "Watchparty-App im Vergleich" },
           ]} />
       </HubLandingLayout>
     </>

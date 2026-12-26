@@ -1,5 +1,5 @@
 import { getPlanPolicy } from "@anidachi/protocol";
-import { itHomeFAQ } from "./it-home";
+import { itScreenQuestion } from "./it-home";
 import type { LandingBlock, LandingLocale, LandingPage } from "./landing";
 
 /**
@@ -48,6 +48,7 @@ export const itLanding: LandingLocale = {
 	home: "Home",
 	faqLabel: "Domande frequenti",
 	date: "2026-12-17",
+	modified: "2026-12-26",
 	rooms: `Fino a ${FREE_ROOM} (Free), ${PLUS_ROOM} (Plus) o ${PRO_ROOM} (Pro)`,
 	free: `Free: 30 minuti al giorno per un massimo di ${FREE_ROOM} persone; Plus e Pro senza limite giornaliero`,
 	price: {
@@ -66,18 +67,19 @@ export const itLanding: LandingLocale = {
 			"Con AniDachi no. L’estensione funziona in Chrome sul computer e non esiste un’app per telefono o TV. Se qualcuno riceve l’invito sul telefono, può aprire lo stesso link dal computer.",
 		],
 	},
-	faq: [itHomeFAQ[5], itHomeFAQ[7], itHomeFAQ[8]],
+	// Each page answers its own questions, as the English hubs do.
+	faq: [],
 	more: {
 		heading: "Altri modi per guardare insieme",
 		intro:
-			"AniDachi funziona anche con Disney+, HBO Max e YouTube. Se è la prima volta, parti da come [guardare film, serie e anime insieme](/it).",
+			"AniDachi funziona anche con Disney+, HBO Max e YouTube. Se è la prima volta, parti da come [organizzare una watch party a distanza](/it).",
 	},
 	links: [
 		{ href: "/it/netflix-watch-party", label: "Watch party Netflix" },
 		{ href: "/it/prime-video-watch-party", label: "Watch party Prime Video" },
 		{ href: "/it/crunchyroll-watch-party", label: "Crunchyroll party" },
 		{ href: "/it/youtube-watch-party", label: "YouTube watch party" },
-		{ href: "/it/disney-plus-watch-party", label: "Disney Plus watch party" },
+		{ href: "/it/disney-plus-watch-party", label: "Watch party Disney Plus" },
 		{ href: "/it/hbo-max-watch-party", label: "HBO Max watch party" },
 		{ href: "/it/hulu-watch-party", label: "Hulu watch party" },
 		{ href: DISCORD_GUIDE, label: "Come streammare Netflix su Discord" },
@@ -108,7 +110,7 @@ export const itPages = {
 		name: "Netflix",
 		title: "Watch Party Netflix: guardare Netflix insieme a distanza",
 		description:
-			"Crea una watch party Netflix in Chrome: ognuno guarda con il proprio account, in contemporanea, con chat e chiamate. I tuoi amici entrano gratis.",
+			"Crea una watch party Netflix in Chrome per guardare Netflix insieme, ognuno con il proprio account, con chat e chiamate. I tuoi amici entrano gratis.",
 		h1: "Watch Party Netflix",
 		heroLead: "Netflix non ha un pulsante per le watch party. AniDachi lo aggiunge, così potete guardare Netflix insieme a distanza.",
 		cta: "Crea una watch party Netflix",
@@ -387,6 +389,18 @@ export const itPages = {
 				question: "Funziona con i film a noleggio?",
 				answer: "Sì, e anche con quelli acquistati. Ogni persona deve però noleggiare o comprare il film con il proprio account.",
 			},
+			{
+				question: "Funziona con la pubblicità?",
+				answer: "Sì. La pubblicità può iniziare in momenti diversi per ognuno. Quando finisce, AniDachi risincronizza il film o l’episodio.",
+			},
+			{
+				question: "Un gruppo può usare un solo account Amazon?",
+				answer: "In due sì. Prime Video permette fino a tre riproduzioni in contemporanea per account, ma lo stesso titolo solo su due dispositivi. La terza persona ha bisogno del proprio account.",
+			},
+			{
+				question: "Si può trasmettere Prime Video su Discord?",
+				answer: "Puoi condividere lo schermo, ma gli amici lo vedono spesso nero perché il video è protetto da DRM. Usate Discord per parlare e aprite il titolo ognuno con il proprio account.",
+			},
 			hostQuestion,
 		],
 		sources: [
@@ -485,6 +499,18 @@ export const itPages = {
 				],
 				grid: [{ title: "Basta l’abbonamento Fan", body: "Per usare la stanza non serve un abbonamento Crunchyroll superiore." }, ...roomGrid.slice(1)],
 			},
+			{
+				id: "not-working",
+				heading: "Il Crunchyroll party non si sincronizza?",
+				toc: "Se non funziona",
+				bullets: [
+					{ title: "Un altro episodio", body: "Confrontate stagione e numero. La stessa serie può avere più versioni nel catalogo." },
+					{ title: "Doppiaggio e sottotitoli", body: "Le versioni non durano sempre uguale. Se la scena non coincide, scegliete tutti la stessa." },
+					{ title: "Un altro Paese", body: "L’episodio può mancare nel Paese di un amico. Sceglietene uno che tutti possono aprire." },
+					{ title: "Un’altra estensione", body: "Se avete un’altra estensione per watch party, disattivatene una e ricaricate la scheda di Crunchyroll." },
+					{ title: "La capsula non compare", body: "Controlla che AniDachi sia attiva in Chrome e ricarica la scheda di Crunchyroll. AniDachi non funziona nelle app di Crunchyroll." },
+				],
+			},
 		],
 		after: [discordBlock("Crunchyroll")],
 		ctaBand: {
@@ -499,6 +525,22 @@ export const itPages = {
 			{
 				question: "Si può guardare doppiato o con i sottotitoli?",
 				answer: "Sì. Ognuno sceglie l’audio e i sottotitoli che Crunchyroll offre nel suo Paese. Controllate che le versioni abbiano la stessa durata.",
+			},
+			{
+				question: "Si può usare SharePlay con Crunchyroll?",
+				answer: "Sì, sui dispositivi Apple. Avvia una chiamata FaceTime, apri l’app Crunchyroll su iPhone, iPad o Apple TV e scegli l’episodio. Ognuno ha bisogno del proprio abbonamento. SharePlay non funziona su Windows, su Android né nel browser.",
+			},
+			{
+				question: "Si può guardare Crunchyroll in due con un solo account?",
+				answer: "Per una watch party è meglio non contarci. L’account vale per un solo nucleo domestico e Crunchyroll limita gli schermi in contemporanea in base al piano. Ogni amico apre l’episodio con il proprio account.",
+			},
+			{
+				question: "Si può guardare Crunchyroll insieme gratis?",
+				answer: "La parte di AniDachi sì: Free include 30 minuti al giorno e gli ospiti entrano gratis. Ognuno ha però bisogno del proprio abbonamento Crunchyroll per aprire l’episodio.",
+			},
+			{
+				question: "Perché Teleparty non si sincronizza su Crunchyroll?",
+				answer: "Controlla prima che l’host abbia Teleparty Premium, obbligatorio per Crunchyroll. Poi confrontate l’episodio aperto da ognuno, disattivate le altre estensioni per lo streaming e ricaricate la scheda.",
 			},
 			hostQuestion,
 		],
@@ -650,6 +692,14 @@ export const itPages = {
 				question: "La mia cronologia di YouTube viene salvata quando entro in una stanza?",
 				answer: "Entrare in una stanza non attiva la cronologia di YouTube. Per salvare i tuoi progressi in AniDachi servono Plus o Pro, il salvataggio della cronologia e l’opzione per YouTube.",
 			},
+			{
+				question: "Qual è l’app migliore per guardare YouTube con gli amici?",
+				answer: "Dipende dal gruppo. In Chrome sul computer AniDachi sincronizza il video sull’account di ognuno, chiamate incluse. Per non installare nulla, Watch2Gether si apre nel browser. Su iPhone e iPad YouTube supporta SharePlay, e chi avvia la sessione deve avere YouTube Premium.",
+			},
+			{
+				question: "Teleparty funziona con YouTube?",
+				answer: "Sì. La versione gratuita sincronizza il video e aggiunge una chat scritta. Le chiamate audio e video richiedono Teleparty Premium. Con AniDachi sono incluse in ogni stanza.",
+			},
 			hostQuestion,
 		],
 		sources: [
@@ -666,15 +716,15 @@ export const itPages = {
 	"disney-plus": {
 		en: "/disney-plus-watch-party",
 		name: "Disney+",
-		title: "Disney Plus Watch Party: guardare Disney+ insieme",
+		title: "Watch Party Disney Plus: guardare Disney+ insieme",
 		description:
-			"Il GroupWatch di Disney+ è finito nel 2023. Crea una Disney Plus watch party in Chrome: ognuno sul suo account, in sincrono, con chat e chiamate.",
-		h1: "Disney Plus Watch Party",
+			"Il GroupWatch di Disney+ è finito nel 2023. Crea una watch party Disney Plus in Chrome: ognuno sul suo account, in sincrono, con chat e chiamate.",
+		h1: "Watch Party Disney Plus",
 		heroLead: "Disney+ ha tolto GroupWatch nel 2023. Con AniDachi potete di nuovo guardare Disney+ insieme, in Chrome sul computer.",
-		cta: "Crea una Disney Plus watch party",
+		cta: "Crea una watch party Disney Plus",
 		answer: {
 			strong:
-				"Disney+ ha tolto GroupWatch nel 2023. Per una Disney Plus watch party oggi, AniDachi sincronizza il film o l’episodio in Chrome sul computer, e ognuno guarda con il proprio account.",
+				"Disney+ ha tolto GroupWatch nel 2023. Per una watch party Disney Plus oggi, AniDachi sincronizza il film o l’episodio in Chrome sul computer, e ognuno guarda con il proprio account.",
 			rest: "La stanza resta sincronizzata durante la pubblicità e ha chat, reazioni e chiamate audio e video.",
 		},
 		howto: {
@@ -756,7 +806,7 @@ export const itPages = {
 			},
 			{
 				id: "not-working",
-				heading: "La Disney Plus watch party non funziona?",
+				heading: "La watch party Disney Plus non funziona?",
 				toc: "Non funziona?",
 				bullets: [
 					{ title: "Profilo", body: "Controllate se un profilo bambini o il controllo genitori blocca il titolo." },
@@ -780,6 +830,18 @@ export const itPages = {
 				question: "Funziona con il piano con pubblicità?",
 				answer: "Sì. AniDachi tiene la stanza sincronizzata durante la pubblicità.",
 			},
+			{
+				question: "Si può guardare Hulu in una watch party Disney Plus?",
+				answer: "Sì. I titoli Hulu si guardano dentro Disney+ e AniDachi li sincronizza come gli altri. Ognuno deve avere il titolo sul proprio account Disney+.",
+			},
+			{
+				question: "Teleparty funziona con Disney+?",
+				answer: "Sì. La versione gratuita sincronizza Disney+ e aggiunge una chat scritta. Le chiamate audio e video richiedono Teleparty Premium. Con AniDachi sono incluse in ogni stanza.",
+			},
+			{
+				question: "Si può trasmettere Disney+ su Discord?",
+				answer: "Puoi condividere lo schermo, ma gli amici lo vedono spesso nero, con l’audio, perché il video è protetto da DRM. Usate Discord per parlare e aprite il titolo ognuno con il proprio account.",
+			},
 			hostQuestion,
 		],
 		sources: [
@@ -788,7 +850,7 @@ export const itPages = {
 			TELEPARTY_SUPPORT,
 		],
 		checked: CHECKED,
-		anchor: "Disney Plus watch party",
+		anchor: "Watch party Disney Plus",
 	},
 
 	"discord-party": {
@@ -976,7 +1038,7 @@ export const itPages = {
 						id: "disney-plus",
 						heading: "Disney+ su Discord",
 						paras: [
-							"Disney+ ha tolto GroupWatch nel 2023 e nella condivisione diventa nero. Ognuno avvia il titolo sul proprio Disney+, anche con un piano con pubblicità. Guida: [Disney Plus watch party](/it/disney-plus-watch-party).",
+							"Disney+ ha tolto GroupWatch nel 2023 e nella condivisione diventa nero. Ognuno avvia il titolo sul proprio Disney+, anche con un piano con pubblicità. Guida: [watch party Disney Plus](/it/disney-plus-watch-party).",
 						],
 					},
 					{
@@ -1055,7 +1117,7 @@ export const itPages = {
 		notAffiliated: "Discord né ai servizi di streaming citati",
 		more: {
 			heading: "Altre guide",
-			intro: "Lo schermo nero e i passaggi per Netflix sono in [come streammare Netflix su Discord](/it/come-streammare-netflix-su-discord). Per scegliere lo strumento, guarda le [app per vedere film insieme](/it/app-per-vedere-film-insieme).",
+			intro: "Lo schermo nero e i passaggi per Netflix sono in [come streammare Netflix su Discord](/it/come-streammare-netflix-su-discord). Per scegliere lo strumento, guarda le [app per vedere film insieme](/it/app-per-vedere-film-insieme). Se è la prima volta, parti da come [organizzare una watch party a distanza](/it).",
 			links: [
 				{ href: DISCORD_GUIDE, label: "Come streammare Netflix su Discord" },
 				{ href: "/it/netflix-watch-party", label: "Watch party Netflix" },
@@ -1457,7 +1519,7 @@ export const itPages = {
 				toc: "Guardare insieme",
 				paras: [
 					"Dato che i titoli Hulu si aprono nel lettore di Disney+, li guardate insieme come qualsiasi film di Disney+. AniDachi funziona su Disney+ in Chrome sul computer: tiene i lettori allo stesso punto e, quando l’host mette in pausa, la pausa vale per tutti. Ognuno ha bisogno del proprio abbonamento Disney+. Il catalogo dipende dal Paese e dall’abbonamento.",
-					"Tutti i dettagli, dalla pubblicità ai problemi più comuni, sono nella [Disney Plus watch party](/it/disney-plus-watch-party).",
+					"Tutti i dettagli, dalla pubblicità ai problemi più comuni, sono nella guida alla [watch party Disney Plus](/it/disney-plus-watch-party).",
 				],
 				grid: [
 					{ title: "Un abbonamento a testa", body: "Ognuno apre il titolo nel proprio Disney+. Nessuno guarda una copia dello schermo di un altro." },
@@ -1476,7 +1538,7 @@ export const itPages = {
 			},
 			{
 				id: "compare",
-				heading: "Hulu Watch Party, AniDachi, Teleparty o Discord?",
+				heading: "AniDachi, Teleparty o Discord per i titoli Hulu?",
 				toc: "Confronto",
 				compare: {
 					columns: [
@@ -1543,7 +1605,7 @@ export const itPages = {
 		name: "Netflix",
 		title: "Come streammare Netflix su Discord senza schermo nero",
 		description:
-			"Come streammare Netflix su Discord passo per passo, perché lo schermo resta nero e come guardare il film in contemporanea parlando su Discord.",
+			"Come streammare Netflix su Discord, perché lo schermo diventa nero quando provi a condividere Netflix su Discord e come evitarlo guardando insieme.",
 		h1: "Come streammare Netflix su Discord",
 		heroLead: "Su Discord Netflix si vede spesso come uno schermo nero. Tenete Discord per parlare e guardate il film in contemporanea, ognuno con il proprio account.",
 		cta: "Guarda Netflix insieme",
@@ -1655,6 +1717,7 @@ export const itPages = {
 			body: "Restate su Discord per parlare e aprite una stanza AniDachi sul film.",
 		},
 		faq: [
+			itScreenQuestion,
 			{
 				question: "Perché Netflix è nero su Discord?",
 				answer: "Netflix protegge il video con Widevine. Discord cattura la finestra, ma non il video protetto. I tuoi amici vedono quindi un rettangolo nero, anche se sentono l’audio.",
@@ -1692,7 +1755,7 @@ export const itPages = {
 		name: "AniDachi",
 		title: "App per vedere film insieme a distanza: quale scegliere",
 		description:
-			"App per vedere film insieme a distanza: AniDachi, Teleparty, Watch2Gether, Rave e Kosmi a confronto per servizi, chiamate e prezzo.",
+			"Come guardare un film insieme a distanza? App per vedere film insieme a confronto: AniDachi, Teleparty, Watch2Gether, Rave e Kosmi.",
 		h1: "App per vedere film insieme a distanza",
 		heroLead: "Netflix, Prime Video, Disney+, HBO Max, YouTube o Crunchyroll: ognuno guarda con il proprio account, tutti nello stesso momento.",
 		cta: "Aggiungi a Chrome",
@@ -1702,7 +1765,7 @@ export const itPages = {
 			rest: "Se il tuo gruppo guarda dal telefono, prova Kosmi o Rave (su Android). Per YouTube senza installare nulla, Watch2Gether è una buona scelta.",
 		},
 		howto: {
-			heading: "Come vedere un film insieme a distanza: passo per passo",
+			heading: "Come guardare un film insieme a distanza: passo per passo",
 			toc: "Passo per passo",
 			steps: [
 				install,
@@ -1791,6 +1854,14 @@ export const itPages = {
 			{
 				question: "Tutti devono pagare il servizio di streaming?",
 				answer: "Ognuno deve avere accesso al servizio e allo stesso titolo nel proprio Paese. L’account AniDachi degli ospiti è gratis.",
+			},
+			{
+				question: "Esiste un’estensione watch party per tutti i servizi?",
+				answer: "Non ancora. AniDachi funziona con Netflix, Prime Video, Disney+, HBO Max, YouTube e Crunchyroll, e con i titoli Hulu dentro Disney+. L’estensione è la stessa ovunque.",
+			},
+			{
+				question: "AniDachi funziona con i piani con pubblicità?",
+				answer: "Sì, su Prime Video, Disney+ e HBO Max. La pubblicità può iniziare in momenti diversi; la stanza si risincronizza quando finisce.",
 			},
 		],
 		sources: [

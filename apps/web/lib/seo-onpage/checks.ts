@@ -58,6 +58,12 @@ export const FACT_CHECK_MAX_DAYS = 30;
 
 /** Every platform the extension supports today; product-facts.ts is the source. */
 const LIVE_PLATFORMS: readonly string[] = SUPPORTED_PLATFORMS.map((p) => p.name);
+/** Korean pages write services in Hangul. */
+const KOREAN_NAMES: Readonly<Record<string, readonly string[]>> = {
+  Netflix: ["넷플릭스"], Crunchyroll: ["크런치롤"], YouTube: ["유튜브"], "Prime Video": ["프라임 비디오"], "Disney+": ["디즈니+", "디즈니플러스"],
+};
+/** Not sold in South Korea, so Korean pages don't list them. */
+const NOT_IN_KOREA: readonly string[] = ["HBO Max", "Hulu"];
 
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 const MONTH_RX = MONTHS.join("|");
@@ -192,8 +198,11 @@ export function auditPage(
   const picks = stalePicksMonth(page, now);
   if (picks) add("content", "picks-stale", "warn", `The "what to watch" picks are for ${picks}, which has passed.`, "Replace the picks with this month's, from the platform's own list, and date them.", picks);
   if (t.kind === "hub" || t.kind === "home" || t.kind === "directory") {
-    const named = LIVE_PLATFORMS.filter((name) => matchGroup(fullText, [name]) === "exact");
-    const missing = LIVE_PLATFORMS.filter((name) => !named.includes(name));
+    const korean = /^\/ko(\/|$)/.test(t.path);
+    const expected = LIVE_PLATFORMS.filter((name) => !korean || !NOT_IN_KOREA.includes(name));
+    // Korean particles attach to the name (넷플릭스를), so look for the text itself.
+    const named = expected.filter((name) => matchGroup(fullText, [name]) === "exact" || (korean && (KOREAN_NAMES[name] ?? []).some((n) => fullText.includes(n))));
+    const missing = expected.filter((name) => !named.includes(name));
     if (named.length >= 3 && missing.length > 0) add("content", "platforms-missing", "warn", `The page names ${named.length} supported platforms but not ${missing.join(", ")}.`, "Where the page lists where AniDachi works, name every live platform (ANI-75).", missing.join(","));
   }
 

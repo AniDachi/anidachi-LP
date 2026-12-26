@@ -11,8 +11,8 @@ const GROUPS: GuideDirectoryGroup[] = [
 		heading: "Guides par plateforme",
 		items: [
 			{ href: "/fr/netflix-watch-party", label: "Watch party Netflix", text: "regarder Netflix entre amis à distance, ce qu’est devenu Netflix Party et que faire si ça ne se synchronise pas." },
-			{ href: "/fr/prime-video-watch-party", label: "Prime Video watch party", text: "la fin de la Watch Party d’Amazon et comment regarder Prime Video ensemble aujourd’hui, locations comprises." },
-			{ href: "/fr/disney-plus-watch-party", label: "Disney Plus watch party", text: "la fin de GroupWatch et comment regarder Disney+ ensemble, avec ou sans publicités." },
+			{ href: "/fr/prime-video-watch-party", label: "Watch party Prime Video", text: "la fin de la Watch Party d’Amazon et comment regarder Prime Video ensemble aujourd’hui, locations comprises." },
+			{ href: "/fr/disney-plus-watch-party", label: "Watch party Disney Plus", text: "la fin de GroupWatch et comment regarder Disney+ ensemble, avec ou sans publicités." },
 			{ href: "/fr/hulu-watch-party", label: "Hulu sur Disney+", text: "ouvrir les titres Hulu dans Disney+ et les regarder dans le même salon." },
 			{ href: "/fr/hbo-max-watch-party", label: "Watch party HBO Max", text: "SharePlay ou AniDachi, et comment regarder HBO Max ensemble avec n’importe quelle offre." },
 			{ href: "/fr/crunchyroll-watch-party", label: "Crunchyroll watch party", text: "regarder des animés ensemble, chacun sur son compte, dès la formule Free d’AniDachi." },
@@ -23,7 +23,7 @@ const GROUPS: GuideDirectoryGroup[] = [
 	{
 		heading: "Autres guides",
 		items: [
-			{ href: "/fr/netflix-sur-discord", label: "Stream Netflix sur Discord", text: "pourquoi l’écran devient noir et quels réglages essayer." },
+			{ href: "/fr/netflix-sur-discord", label: "Comment stream Netflix sur Discord", text: "pourquoi l’écran devient noir et quels réglages essayer." },
 			{ href: "/fr/alternatives-a-watch2gether", label: "Alternatives à Watch2Gether", text: "que choisir quand Watch2Gether n’ouvre ni Crunchyroll ni Netflix." },
 			{ href: "/fr/regarder-des-films-ensemble", label: "Regarder un film ensemble à distance", text: "sur quels services AniDachi fonctionne et où ouvrir chaque film ou série." },
 		],

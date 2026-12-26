@@ -24,7 +24,7 @@ const GROUPS: GuideDirectoryGroup[] = [
 			{ href: "/de/hbo-max-watchparty", label: "HBO Max Watchparty", text: "SharePlay oder AniDachi, und wie ihr HBO Max in jedem Abo zusammen schaut." },
 			{ href: "/de/crunchyroll-watchparty", label: "Crunchyroll Watchparty", text: "Anime zusammen schauen, jeder im eigenen Konto, auch mit dem kostenlosen Plan." },
 			{ href: "/de/youtube-watchparty", label: "YouTube Watchparty", text: "YouTube zusammen schauen und wann Watch2Gether, Teleparty oder Discord besser passt." },
-			{ href: "/de/discord-watchparty", label: "Discord Watchparty", text: "Discord zum Reden nutzen und das Video mit AniDachi synchronisieren." },
+			{ href: "/de/discord-watchparty", label: "Discord Watch Together", text: "Discord zum Reden nutzen und das Video mit AniDachi synchronisieren." },
 		],
 	},
 	{
@@ -32,17 +32,17 @@ const GROUPS: GuideDirectoryGroup[] = [
 		items: [
 			{ href: "/de/netflix-auf-discord-streamen", label: "Netflix auf Discord streamen", text: "warum das Bild schwarz bleibt und welche Einstellungen ihr probieren könnt." },
 			{ href: "/de/watch2gether-alternative", label: "Watch2Gether Alternative", text: "was ihr nehmt, wenn Watch2Gether Crunchyroll oder Netflix nicht öffnet." },
-			{ href: "/de/watchparty-app", label: "Watchparty App", text: "auf welchen Diensten AniDachi läuft und wo ihr jeden Film oder jede Serie öffnet." },
+			{ href: "/de/watchparty-app", label: "Filme zusammen schauen online", text: "auf welchen Diensten AniDachi läuft und wo ihr jeden Film oder jede Serie öffnet." },
 		],
 	},
 	{
 		heading: "Tools: Was schauen wir heute?",
 		items: [
 			{ href: "/de/tools/crunchyroll-kalender", label: "Crunchyroll Kalender", text: "die neuen Folgen der Woche, mit Uhrzeit in deiner Zeitzone." },
-			{ href: "/de/tools/zufallsanime", label: "Zufallsanime", text: "ein Anime per Zufall, nach Genre und Länge." },
-			{ href: "/de/tools/zufallsfilm", label: "Zufallsfilm", text: "ein Film per Zufall für euren Filmabend." },
-			{ href: "/de/tools/netflix-zufallsfilm", label: "Netflix-Zufallsfilm", text: "ein Netflix-Original-Film per Zufall." },
-			{ href: "/de/tools/disney-zufallsfilm", label: "Disney-Zufallsfilm", text: "ein Disney-Film per Zufall." },
+			{ href: "/de/tools/zufallsanime", label: "Anime-Zufallsgenerator", text: "ein Anime per Zufall, nach Genre und Länge." },
+			{ href: "/de/tools/zufallsfilm", label: "Film-Zufallsgenerator", text: "ein Film per Zufall für euren Filmabend." },
+			{ href: "/de/tools/netflix-zufallsfilm", label: "Netflix Roulette", text: "ein Netflix-Original-Film per Zufall." },
+			{ href: "/de/tools/disney-zufallsfilm", label: "Disney-Zufallsgenerator", text: "ein Disney-Film per Zufall." },
 		],
 	},
 	{
@@ -56,7 +56,7 @@ const GROUPS: GuideDirectoryGroup[] = [
 
 export default function Page() {
 	return (
-		<MarketingArticle path={path} title={title} updated="18. Dezember 2026" locale="de">
+		<MarketingArticle path={path} title={title} updated="26. Dezember 2026" locale="de">
 			<h2>Eure erste Watchparty</h2>
 			<p>Installiert die <Link href="/de/erweiterung">Erweiterung für Chrome</Link> auf euren Computern. Jeder meldet sich bei AniDachi und beim gewünschten Streamingdienst an. Öffne das Video und wähle „Raum erstellen“. Den Einladungslink und den Code findest du im Player oder in der Erweiterung im Tab „Raum“.</p>
 			<p>Wer einen Link hat, öffnet ihn am Computer. Wer einen Code hat, kann <Link href="/room-code">hier beitreten</Link>. Gib alle sechs Ziffern ein, auch Nullen am Anfang. Teile Einladungen nur mit deiner Gruppe.</p>
