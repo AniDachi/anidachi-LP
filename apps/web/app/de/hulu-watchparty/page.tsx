@@ -119,6 +119,21 @@ const faq = [
       "Ja. Jeder spielt den Titel in seinem eigenen Disney+ ab, AniDachi hält nur die Player synchron. Dem AniDachi-Raum treten Freunde kostenlos bei.",
   },
   {
+    question: "Funktioniert eine Hulu Watch Party mit Werbung?",
+    answer:
+      "Ja. AniDachi hält den Raum auch bei Werbung synchron. Freunde mit und ohne Werbe-Abo können zusammen schauen.",
+  },
+  {
+    question: "Funktioniert Teleparty mit Hulu?",
+    answer:
+      "Teleparty nennt Hulu unter den Diensten der kostenlosen Version, mit Textchat. In Deutschland liegen die Titel aber in Disney+, das Teleparty ebenfalls unterstützt. Sprach- und Videochat brauchen Teleparty Premium; bei AniDachi sind Anrufe in jedem Raum dabei.",
+  },
+  {
+    question: "Kann man Hulu-Titel auf Discord streamen?",
+    answer:
+      "Meist ohne Bild. Die Titel sind mit DRM geschützt, deshalb sehen Freunde bei Go Live oft nur Schwarz und hören den Ton. Redet über Discord, und jeder spielt den Titel im eigenen Konto ab.",
+  },
+  {
     question: "Kann man Hulu-Titel auf dem Handy zusammen schauen?",
     answer: `Mit AniDachi nicht. ${DE_DESKTOP_ONLY}`,
   },
@@ -151,7 +166,7 @@ export default function GermanHuluWatchPartyPage() {
         description={PAGE_DESCRIPTION}
         url={PAGE_PATH}
         datePublished="2026-12-17"
-        dateModified="2026-12-18"
+        dateModified="2026-12-26"
         faq={faq}
         headings={tocHeadings}
         articleImage={`${getSeoSiteOrigin()}/opengraph-image.png`}

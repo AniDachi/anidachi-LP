@@ -159,7 +159,7 @@ export default function GermanNetflixWatchPartyPage() {
         description={PAGE_DESCRIPTION}
         url={PAGE_PATH}
         datePublished="2026-11-12"
-        dateModified="2026-12-18"
+        dateModified="2026-12-26"
         faq={faq}
         headings={tocHeadings}
         articleImage={`${getSeoSiteOrigin()}/opengraph-image.png`}
@@ -412,13 +412,14 @@ locale="de"
         <SeoGuideRelated
           links={[
             { href: "/de", label: "Watchparty mit AniDachi" },
-            { href: "/de/tools/netflix-zufallsfilm", label: "Netflix-Film auslosen" },
+            { href: "/de/tools/netflix-zufallsfilm", label: "Netflix Roulette" },
             { href: "/de/netflix-auf-discord-streamen", label: "Netflix auf Discord streamen" },
             { href: "/de/prime-video-watchparty", label: "Prime Video Watchparty" },
             { href: "/de/disney-plus-watchparty", label: "Disney Plus Watchparty" },
             { href: "/de/youtube-watchparty", label: "YouTube Watchparty" },
             { href: "/de/crunchyroll-watchparty", label: "Crunchyroll Watchparty" },
             { href: "/de/watch2gether-alternative", label: "Watch2Gether Alternative" },
+            { href: "/de/watchparty-app", label: "Filme zusammen schauen online" },
             { href: "/de/tools/crunchyroll-kalender", label: "Crunchyroll Kalender: neue Folgen" },
           ]}
         />

@@ -151,7 +151,8 @@ export default function GermanCrunchyrollCalendarPage() {
           Neue Crunchyroll-Folgen: Simulcasts vom {weekLabel}
         </h2>
         <p className="mb-6 leading-relaxed text-ani-muted">
-          Dieser Kalender wird von Hand gepflegt und ist kein Live-Feed. Er zeigt nur Folgen mit
+          Dieser Crunchyroll Release-Kalender ist zugleich ein Anime-Kalender für die laufende Season:
+          das Wochenprogramm mit allen Terminen auf einen Blick. Er wird von Hand gepflegt und ist kein Live-Feed. Er zeigt nur Folgen mit
           Untertiteln, sortiert nach Uhrzeit. Serien können sich um eine Woche verschieben, und nicht
           jede Serie ist in jedem Land verfügbar. Prüft die Folge deshalb in der App, bevor eure
           Gruppe startet. Die Serientitel stehen so, wie Crunchyroll sie international führt.
@@ -241,7 +242,9 @@ export default function GermanCrunchyrollCalendarPage() {
           links={[
             { href: "/de/crunchyroll-watchparty", label: "Crunchyroll Watchparty" },
             { href: "/de", label: "Watchparty mit AniDachi" },
-            { href: "/de/netflix-watchparty", label: "Netflix Watchparty" },
+            { href: "/de/tools/zufallsanime", label: "Anime-Zufallsgenerator" },
+            { href: "/de/watchparty-app", label: "Filme zusammen schauen online" },
+            { href: "/de/tools", label: "Tools für euren Filmabend" },
           ]}
         />
       </SeoPageLayout>

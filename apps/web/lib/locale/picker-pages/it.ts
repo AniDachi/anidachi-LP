@@ -278,7 +278,7 @@ const disney: PickerPageCopy = {
       id: "insieme",
       heading: "Guardarlo insieme su Disney+",
       paras: [
-        "La famiglia vive in un’altra città? Organizza una [Disney Plus watch party](/it/disney-plus-watch-party) con AniDachi in Chrome sul computer. Ogni casa guarda il film con il proprio accesso a Disney+, e play, pausa e salti restano sincronizzati.",
+        "La famiglia vive in un’altra città? Organizza una [watch party Disney Plus](/it/disney-plus-watch-party) con AniDachi in Chrome sul computer. Ogni casa guarda il film con il proprio accesso a Disney+, e play, pausa e salti restano sincronizzati.",
         `${price} Un film dura di più, quindi controlla [i piani](/it/prezzi) prima della serata.`,
         "La lista non dice se un film è su Disney+ nel tuo Paese. Cercate il titolo prima di invitare gli altri.",
       ],

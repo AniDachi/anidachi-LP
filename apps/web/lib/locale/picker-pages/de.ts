@@ -51,7 +51,7 @@ export const dePickerPages: PickerPages = {
       },
       {
         id: "roulette",
-        heading: "Filmroulette oder Glücksrad?",
+        heading: "Film-Roulette oder Glücksrad?",
         paras: [
           "Beide erledigen dieselbe Aufgabe. Ein Glücksrad für Filme ist am Anfang meist leer. Ihr tragt erst selbst Titel ein und lasst das Rad dann drehen. Das passt gut, wenn eure Gruppe schon eine kurze Liste hat.",
           "Dieser Generator zieht dagegen aus einer festen, ausgewählten Liste. Ihr könnt sie mit Filtern eingrenzen, und jede Person kann ein Veto einlegen. Das hilft vor allem, wenn noch niemand eine Idee hat.",
@@ -81,7 +81,7 @@ export const dePickerPages: PickerPages = {
     faqHeading: "Häufige Fragen zum Film-Zufallsgenerator",
     faq: [
       {
-        question: "Welchen Film soll ich heute Abend schauen?",
+        question: "Welchen Film soll ich schauen?",
         answer: `Stell ein, wie viel Zeit du hast und worauf du Lust hast, dann würfle. Ist alles erlaubt, würfle aus allen ${main} Filmen und nimm den ersten, den du noch nicht kennst.`,
       },
       {

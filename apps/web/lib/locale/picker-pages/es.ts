@@ -246,9 +246,9 @@ export const esPickerPages: PickerPages = {
     sections: [
       {
         id: "ruleta-disney",
-        heading: "Una ruleta Disney ya rellena",
+        heading: "Una ruleta Disney con las películas ya puestas",
         paras: [
-          `Esta ruleta Disney elige una película de Disney al azar entre ${disney} títulos de Disney, Pixar, Marvel Studios y Lucasfilm. Elige una colección, una década o una clasificación por edad, pulsa «Tirar los dados» y deja que tus amigos acepten o descarten la propuesta.`,
+          `Esta ruleta de películas de Disney elige un título al azar entre ${disney} de Disney, Pixar, Marvel Studios y Lucasfilm. Elige una colección, una década o una clasificación por edad, pulsa «Tirar los dados» y deja que tus amigos acepten o descarten la propuesta.`,
           `En muchas ruletas tienes que escribir cada título antes de girar. Aquí la lista ya viene llena: ${disneyCount("Disney animation")} películas de animación de Disney, ${disneyCount("Live action")} de acción real, ${disneyCount("Pixar")} de Pixar, ${disneyCount("Marvel Studios")} de Marvel Studios y ${disneyCount("Star Wars")} de Star Wars.`,
         ],
       },

@@ -178,6 +178,15 @@ The seven-language product release supersedes the shared-screen and English redi
 
 Owner-approved exceptions to the safety rules above, newest first.
 
+- **2026-12-26, Spanish, French, Italian and Korean keyword and structure check (owner in chat, ANI-124):**
+  - **Volumes:** targets in the four languages were refreshed from an exact Keyword Planner pull on 26 Dec 2026 (es: Spain, Mexico, Argentina, Colombia, Chile, Peru; fr: France, Belgium, Switzerland; it: Italy; ko: South Korea).
+  - **Changed targets, titles and H1s (URLs unchanged):** `/es/app-para-ver-peliculas-juntos` "app para ver películas con amigos" (880; "juntos" 140); `/es/herramientas/pelicula-aleatoria-disney` "ruleta de películas de Disney" (390; "ruleta Disney" 110); `/fr/netflix-sur-discord` "comment stream netflix sur discord" (480; without "comment" 110); `/fr/prime-video-watch-party` "watch party Prime Video" (110; the other order 50); `/fr/disney-plus-watch-party` and `/it/disney-plus-watch-party` "watch party Disney Plus" (50 and 40; the other order 20). `/ko` title targets "같이보기" (320) and "워치파티" (90), so "애니 같이보기" belongs to the Crunchyroll hub alone.
+  - **Hub questions:** the three generic questions repeated on every es, it and ko hub are gone; each page gets the English page's own questions. Spanish and Italian Crunchyroll get a troubleshooting section. The es, it and ko homepages get the three watch party and Teleparty questions French has.
+  - **Tools:** es, it and ko tool pages get the "Related" list, and the tools and guides lists use each page's own search as anchor.
+  - **German (same day):** exact volumes for Germany, Austria and Switzerland confirm the targets, so no German title, H1 or URL changed. Prime Video and Disney+ answer their own questions; Crunchyroll gets troubleshooting, the Discord guide the Go Live steps, Hulu three questions, and the homepage two. Tools get the "Related" list, and more pages link to `/de/watchparty-app`, which Google hadn't found.
+  - **On-page check:** reads Hangul service names on Korean pages and doesn't ask them for HBO Max or Hulu, which aren't sold in South Korea.
+  - **Rollback:** revert the commit.
+
 - **2026-12-26, Portuguese and French pages aligned with the English ones (owner in chat, ANI-124):**
   - **Hub questions:** the three generic questions repeated on every pt-BR and fr hub are gone. Each hub answers its own, as the English hubs do.
   - **pt-BR hubs:** Prime Video, Disney+, HBO Max, YouTube and Crunchyroll get a troubleshooting section, and YouTube an extension section. French Crunchyroll gets troubleshooting too.
