@@ -178,21 +178,16 @@ async function verifyPlatformCopy(stagingCookie) {
     const page = await fetchManual(path, { headers });
     assertStatus(page, 200, path);
     const html = await assertTextIncludes(page, allowance, path);
-    if (path === "/it/prezzi" && !["OFFERTA DI NATALE", "4,99", "7,99"].every(text => html.includes(text))) {
-      throw new Error(path + ": missing Italian monthly offer");
-    }
-    if (path === "/ko/pricing" && !["연말 특별 할인", "4.99", "7.99"].every(text => html.includes(text))) {
-      throw new Error(path + ": missing Korean monthly offer");
-    }
-    if (path === "/fr/tarifs" && !["OFFRE DE NOËL", "4,99", "7,99"].every(text => html.includes(text))) {
-      throw new Error(path + ": missing French monthly offer");
-    }
-    if (path === "/es/precios" && !["OFERTA DE NAVIDAD", "4,99", "7,99"].every(text => html.includes(text))) {
-      throw new Error(path + ": missing Spanish monthly offer");
-    }
-    if (path === "/de/preise" && !["WEIHNACHTSANGEBOT", "4,99", "7,99"].every(text => html.includes(text))) {
-      throw new Error(path + ": missing German monthly offer");
-    }
+    const labels = {
+      "/it/prezzi": "OFFERTA DI NATALE", "/ko/pricing": "연말 특별 할인",
+      "/fr/tarifs": "OFFRE DE NOËL", "/es/precios": "OFERTA DE NAVIDAD",
+      "/de/preise": "WEIHNACHTSANGEBOT",
+    };
+    if (labels[path] && !html.includes(labels[path]))
+      throw new Error(path + ": missing localized monthly offer");
+    // Shared HTML must not pin a visitor to the language's old currency.
+    if (/class="pricing-plans__amount">[^<]*\d/.test(html))
+      throw new Error(path + ": regional price leaked into cached HTML");
     if (path === "/de/preise" && /20 Min(?:uten|\.) (?:pro|am) Tag/i.test(html)) {
       throw new Error(path + ": outdated daily allowance in the German pricing table");
     }
@@ -204,9 +199,16 @@ async function verifyPlatformCopy(stagingCookie) {
   const homeHtml = await home.text();
   const app = [...homeHtml.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
     .map(match => JSON.parse(match[1])).find(schema => schema["@type"] === "SoftwareApplication");
-  for (const [name, price] of [["AniDachi Plus", "4.99"], ["AniDachi Pro", "7.99"]]) {
-    if (!app?.offers?.offers?.some(offer => offer.name === name && offer.price === price && offer.priceCurrency === "USD")) {
-      throw new Error("Missing published monthly price for " + name);
+  for (const [currency, plus, pro] of [
+    ["USD", "4.99", "7.99"], ["EUR", "4.99", "7.99"], ["BRL", "29.00", "49.00"],
+  ]) {
+    for (const [name, price] of [["AniDachi Plus", plus], ["AniDachi Pro", pro]]) {
+      const offer = app?.offers?.find(item => item.name === name && item.priceCurrency === currency);
+      const regions = currency === "USD" ? offer?.ineligibleRegion : offer?.eligibleRegion;
+      const count = { USD: 22, EUR: 21, BRL: 1 }[currency];
+      if (offer?.price !== price || regions?.length !== count ||
+          regions.includes("BR") !== (currency !== "EUR") || regions.includes("DE") !== (currency !== "BRL"))
+        throw new Error("Incorrect regional monthly price for " + name + " " + currency);
     }
   }
   const llms = await fetchManual("/llms.txt", { headers });
