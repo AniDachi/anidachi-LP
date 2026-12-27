@@ -169,6 +169,7 @@ async function verifyPlatformCopy(stagingCookie) {
   }
   for (const [path, allowance] of [
     ["/pricing", "Free includes 30 minutes a day"],
+    ["/pt-br/planos", "Planos e preços do AniDachi"],
     ["/it/prezzi", "Free include 30 minuti al giorno"],
     ["/ko/pricing", "Free에서는 하루 30분"],
     ["/fr/tarifs", "Free inclut 30 minutes par jour"],
@@ -178,13 +179,19 @@ async function verifyPlatformCopy(stagingCookie) {
     const page = await fetchManual(path, { headers });
     assertStatus(page, 200, path);
     const html = await assertTextIncludes(page, allowance, path);
-    const labels = {
-      "/it/prezzi": "OFFERTA DI NATALE", "/ko/pricing": "연말 특별 할인",
-      "/fr/tarifs": "OFFRE DE NOËL", "/es/precios": "OFERTA DE NAVIDAD",
-      "/de/preise": "WEIHNACHTSANGEBOT",
+    // PricingSelection streams a translated fallback. The sale label and
+    // regional amounts only mount after hydration and the private offer read.
+    const headings = {
+      "/pricing": "Watch together. Choose your plan.",
+      "/pt-br/planos": "Assista com amigos. Escolha seu plano.",
+      "/it/prezzi": "Scegli il tuo piano",
+      "/ko/pricing": "같이 볼 요금제를 선택하세요.",
+      "/fr/tarifs": "Choisis ta formule",
+      "/es/precios": "Ve videos con tus amigos. Elige tu plan.",
+      "/de/preise": "Gemeinsam schauen. Tarif wählen.",
     };
-    if (labels[path] && !html.includes(labels[path]))
-      throw new Error(path + ": missing localized monthly offer");
+    if (!html.includes(headings[path]) || !html.includes("pricing-plans__grid"))
+      throw new Error(path + ": missing localized pricing section");
     // Shared HTML must not pin a visitor to the language's old currency.
     if (/class="pricing-plans__amount">[^<]*\d/.test(html))
       throw new Error(path + ": regional price leaked into cached HTML");
