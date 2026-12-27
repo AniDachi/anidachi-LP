@@ -1,3 +1,4 @@
+import { regionalCurrency } from "@/lib/pricing-region";
 import { requestLanguageFromHeaders } from "@/lib/locale/server";
 import { browserTrialDenied } from "@/lib/anidachi-auth/trial-abuse-offer";
 import { randomUUID } from "node:crypto";
@@ -107,8 +108,14 @@ export async function POST(request: NextRequest) {
 				{ error: "Review the yearly price before checkout." },
 				{ status: 400 },
 			);
-		// The client selects a published catalog. Only the server chooses Stripe IDs.
-		const currency = (body.expectedPrice as { currency?: unknown } | undefined)?.currency === "brl" ? "brl" : "usd";
+		// A submitted price confirms what was displayed, never which market to use.
+		const currency = regionalCurrency(request.headers);
+		const shown = (body.expectedPrice as { currency?: unknown } | null)?.currency;
+		if ((body.expectedPrice !== undefined || currency !== "usd") && shown !== currency)
+			return NextResponse.json(
+				{ error: "Review the subscription price before continuing." },
+				{ status: 409 },
+			);
 		const priceId = stripePriceIdForPlanCode(planCode, billingPeriod, currency);
 		if (!priceId) {
 			return NextResponse.json(
@@ -151,13 +158,13 @@ export async function POST(request: NextRequest) {
 			billingPeriod,
 		};
 		// Persist the language alongside the reservation so retries keep identical Stripe parameters.
-		attributionMeta.siteLocale = currency === "brl" ? "pt-BR" : requestLanguageFromHeaders(request.headers);
+		attributionMeta.siteLocale = requestLanguageFromHeaders(request.headers);
 		// Freeze the return route with new reservations only. Retrying an old
 		// checkout must not change Stripe's idempotency parameters.
-		if (["de", "es", "fr", "it", "ko"].includes(attributionMeta.siteLocale)) {
+		if (["de", "es", "fr", "it", "ko", "pt-BR", "en"].includes(attributionMeta.siteLocale)) {
 			attributionMeta.pricingReturn = attributionMeta.siteLocale + "_v1";
 		}
-		if (currency === "brl") attributionMeta.billingCurrency = "brl";
+		attributionMeta.billingCurrency = currency;
         if (seoLandingPath) attributionMeta.seoLandingPath = seoLandingPath;
 		if (checkoutPagePath) attributionMeta.checkoutPagePath = checkoutPagePath;
 		if (seoReferrer) attributionMeta.seoReferrer = seoReferrer;

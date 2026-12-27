@@ -60,6 +60,7 @@ async function mount(
 		value: typeof offer,
 		init?: RequestInit,
 	) => Response | Promise<Response>,
+	language?: "en" | "pt-BR" | "de",
 ) {
 	const providedFetch = globalThis.fetch;
 	let latestOffer = offer;
@@ -92,13 +93,9 @@ async function mount(
 	const el = document.createElement("div");
 	document.body.append(el);
 	root = createRoot(el);
-	await act(async () =>
-		root!.render(
-			React.createElement<NonNullable<Parameters<typeof Pricing>[0]>>(Pricing, {
-				...props,
-			}),
-		),
-	);
+	const children = React.createElement<NonNullable<Parameters<typeof Pricing>[0]>>(Pricing, props);
+	await act(async () => root!.render(language
+		? jsx(RequestLanguage, { value: language, children }) : children));
 	return el;
 }
 test("eligible Free sees card-required trial and cannot mistake Free for hosting", async () => {
@@ -210,10 +207,9 @@ function plusButton(el: HTMLElement) {
 	return button;
 }
 
-test("public monthly and annual plans render without any server catalog", async () => {
+test("public plans use the regional price even if the account offer is unavailable", async () => {
 	const html = renderToStaticMarkup(React.createElement(Pricing));
-	assert.match(html, /\$7\.99/);
-	assert.match(html, /\$14\.99/);
+	assert.doesNotMatch(html, /\$\d|€|R\$/);
 	assert.match(html, /Yearly/);
 	assert.match(html, /Loading options for Plus/);
 	assert.doesNotMatch(
@@ -221,7 +217,7 @@ test("public monthly and annual plans render without any server catalog", async 
 		/Try 3 days free|One offer per account|Card required/,
 	);
 	assert.doesNotMatch(html, /Renews at/);
-	globalThis.fetch = async () => Response.json({}, { status: 503 });
+	globalThis.fetch = async () => Response.json({ currency: "usd" }, { status: 503 });
 	const el = await mount();
 	assert.equal(el.querySelector('[role="alert"]'), null);
 	assert.equal(plusButton(el).disabled, false);
@@ -303,7 +299,7 @@ test("availability errors appear only after purchase intent and can be retried",
 		if (String(url) === "/api/billing/offer")
 			return available
 				? Response.json({ ...offer, yearlyPrices })
-				: Response.json({}, { status: 503 });
+				: Response.json({ currency: "usd" }, { status: 503 });
 		checkouts++;
 		return Response.json({ url: "https://checkout.stripe.com/recovered" });
 	};
@@ -324,7 +320,7 @@ test("availability errors appear only after purchase intent and can be retried",
 	assert.equal(window.location.href, "https://checkout.stripe.com/recovered");
 });
 
-test("slow initial availability keeps prices and one neutral pending button until explicit confirmation", async () => {
+test("slow initial availability defers prices and one neutral pending button until explicit confirmation", async () => {
 	const lookup = deferred<Response>();
 	const urls: string[] = [];
 	globalThis.fetch = async (url) => {
@@ -334,7 +330,7 @@ test("slow initial availability keeps prices and one neutral pending button unti
 			: Response.json({ url: "https://checkout.stripe.com/slow-lookup" });
 	};
 	const el = await mount();
-	assert.match(el.textContent!, /\$7\.99/);
+	assert.doesNotMatch(el.textContent!, /\$\d|€|R\$/);
 	assert.equal(plusButton(el).disabled, true);
 	await act(async () => {
 		plusButton(el).click();
@@ -401,30 +397,43 @@ test("an expired offer refresh cannot turn a trial click into a paid subscriptio
 	assert.match(plusButton(el).textContent!, /Subscribe to Plus/);
 });
 
-test("server-rendered pricing shows published prices before the account request", () => {
-	const html = renderToStaticMarkup(
-		React.createElement<NonNullable<Parameters<typeof Pricing>[0]>>(
-			Pricing,
-			{},
-		),
-	);
-	assert.match(html, /\$7\.99/);
-	assert.match(html, /\$14\.99/);
-	assert.match(html, /Loading options for Plus/);
-	assert.doesNotMatch(html, /Continue with|Try 3 days free/);
-	assert.match(html, /HOLIDAY DEAL/);
-	assert.match(html, /class="pricing-plans__amount">\$4\.99</);
-	assert.match(html, /class="pricing-plans__amount">\$7\.99</);
+test("cached pricing HTML never flashes a different market before the offer arrives", () => {
+	for (const initialPeriod of ["monthly", "yearly"] as const) {
+		const html = renderToStaticMarkup(
+			React.createElement<NonNullable<Parameters<typeof Pricing>[0]>>(Pricing, { initialPeriod }),
+		);
+		assert.match(html, /Loading options for Plus/);
+		assert.doesNotMatch(html, /\$\d|€|R\$|Pix Automático|Continue with|Try 3 days free/);
+	}
 });
 
-test("Brazilian cards show the regular and promotional totals before account data loads", () => {
+test("country sets the price and language only formats it, including Pix in Brazil", async () => {
+	const { regionalPrices } = await import("./pricing-tiers");
+	for (const [language, currency] of [
+		["pt-BR", "brl"], ["en", "brl"], ["pt-BR", "eur"], ["en", "eur"], ["de", "usd"],
+	] as const) {
+		const { monthly, yearly } = regionalPrices[currency];
+		globalThis.fetch = async (path) => {
+			assert.equal(String(path), "/api/billing/offer");
+			return Response.json({ ...offer, prices: monthly, yearlyPrices: yearly });
+		};
+		const el = await mount({}, undefined, undefined, language);
+		for (const plan of ["plus", "pro"] as const) {
+			const amount = new Intl.NumberFormat(language, { style: "currency", currency }).format(monthly[plan].unitAmount / 100);
+			assert.ok(el.textContent!.includes(amount), language + " " + amount);
+		}
+		assert.equal(el.textContent!.includes("Pix Automático"), currency === "brl");
+		if (currency === "eur") assert.equal(el.querySelectorAll("del").length, 0);
+		await act(async () => root!.unmount());
+		root = null;
+	}
+});
+
+test("Brazilian cards show regular and promotional totals after the regional offer", async () => {
+	const { monthly, yearly } = (await import("./pricing-tiers")).regionalPrices.brl;
+	globalThis.fetch = async () => Response.json({ ...offer, prices: monthly, yearlyPrices: yearly });
 	for (const initialPeriod of ["monthly", "yearly"] as const) {
-		const html = renderToStaticMarkup(jsx(RequestLanguage, {
-			value: "pt-BR",
-			children: React.createElement<NonNullable<Parameters<typeof Pricing>[0]>>(Pricing, { initialPeriod }),
-		} satisfies React.ComponentProps<typeof RequestLanguage>));
-		const page = document.createElement("div");
-		page.innerHTML = html;
+		const page = await mount({ initialPeriod }, undefined, undefined, "pt-BR");
 		assert.equal(page.querySelector(".pricing-plans__sale")?.textContent, "OFERTA DE NATAL");
 		assert.match(page.textContent!, /Pix Automático/);
 		const pairs = Array.from(page.querySelectorAll(".pricing-plans__sale-price"), pair => {
@@ -440,20 +449,9 @@ test("Brazilian cards show the regular and promotional totals before account dat
 		assert.deepEqual(pairs, initialPeriod === "monthly"
 			? [["R$ 49,00", "R$ 29,00"], ["R$ 89,00", "R$ 49,00"]]
 			: [["R$ 588,00", "R$ 290,00"], ["R$ 1.068,00", "R$ 490,00"]]);
+		await act(async () => root!.unmount());
+		root = null;
 	}
-});
-
-test("published yearly pricing is present in server HTML before account availability loads", () => {
-	const html = renderToStaticMarkup(
-		React.createElement<NonNullable<Parameters<typeof Pricing>[0]>>(
-			Pricing,
-			{ initialPeriod: "yearly" },
-		),
-	);
-	assert.match(html, /\$95\.88/);
-	assert.match(html, /\$179\.88/);
-	assert.match(html, /Loading options for Plus/);
-	assert.doesNotMatch(html, /Continue with|Try 3 days free/);
 });
 
 test("returning to the tab keeps prices visible while account availability is rechecked", async () => {
@@ -575,8 +573,8 @@ test("monthly selection is present in the initial pricing render without annual 
 			initialPeriod: "monthly",
 		}),
 	);
-	assert.match(html, /\$7\.99/);
-	assert.doesNotMatch(html, /\$95\.88|Billed.*year/);
+	assert.match(html, /Monthly/);
+	assert.doesNotMatch(html, /\$\d|€|R\$|Billed.*year/);
 });
 
 test("returning after an account change supersedes the initial pending lookup", async () => {
@@ -747,7 +745,7 @@ test("explicit annual selection stays yearly and submits the verified full yearl
 
 test("published amounts remain visible without granting trial during an outage", async () => {
 	globalThis.fetch = async () =>
-		Response.json({ error: "unavailable" }, { status: 503 });
+		Response.json({ error: "unavailable", currency: "usd" }, { status: 503 });
 	const el = await mount({});
 	assert.match(el.textContent!, /\$7\.99/);
 	await act(async () => periodButton(el, "Yearly").click());
@@ -1162,13 +1160,9 @@ test("a confirmed hosting-policy change replaces the Free20 catalog", async () =
 	assert.match(free.textContent!, /Join friends/);
 });
 
-test("German cards and limits use the common checkout and keep USD pricing", () => {
-	const html = renderToStaticMarkup(jsx(RequestLanguage, {
-		value: "de",
-		children: React.createElement<NonNullable<Parameters<typeof Pricing>[0]>>(Pricing, { showPlanMatrix: true }),
-	} satisfies React.ComponentProps<typeof RequestLanguage>));
-	const page = document.createElement("div");
-	page.innerHTML = html;
+test("German cards and limits can display the same USD checkout outside the euro area", async () => {
+	globalThis.fetch = async () => Response.json({ ...offer, ownerUserId: null, action: "sign_in" });
+	const page = await mount({ showPlanMatrix: true }, undefined, undefined, "de");
 	assert.match(page.textContent!, /WEIHNACHTSANGEBOT/);
 	assert.match(page.textContent!, /4,99\s*\$/);
 	assert.match(page.textContent!, /Tarife im Überblick/);

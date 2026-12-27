@@ -1,3 +1,4 @@
+import { regionalCurrency } from "../pricing-region";
 import { jwtKeys } from "./service-keys";
 import { type NextRequest, NextResponse } from "next/server";
 import { BILLING_OWNER_HEADER } from "../billing-view";
@@ -97,7 +98,7 @@ export function createTrialOfferHandler(deps: Deps = {}) {
 				))
 			)
 				return json({ error: "Please wait a moment and try again." }, 429);
-			const getOffer = deps.getOffer ?? getPricingOffer;
+			const getOffer = deps.getOffer ?? ((id: string) => getPricingOffer(id, undefined, regionalCurrency(request.headers)));
 			let offer = await getOffer(owner);
 			if (offer.ownerUserId !== owner) throw new Error("Account mismatch");
 			if (

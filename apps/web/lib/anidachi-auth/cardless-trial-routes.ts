@@ -1,3 +1,4 @@
+import { regionalCurrency } from "../pricing-region";
 import { jwtKeys } from "./service-keys";
 import { CardlessTrialError } from "./cardless-trial";
 import type { TrialAbuseMarkers } from "./trial-abuse";
@@ -59,24 +60,24 @@ function createCardlessTrialHandler(
 	action: "start" | "recover",
 	deps: StartDeps,
 ) {
-	let service: ReturnType<typeof cardlessTrialService> | undefined;
-	const start =
-		deps.start ??
-		((
-			userId: string,
-			input: TrialStartInput,
-			resolveMarkers?: () => Promise<TrialAbuseMarkers>,
-		) => {
-			if (!service) service = cardlessTrialService();
-			return service.startCardlessTrial(userId, input, resolveMarkers);
-		});
-	const recover =
-		deps.recover ??
-		((userId: string, operationId?: string) => {
-			if (!service) service = cardlessTrialService();
-			return service.recoverCardlessTrial(userId, operationId);
-		});
 	return async (request: NextRequest) => {
+		let service: ReturnType<typeof cardlessTrialService> | undefined;
+		const start =
+			deps.start ??
+			((
+				userId: string,
+				input: TrialStartInput,
+				resolveMarkers?: () => Promise<TrialAbuseMarkers>,
+			) => {
+				if (!service) service = cardlessTrialService(undefined, regionalCurrency(request.headers));
+				return service.startCardlessTrial(userId, input, resolveMarkers);
+			});
+		const recover =
+			deps.recover ??
+			((userId: string, operationId?: string) => {
+				if (!service) service = cardlessTrialService();
+				return service.recoverCardlessTrial(userId, operationId);
+			});
 		const json = (
 			body: unknown,
 			status: number,

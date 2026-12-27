@@ -16,7 +16,7 @@ import {
 	type CheckoutSelection,
 } from "@/lib/checkout-selection";
 import { useSiteLanguage, useSiteHref } from "@/components/site-language";
-import { publishedPricing } from "@/lib/pricing-tiers";
+import { pricingForCurrency } from "@/lib/pricing-tiers";
 import type { PricingOffer } from "@/lib/pricing-offer";
 import { getSeoAttributionFields } from "@/lib/seo-landing-path";
 import { trackConversion } from "@/lib/conversion-events";
@@ -45,6 +45,7 @@ type Stage =
 	| "verification"
 	| "error";
 type Confirmation = {
+	currency?: string;
 	owner: string;
 	action: PricingOffer["action"];
 	mode: PricingOffer["trialMode"];
@@ -64,11 +65,11 @@ export function CheckoutContinuation({
 	const label = plan === "plus" ? "Plus" : "Pro";
 	const locale = useSiteLanguage();
 	const href = useSiteHref();
-	const price = publishedPricing(locale)[billing][plan];
-	const amount = new Intl.NumberFormat(locale, {
+	const [displayPrice, setDisplayPrice] = useState<{currency: string; unitAmount: number} | null>(null);
+	const amount = displayPrice ? new Intl.NumberFormat(locale, {
 		style: "currency",
-		currency: price.currency,
-	}).format(price.unitAmount / 100);
+		currency: displayPrice.currency,
+	}).format(displayPrice.unitAmount / 100) : "—";
 	const period = billing === "yearly" ? tr("year") : tr("month");
 	const [stage, setStage] = useState<Stage>("checking");
 	const [message, setMessage] = useState("");
@@ -168,7 +169,7 @@ export function CheckoutContinuation({
 			};
 			try {
 				const started = Date.now();
-				const response = await fetch(price.currency === "brl" ? "/api/billing/offer?currency=brl" : "/api/billing/offer", {
+				const response = await fetch("/api/billing/offer", {
 					cache: "no-store",
 					signal: AbortSignal.any([abort.signal, AbortSignal.timeout(15_000)]),
 				});
@@ -311,11 +312,12 @@ export function CheckoutContinuation({
 					);
 				if (offer.action !== "trial" && offer.action !== "subscribe")
 					throw new Error(tr("We could not confirm your subscription options."));
+				const price = pricingForCurrency(offer.prices?.plus?.currency)?.[billing][plan];
 				const verifiedPrice = (
 					billing === "yearly" ? offer.yearlyPrices : offer.prices
 				)?.[plan];
 				if (
-					!verifiedPrice ||
+					!price || !verifiedPrice ||
 					verifiedPrice.unitAmount !== price.unitAmount ||
 					verifiedPrice.currency.toLowerCase() !== price.currency
 				) {
@@ -323,8 +325,16 @@ export function CheckoutContinuation({
 						tr("Checkout for this price is temporarily unavailable. Please try again later."),
 					);
 				}
+				setDisplayPrice(price);
+				if (confirmed && !becamePaid && confirmed.currency !== price.currency) {
+					setConfirmation({ ...confirmed, currency: price.currency });
+					setStage(offer.action === "subscribe" ? "subscribe" : "trial");
+					setMessage(tr("The offer changed. Please review the current terms again."));
+					return;
+				}
 				if (becamePaid) {
 					setConfirmation({
+						currency: price.currency,
 						owner: offer.ownerUserId,
 						action: "subscribe",
 						mode: offer.trialMode,
@@ -348,6 +358,7 @@ export function CheckoutContinuation({
 						reviewedCardless.current)
 				) {
 					setConfirmation({
+						currency: price.currency,
 						owner: offer.ownerUserId,
 						action: offer.action,
 						mode: offer.trialMode,
@@ -485,7 +496,7 @@ export function CheckoutContinuation({
 				}
 			}
 		},
-		[tr, plan, billing, confirmTrial, onboarding, price],
+		[tr, plan, billing, confirmTrial, onboarding],
 	);
 
 	useEffect(() => {

@@ -98,15 +98,15 @@ test("explicit Free20 matrix is separate from legacy and unknown offers stay neu
 });
 
 test("yearly offers charge ten promotional months and compare with twelve regular months", async () => {
-	const { publishedPricing, comparisonPrice } = await import("./pricing-tiers");
-	assert.deepEqual(publishedPricing("de"), publishedPricing("en"));
-	for (const [locale, currency, tier, monthly, annual, regular, comparison] of [
-		["en", "usd", "plus", 499, 4990, 799, 9588],
-		["en", "usd", "pro", 799, 7990, 1499, 17988],
-		["pt-BR", "brl", "plus", 2900, 29000, 4900, 58800],
-		["pt-BR", "brl", "pro", 4900, 49000, 8900, 106800],
+	const { regionalPrices, comparisonPrice } = await import("./pricing-tiers");
+	assert.equal(regionalPrices.eur.yearly.pro.unitAmount, 7990);
+	for (const [currency, tier, monthly, annual, regular, comparison] of [
+		["usd", "plus", 499, 4990, 799, 9588],
+		["usd", "pro", 799, 7990, 1499, 17988],
+		["brl", "plus", 2900, 29000, 4900, 58800],
+		["brl", "pro", 4900, 49000, 8900, 106800],
 	] as const) {
-		const prices = publishedPricing(locale);
+		const prices = regionalPrices[currency];
 		assert.deepEqual(prices.monthly[tier], { currency, unitAmount: monthly });
 		assert.deepEqual(prices.yearly[tier], { currency, unitAmount: annual });
 		assert.deepEqual(comparisonPrice("monthly", tier, prices.monthly[tier]), { currency, unitAmount: regular });

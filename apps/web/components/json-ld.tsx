@@ -1,9 +1,10 @@
+import { euroArea } from "@/lib/pricing-region";
 import { localizedPath } from "@/lib/hreflang";
 import type { SiteLanguage } from "@/lib/locale/site";
 import { getSeoSiteOrigin } from "@/lib/site-url";
 import { CHROME_WEB_STORE_URL } from "@/lib/install-cta";
 import { homePlatformsFor, platformLabel } from "@/lib/home-platforms";
-import { publishedPricing } from "@/lib/pricing-tiers";
+import { regionalPrices } from "@/lib/pricing-tiers";
 import { PRICING_FREE20_SUMMARY } from "@/lib/pricing-copy";
 import { WATCH_PARTY_FEATURES } from "@/lib/product-facts";
 import { PUBLIC_SOCIAL_LINKS } from "@/lib/public-social-links";
@@ -112,7 +113,6 @@ const appCopy = {
 };
 
 export function SoftwareApplicationJsonLd({locale = "en"}: {locale?: SiteLanguage} = {}) {
-  const {plus, pro} = publishedPricing(locale).monthly;
   const pricingPath = localizedPath("/pricing", locale);
   const siteUrl = getSeoSiteOrigin();
   const copy = appCopy[locale];
@@ -127,42 +127,26 @@ export function SoftwareApplicationJsonLd({locale = "en"}: {locale?: SiteLanguag
     installUrl: CHROME_WEB_STORE_URL,
     description: copy.description,
     url: locale === "en" ? siteUrl : siteUrl + localizedPath("/", locale),
-    offers: {
-      "@type": "AggregateOffer",
-      priceCurrency: plus.currency.toUpperCase(),
-      lowPrice: "0",
-      highPrice: (pro.unitAmount / 100).toFixed(2),
-      offerCount: 3,
-      offers: [
-        {
-          "@type": "Offer",
-          name: "AniDachi Free",
-          description: copy.free,
-          price: "0",
-          priceCurrency: plus.currency.toUpperCase(),
-          availability: "https://schema.org/InStock",
-          url: `${siteUrl}/login`,
-        },
-        {
-          "@type": "Offer",
-          name: "AniDachi Plus",
-          description: copy.monthly("Plus"),
-          price: (plus.unitAmount / 100).toFixed(2),
-          priceCurrency: plus.currency.toUpperCase(),
-          availability: "https://schema.org/InStock",
-          url: `${siteUrl}${pricingPath}`,
-        },
-        {
-          "@type": "Offer",
-          name: "AniDachi Pro",
-          description: copy.monthly("Pro"),
-          price: (pro.unitAmount / 100).toFixed(2),
-          priceCurrency: plus.currency.toUpperCase(),
-          availability: "https://schema.org/InStock",
-          url: `${siteUrl}${pricingPath}`,
-        },
-      ],
-    },
+    // Static, identical catalogs on every translation. No visitor-specific HTML cache.
+    offers: Object.values(regionalPrices).flatMap(({ monthly: { plus, pro } }) => {
+      const region = plus.currency === "usd"
+        ? { ineligibleRegion: ["BR", ...euroArea] }
+        : { eligibleRegion: plus.currency === "brl" ? ["BR"] : [...euroArea] };
+      return [
+        { name: "Free", amount: 0 },
+        { name: "Plus", amount: plus.unitAmount },
+        { name: "Pro", amount: pro.unitAmount },
+      ].map(({ name, amount }) => ({
+        "@type": "Offer",
+        name: "AniDachi " + name,
+        description: amount ? copy.monthly(name) : copy.free,
+        price: (amount / 100).toFixed(2),
+        priceCurrency: plus.currency.toUpperCase(),
+        availability: "https://schema.org/InStock",
+        url: siteUrl + (amount ? pricingPath : "/login"),
+        ...region,
+      }));
+    }),
   };
   return <JsonLd data={data} />;
 }

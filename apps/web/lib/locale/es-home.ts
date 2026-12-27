@@ -1,16 +1,12 @@
 import { getPlanPolicy } from "@anidachi/protocol";
 import { homePlatformList } from "../home-platforms";
-import { formatMonthlyPrice } from "../billing-view";
-import { publishedPricing } from "../pricing-tiers";
-import { translator } from "./messages";
 
-const monthly = publishedPricing("es").monthly;
 export const esFree = "Free incluye 30 minutos al día como anfitrión para un máximo de " + getPlanPolicy("free").maxParticipants + " personas, incluyéndote. Con Plus y Pro no hay límite diario de tiempo.";
 export const esPricingFAQ = [
   { question: "¿Puedo usar AniDachi gratis?", answer: esFree + " Tus amigos se unen gratis y no necesitas una tarjeta para usar Free." },
   { question: "¿Cómo se cuentan los minutos?", answer: "El tiempo empieza a contar cuando hay al menos un invitado contigo y sigue contando si pausas el video. Esperar a solas no consume minutos. El tiempo se comparte entre tus salas, se renueva a las 00:00 UTC y no se acumula." },
   { question: "¿Cuántas personas pueden entrar?", answer: "El límite incluye al anfitrión. Free admite hasta 4 personas, Plus hasta " + getPlanPolicy("plus").maxParticipants + " y Pro hasta " + getPlanPolicy("pro").maxParticipants + ". El plan del anfitrión determina la capacidad." },
-  { question: "¿Cuánto cuesta cada plan al mes?", answer: "Con la " + translator("es")("HOLIDAY DEAL") + ", Plus cuesta " + formatMonthlyPrice(monthly.plus, "es") + " al mes y Pro cuesta " + formatMonthlyPrice(monthly.pro, "es") + " al mes. Los precios están en dólares estadounidenses. Stripe muestra el total y los impuestos antes de confirmar." },
+  { question: "¿Cuánto cuesta cada plan al mes?", answer: "El precio mensual de Plus y Pro depende del país. Consulta los planes para ver el importe en tu moneda de pago. Stripe muestra el total antes de confirmar.", },
   { question: "¿Qué pasa con mi historial si vuelvo a Free?", answer: "Puedes consultar, reanudar y borrar lo que ya habías guardado. Necesitas tu propio plan Plus o Pro para registrar nuevos avances o editarlos." },
   { question: "¿Cómo cancelo la renovación?", answer: "Abre Cuenta → Suscripción y selecciona Cancelar renovación. Conservas el acceso hasta que termine el periodo actual." },
   { question: "¿Todos necesitan acceso a la plataforma?", answer: "Sí. Cada persona reproduce el mismo título desde su cuenta. AniDachi no incluye suscripciones de streaming." },

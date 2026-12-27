@@ -1,3 +1,4 @@
+import type { BillingCurrency } from "../pricing-region";
 import { jwtKeys } from "./service-keys";
 import { getPricingOffer } from "./pricing-offer";
 import { createStripeClient } from "./stripe-env";
@@ -13,7 +14,7 @@ import {
 	reserveRetention,
 } from "./uninstall-store";
 
-export function uninstallService() {
+export function uninstallService(currency: BillingCurrency = "usd") {
 	const stripe = createStripeClient();
 	const keys = jwtKeys();
 	const encoder = new TextEncoder();
@@ -21,7 +22,10 @@ export function uninstallService() {
 		stripe,
 		secret: encoder.encode(keys.active),
 		alternateSecret: keys.alternate ? encoder.encode(keys.alternate) : undefined,
-		config: uninstallCampaignConfig,
+		config: () => {
+			const config = uninstallCampaignConfig();
+			return currency === "usd" ? config : { ...config, firstCoupon: null };
+		},
 		catalog: (priceId) => readUninstallCatalog(stripe, priceId),
 		purchaseOffer: getPricingOffer,
 		account: readUninstallAccount,

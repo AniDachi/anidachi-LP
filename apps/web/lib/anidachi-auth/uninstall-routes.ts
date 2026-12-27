@@ -1,3 +1,4 @@
+import { regionalCurrency } from "../pricing-region";
 import { limitIdentity } from "./limit-identity";
 import { emitServerEvent } from "../analytics-server-events";
 import { type NextRequest, NextResponse } from "next/server";
@@ -92,7 +93,7 @@ export function createUninstallHandlers(
 				);
 			if (action === "offer")
 				return NextResponse.json(
-					await (deps.service ?? uninstallService()).offer(ownerUserId),
+					await (deps.service ?? uninstallService(regionalCurrency(request.headers))).offer(ownerUserId),
 					{ headers: PRIVATE_HEADERS },
 				);
 			const body = await boundedBody(request);
@@ -152,7 +153,7 @@ export function createUninstallHandlers(
 				!body.revision
 			)
 				throw new UninstallError(400, "Review the current offer first.");
-			const service = deps.service ?? uninstallService();
+			const service = deps.service ?? uninstallService(regionalCurrency(request.headers));
 			if (action === "claim") {
 				if (
 					Object.keys(body).some(

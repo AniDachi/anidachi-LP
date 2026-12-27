@@ -29,7 +29,7 @@ test("wrong mode, inactive, metered, multiyear and malformed prices fail closed"
 		{ livemode: true },
 		{ active: false },
 		{ id: "wrong" },
-		{ currency: "eur" },
+		{ currency: "jpy" },
 		{ unit_amount: 76.7 },
 		{ recurring: { ...annual.recurring!, interval_count: 2 } },
 		{ recurring: { ...annual.recurring!, interval: "month" } },

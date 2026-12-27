@@ -1,3 +1,4 @@
+import { isBillingCurrency, type BillingCurrency } from "./pricing-region";
 import { getPlanPolicy } from "@anidachi/protocol";
 import type { CompareTableRow } from "@/components/responsive-compare-table";
 import type { PricingPrices } from "./pricing-offer";
@@ -13,7 +14,7 @@ const regularMonthlyCents = {
 } as const;
 
 function promotionalPrices(
-  currency: keyof typeof regularMonthlyCents,
+  currency: BillingCurrency,
   monthlyCents: Record<CheckoutTier, number>,
 ): Record<BillingPeriod, PricingPrices> {
   // A full year costs ten promotional months. Keep all totals in minor units.
@@ -35,8 +36,15 @@ export function comparisonPrice(period: BillingPeriod, tier: CheckoutTier, price
   return unitAmount > price.unitAmount ? { currency, unitAmount } : null;
 }
 
-export function publishedPricing(locale: string) {
-  return locale === "pt-BR" ? brazilPrices : PUBLISHED_PRICING;
+export const regionalPrices = {
+  usd: PUBLISHED_PRICING,
+  eur: promotionalPrices("eur", { plus: 499, pro: 799 }),
+  brl: brazilPrices,
+} as const;
+
+// A response selects a published catalog. It cannot invent a purchase amount.
+export function pricingForCurrency(currency: unknown) {
+  return isBillingCurrency(currency) ? regionalPrices[currency] : null;
 }
 
 export const PRICING_PLUS_MONTHLY = PUBLISHED_PRICING.monthly.plus.unitAmount / 100;
