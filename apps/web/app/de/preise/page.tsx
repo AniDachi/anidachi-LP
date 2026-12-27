@@ -77,7 +77,7 @@ const faq = [
   {
     question: "In welcher Währung wird abgerechnet?",
     answer:
-      "Die Preise sind in US-Dollar. Endbetrag, Steuern und Rabatte siehst du im Stripe-Checkout vor der Bestätigung.",
+      "Das hängt von deinem Land ab: in der Eurozone in Euro, in Brasilien in Real, sonst in US-Dollar. Endbetrag, Steuern und Rabatte siehst du im Stripe-Checkout vor der Bestätigung.",
   },
 ];
 
