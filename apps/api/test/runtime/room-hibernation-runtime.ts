@@ -2109,19 +2109,35 @@ describe("RoomDurableObject WebSocket hibernation", () => {
 		const roomNamespace = (env as unknown as { ROOMS: DurableObjectNamespace })
 			.ROOMS;
 		const stub = roomNamespace.get(roomNamespace.idFromName(roomId));
-		const callbackFetch = vi.fn(async (input: RequestInfo | URL) =>
-			String(input).endsWith("/departed")
-				? Response.json({ ok: true, outcome: "departed" })
-				: Response.json({ ok: true, usageFinalized: true }),
-		);
-		stubWebFetch(callbackFetch);
-		const host = await connectRoomClient(stub, {
+		const departures: unknown[] = [];
+		stubWebFetch(async (input, init) => {
+			if (String(input).endsWith("/departed")) {
+				departures.push(JSON.parse(String(init?.body)));
+				return Response.json({ ok: true, outcome: "departed" });
+			}
+			return Response.json({ ok: true, usageFinalized: true });
+		});
+
+		// An HTTP departure can overtake a JOIN sent on the WebSocket.
+		const join = async (params: ConnectParams) => {
+			const client = await connectRoomClient(stub, params);
+			await client.waitFor(
+				(event) =>
+					event.type === "ROOM_SNAPSHOT" &&
+					event.participants.some(
+						(p) => p.id === params.userId && p.participantSessionId === params.sessionId && p.connected !== false,
+					),
+				`joined ${params.userId}`,
+			);
+			return client;
+		};
+		await join({
 			roomId,
 			role: "host",
 			sessionId: "host-session",
 			userId: "host-user",
 		});
-		const firstGuest = await connectRoomClient(stub, {
+		const firstGuest = await join({
 			roomId,
 			role: "member",
 			sessionId: "guest-one-session",
@@ -2144,7 +2160,9 @@ describe("RoomDurableObject WebSocket hibernation", () => {
 			}),
 		).resolves.toMatchObject({ ok: true, outcome: "stale" });
 
-		const secondGuest = await connectRoomClient(stub, {
+		expect(departures).toHaveLength(1);
+
+		const secondGuest = await join({
 			roomId,
 			role: "member",
 			sessionId: "guest-two-session",
@@ -2153,7 +2171,10 @@ describe("RoomDurableObject WebSocket hibernation", () => {
 		secondGuest.close();
 		await waitForRoomRuntime(
 			stub,
-			(value) => value.pendingDisconnect?.records?.[0]?.userId === "guest-two",
+			(value) => {
+				const pending = value.pendingDisconnect?.records?.[0];
+				return pending?.userId === "guest-two" && pending.participantSessionId === "guest-two-session";
+			},
 			"second guest pending close",
 		);
 		await expect(
@@ -2165,11 +2186,10 @@ describe("RoomDurableObject WebSocket hibernation", () => {
 			}),
 		).resolves.toMatchObject({ ok: true, outcome: "departed" });
 		expect((await readRoomRuntime(stub)).pendingDisconnect).toBeNull();
-		expect(
-			callbackFetch.mock.calls.filter(([input]) =>
-				String(input).endsWith("/departed"),
-			),
-		).toHaveLength(2);
+		expect(departures).toMatchObject([
+			{ roomId, userId: "guest-one", participantSessionId: "guest-one-session" },
+			{ roomId, userId: "guest-two", participantSessionId: "guest-two-session" },
+		]);
 		await expect(
 			departParticipant(stub, {
 			roomId,

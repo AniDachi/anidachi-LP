@@ -147,12 +147,15 @@ describe("terminal retry restart and budget", () => {
         expect(calls).toBe(15);
         expect(await terminal(f.stub)).toMatchObject({ attempts: 15, finalizedAt: null, nextAttemptAt: start + 3750000 });
     });
-    it("recovers the first forced source delivery after the initial intent flush is uncertain and eviction", async () => {
+    it.each(["/end", "alarm"])("recovers the first forced source delivery after an uncertain intent flush and eviction via %s", async (trigger) => {
+        // Keep the intent due to the Worker but in the future for workerd's real alarm scheduler.
+        const now = Date.now() + 600_000;
+        vi.spyOn(Date, "now").mockReturnValue(now);
         const f = await fixture();
         const source = {
             schemaVersion: 1,
             attempts: 3,
-            nextAttemptAt: Date.now() + 600_000,
+            nextAttemptAt: now + 600_000,
             callback: {
                 roomId: f.roomId,
                 sourceGeneration: 2,
@@ -181,9 +184,15 @@ describe("terminal retry restart and budget", () => {
         expect(first.status).toBe(502);
         expect(await first.json()).not.toHaveProperty("fencedAt");
         const persisted = await terminal(f.stub);
-        expect(persisted).toMatchObject({ attempts: 0, finalizedAt: null });
+        expect(persisted).toMatchObject({ attempts: 0, finalizedAt: null, nextAttemptAt: now });
+        expect(await runInDurableObject(f.stub, async (_, state) => state.storage.getAlarm())).toBe(now);
         expect(order).toEqual([]);
         await evictDurableObject(f.stub, { webSockets: "hibernate" });
+        if (trigger === "alarm") {
+            expect(await runDurableObjectAlarm(f.stub)).toBe(true);
+            expect(order).toEqual(["source", "ended"]);
+            expect(await terminal(f.stub)).toMatchObject({ attempts: 1, runtimeFinalized: true });
+        }
         const completed = await f.end();
         expect(completed.status).toBe(200);
         expect(await completed.json()).toMatchObject({ webFinalized: true, fencedAt: persisted.fencedAt });
