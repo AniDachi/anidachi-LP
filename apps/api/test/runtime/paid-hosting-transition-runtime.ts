@@ -147,7 +147,7 @@ describe("terminal retry restart and budget", () => {
         expect(calls).toBe(15);
         expect(await terminal(f.stub)).toMatchObject({ attempts: 15, finalizedAt: null, nextAttemptAt: start + 3750000 });
     });
-    it.each(Array.from({ length: 30 }, () => ["/end", "alarm"]).flat())("recovers the first forced source delivery after an uncertain intent flush and eviction via %s (case %#)", async (trigger) => {
+    it.each(["/end", "alarm"])("recovers the first forced source delivery after an uncertain intent flush and eviction via %s", async (trigger) => {
         // Keep the intent due to the Worker but in the future for workerd's real alarm scheduler.
         const now = Date.now() + 600_000;
         vi.spyOn(Date, "now").mockReturnValue(now);

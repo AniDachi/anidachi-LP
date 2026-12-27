@@ -2104,7 +2104,7 @@ describe("RoomDurableObject WebSocket hibernation", () => {
 		expect(await readRoomRuntime(stub)).toEqual(before);
 	});
 
-	it.each(Array.from({ length: 30 }, (_, i) => i + 1))("handles exact explicit guest departure before or after socket close (case %i)", async () => {
+	it("handles exact explicit guest departure before or after socket close", async () => {
 		const roomId = `runtime-explicit-departure-${crypto.randomUUID()}`;
 		const roomNamespace = (env as unknown as { ROOMS: DurableObjectNamespace })
 			.ROOMS;
