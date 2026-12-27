@@ -423,7 +423,30 @@ test("country sets the price and language only formats it, including Pix in Braz
 			assert.ok(el.textContent!.includes(amount), language + " " + amount);
 		}
 		assert.equal(el.textContent!.includes("Pix Automático"), currency === "brl");
-		if (currency === "eur") assert.equal(el.querySelectorAll("del").length, 0);
+		assert.equal(el.querySelectorAll(".pricing-plans__sale-price del").length, 2);
+		await act(async () => root!.unmount());
+		root = null;
+	}
+});
+
+test("euro cards compare the offer with the regular monthly rate for the selected period", async () => {
+	const { monthly, yearly } = (await import("./pricing-tiers")).regionalPrices.eur;
+	globalThis.fetch = async () => Response.json({ ...offer, prices: monthly, yearlyPrices: yearly });
+	for (const initialPeriod of ["monthly", "yearly"] as const) {
+		const page = await mount({ initialPeriod }, undefined, undefined, "de");
+		const pairs = Array.from(page.querySelectorAll(".pricing-plans__sale-price"), pair => {
+			const regular = pair.querySelector("del")!;
+			const label = initialPeriod === "yearly"
+				? `${regular.textContent} für 12 Monate zum regulären Monatspreis`
+				: `Regulär ${regular.textContent}`;
+			assert.equal(regular.getAttribute("aria-label"), label);
+			assert.equal(regular.title, label);
+			return [regular, pair.querySelector(".pricing-plans__amount")!]
+				.map(node => node.textContent!.replace(/\s/g, " "));
+		});
+		assert.deepEqual(pairs, initialPeriod === "monthly"
+			? [["7,99 €", "4,99 €"], ["14,99 €", "7,99 €"]]
+			: [["95,88 €", "49,90 €"], ["179,88 €", "79,90 €"]]);
 		await act(async () => root!.unmount());
 		root = null;
 	}
