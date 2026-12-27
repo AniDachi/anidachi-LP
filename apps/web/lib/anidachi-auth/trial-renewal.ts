@@ -1,3 +1,4 @@
+import { isBillingCurrency, type BillingCurrency } from "../pricing-region";
 import { createHash, randomUUID } from "node:crypto";
 import type Stripe from "stripe";
 import type { BillingPeriod } from "../billing-view";
@@ -101,6 +102,7 @@ export type TrialRenewalDeps = {
 	readPrice(
 		plan: PaidPlanCode,
 		period: BillingPeriod,
+		currency: BillingCurrency,
 	): Promise<{ priceId: string; amount: number; currency: string }>;
 	readPreviewPrice?: TrialRenewalDeps["readPrice"];
 	readSavedCard(
@@ -205,7 +207,7 @@ export function parseTrialRenewalOperation(
 			!o.price_id ||
 			!Number.isSafeInteger(o.amount) ||
 			o.amount! <= 0 ||
-			o.currency !== "usd" ||
+			!isBillingCurrency(o.currency) ||
 			!o.terms_revision ||
 			!o.quote_revision)
 	)
@@ -253,13 +255,18 @@ export function createTrialRenewalService(deps: TrialRenewalDeps) {
 		)
 			throw new TrialRenewalError("unavailable");
 	}
-	async function terms(input: RenewalQuoteInput): Promise<RenewalTerms> {
-		const p = await deps.readPrice(input.planCode, input.billingPeriod);
+	function subscriptionCurrency(sub: Stripe.Subscription) {
+		const currency = sub.items.data[0].price.currency;
+		if (!isBillingCurrency(currency)) throw new TrialRenewalError("unavailable");
+		return currency;
+	}
+	async function terms(input: RenewalQuoteInput, currency: BillingCurrency): Promise<RenewalTerms> {
+		const p = await deps.readPrice(input.planCode, input.billingPeriod, currency);
 		if (
 			!p.priceId ||
 			!Number.isSafeInteger(p.amount) ||
 			p.amount <= 0 ||
-			p.currency !== "usd"
+			p.currency !== currency
 		)
 			throw new TrialRenewalError("unavailable");
 		// Only canonical server-approved fields enter the quote fingerprint. JSON
@@ -280,11 +287,11 @@ export function createTrialRenewalService(deps: TrialRenewalDeps) {
 		};
 	}
 	async function unchanged(o: TrialRenewalOperation) {
-		if (!o.plan_code || !o.billing_period) return false;
+		if (!o.plan_code || !o.billing_period || !isBillingCurrency(o.currency)) return false;
 		const t = await terms({
 			planCode: o.plan_code,
 			billingPeriod: o.billing_period,
-		});
+		}, o.currency);
 		return (
 			t.quoteRevision === o.quote_revision &&
 			t.priceId === o.price_id &&
@@ -651,25 +658,25 @@ export function createTrialRenewalService(deps: TrialRenewalDeps) {
 					(billingPeriod) => ({ planCode, billingPeriod }) as RenewalQuoteInput,
 				),
 			);
-			const [s, options] = await Promise.all([
-				snapshot(c),
-				Promise.all(
-					choices.map(async (choice) => {
-						const p = await (deps.readPreviewPrice ?? deps.readPrice)(
-							choice.planCode,
-							choice.billingPeriod,
-						);
-						if (
-							!p.priceId ||
-							!Number.isSafeInteger(p.amount) ||
-							p.amount <= 0 ||
-							p.currency !== "usd"
-						)
-							throw new TrialRenewalError("unavailable");
-						return { ...choice, amount: p.amount, currency: p.currency };
-					}),
-				),
-			]);
+			const s = await snapshot(c);
+			const currency = subscriptionCurrency(s.sub);
+			const options = await Promise.all(
+				choices.map(async (choice) => {
+					const p = await (deps.readPreviewPrice ?? deps.readPrice)(
+						choice.planCode,
+						choice.billingPeriod,
+						currency,
+					);
+					if (
+						!p.priceId ||
+						!Number.isSafeInteger(p.amount) ||
+						p.amount <= 0 ||
+						p.currency !== currency
+					)
+						throw new TrialRenewalError("unavailable");
+					return { ...choice, amount: p.amount, currency: p.currency };
+				}),
+			);
 			if (s.schedule.status !== "active" || s.sub.status !== "trialing")
 				throw new TrialRenewalError("expired");
 			const card = await savedCard(c, s.sub);
@@ -704,7 +711,7 @@ export function createTrialRenewalService(deps: TrialRenewalDeps) {
 			const s = await snapshot(c);
 			if (s.schedule.status !== "active" || s.sub.status !== "trialing")
 				throw new TrialRenewalError("expired");
-			const t = await terms(input);
+			const t = await terms(input, subscriptionCurrency(s.sub));
 			const o = await deps.reserve(userId, randomUUID(), c, "enable", t);
 			matchContext(c, o);
 			return {

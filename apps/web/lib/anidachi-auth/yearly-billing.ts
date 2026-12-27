@@ -1,3 +1,4 @@
+import { isBillingCurrency } from "../pricing-region";
 import type Stripe from "stripe";
 import { PRODUCT_HUNT_CAMPAIGN } from "./product-hunt-promo";
 import { BillingError } from "./billing";
@@ -115,7 +116,7 @@ export async function yearlyBillingPortal(
 		);
 	const plan = deps.planCode(item.price.id);
 	const currency = item.price.currency;
-	if (currency !== "usd" && currency !== "brl")
+	if (!isBillingCurrency(currency))
 		throw new BillingError(409, "Unsupported subscription currency.");
 	if (currency === "brl") {
 		// A monthly Pix mandate cannot authorize an annual debit or proration.

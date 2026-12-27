@@ -1,3 +1,4 @@
+import { isBillingCurrency } from "../pricing-region";
 import {
 	billingPeriodUnit,
 	type BillingPeriod,
@@ -44,7 +45,7 @@ export function verifiedBillingPrice(
 		!price.recurring ||
 		price.recurring.interval_count !== 1 ||
 		price.recurring.usage_type !== "licensed" ||
-		!["usd", "brl"].includes(price.currency) ||
+		!isBillingCurrency(price.currency) ||
 		!Number.isSafeInteger(price.unit_amount) ||
 		price.unit_amount! < 0 ||
 		price.billing_scheme !== "per_unit" ||

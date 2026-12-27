@@ -46,7 +46,7 @@ export async function verifyCancellationCatalog(stripe: Stripe): Promise<{
 			const productId =
 				typeof price.product === "string" ? price.product : price.product?.id;
 			if (
-				verified.unitAmount <= 0 ||
+				verified.currency !== "usd" || verified.unitAmount <= 0 ||
 				stripePlanCodeForPriceId(price.id) !== plan ||
 				!productId?.trim() ||
 				(typeof price.product !== "string" && price.product?.deleted)
@@ -88,7 +88,7 @@ export async function verifyCancellationCatalog(stripe: Stripe): Promise<{
 				if (
 					!allowed.has(entry.id) ||
 					listedProduct !== productId ||
-					verified.unitAmount <= 0 ||
+					verified.currency !== "usd" || verified.unitAmount <= 0 ||
 					(entry.id === price.id && entry.unit_amount !== price.unit_amount)
 				)
 					throw unavailable();

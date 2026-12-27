@@ -10,7 +10,7 @@ import {
 } from "./trial-renewal";
 
 const USER = "a1000000-0000-4000-8000-000000000001";
-function fixture() {
+function fixture(currency: "usd" | "brl" | "eur" = "usd") {
 	let time = Date.parse("2026-10-11T12:00:00Z");
 	const start = Math.floor(time / 1000),
 		end = start + 259200;
@@ -34,7 +34,7 @@ function fixture() {
 		cancel_at_period_end: false,
 		default_payment_method: null as string | null,
 		collection_method: "charge_automatically",
-		items: { data: [{ price: { id: "price_plus_monthly" }, quantity: 1 }] },
+		items: { data: [{ price: { id: "price_plus_monthly", currency }, quantity: 1 }] },
 	};
 	const schedule = {
 		id: "sched_trial",
@@ -213,10 +213,10 @@ function fixture() {
 			o.payment_source_operation_id = source.id;
 			return structuredClone(o);
 		},
-		readPrice: async (plan, period) => ({
+		readPrice: async (plan, period, confirmedCurrency) => ({
 			priceId: `price_${plan}_${period}`,
 			amount: changedPrice ? 899 : period === "yearly" ? 7670 : 799,
-			currency: "usd",
+			currency: confirmedCurrency,
 		}),
 		reserve: async (user, requestId, context, action, terms) => {
 			const same = [...operations.values()].find(
@@ -840,3 +840,13 @@ for (const replacement of [null, "pm_replacement"])
 			"no new Stripe mutation after the card changed",
 		);
 	});
+
+test("trial renewal preview and reservation use the original Stripe currency", async () => {
+	for (const currency of ["eur", "brl"] as const) {
+		const f = fixture(currency);
+		const preview = await f.service.previewTrialRenewal(USER);
+		assert.ok(preview.options.length && preview.options.every(o => o.currency === currency));
+		const quote = await f.service.quoteTrialRenewal(USER, { planCode: "plus", billingPeriod: "monthly" });
+		assert.equal(quote.currency, currency);
+	}
+});

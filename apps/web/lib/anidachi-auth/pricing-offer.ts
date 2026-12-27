@@ -1,9 +1,10 @@
+import type { BillingCurrency } from "../pricing-region";
 import { readPendingTrialActivation } from "./cardless-trial-status";
 import type { PricingOffer } from "../pricing-offer";
 import { resolveAccountEntitlements } from "./account-entitlements";
 import { db, listSubscriptionsForUser } from "./db";
 import { readPricingPrice } from "./pricing-catalog";
-import { stripePriceIdForPlanCode } from "./stripe-plans";
+import { stripePriceIdForPlanCode, subscribedCurrency } from "./stripe-plans";
 
 const defaults = {
 	pendingActivation: readPendingTrialActivation,
@@ -34,14 +35,27 @@ const defaults = {
 export async function getPricingOffer(
 	userId: string | null,
 	deps = defaults,
-	currency: "usd" | "brl" = "usd",
+	currency: BillingCurrency = "usd",
 ): Promise<PricingOffer> {
+	// Resolve the account currency before reading prices. Travel or a locale
+	// change must never switch the catalog of a running subscription.
+	const account = userId ? await Promise.all([
+		deps.access(userId, new Date(deps.now())),
+		deps.subscriptions(userId),
+		deps.pendingActivation(userId),
+	]) : null;
+	if (account) {
+		const current = account[1].find(s => ["active", "trialing", "past_due", "unpaid"].includes(s.status));
+		if (current?.stripe_price_id) currency = subscribedCurrency(current.stripe_price_id);
+	}
 	// Annual configuration is independent: its absence cannot disable monthly sales.
 	const yearly = Promise.all(
 		(["plus", "pro"] as const).map(async (plan) => {
 			const id = deps.priceId(plan, "yearly", currency);
 			if (!id) throw new Error("Yearly price unavailable");
-			return deps.readPrice(id, true, "yearly");
+			const price = await deps.readPrice(id, true, "yearly");
+			if (price.currency !== currency) throw new Error("Yearly currency mismatch");
+			return price;
 		}),
 	)
 		.then(([plus, pro]) => ({ plus, pro }))
@@ -50,18 +64,14 @@ export async function getPricingOffer(
 		(["plus", "pro"] as const).map(async (plan) => {
 			const id = deps.priceId(plan, "monthly", currency);
 			if (!id) throw new Error("Price unavailable");
-			return deps.readPrice(id, true);
+			const price = await deps.readPrice(id, true);
+			if (price.currency !== currency) throw new Error("Monthly currency mismatch");
+			return price;
 		}),
 	);
-	if (userId) {
-		const [access, subscriptions, yearlyPrices, pendingTrialActivation] =
-			await Promise.all([
-				deps.access(userId, new Date(deps.now())),
-				deps.subscriptions(userId),
-				yearly,
-				deps.pendingActivation(userId),
-			]);
-		const commercialPolicy = await deps.policy();
+	if (userId && account) {
+		const [access, subscriptions, pendingTrialActivation] = account;
+		const [yearlyPrices, commercialPolicy] = await Promise.all([yearly, deps.policy()]);
 		const paidHostingActive =
 			access.hosting?.hostingActivationAt != null &&
 			Date.parse(access.hosting.hostingActivationAt) <=
@@ -89,7 +99,7 @@ export async function getPricingOffer(
 				(Number.isFinite(currentActivation) &&
 					currentActivation === activation));
 		const trialAvailable =
-			!manage &&
+			!manage && (currency !== "brl" || commercialPolicy.cardless_trials_enabled === true) &&
 			paidHostingActive &&
 			offerAuthorityCurrent &&
 			commercialPolicy.trials_enabled === true &&
@@ -146,7 +156,7 @@ export async function getPricingOffer(
 		prices: { plus, pro },
 		yearlyPrices: await yearly,
 		paidHostingActive,
-		trialAvailable: paidHostingActive && data.trials_enabled === true,
+		trialAvailable: (currency !== "brl" || data.cardless_trials_enabled === true) && paidHostingActive && data.trials_enabled === true,
 		action: "sign_in",
 	};
 }

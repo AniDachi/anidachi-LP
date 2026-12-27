@@ -1,3 +1,4 @@
+import type { BillingCurrency } from "../pricing-region";
 import type Stripe from "stripe";
 import type { BillingPeriod } from "../billing-view";
 import {
@@ -21,11 +22,11 @@ export type SubscriptionPlanSnapshot = {
 export function stripePriceIdForPlanCode(
 	planCode: PaidPlanCode,
 	billingPeriod: BillingPeriod = "monthly",
-	currency: "usd" | "brl" = "usd",
+	currency: BillingCurrency = "usd",
 ): string | null {
-	if (currency === "brl") {
+	if (currency === "brl" || currency === "eur") {
 		return stripeEnvForMode(
-			`STRIPE_PRICE_ID_${planCode.toUpperCase()}_BRL_${billingPeriod.toUpperCase()}`,
+			`STRIPE_PRICE_ID_${planCode.toUpperCase()}_${currency.toUpperCase()}_${billingPeriod.toUpperCase()}`,
 		) ?? null;
 	}
 	if (billingPeriod === "yearly") {
@@ -74,6 +75,17 @@ function legacyYearlyPriceIds(plan: "PLUS" | "PRO"): string[] {
 	);
 }
 
+export function subscribedCurrency(priceId: string): BillingCurrency {
+	for (const code of ["eur", "brl"] as const) {
+		for (const plan of ["plus", "pro"] as const) {
+			if (priceId && (stripePriceIdForPlanCode(plan, "monthly", code) === priceId ||
+				stripePriceIdForPlanCode(plan, "yearly", code) === priceId)) return code;
+		}
+	}
+	// The legacy monthly and annual catalogs are denominated in dollars.
+	return "usd";
+}
+
 export function stripePlanCodeForPriceId(
 	priceId: string | null | undefined,
 ): PaidPlanCode | null {
@@ -81,6 +93,8 @@ export function stripePlanCodeForPriceId(
 	// Match against every known plus/pro price id (both modes + legacy) so the
 	// webhook resolves the plan regardless of which env mode produced the event.
 	const plusIds = [
+		stripePriceIdForPlanCode("plus", "monthly", "eur"),
+		stripePriceIdForPlanCode("plus", "yearly", "eur"),
 		stripePriceIdForPlanCode("plus", "monthly", "brl"),
 		stripePriceIdForPlanCode("plus", "yearly", "brl"),
 		...legacyYearlyPriceIds("PLUS"),
@@ -100,6 +114,8 @@ export function stripePlanCodeForPriceId(
 	if (plusIds.includes(priceId)) return "plus";
 
 	const proIds = [
+		stripePriceIdForPlanCode("pro", "monthly", "eur"),
+		stripePriceIdForPlanCode("pro", "yearly", "eur"),
 		stripePriceIdForPlanCode("pro", "monthly", "brl"),
 		stripePriceIdForPlanCode("pro", "yearly", "brl"),
 		...legacyYearlyPriceIds("PRO"),

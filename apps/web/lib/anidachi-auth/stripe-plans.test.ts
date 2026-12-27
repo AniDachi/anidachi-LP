@@ -264,3 +264,23 @@ test("archived annual aliases from both modes preserve entitlements but never be
 		}
 	}
 });
+
+test("all four EUR prices map back to their plan and never fall back to a USD price", () => {
+	for (const plan of ["plus", "pro"] as const) {
+		for (const period of ["monthly", "yearly"] as const) {
+			const key = ("STRIPE_PRICE_ID_" + plan + "_EUR_" + period + "_TEST").toUpperCase();
+			const previous = process.env[key];
+			const id = "price_euro_" + plan + "_" + period;
+			try {
+				delete process.env[key];
+				assert.equal(stripePriceIdForPlanCode(plan, period, "eur"), null);
+				process.env[key] = id;
+				assert.equal(stripePriceIdForPlanCode(plan, period, "eur"), id);
+				assert.equal(stripePlanCodeForPriceId(id), plan);
+			} finally {
+				if (previous === undefined) delete process.env[key];
+				else process.env[key] = previous;
+			}
+		}
+	}
+});

@@ -129,14 +129,14 @@ export function trialRenewalService(stripe: Stripe = createStripeClient()) {
 			if (error) throw new TrialRenewalError("unavailable");
 			return data ? parseTrialRenewalOperation(data) : null;
 		},
-		async readPreviewPrice(plan, period) {
-			const priceId = stripePriceIdForPlanCode(plan, period);
+		async readPreviewPrice(plan, period, currency) {
+			const priceId = stripePriceIdForPlanCode(plan, period, currency);
 			if (!priceId) throw new TrialRenewalError("unavailable");
 			const price = await readPricingPrice(priceId, true, period);
 			return { priceId, amount: price.unitAmount, currency: price.currency };
 		},
-		async readPrice(plan, period) {
-			const priceId = stripePriceIdForPlanCode(plan, period);
+		async readPrice(plan, period, currency) {
+			const priceId = stripePriceIdForPlanCode(plan, period, currency);
 			if (!priceId) throw new TrialRenewalError("unavailable");
 			const price = await readBillingPrice(priceId, true, period);
 			return { priceId, amount: price.unitAmount, currency: price.currency };

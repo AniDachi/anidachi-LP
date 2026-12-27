@@ -1,3 +1,4 @@
+import { isBillingCurrency } from "../pricing-region";
 import type Stripe from "stripe";
 import type {
 	BillingOverview,
@@ -448,7 +449,8 @@ export function createBillingService(deps: BillingDeps = defaultDeps) {
 								!cardlessTrial &&
 								price?.billingPeriod === "monthly" &&
 								row.plan_code !== "free" &&
-								!!stripePriceIdForPlanCode(row.plan_code, "yearly", price.currency === "brl" ? "brl" : "usd") &&
+								isBillingCurrency(price.currency) &&
+								!!stripePriceIdForPlanCode(row.plan_code, "yearly", price.currency) &&
 								!row.cancel_at_period_end &&
 								((row.status === "trialing" && trial?.stage === "trial") ||
 									(row.status === "active" &&

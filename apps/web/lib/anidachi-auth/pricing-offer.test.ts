@@ -416,3 +416,26 @@ test("Brazil loads both BRL periods independently of the dollar catalog", async 
 	assert.equal(offer.prices.plus.unitAmount, 2900);
 	assert.equal(offer.yearlyPrices?.pro.unitAmount, 49000);
 });
+
+test("active subscribers travelling abroad keep the currency of their subscription", async () => {
+	const previous = process.env.STRIPE_PRICE_ID_PLUS_EUR_MONTHLY_TEST;
+	process.env.STRIPE_PRICE_ID_PLUS_EUR_MONTHLY_TEST = "price_plus_euro";
+	try {
+		const result = await getPricingOffer("traveller", {
+			...deps,
+			subscriptions: async () => [{ user_id: "traveller", status: "active", stripe_price_id: "price_plus_euro" } as SubscriptionRow],
+			priceId: (plan, period, currency) => {
+				assert.equal(currency, "eur");
+				return plan + "_" + period;
+			},
+			readPrice: async (id, active, billingPeriod = "monthly") => ({
+				unitAmount: 499, currency: "eur", billingPeriod,
+			}),
+		}, "brl");
+		assert.equal(result.action, "manage");
+		assert.equal(result.yearlyPrices?.plus.currency, "eur");
+	} finally {
+		if (previous === undefined) delete process.env.STRIPE_PRICE_ID_PLUS_EUR_MONTHLY_TEST;
+		else process.env.STRIPE_PRICE_ID_PLUS_EUR_MONTHLY_TEST = previous;
+	}
+});
