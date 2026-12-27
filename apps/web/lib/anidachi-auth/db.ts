@@ -63,7 +63,9 @@ function getSupabaseServiceClient() {
     );
   }
   return createClient(url, key, {
-    auth: { persistSession: false },
+    // The host rotates this service token. A per-client refresh interval
+    // would keep the client and its request context alive after the query.
+    auth: { persistSession: false, autoRefreshToken: false },
   });
 }
 
