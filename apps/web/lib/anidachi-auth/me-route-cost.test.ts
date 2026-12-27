@@ -110,6 +110,17 @@ test("account response uses one user read and preserves custom public profile", 
   });
 });
 
+test("repeated account reads leave no recurring service-client timers", async (t) => {
+  await database(async (calls) => {
+    const intervals = t.mock.method(globalThis, "setInterval");
+    for (let i = 0; i < 3; i++) {
+      assert.equal((await account()).status, 200);
+    }
+    assert.equal(calls.length, 6);
+    assert.equal(intervals.mock.callCount(), 0);
+  });
+});
+
 test("an expired rotating database token keeps the same account session retryable", async () => {
   await database(async (calls) => {
     const token = await signExtensionAccessToken({ sub: user.id, email: user.email, plan: user.plan });
