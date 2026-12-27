@@ -10,6 +10,7 @@ export type CheckoutTier = "plus" | "pro";
 // must verify these displayed amounts against its server-owned Stripe prices.
 const regularMonthlyCents = {
   usd: { plus: 799, pro: 1499 },
+  eur: { plus: 799, pro: 1499 },
   brl: { plus: 4900, pro: 8900 },
 } as const;
 
@@ -31,7 +32,7 @@ const brazilPrices = promotionalPrices("brl", { plus: 2900, pro: 4900 });
 // The comparison is what the same period would cost at the regular monthly rate.
 export function comparisonPrice(period: BillingPeriod, tier: CheckoutTier, price: MonthlyPrice) {
   const { currency } = price;
-  if (currency !== "usd" && currency !== "brl") return null;
+  if (!isBillingCurrency(currency)) return null;
   const unitAmount = regularMonthlyCents[currency][tier] * (period === "yearly" ? 12 : 1);
   return unitAmount > price.unitAmount ? { currency, unitAmount } : null;
 }
