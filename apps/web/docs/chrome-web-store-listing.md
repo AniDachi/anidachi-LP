@@ -193,7 +193,7 @@ AniDachi: 영화·드라마·애니 같이보기 (Watch Party)
 
 Plus 또는 Pro에서는 시청 기록을 저장하고 보던 위치부터 이어 볼 수 있어요. 설정에서 한국어, English, Deutsch, Español, Français, Italiano, Português (Brasil) 또는 자동(Chrome)을 선택하세요.
 
-넷플릭스, 유튜브, 디즈니+, 크런치롤 등을 지원해요. 지원하는 서비스의 전체 목록은 https://www.anidachi.app/watch-party-app 에서 영어로 확인할 수 있어요.
+넷플릭스, 유튜브, 디즈니+, 크런치롤 등을 지원해요. 지원하는 서비스의 전체 목록은 https://www.anidachi.app/ko/watch-party-app 에서 확인할 수 있어요.
 
 모두 확장 프로그램을 설치하고 각자 같은 영상을 재생할 수 있어야 해요. 시청 가능 여부는 지역과 구독에 따라 달라요. AniDachi는 스트리밍 서비스 구독을 제공하거나 화면을 공유하지 않아요.
 
@@ -225,7 +225,7 @@ Come guardare insieme
 
 Con Plus o Pro puoi salvare la cronologia e riprendere da dove avevi interrotto. Per cambiare lingua, apri Impostazioni e scegli Italiano, English, Deutsch, Español, Français, 한국어, Português (Brasil) o Automatica (Chrome).
 
-AniDachi funziona con Netflix, Prime Video, Disney+, YouTube e altri servizi. Trovi l’elenco completo in inglese su https://www.anidachi.app/watch-party-app
+AniDachi funziona con Netflix, Prime Video, Disney+, YouTube e altri servizi. Trovi l’elenco completo su https://www.anidachi.app/it/app-per-vedere-film-insieme
 
 Ogni partecipante deve installare l’estensione e avere il proprio accesso al video. La disponibilità varia in base all’area geografica e all’abbonamento. AniDachi non fornisce abbonamenti ai servizi di streaming e non condivide lo schermo.
 
