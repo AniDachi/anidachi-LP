@@ -37,6 +37,9 @@ export type CheckoutInput = {
 function checkoutPaymentOptions(
 	attribution: Record<string, string>,
 ): Partial<Stripe.Checkout.SessionCreateParams> {
+	// Keep historical reservations byte-for-byte compatible on retry.
+	if (attribution.billingCurrency === "eur" || attribution.billingCurrency === "usd")
+		return { currency: attribution.billingCurrency, adaptive_pricing: { enabled: false }, payment_method_types: ["card"] };
 	if (attribution.billingCurrency !== "brl")
 		return { payment_method_types: ["card"] };
 	const amount = Number(attribution.billingAmount);
@@ -246,9 +249,11 @@ export function createSubscriptionCheckoutService(deps: CheckoutDeps) {
 			throw new SubscriptionCheckoutError(
 				"Checkout owner or reservation identity mismatch.",
 			);
-		if (r.attribution.billingCurrency === "brl" &&
-			(session.currency !== "brl" || session.amount_total !== Number(r.attribution.billingAmount)))
-			throw new SubscriptionCheckoutError("Brazil checkout amount mismatch.");
+		if (r.attribution.billingCurrency && session.currency !== r.attribution.billingCurrency)
+			throw new SubscriptionCheckoutError("Checkout currency changed.");
+		if ((r.attribution.billingCurrency === "brl" || r.attribution.billingCurrency === "eur") &&
+			session.amount_total !== (r.trial_offered ? 0 : Number(r.attribution.billingAmount)))
+			throw new SubscriptionCheckoutError("Regional checkout amount mismatch.");
 		if (
 			r.attribution.checkoutPromotionPolicy === UNINSTALL_CHECKOUT_POLICY &&
 			(session.metadata?.checkoutPromotionPolicy !==
@@ -481,7 +486,8 @@ export function createSubscriptionCheckoutService(deps: CheckoutDeps) {
 						cancel_url: uninstall
 							? r.origin + "/uninstall?plan=" + r.plan_code
 							: r.origin +
-								(r.attribution.billingCurrency === "brl" ? "/pt-br/planos"
+								(r.attribution.pricingReturn === "pt-BR_v1" ||
+									(!r.attribution.pricingReturn && r.attribution.billingCurrency === "brl") ? "/pt-br/planos"
 									: r.attribution.pricingReturn === "de_v1" ? "/de/preise"
 									: r.attribution.pricingReturn === "it_v1" ? "/it/prezzi"
 									: r.attribution.pricingReturn === "ko_v1" ? "/ko/pricing"
@@ -494,7 +500,7 @@ export function createSubscriptionCheckoutService(deps: CheckoutDeps) {
 							? { discounts: [{ promotion_code: promotionId }] }
 							: {
 									allow_promotion_codes:
-										r.attribution.billingCurrency !== "brl" &&
+										(r.attribution.billingCurrency ?? "usd") === "usd" &&
 										(r.attribution.checkoutPromotionPolicy !== CHECKOUT_PROMOTION_POLICY ||
 											(!r.trial_offered && r.attribution.billingPeriod === "monthly")),
 								}),
@@ -628,7 +634,7 @@ export function createSubscriptionCheckoutService(deps: CheckoutDeps) {
 					typeof shown !== "object" ||
 					!Number.isSafeInteger(shown.unitAmount) ||
 					shown.unitAmount! < 0 ||
-					shown.currency !== (input.attribution.billingCurrency === "brl" ? "brl" : "usd")
+					shown.currency !== (input.attribution.billingCurrency ?? "usd")
 				) {
 					throw new SubscriptionCheckoutError(
 						"Invalid displayed checkout offer.",
@@ -653,7 +659,7 @@ export function createSubscriptionCheckoutService(deps: CheckoutDeps) {
 						409,
 					);
 				}
-				if (current.price.currency === "brl") {
+				if (current.price.currency === "brl" || current.price.currency === "eur") {
 					input = {
 						...input,
 						attribution: { ...input.attribution, billingAmount: String(current.price.unitAmount) },
@@ -754,7 +760,7 @@ export function createSubscriptionCheckoutService(deps: CheckoutDeps) {
 					);
 				}
 				if (
-					r.attribution.billingCurrency !== "brl" &&
+					(r.attribution.billingCurrency ?? "usd") === "usd" &&
 					deps.ensurePromotion &&
 					r.attribution.checkoutPromotionPolicy !== UNINSTALL_CHECKOUT_POLICY &&
 					!r.trial_offered &&

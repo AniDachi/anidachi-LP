@@ -5,9 +5,6 @@ import { FAQSection } from "@/components/faq-section";
 import { BreadcrumbJsonLd, FAQPageJsonLd } from "@/components/json-ld";
 import { PricingSelection } from "@/components/pricing-selection";
 import { StoreReviews } from "@/components/store-reviews";
-import { formatMonthlyPrice } from "@/lib/billing-view";
-import { translator } from "@/lib/locale/messages";
-import { publishedPricing } from "@/lib/pricing-tiers";
 import { homePlatformList } from "@/lib/home-platforms";
 import { languageAlternates } from "@/lib/hreflang";
 import { DE_OG_LOCALE, DE_PRICING_FREE20_SUMMARY } from "@/lib/locale/de-copy";
@@ -17,8 +14,6 @@ export const revalidate = 300;
 
 const PAGE_PATH = "/de/preise";
 const t = UI_STRINGS.de;
-// Keep monthly prices available before the interactive period selector loads.
-const monthly = publishedPricing("de").monthly;
 const linkClass = "font-medium text-ani-text underline decoration-ani-line underline-offset-2 hover:text-ani-primary";
 
 export const metadata: Metadata = {
@@ -77,7 +72,7 @@ const faq = [
   },
   {
     question: "Was kosten Plus und Pro im Monatsabo?",
-    answer: `Beim ${translator("de")("HOLIDAY DEAL")} kostet Plus ${formatMonthlyPrice(monthly.plus, "de")} pro Monat und Pro ${formatMonthlyPrice(monthly.pro, "de")} pro Monat.`,
+    answer: "Die monatlichen Preise für Plus und Pro richten sich nach deinem Land. Die Preise in deiner Zahlungswährung findest du oben in der Tarifübersicht. Stripe zeigt dir den Gesamtbetrag vor der Bestätigung.",
   },
   {
     question: "In welcher Währung wird abgerechnet?",

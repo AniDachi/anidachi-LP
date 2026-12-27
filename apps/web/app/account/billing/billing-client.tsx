@@ -1,4 +1,5 @@
 "use client";
+import { isBillingCurrency } from "@/lib/pricing-region";
 import {useSiteHref} from "@/components/site-language";
 import { translator } from "@/lib/locale/messages";
 import type { SiteLanguage } from "@/lib/locale/site";
@@ -590,7 +591,7 @@ function BillingWorkspace({
 					(o) =>
 						!Number.isSafeInteger(o.amount) ||
 						o.amount <= 0 ||
-						o.currency !== "usd",
+						!isBillingCurrency(o.currency),
 				) ||
 				!Number.isFinite(Date.parse(result.firstChargeAt)) ||
 				!Number.isFinite(Date.parse(result.serverTime))

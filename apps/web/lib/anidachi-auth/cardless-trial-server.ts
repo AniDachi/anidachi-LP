@@ -1,3 +1,4 @@
+import type { BillingCurrency } from "../pricing-region";
 import { poolEnabled, poolQuery } from "./web-pool";
 import type Stripe from "stripe";
 import { readBillingPrice } from "./billing-price";
@@ -15,7 +16,7 @@ import { syncStripeSubscriptionById } from "./stripe-subscription-sync";
 import { subscriptionCheckoutService } from "./subscription-checkout-server";
 import { hasVerifiedAccountEmail } from "./verified-email";
 
-export function cardlessTrialService(stripe: Stripe = createStripeClient()) {
+export function cardlessTrialService(stripe: Stripe = createStripeClient(), currency: BillingCurrency = "usd") {
 	const legacy = subscriptionCheckoutService(stripe);
 	async function rpc(
 		name: string,
@@ -110,13 +111,14 @@ export function cardlessTrialService(stripe: Stripe = createStripeClient()) {
 			return data ? parseCardlessTrialActivation(data) : null;
 		},
 		async offer(userId, plan, period) {
-			const offer = await getPricingOffer(userId);
+			const offer = await getPricingOffer(userId, undefined, currency);
 			if (offer.ownerUserId !== userId)
 				throw new CardlessTrialError("unavailable");
-			const priceId = stripePriceIdForPlanCode(plan, period);
+			const priceId = stripePriceIdForPlanCode(plan, period, currency);
 			if (!priceId) throw new CardlessTrialError("unavailable");
 			// Never trust a cached displayed price or an ID from the browser.
-			await readBillingPrice(priceId, true, period);
+			const price = await readBillingPrice(priceId, true, period);
+			if (price.currency !== currency) throw new CardlessTrialError("unavailable");
 			return {
 				action: offer.action,
 				trialMode: offer.trialMode ?? "card_required",

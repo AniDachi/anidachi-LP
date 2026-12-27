@@ -1,3 +1,4 @@
+import { isBillingCurrency } from "../pricing-region";
 import type Stripe from "stripe";
 import type { BillingPeriod } from "../billing-view";
 import { BillingError } from "./billing";
@@ -139,10 +140,12 @@ export function createTrialPlanChangeService(deps: Deps = defaults) {
 		const currentBillingPeriod: BillingPeriod =
 			item.price.recurring?.interval === "year" ? "yearly" : "monthly";
 		const billingPeriod = requestedPeriod ?? currentBillingPeriod;
+		const currency = item.price.currency;
+		if (!isBillingCurrency(currency)) throw new BillingError(409, "Unsupported subscription currency.");
 		const currentPlanCode = (["plus", "pro"] as const).find(
-			(plan) => deps.priceId(plan, currentBillingPeriod) === item.price.id,
+			(plan) => deps.priceId(plan, currentBillingPeriod, currency) === item.price.id,
 		);
-		const targetPriceId = deps.priceId(planCode, billingPeriod);
+		const targetPriceId = deps.priceId(planCode, billingPeriod, currency);
 		if (!currentPlanCode || !targetPriceId)
 			throw new BillingError(503, "Plan pricing is unavailable.");
 		const target = await stripe.prices.retrieve(targetPriceId, {}, REQUEST);

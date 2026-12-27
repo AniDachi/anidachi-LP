@@ -1,3 +1,4 @@
+import type { BillingCurrency } from "../pricing-region";
 import type Stripe from "stripe";
 import { resolveAccountEntitlements } from "./account-entitlements";
 import { readBillingPrice } from "./billing-price";
@@ -23,7 +24,7 @@ export function subscriptionCheckoutService(
 		withoutTrial = false,
 		uninstallOffer = false,
 		currency = "usd",
-	}: { withoutTrial?: boolean; uninstallOffer?: boolean; currency?: "usd" | "brl" } = {},
+	}: { withoutTrial?: boolean; uninstallOffer?: boolean; currency?: BillingCurrency } = {},
 ) {
 	return createSubscriptionCheckoutService({
 		stripe,

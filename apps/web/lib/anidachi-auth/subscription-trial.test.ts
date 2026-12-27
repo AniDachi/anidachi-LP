@@ -124,7 +124,8 @@ function fixture(
 					o: Stripe.RequestOptions,
 				) => {
 					params = p;
-					if (p.currency === "brl") Object.assign(session, {currency: p.currency, amount_total: Number(p.metadata?.billingAmount)});
+					if (p.currency) Object.assign(session, { currency: p.currency });
+					if (p.currency === "brl" || p.currency === "eur") Object.assign(session, { amount_total: p.subscription_data?.trial_period_days ? 0 : Number(p.metadata?.billingAmount) });
 					options = o;
 					createCalls++;
 					createdRequests.push({
@@ -952,5 +953,21 @@ test("new localized checkout returns to the chosen billing period, legacy retrie
 		await f.service.prepareSubscriptionCheckout({ ...input, attribution });
 		assert.equal(f.params?.locale, siteLocale);
 		assert.equal(f.params?.cancel_url, input.origin + path + "?billing=monthly");
+	}
+});
+
+test("fixed EUR Checkout supports both periods without Pix, conversion or dollar coupons", async () => {
+	for (const billingPeriod of ["monthly", "yearly"] as const) {
+		const price = { currency: "eur", unitAmount: billingPeriod === "monthly" ? 499 : 4990 };
+		const f = fixture(false, async () => ({ action: "subscribe", price }), { ensurePromotion: async () => assert.fail("USD promotion") });
+		const attribution = { billingCurrency: "eur", billingPeriod, siteLocale: "pt-BR", pricingReturn: "pt-BR_v1" };
+		await f.service.prepareSubscriptionCheckout({
+			...input, billingPeriod, attribution, displayedOffer: { trial: false, price },
+		});
+		assert.equal(f.params?.currency, "eur");
+		assert.deepEqual(f.params?.adaptive_pricing, { enabled: false });
+		assert.deepEqual(f.params?.payment_method_types, ["card"]);
+		assert.equal(f.params?.allow_promotion_codes, false);
+		assert.equal(f.params?.cancel_url, input.origin + "/pt-br/planos?billing=" + billingPeriod);
 	}
 });

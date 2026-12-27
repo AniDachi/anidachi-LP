@@ -22,7 +22,7 @@ import {
 import {
 	PRICING_PLAN_MATRIX_COLUMNS,
 	PRICING_TIERS,
-	publishedPricing,
+	pricingForCurrency,
 	comparisonPrice,
 	type CheckoutTier,
 	type PricingTierId,
@@ -118,7 +118,8 @@ export function Pricing({
 	const departures = useRef(0);
 	const lifetime = useRef<AbortController | null>(null);
 	const lastAttemptedTier = useRef<CheckoutTier | null>(null);
-	const displayPrices = publishedPricing(locale)[period];
+	const [fallbackCurrency, setFallbackCurrency] = useState<string | null>(null);
+	const displayPrices = pricingForCurrency(offer?.prices?.plus?.currency ?? fallbackCurrency)?.[period] ?? null;
 	const showTrialTerms = hasConfirmedTrialOffer(offer);
 	// The legacy allowance can end at the activation boundary carried by the
 	// offer deadline. Never keep that old promise past its confirmed lifetime.
@@ -161,11 +162,17 @@ export function Pricing({
 				setOfferFresh(false);
 			}
 			try {
-				const response = await fetch(locale === "pt-BR" ? "/api/billing/offer?currency=brl" : "/api/billing/offer", {
+				const response = await fetch("/api/billing/offer", {
 					cache: "no-store",
 					signal: AbortSignal.any([abort.signal, AbortSignal.timeout(15_000)]),
 				});
-				if (!response.ok) throw new Error(tr("Plans unavailable"));
+				if (!response.ok) {
+					// Provider outages can still carry the public market, never checkout eligibility.
+					const failure = await response.json().catch(() => null);
+					if (version === offerVersion.current && !abort.signal.aborted)
+						setFallbackCurrency(failure?.currency ?? null);
+					throw new Error(tr("Plans unavailable"));
+				}
 				const accountOffer = (await response.json()) as PricingOffer;
 				if (
 					version !== offerVersion.current ||
@@ -395,9 +402,9 @@ export function Pricing({
 			const checkoutPrice = (
 				period === "yearly" ? currentOffer.yearlyPrices : currentOffer.prices
 			)?.[tier];
-			const displayedPrice = displayPrices[tier];
+			const displayedPrice = displayPrices?.[tier];
 			if (
-				!checkoutPrice ||
+				!displayedPrice || !checkoutPrice ||
 				checkoutPrice.unitAmount !== displayedPrice.unitAmount ||
 				checkoutPrice.currency.toLowerCase() !== displayedPrice.currency
 			) {
@@ -581,10 +588,10 @@ export function Pricing({
 						</button>
 					))}
 				</div>
-				{locale === "pt-BR" ? (
+				{displayPrices?.plus.currency === "brl" ? (
 					<p className="pricing-plans__yearly-benefit">
-						<span className="pricing-plans__sale">OFERTA DE NATAL</span>
-						<span className="pricing-plans__payment-methods">Pague com cartão ou Pix Automático.</span>
+						<span className="pricing-plans__sale">{tr("HOLIDAY DEAL")}</span>
+						<span className="pricing-plans__payment-methods">{locale === "pt-BR" ? "Pague com cartão ou Pix Automático." : "Pix Automático"}</span>
 					</p>
 				) : period === "monthly" && (
 					<p className="pricing-plans__yearly-benefit">
@@ -674,7 +681,7 @@ export function Pricing({
 								values: Object.fromEntries(Object.entries(row.values).map(([key, value]) => {
 									if (row.feature === "Price" && (key === "plus" || key === "pro")) {
 										return [key, tr(period === "yearly" ? "{0}/year" : "{0}/mo",
-											formatMonthlyPrice(displayPrices[key], locale))];
+											displayPrices ? formatMonthlyPrice(displayPrices[key], locale) : "—")];
 									}
 									return [key, pricingLabel(value, tr)];
 								})),
@@ -744,7 +751,8 @@ function TierCardBody({
 		yearly && annualPrice
 			? { ...annualPrice, unitAmount: annualPrice.unitAmount / 12 }
 			: selectedPrice;
-	const price = selectedPrice ? formatMonthlyPrice(selectedPrice,locale) : paidTier ? "—" : locale==="pt-BR"?"R$ 0":"$0";
+	const price = selectedPrice ? formatMonthlyPrice(selectedPrice,locale) : paidTier || !prices ? "—" :
+		new Intl.NumberFormat(locale, { style: "currency", currency: prices.plus.currency, maximumFractionDigits: 0 }).format(0);
 	const trialOffered = hasConfirmedTrialOffer(offer);
 	const ctaLabel =
 		offer?.action === "trial"
