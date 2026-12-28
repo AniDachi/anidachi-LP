@@ -384,3 +384,38 @@ html:lang(ko), [lang="ko"] {
     animation: none;
   }
 }
+
+@layer components {
+  /* Follows the text color around it, so it fits dark pages and the orange ticket. */
+  .site-checkbox {
+    appearance: none;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    border: 1.5px solid color-mix(in srgb, currentColor 55%, transparent);
+    border-radius: 5px;
+    background: color-mix(in srgb, currentColor 6%, transparent);
+    cursor: pointer;
+    transition: background-color 140ms, border-color 140ms;
+  }
+  .site-checkbox::before {
+    content: "";
+    width: 9px;
+    height: 5px;
+    margin-top: -2px;
+    border: solid var(--check-mark, #25180e);
+    border-width: 0 0 2px 2px;
+    transform: rotate(-45deg);
+    opacity: 0;
+  }
+  .site-checkbox:hover { border-color: currentColor; }
+  .site-checkbox:checked { border-color: var(--check-fill, #ff983f); background: var(--check-fill, #ff983f); }
+  .site-checkbox:checked::before { opacity: 1; }
+  .site-checkbox:focus-visible { outline: 2px solid var(--check-focus, var(--ani-focus)); outline-offset: 2px; }
+  .site-checkbox:disabled { cursor: default; opacity: .6; }
+  @media (prefers-reduced-motion: reduce) { .site-checkbox { transition: none; } }
+  @media (forced-colors: active) { .site-checkbox { appearance: auto; } .site-checkbox::before { content: none; } }
+}

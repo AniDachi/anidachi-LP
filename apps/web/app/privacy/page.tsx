@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <MarketingArticle path="/privacy" title="Privacy Policy" updated="November 6, 2026">
+    <MarketingArticle path="/privacy" title="Privacy Policy" updated="December 28, 2026">
       <div className="space-y-8">
             <section>
               <h2 className="text-2xl font-semibold text-foreground mb-4">1. AniDachi and your account</h2>
@@ -58,10 +58,14 @@ export default function PrivacyPage() {
                 <li><strong>Stripe</strong> processes payments and subscription changes. We keep billing identifiers and subscription status; Stripe handles full payment-card details.</li>
                 <li><strong>Google and Discord</strong> provide the sign-in method you select. Browser push services deliver notifications to your browser.</li>
                 <li><strong>Google Analytics and Amplitude</strong> process website usage events, device/browser information and performance measurements where configured. These identifiers are not necessarily anonymous. When you are signed in on the website, Amplitude may also store your account id, display name, email and plan so sessions can be matched to your account. Amplitude Session Replay may record public website sessions (page layout, clicks and navigation). These analytics SDKs are not installed in the extension.</li>
+                <li><strong>Resend</strong> delivers sign-in codes and install links. <strong>Amazon Web Services (Amazon SES)</strong> delivers our other emails. They receive your email address and the message.</li>
                 <li><strong>Gmail (Google)</strong> may deliver copies of contact and feature-request submissions to our team.</li>
               </ul>
               <p className="mt-4">
                 Contact and feature-request forms store your email address, name, subject or title, category and message, along with the request type and time. We keep these records in our internal CRM tools on private Vercel storage to fulfill your request and handle replies or follow-up about it.
+              </p>
+              <p>
+                If you subscribe, we email you about payments and changes to your plan. We also send tips and reminders about using AniDachi, unless you tick the box at sign-in to refuse them. We start only after you have signed in on a page that shows this box, or turned them on in your profile. To choose which one to send, we use the language of the page where you signed in, your sign-up date, whether the extension is connected, whether you hosted a room or watched with a friend, and your subscription and checkout status. We do not use what you watch. We keep a record of your choice and of the emails sent. Every tip or reminder has an unsubscribe link, and you can also turn them off in your profile.
               </p>
               <p>The uninstall survey is voluntary. We store your selected reason, any comment you add, the submission time and your account identifier if you are signed in. These responses are stored in Supabase and shown to our team in restricted internal CRM tools to understand problems and improve AniDachi. A hashed browser marker helps prevent repeated submissions.</p>
               <p>We do not sell extension user data or use it for advertising, creditworthiness or lending decisions. We use it for the disclosed product features and their security and reliability, and share it with providers only as needed to deliver those purposes. Human access is limited to your explicit consent for a specific purpose, necessary security or legal handling, or aggregated data that cannot identify you.</p>

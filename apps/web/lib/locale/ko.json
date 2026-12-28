@@ -1168,5 +1168,9 @@
   "Up to {0} friends": "친구 최대 {0}명",
   "{0} friends": "친구 {0}명",
   "{0} group": "그룹 {0}개",
-  "{0} groups": "그룹 {0}개"
+  "{0} groups": "그룹 {0}개",
+  "We'll email you AniDachi tips and reminders. Tick this box if you don't want them.": "AniDachi 이용 팁과 알림을 이메일로 보내 드려요. 받고 싶지 않으면 이 상자에 체크하세요.",
+  "Tips and reminders by email": "이메일로 팁과 알림 받기",
+  "Emails about payments and your plan are always sent.": "결제와 요금제 관련 이메일은 항상 발송돼요.",
+  "Your choice could not be saved. Try again.": "선택을 저장하지 못했어요. 다시 시도하세요."
 }

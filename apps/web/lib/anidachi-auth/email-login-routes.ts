@@ -21,9 +21,11 @@ import {
 } from "./email-login-server";
 import { sendEmailLoginCode } from "./email-login-mail";
 import { issueTokenPair } from "./tokens";
+import { setEmailLanguage, setEmailPreference } from "./email-preferences";
 import { setAuthCookies } from "./session";
 import { getUserIdentityById, recordUserFirstTouch } from "./db";
 import { needsProfileName } from "../profile-name";
+import { EMAIL_TIPS_COOKIE, readEmailTips } from "../email-tips";
 import {
 	emitServerEvent,
 	readFirstTouch,
@@ -40,6 +42,8 @@ type Dependencies = {
 	issueTokens: typeof issueTokenPair;
 	getUser: typeof getUserIdentityById;
 	recordFirstTouch: typeof recordUserFirstTouch;
+	saveEmailPreference: typeof setEmailPreference;
+	saveEmailLanguage: typeof setEmailLanguage;
 };
 const defaults: Dependencies = {
 	enabled: emailLoginEnabled,
@@ -50,6 +54,8 @@ const defaults: Dependencies = {
 	issueTokens: issueTokenPair,
 	getUser: getUserIdentityById,
 	recordFirstTouch: recordUserFirstTouch,
+	saveEmailPreference: setEmailPreference,
+	saveEmailLanguage: setEmailLanguage,
 };
 const cookieOptions = () => ({
 	path: "/",
@@ -144,6 +150,15 @@ export function createEmailLoginRoutes(overrides: Partial<Dependencies> = {}) {
 					...cookieOptions(),
 					maxAge: 0,
 				});
+				const userId = result.user_id!;
+				// Same rule as the sign-in page, so this is the language they saw.
+				const pageLanguage = requestLanguageFromHeaders(request.headers);
+				runAfterResponse(() => deps.saveEmailLanguage(userId, pageLanguage));
+				const wantsTips = readEmailTips(request.headers.get("cookie"));
+				if (wantsTips !== null) {
+					runAfterResponse(() => deps.saveEmailPreference(userId, wantsTips, "sign_in"));
+					response.cookies.set(EMAIL_TIPS_COOKIE, "", { path: "/", maxAge: 0 });
+				}
 				const flow = returnTo.startsWith("/extension/connect")
 					? "extension"
 					: "website";

@@ -50,6 +50,11 @@ const targets = {
 		logPrefix: "[anidachi/free20-refresh] scheduler",
 		error: "free20_refresh_drain_unavailable",
 	},
+	campaign_emails: {
+		path: "/api/internal/emails/drain",
+		logPrefix: "[anidachi/campaign-emails] scheduler",
+		error: "campaign_email_drain_unavailable",
+	},
 } as const;
 
 /** Fixed internal targets only; one total deadline also bounds response parsing. */
