@@ -154,6 +154,9 @@ importers:
       next:
         specifier: 15.5.23
         version: 15.5.23(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      nodemailer:
+        specifier: 10.6.11
+        version: 10.6.11
       pg:
         specifier: ^8.23.1
         version: 8.23.1
@@ -3883,6 +3886,10 @@ packages:
 
   node-notifier@10.0.1:
     resolution: {integrity: sha512-YX7TSyDukOZ0g+gmzjB6abKu+hTGvO8+8+gIFDsRCU2t8fLV/P2unmt+LGFaIa4y64aX98Qksa97rgz4vMNeLQ==}
+
+  nodemailer@10.6.11:
+    resolution: {integrity: sha512-Y5u2wkYQx/PmCG7UdN35eBSbp6SZV4fk59TRmgSWtqDFgoSZyOJI1tbCeCmyTUQGq/tmlS4Wl2an/reKg/g71Q==}
+    engines: {node: '>=20.0.0'}
 
   normalize-path@3.0.0:
     resolution: {integrity: sha512-6eZs5Ls3WtCisHWp9S2GUy8dqkpGi4BVSz3GaqiE6ezub0512ESztXUwUB6C6IKbQkY2Pnb/mD4WYojCRwcwLA==}
@@ -8431,6 +8438,8 @@ snapshots:
       shellwords: 0.1.1
       uuid: 8.3.2
       which: 2.0.2
+
+  nodemailer@10.6.11: {}
 
   normalize-path@3.0.0: {}
 

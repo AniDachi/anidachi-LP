@@ -19,9 +19,21 @@ export const scheduled: ExportedHandlerScheduledHandler<RecoveryEnv> = async (
 	}
 	if (event.cron !== FREE20_RECOVERY_CRON) return;
 	if (parseMaintenanceMode(env.ANIDACHI_MAINTENANCE_MODE) === "closed") return;
+	// Emails run beside room work, so neither can delay or hide a failure of the other.
+	const results = await Promise.allSettled([
+		runRoomRecovery(env),
+		env.ANIDACHI_CAMPAIGN_EMAILS_ENABLED === "true"
+			? drainScheduledOutbox(env, "campaign_emails")
+			: undefined,
+	]);
+	const failed = results.find((result) => result.status === "rejected");
+	if (failed) throw failed.reason;
+};
+
+async function runRoomRecovery(env: RecoveryEnv): Promise<void> {
 	const refresh = env.ANIDACHI_FREE20_ACCOUNTING_ENABLED === "true";
 	const recovery = env.ANIDACHI_ROOM_RECOVERY_ENABLED === "true";
 	if (refresh && recovery) return runRoomSchedule(env);
 	if (refresh) return drainScheduledOutbox(env, "free20_refresh");
 	if (recovery) return recoverRooms(env);
-};
+}

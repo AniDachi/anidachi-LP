@@ -28,6 +28,7 @@ ANIDACHI_ROOM_RECOVERY_ENABLED = "true"
 ANIDACHI_ENV = "staging"
 ANIDACHI_WEB_INTERNAL_BASE_URL = "https://staging.anidachi.app"
 ANIDACHI_FREE20_ACCOUNTING_ENABLED = "true"
+ANIDACHI_CAMPAIGN_EMAILS_ENABLED = "true"
 
 [env.staging.triggers]
 # Invitations stay on Supabase Cron. Room recovery and Free20 delivery share this tick.
@@ -52,6 +53,7 @@ ANIDACHI_WEB_INTERNAL_BASE_URL = "https://www.anidachi.app"
 # Deployment is manual and gated on the exact main SHA after schema/Web readiness.
 # Room admission remains governed by the separately activated SQL policy.
 ANIDACHI_FREE20_ACCOUNTING_ENABLED = "true"
+ANIDACHI_CAMPAIGN_EMAILS_ENABLED = "true"
 
 [env.production.triggers]
 crons = ["* * * * *", "*/2 * * * *"]

@@ -12,8 +12,11 @@ import {
   type OAuthLoginProvider,
 } from "./oauth-transaction";
 import { sanitizeAuthReturnTo } from "./return-to";
+import { setEmailLanguage, setEmailPreference } from "./email-preferences";
 import { setAuthCookies as defaultSetAuthCookies } from "./session";
 import { issueTokenPair as defaultIssueTokenPair } from "./tokens";
+import { EMAIL_TIPS_COOKIE, readEmailTips } from "../email-tips";
+import { requestLanguageFromHeaders } from "../locale/server";
 import {
   emitServerEvent,
   readFirstTouch,
@@ -34,6 +37,8 @@ type HandleOAuthCallbackDependencies = {
   consumeTransaction?: typeof consumeOAuthLoginTransaction;
   upsertUser?: typeof defaultUpsertUser;
   recordFirstTouch?: typeof defaultRecordFirstTouch;
+  saveEmailPreference?: typeof setEmailPreference;
+  saveEmailLanguage?: typeof setEmailLanguage;
   issueTokenPair?: typeof defaultIssueTokenPair;
   setAuthCookies?: typeof defaultSetAuthCookies;
 };
@@ -217,6 +222,18 @@ async function handleOAuthCallbackInner({
   );
   const setAuthCookies = dependencies.setAuthCookies ?? defaultSetAuthCookies;
   setAuthCookies(response, tokens.accessToken, tokens.refreshToken);
+
+  // Both are saved after the redirect, so they can never delay or block a sign-in.
+  // Same language rule as the sign-in page, so this is the language they saw.
+  const pageLanguage = requestLanguageFromHeaders(request.headers);
+  const saveEmailLanguage = dependencies.saveEmailLanguage ?? setEmailLanguage;
+  runAfterResponse(() => saveEmailLanguage(user.id, pageLanguage));
+  const wantsTips = readEmailTips(request.headers.get("cookie"));
+  if (wantsTips !== null) {
+    const saveEmailPreference = dependencies.saveEmailPreference ?? setEmailPreference;
+    runAfterResponse(() => saveEmailPreference(user.id, wantsTips, "sign_in"));
+    response.cookies.set(EMAIL_TIPS_COOKIE, "", { path: "/", maxAge: 0 });
+  }
 
   const isNew = createdJustNow((user as { created_at?: unknown }).created_at);
   const flow = signInFlow(transaction.returnTo);

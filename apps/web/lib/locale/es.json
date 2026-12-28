@@ -1168,5 +1168,9 @@
   "Up to {0} friends": "Hasta {0} amigos",
   "{0} friends": "{0} amigos",
   "{0} group": "{0} grupo",
-  "{0} groups": "{0} grupos"
+  "{0} groups": "{0} grupos",
+  "We'll email you AniDachi tips and reminders. Tick this box if you don't want them.": "Te enviaremos consejos y recordatorios de AniDachi por correo. Marca esta casilla si no quieres recibirlos.",
+  "Tips and reminders by email": "Consejos y recordatorios por correo",
+  "Emails about payments and your plan are always sent.": "Los correos sobre pagos y tu plan se envían siempre.",
+  "Your choice could not be saved. Try again.": "No se pudo guardar tu elección. Inténtalo de nuevo."
 }

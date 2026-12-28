@@ -152,6 +152,7 @@ import {
 export interface Env {
   ANIDACHI_ROOM_RECOVERY_ENABLED?: string;
   ANIDACHI_FREE20_ACCOUNTING_ENABLED?: string;
+  ANIDACHI_CAMPAIGN_EMAILS_ENABLED?: string;
   ANIDACHI_MAINTENANCE_MODE?: string;
   ROOMS: DurableObjectNamespace;
   CLOUDFLARE_TURN_KEY_ID?: string;
