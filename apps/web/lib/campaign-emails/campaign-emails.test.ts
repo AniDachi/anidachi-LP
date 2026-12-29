@@ -59,13 +59,17 @@ test("every email renders, and only opt-in emails offer an unsubscribe link", ()
     assert.match(mail.text, new RegExp(`utm_campaign=${key}`));
     if (mail.html.includes("/email/unsubscribe")) optIn.push(key);
   }
-  assert.deepEqual(optIn.sort(), ["checkout_unfinished", "first_room", "hosted_alone", "install", "install_help", "plan_checkin", "second_party"]);
+  assert.deepEqual(optIn.sort(), ["checkout_unfinished", "first_room", "host_your_own", "hosted_alone", "install", "install_help",
+    "plan_checkin", "quiet_subscriber", "second_party", "store_review"]);
   assert.throws(() => renderCampaignEmail(input({ unsubscribeUrl: null })));
   assert.throws(() => renderCampaignEmail(input({ key: "plan_cancelled", endsAt: null })));
   assert.throws(() => renderCampaignEmail(input({ key: "plan_welcome", planCode: null })));
   assert.match(renderCampaignEmail(input({ key: "plan_welcome", planCode: "pro" })).text, /up to 15 people/);
   assert.equal(renderCampaignEmail(input({ key: "plan_cancelled" })).subject, "Your plan ends on January 16, 2027");
   assert.ok(renderCampaignEmail(input({ key: "payment_failed", unsubscribeUrl: null })).text);
+  assert.equal(renderCampaignEmail(input({ key: "plan_ended", planCode: "pro", unsubscribeUrl: null })).subject, "Your Pro plan has ended");
+  assert.match(renderCampaignEmail(input({ key: "store_review" })).text, /webstore\.google\.com\/detail\/[a-z]{32}\/reviews\?utm_source=anidachi_email/);
+  for (const key of ["plan_ended", "quiet_subscriber"] as const) assert.throws(() => renderCampaignEmail(input({ key, planCode: null })));
 });
 
 test("every email exists in every site language, with the same links and plan facts", () => {

@@ -190,5 +190,81 @@ update public.email_campaigns set daily_limit = 2 + (select count(*) from public
 select is(pg_temp.run(), 'mail50:install mail51:install', 'the daily limit holds');
 select is(pg_temp.run(), '', 'across runs');
 
+-- The four later campaigns start off, and each is started on its own.
+select is((select count(*)::int from public.email_campaigns where not enabled
+  and campaign in ('plan_ended', 'quiet_subscriber', 'guest_host', 'store_review')), 4, 'the later campaigns are off');
+-- The people above stop counting, so these rules start clean.
+delete from public.email_sends; delete from public.subscriptions;
+update public.email_preferences set opted_in = false;
+update public.email_campaigns set enabled = campaign in ('second_party', 'subscriber');
+create function pg_temp.id(n integer) returns uuid language sql as $$ select ('71000000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid $$;
+
+-- 60 hosts for 61 (new guest), 62 (guest with a plan) and 63 (guest who also hosts).
+select pg_temp.person(60, '40 days', false);
+select pg_temp.person(n, '30 days', true) from generate_series(61, 64) n;
+select pg_temp.room(pg_temp.id(60), 'g' || n, '4 days', pg_temp.id(n)) from generate_series(61, 63) n;
+select pg_temp.room(pg_temp.id(63), 'own', '20 days');
+insert into public.account_manual_plan_grants(user_id, plan_code, reason) values (pg_temp.id(62), 'pro', 'test');
+select pg_temp.room(pg_temp.id(60), 'g64', '2 days', pg_temp.id(64)); -- too soon
+select is(pg_temp.run(true, '{mail62@example.test}'), 'mail62:second_party', 'while it is off, guests get the usual email');
+select is(public.start_email_campaign_v1('guest_host'), 0, 'a tip has nothing to skip');
+select is(pg_temp.run(), 'mail61:host_your_own mail63:second_party', 'only a free guest who never hosted is asked to host');
+update public.email_sends set attempted_at = now() - interval '3 days';
+select is(pg_temp.run(), '', 'and does not get the usual email as well');
+update public.rooms set created_at = now() - interval '4 days' where room_id = 'g64';
+insert into public.email_sends(user_id, campaign, email_key, needs_opt_in, status, attempted_at)
+values (pg_temp.id(64), 'second_party', 'second_party', true, 'sent', now() - interval '3 days');
+select is(pg_temp.run(), '', 'nor the other way round');
+
+-- Ended plans.
+select pg_temp.person(n, '90 days', false) from generate_series(70, 76) n;
+select pg_temp.sub(pg_temp.id(n), 'end' || n, '40 days', 'canceled', true) from generate_series(70, 76) n;
+update public.subscriptions set current_period_end = now() - interval '1 hour', updated_at = now() where stripe_subscription_id like 'end%';
+select is(public.start_email_campaign_v1('plan_ended'), 7, 'plans that already ended are skipped at the start');
+select is(pg_temp.run(false), '', 'and never emailed');
+delete from public.email_sends where email_key = 'plan_ended';
+update public.subscriptions set current_period_end = now() - interval '30 days' where stripe_subscription_id = 'end71'; -- old, synced again
+update public.subscriptions set current_period_end = now() + interval '20 days' where stripe_subscription_id = 'end72'; -- stopped early
+select pg_temp.sub(pg_temp.id(73), 'again', '30 days', 'active');
+select pg_temp.sub(pg_temp.id(74), 'owing', '30 days', 'past_due');
+insert into public.account_manual_plan_grants(user_id, plan_code, reason) values (pg_temp.id(75), 'plus', 'test');
+update public.subscriptions set status = 'active', current_period_end = now() + interval '1 hour' where stripe_subscription_id = 'end76';
+update public.email_campaigns set enabled = false where campaign = 'subscriber';
+select is(pg_temp.run(false), 'mail70:plan_ended mail72:plan_ended', 'only someone with no plan left hears that it ended');
+select is((select plan_code from mail where email = 'mail70@example.test'), 'plus', 'with the name of the plan');
+select is(pg_temp.run(false), '', 'once');
+update public.subscriptions set status = 'canceled', current_period_end = now() - interval '1 minute' where stripe_subscription_id = 'end76';
+select is(pg_temp.run(false), 'mail76:plan_ended', 'it goes out when access stops, not at the cancellation');
+
+-- Quiet subscribers.
+select public.start_email_campaign_v1('quiet_subscriber');
+select pg_temp.person(n, '90 days', n <> 85) from generate_series(80, 86) n;
+select pg_temp.sub(pg_temp.id(n), 'q' || n, case when n = 82 then interval '10 days' else interval '50 days' end, 'active', n = 83) from generate_series(80, 86) n;
+select pg_temp.room(pg_temp.id(60), 'q80', '20 days', pg_temp.id(80));
+select pg_temp.room(pg_temp.id(60), 'q81', '13 days', pg_temp.id(81));
+insert into public.email_sends(user_id, campaign, email_key, event_key, needs_opt_in, status, attempted_at)
+values (pg_temp.id(84), 'subscriber', 'plan_checkin', 'q84', true, 'sent', now() - interval '10 days');
+select is(pg_temp.run(false), '', 'a quiet subscriber can refuse the email');
+select is(pg_temp.run(), 'mail80:quiet_subscriber mail86:quiet_subscriber',
+  'not after a recent party, in the first two weeks, once cancelled, right after the check-in or without permission');
+update public.email_sends set attempted_at = now() - interval '30 days';
+select is(pg_temp.run(), 'mail84:quiet_subscriber', 'once per subscription, and later for the one who had the check-in');
+
+-- Store reviews.
+select public.start_email_campaign_v1('store_review');
+select pg_temp.person(n, '60 days', true) from generate_series(90, 93) n;
+select pg_temp.room(pg_temp.id(60), 'r' || n || '-' || d, make_interval(days => d), pg_temp.id(n)) from generate_series(90, 93) n, generate_series(1, 2) d;
+select pg_temp.room(pg_temp.id(60), 'r90-3', '3 days', pg_temp.id(90));
+select pg_temp.room(pg_temp.id(60), 'r91-3', '1 day', pg_temp.id(91)); -- three rooms, two days
+select pg_temp.room(pg_temp.id(60), 'r92-3', '3 days', pg_temp.id(92));
+select pg_temp.room(pg_temp.id(60), 'r92-4', '1 minute', pg_temp.id(92)); -- watching right now
+select pg_temp.room(pg_temp.id(60), 'r93-' || d, make_interval(days => d), pg_temp.id(93)) from generate_series(3, 4) d;
+update public.rooms set created_at = created_at - interval '20 days' where room_id like 'r93-%'; -- long ago
+insert into public.email_sends(user_id, campaign, email_key, needs_opt_in, status, attempted_at)
+select u.id, 'guest_host', 'host_your_own', true, 'sent', now() - interval '9 days' from public.users u where u.id in (select pg_temp.id(n) from generate_series(90, 93) n);
+select is(pg_temp.run(), 'mail90:store_review', 'a review is asked for after a third day, not during a party');
+update public.email_sends set attempted_at = now() - interval '30 days';
+select is(pg_temp.run(true, '{mail90@example.test}'), '', 'and only once');
+
 select * from finish();
 rollback;

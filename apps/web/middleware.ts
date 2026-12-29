@@ -293,6 +293,15 @@ export async function middleware(request: NextRequest) {
         return NextResponse.redirect(refreshUrl);
       }
     }
+
+    // The account layout only knows "/account", so remember the exact page here.
+    // A link with ?lang= first goes through nextPage, which saves the language.
+    if (!hasValidAccessToken && request.method === "GET" && pathname.startsWith("/account/") &&
+        !request.nextUrl.searchParams.has("lang")) {
+      const loginUrl = new URL("/login", request.url);
+      loginUrl.searchParams.set("next", currentPath);
+      return NextResponse.redirect(loginUrl);
+    }
   }
 
   if (!config.enabled) return nextWithOptionalInternalToolNoindex(request);
