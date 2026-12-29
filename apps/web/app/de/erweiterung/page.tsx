@@ -3,7 +3,6 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { ExtensionInstallHub } from "@/components/extension-install-hub";
 import { BreadcrumbJsonLd, FAQPageJsonLd, HowToJsonLd } from "@/components/json-ld";
-import { getExtensionArtifact, toPublicExtensionArtifact } from "@/lib/extension-artifact";
 import { installRoomHowToSteps } from "@/lib/install-room-guide";
 import { languageAlternates } from "@/lib/hreflang";
 import { DE_INSTALL_HUB_PATH } from "@/lib/install-cta";
@@ -39,7 +38,6 @@ export const metadata: Metadata = {
  * (?welcome=1) stays on /extension, because the English extension opens that page.
  */
 export default function GermanExtensionInstallPage() {
-  const artifact = toPublicExtensionArtifact(getExtensionArtifact());
   return (
     <>
       <BreadcrumbJsonLd
@@ -83,7 +81,7 @@ export default function GermanExtensionInstallPage() {
               </div>
             }
           >
-            <ExtensionInstallHub artifact={artifact} locale="de" />
+            <ExtensionInstallHub locale="de" />
           </Suspense>
         </div>
       </main>

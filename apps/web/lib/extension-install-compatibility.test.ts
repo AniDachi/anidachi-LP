@@ -10,15 +10,10 @@ import { currentLocale } from "../../extension/src/i18n/locale";
 import { ExtensionInstallHub } from "../components/extension-install-hub";
 import { MobileInstallProvider } from "../components/mobile-install-panel";
 import { ExtensionCheck } from "../app/room/[roomId]/extension-check";
-import type { PublicExtensionArtifact } from "./extension-artifact";
 import { CHROME_WEB_STORE_URL } from "./install-cta";
 
 dom.history.replaceState(null, "", "/room/test-room");
 
-const artifact: PublicExtensionArtifact = {
-  available: true, version: "0.1.0", bytes: 1_000_000,
-  sha256: "a".repeat(64), filename: "anidachi-chrome-extension-0.1.0.zip",
-};
 let root: Root | null = null;
 let container: HTMLDivElement;
 let messages: unknown[] = [];
@@ -58,11 +53,11 @@ afterEach(async () => {
   else process.env.NEXT_PUBLIC_AMPLITUDE_API_KEY = originalAmplitudeKey;
 });
 
-async function renderHub(value = artifact, next = "/room/test-room", locale: import("./locale/site").SiteLanguage = "en") {
+async function renderHub(next = "/room/test-room", locale: import("./locale/site").SiteLanguage = "en") {
   await act(async () => root!.render(React.createElement(
     SearchParamsContext.Provider,
     { value: new URLSearchParams({ next }) },
-    React.createElement(MobileInstallProvider, null, React.createElement(ExtensionInstallHub, { artifact: value, locale })),
+    React.createElement(MobileInstallProvider, null, React.createElement(ExtensionInstallHub, { locale })),
   )));
 }
 
@@ -83,7 +78,7 @@ test("a direct link finds the code step when the localized guide mounts late", a
   });
   try {
     window.history.replaceState(null, "", "/pt-br/extensao#join-with-code");
-    await renderHub(artifact, "", "pt-BR");
+    await renderHub("", "pt-BR");
     const nextFrame = () => act(async () => {
       await new Promise(resolve => window.requestAnimationFrame(resolve));
     });
@@ -93,7 +88,7 @@ test("a direct link finds the code step when the localized guide mounts late", a
     // A locale change must not move the reader to a fragment outside this guide.
     container.id = "elsewhere";
     window.history.replaceState(null, "", "/de/erweiterung#elsewhere");
-    await renderHub(artifact, "", "de");
+    await renderHub("", "de");
     await nextFrame();
     assert.deepEqual(scrolled, ["join-with-code"]);
   } finally {
@@ -111,7 +106,10 @@ test("the public install guide shows both room entry points, invitation and retu
     ["es", "Desde la extensión de Chrome", "Desde la cápsula de AniDachi", "Invita a un amigo"],
     ["de", "Über die Chrome-Erweiterung", "Über die AniDachi-Kapsel", "Freunde einladen"],
   ] as const) {
-    await renderHub(artifact, "", locale);
+    await renderHub("", locale);
+    assert.doesNotMatch(container.textContent!, /\bzip\b|load unpacked|developer mode/i);
+    assert.equal(container.querySelector('a[href*="/api/extension/download"]'), null);
+    assert.ok(container.querySelector('a[href^="https://chromewebstore.google.com/detail/"]'));
     const guide = container.querySelector("#start-room");
     assert.equal(guide?.querySelector("#toolbar-path")?.textContent, toolbar);
     assert.equal(guide?.querySelector("#using-open-the-bubble")?.textContent, capsule);
@@ -252,7 +250,7 @@ test("unavailable sharing and clipboard leave a selectable safe install link", a
   Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined });
   window.history.replaceState(null, "", "/extension?next=https%3A%2F%2Funtrusted.example");
   try {
-    await renderHub(artifact, "https://untrusted.example");
+    await renderHub("https://untrusted.example");
     await act(async () => storeLink()!.click());
     const share = [...container.querySelectorAll<HTMLButtonElement>("dialog button")].find((button) => button.textContent?.includes("Share link"))!;
     await act(async () => share.click());
@@ -297,8 +295,8 @@ test("a presence reply cannot replace the guide or hide the Store install link",
   assert.equal(analytics.some((event) => event[1] === "extension_detected"), false);
 });
 
-test("the Store install link remains available when ZIP metadata is missing", async () => {
-  await renderHub({ ...artifact, available: false });
+test("installation always uses the Store", async () => {
+  await renderHub();
   await sendPresenceReply();
   assert.ok(storeLink());
   assert.equal([...container.querySelectorAll("button")].some((button) => button.disabled), false);
@@ -306,7 +304,7 @@ test("the Store install link remains available when ZIP metadata is missing", as
 });
 
 test("the retained room return does not accept an external destination", async () => {
-  await renderHub(artifact, "//untrusted.example/room/test-room");
+  await renderHub("//untrusted.example/room/test-room");
   assert.ok(storeLink());
   assert.equal(container.querySelector('a[href*="untrusted.example"]'), null);
   assert.equal(container.querySelector('a[href="/room/test-room"]'), null);
