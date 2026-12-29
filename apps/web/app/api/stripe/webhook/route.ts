@@ -14,8 +14,14 @@ import {
 	getStripeWebhookSecret,
 	resolveStripeMode,
 } from "@/lib/anidachi-auth/stripe-env";
-import { syncStripeSubscriptionById } from "@/lib/anidachi-auth/stripe-subscription-sync";
-import { processSubscriptionWebhookEvent } from "@/lib/anidachi-auth/stripe-webhook-events";
+import {
+	beginWebhookSubscriptionRefresh,
+	syncStripeSubscriptionById,
+} from "@/lib/anidachi-auth/stripe-subscription-sync";
+import {
+	processSubscriptionWebhookEvent,
+	withStripeDelivery,
+} from "@/lib/anidachi-auth/stripe-webhook-events";
 import { finalizeTrialSetupSession } from "@/lib/anidachi-auth/trial-renewal-server";
 import { retentionInvoiceStore } from "@/lib/anidachi-auth/uninstall-store";
 import { sendSubscriptionAlertEmail } from "@/lib/send-subscription-alert-email";
@@ -70,6 +76,16 @@ export async function POST(request: NextRequest) {
 			{ status: 400 },
 		);
 
+	return withStripeDelivery(event.id, () =>
+		processDelivery(event, stripe, expectedLivemode),
+	);
+}
+
+async function processDelivery(
+	event: Stripe.Event,
+	stripe: Stripe,
+	expectedLivemode: boolean,
+) {
 	const shouldProcess = await beginStripeEventProcessing({
 		eventId: event.id,
 		eventType: event.type,
@@ -88,7 +104,9 @@ export async function POST(request: NextRequest) {
 			retentionInvoice: (invoice) =>
 				fulfillRetentionInvoice(invoice, { stripe, ...retentionInvoiceStore }),
 			sync: async (subscriptionId) => {
-				await syncStripeSubscriptionById(stripe, subscriptionId);
+				await syncStripeSubscriptionById(stripe, subscriptionId, {
+					begin: beginWebhookSubscriptionRefresh,
+				});
 			},
 			alert: sendSubscriptionAlertEmail,
 			completeSetup: (sessionId) =>
