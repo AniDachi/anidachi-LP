@@ -3,7 +3,6 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { ExtensionInstallHub } from "@/components/extension-install-hub";
 import { BreadcrumbJsonLd, FAQPageJsonLd, HowToJsonLd } from "@/components/json-ld";
-import { getExtensionArtifact, toPublicExtensionArtifact } from "@/lib/extension-artifact";
 import { installRoomHowToSteps } from "@/lib/install-room-guide";
 import { spanishMetadata } from "@/lib/locale/es-metadata";
 import { esExtensionHowToSteps, esExtensionInstallFaq } from "@/lib/locale/es-extension";
@@ -15,7 +14,6 @@ const description = "Instala AniDachi en Chrome, crea una sala e invita a tus am
 export const metadata = spanishMetadata("/extension", title, description);
 
 export default function SpanishExtensionInstallPage() {
-  const artifact = toPublicExtensionArtifact(getExtensionArtifact());
   return (
     <>
       <BreadcrumbJsonLd
@@ -59,7 +57,7 @@ export default function SpanishExtensionInstallPage() {
               </div>
             }
           >
-            <ExtensionInstallHub artifact={artifact} locale="es" />
+            <ExtensionInstallHub locale="es" />
           </Suspense>
         </div>
       </main>

@@ -10,10 +10,6 @@ import {
   FAQPageJsonLd,
   HowToJsonLd,
 } from "@/components/json-ld";
-import {
-  getExtensionArtifact,
-  toPublicExtensionArtifact,
-} from "@/lib/extension-artifact";
 import { extensionInstallFaq } from "@/lib/extension-install-faq";
 import { installRoomHowToSteps } from "@/lib/install-room-guide";
 import { INSTALL_HUB_PATH } from "@/lib/install-cta";
@@ -86,7 +82,6 @@ export async function generateMetadata({
 export default async function ExtensionInstallPage({
 	searchParams,
 }: PageProps) {
-	const artifact = toPublicExtensionArtifact(getExtensionArtifact());
 	let welcome: ExtensionWelcome | undefined;
 	let owner: string | undefined;
 	if ((await searchParams)?.welcome === "1") {
@@ -114,7 +109,7 @@ export default async function ExtensionInstallPage({
       <RequestLanguage value={locale}>
         <main id="main-content" className="min-h-screen bg-ani-canvas">
           <div className="mx-auto max-w-[1200px] px-5 pb-16 sm:px-8">
-            <ExtensionInstallHub key={owner ?? "public"} artifact={artifact} welcome={welcome}
+            <ExtensionInstallHub key={owner ?? "public"} welcome={welcome}
               locale={locale} extensionId={readApprovedExtensionClientId()} />
           </div>
         </main>
@@ -168,7 +163,7 @@ export default async function ExtensionInstallPage({
               </div>
             }
           >
-            <ExtensionInstallHub artifact={artifact} />
+            <ExtensionInstallHub />
           </Suspense>
         </div>
       </main>

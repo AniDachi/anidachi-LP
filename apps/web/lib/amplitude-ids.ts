@@ -1,4 +1,4 @@
-/** First-party cookie so the zip download API can stitch Amplitude device ids. */
+/** First-party cookie for the Amplitude device ID. */
 export const AMPLITUDE_DEVICE_COOKIE = "anidachi_amp_device_id";
 
 const UUID_RE =

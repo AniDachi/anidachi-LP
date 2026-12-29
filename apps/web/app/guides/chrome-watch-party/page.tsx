@@ -46,7 +46,7 @@ const faq = [
 	{
 		question: "Is this a Chrome Web Store extension?",
 		answer:
-			"Yes. Install from the official AniDachi listing, linked on the install page. Do not load an unpacked zip for the public install.",
+			"Yes. Open the official AniDachi listing in the Chrome Web Store and choose Add to Chrome.",
 	},
 	{
 		question: "Which sites can the room sync?",
