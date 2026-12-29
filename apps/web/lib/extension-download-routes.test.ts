@@ -5,6 +5,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, mock, test } from "node:test";
 import { NextRequest } from "next/server";
+import { CHROME_WEB_STORE_URL } from "./install-cta";
+import { downloadSideloadZip } from "../app/api/extension/download/sideload";
 import { GET as download } from "../app/api/extension/download/route";
 import { GET as latest } from "../app/api/extension/latest/route";
 import { getExtensionArtifact, toPublicExtensionArtifact } from "./extension-artifact";
@@ -51,9 +53,28 @@ function placeLegacyFiles() {
   process.env.EXTENSION_ZIP_PATH = join(temporaryDirectory, "artifacts/anidachi-chrome-extension-0.1.0.zip");
 }
 
-test("GET redirects to exactly the configured URL despite legacy files or request parameters", async () => {
+test("legacy GET and HEAD use the official Store without forwarding input or logging a ZIP download", async () => {
   placeLegacyFiles();
-  const response = await download(new NextRequest("https://www.anidachi.app/api/extension/download?url=https://other.example/wrong.zip"));
+  for (const configured of [true, false]) {
+    if (!configured) delete process.env.EXTENSION_ZIP_URL;
+    for (const method of ["GET", "HEAD"]) {
+      const request = new NextRequest(
+        "https://www.anidachi.app/api/extension/download?url=https://other.example/wrong.zip&iid=legacy",
+        { method },
+      );
+      const response = await download(request);
+      assert.equal(response.status, 302);
+      assert.equal(response.headers.get("location"), CHROME_WEB_STORE_URL);
+      assert.equal(response.headers.get("cache-control"), "no-store");
+      assert.equal(response.body, null);
+      assert.equal(scheduled.length, 0);
+    }
+  }
+});
+
+test("sideload GET redirects to exactly the configured URL despite legacy files or request parameters", async () => {
+  placeLegacyFiles();
+  const response = await downloadSideloadZip(new NextRequest("https://www.anidachi.app/api/extension/download?url=https://other.example/wrong.zip"));
   assert.equal(response.status, 302);
   assert.equal(response.headers.get("location"), source);
   assert.equal(response.headers.get("cache-control"), "no-store");
@@ -65,7 +86,7 @@ test("without a URL even an existing explicit local file leaves both endpoints u
   delete process.env.EXTENSION_ZIP_URL;
   const metadata = await latest();
   assert.equal((await metadata.json()).available, false);
-  const response = await download(new NextRequest("https://www.anidachi.app/api/extension/download"));
+  const response = await downloadSideloadZip(new NextRequest("https://www.anidachi.app/api/extension/download"));
   assert.equal(response.status, 503);
   assert.equal(response.headers.get("location"), null);
   assert.equal(response.headers.get("cache-control"), "no-store");
@@ -82,7 +103,7 @@ test("invalid URL or incomplete metadata fails before redirecting or tracking a 
   ] as const) {
     const previous = process.env[key];
     process.env[key] = value;
-    const response = await download(new NextRequest("https://www.anidachi.app/api/extension/download"));
+    const response = await downloadSideloadZip(new NextRequest("https://www.anidachi.app/api/extension/download"));
     assert.equal(response.status, 503, key);
     assert.equal(response.headers.get("location"), null);
     assert.equal((await (await latest()).json()).available, false);
@@ -91,8 +112,8 @@ test("invalid URL or incomplete metadata fails before redirecting or tracking a 
   assert.equal(scheduled.length, 0);
 });
 
-test("HEAD follows the same release selection without recording a download", async () => {
-  const response = await download(new NextRequest("https://www.anidachi.app/api/extension/download", { method: "HEAD" }));
+test("sideload HEAD follows the same release selection without recording a download", async () => {
+  const response = await downloadSideloadZip(new NextRequest("https://www.anidachi.app/api/extension/download", { method: "HEAD" }));
   assert.equal(response.status, 302);
   assert.equal(response.headers.get("location"), source);
   assert.equal(response.headers.get("cache-control"), "no-store");
