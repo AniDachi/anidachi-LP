@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import type Stripe from "stripe";
+import { processSubscriptionWebhookEvent } from "./stripe-webhook-events";
 import {
+	beginWebhookSubscriptionRefresh,
 	invoiceSubscriptionId,
 	resolveStripeSubscriptionPlan,
 	StripeSubscriptionSyncError,
@@ -400,4 +402,111 @@ test("Pix waits for first invoice payment, keeps existing access during renewal,
 	await assert.rejects(sync(), /ownership/);
 	sub.status = "canceled";
 	assert.equal((await sync())?.effectivePlan, "free");
+});
+
+test("concurrent checkout, invoice and subscription deliveries wait only for a free lease", async () => {
+	const sub = subscriptionFixture({ priceId: "price_test", planCode: "plus" });
+	const stripe = fakeStripe(sub, () => {
+		assert.ok(held);
+		fetches++;
+	});
+	let held = false;
+	let fetches = 0;
+	let commits = 0;
+	let busy = 0;
+	let alerts = 0;
+	const begin = async (id: string) => {
+		assert.equal(id, sub.id);
+		if (held) {
+			busy++;
+			return null;
+		}
+		held = true;
+		return lease;
+	};
+	const events = [
+		{ type: "customer.subscription.created", data: { object: sub } },
+		{
+			type: "invoice.paid",
+			data: {
+				object: {
+					parent: { subscription_details: { subscription: sub.id } },
+				},
+			},
+		},
+		{
+			type: "checkout.session.completed",
+			data: {
+				object: {
+					mode: "subscription",
+					payment_status: "paid",
+					subscription: sub.id,
+				},
+			},
+		},
+	];
+	await Promise.all(
+		events.map((event) =>
+			processSubscriptionWebhookEvent(
+				{ ...event, livemode: false } as Stripe.Event,
+				{
+					expectedLivemode: false,
+					sync: async (id) => {
+						await syncStripeSubscriptionById(stripe, id, {
+							...deps,
+							begin: (key) => beginWebhookSubscriptionRefresh(key, begin),
+							resolveUserId: async () => "owner",
+							commit: async (value) => {
+								assert.equal(value.status, "active");
+								commits++;
+								return "plus";
+							},
+							release: async () => {
+								held = false;
+							},
+						});
+					},
+					alert: async () => {
+						alerts++;
+					},
+				},
+			),
+		),
+	);
+	assert.ok(busy >= 2);
+	assert.equal(fetches, 3);
+	assert.equal(commits, 3);
+	assert.equal(alerts, 0);
+	assert.equal(held, false);
+});
+
+test("webhook lease contention is bounded and errors are never retried", async () => {
+	const waits: number[] = [];
+	let attempts = 0;
+	const wait = async (ms: number) => {
+		waits.push(ms);
+	};
+	const busy = async () => {
+		attempts++;
+		return null;
+	};
+	assert.equal(
+		await beginWebhookSubscriptionRefresh("sub_test", busy, wait),
+		null,
+	);
+	assert.equal(attempts, 4);
+	assert.deepEqual(waits, [250, 500, 750]);
+	await assert.rejects(
+		beginWebhookSubscriptionRefresh(
+			"sub_test",
+			async () => {
+				attempts++;
+				throw new Error("database offline");
+			},
+			wait,
+		),
+		/database offline/,
+	);
+	assert.equal(attempts, 5);
+	assert.equal(waits.length, 3);
 });

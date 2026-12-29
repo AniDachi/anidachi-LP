@@ -107,6 +107,22 @@ export type SyncStripeSubscriptionDeps = {
 	drainFree20?: typeof drainFree20PurchaseDelivery;
 };
 
+// A single checkout can deliver several distinct events at the same time.
+// Wait only for a busy lease, before any Stripe read, commit or notification.
+export async function beginWebhookSubscriptionRefresh(
+	subscriptionId: string,
+	begin = beginStripeSubscriptionRefresh,
+	wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)),
+) {
+	let lease = await begin(subscriptionId);
+	for (const delay of [250, 500, 750]) {
+		if (lease !== null) break;
+		await wait(delay);
+		lease = await begin(subscriptionId);
+	}
+	return lease;
+}
+
 /** All entry points refetch AFTER acquiring durable authority; never trust event snapshots. */
 export async function syncStripeSubscriptionById(
 	stripe: Stripe,
