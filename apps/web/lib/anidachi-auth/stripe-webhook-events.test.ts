@@ -2,7 +2,10 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import type Stripe from "stripe";
 import { fulfillRetentionInvoice } from "./retention-invoice";
-import { processSubscriptionWebhookEvent } from "./stripe-webhook-events";
+import {
+	processSubscriptionWebhookEvent,
+	withStripeDelivery,
+} from "./stripe-webhook-events";
 
 function fixture(type: string, object: unknown, livemode = true) {
 	return { type, livemode, data: { object } } as Stripe.Event;
@@ -345,4 +348,20 @@ test("delayed Checkout success and failure both refresh Stripe state without tes
 		});
 	}
 	assert.deepEqual(calls, ["sub_br", "sub_br"]);
+});
+
+test("duplicate webhook deliveries share the outcome, including failures", async () => {
+	let calls = 0;
+	for (const status of [500, 200]) {
+		const deliver = () =>
+			withStripeDelivery("evt_same", async () => {
+				calls++;
+				return new Response(null, { status });
+			});
+		const [first, duplicate] = await Promise.all([deliver(), deliver()]);
+		assert.equal(first.status, status);
+		assert.equal(duplicate.status, status);
+		if (duplicate.ok) assert.equal((await duplicate.json()).duplicate, true);
+	}
+	assert.equal(calls, 2);
 });

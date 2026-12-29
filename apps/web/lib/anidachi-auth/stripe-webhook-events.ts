@@ -5,6 +5,31 @@ import {
 	invoiceSubscriptionId,
 	stripeSubscriptionIdFromUnknown,
 } from "./stripe-subscription-sync";
+
+// A retry may arrive while the first delivery is waiting for a subscription.
+// Share its outcome in this Web process. The database handles later replays.
+const inFlight = new Map<string, Promise<Response>>();
+
+export async function withStripeDelivery(
+	eventId: string,
+	process: () => Promise<Response>,
+): Promise<Response> {
+	const pending = inFlight.get(eventId);
+	if (pending) {
+		const result = await pending;
+		return result.ok
+			? Response.json({ received: true, duplicate: true })
+			: new Response(null, { status: result.status });
+	}
+	const delivery = process();
+	inFlight.set(eventId, delivery);
+	try {
+		return await delivery;
+	} finally {
+		inFlight.delete(eventId);
+	}
+}
+
 export async function processSubscriptionWebhookEvent(
 	event: Stripe.Event,
 	deps: {
