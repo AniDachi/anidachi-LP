@@ -314,6 +314,7 @@ a.primary { container-type: inline-size; flex-direction: column; gap: 10px; font
 }
 .note, .terms { color: #391d0d; font-size: 14px; line-height: 1.5; }
 .note { margin: 0 0 18px; }
+.emailTips { --check-fill: #391d0d; --check-mark: #ffcf9a; --check-focus: #391d0d; margin-top: 14px; color: #391d0d; }
 .terms { margin-top: 14px; font-size: 11px; }
 .terms a { text-decoration: underline; text-underline-offset: 2px; }
 .stub:has(.login, .installLabel) .sheen { display: none; }

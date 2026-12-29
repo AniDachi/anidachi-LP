@@ -140,6 +140,31 @@ describe("Free20 independent scheduled recovery", () => {
 		expect((await outcome)?.message).toBe("free20_refresh_drain_unavailable");
 		expect(http.mock.calls[0]?.[1]?.signal?.aborted).toBe(true);
 	});
+	it("runs campaign emails beside room work without hiding either failure", async () => {
+		const env = Object.assign(Object.create(environment), {
+			ANIDACHI_CAMPAIGN_EMAILS_ENABLED: "true",
+		});
+		await worker.scheduled(event, env, ctx);
+		expect(http.mock.calls.map(([url]) => new URL(String(url)).pathname)).toEqual([
+			"/api/internal/rooms/free20-refresh/drain",
+			"/api/internal/emails/drain",
+		]);
+		for (const [path, error] of [
+			["emails", "campaign_email_drain_unavailable"],
+			["free20", "free20_refresh_drain_unavailable"],
+		]) {
+			http.mockClear();
+			http.mockImplementation(async (url) =>
+				Response.json({ ok: true }, { status: String(url).includes(path!) ? 503 : 200 }),
+			);
+			await expect(worker.scheduled(event, env, ctx)).rejects.toThrow(error);
+			expect(http).toHaveBeenCalledTimes(2);
+		}
+		http.mockClear();
+		await worker.scheduled(event, { ...env, ANIDACHI_MAINTENANCE_MODE: "closed" }, ctx);
+		await worker.scheduled({ ...event, cron: "* * * * *" }, env, ctx);
+		expect(http.mock.calls.some(([url]) => String(url).includes("/emails/"))).toBe(false);
+	});
 	it("never configures a second notification timer on staging", () => {
 		const config = readFileSync(
 			new URL("../wrangler.toml", import.meta.url),

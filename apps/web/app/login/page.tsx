@@ -12,6 +12,7 @@ import { sanitizeAuthReturnTo } from "@/lib/anidachi-auth/return-to";
 import { getLoginContext } from "@/lib/login-context";
 import { isMobileUserAgent } from "@/lib/mobile-user-agent";
 import { readInviteTicket } from "@/lib/room-ticket";
+import { EmailTipsChoice } from "@/components/email-tips-choice";
 import { InviteTicket } from "@/components/invite-ticket";
 import { InviteSignIn } from "@/components/invite-sign-in";
 import { RoomInviteExtensionStep } from "@/components/room-invite-extension-step";
@@ -105,6 +106,7 @@ export default async function LoginPage({ searchParams }: Props) {
 
           <LoginOAuthButtons safeNext={safeNext} />
           {emailLoginEnabled() ? <LoginEmailForm returnTo={sanitizedNext} /> : null}
+          <EmailTipsChoice className="mt-5 text-foreground/70" />
 
           <p className="mt-5 text-center text-xs text-foreground/45">
             {tr("Watch with friends on")} <a href={localizedPath("/watch-party-app", locale)} className="underline">{tr("supported streaming services")}</a>.

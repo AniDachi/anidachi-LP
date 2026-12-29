@@ -1,4 +1,5 @@
 "use client";
+import { EmailPreference } from "./email-preference";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { useTranslate } from "@/components/message";
 
@@ -28,10 +29,12 @@ type ProfileResponse = {
 export function ProfileClient({
   ownerUserId,
   email,
+  emailPreference = null,
   initialProfile,
 }: {
   ownerUserId: string;
   email: string;
+  emailPreference?: boolean | null;
   initialProfile: EditableProfile;
 }) {
   const tr = useTranslate();
@@ -290,6 +293,7 @@ export function ProfileClient({
             <span>{tr("Language")}</span>
             <LanguageSwitcher compact owner={ownerUserId} />
           </div>
+          {emailPreference === null ? null : <EmailPreference ownerUserId={ownerUserId} initial={emailPreference} />}
           <h2>{tr("Public profile")}</h2>
           <p>
             {tr("Your display name, handle, and avatar can appear in social and room surfaces. Your email stays private.")}
