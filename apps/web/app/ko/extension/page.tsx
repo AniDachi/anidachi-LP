@@ -3,7 +3,6 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { ExtensionInstallHub } from "@/components/extension-install-hub";
 import { BreadcrumbJsonLd, FAQPageJsonLd, HowToJsonLd } from "@/components/json-ld";
-import { getExtensionArtifact, toPublicExtensionArtifact } from "@/lib/extension-artifact";
 import { installRoomHowToSteps } from "@/lib/install-room-guide";
 import { koreanMetadata } from "@/lib/locale/ko-metadata";
 import { koExtensionHowToSteps, koExtensionInstallFaq } from "@/lib/locale/ko-extension";
@@ -15,7 +14,6 @@ const description = "Chrome에 AniDachi를 설치하고 방을 만들어 친구�
 export const metadata = koreanMetadata("/extension", title, description);
 
 export default function KoreanExtensionInstallPage() {
-  const artifact = toPublicExtensionArtifact(getExtensionArtifact());
   return (
     <>
       <BreadcrumbJsonLd
@@ -59,7 +57,7 @@ export default function KoreanExtensionInstallPage() {
               </div>
             }
           >
-            <ExtensionInstallHub artifact={artifact} locale="ko" />
+            <ExtensionInstallHub locale="ko" />
           </Suspense>
         </div>
       </main>

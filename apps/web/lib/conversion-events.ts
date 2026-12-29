@@ -8,7 +8,6 @@ export type ConversionFunnelEvent =
   | "cta_impression"
   | "cta_click"
   | "install_hub_view"
-  | "extension_zip_download"
   | "install_step_viewed"
   | "desktop_install_link_copied"
   | "mobile_install_panel_view"

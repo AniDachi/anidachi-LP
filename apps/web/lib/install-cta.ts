@@ -3,10 +3,6 @@ export const INSTALL_HUB_PATH = "/extension";
 
 export const INSTALL_CTA_LABEL = "Start a Watchroom";
 
-export const INSTALL_ZIP_CTA_LABEL = "Download AniDachi (.zip)";
-
-export const EXTENSION_DOWNLOAD_PATH = "/api/extension/download";
-
 export const CHROME_WEB_STORE_URL =
   "https://chromewebstore.google.com/detail/gpkolofebdhfpapbbgdkdkmlmjfidgmn?utm_source=item-share-cb";
 
@@ -63,12 +59,6 @@ export const DE_INSTALL_HOWTO_STEP_NAME = "AniDachi installieren";
 
 export const DE_INSTALL_HOWTO_STEP_TEXT =
   "Öffne den offiziellen AniDachi-Eintrag im Chrome Web Store und klicke auf „Hinzufügen“.";
-
-export const CHROME_EXTENSIONS_PAGE = "chrome://extensions";
-
-export type ExtensionInstallMode = "sideload" | "cws";
-
-export const EXTENSION_INSTALL_MODE: ExtensionInstallMode = "cws";
 
 export const INSTALL_HOWTO_STEP_TEXT =
   "Open the official AniDachi Chrome Web Store listing and choose Add to Chrome.";
