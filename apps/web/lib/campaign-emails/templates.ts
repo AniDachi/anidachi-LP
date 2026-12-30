@@ -8,6 +8,7 @@ import { EMAIL_TRANSLATIONS } from "./translations";
 export const EMAIL_KEYS = [
   "payment_failed", "payment_reminder", "install", "install_help", "first_room", "hosted_alone",
   "plan_welcome", "plan_checkin", "plan_cancelled", "second_party", "checkout_unfinished",
+  "host_your_own", "plan_ended", "quiet_subscriber", "store_review",
 ] as const;
 export type EmailKey = (typeof EMAIL_KEYS)[number];
 
@@ -28,6 +29,7 @@ type Copy = { subject: string; body: string; action: string; href: string; after
 
 const BILLING = "/account/billing";
 const GUIDE = "/extension#using";
+const REVIEWS = `${CHROME_WEB_STORE_URL.split("?")[0]}/reviews`;
 const PLATFORMS = "Netflix, Crunchyroll, YouTube, Disney+, Prime Video or HBO Max";
 
 /** The English copy also decides the link and whether the email can be refused. */
@@ -113,6 +115,26 @@ function englishCopy({ key, planCode, endsAt }: EmailInput): Copy {
       subject: "Did something stop you at checkout?",
       body: `You opened checkout for ${planned().label} but didn't finish. If something went wrong, reply and tell us. We'll fix it.\n\nIf you changed your mind, that's fine. Free still gives you 30 minutes a day with up to 4 people.`,
       action: "See the plans", href: "/pricing", after: "We won't email you about this again.",
+    };
+    case "host_your_own": return { optIn: true,
+      subject: "Your turn to pick",
+      body: "You joined a friend's room. Next time, you can host:\n\n1. Open the video you want to watch.\n2. Click the AniDachi capsule at the top right of the player, then Create room.\n3. Click the green link button and send the link to your friend.",
+      action: "See the steps", href: GUIDE, after: "It's free for 30 minutes a day with up to 4 people.",
+    };
+    case "plan_ended": return {
+      subject: `Your ${planned().label} plan has ended`,
+      body: `Your ${planned().label} plan is over and you won't be charged again.\n\nYour account, friends and saved history are still here. You can host for free for 30 minutes a day with up to 4 people.`,
+      action: "See my plan", href: BILLING, after: "Did something not work for you? Reply and tell us.",
+    };
+    case "quiet_subscriber": return { optIn: true,
+      subject: "Can we help with the next one?",
+      body: `You have ${planned().label}, but you haven't watched with a friend here for a couple of weeks. If something isn't working, reply and tell us. We'll help.\n\nIf you're just busy, that's fine. Open a video and start a room when you're both free.`,
+      action: "How to start a room", href: GUIDE,
+    };
+    case "store_review": return { optIn: true,
+      subject: "How is AniDachi working for you?",
+      body: "You've had a few watch parties now. Would you leave an honest review on the Chrome Web Store? It helps other people decide whether to try AniDachi.",
+      action: "Write a review", href: REVIEWS, after: "If something isn't working, you can also reply to this email. We won't ask for a review again.",
     };
   }
 }
