@@ -1,6 +1,6 @@
 # Campaign emails
 
-Web sends 11 product emails through Nodemailer and Amazon SES. Login codes and
+Web sends 15 product emails through Nodemailer and Amazon SES. Login codes and
 install links stay on Resend and are not affected by anything here.
 
 ## How it works
@@ -23,10 +23,15 @@ account or sender stops the batch, so it cannot use up the other emails.
 | `first_party` | `install`, `install_help`, `first_room`, `hosted_alone` | Yes |
 | `second_party` | `second_party` | Yes |
 | `unfinished_checkout` | `checkout_unfinished` | Yes |
+| `plan_ended` | `plan_ended` (when paid access stops and no other plan is left) | No |
+| `quiet_subscriber` | `quiet_subscriber` (14 days without a watch party) | Yes |
+| `guest_host` | `host_your_own` (3 days after a guest's first party, if they never hosted) | Yes |
+| `store_review` | `store_review` (after a third day of watching together) | Yes |
 
 Limits for tips and reminders: 48 hours after any other campaign email, at most three in a person's first
 week, and a daily limit per campaign. Each is sent once per person, `plan_checkin`
-once per subscription. Billing emails are sent once per billing event.
+and `quiet_subscriber` once per subscription. `plan_ended` is sent once per
+subscription too. A guest gets `host_your_own` or `second_party`, never both. Billing emails are sent once per billing event.
 
 ## Who gets tips and reminders
 
@@ -50,7 +55,7 @@ In the code, `opt_in` marks the emails a person can refuse.
 
 Every sign-in saves the language of the page in `email_languages`. A claim returns the
 language picked in the site menu (`users.site_locale`), else the saved one, else English.
-Every site language has all 11 emails and the unsubscribe page. English is in
+Every site language has all 15 emails and the unsubscribe page. English is in
 `templates.ts`, the rest in `translations.ts`. A language missing there fails the type check,
 so a new site language needs its emails first. Nothing is saved for people who have not
 signed in since the release: they get English unless they picked a language in the menu.
@@ -69,6 +74,9 @@ The table never changes the site or extension language.
 
 `ANIDACHI_CAMPAIGN_EMAILS_ENABLED` in `apps/api/wrangler.toml` turns on the Worker call.
 
+The review email goes to everyone who reaches a third day. Never offer a reward for a
+review or ask only happy people: the Chrome Web Store forbids it.
+
 ## Release order
 
 1. Agree on the migration with the server owner before the staging merge. Apply
@@ -79,6 +87,8 @@ The table never changes the site or extension language.
 3. Add the settings with `CAMPAIGN_EMAIL_TEST_RECIPIENTS` set, and test.
 4. Start a campaign: `select public.start_email_campaign_v1('failed_payment');`
    People who already match a billing email are marked `skipped`, not emailed.
+   `20261229210000` adds `plan_ended`, `quiet_subscriber`, `guest_host` and `store_review`,
+   all off. Start them only after Web with these emails is live, or they are recorded as failed.
 5. Remove the test list, only after Amazon has granted production access.
 
 **Do not set `CAMPAIGN_TIPS_ENABLED` until Amazon has agreed in writing that tips may be
