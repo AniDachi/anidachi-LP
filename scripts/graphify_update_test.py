@@ -87,6 +87,31 @@ class UpdateTests(unittest.TestCase):
         self.assertFalse(updater.check(self.root))
         self.assertNotIn("L42", path.read_text())
 
+    def test_markdown_detects_stale_containment_even_when_all_headings_match(self):
+        doc, out = self.markdown_fixture()
+        doc.write_text("# Guide\n\n## Notes\n")
+        updater.update(self.root)
+        path = out / "graph.json"
+        data = json.loads(path.read_text())
+        link = next(e for e in data["links"] if e["target"] == "guide_notes_heading")
+        data["links"].append(dict(link, target="guide_notes", source_location="L17"))
+        data["links"].append(dict(link, target="guide_notes", _origin="semantic"))
+        link["source_location"] = "L23"
+        path.write_text(json.dumps(data))
+        (out / "GRAPH_REPORT.md").write_text(
+            f"Stored records: {len(data['nodes'])} nodes, {len(data['links'])} links, 0 hyperedges.")
+        md5 = hashlib.md5(doc.read_bytes()).hexdigest()
+        (out / "manifest.json").write_text(json.dumps({"guide.md": {"semantic_hash": md5, "ast_hash": md5}}))
+        self.assertTrue(updater.check(self.root))
+        updater.update(self.root)
+        self.assertFalse(updater.check(self.root))
+        repaired = json.loads(path.read_text())
+        self.assertIn(data["links"][-1], repaired["links"])
+        self.assertIn(next(e for e in data["links"] if e["relation"] == "references"), repaired["links"])
+        self.assertEqual([e["source_location"] for e in repaired["links"]
+                          if e["relation"] == "contains" and e["_origin"] == "ast"
+                          and e["target"].startswith("guide_notes")], ["L3"])
+
     def test_markdown_outline_cannot_certify_semantics_and_replaces_renamed_headings(self):
         doc, out = self.markdown_fixture()
         doc.write_text("# Guide\n\n## Staging\n")

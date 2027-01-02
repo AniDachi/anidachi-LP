@@ -21,7 +21,7 @@ from graphify.cluster import score_all
 from graphify.analyze import god_nodes, surprising_connections, suggest_questions
 from graphify.report import generate
 
-from graphify_safe_merge import merge_graph, outline_node, tier, validate
+from graphify_safe_merge import merge_graph, outline_link, outline_node, tier, validate
 
 
 def digest(path):
@@ -107,14 +107,23 @@ def render_report(graph, root, detection):
 
 def pending_outlines(root, detection, graph, manifest, cache_root):
     """Legacy manifests can have current hashes but stale Markdown headings."""
-    def signatures(nodes):
+    def signatures(nodes, edges):
         result = defaultdict(Counter)
+        positions = {}
         for n in nodes:
             if outline_node(n):
-                result[n["source_file"]][n.get("node_kind"), n["label"], n.get("source_location")] += 1
+                position = (n["source_file"], n.get("node_kind"), n["label"], n.get("source_location"))
+                positions[n["id"]] = position
+                result[n["source_file"]][position] += 1
+        # IDs may have aliases when a curated record shares a heading's name.
+        # Compare the actual parent/child positions, including multiplicity.
+        for e in edges:
+            if e.get("source_file") in result and outline_link(e):
+                key = (positions.get(e["source"]), positions.get(e["target"]), e.get("source_location"))
+                result[e["source_file"]][key] += 1
         return result
 
-    indexed = signatures(graph["nodes"])
+    indexed = signatures(graph["nodes"], graph["links"])
     names = sorted({relative(root, p) for p in detection["files"].get("document", [])
                     if Path(p).suffix.lower() == ".md"} & indexed.keys())
     if not names:
@@ -127,7 +136,7 @@ def pending_outlines(root, detection, graph, manifest, cache_root):
     pages = {n["source_file"] for n in ast["nodes"] if n.get("node_kind") == "page"}
     if pages != set(names) or ast.get("failed_sources") or ast.get("failed_files"):
         raise ValueError("Markdown outline extraction incomplete; existing graph preserved")
-    current = signatures(ast["nodes"])
+    current = signatures(ast["nodes"], ast["edges"])
     pending = {s: data for s, data in snapshots.items() if current[s] != indexed[s]
                or manifest.get(s, {}).get("ast_hash") != hashlib.md5(data).hexdigest()}
     return pending, ast

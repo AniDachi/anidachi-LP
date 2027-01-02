@@ -62,6 +62,13 @@ def outline_node(node):
             and not node.get("rationale") and not node.get("description"))
 
 
+def outline_link(edge):
+    # Old generated links can point at an ID later taken over by a concept.
+    # Ownership belongs to the edge, independently of its current endpoints.
+    return (tier(edge) == "ast" and edge.get("relation") == "contains"
+            and not edge.get("rationale") and not edge.get("description"))
+
+
 def merge_graph(base, fresh, ast_sources, semantic_sources, *, deleted=frozenset(),
                 outline_sources=frozenset()):
     """Inputs must use canonical, repository-relative source paths.
@@ -85,14 +92,10 @@ def merge_graph(base, fresh, ast_sources, semantic_sources, *, deleted=frozenset
     if scopes["semantic"] - semantic_output:
         raise ValueError("Missing semantic output for a requested source")
 
-    outline_ids = {n["id"] for nodes in (base["nodes"], fresh.get("nodes", []))
-                   for n in nodes if n.get("source_file") in outline_sources and outline_node(n)}
-
     def changed(item):
         source = item.get("source_file")
         if source in outline_sources and tier(item) == "ast":
-            return (outline_node(item) or (item.get("relation") == "contains"
-                    and item.get("source") in outline_ids and item.get("target") in outline_ids))
+            return outline_node(item) or outline_link(item)
         return source in deleted or source in scopes.get(tier(item), set())
 
     for group in ("nodes", "edges", "hyperedges"):
