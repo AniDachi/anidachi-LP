@@ -22,29 +22,10 @@ Current policy:
 If `graphify-out/graph.json` exists, agents should query it before broad
 architecture reads.
 
-Observed local status on 2026-09-04:
-
-- Graphify CLI is installed via `uv tool` in the current development
-  environment and upgraded to `0.9.53` (the current upstream release).
-- Codex project integration is installed under `.codex/`.
-- Codex `multi_agent = true` is enabled in the local `~/.codex/config.toml`.
-- Code graph baseline is maintained with `graphify update .`, including
-  deterministic community detection and a matching report, without an LLM.
-- Post-commit and post-checkout hooks are intentionally uninstalled locally to
-  avoid dirtying `graphify-out/` during normal checkout/commit work.
-- The Graphify merge driver is installed locally for `graphify-out/graph.json`.
-- Project and global Codex skills match the packaged Codex skill and references;
-  the isolated Python dependencies are compatible. The Codex `hook-check` entry
-  is an upstream no-op; graph-first guidance comes from `AGENTS.md` and the skill.
-
-The September audit found that the former `--no-cluster` shortcut persisted raw
-extraction: 748 import links had unresolved endpoints and the report was stale.
-The code-update command now uses the normal build/normalization path and refreshes
-the report together with the graph. HTML remains an ignored local output.
-Changed documents still require the separate Codex semantic pass below; a code
-refresh must not mark them semantically current.
-
-Upstream reference: [Graphify 0.9.53 release](https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.53).
+The [safe update guide](graphify-safe-updates.md) describes the repository
+adapter. It preserves curated relationships and publishes the graph,
+report and manifest together. Use [Serena](serena-codex-setup.md) to check
+definitions and references in the active checkout.
 
 ## Why Use It
 
@@ -91,9 +72,8 @@ Graphify should be installed outside the repo, preferably with `uv tool` or
 Check the local install:
 
 ```bash
-uv tool install --upgrade graphifyy
-graphify --help
-graphify install --project --platform codex
+uv tool install 'graphifyy[sql]==0.9.130'
+graphify --version
 ```
 
 For Codex, enable subagents once per machine:
@@ -113,57 +93,20 @@ pnpm graph:hook:status
 pnpm graph:merge-driver:install
 ```
 
-`.gitattributes` marks `graphify-out/graph.json` to use Graphify's merge driver
-so parallel graph updates are union-merged instead of leaving conflict markers.
-Git hooks are a local opt-in only; they are useful for people who want automatic
-refreshes, but they also dirty `graphify-out/` during routine branch switches and
-commits. The default project workflow is manual updates.
+The repository already contains the Codex skill. Keep project hooks off
+by default. The Git driver guards all three team files. If both sides
+changed them, reconcile the sources and regenerate a verified bundle using
+[the merge procedure](graphify-safe-updates.md#local-verification-and-git-merges).
+Never combine divergent JSON artifacts by union.
 
 ## Baseline Graph
 
-Default code baseline, no LLM backend required:
+Use the checked-in graph as a starting point. Run `pnpm graph:check-update`
+to check the report, endpoints and source hashes. Review pending paths before
+refreshing. `pnpm graph:baseline` is a code-only alias for the adapter.
 
-```bash
-pnpm graph:baseline
-```
-
-This creates or refreshes `graphify-out/graph.json` from code relationships.
-
-Full Codex semantic graph, no separate backend key required:
-
-```txt
-$graphify .
-```
-
-Use this inside Codex when docs, plans, diagrams, or images need to be part of
-the graph. Codex uses the active model session and subagents.
-
-The normal Codex path must not ask for or recommend Gemini, OpenAI, or Anthropic
-keys. Those keys are relevant only when a developer explicitly chooses a
-headless Graphify backend outside the Codex-hosted skill flow.
-
-Headless semantic graph for CLI/CI:
-
-```bash
-pnpm graph:extract
-```
-
-Headless `graphify extract` is different from `$graphify`: it needs a supported
-Graphify backend when docs, PDFs, or images are present. Code-only extraction
-runs locally without a key.
-
-If the corpus is too large or a task only needs one plane, run scoped passes
-outside the committed tree or inside ignored `graphify-out/scopes/`:
-
-```bash
-graphify extract apps/web --out graphify-out/scopes/web --no-cluster
-graphify extract apps/api --out graphify-out/scopes/api --no-cluster
-graphify extract apps/extension --out graphify-out/scopes/extension --no-cluster
-graphify extract packages/protocol --out graphify-out/scopes/protocol --no-cluster
-```
-
-With `--out graphify-out/scopes/api`, Graphify writes to
-`graphify-out/scopes/api/graphify-out/`.
+Keep experiments with a different extractor or independent corpus in a
+disposable checkout. Preserve the reviewed graph in the working repository.
 
 ## Keeping The Graph Current
 
@@ -188,11 +131,10 @@ pnpm graph:update:code
 $graphify . --update
 ```
 
-`pnpm graph:update:code` uses `graphify update .`: extraction is AST-only,
-with deterministic graph normalization, clustering, and report generation. It
-does not require an LLM backend. `pnpm graph:update` remains a
-compatibility alias for this code-only command; neither command performs
-semantic document extraction.
+Use Codex subagents for complete semantic extraction. Supply the verified
+fragment with source hashes to the [adapter](graphify-safe-updates.md).
+It handles pending code in the same update. The adapter retains existing
+communities for its report. Direct CLI updates can lose curated relationships.
 
 The optional local regression test requires the installed Graphify CLI and runs
 only in isolated temporary directories, never against the repository graph:
@@ -252,12 +194,11 @@ pnpm graph:query "What release workflow paths affect staging and main?"
 Use query results as navigation help, not as proof. Verify important claims
 against source files before editing.
 
-## Current Anidachi Queries To Run Before P2P Block 6
+## Additional P2P Queries
 
-Before implementing the next room/P2P block, run:
+For room and P2P work, start with queries such as these.
 
 ```bash
-pnpm graph:update:code
 pnpm graph:query "Trace P2P signaling from extension to Durable Object and back."
 pnpm graph:query "Which files affect sourceGeneration, roomGeneration, and stale event drops?"
 pnpm graph:query "Which files affect Durable Object WebSocket hibernation and room alarms?"

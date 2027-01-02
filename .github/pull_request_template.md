@@ -2,6 +2,9 @@
 
 What does this PR change, and why?
 
+- Topic branch and full commit SHA (based on the latest `origin/main`):
+- PR target and links to related PRs:
+
 ## Changed Areas
 
 - [ ] Web / site
@@ -29,9 +32,9 @@ What does this PR change, and why?
 ## Quality Gate
 
 - Gate profile from `docs/development-quality-gates.md`:
-- `pnpm dev:check` result:
-- OVH adapter checks for Web changes (staging / production):
-- Required manual/staging acceptance: yes / no / not applicable
+- `pnpm dev:check --base origin/main` recommendations:
+- For Web changes, both OVH adapter results and the committed SHA checked:
+- Manual checks required for the affected areas, or reason none apply:
 
 ## Verification
 
@@ -47,19 +50,27 @@ Results / notes:
 
 ```
 
-## Staging / Release Notes
+## Staging and release
 
-- Staging URL checked:
-- Extension artifact / version_name if relevant:
-- Worker deploy / smoke status if relevant:
-- Manual acceptance required before `main`: yes / no
+<!-- For the first PR, mark future steps pending. Fill in actual results after
+the staging merge. Keep this branch for its own release PR. Use Create a
+merge commit both times. Any new topic commit needs a fresh staging PR. -->
 
-## Docs / Graphify
+- Staging PR and merge SHA:
+- Accept a staged feature run and topic SHA checked:
+- Shared staging URL, served commit and release receipt before and after tests:
+- Feature checks and remaining risks:
+- Extension artifact, manifest version, diagnostic build ID, ZIP SHA-256 and Worker smoke, if affected:
+- SQL, backup and recovery coordination, if applicable:
+- Same topic → main PR and author’s release decision:
+- `tested-on-staging` and `isolated-release-ci` on current topic SHA:
 
-- [ ] Docs updated
-- [ ] Docs not needed because:
-- [ ] `pnpm graph:update` run
-- [ ] Graphify update not needed because:
+## Docs and Graphify
+
+- Updated guidance or reason for no documentation changes:
+- Graphify queries and source files checked:
+- Code only (`pnpm graph:update:code`), semantic inputs (`$graphify . --update` with the repository adapter), or reason for no refresh:
+- `pnpm graph:check-update` result and any pending sources:
 
 ## Security / Env Impact
 

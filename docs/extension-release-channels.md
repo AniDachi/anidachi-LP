@@ -1,6 +1,6 @@
 # Anidachi Extension Release Channels
 
-Last updated: 2026-11-06.
+Release flow reviewed on 2027-01-02. Dated examples retain their original scope.
 
 This document describes the current Chrome extension release setup. Treat it as the
 source of truth for the current implementation, not as a permanent product contract.
@@ -8,6 +8,9 @@ If build scripts, domains, or backend routing change, update this document in th
 same PR.
 
 ## Website redesign compatibility, 2026-09-16
+
+Historical snapshot. The public site now directs visitors to the Chrome Web
+Store. Keep test ZIPs separate from the public installation flow.
 
 The approved website candidate preserves the complete production extension from
 main `4b4ff88380d0a64e5216d2770d360440d3f8852b`, including build commands and
@@ -29,7 +32,7 @@ Anidachi uses three extension channels.
 | --- | --- | --- | --- | --- |
 | `local` | `AniDachi Local MVP` | Local development and broad site experiments | `http://localhost:3003` by default | `http://127.0.0.1:8787` / `ws://127.0.0.1:8787` by default |
 | `staging` | `AniDachi Staging` | Stable unpacked artifact for founders/testers | `https://staging.anidachi.app` | `https://anidachi-api-staging.vladislav-gul7.workers.dev` / `wss://anidachi-api-staging.vladislav-gul7.workers.dev` |
-| `production` | `AniDachi: Watch Together, Synced Watch Party` | Production ZIP for owner testing and the approved store identity | `https://www.anidachi.app` | `https://anidachi-api-production.vladislav-gul7.workers.dev` / `wss://anidachi-api-production.vladislav-gul7.workers.dev` |
+| `production` | `__MSG_extensionName__` (localized Store name) | Production ZIP for owner testing and the approved store identity | `https://www.anidachi.app` | `https://anidachi-api-production.vladislav-gul7.workers.dev` / `wss://anidachi-api-production.vladislav-gul7.workers.dev` |
 
 The channel is selected with `WXT_EXTENSION_CHANNEL`. The production short name
 remains `AniDachi`. The October 19 rename changes package metadata only; the
@@ -248,19 +251,19 @@ Do not distribute the broad staging build as a tester or release artifact.
 
 ## Promotion Flow
 
-1. Develop locally using the local WXT dev build.
-2. Open a feature branch and PR into `staging`.
-3. Build and validate `AniDachi Staging` as an unpacked tester artifact.
-4. Test that exact artifact with founders/testers against staging web/API infrastructure.
-5. If staging is accepted, merge/promote the same code path to `main`.
+1. Start from the latest `origin/main` on one task branch. Develop with the local WXT build.
+2. Check the extension, build and validate the staging artifact, then open a PR into `staging`.
+3. Keep the branch after the merge commit. Identify the staging ZIP for the accepted change.
+4. Test that exact artifact against staging Web and API. Record the version, hash and results.
+5. Follow the [team handoff](independent-releases.md). The author merges the same topic's PR into `main` after acceptance. Repeat staging for every new commit.
 6. Prepare and validate the exact production artifact with the existing approved
    Store identity. Upload, publication and server activation are distinct gates.
    For the paid-hosting transition follow the
    [production preparation procedure](releases/paid-hosting-trial/production-preparation-2026-10-02.md);
-   a single staging-to-main merge is not an ordered schema/Web/Worker rollout.
+   a single release PR alone cannot verify an ordered schema/Web/Worker rollout.
 
-The owner-approved October 2 paid-hosting transition has a limited packaging
-exception: the production Store review ZIP can come from accepted, frozen
+The following historical packaging exceptions apply only to the named transitions.
+For the owner-approved October 2 paid-hosting transition, the production Store review ZIP can come from accepted, frozen
 staging source while current production keeps serving old clients. Record
 its exact source/version/hash and verify current-server compatibility;
 Store publication and production promotion remain separate explicit gates.
