@@ -2,8 +2,9 @@
 import { useTranslate } from "@/components/message";
 
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
+import { revealFormConfirmation } from "@/lib/reveal-form-confirmation";
 import {
   FEATURE_REQUEST_CATEGORIES,
   type FeatureRequestCategory,
@@ -29,6 +30,7 @@ export function FeatureRequestForm({
   initialContact?: { name: string; email: string };
 }) {
   const tr = useTranslate();
+  const submissionKey = useRef<string | null>(null);
   const [name, setName] = useState(initialContact?.name ?? "");
   const [email, setEmail] = useState(initialContact?.email ?? "");
   const [title, setTitle] = useState("");
@@ -48,9 +50,13 @@ export function FeatureRequestForm({
     setError(null);
 
     try {
+      submissionKey.current ??= crypto.randomUUID();
       const response = await fetch("/api/feature-requests", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "Idempotency-Key": submissionKey.current,
+        },
         body: JSON.stringify({
           name,
           email,
@@ -66,6 +72,7 @@ export function FeatureRequestForm({
         setError(data.error ?? tr("Something went wrong. Please try again."));
         return;
       }
+      submissionKey.current = null;
       setStatus("success");
       if (variant !== "account") {
         setName("");
@@ -89,6 +96,7 @@ export function FeatureRequestForm({
             ? "ac-empty ac-form-success"
             : "rounded-[20px] border border-ani-line bg-ani-panel px-6 py-8 text-center"
         }
+        ref={variant === "public" ? revealFormConfirmation : undefined}
         role="status"
       >
         <p className="text-lg font-semibold tracking-[-0.01em] text-ani-text">

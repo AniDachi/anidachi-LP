@@ -13,6 +13,7 @@ export type ContactCategory = (typeof CONTACT_CATEGORIES)[number];
 
 export type ContactMessageRecord = {
   id: string;
+  submission_id?: string;
   created_at: string;
   name: string;
   email: string;

@@ -2,8 +2,9 @@
 import { useTranslate } from "@/components/message";
 
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
+import { revealFormConfirmation } from "@/lib/reveal-form-confirmation";
 import {
   CONTACT_CATEGORIES,
   type ContactCategory,
@@ -31,6 +32,7 @@ export function ContactForm({
   initialContact?: { name: string; email: string };
 }) {
   const tr = useTranslate();
+  const submissionKey = useRef<string | null>(null);
   const isBugReport = variant === "bug-report";
   const [name, setName] = useState(initialContact?.name ?? "");
   const [email, setEmail] = useState(initialContact?.email ?? "");
@@ -61,9 +63,13 @@ export function ContactForm({
     setError(null);
 
     try {
+      submissionKey.current ??= crypto.randomUUID();
       const response = await fetch("/api/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "Idempotency-Key": submissionKey.current,
+        },
         body: JSON.stringify({
           name,
           email,
@@ -81,6 +87,7 @@ export function ContactForm({
         setError(data.error ?? tr("Something went wrong. Please try again."));
         return;
       }
+      submissionKey.current = null;
       setStatus("success");
       if (!isBugReport) {
         setName("");
@@ -104,6 +111,7 @@ export function ContactForm({
             ? "ac-empty ac-form-success"
             : "rounded-[20px] border border-ani-line bg-ani-panel px-6 py-8 text-center"
         }
+        ref={variant === "public" ? revealFormConfirmation : undefined}
         role="status"
       >
         <p
