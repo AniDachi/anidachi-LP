@@ -4,6 +4,7 @@ Semantic fragments must be produced by the Codex Graphify skill and include
 source_hashes. This script never invokes an LLM or reads provider credentials.
 """
 import argparse
+from collections import Counter, defaultdict
 from copy import deepcopy
 import hashlib
 import json
@@ -20,7 +21,7 @@ from graphify.cluster import score_all
 from graphify.analyze import god_nodes, surprising_connections, suggest_questions
 from graphify.report import generate
 
-from graphify_safe_merge import merge_graph, tier, validate
+from graphify_safe_merge import merge_graph, outline_node, tier, validate
 
 
 def digest(path):
@@ -104,6 +105,59 @@ def render_report(graph, root, detection):
             "AST uses no LLM. Codex semantic token usage is unavailable.\n\n" + report)
 
 
+def pending_outlines(root, detection, graph, manifest, cache_root):
+    """Legacy manifests can have current hashes but stale Markdown headings."""
+    def signatures(nodes):
+        result = defaultdict(Counter)
+        for n in nodes:
+            if outline_node(n):
+                result[n["source_file"]][n.get("node_kind"), n["label"], n.get("source_location")] += 1
+        return result
+
+    indexed = signatures(graph["nodes"])
+    names = sorted({relative(root, p) for p in detection["files"].get("document", [])
+                    if Path(p).suffix.lower() == ".md"} & indexed.keys())
+    if not names:
+        return {}, {}
+    snapshots = {name: (root / name).read_bytes() for name in names}
+    # Both callers use a fresh cache. A previous cached outline can survive a
+    # rename or a checkout with the same mtime even with refresh_paths set.
+    paths = [root / s for s in names]
+    ast = extract(paths, cache_root=cache_root, root=root, parallel=False)
+    pages = {n["source_file"] for n in ast["nodes"] if n.get("node_kind") == "page"}
+    if pages != set(names) or ast.get("failed_sources") or ast.get("failed_files"):
+        raise ValueError("Markdown outline extraction incomplete; existing graph preserved")
+    current = signatures(ast["nodes"])
+    pending = {s: data for s, data in snapshots.items() if current[s] != indexed[s]
+               or manifest.get(s, {}).get("ast_hash") != hashlib.md5(data).hexdigest()}
+    return pending, ast
+
+
+def refresh_outlines(graph, sources, ast):
+    # Rebuild the outline only. The semantic extraction owns document links.
+    existing = {n["id"]: n for n in graph["nodes"]}
+    remap = {}
+    nodes = []
+    for node in ast["nodes"]:
+        if node.get("source_file") not in sources:
+            continue
+        if not outline_node(node):
+            raise ValueError("Unexpected Markdown outline node")
+        old = existing.get(node["id"])
+        if old and old.get("source_file") != node["source_file"]:
+            raise ValueError(f"Markdown outline ID collision: {node['id']}")
+        if old and tier(old) == "ast" and not outline_node(old):
+            remap[node["id"]] = node["id"] + "_heading"
+            node = {**node, "id": remap[node["id"]]}
+        nodes.append(node)
+    edges = [{**e, "source": remap.get(e["source"], e["source"]),
+              "target": remap.get(e["target"], e["target"])}
+             for e in ast["edges"] if e["source_file"] in sources and e["relation"] == "contains"]
+    # A second pass gives existing semantic IDs priority over generated headings.
+    return merge_graph(graph, {"nodes": nodes, "edges": edges}, set(), set(),
+                       outline_sources=sources)
+
+
 def check(root):
     """Compare actual bytes, even after a checkout that preserved mtimes."""
     out = root / "graphify-out"
@@ -118,7 +172,8 @@ def check(root):
     manifest = json.loads((out / "manifest.json").read_bytes())
     with tempfile.TemporaryDirectory() as tmp:
         detection = detect_incremental(root, kind="ast", google_workspace=False, cache_root=Path(tmp))
-    pending = {"ast": [], "semantic": []}
+        outlines, _ = pending_outlines(root, detection, graph, manifest, Path(tmp))
+    pending = {"ast": list(outlines), "semantic": []}
     for group, files in detection["files"].items():
         layer = "ast" if group == "code" else "semantic"
         for path in files:
@@ -150,7 +205,10 @@ def update(root, semantic_path=None, ast_sources_path=None):
     paths = [out / name for name in ("graph.json", "manifest.json", "GRAPH_REPORT.md")]
     originals = {p: p.read_bytes() if p.exists() else None for p in paths}
     base = read_json(paths[0], {"nodes": [], "links": [], "directed": False, "multigraph": False})
-    detection = detect_incremental(root, kind="ast", google_workspace=False)
+    previous = json.loads(originals[out / "manifest.json"] or b"{}")
+    with tempfile.TemporaryDirectory() as tmp:
+        detection = detect_incremental(root, kind="ast", google_workspace=False, cache_root=Path(tmp))
+        outlines, structure = pending_outlines(root, detection, base, previous, Path(tmp))
     code_paths = [Path(p) for p in detection["new_files"].get("code", [])]
     if ast_sources_path:
         # Explicit repair/re-extraction scope; never fake or erase manifest rows.
@@ -162,6 +220,7 @@ def update(root, semantic_path=None, ast_sources_path=None):
     ast_sources = {relative(root, p) for p in code_paths}
     deleted = {relative(root, p) for p in detection.get("deleted_files", [])}
     snapshots = {relative(root, p): p.read_bytes() for p in code_paths}
+    snapshots.update(outlines)
     hashes = {source: hashlib.sha256(data).hexdigest() for source, data in snapshots.items()}
     fresh = {"nodes": [], "edges": [], "hyperedges": []}
     semantic_sources = set()
@@ -176,6 +235,8 @@ def update(root, semantic_path=None, ast_sources_path=None):
             data = path.read_bytes()
             if hashlib.sha256(data).hexdigest() != expected:
                 raise ValueError(f"Stale semantic fragment: {source}")
+            if source in outlines and data != outlines[source]:
+                raise ValueError(f"Source changed during outline extraction: {source}")
             semantic_sources.add(source)
             hashes[source] = expected
             snapshots[source] = data
@@ -185,7 +246,7 @@ def update(root, semantic_path=None, ast_sources_path=None):
                 item["source_file"] = relative(root, root / item["source_file"])
                 item["_origin"] = "semantic"
                 fresh[key].append(item)
-    if not ast_sources and not semantic_sources and not deleted:
+    if not ast_sources and not semantic_sources and not deleted and not outlines:
         print("Graphify: no code changes; graph, report and manifest unchanged.")
         return
     if code_paths:
@@ -213,6 +274,9 @@ def update(root, semantic_path=None, ast_sources_path=None):
             fresh["nodes"].append({"id": id, **attrs, "_origin": "ast"})
         fresh["edges"].extend({**e, "_origin": "ast"} for e in ast["edges"])
     candidate = merge_graph(base, fresh, ast_sources, semantic_sources, deleted=deleted)
+    if outlines:
+        candidate = refresh_outlines(candidate, set(outlines), structure)
+        ast_sources.update(outlines)
     commit = source_commit(root)
     if commit:
         candidate["built_at_commit"] = commit
@@ -228,10 +292,15 @@ def update(root, semantic_path=None, ast_sources_path=None):
         manifest = tmp / "manifest.json"
         if originals[paths[1]] is not None:
             manifest.write_bytes(originals[paths[1]])
-        if code_paths:
-            save_manifest({"code": [str(p) for p in code_paths]}, str(manifest), kind="ast", root=root)
-        if semantic_sources:
-            save_manifest({"document": [str(root / s) for s in sorted(semantic_sources)]},
+        if ast_sources:
+            save_manifest({"code": [str(root / s) for s in sorted(ast_sources)]},
+                          str(manifest), kind="ast", root=root)
+        # Graphify clears semantic_hash when ast_hash changes. Restore only
+        # previously verified semantic stamps for these exact original bytes.
+        preserve = {s for s, data in outlines.items() if previous.get(s, {}).get("semantic_hash")
+                    == hashlib.md5(data).hexdigest()}
+        if semantic_sources or preserve:
+            save_manifest({"document": [str(root / s) for s in sorted(semantic_sources | preserve)]},
                           str(manifest), kind="semantic", root=root)
         if deleted:
             data = read_json(manifest, {})
@@ -241,7 +310,7 @@ def update(root, semantic_path=None, ast_sources_path=None):
         if not manifest.exists():
             manifest.write_text("{}\n")
         staged_manifest = read_json(manifest, {})
-        for kind, sources in (("ast", ast_sources), ("semantic", semantic_sources)):
+        for kind, sources in (("ast", ast_sources), ("semantic", semantic_sources | preserve)):
             for source in sources:
                 expected = hashlib.md5(snapshots[source]).hexdigest()
                 if staged_manifest.get(source, {}).get(kind + "_hash") != expected:

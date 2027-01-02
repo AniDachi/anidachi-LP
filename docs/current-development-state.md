@@ -1,5 +1,10 @@
 # Current Development State
 
+Start with [AGENTS.md](../AGENTS.md) and the [plan index](superpowers/plans/README.md).
+Use the [team release guide](independent-releases.md) for the current branch
+and acceptance rules. Dated entries describe their own revisions. Verify the
+deployed commit and receipt before relying on an older rollout note.
+
 ## Production on OVH, December 25, 2026 UTC
 
 The public website and the private test site use separate OVH stacks. Use [production delivery](ovh-production-delivery.md) and the [team guide](independent-releases.en.md). The protected release merge starts packaging. Confirm the served revision and receipt before reporting delivery. SQL needs a separate owner-reviewed operation. Keep both Supabase workflows disabled. Prior Vercel deployments and the old database are historical and cannot receive current writes.
@@ -2620,10 +2625,10 @@ Before opening a PR, run:
 pnpm dev:check
 ```
 
-This prints the focused check profile for the files changed against
-`origin/staging`. High-risk profiles can also be inspected explicitly, for
-example `pnpm dev:check -- --profile rooms` or
-`pnpm dev:check -- --profile extension`.
+Run `git fetch origin` first. The default comparison is against
+`origin/main`. Inspect a profile directly with `pnpm dev:check --profile rooms`
+or `pnpm dev:check --profile extension`. Run the recommended commands and
+record their results separately.
 
 Project-aware review is configured in `.coderabbit.yaml`. CodeRabbit is
 advisory: it should catch Anidachi-specific risks, but it does not replace CI,
@@ -2641,20 +2646,16 @@ team graph artifacts documented in `docs/project-knowledge-map.md`; keep local
 cost files, HTML exports, scoped scratch graphs, and other generated outputs
 ignored.
 
-Graphify is now available through repo scripts:
+To check the graph and navigate it:
 
 ```bash
-pnpm graph:baseline
-pnpm graph:update:code
-pnpm graph:watch
-pnpm graph:hook:install
+pnpm graph:check-update
 pnpm graph:query "Trace room token flow from web to Worker WebSocket join."
 ```
 
-`pnpm graph:update` remains a compatibility alias for the code-only command.
-After changing docs, plans, images, PDFs, or other semantic inputs, use
-`$graphify . --update` inside Codex; it uses Codex subagents and does not need a
-separate provider API key.
+Follow [safe updates](graphify-safe-updates.md). Use `pnpm graph:update:code`
+for code alone and `$graphify . --update` inside Codex for documents, plans
+or other semantic inputs. Hooks and watch mode are local opt-ins.
 
 Use it before cross-plane work, especially room/P2P/auth/Worker/CI changes. Do
 not promote Graphify to a required CI check unless the team explicitly accepts

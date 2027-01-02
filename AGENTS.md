@@ -10,7 +10,7 @@ Before making product changes, read these in order:
 1. `docs/project-operating-manual.md`
 2. `docs/current-development-state.md`
 3. `docs/project-architecture-and-development.md`
-4. The relevant active plan in `docs/superpowers/plans/`
+4. The relevant task in the [plan index](docs/superpowers/plans/README.md)
 
 For room, realtime, or P2P work, also read:
 
@@ -52,13 +52,19 @@ Rules:
 
 - Branch from latest `origin/main`. Keep a separate branch per task through its release.
 - Open PRs into `staging` first.
-- Never push directly to `main`.
-- Never force-push `staging` or `main`.
+- Use **Create a merge commit** for both PRs. Keep the topic branch after staging.
+- Never push directly or force-push to `staging` or `main`.
 - Do not revert unrelated user or collaborator changes.
 - Every release needs the current topic revision accepted on staging and checked against main.
 - Authors merge their own release PR. New commits require another staging PR. See [the team handoff](docs/independent-releases.md).
 
-Startup commands:
+If `main` advances, merge the refreshed `origin/main` into the topic and
+repeat staging. An assistant needs explicit instructions to merge a release.
+Verify [Web delivery](docs/ovh-production-delivery.md) after the merge.
+SQL, production Worker deployment and Store publication are separate decisions.
+
+Check `git status --short --branch` first. Resume an existing task on its
+own branch. For a new task in a clean checkout, choose a unique name.
 
 ```bash
 git fetch origin
@@ -178,9 +184,9 @@ architecture, auth, room, P2P, Worker, CI, or release-flow changes.
 Setup per machine:
 
 ```bash
-uv tool install --upgrade 'graphifyy[sql]'
-graphify install --project --platform codex
-pnpm graph:baseline
+uv tool install 'graphifyy[sql]==0.9.130'
+graphify --version
+pnpm graph:check-update
 pnpm graph:hook:uninstall
 pnpm graph:hook:status
 pnpm graph:merge-driver:install
@@ -188,6 +194,9 @@ pnpm graph:merge-driver:install
 
 Codex must have `multi_agent = true` under `[features]` in
 `~/.codex/config.toml` for full `$graphify` semantic extraction.
+
+The Codex skill is checked in. A pending graph check requires reviewing the
+changed sources with [the adapter guide](docs/graphify-safe-updates.md).
 
 Daily use:
 

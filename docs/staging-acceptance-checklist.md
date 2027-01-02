@@ -1,6 +1,6 @@
 # Staging Acceptance Checklist
 
-Use this to test a high-risk task on the shared staging environment before merging its own release PR into `main`.
+Use the common checks for every topic and the relevant sections for each affected area. Follow the [team handoff](independent-releases.md) before the author merges the topic’s own release PR into `main`.
 
 `staging.anidachi.app` is internal tester infrastructure. It must stay
 password-gated and noindex.
@@ -70,11 +70,12 @@ Preferred media profile:
 
 ## Evidence To Attach To PR
 
-- Staging commit SHA.
-- Extension `version_name` if extension changed.
+- Topic SHA, staging PR and merge SHA, actual served SHA and release receipt.
+- **Accept a staged feature** run URL and both topic statuses, `tested-on-staging` and `isolated-release-ci`.
+- For extension changes, record `manifest.version`, the diagnostic `WXT_BUILD_ID` and ZIP SHA-256. Verify `version_name` is absent.
 - Commands run and pass/fail output summary.
 - Screenshots or short recording for UI changes.
-- Debug exports from host and guest for room/P2P changes.
+- Redacted findings from host and guest for room/P2P changes. Keep raw debug exports private.
 - P2P scorecard output when debug exports are available.
 
 ## Promotion Rule

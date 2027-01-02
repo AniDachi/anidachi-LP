@@ -1,3 +1,4 @@
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -22,6 +23,96 @@ class UpdateTests(unittest.TestCase):
         (out / "manifest.json").write_text("{}")
         (out / "GRAPH_REPORT.md").write_text("Original report")
         self.before = {p: p.read_bytes() for p in out.iterdir()}
+
+    def markdown_fixture(self):
+        doc = self.root / "guide.md"
+        doc.write_text("# Guide\n\n## Current release\n")
+        out = self.root / "graphify-out"
+        common = {"source_file": "guide.md", "_origin": "ast"}
+        page = dict(common, file_type="document", id="guide", label="guide.md", source_location="L1")
+        old = dict(page, id="guide_auto_merge", label="Auto merge", source_location="L3")
+        note = dict(common, file_type="concept", id="guide_notes", node_kind="heading",
+                    label="Release rationale", rationale="Keep the release branch")
+        semantic = dict(common, _origin="semantic", file_type="concept",
+                        id="guide_current_release", label="Reviewed release procedure")
+        links = [dict(common, source="guide", target=old["id"], relation="contains"),
+                 dict(common, source="guide", target=note["id"], relation="references")]
+        (out / "graph.json").write_text(json.dumps({"nodes": [page, old, note, semantic], "links": links}))
+        (out / "manifest.json").write_text(json.dumps({"guide.md": {
+            "semantic_hash": hashlib.md5(doc.read_bytes()).hexdigest(), "ast_hash": "obsolete"}}))
+        (out / "GRAPH_REPORT.md").write_text("Stored records: 4 nodes, 2 links, 0 hyperedges.")
+        return doc, out
+
+    def test_markdown_detects_stale_outline_even_with_current_semantics(self):
+        doc, out = self.markdown_fixture()
+        self.assertTrue(updater.check(self.root))
+        updater.update(self.root)
+        self.assertFalse(updater.check(self.root))
+        graph = json.loads((out / "graph.json").read_text())
+        nodes = {n["id"]: n for n in graph["nodes"]}
+        self.assertNotIn("guide_auto_merge", nodes)
+        self.assertEqual(nodes["guide_current_release"]["_origin"], "semantic")
+        self.assertEqual(nodes["guide_current_release_ast"]["source_location"], "L3")
+        self.assertEqual(nodes["guide_notes"]["rationale"], "Keep the release branch")
+        self.assertEqual({(e["relation"], e["target"]) for e in graph["links"]},
+                         {("contains", "guide_guide"), ("contains", "guide_current_release_ast"),
+                          ("references", "guide_notes")})
+        before = {p: p.read_bytes() for p in self.before}
+        updater.update(self.root)
+        self.assertEqual(before, {p: p.read_bytes() for p in self.before})
+
+    def test_markdown_same_hash_stale_lines_and_annotated_heading_survive_repair(self):
+        doc, out = self.markdown_fixture()
+        doc.write_text("# Guide\n\n## Notes\n\n## Current release\n")
+        path = out / "graph.json"
+        graph = json.loads(path.read_text())
+        graph["links"].append({"source": "guide_notes", "target": "guide", "relation": "cites",
+                               "source_file": "another.md", "_origin": "semantic"})
+        graph["hyperedges"] = [{"id": "shared", "nodes": ["guide", "guide_notes", "guide_current_release"],
+                                "source_file": "another.md", "_origin": "semantic"}]
+        path.write_text(json.dumps(graph))
+        updater.update(self.root)
+        data = json.loads(path.read_text())
+        nodes = {n["id"]: n for n in data["nodes"]}
+        self.assertEqual(nodes["guide_notes_heading"]["source_location"], "L3")
+        self.assertEqual(nodes["guide_notes"]["rationale"], "Keep the release branch")
+        self.assertIn(graph["links"][-1], data["links"])
+        self.assertEqual(data["hyperedges"], graph["hyperedges"])
+        nodes["guide_current_release_ast"]["source_location"] = "L42"
+        path.write_text(json.dumps(data))
+        md5 = hashlib.md5(doc.read_bytes()).hexdigest()
+        (out / "manifest.json").write_text(json.dumps({"guide.md": {"semantic_hash": md5, "ast_hash": md5}}))
+        self.assertTrue(updater.check(self.root))
+        updater.update(self.root)
+        self.assertFalse(updater.check(self.root))
+        self.assertNotIn("L42", path.read_text())
+
+    def test_markdown_outline_cannot_certify_semantics_and_replaces_renamed_headings(self):
+        doc, out = self.markdown_fixture()
+        doc.write_text("# Guide\n\n## Staging\n")
+        updater.update(self.root)
+        self.assertTrue(updater.check(self.root))
+        manifest = json.loads((out / "manifest.json").read_text())["guide.md"]
+        self.assertEqual(manifest["ast_hash"], hashlib.md5(doc.read_bytes()).hexdigest())
+        self.assertNotEqual(manifest["ast_hash"], manifest["semantic_hash"])
+        doc.write_text("# Guide\n\n## Topic release\n")
+        fragment = out / "fragment.json"
+        fragment.write_text(json.dumps({"source_hashes": {"guide.md": updater.digest(doc)},
+            "nodes": [{"source_file": "guide.md", "file_type": "concept",
+                       "id": "guide_topic", "label": "Accepted topic"}]}))
+        updater.update(self.root, semantic_path=fragment)
+        self.assertFalse(updater.check(self.root))
+        ids = {n["id"] for n in json.loads((out / "graph.json").read_text())["nodes"]}
+        self.assertTrue({"guide_topic", "guide_topic_release", "guide_notes"} <= ids)
+        self.assertFalse({"guide_staging", "guide_auto_merge", "guide_current_release"} & ids)
+
+    def test_missing_markdown_page_fails_before_publication(self):
+        self.markdown_fixture()
+        before = {p: p.read_bytes() for p in self.before}
+        with patch.object(updater, "extract", return_value={"nodes": [], "edges": []}):
+            with self.assertRaisesRegex(ValueError, "Markdown"):
+                updater.update(self.root)
+        self.assertEqual(before, {p: p.read_bytes() for p in self.before})
 
     def test_check_verifies_bytes_and_missing_sources_without_publishing(self):
         source = self.root / "code.ts"
