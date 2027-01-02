@@ -9,11 +9,13 @@ import { homePlatformList } from "@/lib/home-platforms";
 import { languageAlternates } from "@/lib/hreflang";
 import { DE_OG_LOCALE, DE_PRICING_FREE20_SUMMARY } from "@/lib/locale/de-copy";
 import { UI_STRINGS } from "@/lib/locale/ui-strings";
+import { regionalMonthlyLabels } from "@/lib/pricing-tiers";
 
 export const revalidate = 300;
 
 const PAGE_PATH = "/de/preise";
 const t = UI_STRINGS.de;
+const price = regionalMonthlyLabels("de");
 const linkClass = "font-medium text-ani-text underline decoration-ani-line underline-offset-2 hover:text-ani-primary";
 
 export const metadata: Metadata = {
@@ -72,7 +74,7 @@ const faq = [
   },
   {
     question: "Was kosten Plus und Pro im Monatsabo?",
-    answer: "Die monatlichen Preise für Plus und Pro richten sich nach deinem Land. Die Preise in deiner Zahlungswährung findest du oben in der Tarifübersicht. Stripe zeigt dir den Gesamtbetrag vor der Bestätigung.",
+    answer: `In der Eurozone kostet Plus ${price.eur.plus} und Pro ${price.eur.pro} pro Monat. In Brasilien sind es ${price.brl.plus} und ${price.brl.pro}, in allen anderen Ländern ${price.usd.plus} und ${price.usd.pro}. Du kannst auch jährlich zahlen. Stripe zeigt dir den Gesamtbetrag vor der Bestätigung.`,
   },
   {
     question: "In welcher Währung wird abgerechnet?",

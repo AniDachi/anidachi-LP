@@ -1,12 +1,14 @@
 import { getPlanPolicy } from "@anidachi/protocol";
 import { homePlatformList } from "../home-platforms";
+import { regionalMonthlyLabels } from "../pricing-tiers";
 
+const price = regionalMonthlyLabels("ko");
 export const koFree = "Free에서는 하루 30분 동안 방장을 포함해 최대 " + getPlanPolicy("free").maxParticipants + "명이 같이 볼 수 있어요. Plus와 Pro는 하루 시간 제한이 없어요.";
 export const koPricingFAQ = [
   { question: "AniDachi를 무료로 이용할 수 있나요?", answer: koFree + " 친구의 방에 무료로 참여할 수 있고 Free에는 카드가 필요 없어요." },
   { question: "시간은 어떻게 계산하나요?", answer: "첫 손님이 들어오면 시간이 차감되며 일시 정지 중에도 계속 차감돼요. 혼자 기다릴 때는 차감되지 않아요. 모든 방에서 시간을 공유하며 매일 UTC 00시에 초기화돼요. 남은 시간은 이월되지 않아요." },
   { question: "몇 명까지 참여할 수 있나요?", answer: "방장을 포함해 Free는 최대 4명, Plus는 최대 " + getPlanPolicy("plus").maxParticipants + "명, Pro는 최대 " + getPlanPolicy("pro").maxParticipants + "명이에요. 참여 인원은 방장의 요금제에 따라 달라져요." },
-  { question: "한 달 이용료는 얼마인가요?", answer: "Plus와 Pro의 월 요금은 국가에 따라 달라요. 요금제에서 결제 통화와 금액을 확인하세요. 결제를 확정하기 전에 Stripe에서 총액을 볼 수 있어요.", },
+  { question: "한 달 이용료는 얼마인가요?", answer: `Plus는 월 ${price.usd.plus}, Pro는 월 ${price.usd.pro}예요. 유로존에서는 ${price.eur.plus}와 ${price.eur.pro}, 브라질에서는 ${price.brl.plus}와 ${price.brl.pro}예요. 연간 결제도 할 수 있어요. 결제를 확정하기 전에 Stripe에서 총액을 볼 수 있어요.`, },
   { question: "Free로 돌아가면 시청 기록은 어떻게 되나요?", answer: "저장한 작품을 확인하고 이어 보거나 삭제할 수 있어요. 새 진행률을 저장하거나 편집하려면 본인의 Plus 또는 Pro 구독이 필요해요." },
   { question: "자동 갱신은 어떻게 취소하나요?", answer: "계정 → 구독에서 ‘갱신 취소’를 선택하세요. 현재 기간이 끝날 때까지 계속 이용할 수 있어요." },
   { question: "각자 스트리밍 서비스를 이용할 수 있어야 하나요?", answer: "네. 각자 자신의 계정으로 같은 작품을 재생해요. AniDachi 요금제에 스트리밍 서비스 구독은 포함되지 않아요." },
