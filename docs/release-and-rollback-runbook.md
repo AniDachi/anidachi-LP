@@ -6,7 +6,7 @@ dashboard setting, or extension artifact.
 ## First Response
 
 1. Identify environment: local, staging, or production.
-2. Identify surface: web, API Worker, extension, OAuth, Supabase, Stripe, or CI.
+2. Identify surface: web, API Worker, extension, OAuth, OVH PostgreSQL, Stripe, or CI.
 3. Capture the failing URL, workflow run, commit SHA, extension version, and
    browser profile if relevant.
 4. Avoid making multiple unrelated fixes at once.
@@ -22,8 +22,11 @@ dashboard setting, or extension artifact.
 For Cloudflare Worker regressions:
 
 1. Identify the last known-good `Deploy API` run.
-2. Prefer reverting the bad commit through Git and redeploying from `staging` or
-   `main`.
+2. For a code rollback, use a [topic PR](independent-releases.md) from the
+   latest `origin/main` and repeat staging. Applicable staging changes deploy
+   automatically. After verifying the production schema and compatible Web,
+   an authorized owner dispatches [Deploy API](../.github/workflows/deploy-api.yml)
+   from `main` with its full `production_ready_sha`.
 3. For emergency Cloudflare rollback, use Wrangler/dashboard rollback only when
    the Git path is too slow.
 4. Verify:
@@ -38,14 +41,13 @@ For Cloudflare Worker regressions:
 For extension regressions:
 
 1. Identify affected channel and exact artifact: unpacked staging tester build
-   or a future published production build.
-2. Locate previous known-good artifact and `version_name`.
+   or the published Store version.
+2. Locate the previous known-good ZIP by SHA-256, manifest version and diagnostic build ID.
 3. Reload the previous unpacked artifact for current staging testers. If a
-   future production store release exists, use that channel's approved rollback
-   mechanism separately.
+   Store release is affected, use its approved recovery procedure separately.
 4. Verify manifest channel:
-   - staging name: `Anidachi Staging`;
-   - production name: `Anidachi`;
+   - staging name: `AniDachi Staging`;
+   - production name: `__MSG_extensionName__` with the approved localized name;
    - web/API/WS bases match the channel.
 5. Use a clean Chrome profile to retest sign-in and room creation.
 

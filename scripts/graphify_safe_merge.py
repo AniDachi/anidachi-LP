@@ -54,7 +54,23 @@ def validate(graph):
             raise ValueError(f"Dangling hyperedge: {h.get('id')}")
 
 
-def merge_graph(base, fresh, ast_sources, semantic_sources, *, deleted=frozenset()):
+def outline_node(node):
+    # Legacy Markdown pages/headings lack node_kind. Some manually annotated
+    # concepts have both node_kind=heading and _origin=ast. Keep those intact.
+    return (tier(node) == "ast" and node.get("file_type") == "document"
+            and node.get("node_kind") in (None, "page", "heading")
+            and not node.get("rationale") and not node.get("description"))
+
+
+def outline_link(edge):
+    # Old generated links can point at an ID later taken over by a concept.
+    # Ownership belongs to the edge, independently of its current endpoints.
+    return (tier(edge) == "ast" and edge.get("relation") == "contains"
+            and not edge.get("rationale") and not edge.get("description"))
+
+
+def merge_graph(base, fresh, ast_sources, semantic_sources, *, deleted=frozenset(),
+                outline_sources=frozenset()):
     """Inputs must use canonical, repository-relative source paths.
 
     Unchanged records, metadata, directions and parallel relationships survive
@@ -78,6 +94,8 @@ def merge_graph(base, fresh, ast_sources, semantic_sources, *, deleted=frozenset
 
     def changed(item):
         source = item.get("source_file")
+        if source in outline_sources and tier(item) == "ast":
+            return outline_node(item) or outline_link(item)
         return source in deleted or source in scopes.get(tier(item), set())
 
     for group in ("nodes", "edges", "hyperedges"):

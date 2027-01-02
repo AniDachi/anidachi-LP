@@ -5,8 +5,7 @@ PostgreSQL, Stripe, rooms/invites pages, dashboard flows, SEO, and internal web 
 
 ## Source Of Truth
 
-- Start with root `AGENTS.md`, then read `docs/current-development-state.md`,
-  `docs/project-operating-manual.md`, and relevant domain docs.
+- Follow the [root reading order](../../AGENTS.md#read-first) before the domain notes below.
 - For subscriptions and entitlements, use `docs/social-pricing-model.md` and the
   current web auth/billing code as the source of truth.
 - For env and secrets, use `docs/environment-and-secrets-matrix.md`.

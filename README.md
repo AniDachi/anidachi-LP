@@ -2,14 +2,9 @@
 
 AniDachi (アニ友 = "anime friend") is a platform for watching anime together with friends. This repository is the source of truth for the website, Chrome extension, room API, shared protocol, SEO content hub, and internal tools.
 
-For how the project is organized and how development should move, start with
-**[docs/project-operating-manual.md](docs/project-operating-manual.md)**.
-AI and automation workers should start with **[AGENTS.md](AGENTS.md)**, then
-follow the active plan for the area they are changing.
-For current endpoints, branch protection, and known fragile areas, use
-**[docs/current-development-state.md](docs/current-development-state.md)**.
-For the complete architecture and development workflow, use
-**[docs/project-architecture-and-development.md](docs/project-architecture-and-development.md)**.
+Start with [AGENTS.md](AGENTS.md) and follow its reading order.
+Use the [plan index](docs/superpowers/plans/README.md) to find the relevant
+work and the [team handoff](docs/independent-releases.md) for release steps.
 
 ## Stack
 
@@ -20,7 +15,7 @@ For the complete architecture and development workflow, use
 - **Shared protocol:** TypeScript + Zod
 - **Database/auth:** PostgreSQL on our own OVH server, reached through a private PostgREST. The code keeps the Supabase client library and `SUPABASE_*` variable names
 - **Payments:** Stripe Checkout
-- **Analytics:** Google Analytics 4
+- **Analytics:** [GA4 and Amplitude](docs/analytics-events.md)
 - **Hosting:** Our own OVH server for web ([staging](docs/ovh-staging-delivery.md), [production](docs/ovh-production-delivery.md)), Cloudflare Workers for API. Vercel and the hosted Supabase projects are retired
 
 ## Local Development
@@ -30,12 +25,17 @@ on your own machine.
 
 ```bash
 cd <repo>
-node --version   # CI uses Node 22
+git status --short --branch
+git fetch origin
+git switch -c codex/task-name origin/main  # new task in a clean checkout
+fnm use --install-if-missing
+node --version   # match .node-version
 corepack enable
 corepack prepare pnpm@11.2.2 --activate
-pnpm install
+pnpm install --frozen-lockfile
 
-cp apps/web/.env.example apps/web/.env.local   # Fill in required values
+# On first setup, keep existing local settings intact.
+cp -n apps/web/.env.example apps/web/.env.local   # fill in local values only
 pnpm dev:web                                  # Runs on http://localhost:3003
 ```
 
@@ -47,11 +47,10 @@ pnpm test
 pnpm dev:check
 pnpm dev:extension
 pnpm dev:extension:staging
-pnpm dev:extension:staging:google
+pnpm dev:extension:local
 pnpm dev:api
 pnpm dev:demo
-pnpm graph:baseline
-pnpm graph:update:code
+pnpm graph:check-update
 pnpm graph:query "Trace room token flow from web to Worker WebSocket join."
 pnpm build:extension:staging
 pnpm validate:extension:staging
@@ -106,63 +105,37 @@ See `apps/web/.env.example` for website variables. Key ones:
 
 ## Development Workflow
 
-- `main` is production.
-- `staging` is the shared test environment.
-- Create one branch per task from current `origin/main`.
-- Open PRs into `staging` first.
-- After live staging acceptance, automation opens or updates that task's release PR into `main`. Each author chooses when to merge, with **Create a merge commit**. The change is live only after **Confirm production Web** passes. See [the developer and AI handoff](docs/independent-releases.md).
-- Do not commit generated extension folders.
-- Build extension artifacts through CI or `pnpm build:extension:public`.
+1. Keep a separate topic for each task from the latest `origin/main`.
+   Resume an existing task on its own branch. Use PRs for both protected
+   branches and **Create a merge commit** each time.
+2. Run `pnpm dev:check --base origin/main` and the checks from the
+   [quality gates](docs/development-quality-gates.md). For Web changes,
+   repeat [both OVH checks](docs/ovh-production-delivery.md#ordinary-web-changes)
+   against the committed tree.
+3. Merge the reviewed topic PR into `staging` after CI. Keep the topic.
+   Verify the [shared staging deployment](docs/ovh-staging-delivery.md)
+   and the changed feature. Wait for **Accept a staged feature** and the
+   two statuses on the exact topic SHA.
+4. Automation opens or updates the same topic's release PR into `main`.
+   Its author decides when to merge. If `main` advances, merge the latest
+   `origin/main` into the topic. Repeat staging for every new commit.
+5. Verify [production Web](docs/ovh-production-delivery.md) using the actual
+   commit, receipt and changed page. A superseded confirmation can exit
+   successfully without claiming delivery.
 
-Feature startup:
-
-```bash
-git fetch origin
-git switch -c codex/task-name origin/main
-pnpm install --frozen-lockfile
-pnpm check
-pnpm test
-```
-
-Before opening a PR, ask the repo for the focused verification list:
-
-```bash
-pnpm dev:check
-pnpm dev:check -- --profile extension
-pnpm dev:check -- --profile rooms
-```
-
-For cross-plane tasks, refresh the local knowledge graph before editing:
-
-```bash
-graphify install --project --platform codex
-pnpm graph:baseline   # first local code graph, no LLM backend required
-pnpm graph:update:code
-pnpm graph:query "Which files connect P2P signaling, room-client, and Durable Objects?"
-```
-
-In Codex, use `$graphify .` for a full assistant-backed graph and
-`$graphify . --update` after changing docs or other semantic inputs. This path
-uses Codex subagents and needs no separate provider key. `pnpm graph:update:code`
-is intentionally AST-only. The headless `pnpm graph:extract` command is for
-CLI/CI usage and needs a Graphify backend when docs, PDFs, or images are included.
-
-Run targeted checks for the surface you touched:
-
-```txt
-web/auth/SEO: pnpm --filter @anidachi/web check && pnpm --filter @anidachi/web test
-extension:    pnpm --filter @anidachi/extension check && pnpm --filter @anidachi/extension test && pnpm build:extension:staging && pnpm validate:extension:staging
-api/protocol: pnpm --filter @anidachi/api check && pnpm --filter @anidachi/api test && pnpm smoke:worker:staging
-```
+For broad changes, query the [knowledge map](docs/project-knowledge-map.md)
+before editing. Use [safe updates](docs/graphify-safe-updates.md) for code
+and semantic inputs. Keep generated extension folders and ZIPs out of Git.
 
 `staging.anidachi.app` is an internal tester surface. It must stay
 password-gated, noindex, excluded from sitemap, and absent from production
 SEO/marketing pages. It may appear in internal env vars, OAuth callback
 allowlists, staging extension builds, and internal docs.
 
-Normal deploy path is PR merge. Manual release workflow dispatch is for
-retries/emergencies only and must run from `staging` or `main`, never a feature
-branch.
+Coordinate SQL with the owner before staging. Applicable staging Worker
+changes deploy automatically. Production requires a separate authorized
+**Deploy API** dispatch from `main` with its full `production_ready_sha`
+after schema and Web verification. Store publication is a separate decision.
 
 Historical plans under `docs/superpowers/plans/` may contain old URLs and old
 decisions. Use `docs/current-development-state.md` for active endpoints.

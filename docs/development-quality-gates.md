@@ -22,6 +22,12 @@ human judgment.
 
 ## Gate Matrix
 
+Fetch origin and compare your topic with the latest `origin/main`.
+All topics need a staging PR, isolated CI and live acceptance on their
+current revision. The last column lists checks for each affected area.
+Keep the topic for its own release PR into `main` and repeat staging after
+any new commit. Follow the [team handoff](independent-releases.md).
+
 | Change type | Required before PR to `staging` | Required before promotion to `main` |
 | --- | --- | --- |
 | Docs/process only | Link/path sanity, no contradiction with `docs/current-development-state.md`, `pnpm dev:check` if repo files changed | Live staging acceptance and a manual merge of this topic's release PR |
@@ -38,10 +44,10 @@ human judgment.
 
 - Commands run and pass/fail summaries.
 - Changed planes and risk class.
-- Staging URL, Worker smoke, extension `version_name`, or artifact path when
-  relevant.
+- Staging URL and Worker smoke, when relevant. For extension artifacts,
+  record manifest version, diagnostic build ID and ZIP SHA-256.
 - Screenshots or short recording for visual changes.
-- Debug exports or scorecard summaries for room/P2P changes when available.
+- Redacted scorecard or diagnostic summaries for room/P2P changes when available. Keep raw exports private.
 - Docs updated or explicit reason docs were not needed.
 - Graphify updated or explicit reason it was not needed.
 

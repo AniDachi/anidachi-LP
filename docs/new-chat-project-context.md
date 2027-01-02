@@ -14,7 +14,7 @@ Read these before changing product code:
 2. `docs/project-operating-manual.md`
 3. `docs/current-development-state.md`
 4. `docs/project-architecture-and-development.md`
-5. The relevant active plan under `docs/superpowers/plans/`
+5. The relevant task from the [plan index](superpowers/plans/README.md)
 6. `docs/development-quality-gates.md` for required checks and evidence
 
 For room, realtime, extension media, or P2P work, also read:
@@ -153,40 +153,27 @@ extension builds.
 
 ## Git And Release Flow
 
-Normal flow:
-
-```txt
-feature/codex branch -> PR -> staging -> tested promotion PR -> main
-```
-
-Rules:
-
-- Work from latest `staging`.
-- Use scoped feature branches, normally `codex/<task-name>` for Codex work.
-- Open PRs into `staging` first.
-- Never push directly to `main`.
-- Never force-push `staging` or `main`.
-- Do not revert unrelated human or collaborator changes.
-- Production promotion happens only after staging acceptance for risky work.
-
-Startup:
-
-```bash
-git fetch origin
-git switch staging
-git pull --ff-only origin staging
-git switch -c codex/task-name
-fnm use --install-if-missing
-corepack enable
-corepack prepare pnpm@11.2.2 --activate
-pnpm install --frozen-lockfile
-```
-
-Before finishing, check branch and worktree cleanliness:
+Use the [team handoff](independent-releases.md) for every release.
+Inspect the checkout first. Resume an existing task on its own branch.
+For a new task, follow [root setup](../AGENTS.md#git-flow) in a clean checkout.
 
 ```bash
 git status --short --branch
+git fetch origin
+git switch -c codex/task-name origin/main
 ```
+
+Keep unrelated work intact. Use PRs for both protected branches and
+**Create a merge commit** each time. Keep the topic after merging into
+`staging`. Wait for isolated CI on its SHA and live staging acceptance.
+Check the affected feature and the [deployed receipt](ovh-staging-delivery.md).
+Automation opens or updates a PR from the same topic into `main`.
+The author decides when to merge. If `main` moves, merge the latest
+`origin/main` into the topic. Stage and accept every new revision again.
+
+Verify [production Web delivery](ovh-production-delivery.md) separately.
+SQL, production Worker deployment and Store publication each require their
+own decision. Keep the former Supabase deployment workflows disabled.
 
 ## Historical Working Baseline
 
@@ -207,7 +194,7 @@ alive across transient room reconnect states. The important files from that fix:
 - `apps/extension/src/overlay-media-session.ts`
 - `apps/extension/src/overlay-app.tsx`
 - `apps/extension/src/ghost-cam.ts`
-- `apps/extension/src/overlay-media-session.test.ts`
+- `apps/extension/test/overlay-media-session.test.ts`
 - active P2P plan progress logs
 
 The fix was verified with extension check/test, staging extension build,
@@ -218,7 +205,8 @@ this SHA is still the latest.
 
 ## Current Product Focus
 
-The active work is mostly:
+Check [current state](current-development-state.md) and the assigned plan
+before choosing work. The July 2026 handoff covered these areas:
 
 - extension stability on Crunchyroll;
 - P2P video/audio reliability;
@@ -228,7 +216,7 @@ The active work is mostly:
 - friends, groups, recent co-watchers, invites, and dashboard sync;
 - clean staging artifacts for real two-device testing.
 
-The recent P2P direction is:
+The P2P direction at that checkpoint was:
 
 - P2P-only media; legacy LiveKit runtime is removed;
 - keep video intentionally ultra-light;
@@ -271,7 +259,7 @@ Overlay, popup, layout, and Crunchyroll UI integration:
 - `apps/extension/src/styles.ts`
 - `apps/extension/src/ghost-cam.ts`
 - `apps/extension/src/ghost-cam-size.ts`
-- `apps/extension/src/content.ts`
+- `apps/extension/entrypoints/content.tsx`
 - `apps/extension/src/popup-app.tsx`
 
 P2P media, ICE/TURN, audio/video:
@@ -302,8 +290,8 @@ Room creation/join/end on web:
 
 Watch library and progress tracking:
 
-- `apps/extension/src/watch-progress.ts`
-- `apps/extension/src/watch-library-client.ts`
+- `apps/extension/src/watch-history-controller.ts`
+- `apps/extension/src/watch-history-client.ts`
 - `apps/extension/src/source-adapters/crunchyroll/progress.ts`
 - `apps/extension/src/source-adapters/crunchyroll/season.ts`
 - `apps/web/lib/anidachi-auth/watch-library.ts`
@@ -420,7 +408,7 @@ For real tester builds:
 1. Build with `pnpm build:extension:staging`.
 2. Validate with `pnpm validate:extension:staging`.
 3. Load the generated unpacked folder in Chrome.
-4. Confirm manifest name is `Anidachi Staging`.
+4. Confirm `AniDachi Staging`, the manifest version, diagnostic build ID and ZIP hash.
 5. Confirm debug info points to staging web/API/WS.
 
 For the Windows second-client setup, previous prepared builds were copied under:
@@ -477,7 +465,8 @@ pnpm graph:update:code
 
 After docs, plans, images, PDFs, or other semantic inputs change, use
 `$graphify . --update` inside Codex. It uses Codex subagents and does not need a
-separate provider API key.
+separate provider API key. Publish verified fragments with the
+[repository adapter](graphify-safe-updates.md) and run `pnpm graph:check-update`.
 
 Do not commit local Graphify scratch outputs. Only team graph artifacts from
 `graphify-out/` are allowed when intentionally refreshed: `graph.json`,
@@ -512,8 +501,8 @@ secondary.
 
 ## New Chat Startup Checklist
 
-1. Read this file.
-2. Read `AGENTS.md`.
+1. Read [AGENTS.md](../AGENTS.md) and follow its reading order.
+2. Check the instructions for the affected app or package.
 3. Check current branch and cleanliness:
 
    ```bash
@@ -521,17 +510,10 @@ secondary.
    git log --oneline --decorate -5
    ```
 
-4. Sync from `staging` before new work:
-
-   ```bash
-   git fetch origin
-   git switch staging
-   git pull --ff-only origin staging
-   ```
-
-5. Read the relevant active plan.
-6. Use Graphify for cross-plane orientation.
-7. Make a scoped branch.
+4. Check the task branch and base as described in [Git and release flow](#git-and-release-flow).
+5. Confirm the relevant plan and the scope the user approved.
+6. Use Graphify for cross-plane orientation and Serena for symbol references.
+7. Run `pnpm dev:check` and consult the quality gates.
 8. Run focused checks before claiming work is done.
 9. For extension/P2P changes, build and validate the staging artifact.
 10. Record docs/Graphify/staging status in the PR template.

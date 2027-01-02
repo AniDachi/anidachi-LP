@@ -6,8 +6,7 @@ telemetry.
 
 ## Source Of Truth
 
-- Start with root `AGENTS.md`, `docs/current-development-state.md`, and
-  `docs/project-operating-manual.md`.
+- Follow the [root reading order](../../AGENTS.md#read-first) before the domain notes below.
 - For room/P2P work, read the active P2P plans listed in root `AGENTS.md`.
 - For env, Worker bindings, Cloudflare resources, and secrets, use
   `docs/environment-and-secrets-matrix.md`.

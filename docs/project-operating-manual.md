@@ -1,6 +1,6 @@
 # Anidachi Project Operating Manual
 
-Last updated: 2026-09-08.
+Development and release instructions reviewed on 2027-01-02.
 
 This is the practical map of how the current Anidachi project is organized and
 how development should move through local work, staging, tester extension builds,
@@ -368,7 +368,7 @@ The same source code builds three extension channels.
 
 `production`:
 
-- name: `AniDachi: Watch Together, Synced Watch Party` (short name `AniDachi`);
+- localized name from `__MSG_extensionName__` (short name `AniDachi`);
 - future public build; publication is a separate release decision;
 - points at production web and production Worker endpoints;
 - should use narrow host permissions.
@@ -385,10 +385,9 @@ WXT_VAPID_PUBLIC_KEY="<production-public-key>" pnpm build:extension:public
 pnpm validate:extension:production
 ```
 
-Staging does not become production by changing users in place. The code is
-promoted. A tested commit from `staging` is merged/promoted to `main` only in a
-separate production-release workflow, after which the production extension may
-be built and distributed through the separately approved publication channel.
+After live acceptance, release the exact tested topic through its own PR
+into `main`. Keep staging accounts and data separate. Building a production
+extension, uploading it for review and publishing it are separate steps.
 
 `pnpm build:extension:staging` is the store-safe tester build and must use narrow
 permissions. `pnpm build:extension:staging:local-broad` is local-only for
@@ -412,7 +411,7 @@ Do not use manual dispatch from a feature branch as an alternate release path.
 
 For staging SQL, coordinate the backup, migration and rollback with the OVH owner before merging. The host checks the ledger before replacing Web. The Web artifact cannot apply SQL. The former feature-branch exceptions for Netflix, Free20 and Prime Video were limited to their original Supabase rollouts. Keep `db-staging.yml` disabled. See [staging data and releases](development-environments.md#data-and-releases).
 
-Never push risky changes directly to `main`. Never mix unrelated P2P, billing,
+Never push directly to `main` or `staging`. Never mix unrelated P2P, billing,
 auth, UI, and migration changes in one large PR unless the change cannot be split.
 
 Plain-language version:
@@ -439,11 +438,11 @@ Start each feature from current `origin/main`:
 git fetch origin
 git switch -c codex/task-name origin/main
 pnpm install --frozen-lockfile
-pnpm check
-pnpm test
 ```
 
-Run checks for the surface you touched.
+Use the [root setup](../AGENTS.md#git-flow) for Node and pnpm.
+After editing, run `pnpm dev:check --base origin/main` and use the
+[quality gates](development-quality-gates.md) for the affected surfaces.
 
 Web/auth/SEO change:
 
@@ -451,6 +450,9 @@ Web/auth/SEO change:
 pnpm --filter @anidachi/web check
 pnpm --filter @anidachi/web test
 pnpm --filter @anidachi/web build
+# Repeat on committed HEAD with Python 3.11+
+python3 -IB scripts/ovh-staging/build.py --check
+python3 -IB scripts/ovh-production/package.py --check
 ```
 
 Extension change:
@@ -465,22 +467,26 @@ pnpm validate:extension:staging
 Protocol/API change:
 
 ```bash
+pnpm --filter @anidachi/protocol check
 pnpm --filter @anidachi/protocol test
 pnpm --filter @anidachi/api check
 pnpm --filter @anidachi/api test
-cd apps/api
-pnpm exec wrangler deploy --env staging --dry-run --outdir /tmp/anidachi-worker-dry-run
+pnpm --filter @anidachi/api test:runtime
+pnpm --filter @anidachi/api exec wrangler deploy --env staging --dry-run --outdir "$(mktemp -d)"
 ```
 
-Promotion:
+For protocol changes, check affected Web and extension consumers as well.
+Follow the [quality gates](development-quality-gates.md) for signaling and media.
 
-1. Merge the feature PR into `staging`.
+### Release steps
+
+1. After CI, use **Create a merge commit** for the topic PR into `staging`. Keep the topic branch.
 2. Confirm the [deployed OVH commit and receipt](development-environments.md#staging-website) before and after testing.
 3. Run staging smoke when web/auth/staging-gate behavior changed.
 4. Build/upload `AniDachi Staging` if testers need extension changes.
 5. Test on at least one clean browser profile or new PC when auth changes.
 6. Automation opens or updates the task's release PR after successful staging acceptance.
-7. The author merges after mandatory checks. A teammate can review on request.
+7. Verify `tested-on-staging` and `isolated-release-ci` on the exact topic SHA. The author uses **Create a merge commit** for the topic PR into `main`. Update from `origin/main` if it moves and repeat staging after any new commit.
 8. Build/upload production extension only from `main`.
 
 For the owner-approved October 2 paid-hosting transition, the Store review
@@ -529,19 +535,15 @@ WXT_VAPID_PUBLIC_KEY="<production-public-key>" pnpm build:extension:public
 pnpm validate:extension:production
 ```
 
-Deploy Workers:
-
-```bash
-cd apps/api
-pnpm exec wrangler deploy --env staging
-pnpm exec wrangler deploy --env production
-```
+For Worker delivery use [Deploy API](../.github/workflows/deploy-api.yml)
+and the verification steps in [Development Flow](#development-flow).
+Use the local dry run above to inspect a bundle without deploying it.
 
 ## Release Checklist
 
 Before uploading staging extension:
 
-- branch is based on `staging`;
+- the task started from `origin/main` and the tested staging artifact includes its current commit;
 - `pnpm check` passes;
 - `pnpm test` passes;
 - `pnpm build:extension:staging` succeeds;
@@ -558,7 +560,7 @@ Before uploading production extension:
 - production PR checks have passed and the PR has been merged into `main`;
 - `pnpm build:extension:public` succeeds;
 - `pnpm validate:extension:production` succeeds;
-- manifest name is `AniDachi: Watch Together, Synced Watch Party`;
+- manifest name is `__MSG_extensionName__` and resolves to the approved title for each locale;
 - debug build id contains `production`;
 - host permissions are not broad;
 - web/API endpoints point to production.
@@ -597,7 +599,7 @@ Before making changes:
    - watch progress: `docs/shared-watch-progress-tracker.md`.
 6. Inspect the actual source files before assuming behavior.
 7. Keep the change scoped.
-8. Run at least `pnpm check`; run `pnpm test` when behavior or protocol changes.
+8. Run `pnpm dev:check` and the checks required by the quality gates.
 9. Update docs when endpoints, release flow, protocol, or ownership changes.
 
 If the task touches production or secrets, stop and verify the environment before
@@ -609,40 +611,15 @@ Historical plans under `docs/superpowers/plans/` may contain old URLs and old
 decisions. Use `docs/current-development-state.md` for active endpoints and
 release state.
 
-Read in this order before changing the project:
+Follow the [root reading order](../AGENTS.md#read-first) and the
+[plan index](superpowers/plans/README.md). Use the
+[team handoff](independent-releases.md) for releases and the
+[quality gates](development-quality-gates.md) for verification.
 
-1. `README.md` for repo basics and commands.
-2. `docs/project-architecture-and-development.md` for the system architecture
-   and development workflow.
-3. `docs/project-operating-manual.md` for how the project is organized and how
-   development should move.
-4. `docs/current-development-state.md` for current endpoints, branch protection,
-   build artifacts, and known fragile areas.
-5. `docs/development-quality-gates.md` for change-type verification,
-   staging evidence, docs, Graphify, and PR expectations.
-6. `docs/extension-release-channels.md` for staging/public extension builds.
-7. `docs/site-extension-integration-notes.md` for auth, website, extension, and
-   database integration details.
-8. `docs/experimental-features.md` for P2P and experimental feature status.
-9. `docs/architecture.md` for broader architecture notes.
-10. `docs/superpowers/plans/2026-06-03-commercial-room-p2p-progress-architecture.md`
-   for the longer future plan around rooms, P2P, and watch progress.
-11. `docs/superpowers/plans/2026-06-03-main-repository-monorepo-migration.md`
-   only as migration history. It may include old paths and historical decisions.
-
-When documents conflict, prefer:
-
-```txt
-current-development-state.md
-project-operating-manual.md
-extension-release-channels.md
-the code
-historical plans
-```
-
-The code still wins over documentation if behavior has drifted. When that
-happens, fix the documentation in the same PR as the code change or in an
-immediate follow-up PR.
+Check implementation claims against the source at the relevant commit.
+Check delivery claims against the deployed revision, receipt and behavior.
+If a guide has drifted, identify the discrepancy and correct the guide.
+Historical approvals apply only to their original task and revision.
 
 ## How Watch Progress Fits The MVP Target
 

@@ -1,6 +1,6 @@
 # Anidachi Project Architecture And Development
 
-Last updated: 2026-11-16.
+Development and release instructions reviewed on 2027-01-02.
 
 This document describes how the current Anidachi codebase is organized, how the
 runtime systems fit together, and how development should move from local changes
@@ -16,14 +16,10 @@ developer machine. Do not hardcode local absolute paths in documentation.
 
 ## Important Documents
 
-Read these documents before making non-trivial changes:
-
-1. `README.md`
-2. `docs/project-architecture-and-development.md`
-3. `docs/current-development-state.md`
-4. `docs/project-operating-manual.md`
-5. `docs/extension-release-channels.md`
-6. `docs/architecture.md`
+Start with the [root reading order](../AGENTS.md#read-first), the
+[plan index](superpowers/plans/README.md) and the
+[quality gates](development-quality-gates.md). Use
+[the team handoff](independent-releases.md) for releases.
 
 Read domain-specific documents when the task touches that area:
 
@@ -220,14 +216,13 @@ Branch roles:
 Rules:
 
 - Start normal work from `origin/main`. Keep each topic isolated through release.
-- Do not work directly on `main`.
+- Use PRs and **Create a merge commit** for both protected branches. Keep the topic after staging.
 - Open PRs into `staging` first.
 - Each topic needs its own accepted staging revision before its manual release PR merge. See [the team handoff](independent-releases.md).
 - Keep each PR scoped enough to review.
 - Update docs in the same PR when behavior, architecture, endpoints, release
   flow, or environment assumptions change.
-- Do not commit generated extension folders or zip files unless there is an
-  explicit release-artifact PR.
+- Keep generated extension directories and ZIPs out of Git.
 - Do not commit secrets.
 
 Typical start:
@@ -238,15 +233,11 @@ git fetch origin
 git switch -c codex/short-task-name origin/main
 ```
 
-Before opening a PR:
-
-```bash
-pnpm check
-pnpm test
-```
-
-If a task touches only documentation, `pnpm check` is usually enough unless code
-or package metadata changed.
+Before a PR, run `pnpm dev:check --base origin/main` and the
+[checks for your change](development-quality-gates.md). For documents,
+verify links and consistency with live guidance. For Web changes, check
+[both OVH adapters](ovh-production-delivery.md#ordinary-web-changes) against
+committed HEAD. Each new topic commit needs a new staging PR and acceptance.
 
 ## Release Channels
 
@@ -281,7 +272,7 @@ Before loading or distributing an artifact, inspect the generated
 `manifest.json` and the extension debug panel:
 
 - staging should show `AniDachi Staging` and a `*-staging-*` build id;
-- production should show `Anidachi` and a `*-production-*` build id;
+- production should show the approved localized name and a `*-production-*` build id;
 - staging/production builds must not include broad `<all_urls>` permissions.
 
 ## Website, Auth, And Rooms
@@ -743,7 +734,7 @@ Example: improving the website.
 5. Open a PR into `staging`.
 6. Review CI, the staging adapter and any migration plan before merging into `staging`.
 7. Verify the deployed revision, the affected page and the separate automated acceptance result.
-8. Promote to `main` only after the staging behavior is accepted.
+8. The author merges the same topic’s release PR into `main` after acceptance, then verifies the deployed Web receipt and page.
 
 Example: adding an extension feature.
 
@@ -756,7 +747,7 @@ Example: adding an extension feature.
 7. Test the staging build in Chrome.
 8. Open/merge PR into `staging`.
 9. Reload the reviewed unpacked staging artifact when testers need the change.
-10. Promote to production only after staging is verified.
+10. Release the same topic PR into `main` after acceptance. Store submission and publication are separate decisions.
 
 Example: changing room or P2P behavior.
 

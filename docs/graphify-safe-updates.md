@@ -21,6 +21,22 @@ foreign source ownership, conflicting IDs, stale hashes, dangling endpoints and
 concurrent artifact changes fail before publication. Never stamp a whole file
 after reading only its changed header. Failed/omitted files stay pending.
 
+### Markdown headings
+
+Some older documents have both a structural outline and a semantic layer.
+`pnpm graph:check-update` compares existing outlines in the detected Markdown
+corpus against the current pages, headings and line numbers. A correct
+semantic hash alone can coexist with an obsolete heading.
+
+The adapter repairs those outlines during an update. It replaces the
+generated headings and their containment links, preserving annotated
+concepts and references to surviving nodes. A missing page stops publication.
+Documents with only a semantic layer keep that format. An outline repair
+preserves an already current semantic hash. Changed text still needs a
+complete Codex fragment, even after a code update.
+
+### Preserving the graph
+
 This intentionally replaces the skill's standard `build_merge`/`build_from_json`
 round-trip for both historical and fresh records. In Graphify 0.9.64, a no-op round-trip of
 our curated graph removed a documented migration concept, collapsed parallel

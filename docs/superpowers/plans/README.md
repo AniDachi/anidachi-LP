@@ -1,5 +1,28 @@
 # Plans
 
+Start with [AGENTS.md](../../../AGENTS.md) and the
+[team handoff](../../independent-releases.md). Use the task agreed with its
+owner to select a plan. A dated proposal or checklist describes its own
+revision. Verify delivery against the running version and receipt.
+
+## Current planning references
+
+| Area | Shared references | What to check before starting |
+| --- | --- | --- |
+| OVH operations | [Staging](../../ovh-staging-delivery.md), [production](../../ovh-production-delivery.md), [rollback](../../release-and-rollback-runbook.md) | Confirm deployment evidence and coordinate schema, backup and recovery work with the owner. |
+| Product analytics | [Event definitions](../../analytics-events.md) | Check the code that sends each event, the reporting window and known coverage gaps before acting on a metric. Review data collection changes separately. |
+| Next extension release | [Channels](../../extension-release-channels.md), [staging acceptance](../../staging-acceptance-checklist.md) | Check server compatibility and upgrade behavior on the accepted revision. Track Store submission and publication separately. |
+| Development workflow | [Quality gates](../../development-quality-gates.md), [safe graph updates](../../graphify-safe-updates.md) | Record local checks, isolated CI and live acceptance separately. |
+
+Keep reviewed team plans in this directory with a date, scope, status and
+remaining checks. Link them here once the files are in the repository.
+The detailed December operations, analytics and extension working notes
+remain with their owners. Bring over reviewed decisions and acceptance
+criteria only. Keep private infrastructure records, user data, exports and
+recovery evidence outside this repository and its knowledge graph.
+
+## Historical execution records
+
 ## Daily Free20: local inactive contract, October 30, 2026
 
 - [Approved rules](../specs/2026-10-30-daily-free20-design.md) — account-wide 20 minutes per UTC day; existing trial/paid rights preserved.
@@ -7,7 +30,7 @@
 - [Contract and verification record](../../daily-free20-contract.md) — new standalone format, legacy compatibility and remaining gates.
 - [Original handoff](2026-10-30-daily-free20-handoff.md) — historical planning checkpoint.
 
-Active integrated release preparation:
+October 2026 integrated release preparation:
 
 1. [Vercel request-cost optimization](2026-10-14-vercel-cost-optimization.md) — approved isolated fixes and staging delivery; production unchanged.
 2. [Request-cost follow-up](2026-10-14-vercel-request-followup.md) — approved startup/session/finalization corrections; candidate verification and staging delivery.
@@ -16,7 +39,7 @@ Active integrated release preparation:
 
 5. [Approved player onboarding](2026-10-10-player-onboarding-local.md) — October 14 selective staging integration of the accepted six-step practice tour and rolling-logo finish; production excluded.
 
-Active cardless trial work:
+October 2026 cardless trial work:
 
 1. [2026-10-11-cardless-trial.md](2026-10-11-cardless-trial.md) — approved
    staging-first execution; the native Schedule mechanism passed 14 sandbox
@@ -91,9 +114,4 @@ Recently closed/superseded execution programs:
    prerequisite and consumer rollout; the per-title episode resource boundary
    moved to the active foundation plan.
 
-For current development guidance, read:
-
-1. `../../project-operating-manual.md`
-2. `../../current-development-state.md`
-3. `../../extension-release-channels.md`
-4. `../../project-architecture-and-development.md`
+For new work, follow the [root reading order](../../../AGENTS.md#read-first).
