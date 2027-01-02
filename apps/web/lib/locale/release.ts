@@ -9,7 +9,7 @@ import type { SiteLanguage } from "./site";
  *
  * To release the next wave, raise RELEASED_WAVE by one.
  */
-export const RELEASED_WAVE = 10;
+export const RELEASED_WAVE = 11;
 
 type Locale = Exclude<SiteLanguage, "en">;
 
@@ -98,6 +98,8 @@ export const RELEASE_WAVES: ReadonlyArray<Partial<Record<Locale, readonly string
 	{ fr: REST },
 	{ it: REST },
 	{ ko: REST.filter((en) => en !== W2G) },
+	// ANI-136: Spanish first. The other languages have no version of this guide.
+	{ es: ["/guides/crunchyroll-watch-party-with-discord"] },
 ];
 
 const waveByPage = new Map<string, number>();

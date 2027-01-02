@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
-import { HREFLANG_PAIRS, hreflangPairFor, languageAlternates, localizedPath } from "./hreflang";
+import { HREFLANG_PAIRS, allLocalizedPages, hreflangPairFor, languageAlternates, localizedPath } from "./hreflang";
 import { brazilMetadata } from "./locale/pt-metadata";
 import { localizedMetadata } from "./locale/public-metadata";
 import { discoverStaticSitemapUrlPaths, staticPathsToSitemapEntries } from "./sitemap-discovery";
@@ -51,7 +51,9 @@ describe("hreflang pairs", () => {
     it("pairs every " + locale + " page with its counterparts in both directions", () => {
       const prefix = "/" + locale.toLowerCase();
       const paths = discoverStaticSitemapUrlPaths().filter((path) => path === prefix || path.startsWith(prefix + "/"));
-      const registered = HREFLANG_PAIRS.map(({ en }) => localizedPath(en, locale));
+      // A page may exist in some languages only (ANI-136), so read the registry, not the German pairs.
+      const registered = allLocalizedPages().filter((page) => page.lang === locale).map((page) => page.path);
+      for (const { en } of HREFLANG_PAIRS) assert.ok(registered.includes(localizedPath(en, locale)), en);
       assert.deepEqual([...registered].sort(), builtPages(prefix));
       assert.deepEqual([...registered].sort(), paths.sort());
       for (const { en, de } of HREFLANG_PAIRS) {
@@ -91,6 +93,16 @@ describe("hreflang pairs", () => {
         if (lang === "de") assert.ok(source.includes(`"${other}"`), `${pair[lang]} does not name ${other}`);
       }
     }
+  });
+
+  it("links a page that exists in Spanish only with its English page and no other language", () => {
+    const en = "/guides/crunchyroll-watch-party-with-discord";
+    const es = "/es/como-transmitir-crunchyroll-en-discord";
+    const languages = { en, es, "x-default": en };
+    assert.deepEqual(languageAlternates({ en }, "en"), { canonical: en, languages });
+    assert.deepEqual(languageAlternates({ en }, "es"), { canonical: es, languages });
+    assert.ok(fs.readFileSync(pageFile(en), "utf8").includes("languageAlternates("));
+    assert.equal(localizedPath(en, "de"), en);
   });
 
   it("finds a pair from either language", () => {

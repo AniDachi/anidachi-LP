@@ -110,6 +110,10 @@ export function LocalizedLanding({ page, config }: { page: LandingPage; config: 
 		...blocks.map((b) => ({ id: b.id, label: b.toc, level: 2 as const })),
 		{ id: "faq", label: config.faqLabel, level: 2 },
 	];
+	// A page published after the language's last edit can't be modified before it existed.
+	const published = page.published ?? config.date;
+	const edited = config.modified ?? config.date;
+	const modified = published > edited ? published : edited;
 	const faq = [...page.faq, ...config.faq];
 	const links = config.links.filter((link) => link.href !== path);
 	const more = page.more ?? { ...config.more, links };
@@ -131,8 +135,8 @@ export function LocalizedLanding({ page, config }: { page: LandingPage; config: 
 			title={page.title}
 			description={page.description}
 			url={path}
-			datePublished={page.published ?? config.date}
-			dateModified={config.modified ?? config.date}
+			datePublished={published}
+			dateModified={modified}
 			faq={faq}
 			headings={headings}
 			articleImage={`${getSeoSiteOrigin()}/opengraph-image.png`}

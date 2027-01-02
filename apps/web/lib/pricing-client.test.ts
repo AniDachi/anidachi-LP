@@ -407,6 +407,28 @@ test("cached pricing HTML never flashes a different market before the offer arri
 	}
 });
 
+test("shared pricing HTML carries the plans, the heading and the published allowance", () => {
+	const html = renderToStaticMarkup(
+		React.createElement<NonNullable<Parameters<typeof Pricing>[0]>>(Pricing, {
+			headingLevel: 1,
+			showPlanMatrix: true,
+			publishedHostingModel: "daily_free20",
+		}),
+	);
+	assert.equal(html.match(/<h1/g)?.length, 1);
+	for (const plan of ["free", "plus", "pro"]) assert.match(html, new RegExp(`id="pricing-${plan}-title"`));
+	assert.match(html, /30 free minutes every day/);
+	assert.match(html, /30 min\/day/);
+	assert.doesNotMatch(html, /Check availability|—\/mo|\$\d|€|R\$/);
+});
+
+test("a live hosting model still replaces the published allowance", async () => {
+	globalThis.fetch = async () => Response.json(offer);
+	const el = await mount({ showPlanMatrix: true, publishedHostingModel: "daily_free20" });
+	assert.doesNotMatch(el.textContent!, /30 min|30 free minutes/);
+	assert.match(el.textContent!, /Join only/);
+});
+
 test("country sets the price and language only formats it, including Pix in Brazil", async () => {
 	const { regionalPrices } = await import("./pricing-tiers");
 	for (const [language, currency] of [

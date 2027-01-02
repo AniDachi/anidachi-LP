@@ -24,6 +24,7 @@ const GROUPS: GuideDirectoryGroup[] = [
 		heading: "Más guías",
 		items: [
 			{ href: "/es/como-transmitir-netflix-en-discord", label: "Cómo transmitir Netflix en Discord", text: "por qué la pantalla se ve negra y qué ajustes probar." },
+			{ href: "/es/como-transmitir-crunchyroll-en-discord", label: "Cómo transmitir Crunchyroll en Discord", text: "compartir un episodio, qué hacer si se ve negro y qué pasa en el celular." },
 			{ href: "/es/alternativas-a-watch2gether", label: "Alternativas a Watch2Gether para anime", text: "qué usar cuando Watch2Gether no abre Crunchyroll ni Netflix." },
 			{ href: "/es/app-para-ver-peliculas-juntos", label: "App para ver películas con amigos", text: "en qué servicios funciona AniDachi y dónde abrir cada película o serie." },
 		],
@@ -49,13 +50,13 @@ const GROUPS: GuideDirectoryGroup[] = [
 
 export default function Page() {
   return (
-    <MarketingArticle path="/es/guias" title={title} updated="26 de diciembre de 2026" locale="es">
+    <MarketingArticle path="/es/guias" title={title} updated="2 de enero de 2027" locale="es">
       <h2>Cómo crear una sala o entrar con una invitación</h2>
       <p>Instalen la <Link href="/es/extension">extensión de Chrome</Link> en sus computadoras. Cada persona debe iniciar sesión en AniDachi y en la plataforma elegida. Abre el video y selecciona «Crear sala». Encontrarás el enlace y el código de invitación en el reproductor o en la pestaña «Sala» de la extensión.</p>
       <p>Abre el enlace de invitación en la computadora. Si te enviaron un código, <Link href="/room-code?lang=es">introdúcelo aquí</Link>. Escribe los seis dígitos, incluidos los ceros iniciales. Comparte la invitación solo con tu grupo.</p>
       <GuideDirectory groups={GROUPS.slice(0, 2)} />
       <h2>Llamadas, sonido y problemas de reproducción</h2>
-      <p>Si la pantalla queda negra al compartir Netflix, consulta la <Link href="/es/como-transmitir-netflix-en-discord">guía de Netflix en Discord</Link>. Si ya están en un canal de voz, pueden <Link href="/es/discord-watch-party">usar Discord y AniDachi a la vez</Link>.</p>
+      <p>Si la pantalla queda negra al compartir Netflix, consulta la <Link href="/es/como-transmitir-netflix-en-discord">guía de Netflix en Discord</Link>. Para anime, está la <Link href="/es/como-transmitir-crunchyroll-en-discord">guía de Crunchyroll en Discord</Link>. Si ya están en un canal de voz, pueden <Link href="/es/discord-watch-party">usar Discord y AniDachi a la vez</Link>.</p>
       <p>Si escuchas el audio dos veces, usa un solo chat de voz y auriculares. Si falta la cámara o el micrófono, revisa los permisos del navegador y del sistema operativo. Consulta los <Link href="/es/extension#using">controles del reproductor</Link> para elegir tus dispositivos.</p>
       <p>Si alguien no encuentra un episodio, comparen temporada, número, versión y acceso de cada cuenta. Abran el video por separado y vuelvan a usar la invitación. Si el problema continúa, <Link href="/contact">escríbenos</Link>. No envíes códigos de inicio de sesión ni enlaces privados de salas.</p>
       <GuideDirectory groups={GROUPS.slice(2)} />

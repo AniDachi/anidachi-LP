@@ -184,6 +184,7 @@ const translations = {
 		"/": "/es",
 		"/netflix-watch-party": "/es/netflix-watch-party",
 		"/guides/how-to-screen-share-netflix-on-discord": "/es/como-transmitir-netflix-en-discord",
+		"/guides/crunchyroll-watch-party-with-discord": "/es/como-transmitir-crunchyroll-en-discord",
 		"/watch-youtube-together": "/es/youtube-watch-party",
 		"/watch-crunchyroll-together": "/es/crunchyroll-watch-party",
 		"/guides/watch2gether-alternatives-for-anime": "/es/alternativas-a-watch2gether",

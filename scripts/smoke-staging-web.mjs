@@ -179,8 +179,8 @@ async function verifyPlatformCopy(stagingCookie) {
     const page = await fetchManual(path, { headers });
     assertStatus(page, 200, path);
     const html = await assertTextIncludes(page, allowance, path);
-    // PricingSelection streams a translated fallback. The sale label and
-    // regional amounts only mount after hydration and the private offer read.
+    // The shared HTML holds the translated plans. Regional amounts only mount
+    // after hydration and the private offer read.
     const headings = {
       "/pricing": "Watch together. Choose your plan.",
       "/pt-br/planos": "Assista com amigos. Escolha seu plano.",
@@ -192,6 +192,17 @@ async function verifyPlatformCopy(stagingCookie) {
     };
     if (!html.includes(headings[path]) || !html.includes("pricing-plans__grid"))
       throw new Error(path + ": missing localized pricing section");
+    for (const plan of ["free", "plus", "pro"])
+      if (!html.includes(`id="pricing-${plan}-title"`))
+        throw new Error(path + ": missing " + plan + " plan in the HTML");
+    if (html.match(/<h1[ >]/g)?.length !== 1)
+      throw new Error(path + ": expected exactly one H1 in the HTML");
+    // The FAQ names every region, so its prices are right for any visitor.
+    const faq = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+      .map(match => JSON.parse(match[1])).find(schema => schema["@type"] === "FAQPage");
+    if (!faq?.mainEntity.some(({ acceptedAnswer: { text } }) =>
+      /4[.,]99/.test(text) && /7[.,]99/.test(text) && text.includes("€") && /29[.,]00/.test(text) && /49[.,]00/.test(text)))
+      throw new Error(path + ": missing regional prices in the pricing FAQ");
     // Shared HTML must not pin a visitor to the language's old currency.
     if (/class="pricing-plans__amount">[^<]*\d/.test(html))
       throw new Error(path + ": regional price leaked into cached HTML");

@@ -83,6 +83,7 @@ export function Pricing({
 	showPlanMatrix = false,
 	initialPeriod = "monthly",
 	onboarding,
+	publishedHostingModel,
 }: {
 	/** Use 1 on the dedicated /pricing page so the page has a single H1. */
 	headingLevel?: 1 | 2;
@@ -90,6 +91,8 @@ export function Pricing({
 	showPlanMatrix?: boolean;
 	initialPeriod?: BillingPeriod;
 	onboarding?: string;
+	/** Hosting model to describe until the live offer confirms one. Display only. */
+	publishedHostingModel?: PricingOffer["hostingModel"];
 } = {}) {
   const tr = useTranslate();
   const locale=useSiteLanguage();
@@ -104,7 +107,7 @@ export function Pricing({
 	const [offer, setOffer] = useState<PricingOffer | null>(null);
 	// The public hosting model is not an account entitlement or a checkout lease.
 	// Keep its last confirmed value while personal offers refresh or expire.
-	const [catalogModel, setCatalogModel] = useState<PricingOffer["hostingModel"]>();
+	const [catalogModel, setCatalogModel] = useState<PricingOffer["hostingModel"]>(publishedHostingModel);
 	const [offerFresh, setOfferFresh] = useState(false);
 	const [offerLoading, setOfferLoading] = useState(true);
 	const checkingOfferRef = useRef(true);
@@ -680,8 +683,9 @@ export function Pricing({
 								feature: pricingLabel(row.feature, tr),
 								values: Object.fromEntries(Object.entries(row.values).map(([key, value]) => {
 									if (row.feature === "Price" && (key === "plus" || key === "pro")) {
-										return [key, tr(period === "yearly" ? "{0}/year" : "{0}/mo",
-											displayPrices ? formatMonthlyPrice(displayPrices[key], locale) : "—")];
+										return [key, displayPrices
+											? tr(period === "yearly" ? "{0}/year" : "{0}/mo", formatMonthlyPrice(displayPrices[key], locale))
+											: "—"];
 									}
 									return [key, pricingLabel(value, tr)];
 								})),

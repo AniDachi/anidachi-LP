@@ -116,3 +116,19 @@ test("yearly offers charge ten promotional months and compare with twelve regula
 		assert.equal(comparison, regular * 12);
 	}
 });
+
+test("localized pricing FAQs state the monthly price of every region", async () => {
+	const { regionalMonthlyLabels } = await import("./pricing-tiers");
+	const faqs = {
+		es: (await import("./locale/es-home")).esPricingFAQ,
+		fr: (await import("./locale/fr-home")).frPricingFAQ,
+		it: (await import("./locale/it-home")).itPricingFAQ,
+		ko: (await import("./locale/ko-home")).koPricingFAQ,
+		"pt-BR": (await import("./locale/pt")).ptPricingFAQ,
+	};
+	for (const [locale, faq] of Object.entries(faqs)) {
+		const amounts = Object.values(regionalMonthlyLabels(locale)).flatMap(({ plus, pro }) => [plus, pro]);
+		assert.equal(new Set(amounts).size, 6, locale);
+		assert.ok(faq.some(({ answer }) => amounts.every((amount) => answer.includes(amount))), locale);
+	}
+});

@@ -1,12 +1,14 @@
 import { getPlanPolicy } from "@anidachi/protocol";
 import { homePlatformList } from "../home-platforms";
+import { regionalMonthlyLabels } from "../pricing-tiers";
 
+const price = regionalMonthlyLabels("fr");
 export const frFree = "Free inclut 30 minutes par jour pour héberger un salon de " + getPlanPolicy("free").maxParticipants + " personnes maximum, toi compris. Avec Plus et Pro, la durée quotidienne est illimitée.";
 export const frPricingFAQ = [
   { question: "Puis-je utiliser AniDachi gratuitement ?", answer: frFree + " Tes amis te rejoignent gratuitement et Free ne nécessite aucune carte bancaire." },
   { question: "Comment les minutes sont-elles comptées ?", answer: "Le compteur démarre dès qu’un invité te rejoint et continue pendant les pauses. Attendre seul ne consomme rien. Le temps est partagé entre tes salons et renouvelé à 00:00 UTC, sans report." },
   { question: "Combien de personnes peuvent participer ?", answer: "L’hôte est compris dans la limite. Free accueille jusqu’à 4 personnes, Plus jusqu’à " + getPlanPolicy("plus").maxParticipants + " et Pro jusqu’à " + getPlanPolicy("pro").maxParticipants + ". La capacité dépend de la formule de l’hôte." },
-  { question: "Combien coûte chaque formule par mois ?", answer: "Le tarif mensuel de Plus et de Pro dépend du pays. Consulte les offres pour voir le prix dans ta devise de paiement. Stripe affiche le total avant la confirmation.", },
+  { question: "Combien coûte chaque formule par mois ?", answer: `Dans la zone euro, Plus coûte ${price.eur.plus} par mois et Pro ${price.eur.pro}. Au Brésil, c’est ${price.brl.plus} et ${price.brl.pro}, et dans les autres pays ${price.usd.plus} et ${price.usd.pro}. Tu peux aussi payer à l’année. Stripe affiche le total avant la confirmation.`, },
   { question: "Que devient mon historique si je reviens à Free ?", answer: "Tu peux consulter tes titres, les reprendre ou les supprimer. Pour enregistrer ou modifier ta progression, il te faut ton propre accès Plus ou Pro." },
   { question: "Comment annuler le renouvellement ?", answer: "Ouvre Compte → Abonnement et choisis Annuler le renouvellement. Tu conserves ton accès jusqu’à la fin de la période en cours." },
   { question: "Faut-il avoir accès à la plateforme ?", answer: "Oui. Chacun lance le même titre avec son propre compte. AniDachi ne comprend aucun abonnement de streaming." },

@@ -28,6 +28,7 @@ const invite = (title: string) => ({
 
 const TELEPARTY_SUPPORT = { href: "https://www.teleparty.com/support", label: "preguntas frecuentes de Teleparty" };
 const DISCORD_GUIDE = "/es/como-transmitir-netflix-en-discord";
+const CRUNCHYROLL_DISCORD_GUIDE = "/es/como-transmitir-crunchyroll-en-discord";
 const CHECKED = "entre el 30 de noviembre y el 17 de diciembre de 2026";
 
 const discordScreen = "Suele verse negra (video con DRM)";
@@ -82,6 +83,7 @@ export const esLanding: LandingLocale = {
 		{ href: "/es/hbo-max-watch-party", label: "HBO Max party" },
 		{ href: "/es/hulu-watch-party", label: "Hulu watch party" },
 		{ href: DISCORD_GUIDE, label: "Cómo transmitir Netflix en Discord" },
+		{ href: CRUNCHYROLL_DISCORD_GUIDE, label: "Cómo transmitir Crunchyroll en Discord" },
 		{ href: "/es/app-para-ver-peliculas-juntos", label: "App para ver películas con amigos" },
 		{ href: "/es/discord-watch-party", label: "Ver películas en Discord" },
 		{ href: "/es/alternativas-a-watch2gether", label: "Watch2Gether y sus alternativas" },
@@ -93,13 +95,13 @@ export const esLanding: LandingLocale = {
 	affiliates: (name) => `${name} ni a Teleparty`,
 };
 
-const discordBlock = (service: string): LandingBlock => ({
+const discordBlock = (service: string, guide = `[cómo transmitir Netflix en Discord](${DISCORD_GUIDE})`): LandingBlock => ({
 	id: "discord",
 	heading: `${service} en Discord`,
 	toc: `${service} en Discord`,
 	paras: [
 		`Si compartes ${service} en una llamada de Discord, tus amigos suelen ver una pantalla negra aunque oigan el sonido. La causa es el DRM que protege el video. Pueden seguir en Discord para hablar y reproducir el título cada uno en su cuenta, sincronizado con AniDachi.`,
-		`Los pasos y las posibles soluciones están en [cómo transmitir Netflix en Discord](${DISCORD_GUIDE}).`,
+		`Los pasos y las posibles soluciones están en ${guide}.`,
 	],
 });
 
@@ -366,7 +368,7 @@ export const esPages = {
 				],
 			},
 		],
-		after: [discordBlock("Crunchyroll")],
+		after: [discordBlock("Crunchyroll", `[cómo transmitir Crunchyroll en Discord](${CRUNCHYROLL_DISCORD_GUIDE})`)],
 		ctaBand: {
 			heading: "Vean juntos el próximo episodio",
 			body: "Abre la sala en el episodio que eligieron y envía la invitación.",
@@ -1031,7 +1033,9 @@ export const esPages = {
 						id: "crunchyroll",
 						heading: "Crunchyroll en Discord",
 						paras: [
-							"Con Go Live, el reproductor de Crunchyroll suele verse negro, y Watch Together no abre Crunchyroll. Todos abren el mismo episodio en su cuenta, en Chrome. El anfitrión crea la sala de AniDachi y pega la invitación en Discord. Acuerden antes si lo ven doblado o subtitulado. Más en [Crunchyroll party](/es/crunchyroll-watch-party).",
+							"Con Go Live, el reproductor de Crunchyroll suele verse negro, y Watch Together no abre Crunchyroll. Todos abren el mismo episodio en su cuenta, en Chrome. El anfitrión crea la sala de AniDachi y pega la invitación en Discord. Acuerden antes si lo ven doblado o subtitulado. Los pasos están en [cómo transmitir Crunchyroll en Discord](" +
+								CRUNCHYROLL_DISCORD_GUIDE +
+								"), y la parte de Crunchyroll en [Crunchyroll party](/es/crunchyroll-watch-party).",
 						],
 					},
 					{
@@ -1673,7 +1677,9 @@ export const esPages = {
 				paras: [
 					"Cuando compartes la pantalla, Discord graba la imagen de una ventana y se la envía a los demás. Con un juego o una página web funciona bien.",
 					"Netflix protege su video. En Chrome usa un módulo llamado Widevine, y el video protegido no aparece en una captura de pantalla. Discord recoge lo que hay alrededor, como los subtítulos, la barra de progreso y el cursor, y deja un rectángulo negro en el lugar de la película. El sonido va por otro camino, por eso tus amigos suelen oírla sin verla.",
-					"No es un fallo de Discord ni un problema con tu tarjeta gráfica. Con Prime Video, Disney+, HBO Max y Crunchyroll pasa lo mismo.",
+					"No es un fallo de Discord ni un problema con tu tarjeta gráfica. Con Prime Video, Disney+ y HBO Max pasa lo mismo. Si lo que quieren ver es anime, lean [cómo transmitir Crunchyroll en Discord](" +
+						CRUNCHYROLL_DISCORD_GUIDE +
+						").",
 				],
 			},
 			{
@@ -1784,6 +1790,160 @@ export const esPages = {
 		worksOn: ["tu llamada de Discord", "Netflix"],
 		worksOnLabel: "Funciona con",
 		notAffiliated: "Netflix ni a Discord",
+	},
+
+	"crunchyroll-discord": {
+		en: "/guides/crunchyroll-watch-party-with-discord",
+		name: "Crunchyroll",
+		title: "Cómo transmitir Crunchyroll en Discord sin que se vea negro",
+		description:
+			"Cómo transmitir o compartir Crunchyroll en Discord desde la computadora, por qué se ve negro y cómo ver el episodio con amigos en sincronía.",
+		h1: "Cómo transmitir Crunchyroll en Discord",
+		heroLead: "Al compartir Crunchyroll en Discord, el video suele verse negro. Sigan en la llamada y vean el episodio en sincronía, cada uno en su cuenta.",
+		cta: "Ver Crunchyroll juntos",
+		answer: {
+			strong:
+				"Cómo transmitir Crunchyroll en Discord: abre el episodio en Chrome, entra en un canal de voz y comparte la ventana con Go Live. Crunchyroll protege su video contra copias, así que tus amigos suelen ver negro aunque oigan el audio.",
+			rest: "Para que no dependa de eso, no compartan la pantalla: sigan hablando en Discord y que cada persona abra el episodio en su cuenta de Crunchyroll, sincronizado con AniDachi en Chrome para computadora.",
+		},
+		howto: {
+			heading: "Cómo ver Crunchyroll en Discord sin que se vea negro: paso a paso",
+			toc: "Sin que se vea negro",
+			steps: [
+				{
+					name: "Quédense en la llamada de Discord",
+					text: "Usen el canal de voz o el grupo de siempre para hablar. Nadie comparte la pestaña de Crunchyroll.",
+				},
+				install,
+				{
+					name: "Abran el mismo episodio, cada uno en su cuenta",
+					text: "Cada persona entra en Crunchyroll en Chrome. Acuerden antes la temporada, el número y si lo ven doblado o con subtítulos.",
+				},
+				{
+					name: "Crea la sala y pega la invitación en Discord",
+					text: "Haz clic en la cápsula de AniDachi, arriba a la derecha del reproductor, elige Crear sala y pega el enlace en el chat de Discord. Tus amigos entran gratis y el episodio va sincronizado.",
+				},
+			],
+		},
+		before: [
+			{
+				id: "go-live",
+				heading: "Cómo compartir Crunchyroll en Discord con Go Live",
+				toc: "Compartir con Go Live",
+				paras: [
+					"Si prefieren compartir la pantalla, hagan una prueba antes de la noche de anime. Con un amigo en la llamada sabrás enseguida si en tu computadora se ve la imagen.",
+				],
+				steps: [
+					{ name: "Abre el episodio en su propia ventana", text: "Entra en Crunchyroll en Chrome y deja el episodio solo en una ventana. Así no compartes otras pestañas." },
+					{ name: "Entra en un canal de voz", text: "También sirve una llamada en un mensaje directo o en un grupo." },
+					{ name: "Comparte la ventana de Chrome", text: "Pulsa el icono de compartir pantalla, elige la ventana del episodio y empieza a transmitir. Sin Nitro, el máximo es 720p y 30 fps." },
+					{ name: "Pregunta qué ven y qué oyen", text: "Discord puede captar el audio en Windows, en macOS y en Chrome. En Linux no comparte el sonido." },
+				],
+			},
+			{
+				id: "why-black",
+				heading: "Por qué Crunchyroll se ve negro en Discord",
+				toc: "Por qué se ve negro",
+				paras: [
+					"Crunchyroll usa DRM, una protección que impide copiar el video. Cuando Discord graba la ventana, el video protegido puede quedar fuera de la imagen y en su lugar aparece un rectángulo negro. El audio va por otro camino, por eso a veces se oye el opening y no se ve nada.",
+					"No es un problema de tu conexión ni de tu plan de Crunchyroll. Con Netflix pasa lo mismo, y lo explicamos en [cómo transmitir Netflix en Discord](/es/como-transmitir-netflix-en-discord).",
+				],
+			},
+			{
+				id: "fix-black-screen",
+				heading: "Qué probar si la pantalla sale negra",
+				toc: "Qué probar",
+				paras: ["Estos ajustes ayudan a algunas personas, no a todas."],
+				steps: [
+					{ name: "Desactiva la aceleración en Chrome", text: "Abre Configuración, entra en Sistema, desactiva “Usar la aceleración de gráficos cuando esté disponible” y reinicia Chrome." },
+					{ name: "Desactiva la aceleración en Discord", text: "En los ajustes de usuario, entra en Voz y video, abre la pestaña Video y busca la aceleración de hardware en la sección de opciones avanzadas." },
+					{ name: "En Mac, revisa el permiso", text: "En los ajustes de privacidad de macOS, comprueba que Discord tenga permiso para grabar la pantalla." },
+					{ name: "Comparte la ventana otra vez", text: "Detén la transmisión, vuelve a empezarla y pregunta si ya se ve. Al terminar, activa de nuevo las dos opciones." },
+				],
+				note: "Aunque funcione, tus amigos ven una copia con retraso y solo tú puedes pausar. Los términos de Crunchyroll también prohíben retransmitir sus videos y saltarse la protección DRM.",
+			},
+			{
+				id: "compare",
+				heading: "¿Compartir la pantalla o usar Discord con AniDachi?",
+				toc: "Comparación",
+				compare: {
+					columns: [
+						{ id: "share", label: "Compartir la pantalla" },
+						{ id: "anidachi", label: "Voz en Discord + AniDachi", highlight: true },
+					],
+					rows: [
+						{ feature: "Imagen de Crunchyroll", values: { share: discordScreen, anidachi: "Reproductor de Crunchyroll de cada persona" } },
+						{ feature: "Doblaje y subtítulos", values: { share: "Los que elija quien transmite", anidachi: "Cada persona elige los suyos" } },
+						{ feature: "Quién puede pausar", values: { share: "Solo quien transmite", anidachi: "El anfitrión, y se pausa para todos" } },
+						{ feature: "Calidad", values: { share: "Hasta 720p y 30 fps; con Nitro, hasta 4K y 60 fps", anidachi: "La del plan y la conexión de cada persona" } },
+						{ feature: "¿Todos necesitan Crunchyroll?", values: { share: "Los términos de Crunchyroll limitan la cuenta a un hogar", anidachi: "Sí, cada persona usa su cuenta" } },
+						{ feature: "Personas", values: { share: "Hasta 50 espectadores por transmisión", anidachi: "{ROOMS}" } },
+						{ feature: "Precio", values: { share: "Gratis; Nitro para más calidad", anidachi: "{FREE}" } },
+					],
+				},
+			},
+			{
+				id: "mobile",
+				heading: "¿Se puede transmitir Crunchyroll en Discord desde el celular?",
+				toc: "Desde el celular",
+				paras: [
+					"No cuentes con eso. Discord permite compartir la pantalla del celular, pero avisa de que algunas apps de streaming bloquean la imagen y el sonido. Menciona Netflix y Spotify; de Crunchyroll no dice nada. Como su video está protegido, también puede salir negro.",
+					"AniDachi tampoco funciona en el celular. Lo que sí pueden hacer es usar dos dispositivos: la llamada de Discord en el celular y el episodio en la computadora, sincronizado con AniDachi.",
+				],
+			},
+			{
+				id: "connect",
+				heading: "¿Conectar Crunchyroll con Discord sirve para verlo juntos?",
+				toc: "Conectar las cuentas",
+				paras: [
+					"No. La conexión oficial entre Crunchyroll y Discord muestra en tu perfil qué anime, temporada y episodio estás viendo. No comparte el video. Se activa en Discord, en Ajustes de usuario > Conexiones.",
+					"La actividad Watch Together de Discord tampoco abre Crunchyroll, porque solo reproduce YouTube. En la [guía de Discord watch party](/es/discord-watch-party) comparamos todas las opciones.",
+				],
+			},
+		],
+		after: [],
+		phone: false,
+		ctaBand: {
+			heading: "Vean el próximo episodio sin pantalla negra",
+			body: "Sigan en Discord para hablar y abran una sala de AniDachi en el episodio.",
+		},
+		faq: [
+			{
+				question: "¿Se puede transmitir Crunchyroll en Discord?",
+				answer: "Puedes intentarlo con Go Live desde la computadora, pero el video suele verse negro porque está protegido. Para ver un episodio entero, es mejor que cada persona lo abra en su cuenta y usar Discord solo para hablar.",
+			},
+			{
+				question: "¿Por qué mis amigos oyen Crunchyroll pero no ven la imagen?",
+				answer: "Discord captura el audio y la imagen por separado. La protección de Crunchyroll afecta a la imagen, así que el sonido puede llegar bien aunque el video salga negro.",
+			},
+			{
+				question: "¿Todos necesitan una cuenta de Crunchyroll?",
+				answer: "Para verlo en sincronía con AniDachi, sí. Cada persona necesita su propio plan y que el episodio esté disponible en su país. El plan Fan es suficiente. Entrar en la sala de AniDachi es gratis para los invitados.",
+			},
+			{
+				question: "¿Unos pueden verlo doblado y otros con subtítulos?",
+				answer: "Con AniDachi, sí: cada persona elige el audio y los subtítulos en su reproductor. Comprueben antes que las dos versiones duren lo mismo. Si compartes la pantalla, todos ven la versión que elegiste tú.",
+			},
+			{
+				question: "¿Crunchyroll permite transmitir en Discord?",
+				answer: "No damos asesoría legal. Los términos de Crunchyroll dicen que la cuenta es para las personas de tu hogar y prohíben retransmitir el contenido y saltarse la protección DRM. Si cada persona ve el episodio en su cuenta, no hace falta compartir la pantalla.",
+			},
+			esScreenQuestion,
+		],
+		sources: [
+			{ href: "https://support.discord.com/hc/es/articles/360040816151", label: "Discord: Go Live y compartir pantalla" },
+			{ href: "https://support.discord.com/hc/es/articles/360045138471", label: "Discord: problemas de voz y video" },
+			{ href: "https://support.discord.com/hc/es/articles/360058862134", label: "Discord: compartir pantalla en el móvil" },
+			{ href: "https://support.discord.com/hc/es/articles/9929188048023", label: "Discord: conexión con Crunchyroll" },
+			{ href: "https://www.crunchyroll.com/tos/", label: "Términos de servicio de Crunchyroll" },
+		],
+		checked: "el 2 de enero de 2027",
+		published: "2027-01-02",
+		anchor: "Cómo transmitir Crunchyroll en Discord",
+		breadcrumbParent: { name: "Crunchyroll Party", url: "/es/crunchyroll-watch-party" },
+		worksOn: ["tu llamada de Discord", "Crunchyroll"],
+		worksOnLabel: "Funciona con",
+		notAffiliated: "Crunchyroll ni a Discord",
 	},
 
 	app: {
