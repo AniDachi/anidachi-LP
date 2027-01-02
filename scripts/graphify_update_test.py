@@ -2,6 +2,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -23,6 +24,96 @@ class UpdateTests(unittest.TestCase):
         (out / "manifest.json").write_text("{}")
         (out / "GRAPH_REPORT.md").write_text("Original report")
         self.before = {p: p.read_bytes() for p in out.iterdir()}
+
+    def serena_fixture(self):
+        def git(*args):
+            return subprocess.check_output(["git", "-c", "core.hooksPath=/dev/null", *args])
+
+        git("init", "-q")
+        config = self.root / ".serena/project.yml"
+        config.parent.mkdir()
+        config.write_text("project_name: example\nread_only: true\nlanguage_servers:\n"
+                          "  - typescript\nencoding: utf-8\nfixed_tools: []\n")
+        source = self.root / "example.ts"
+        source.write_text("export const example = 1;\n")
+        git("add", ".serena/project.yml", "example.ts")
+        git("-c", "user.name=Test", "-c", "user.email=test@localhost", "-c", "commit.gpgsign=false",
+            "commit", "-qm", "Portable configuration")
+        (self.root / ".git/info/attributes").write_text(".serena/project.yml filter=serena-test\n")
+        git("config", "filter.serena-test.smudge", "echo 'agent_interface: tools' && cat")
+        git("config", "filter.serena-test.clean", "sed '/^agent_interface:/d'")
+        original = config.read_bytes()
+        config.write_bytes(git("cat-file", "--filters", ":.serena/project.yml"))
+        self.assertNotEqual(config.read_bytes(), original)
+        git("add", ".serena/project.yml")
+        self.assertEqual(git("show", ":.serena/project.yml"), original)
+        return config, original
+
+    def test_filtered_serena_uses_portable_bytes_without_touching_checkout(self):
+        config, original = self.serena_fixture()
+        local = config.read_bytes()
+        updater.update(self.root)
+        out = self.root / "graphify-out"
+        manifest = json.loads((out / "manifest.json").read_text())
+        self.assertEqual(manifest[".serena/project.yml"]["ast_hash"], hashlib.md5(original).hexdigest())
+        self.assertIn("example.ts", manifest)
+        graph = json.loads((out / "graph.json").read_text())
+        labels = {n["label"] for n in graph["nodes"] if n.get("source_file") == ".serena/project.yml"}
+        self.assertIn("read_only", labels)
+        self.assertNotIn("agent_interface", labels)
+        self.assertFalse(updater.check(self.root))
+        before = {p: p.read_bytes() for p in self.before}
+        updater.update(self.root)
+        self.assertEqual(config.read_bytes(), local)
+        config.write_bytes(original)
+        self.assertFalse(updater.check(self.root))
+        updater.update(self.root)
+        self.assertEqual(before, {p: p.read_bytes() for p in self.before})
+
+    def test_serena_edit_even_on_filtered_line_is_detected(self):
+        config, original = self.serena_fixture()
+        updater.update(self.root)
+        config.write_bytes(config.read_bytes().replace(b": tools", b": other"))
+        self.assertTrue(updater.check(self.root))
+        updater.update(self.root)
+        self.assertFalse(updater.check(self.root))
+        graph = json.loads((self.root / "graphify-out/graph.json").read_text())
+        self.assertIn("agent_interface", {n["label"] for n in graph["nodes"]})
+        self.assertNotIn("built_at_commit", graph)
+        config.write_bytes(original)
+        self.assertTrue(updater.check(self.root))
+
+    def test_filtered_serena_cannot_stamp_an_edit_during_publication(self):
+        config, _ = self.serena_fixture()
+        save = updater.save_manifest
+
+        def edit_after_save(*args, **kwargs):
+            save(*args, **kwargs)
+            config.write_bytes(config.read_bytes().replace(b"true", b"false"))
+
+        with patch.object(updater, "save_manifest", side_effect=edit_after_save):
+            with self.assertRaisesRegex(ValueError, "Source changed"):
+                updater.update(self.root)
+        self.assertEqual(self.before, {p: p.read_bytes() for p in self.before})
+
+    def test_filtered_serena_fragment_requires_portable_hash_and_keeps_other_rows(self):
+        config, original = self.serena_fixture()
+        out = self.root / "graphify-out"
+        name = ".serena/project.yml"
+        fragment = self.root / "fragment.json"
+        data = {"source_hashes": {name: updater.digest(config)},
+                "nodes": [{"id": "serena_note", "file_type": "concept", "source_file": name,
+                           "label": "Read-only navigation"}]}
+        fragment.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError, "Stale semantic fragment"):
+            updater.update(self.root, semantic_path=fragment)
+        data["source_hashes"][name] = hashlib.sha256(original).hexdigest()
+        fragment.write_text(json.dumps(data))
+        updater.update(self.root, semantic_path=fragment)
+        manifest = json.loads((out / "manifest.json").read_text())
+        self.assertIn("example.ts", manifest)
+        for key in ("ast_hash", "semantic_hash"):
+            self.assertEqual(manifest[name][key], hashlib.md5(original).hexdigest())
 
     def markdown_fixture(self):
         doc = self.root / "guide.md"

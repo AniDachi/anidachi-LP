@@ -23,6 +23,49 @@ from graphify.report import generate
 
 from graphify_safe_merge import merge_graph, outline_link, outline_node, tier, validate
 
+SERENA = ".serena/project.yml"
+
+
+def source_bytes(root, name):
+    """Use portable Serena bytes only for an exact Git checkout transformation."""
+    raw = (root / name).read_bytes()
+    if name != SERENA or not (root / ".git").exists():
+        return raw
+    git = ["git", "--no-optional-locks"]
+    ref = subprocess.run([*git, "rev-parse", "--verify", "--quiet", ":" + name],
+                         cwd=root, stdout=subprocess.PIPE)
+    if ref.returncode == 1:  # New or unmerged file.
+        return raw
+    ref.check_returncode()
+    oid = ref.stdout.decode().strip()
+    portable = subprocess.check_output([*git, "cat-file", "blob", oid], cwd=root)
+    if portable == raw:
+        return raw
+    expanded = subprocess.check_output([*git, "cat-file", "--filters", "--path=" + name, oid], cwd=root)
+    # A clean filter alone can discard a real edit. Require the exact expansion.
+    return portable if expanded == raw else raw
+
+
+def serena_fragment(data, previous, *, ast, semantic):
+    """Extract and stamp the same bytes without rewriting the user's settings."""
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp).resolve()
+        path = root / SERENA
+        path.parent.mkdir()
+        path.write_bytes(data)
+        result = {"nodes": [], "edges": []}
+        if ast:
+            result = extract([path], root=root, cache_root=root, parallel=False)
+            if not result["nodes"] or result.get("failed_files") or result.get("failed_sources"):
+                raise ValueError("Incomplete Serena extraction")
+        # save_manifest drops other files missing from this temporary root.
+        manifest = root / "manifest.json"
+        if previous:
+            manifest.write_text(json.dumps({SERENA: previous}))
+        kind = "both" if ast and semantic else "ast" if ast else "semantic"
+        save_manifest({"code": [str(path)]}, str(manifest), kind=kind, root=root)
+        return result, read_json(manifest, {})[SERENA]
+
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -187,7 +230,7 @@ def check(root):
         layer = "ast" if group == "code" else "semantic"
         for path in files:
             name = relative(root, path)
-            expected = hashlib.md5(Path(path).read_bytes()).hexdigest()
+            expected = hashlib.md5(source_bytes(root, name)).hexdigest()
             if manifest.get(name, {}).get(layer + "_hash") != expected:
                 pending[layer].append(name)
     pending["deleted"] = [relative(root, p) for p in detection.get("deleted_files", [])]
@@ -203,9 +246,16 @@ def source_commit(root):
         return None
     def git(*args):
         return subprocess.check_output(["git", "--no-optional-locks", *args], cwd=root, text=True).strip()
-    if not git("status", "--porcelain", "--", ".", ":(exclude)graphify-out"):
-        return git("rev-parse", "HEAD")
-    return None
+    if git("status", "--porcelain", "--", ".", ":(exclude)graphify-out"):
+        return None
+    commit = git("rev-parse", "HEAD")
+    if (root / SERENA).is_file():
+        # A clean filter may hide a real worktree edit from git status.
+        tracked = subprocess.run(["git", "cat-file", "blob", commit + ":" + SERENA],
+                                 cwd=root, capture_output=True)
+        if tracked.returncode or tracked.stdout != source_bytes(root, SERENA):
+            return None
+    return commit
 
 
 def update(root, semantic_path=None, ast_sources_path=None):
@@ -219,6 +269,13 @@ def update(root, semantic_path=None, ast_sources_path=None):
         detection = detect_incremental(root, kind="ast", google_workspace=False, cache_root=Path(tmp))
         outlines, structure = pending_outlines(root, detection, base, previous, Path(tmp))
     code_paths = [Path(p) for p in detection["new_files"].get("code", [])]
+    # The detector sees working-tree bytes, which can differ in both directions
+    # from the portable input. Reconcile the one filtered file before extraction.
+    config = root / SERENA
+    if config in map(Path, detection["files"].get("code", [])):
+        code_paths = [p for p in code_paths if p != config]
+        if hashlib.md5(source_bytes(root, SERENA)).hexdigest() != previous.get(SERENA, {}).get("ast_hash"):
+            code_paths.append(config)
     if ast_sources_path:
         # Explicit repair/re-extraction scope; never fake or erase manifest rows.
         allowed = {relative(root, p) for p in detection["files"].get("code", [])}
@@ -228,7 +285,7 @@ def update(root, semantic_path=None, ast_sources_path=None):
         code_paths = sorted(set(code_paths) | {root / p for p in requested})
     ast_sources = {relative(root, p) for p in code_paths}
     deleted = {relative(root, p) for p in detection.get("deleted_files", [])}
-    snapshots = {relative(root, p): p.read_bytes() for p in code_paths}
+    snapshots = {name: source_bytes(root, name) for name in ast_sources}
     snapshots.update(outlines)
     hashes = {source: hashlib.sha256(data).hexdigest() for source, data in snapshots.items()}
     fresh = {"nodes": [], "edges": [], "hyperedges": []}
@@ -241,11 +298,11 @@ def update(root, semantic_path=None, ast_sources_path=None):
         for source, expected in supplied.items():
             path = (root / source).resolve()
             source = relative(root, path)
-            data = path.read_bytes()
+            data = source_bytes(root, source)
             if hashlib.sha256(data).hexdigest() != expected:
                 raise ValueError(f"Stale semantic fragment: {source}")
-            if source in outlines and data != outlines[source]:
-                raise ValueError(f"Source changed during outline extraction: {source}")
+            if source in snapshots and data != snapshots[source]:
+                raise ValueError(f"Source changed during extraction: {source}")
             semantic_sources.add(source)
             hashes[source] = expected
             snapshots[source] = data
@@ -258,6 +315,14 @@ def update(root, semantic_path=None, ast_sources_path=None):
     if not ast_sources and not semantic_sources and not deleted and not outlines:
         print("Graphify: no code changes; graph, report and manifest unchanged.")
         return
+    serena_entry = None
+    if SERENA in snapshots:
+        code_paths = [p for p in code_paths if p != config]
+        fragment, serena_entry = serena_fragment(
+            snapshots[SERENA], previous.get(SERENA),
+            ast=SERENA in ast_sources, semantic=SERENA in semantic_sources)
+        for key in ("nodes", "edges"):
+            fresh[key].extend({**item, "_origin": "ast"} for item in fragment[key])
     if code_paths:
         context = [n for n in base["nodes"] if tier(n) == "ast"]
         ast = extract(code_paths, cache_root=root, root=root,
@@ -294,25 +359,28 @@ def update(root, semantic_path=None, ast_sources_path=None):
     report = render_report(candidate, root, detection)
     # Recheck sources and all three artifacts before committing a bundle.
     for source, expected in hashes.items():
-        if digest(root / source) != expected:
+        if hashlib.sha256(source_bytes(root, source)).hexdigest() != expected:
             raise ValueError(f"Source changed during extraction: {source}")
     with tempfile.TemporaryDirectory(prefix=".update-", dir=out) as tmp:
         tmp = Path(tmp)
         manifest = tmp / "manifest.json"
         if originals[paths[1]] is not None:
             manifest.write_bytes(originals[paths[1]])
-        if ast_sources:
-            save_manifest({"code": [str(root / s) for s in sorted(ast_sources)]},
+        if ast_sources - {SERENA}:
+            save_manifest({"code": [str(root / s) for s in sorted(ast_sources - {SERENA})]},
                           str(manifest), kind="ast", root=root)
         # Graphify clears semantic_hash when ast_hash changes. Restore only
         # previously verified semantic stamps for these exact original bytes.
         preserve = {s for s, data in outlines.items() if previous.get(s, {}).get("semantic_hash")
                     == hashlib.md5(data).hexdigest()}
-        if semantic_sources or preserve:
-            save_manifest({"document": [str(root / s) for s in sorted(semantic_sources | preserve)]},
+        documents = (semantic_sources | preserve) - {SERENA}
+        if documents:
+            save_manifest({"document": [str(root / s) for s in sorted(documents)]},
                           str(manifest), kind="semantic", root=root)
-        if deleted:
+        if deleted or serena_entry:
             data = read_json(manifest, {})
+            if serena_entry:
+                data[SERENA] = serena_entry
             for source in deleted:
                 data.pop(source, None)
             manifest.write_text(json.dumps(data, indent=2) + "\n")
@@ -331,7 +399,7 @@ def update(root, semantic_path=None, ast_sources_path=None):
             if current != originals[p]:
                 raise ValueError(f"Concurrent graph change: {p.name}")
         for source, expected in hashes.items():
-            if digest(root / source) != expected:
+            if hashlib.sha256(source_bytes(root, source)).hexdigest() != expected:
                 raise ValueError(f"Source changed before graph publication: {source}")
         # Keep a recoverable bundle even if the process is interrupted mid-write.
         backup = Path(tempfile.mkdtemp(prefix=".backup-", dir=out))
