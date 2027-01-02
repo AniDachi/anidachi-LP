@@ -343,6 +343,32 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
     ownedElsewhere: [{ phrases: ["watch party de netflix"], owner: "/es/netflix-watch-party" }],
     parentLinks: ["/es/netflix-watch-party"],
   },
+  // ANI-136. Keyword Planner exact, 2 Jan 2027, Spanish: Spain, Mexico, Argentina, Chile, Colombia,
+  // Peru. "sin que se vea negro" has no planner volume but is in the top Search Console searches of
+  // the Netflix guide. Mexico's live results are nearly the same for transmitir, compartir and ver.
+  {
+    path: "/es/como-transmitir-crunchyroll-en-discord",
+    kind: "guide",
+    ticket: "ANI-136",
+    primary: g(390, "cómo transmitir crunchyroll en discord", "transmitir crunchyroll en discord"),
+    secondary: [
+      g(210, "compartir crunchyroll en discord"),
+      g(90, "ver crunchyroll en discord"),
+      g(70, "transmitir crunchyroll en discord desde el celular"),
+      g(30, "se puede transmitir crunchyroll en discord"),
+    ],
+    questions: [
+      { id: "steps", label: "Ver Crunchyroll sin que se vea negro", headingPhrases: ["sin que se vea negro"] },
+      { id: "share", label: "Compartir con Go Live", headingPhrases: ["compartir crunchyroll en discord"] },
+      { id: "black", label: "Por qué se ve negro", headingPhrases: ["se ve negro"] },
+      { id: "mobile", label: "Desde el celular", headingPhrases: ["celular"] },
+    ],
+    ownedElsewhere: [
+      { phrases: ["ver crunchyroll con amigos", "crunchyroll party"], owner: "/es/crunchyroll-watch-party" },
+      { phrases: ["cómo transmitir netflix en discord"], owner: "/es/como-transmitir-netflix-en-discord" },
+    ],
+    parentLinks: ["/es/crunchyroll-watch-party", "/es/discord-watch-party"],
+  },
   {
     path: "/es/crunchyroll-watch-party",
     kind: "hub",
@@ -355,7 +381,7 @@ export const PAGE_TARGETS: readonly PageTargets[] = [
       { id: "price", label: "¿Es gratis?", headingPhrases: ["gratis"] },
       { id: "phone", label: "¿Funciona en el celular?", headingPhrases: ["celular"] },
     ],
-    ownedElsewhere: [],
+    ownedElsewhere: [{ phrases: ["cómo transmitir crunchyroll en discord"], owner: "/es/como-transmitir-crunchyroll-en-discord" }],
     parentLinks: ["/es"],
   },
   // ANI-117. Keyword Planner exact, 17 Dec 2026 (ticket). Live top ten 18 Dec 2026: "youtube party"

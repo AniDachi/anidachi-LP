@@ -4,6 +4,7 @@ import { DiscordPlatformGuides } from "@/components/discord-platform-guides";
 import { SeoPageLayout, type TocHeading } from "@/components/seo-page-layout";
 import { HowToJsonLd } from "@/components/json-ld";
 import { getGuideLinks } from "@/lib/guide-links";
+import { languageAlternates } from "@/lib/hreflang";
 import { getSeoSiteOrigin } from "@/lib/site-url";
 import { PRICING_DISCORD_COMPARE_FAQ } from "@/lib/pricing-copy";
 
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   title: "How to Stream Crunchyroll on Discord With Friends",
   description:
     "How to stream Crunchyroll on Discord with friends: how to screen share Crunchyroll on Discord with Go Live, and synced playback for full episodes.",
-  alternates: { canonical: "/guides/crunchyroll-watch-party-with-discord" },
+  alternates: languageAlternates({ en: "/guides/crunchyroll-watch-party-with-discord" }, "en"),
   openGraph: {
     title: "How to Stream Crunchyroll on Discord With Friends",
     description:

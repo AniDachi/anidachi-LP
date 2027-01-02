@@ -2,15 +2,16 @@
 
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { useTranslate } from "./message";
 import { Pricing } from "./pricing";
-import { HomeSectionHeader } from "./home-section-header";
 import { OnboardingTokenSchema } from "@anidachi/protocol";
 
 type Props = {
 	headingLevel?: 1 | 2;
 	showPlanMatrix?: boolean;
 };
+
+// The Free allowance every page already states. The live offer replaces it when it differs.
+const published = { publishedHostingModel: "daily_free20" } as const;
 
 function SelectedPricing(props: Props) {
 	const search = useSearchParams();
@@ -20,6 +21,7 @@ function SelectedPricing(props: Props) {
 	return (
 		<Pricing
 			{...props}
+			{...published}
 			key={`${period}:${onboarding ?? ""}`}
 			initialPeriod={period}
 			onboarding={onboarding}
@@ -27,40 +29,15 @@ function SelectedPricing(props: Props) {
 	);
 }
 
-/** The public page stays static; no yearly price is painted for a monthly link. */
+/**
+ * The public page stays static, so the query string is only known in the browser. Until then the
+ * shared HTML carries the real plans with the monthly period selected, for visitors and for
+ * crawlers that don't run JavaScript. Amounts depend on the country and stay out of that HTML
+ * (Pricing shows a dash); the pricing FAQ lists them for every region.
+ */
 export function PricingSelection(props: Props) {
-	const tr = useTranslate();
 	return (
-		<Suspense
-			fallback={
-				<section
-					id="pricing"
-					className="pricing-plans relative bg-ani-canvas py-16 lg:py-20"
-					aria-busy="true"
-				>
-					<div className="container relative mx-auto px-4">
-						<HomeSectionHeader
-							title={tr("Watch together. Choose your plan.")}
-							description={tr("Watch together. Find the plan that fits your group.")}
-							// The streamed section brings the real heading; the placeholder only shows the text.
-							titleAs="p"
-							align="center"
-						/>
-						<div className="pricing-plans__grid mt-24" aria-hidden="true">
-							{[0, 1, 2].map((index) => (
-								<div
-									key={index}
-									className="pricing-plans__card min-h-[560px]"
-								/>
-							))}
-						</div>
-						<span className="sr-only" role="status">
-							{tr("Loading plans")}
-						</span>
-					</div>
-				</section>
-			}
-		>
+		<Suspense fallback={<Pricing {...props} {...published} />}>
 			<SelectedPricing {...props} />
 		</Suspense>
 	);

@@ -14,6 +14,7 @@ import { FAQSection } from "@/components/faq-section";
 import { BreadcrumbJsonLd, FAQPageJsonLd } from "@/components/json-ld";
 import { StoreReviews } from "@/components/store-reviews";
 import { getPlanPolicy } from "@anidachi/protocol";
+import { regionalMonthlyLabels } from "@/lib/pricing-tiers";
 
 export const revalidate = 300;
 
@@ -47,10 +48,16 @@ export const metadata: Metadata = {
 	},
 };
 
+const price = regionalMonthlyLabels("en-US");
+
 const faq = [
 	{
 		question: "Is AniDachi free?",
 		answer: PRICING_IS_ANIDACHI_FREE_ANSWER,
+	},
+	{
+		question: "How much do Plus and Pro cost?",
+		answer: `Plus costs ${price.usd.plus} a month and Pro costs ${price.usd.pro}. In the euro area they cost ${price.eur.plus} and ${price.eur.pro}, and in Brazil ${price.brl.plus} and ${price.brl.pro}. You can also pay yearly. Stripe shows the total before you confirm.`,
 	},
 	{
 		question: "How do my free minutes work?",

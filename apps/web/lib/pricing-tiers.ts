@@ -2,7 +2,7 @@ import { isBillingCurrency, type BillingCurrency } from "./pricing-region";
 import { getPlanPolicy } from "@anidachi/protocol";
 import type { CompareTableRow } from "@/components/responsive-compare-table";
 import type { PricingPrices } from "./pricing-offer";
-import type { BillingPeriod, MonthlyPrice } from "./billing-view";
+import { formatMonthlyPrice, type BillingPeriod, type MonthlyPrice } from "./billing-view";
 
 export type CheckoutTier = "plus" | "pro";
 
@@ -42,6 +42,18 @@ export const regionalPrices = {
   eur: promotionalPrices("eur", { plus: 499, pro: 799 }),
   brl: brazilPrices,
 } as const;
+
+/**
+ * Monthly amounts for every region, formatted for one language. Shared HTML can't know the
+ * visitor's country, so copy that states a price must name all three regions.
+ */
+export function regionalMonthlyLabels(locale: string) {
+  const labels = (currency: BillingCurrency) => ({
+    plus: formatMonthlyPrice(regionalPrices[currency].monthly.plus, locale),
+    pro: formatMonthlyPrice(regionalPrices[currency].monthly.pro, locale),
+  });
+  return { usd: labels("usd"), eur: labels("eur"), brl: labels("brl") };
+}
 
 // A response selects a published catalog. It cannot invent a purchase amount.
 export function pricingForCurrency(currency: unknown) {

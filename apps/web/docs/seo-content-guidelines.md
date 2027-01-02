@@ -178,6 +178,12 @@ The seven-language product release supersedes the shared-screen and English redi
 
 Owner-approved exceptions to the safety rules above, newest first.
 
+- **2027-01-02, Spanish guide for Crunchyroll on Discord (owner in chat, "build 136", ANI-136):**
+  - **New page** `/es/como-transmitir-crunchyroll-en-discord` owns "cómo transmitir crunchyroll en discord" (390 a month) with "compartir" (210) and "ver" (90): Keyword Planner exact, 2 Jan 2027, Spanish in six countries. Mexico's live results are nearly the same for all three. The title ends in "sin que se vea negro", a top Search Console wording on the Netflix guide.
+  - **Spanish only.** Its English partner is `/guides/crunchyroll-watch-party-with-discord`; only hreflang was added there. Release wave 11.
+  - Discord and Crunchyroll facts were read on their own help and terms pages on 2 Jan 2027. "ver crunchyroll con amigos" and "crunchyroll party" stay with `/es/crunchyroll-watch-party`.
+  - **Rollback:** revert the commit. Lowering `RELEASED_WAVE` to 10 returns 404 for the page, but fixed links to it in other Spanish pages would remain.
+
 - **2026-12-26, Spanish, French, Italian and Korean keyword and structure check (owner in chat, ANI-124):**
   - **Volumes:** targets in the four languages were refreshed from an exact Keyword Planner pull on 26 Dec 2026 (es: Spain, Mexico, Argentina, Colombia, Chile, Peru; fr: France, Belgium, Switzerland; it: Italy; ko: South Korea).
   - **Changed targets, titles and H1s (URLs unchanged):** `/es/app-para-ver-peliculas-juntos` "app para ver películas con amigos" (880; "juntos" 140); `/es/herramientas/pelicula-aleatoria-disney` "ruleta de películas de Disney" (390; "ruleta Disney" 110); `/fr/netflix-sur-discord` "comment stream netflix sur discord" (480; without "comment" 110); `/fr/prime-video-watch-party` "watch party Prime Video" (110; the other order 50); `/fr/disney-plus-watch-party` and `/it/disney-plus-watch-party` "watch party Disney Plus" (50 and 40; the other order 20). `/ko` title targets "같이보기" (320) and "워치파티" (90), so "애니 같이보기" belongs to the Crunchyroll hub alone.

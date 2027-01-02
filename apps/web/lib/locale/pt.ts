@@ -1,4 +1,5 @@
 import { getPlanPolicy } from "@anidachi/protocol";
+import { regionalMonthlyLabels } from "../pricing-tiers";
 
 export const ptFree = "Com o Free, você pode criar salas para até " + getPlanPolicy("free").maxParticipants + " pessoas, contando com você, por 30 minutos por dia. Plus e Pro não têm limite diário de tempo.";
 
@@ -107,10 +108,15 @@ export const ptControls = [
 
 const plus = getPlanPolicy("plus");
 const pro = getPlanPolicy("pro");
+const price = regionalMonthlyLabels("pt-BR");
 
 /** The pricing page's questions, matching the English and French pricing pages. */
 export const ptPricingFAQ = [
 	ptFAQ[0],
+	{
+		question: "Quanto custam o Plus e o Pro?",
+		answer: `No Brasil, o Plus custa ${price.brl.plus} por mês e o Pro, ${price.brl.pro}. Na zona do euro, custam ${price.eur.plus} e ${price.eur.pro}, e nos outros países, ${price.usd.plus} e ${price.usd.pro}. Você também pode pagar por ano. O Stripe mostra o total antes de confirmar.`,
+	},
 	{
 		question: "Como os minutos grátis são contados?",
 		answer:
