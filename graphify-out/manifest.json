@@ -8040,10 +8040,10 @@
     "semantic_hash": "f677c26135e1276d603f9232d01e19fe"
   },
   ".serena/project.yml": {
-    "mtime": 1797416132.6296327,
-    "seen": 1797417194.360539,
-    "ast_hash": "4f7c34f29361e687da2759bd5adf05fd",
-    "semantic_hash": "4f7c34f29361e687da2759bd5adf05fd"
+    "mtime": 1798906441.04386,
+    "seen": 1798906441.097996,
+    "ast_hash": "f67d735edb870b4b8464cf329ae9f79a",
+    "semantic_hash": "f67d735edb870b4b8464cf329ae9f79a"
   },
   "docs/serena-codex-setup.md": {
     "mtime": 1797411290.1699448,
@@ -8802,15 +8802,15 @@
     "semantic_hash": ""
   },
   "scripts/graphify_update.py": {
-    "mtime": 1798904061.8858907,
-    "seen": 1798904227.8141298,
-    "ast_hash": "68c90dc6fd5feaf192c800844e63a4d2",
+    "mtime": 1798906390.331783,
+    "seen": 1798906445.41852,
+    "ast_hash": "b37a4e4d44e57419ca5283e20dc2cd79",
     "semantic_hash": ""
   },
   "scripts/graphify_update_test.py": {
-    "mtime": 1798904045.697544,
-    "seen": 1798904227.814131,
-    "ast_hash": "ac1b0855b5608cafd5efc1638c0ea592",
+    "mtime": 1798906377.5593925,
+    "seen": 1798906445.418526,
+    "ast_hash": "2cc98da4071931afde525ae887a76672",
     "semantic_hash": ""
   },
   "docs/releases/paid-hosting-trial/annual-billing-2026-09-30.md": {
